@@ -51,15 +51,20 @@ class AppTest extends TestCase
      * @param mixed $expected Expected value.
      */
     #[DataProvider('classNameProvider')]
-    public function testClassName(string $class, string $type, string $suffix = '', bool $existsInBase = false, mixed $expected = false): void
-    {
+    public function testClassName(
+        string $class,
+        string $type,
+        string $suffix = '',
+        bool $existsInBase = false,
+        mixed $expected = false,
+    ): void {
         static::setAppNamespace();
         $i = 0;
         TestApp::$existsInBaseCallback = function ($name, $namespace) use ($existsInBase, $class, $expected, &$i) {
             if ($i++ === 0) {
                 return $existsInBase;
             }
-            $checkCake = (!$existsInBase || strpos('.', $class));
+            $checkCake = !$existsInBase || strpos('.', $class);
             if ($checkCake) {
                 return (bool)$expected;
             }
@@ -222,7 +227,12 @@ class AppTest extends TestCase
             ['Cake\Exists\In\Subfolder\AlsoCake', 'Exists/In/Subfolder', 'Cake', 'Also'],
             ['Cake\Suffix\No', 'Suffix', '', 'No'],
 
-            ['Muffin\Webservice\Webservice\EndpointWebservice', 'Webservice', 'Webservice', 'Muffin/Webservice.Endpoint'],
+            [
+                'Muffin\Webservice\Webservice\EndpointWebservice',
+                'Webservice',
+                'Webservice',
+                'Muffin/Webservice.Endpoint',
+            ],
 
             // Real examples returning class names
             [App::class, 'Core', '', 'App'],

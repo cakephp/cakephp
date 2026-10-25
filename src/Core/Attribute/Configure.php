@@ -44,9 +44,7 @@ use Cake\Core\Configure as CakeConfigure;
 #[Attribute(Attribute::TARGET_PARAMETER)]
 readonly class Configure implements AttributeInterface
 {
-    public function __construct(protected string $name)
-    {
-    }
+    public function __construct(protected string $name) {}
 
     public function resolve(): mixed
     {

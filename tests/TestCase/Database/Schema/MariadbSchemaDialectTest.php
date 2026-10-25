@@ -68,15 +68,17 @@ class MariadbSchemaDialectTest extends MysqlSchemaDialectTest
         $driver->shouldReceive('quoteIdentifier')->andReturnUsing(fn($v) => "`{$v}`");
 
         $statement = Mockery::mock(StatementInterface::class);
-        $statement->shouldReceive('fetchAll')->with('assoc')->andReturn([[
-            'Field' => 'field',
-            'Type' => $type,
-            'Null' => 'YES',
-            'Default' => $default,
-            'Collation' => null,
-            'Comment' => '',
-            'Extra' => '',
-        ]]);
+        $statement->shouldReceive('fetchAll')
+            ->with('assoc')
+            ->andReturn([[
+                'Field' => 'field',
+                'Type' => $type,
+                'Null' => 'YES',
+                'Default' => $default,
+                'Collation' => null,
+                'Comment' => '',
+                'Extra' => '',
+            ]]);
         $driver->shouldReceive('execute')->andReturn($statement);
 
         $dialect = new MariadbSchemaDialect($driver);
@@ -323,14 +325,14 @@ class MariadbSchemaDialectTest extends MysqlSchemaDialectTest
         $connection = ConnectionManager::get('test');
 
         $table = <<<SQL
-CREATE TABLE schema_geometry (
-    id INTEGER,
-    geo_line LINESTRING,
-    geo_geometry GEOMETRY,
-    geo_point POINT REF_SYSTEM_ID=4326,
-    geo_polygon POLYGON REF_SYSTEM_ID=3857 NOT NULL
-)
-SQL;
+            CREATE TABLE schema_geometry (
+                id INTEGER,
+                geo_line LINESTRING,
+                geo_geometry GEOMETRY,
+                geo_point POINT REF_SYSTEM_ID=4326,
+                geo_polygon POLYGON REF_SYSTEM_ID=3857 NOT NULL
+            )
+            SQL;
         $connection->execute($table);
         $schema = new SchemaCollection($connection);
         $result = $schema->describe('schema_geometry');
@@ -386,7 +388,11 @@ SQL;
             ],
         ];
         foreach ($expected as $field => $definition) {
-            $this->assertSame($definition['srid'] ?? null, $result->getColumn($field)['srid'] ?? null, "SRID mismatch in {$field} column");
+            $this->assertSame(
+                $definition['srid'] ?? null,
+                $result->getColumn($field)['srid'] ?? null,
+                "SRID mismatch in {$field} column",
+            );
             $this->assertEquals($definition, $result->getColumn($field), "Mismatch in {$field} column");
         }
     }
@@ -408,7 +414,11 @@ SQL;
         return array_merge($cases, [
             ['g', ['type' => 'geometry', 'null' => false, 'srid' => 4326], '`g` GEOMETRY REF_SYSTEM_ID=4326 NOT NULL'],
             ['p', ['type' => 'point', 'null' => false, 'srid' => 4326], '`p` POINT REF_SYSTEM_ID=4326 NOT NULL'],
-            ['l', ['type' => 'linestring', 'null' => false, 'srid' => 4326], '`l` LINESTRING REF_SYSTEM_ID=4326 NOT NULL'],
+            [
+                'l',
+                ['type' => 'linestring', 'null' => false, 'srid' => 4326],
+                '`l` LINESTRING REF_SYSTEM_ID=4326 NOT NULL',
+            ],
             ['p', ['type' => 'polygon', 'null' => false, 'srid' => 4326], '`p` POLYGON REF_SYSTEM_ID=4326 NOT NULL'],
         ]);
     }
@@ -541,7 +551,7 @@ SQL;
                     $this->assertEquals((array)$value[1], $indexObject->getReferencedColumns());
                     continue;
                 }
-                if ($key === 'length' && !($indexObject instanceof UniqueKey)) {
+                if ($key === 'length' && !$indexObject instanceof UniqueKey) {
                     $this->assertEquals([], $value);
                     continue;
                 }
@@ -558,7 +568,8 @@ SQL;
         $this->needsConnection();
 
         $this->pdo = Mockery::mock(PDOMocked::class);
-        $this->pdo->shouldReceive('quote')
+        $this->pdo
+            ->shouldReceive('quote')
             ->andReturnUsing(function ($value) {
                 return "'{$value}'";
             });
