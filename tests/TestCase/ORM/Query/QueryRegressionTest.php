@@ -35,7 +35,13 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use TestApp\Model\Table\ArticlesTable;
 use TestApp\Model\Table\TagsTable;
 use function Cake\Collection\collection;
-use function Cake\Database\Expression\{greaterThan, greaterThanOrEquals, in, lessThan, like, notEquals, notIn};
+use function Cake\Database\Expression\greaterThan;
+use function Cake\Database\Expression\greaterThanOrEquals;
+use function Cake\Database\Expression\in;
+use function Cake\Database\Expression\lessThan;
+use function Cake\Database\Expression\like;
+use function Cake\Database\Expression\notEquals;
+use function Cake\Database\Expression\notIn;
 
 /**
  * Contains regression test for the Query builder

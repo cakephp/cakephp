@@ -845,13 +845,12 @@ class IntegrationTestTraitTest extends TestCase
     public function testCookieAssertionsReadHeadersAlongsideCookieCollection(): void
     {
         $encrypted = $this->encrypt('secret', 'aes', $this->key);
-        $this->response = new Response()
-            ->withHeader('Set-Cookie', [
-                'remember=1',
-                'duplicate=header; Path=/',
-                'expired=',
-                new Cookie('encrypted', $encrypted)->toHeaderValue(),
-            ])
+        $this->response = new Response()->withHeader('Set-Cookie', [
+            'remember=1',
+            'duplicate=header; Path=/',
+            'expired=',
+            new Cookie('encrypted', $encrypted)->toHeaderValue(),
+        ])
             ->withCookie(new Cookie('duplicate', 'collection'));
 
         $this->assertCookieIsSet('remember');

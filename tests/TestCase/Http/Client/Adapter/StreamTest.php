@@ -396,10 +396,13 @@ class StreamTest extends TestCase
 
     public function testDecodedTransferCodingIsRemoved(): void
     {
-        $responses = $this->stream->createResponses([
-            'HTTP/1.1 200 OK',
-            'Transfer-Encoding: gzip, Chunked',
-        ], 'compressed body');
+        $responses = $this->stream->createResponses(
+            [
+                'HTTP/1.1 200 OK',
+                'Transfer-Encoding: gzip, Chunked',
+            ],
+            'compressed body',
+        );
         $this->assertSame('gzip', $responses[0]->getHeaderLine('Transfer-Encoding'));
         $this->assertSame('compressed body', $responses[0]->getStringBody());
     }

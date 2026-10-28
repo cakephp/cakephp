@@ -157,14 +157,16 @@ class ConsoleOptionParser
                 'short' => 'v',
                 'help' => 'Enable verbose output.',
                 'boolean' => true,
-            ])->addOption('quiet', [
-                'short' => 'q',
-                'help' => 'Enable quiet output and non-interactive mode.',
-                'boolean' => true,
-            ])->addOption('no-interaction', [
-                'help' => 'Disable interactive prompts. Prompts use their default value.',
-                'boolean' => true,
-            ]);
+            ])
+                ->addOption('quiet', [
+                    'short' => 'q',
+                    'help' => 'Enable quiet output and non-interactive mode.',
+                    'boolean' => true,
+                ])
+                ->addOption('no-interaction', [
+                    'help' => 'Disable interactive prompts. Prompts use their default value.',
+                    'boolean' => true,
+                ]);
         }
     }
 

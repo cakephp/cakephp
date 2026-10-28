@@ -29,7 +29,11 @@ use Cake\ORM\Query\DeleteQuery;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Query\UpdateQuery;
 use Closure;
-use function Cake\Database\Expression\{equals, greaterThan, greaterThanOrEquals, lessThan, lessThanOrEquals};
+use function Cake\Database\Expression\equals;
+use function Cake\Database\Expression\greaterThan;
+use function Cake\Database\Expression\greaterThanOrEquals;
+use function Cake\Database\Expression\lessThan;
+use function Cake\Database\Expression\lessThanOrEquals;
 
 /**
  * Makes the table to which this is attached to behave like a nested set and

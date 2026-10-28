@@ -24,8 +24,9 @@ use Cake\Database\StatementInterface;
 use Cake\Datasource\ConnectionManager;
 use Cake\Test\TestCase\Database\QueryAssertsTrait;
 use Cake\TestSuite\TestCase;
-
-use function Cake\Database\Expression\{equals, notEquals, notIn};
+use function Cake\Database\Expression\equals;
+use function Cake\Database\Expression\notEquals;
+use function Cake\Database\Expression\notIn;
 
 /**
  * Tests DeleteQuery class

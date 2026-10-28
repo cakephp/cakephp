@@ -41,7 +41,10 @@ use Closure;
 use InvalidArgumentException;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
-use function Cake\Database\Expression\{greaterThan, greaterThanOrEquals, in, notEquals};
+use function Cake\Database\Expression\greaterThan;
+use function Cake\Database\Expression\greaterThanOrEquals;
+use function Cake\Database\Expression\in;
+use function Cake\Database\Expression\notEquals;
 use function Cake\I18n\__;
 
 /**

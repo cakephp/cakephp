@@ -27,8 +27,10 @@ use InvalidArgumentException;
 use Stringable;
 use Throwable;
 use WeakMap;
-
-use function Cake\Database\Expression\{equals, in, notEquals, notIn};
+use function Cake\Database\Expression\equals;
+use function Cake\Database\Expression\in;
+use function Cake\Database\Expression\notEquals;
+use function Cake\Database\Expression\notIn;
 
 /**
  * This class represents a Relational database SQL Query. A query can be of

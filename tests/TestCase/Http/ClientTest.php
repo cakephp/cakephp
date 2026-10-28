@@ -349,9 +349,13 @@ class ClientTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
 
         $http = new Client(['adapter' => Mockery::mock(Stream::class)]);
-        $http->get('http://cakephp.org/test.html', [], [
-            'headers' => ['X-inject' => $value],
-        ]);
+        $http->get(
+            'http://cakephp.org/test.html',
+            [],
+            [
+                'headers' => ['X-inject' => $value],
+            ],
+        );
     }
 
     /**
@@ -872,10 +876,15 @@ class ClientTest extends TestCase
     public function testRedirectsResolveAgainstRequestUri(string $location, string $expected): void
     {
         $adapter = Mockery::mock(Stream::class);
-        $adapter->shouldReceive('send')->once()->ordered()->andReturn([
-            new Response(['HTTP/1.1 302 Found', 'Location: ' . $location]),
-        ]);
-        $adapter->shouldReceive('send')->once()->ordered()
+        $adapter->shouldReceive('send')
+            ->once()
+            ->ordered()
+            ->andReturn([
+                new Response(['HTTP/1.1 302 Found', 'Location: ' . $location]),
+            ]);
+        $adapter->shouldReceive('send')
+            ->once()
+            ->ordered()
             ->withArgs(function (RequestInterface $request, array $options) use ($expected): bool {
                 $this->assertSame($expected, (string)$request->getUri());
 
@@ -890,9 +899,11 @@ class ClientTest extends TestCase
     public function testRedirectRejectsInvalidUri(): void
     {
         $adapter = Mockery::mock(Stream::class);
-        $adapter->shouldReceive('send')->once()->andReturn([
-            new Response(['HTTP/1.1 302 Found', 'Location: http://[invalid]/']),
-        ]);
+        $adapter->shouldReceive('send')
+            ->once()
+            ->andReturn([
+                new Response(['HTTP/1.1 302 Found', 'Location: http://[invalid]/']),
+            ]);
         $client = new Client(['adapter' => $adapter]);
 
         $this->expectException(InvalidArgumentException::class);
@@ -1381,9 +1392,11 @@ class ClientTest extends TestCase
     public function testRedirectRejectsUnsupportedScheme(string $url): void
     {
         $adapter = Mockery::mock(Stream::class);
-        $adapter->shouldReceive('send')->once()->andReturn([
-            new Response(['HTTP/1.1 302 Found', 'Location: ' . $url]),
-        ]);
+        $adapter->shouldReceive('send')
+            ->once()
+            ->andReturn([
+                new Response(['HTTP/1.1 302 Found', 'Location: ' . $url]),
+            ]);
         $client = new Client(['adapter' => $adapter]);
 
         $this->expectException(InvalidArgumentException::class);
@@ -1648,22 +1661,31 @@ class ClientTest extends TestCase
     public function testIdnRedirectPreservesSameOriginCredentials(): void
     {
         $adapter = Mockery::mock(Stream::class);
-        $adapter->shouldReceive('send')->once()->ordered()->andReturn([
-            new Response(['HTTP/1.1 302 Found', 'Location: /next']),
-        ]);
-        $adapter->shouldReceive('send')->once()->ordered()
+        $adapter->shouldReceive('send')
+            ->once()
+            ->ordered()
+            ->andReturn([
+                new Response(['HTTP/1.1 302 Found', 'Location: /next']),
+            ]);
+        $adapter->shouldReceive('send')
+            ->once()
+            ->ordered()
             ->withArgs(function (RequestInterface $request, array $options): bool {
                 $this->assertSame('https://xn--bcher-kva.example/next', (string)$request->getUri());
                 $this->assertSame('Bearer secret', $request->getHeaderLine('Authorization'));
                 $this->assertSame('session=secret', $request->getHeaderLine('Cookie'));
 
                 return true;
-            })->andReturn([new Response(['HTTP/1.1 200 OK'])]);
+            })
+            ->andReturn([new Response(['HTTP/1.1 200 OK'])]);
         $client = new Client(['adapter' => $adapter]);
-        $client->send(new Request('https://xn--bcher-kva.example/start', 'GET', [
-            'Authorization' => 'Bearer secret',
-            'Cookie' => 'session=secret',
-        ]), ['redirect' => 1]);
+        $client->send(
+            new Request('https://xn--bcher-kva.example/start', 'GET', [
+                'Authorization' => 'Bearer secret',
+                'Cookie' => 'session=secret',
+            ]),
+            ['redirect' => 1],
+        );
     }
 
     public static function requestBodyAdapters(): array
@@ -1709,13 +1731,20 @@ class ClientTest extends TestCase
         return [
             'sibling path' => ['https://example.com/api/*', 'https://example.com/api/item', 'https://example.com/api2'],
             'sibling domain' => ['https://example.com/*', 'https://example.com/item', 'https://example.com.evil/'],
-            'encoded wildcard' => ['https://example.com/api/%2A', 'https://example.com/api/item', 'https://example.com/api2'],
+            'encoded wildcard' => [
+                'https://example.com/api/%2A',
+                'https://example.com/api/item',
+                'https://example.com/api2',
+            ],
         ];
     }
 
     #[DataProvider('mockWildcardBoundaries')]
-    public function testMockWildcardDoesNotMatchSiblingPathsOrDomains(string $pattern, string $match, string $miss): void
-    {
+    public function testMockWildcardDoesNotMatchSiblingPathsOrDomains(
+        string $pattern,
+        string $match,
+        string $miss,
+    ): void {
         $adapter = new Mock();
         $response = new Response(['HTTP/1.1 200 OK']);
         $adapter->addResponse(new Request($pattern), $response, []);
@@ -1738,16 +1767,22 @@ class ClientTest extends TestCase
     public function testIdnRedirectRetainsResponseCookies(string $url, string $cookie): void
     {
         $adapter = Mockery::mock(Stream::class);
-        $adapter->shouldReceive('send')->once()->ordered()->andReturn([
-            new Response(['HTTP/1.1 302 Found', 'Location: /next', 'Set-Cookie: ' . $cookie]),
-        ]);
-        $adapter->shouldReceive('send')->once()->ordered()
+        $adapter->shouldReceive('send')
+            ->once()
+            ->ordered()
+            ->andReturn([
+                new Response(['HTTP/1.1 302 Found', 'Location: /next', 'Set-Cookie: ' . $cookie]),
+            ]);
+        $adapter->shouldReceive('send')
+            ->once()
+            ->ordered()
             ->withArgs(function (RequestInterface $request, array $options): bool {
                 $this->assertSame('session=abc', $request->getHeaderLine('Cookie'));
                 $this->assertSame('https://xn--bcher-kva.example/next', (string)$request->getUri());
 
                 return true;
-            })->andReturn([new Response(['HTTP/1.1 200 OK'])]);
+            })
+            ->andReturn([new Response(['HTTP/1.1 200 OK'])]);
         new Client(['adapter' => $adapter])->send(new Request($url), ['redirect' => 1]);
     }
 
@@ -1760,10 +1795,15 @@ class ClientTest extends TestCase
     public function testRedirectMethodAndBodySemantics(int $status, string $method, string $body): void
     {
         $adapter = Mockery::mock(Stream::class);
-        $adapter->shouldReceive('send')->once()->ordered()->andReturn([
-            new Response(['HTTP/1.1 ' . $status . ' Redirect', 'Location: /next']),
-        ]);
-        $adapter->shouldReceive('send')->once()->ordered()
+        $adapter->shouldReceive('send')
+            ->once()
+            ->ordered()
+            ->andReturn([
+                new Response(['HTTP/1.1 ' . $status . ' Redirect', 'Location: /next']),
+            ]);
+        $adapter->shouldReceive('send')
+            ->once()
+            ->ordered()
             ->withArgs(function (RequestInterface $request, array $options) use ($method, $body, $status): bool {
                 $this->assertSame($method, $request->getMethod());
                 $this->assertSame($body, (string)$request->getBody());
@@ -1771,9 +1811,19 @@ class ClientTest extends TestCase
                 $this->assertSame($status !== 303, $request->hasHeader('Content-Length'));
 
                 return true;
-            })->andReturn([new Response(['HTTP/1.1 200 OK'])]);
-        new Client(['adapter' => $adapter])->send(new Request('https://example.com/start', 'POST', [
-            'Content-Type' => 'text/plain', 'Content-Length' => '7',
-        ], 'payload'), ['redirect' => 1]);
+            })
+            ->andReturn([new Response(['HTTP/1.1 200 OK'])]);
+        new Client(['adapter' => $adapter])->send(
+            new Request(
+                'https://example.com/start',
+                'POST',
+                [
+                    'Content-Type' => 'text/plain',
+                    'Content-Length' => '7',
+                ],
+                'payload',
+            ),
+            ['redirect' => 1],
+        );
     }
 }

@@ -1349,8 +1349,7 @@ class FinderTest extends TestCase
     public function testLinksAreNotFollowedByDefault(): void
     {
         $finder = new Finder();
-        $files = $finder
-            ->in(FsFixture::path('root/webroot'))
+        $files = $finder->in(FsFixture::path('root/webroot'))
             ->all();
 
         $filenames = [];
@@ -1364,8 +1363,7 @@ class FinderTest extends TestCase
         $this->assertNotContains('User.php', $filenames);
 
         $finder = new Finder();
-        $files = $finder
-            ->in(FsFixture::path('root/webroot'))
+        $files = $finder->in(FsFixture::path('root/webroot'))
             ->followLinks()
             ->followLinks(false)
             ->all();
@@ -1386,8 +1384,7 @@ class FinderTest extends TestCase
     public function testFollowLinks(): void
     {
         $finder = new Finder();
-        $files = $finder
-            ->in(FsFixture::path('root/webroot'))
+        $files = $finder->in(FsFixture::path('root/webroot'))
             ->followLinks()
             ->all();
 
@@ -1410,8 +1407,7 @@ class FinderTest extends TestCase
     public function testFollowLinksWithDepth(): void
     {
         $finder = new Finder();
-        $files = $finder
-            ->in(FsFixture::path('root/webroot'))
+        $files = $finder->in(FsFixture::path('root/webroot'))
             ->followLinks()
             ->depth(1)
             ->all();
@@ -1435,8 +1431,7 @@ class FinderTest extends TestCase
     public function testFollowLinksDoesNotLoop(): void
     {
         $finder = new Finder();
-        $files = $finder
-            ->in(FsFixture::path('root'))
+        $files = $finder->in(FsFixture::path('root'))
             ->followLinks()
             ->all();
 
@@ -1450,8 +1445,7 @@ class FinderTest extends TestCase
         $this->assertCount(1, array_keys($filenames, 'webroot'));
 
         $finder = new Finder();
-        $files = $finder
-            ->in(FsFixture::path('root'))
+        $files = $finder->in(FsFixture::path('root'))
             ->followLinks()
             ->files();
 

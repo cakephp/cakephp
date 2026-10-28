@@ -159,9 +159,11 @@ trait ArgumentResolverTrait
         try {
             $container = $this->getContainer();
         } catch (ContainerException) {
-            $container = $this instanceof PsrContainerInterface ? $this : throw new ContainerException(
-                'No container implementation has been set.',
-            );
+            $container = $this instanceof PsrContainerInterface
+                ? $this
+                : throw new ContainerException(
+                    'No container implementation has been set.',
+                );
         }
 
         /** @var \Cake\Container\Attribute\ContextualAttributeInterface $instance */

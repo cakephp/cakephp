@@ -101,8 +101,7 @@ class UriFactory implements UriFactoryInterface
             $query = (string)$server['QUERY_STRING'];
         }
 
-        return $uri
-            ->withPath($path)
+        return $uri->withPath($path)
             ->withFragment($fragment)
             ->withQuery($query);
     }
@@ -292,10 +291,7 @@ class UriFactory implements UriFactoryInterface
 
         $docRoot = $server['DOCUMENT_ROOT'] ?? '';
         if (
-            (
-                $base
-                || !str_contains($docRoot, $webroot)
-            )
+            ($base || !str_contains($docRoot, $webroot))
             && !str_contains($webrootDir, '/' . $webroot . '/')
         ) {
             $webrootDir .= $webroot . '/';

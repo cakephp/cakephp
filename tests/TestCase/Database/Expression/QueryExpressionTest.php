@@ -21,8 +21,13 @@ use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ValueBinder;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
-use function Cake\Database\Expression\{comparison, equals, greaterThanOrEquals, isDistinctFrom, isNotDistinctFrom};
-use function Cake\Database\Expression\{lessThanOrEquals, notEquals};
+use function Cake\Database\Expression\comparison;
+use function Cake\Database\Expression\equals;
+use function Cake\Database\Expression\greaterThanOrEquals;
+use function Cake\Database\Expression\isDistinctFrom;
+use function Cake\Database\Expression\isNotDistinctFrom;
+use function Cake\Database\Expression\lessThanOrEquals;
+use function Cake\Database\Expression\notEquals;
 
 /**
  * Tests QueryExpression class

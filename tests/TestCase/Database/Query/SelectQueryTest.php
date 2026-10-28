@@ -46,8 +46,17 @@ use ReflectionProperty;
 use stdClass;
 use TestApp\Database\Type\BarType;
 use function Cake\Collection\collection;
-use function Cake\Database\Expression\{comparison, equals, greaterThan, greaterThanOrEquals, in, lessThan};
-use function Cake\Database\Expression\{lessThanOrEquals, like, notEquals, notIn, notLike};
+use function Cake\Database\Expression\comparison;
+use function Cake\Database\Expression\equals;
+use function Cake\Database\Expression\greaterThan;
+use function Cake\Database\Expression\greaterThanOrEquals;
+use function Cake\Database\Expression\in;
+use function Cake\Database\Expression\lessThan;
+use function Cake\Database\Expression\lessThanOrEquals;
+use function Cake\Database\Expression\like;
+use function Cake\Database\Expression\notEquals;
+use function Cake\Database\Expression\notIn;
+use function Cake\Database\Expression\notLike;
 
 /**
  * Tests SelectQuery class

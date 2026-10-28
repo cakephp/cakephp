@@ -518,10 +518,7 @@ class FormHelper extends Helper
             is_string($options['url'])
             || (
                 is_array($options['url'])
-                && (
-                    isset($options['url']['_name'])
-                    || isset($options['url']['_path'])
-                )
+                && (isset($options['url']['_name']) || isset($options['url']['_path']))
             )
         ) {
             return $options['url'];
@@ -788,7 +785,7 @@ class FormHelper extends Helper
             foreach ($error as $k => $e) {
                 if (isset($text[$k])) {
                     $tmp[] = $text[$k];
-                } elseif (!($e instanceof HtmlStringable) && isset($text[$e])) {
+                } elseif (!$e instanceof HtmlStringable && isset($text[$e])) {
                     $tmp[] = $text[$e];
                 } else {
                     $tmp[] = $e instanceof HtmlStringable ? (string)$e : $e;
@@ -1118,11 +1115,7 @@ class FormHelper extends Helper
         $addAriaAttributes = true;
         if (
             $options['type'] === 'hidden'
-            || (
-                $options['type'] === 'select'
-                && isset($options['multiple'])
-                && $options['multiple'] === 'checkbox'
-            )
+            || ($options['type'] === 'select' && isset($options['multiple']) && $options['multiple'] === 'checkbox')
         ) {
             $addAriaAttributes = false;
         }

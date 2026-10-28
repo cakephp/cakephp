@@ -221,12 +221,10 @@ class FormHelperTest extends TestCase
         $content = new HtmlString('<strong>Required</strong>');
         $this->assertStringContainsString('<strong>Required</strong>', $this->Form->error('name', $content));
         $errors = ['required' => $content, 'invalid' => '<em>Override</em>'];
-        foreach (
-            [
+        foreach ([
             $this->Form->error('name', $errors),
             $this->Form->control('name', ['error' => $errors]),
-            ] as $result
-        ) {
+        ] as $result) {
             $this->assertStringContainsString('<strong>Required</strong>', $result);
             $this->assertStringContainsString('&lt;em&gt;Override&lt;/em&gt;', $result);
             $this->assertStringContainsString('&lt;em&gt;Too long&lt;/em&gt;', $result);
@@ -10498,10 +10496,14 @@ class FormHelperTest extends TestCase
         $this->Form->setConfig('nestedCheckboxAndRadio', false);
         $result = $this->Form->multiCheckbox('tags', [1 => 'First'], ['hiddenField' => false]);
         $this->assertMatchesRegularExpression('/<input[^>]+><label[^>]+>First<\/label>/', $result);
-        $result = $this->Form->multiCheckbox('tags', [1 => 'First'], [
-            'hiddenField' => false,
-            'nestedInput' => true,
-        ]);
+        $result = $this->Form->multiCheckbox(
+            'tags',
+            [1 => 'First'],
+            [
+                'hiddenField' => false,
+                'nestedInput' => true,
+            ],
+        );
         $this->assertMatchesRegularExpression('/<label[^>]+><input[^>]+>First<\/label>/', $result);
     }
 

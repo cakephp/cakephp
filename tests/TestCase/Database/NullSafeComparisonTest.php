@@ -15,8 +15,8 @@ use Cake\Database\ValueBinder;
 use Cake\TestSuite\TestCase;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
-
-use function Cake\Database\Expression\{isDistinctFrom, isNotDistinctFrom};
+use function Cake\Database\Expression\isDistinctFrom;
+use function Cake\Database\Expression\isNotDistinctFrom;
 
 class NullSafeComparisonTest extends TestCase
 {

@@ -50,7 +50,10 @@ use ReflectionProperty;
 use TestApp\Model\Table\ArticlesTable;
 use TestApp\Model\Table\AuthorsTable;
 use TestApp\Model\Table\TagsTable;
-use function Cake\Database\Expression\{equals, greaterThan, greaterThanOrEquals, notEquals};
+use function Cake\Database\Expression\equals;
+use function Cake\Database\Expression\greaterThan;
+use function Cake\Database\Expression\greaterThanOrEquals;
+use function Cake\Database\Expression\notEquals;
 
 /**
  * Tests SelectQuery class

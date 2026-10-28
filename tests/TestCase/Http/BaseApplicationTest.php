@@ -355,9 +355,7 @@ class BaseApplicationTest extends TestCase
     {
         static::setAppNamespace();
         $app = new class(dirname(__DIR__, 2)) extends BaseApplication {
-            public function routes(RouteBuilder $routes): void
-            {
-            }
+            public function routes(RouteBuilder $routes): void {}
 
             public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
             {
@@ -456,8 +454,7 @@ class BaseApplicationTest extends TestCase
     public function testMissingRoutesFileIsOptional(): void
     {
         Router::reload();
-        $app = new class (TMP . 'cake-no-routes-' . uniqid() . DS) extends BaseApplication
-        {
+        $app = new class(TMP . 'cake-no-routes-' . uniqid() . DS) extends BaseApplication {
             public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
             {
                 return $middlewareQueue;
@@ -480,18 +477,18 @@ class BaseApplicationTest extends TestCase
         file_put_contents(
             $configDir . 'routes.php',
             <<<'PHP'
-<?php
-use Cake\Http\BaseApplication;
-use Cake\Routing\RouteBuilder;
+                <?php
+                use Cake\Http\BaseApplication;
+                use Cake\Routing\RouteBuilder;
 
-return function (RouteBuilder $routes, BaseApplication $app): void {
-    $app->receivedApp = $app;
-};
-PHP,
+                return function (RouteBuilder $routes, BaseApplication $app): void {
+                    $app->receivedApp = $app;
+                };
+                PHP,
         );
 
         try {
-            $app = new class ($configDir) extends BaseApplication {
+            $app = new class($configDir) extends BaseApplication {
                 public ?BaseApplication $receivedApp = null;
 
                 public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue

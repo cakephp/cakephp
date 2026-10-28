@@ -29,8 +29,8 @@ use Cake\Test\Fixture\CommentsFixture;
 use Cake\Test\Fixture\ProductsFixture;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
-
-use function Cake\Database\Expression\{greaterThanOrEquals, lessThan};
+use function Cake\Database\Expression\greaterThanOrEquals;
+use function Cake\Database\Expression\lessThan;
 
 class CaseExpressionQueryTest extends TestCase
 {

@@ -28,8 +28,8 @@ use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use TestApp\Model\Entity\OpenArticleEntity;
-
-use function Cake\Database\Expression\{greaterThan, in};
+use function Cake\Database\Expression\greaterThan;
+use function Cake\Database\Expression\in;
 
 /**
  * Integration tests for table operations involving composite keys

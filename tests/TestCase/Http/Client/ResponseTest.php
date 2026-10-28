@@ -696,7 +696,9 @@ class ResponseTest extends TestCase
     {
         $bytes = substr(gzencode('representation'), 5, 10);
         $response = new Response([
-            'HTTP/1.1 206 Partial Content', 'Content-Encoding: gzip', 'Content-Length: 10',
+            'HTTP/1.1 206 Partial Content',
+            'Content-Encoding: gzip',
+            'Content-Length: 10',
             'Content-Range: bytes 5-14/100',
         ], $bytes);
         $this->assertSame($bytes, $response->getStringBody());

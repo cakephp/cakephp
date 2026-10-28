@@ -575,7 +575,8 @@ class ResponseEmitterTest extends TestCase
         $body = new ResponseStream($resource, new Request('https://example.com'));
         $response = new Response()->withStatus(206)
             ->withHeader('Content-Range', 'bytes 100-199/1000')
-            ->withHeader('Content-Length', '100')->withBody($body);
+            ->withHeader('Content-Length', '100')
+            ->withBody($body);
         ob_start();
         ob_start();
         try {
@@ -589,9 +590,15 @@ class ResponseEmitterTest extends TestCase
 
     public function testNestedBuffersCanBeDrainedForLiveEmission(): void
     {
-        $process = proc_open([PHP_BINARY, TEST_APP . 'TestApp/Http/live_emitter.php'], [
-            0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w'],
-        ], $pipes);
+        $process = proc_open(
+            [PHP_BINARY, TEST_APP . 'TestApp/Http/live_emitter.php'],
+            [
+                0 => ['pipe', 'r'],
+                1 => ['pipe', 'w'],
+                2 => ['pipe', 'w'],
+            ],
+            $pipes,
+        );
         $this->assertIsResource($process);
         fclose($pipes[0]);
         $output = stream_get_contents($pipes[1]);
@@ -604,9 +611,13 @@ class ResponseEmitterTest extends TestCase
 
     public function testBufferedClientPartialResponseIsNotSlicedAgain(): void
     {
-        $response = new ClientResponse([
-            'HTTP/1.1 206 Partial Content', 'Content-Range: bytes 100-199/1000',
-        ], str_repeat('R', 100));
+        $response = new ClientResponse(
+            [
+                'HTTP/1.1 206 Partial Content',
+                'Content-Range: bytes 100-199/1000',
+            ],
+            str_repeat('R', 100),
+        );
         ob_start();
         try {
             $this->emitter->emit($response);
@@ -632,13 +643,14 @@ class ResponseEmitterTest extends TestCase
 
     public function testExplicitRangeStateHandlesUnknownSizeFullBody(): void
     {
-        $stream = new class ('data://text/plain,0123456789') extends Stream {
+        $stream = new class('data://text/plain,0123456789') extends Stream {
             public function getSize(): ?int
             {
                 return null;
             }
         };
-        $response = new Response()->withHeader('Content-Range', 'bytes 2-4/10')->withBody($stream);
+        $response = new Response()->withHeader('Content-Range', 'bytes 2-4/10')
+            ->withBody($stream);
         ob_start();
         try {
             $this->emitter->emit($response, bodyIsRange: false);
@@ -657,7 +669,8 @@ class ResponseEmitterTest extends TestCase
 
                 return 'must not be emitted';
             });
-            $response = new Response()->withStatus($code)->withBody($body)
+            $response = new Response()->withStatus($code)
+                ->withBody($body)
                 ->withHeader('Content-Range', 'bytes 1-4/20');
             ob_start();
             try {

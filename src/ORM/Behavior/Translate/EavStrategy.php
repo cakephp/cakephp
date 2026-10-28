@@ -24,8 +24,9 @@ use Cake\Event\EventInterface;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
-
-use function Cake\Database\Expression\{equals, in, notEquals};
+use function Cake\Database\Expression\equals;
+use function Cake\Database\Expression\in;
+use function Cake\Database\Expression\notEquals;
 
 /**
  * This class provides a way to translate dynamic data by keeping translations
@@ -530,7 +531,8 @@ class EavStrategy implements TranslateStrategyInterface
     {
         $association = $this->table->getAssociation($this->translationTable->getAlias());
 
-        $query = $association->getTarget()->unhydratedFind()
+        $query = $association->getTarget()
+            ->unhydratedFind()
             ->select(['id', 'num' => 0])
             ->where($association->getConditions())
             ->where(current($ruleSet));
