@@ -242,6 +242,30 @@ class DriverTest extends TestCase
     }
 
     /**
+     * Test identifier shortening toggles.
+     */
+    public function testIdentifierShortening(): void
+    {
+        $this->assertFalse($this->driver->isIdentifierShorteningEnabled());
+        $this->assertNull($this->driver->shortener());
+
+        $this->assertSame($this->driver, $this->driver->enableIdentifierShortening());
+        $this->assertTrue($this->driver->isIdentifierShorteningEnabled());
+
+        $this->driver->disableIdentifierShortening();
+        $this->assertFalse($this->driver->isIdentifierShorteningEnabled());
+
+        $driver = new StubDriver(['shortenIdentifiers' => true]);
+        $this->assertTrue($driver->isIdentifierShorteningEnabled());
+        $this->assertNull($driver->shortener(), 'No shortener without an alias length limit');
+
+        $driver = new Postgres(['shortenIdentifiers' => true]);
+        $this->assertSame(63, $driver->shortener()?->getMaxLength());
+        $driver->disableIdentifierShortening();
+        $this->assertNull($driver->shortener());
+    }
+
+    /**
      * Test compileQuery().
      */
     public function testCompileQuery(): void
