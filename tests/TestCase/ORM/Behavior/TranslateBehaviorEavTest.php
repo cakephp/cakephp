@@ -1231,30 +1231,34 @@ class TranslateBehaviorEavTest extends TestCase
         ]);
         $i18n->saveOrFail($other);
 
-        $table = $this->getTableLocator()->get('Articles');
-        $table->addBehavior('Translate', ['fields' => ['title', 'body']]);
-        $article = $table->find('translations')
-            ->where(['Articles.id' => 1])
-            ->firstOrFail();
+        try {
+            $table = $this->getTableLocator()->get('Articles');
+            $table->addBehavior('Translate', ['fields' => ['title', 'body']]);
+            $article = $table->find('translations')
+                ->where(['Articles.id' => 1])
+                ->firstOrFail();
 
-        $translations = $article->get('_translations');
-        $translations['deu']->set('title', 'Another title');
-        $translations['eng']->set('body', 'Another body');
-        $article->set('_translations', $translations);
-        $table->saveOrFail($article);
+            $translations = $article->get('_translations');
+            $translations['deu']->set('title', 'Another title');
+            $translations['eng']->set('body', 'Another body');
+            $article->set('_translations', $translations);
+            $table->saveOrFail($article);
 
-        $this->assertSame(
-            'Comment body eng',
-            $i18n->get($other->id)->get('content'),
-            'Translation of another model must not be modified',
-        );
+            $this->assertSame(
+                'Comment body eng',
+                $i18n->get($other->id)->get('content'),
+                'Translation of another model must not be modified',
+            );
 
-        $article = $table->find('translations')
-            ->where(['Articles.id' => 1])
-            ->firstOrFail();
-        $translations = $article->get('_translations');
-        $this->assertSame('Another title', $translations['deu']->get('title'));
-        $this->assertSame('Another body', $translations['eng']->get('body'));
+            $article = $table->find('translations')
+                ->where(['Articles.id' => 1])
+                ->firstOrFail();
+            $translations = $article->get('_translations');
+            $this->assertSame('Another title', $translations['deu']->get('title'));
+            $this->assertSame('Another body', $translations['eng']->get('body'));
+        } finally {
+            $i18n->deleteOrFail($other);
+        }
     }
 
     /**
