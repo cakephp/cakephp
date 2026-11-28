@@ -1422,14 +1422,9 @@ class FormHelper extends Helper
     {
         assert(is_subclass_of($enumClass, BackedEnum::class));
 
-        $hasLabel = is_a($enumClass, EnumLabelInterface::class, true);
-
         $values = [];
         foreach ($enumClass::cases() as $case) {
-            /**
-             * @phpstan-ignore-next-line
-             */
-            $values[$case->value] = $hasLabel
+            $values[$case->value] = $case instanceof EnumLabelInterface
                 ? $case->label()
                 : Inflector::humanize(Inflector::underscore($case->name));
         }

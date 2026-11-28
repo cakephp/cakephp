@@ -11,6 +11,8 @@ parameters:
 		- ../src/Routing/functions_global.php
 	paths:
 		- TestCase/
+	scanDirectories:
+		- ../contrib/request-profiler/
 	ignoreErrors:
 		-
 			identifier: includeOnce.fileNotFound
