@@ -18,6 +18,7 @@ namespace Cake\Test\TestCase\Collection;
 
 use Cake\Collection\Collection;
 use Cake\TestSuite\TestCase;
+
 use function Cake\Collection\collection;
 
 /**

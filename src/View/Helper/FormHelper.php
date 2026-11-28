@@ -36,6 +36,7 @@ use Cake\View\Widget\WidgetInterface;
 use Cake\View\Widget\WidgetLocator;
 use InvalidArgumentException;
 use Uri\WhatWg\Url;
+
 use function Cake\Core\h;
 use function Cake\I18n\__;
 use function Cake\I18n\__d;

@@ -40,6 +40,7 @@ use InvalidArgumentException;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
 use TestApp\Model\Entity\ArticlesTag;
+
 use function Cake\Collection\collection;
 use function Cake\Database\Expression\greaterThan;
 

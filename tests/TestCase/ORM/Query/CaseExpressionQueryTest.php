@@ -19,6 +19,7 @@ namespace Cake\Test\TestCase\ORM\Query;
 use Cake\Database\Driver\Postgres;
 use Cake\ORM\Query\SelectQuery;
 use Cake\TestSuite\TestCase;
+
 use function Cake\Database\Expression\lessThan;
 
 class CaseExpressionQueryTest extends TestCase

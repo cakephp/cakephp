@@ -27,6 +27,7 @@ use Cake\View\Helper\TreeHelper;
 use Cake\View\View;
 use RuntimeException;
 use TestApp\Model\Enum\Priority;
+
 use function Cake\Core\h;
 
 class TreeHelperTest extends TestCase

@@ -28,6 +28,7 @@ use Cake\Core\StaticConfigTrait;
 use Closure;
 use Psr\SimpleCache\CacheInterface;
 use RuntimeException;
+
 use function Cake\Core\triggerWarning;
 
 /**
