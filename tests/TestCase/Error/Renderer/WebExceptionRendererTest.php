@@ -61,6 +61,7 @@ use TestApp\Error\Renderer\MyCustomExceptionRenderer;
 use TestApp\Error\Renderer\TestAppsExceptionRenderer;
 use TestPlugin\Controller\ErrorController as PluginErrorController;
 use TypeError;
+
 use function Cake\Core\h;
 
 #[AllowMockObjectsWithoutExpectations]

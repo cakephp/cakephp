@@ -20,6 +20,7 @@ use Cake\Log\Log;
 use Cake\TestSuite\ConnectionHelper;
 use PHPUnit\Event\TestSuite\Started;
 use PHPUnit\Event\TestSuite\StartedSubscriber as PHPUnitStarted;
+
 use function Cake\Core\env;
 
 class PHPUnitStartedSubscriber implements PHPUnitStarted

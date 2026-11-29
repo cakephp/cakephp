@@ -19,6 +19,7 @@ namespace Cake\Collection;
 use Countable;
 use Iterator;
 use JsonSerializable;
+
 use const SORT_NUMERIC;
 
 /**

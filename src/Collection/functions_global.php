@@ -17,6 +17,7 @@ declare(strict_types=1);
  */
 
 use Cake\Collection\CollectionInterface;
+
 use function Cake\Collection\collection as cakeCollection;
 
 if (!function_exists('collection')) {

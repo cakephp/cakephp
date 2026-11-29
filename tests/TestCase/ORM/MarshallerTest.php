@@ -30,6 +30,7 @@ use TestApp\Model\Entity\OpenArticleEntity;
 use TestApp\Model\Entity\OpenTag;
 use TestApp\Model\Entity\ProtectedArticle;
 use TestApp\Model\Table\GreedyCommentsTable;
+
 use function Cake\Database\Expression\greaterThanOrEquals;
 
 /**

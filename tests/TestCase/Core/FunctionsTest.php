@@ -23,6 +23,7 @@ use Cake\View\HtmlString;
 use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
 use Stringable;
+
 use function Cake\Core\deprecationWarning;
 use function Cake\Core\env;
 use function Cake\Core\h;

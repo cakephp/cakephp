@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\View;
 
 use JsonSerializable;
+
 use function Cake\Core\h;
 
 /**

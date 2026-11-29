@@ -18,6 +18,7 @@ namespace Cake\Test\TestCase\Error;
 
 use Cake\Error\Debugger;
 use Cake\TestSuite\TestCase;
+
 use function Cake\Core\pj;
 use function Cake\Core\pr;
 use function Cake\Error\debug;

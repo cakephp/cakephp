@@ -19,6 +19,7 @@ namespace Cake\Log\Engine;
 use Cake\Log\Formatter\DefaultFormatter;
 use Cake\Utility\Text;
 use Stringable;
+
 use function Cake\Core\triggerWarning;
 
 /**

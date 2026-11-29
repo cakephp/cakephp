@@ -24,6 +24,7 @@ use Cake\Event\EventInterface;
 use Cake\ORM\Behavior;
 use Cake\ORM\Query\SelectQuery;
 use Cake\Utility\Text;
+
 use function Cake\Database\Expression\equals;
 
 class SluggableBehavior extends Behavior

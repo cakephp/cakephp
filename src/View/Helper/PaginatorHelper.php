@@ -26,6 +26,7 @@ use Cake\View\StringTemplate;
 use Cake\View\StringTemplateTrait;
 use Cake\View\View;
 use InvalidArgumentException;
+
 use function Cake\Core\h;
 use function Cake\I18n\__;
 

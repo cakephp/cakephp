@@ -18,6 +18,7 @@ namespace Cake\Core\Configure;
 
 use Cake\Core\Exception\CakeException;
 use Cake\Core\Plugin;
+
 use function Cake\Core\pluginSplit;
 
 /**

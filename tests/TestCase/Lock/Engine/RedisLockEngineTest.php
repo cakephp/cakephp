@@ -21,6 +21,7 @@ use Cake\Lock\Engine\RedisLockEngine;
 use Cake\TestSuite\TestCase;
 use Redis;
 use RedisException;
+
 use function Cake\Core\env;
 
 /**
