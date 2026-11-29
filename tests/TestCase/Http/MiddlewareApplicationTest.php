@@ -49,7 +49,7 @@ class MiddlewareApplicationTest extends TestCase
             'pass' => [],
         ]);
 
-        $app = new class extends MiddlewareApplication {
+        $app = new class () extends MiddlewareApplication {
             public function bootstrap(): void
             {
             }

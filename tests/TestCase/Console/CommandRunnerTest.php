@@ -85,8 +85,7 @@ class CommandRunnerTest extends TestCase
      */
     public function testEventManagerProxies(): void
     {
-        $app = new class ($this->config) extends BaseApplication
-        {
+        $app = new class ($this->config) extends BaseApplication {
             public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
             {
                 return $middlewareQueue;
@@ -225,7 +224,7 @@ class CommandRunnerTest extends TestCase
      */
     public function testRunPositionalArgumentNotTreatedAsUnknownSubcommand(): void
     {
-        $parent = new class extends Command {
+        $parent = new class () extends Command {
             public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
             {
                 return $parser->addArgument('name', ['help' => 'A name.', 'required' => false]);
@@ -238,7 +237,7 @@ class CommandRunnerTest extends TestCase
                 return static::CODE_SUCCESS;
             }
         };
-        $sibling = new class extends Command {
+        $sibling = new class () extends Command {
             public function execute(): int
             {
                 return static::CODE_SUCCESS;
@@ -323,8 +322,7 @@ class CommandRunnerTest extends TestCase
      */
     public function testRunNoCommandWithCustomHeaderProvider(): void
     {
-        $app = new class ($this->config) extends BaseApplication implements ConsoleHelpHeaderProviderInterface
-        {
+        $app = new class ($this->config) extends BaseApplication implements ConsoleHelpHeaderProviderInterface {
             public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
             {
                 return $middlewareQueue;
@@ -609,7 +607,7 @@ class CommandRunnerTest extends TestCase
      */
     public function testRunInvokesCommandLifecycleHooks(): void
     {
-        $command = new class extends Command {
+        $command = new class () extends Command {
             public function beforeExecute(EventInterface $event, Arguments $args, ConsoleIoInterface $io): void
             {
                 $io->out('beforeExecute run');
@@ -719,7 +717,7 @@ class CommandRunnerTest extends TestCase
     public function testRunRegistersPluginEventsForCommands(): void
     {
         $output = new StubConsoleOutput();
-        $plugin = new class extends BasePlugin {
+        $plugin = new class () extends BasePlugin {
             public bool $commandEventFired = false;
 
             public function events(EventManagerInterface $eventManager): EventManagerInterface
@@ -731,7 +729,7 @@ class CommandRunnerTest extends TestCase
                 return $eventManager;
             }
         };
-        $command = new class extends Command {
+        $command = new class () extends Command {
             public function execute(): int
             {
                 $this->getEventManager()->dispatch(new Event('Test.commandEvent'));

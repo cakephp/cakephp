@@ -64,7 +64,8 @@
         "http-interop/http-factory-tests": "^2.0",
         "mockery/mockery": "^1.6.12",
         "paragonie/csp-builder": "^3.0.2",
-        "phpunit/phpunit": "^13.0"
+        "phpunit/phpunit": "^13.0",
+        "shipfastlabs/pun": "^0.4.6"
     },
     "suggest": {
         "ext-curl": "To enable more efficient network calls in Http\\Client.",

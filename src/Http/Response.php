@@ -277,10 +277,10 @@ class Response implements ResponseInterface, Stringable
 
         $charset = false;
         if (
-            $this->charset &&
-            (
-                str_starts_with($type, 'text/') ||
-                in_array($type, $allowed, true)
+            $this->charset
+            && (
+                str_starts_with($type, 'text/')
+                || in_array($type, $allowed, true)
             )
         ) {
             $charset = true;
@@ -879,10 +879,10 @@ class Response implements ResponseInterface, Stringable
      */
     public function compress(): bool
     {
-        return ini_get('zlib.output_compression') !== '1' &&
-            extension_loaded('zlib') &&
-            str_contains((string)env('HTTP_ACCEPT_ENCODING'), 'gzip') &&
-            ob_start('ob_gzhandler');
+        return ini_get('zlib.output_compression') !== '1'
+            && extension_loaded('zlib')
+            && str_contains((string)env('HTTP_ACCEPT_ENCODING'), 'gzip')
+            && ob_start('ob_gzhandler');
     }
 
     /**
@@ -981,8 +981,8 @@ class Response implements ResponseInterface, Stringable
                 static fn(string $etag): string => (string)preg_replace('#^W/#', '', $etag),
                 $etags,
             );
-            $etagMatches = in_array('*', $etags, true) ||
-                in_array(preg_replace('#^W/#', '', $responseTag), $opaqueTags, true);
+            $etagMatches = in_array('*', $etags, true)
+                || in_array(preg_replace('#^W/#', '', $responseTag), $opaqueTags, true);
         }
 
         $modifiedSince = $request->getHeaderLine('If-Modified-Since');

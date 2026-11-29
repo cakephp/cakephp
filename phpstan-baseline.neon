@@ -241,12 +241,6 @@ parameters:
 			path: src/View/Form/ContextFactory.php
 
 		-
-			message: '#^Constructor of class Cake\\View\\Form\\NullContext has an unused parameter \$context\.$#'
-			identifier: constructor.unusedParameter
-			count: 1
-			path: src/View/Form/NullContext.php
-
-		-
 			message: '#^Cannot access constant class on Closure\|PDO\|resource\.$#'
 			identifier: classConstant.nonObject
 			count: 1

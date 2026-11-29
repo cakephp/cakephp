@@ -294,7 +294,7 @@ class AttributeEventListenerConnectorTest extends TestCase
             'cache' => false,
         ]);
 
-        $manager = new class extends EventManager {
+        $manager = new class () extends EventManager {
             public static int $defaultPriority = 42;
         };
 

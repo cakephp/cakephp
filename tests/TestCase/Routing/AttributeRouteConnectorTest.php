@@ -1245,7 +1245,7 @@ class AttributeRouteConnectorTest extends TestCase
         $queue = new MiddlewareQueue($resolved);
         $runner = new Runner();
         $request = new ServerRequest(['url' => '/']);
-        $fallback = new class implements RequestHandlerInterface {
+        $fallback = new class () implements RequestHandlerInterface {
             public function handle(ServerRequestInterface $request): ResponseInterface
             {
                 return new Response();

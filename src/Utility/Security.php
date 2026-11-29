@@ -182,8 +182,8 @@ class Security
             return static::$instance = new OpenSsl();
         }
         throw new InvalidArgumentException(
-            'No compatible crypto engine available. ' .
-            'Load the openssl extension.',
+            'No compatible crypto engine available. '
+            . 'Load the openssl extension.',
         );
     }
 
