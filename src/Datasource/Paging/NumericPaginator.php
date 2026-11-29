@@ -90,17 +90,26 @@ class NumericPaginator implements PaginatorInterface
      *   keys are counted, further keys are ignored. A sort key mapped to multiple
      *   fields in `sortableFields` counts as one key. Defaults to
      *   `NumericPaginator::MAX_SORT_KEYS`.
-     * - `stableSort` - Append a tiebreaker to the order so that rows with equal
-     *   sort values are returned in a deterministic order across pages. Set to
-     *   `true` to use the repository's primary key, or pass a field name or list
-     *   of field names to use instead. Defaults to `false`.
+     * - `stableSort` - Append tiebreaker fields to the order so that rows with
+     *   equal sort values are returned in a deterministic order across pages.
+     *   Accepts a field name, a list of field names, or a map of field names to
+     *   directions. Fields without a direction are sorted ascending. `true` uses
+     *   the repository's primary key. Fields already part of the order are
+     *   skipped. Defaults to `false`.
+     *
+     *   ```
+     *   'stableSort' => true,
+     *   'stableSort' => 'uuid',
+     *   'stableSort' => ['created' => 'desc', 'id' => 'asc'],
+     *   ```
      *
      *   Appending the tiebreaker changes the generated `ORDER BY`. An index that
      *   only covers the sort field can no longer be used to avoid sorting, you
-     *   need a composite index on the sort field and the tiebreaker. Finders that
-     *   use `GROUP BY` or aggregates can fail under `ONLY_FULL_GROUP_BY` when the
-     *   tiebreaker is not part of the grouping, configure the fields explicitly in
-     *   that case.
+     *   need a composite index on the sort field and the tiebreaker. Choose
+     *   tiebreaker fields and directions that match an existing index. Finders
+     *   that use `GROUP BY` or aggregates can fail under `ONLY_FULL_GROUP_BY` when
+     *   the tiebreaker is not part of the grouping, configure the fields
+     *   explicitly in that case.
      *
      * @var array<string, mixed>
      */
@@ -787,15 +796,27 @@ class NumericPaginator implements PaginatorInterface
         }
 
         $modelAlias = $object->getAlias();
-        foreach ($fields as $field) {
-            if (!is_string($field)) {
+        foreach ($fields as $key => $value) {
+            if (is_string($key)) {
+                $field = $key;
+                $direction = is_string($value) ? strtolower($value) : null;
+                if (!in_array($direction, [SortField::ASC, SortField::DESC], true)) {
+                    throw new CakeException(sprintf(
+                        'Invalid `stableSort` direction for `%s`. Use `asc` or `desc`.',
+                        $field,
+                    ));
+                }
+            } elseif (is_string($value)) {
+                $field = $value;
+                $direction = SortField::ASC;
+            } else {
                 continue;
             }
             $qualified = str_contains($field, '.') ? $field : $modelAlias . '.' . $field;
             if ($this->hasOrderField($options['order'], $qualified, $modelAlias)) {
                 continue;
             }
-            $options['order'][$qualified] = SortField::ASC;
+            $options['order'][$qualified] = $direction;
         }
 
         return $options;

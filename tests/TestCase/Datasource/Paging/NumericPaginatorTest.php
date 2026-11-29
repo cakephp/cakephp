@@ -820,6 +820,21 @@ class NumericPaginatorTest extends TestCase
             'PaginatorPosts.id' => 'asc',
         ], $result->pagingParam('completeSort'));
 
+        // Tiebreaker fields with directions, e.g. to match an index.
+        $result = $this->Paginator->paginate($table, ['sort' => 'author_id'], ['stableSort' => ['title' => 'DESC', 'id']]);
+        $this->assertSame([
+            'PaginatorPosts.author_id' => 'asc',
+            'PaginatorPosts.title' => 'desc',
+            'PaginatorPosts.id' => 'asc',
+        ], $result->pagingParam('completeSort'));
+
+        // A single field name.
+        $result = $this->Paginator->paginate($table, ['sort' => 'author_id'], ['stableSort' => 'title']);
+        $this->assertSame([
+            'PaginatorPosts.author_id' => 'asc',
+            'PaginatorPosts.title' => 'asc',
+        ], $result->pagingParam('completeSort'));
+
         // Works together with sortableFields and default orders.
         $settings = [
             'stableSort' => true,
@@ -831,5 +846,14 @@ class NumericPaginatorTest extends TestCase
             'PaginatorPosts.title' => 'desc',
             'PaginatorPosts.id' => 'asc',
         ], $result->pagingParam('completeSort'));
+    }
+
+    public function testStableSortInvalidDirection(): void
+    {
+        $table = $this->getTableLocator()->get('PaginatorPosts');
+
+        $this->expectException(CakeException::class);
+        $this->expectExceptionMessage('Invalid `stableSort` direction for `id`. Use `asc` or `desc`.');
+        $this->Paginator->paginate($table, [], ['stableSort' => ['id' => 'up']]);
     }
 }
