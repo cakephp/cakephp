@@ -16,6 +16,8 @@ declare(strict_types=1);
  */
 namespace Cake\Http\RateLimit;
 
+use Cake\Http\RateLimit\Lock\LockFactory;
+use Cake\Http\RateLimit\Lock\LockInterface;
 use Psr\SimpleCache\CacheInterface;
 
 /**
@@ -23,14 +25,19 @@ use Psr\SimpleCache\CacheInterface;
  */
 class TokenBucketRateLimiter implements RateLimiterInterface
 {
-    use CacheLockTrait;
-
     /**
      * Cache instance
      *
      * @var \Psr\SimpleCache\CacheInterface
      */
     protected CacheInterface $cache;
+
+    /**
+     * Serializes state updates per key. Created on first use.
+     *
+     * @var \Cake\Http\RateLimit\Lock\LockInterface|null
+     */
+    protected ?LockInterface $lock = null;
 
     /**
      * Constructor
@@ -47,7 +54,9 @@ class TokenBucketRateLimiter implements RateLimiterInterface
      */
     public function attempt(string $identifier, int $limit, int $window, int $cost = 1): array
     {
-        return $this->withLock($identifier, fn(): array => $this->attemptLocked($identifier, $limit, $window, $cost))
+        $attempt = fn(): array => $this->attemptLocked($identifier, $limit, $window, $cost);
+
+        return $this->lock()->withLock($identifier, $attempt)
             ?? ['allowed' => false, 'limit' => $limit, 'remaining' => 0, 'reset' => time() + $window];
     }
 
@@ -105,5 +114,15 @@ class TokenBucketRateLimiter implements RateLimiterInterface
     public function reset(string $identifier): void
     {
         $this->cache->delete($identifier);
+    }
+
+    /**
+     * Get the lock that matches the cache.
+     *
+     * @return \Cake\Http\RateLimit\Lock\LockInterface
+     */
+    protected function lock(): LockInterface
+    {
+        return $this->lock ??= LockFactory::create($this->cache);
     }
 }

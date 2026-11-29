@@ -20,6 +20,8 @@ use Cake\Cache\Cache;
 use Cake\Cache\Engine\ArrayEngine;
 use Cake\Cache\Engine\FileEngine;
 use Cake\Http\RateLimit\FixedWindowRateLimiter;
+use Cake\Http\RateLimit\Lock\CacheLock;
+use Cake\Http\RateLimit\Lock\FileLock;
 use Cake\Http\RateLimit\RateLimiterInterface;
 use Cake\Http\RateLimit\SlidingWindowRateLimiter;
 use Cake\Http\RateLimit\TokenBucketRateLimiter;
@@ -81,8 +83,12 @@ class RateLimiterLockTest extends TestCase
      */
     protected function limiter(string $class, string $pool = 'rate_limiter_lock_test'): RateLimiterInterface
     {
-        $limiter = new $class(Cache::pool($pool));
-        (new ReflectionProperty($limiter, 'lockTimeout'))->setValue($limiter, 0.02);
+        $cache = Cache::pool($pool);
+        $limiter = new $class($cache);
+        $lock = $cache instanceof FileEngine
+            ? new FileLock($cache->getConfig('path'), 0.02)
+            : new CacheLock($cache, 0.02);
+        (new ReflectionProperty($limiter, 'lock'))->setValue($limiter, $lock);
 
         return $limiter;
     }
