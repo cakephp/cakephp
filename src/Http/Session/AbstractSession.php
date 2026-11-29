@@ -24,7 +24,10 @@ use SessionUpdateTimestampHandlerInterface;
 /**
  * Abstract session save handler.
  */
-abstract class AbstractSession implements SessionHandlerInterface, SessionUpdateTimestampHandlerInterface, SessionIdInterface
+abstract class AbstractSession implements
+    SessionHandlerInterface,
+    SessionUpdateTimestampHandlerInterface,
+    SessionIdInterface
 {
     /**
      * Method called on open of a database session.
