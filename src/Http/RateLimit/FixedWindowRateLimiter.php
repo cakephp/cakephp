@@ -23,6 +23,8 @@ use Psr\SimpleCache\CacheInterface;
  */
 class FixedWindowRateLimiter implements RateLimiterInterface
 {
+    use CacheLockTrait;
+
     /**
      * Cache instance
      *
@@ -48,22 +50,24 @@ class FixedWindowRateLimiter implements RateLimiterInterface
         $now = time();
         $windowStart = (int)($now / $window) * $window;
         $key = $identifier . '_' . $windowStart;
+        $reset = $windowStart + $window;
 
-        $count = (int)$this->cache->get($key, 0);
-        $allowed = $count + $cost <= $limit;
+        return $this->withLock($key, function () use ($key, $limit, $cost, $reset, $now): array {
+            $count = (int)$this->cache->get($key, 0);
+            $allowed = $count + $cost <= $limit;
 
-        if ($allowed) {
-            $count += $cost;
-            $ttl = $windowStart + $window - $now;
-            $this->cache->set($key, $count, $ttl);
-        }
+            if ($allowed) {
+                $count += $cost;
+                $this->cache->set($key, $count, $reset - $now);
+            }
 
-        return [
-            'allowed' => $allowed,
-            'limit' => $limit,
-            'remaining' => max(0, $limit - $count),
-            'reset' => $windowStart + $window,
-        ];
+            return [
+                'allowed' => $allowed,
+                'limit' => $limit,
+                'remaining' => max(0, $limit - $count),
+                'reset' => $reset,
+            ];
+        }) ?? ['allowed' => false, 'limit' => $limit, 'remaining' => 0, 'reset' => $reset];
     }
 
     /**

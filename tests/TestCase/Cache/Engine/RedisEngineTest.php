@@ -1118,4 +1118,16 @@ class RedisEngineTest extends TestCase
         $result = Cache::add('test_add_key', 'test data 2', 'redis');
         $this->assertFalse($result);
     }
+
+    /**
+     * Test add() with a 0 duration stores the key without expiry.
+     */
+    public function testAddZeroDuration(): void
+    {
+        $this->_configCache(['duration' => 0]);
+
+        $this->assertTrue(Cache::add('test_add_zero', 'test data', 'redis'));
+        $this->assertSame('test data', Cache::read('test_add_zero', 'redis'));
+        $this->assertFalse(Cache::add('test_add_zero', 'test data 2', 'redis'));
+    }
 }
