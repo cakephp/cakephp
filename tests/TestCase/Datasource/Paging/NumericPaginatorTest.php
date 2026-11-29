@@ -723,7 +723,7 @@ class NumericPaginatorTest extends TestCase
         $table = $this->getTableLocator()->get('PaginatorPosts');
         $settings = ['order' => ['id' => 'desc']];
 
-        $result = $this->Paginator->paginate($table, ['sort' => 'nope,-'], $settings);
+        $result = $this->Paginator->paginate($table, ['sort' => 'nope,-,1-2-,3'], $settings);
         $this->assertSame('id', $result->pagingParam('sort'));
         $this->assertNull($result->pagingParam('sorts'));
         $this->assertSame(['PaginatorPosts.id' => 'desc'], $result->pagingParam('completeSort'));

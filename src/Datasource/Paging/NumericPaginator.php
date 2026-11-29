@@ -32,6 +32,13 @@ class NumericPaginator implements PaginatorInterface
     use InstanceConfigTrait;
 
     /**
+     * Default for the `maxSortKeys` option.
+     *
+     * @var int
+     */
+    public const MAX_SORT_KEYS = 3;
+
+    /**
      * Default pagination settings.
      *
      * When calling paginate() these settings will be merged with the configuration
@@ -81,7 +88,8 @@ class NumericPaginator implements PaginatorInterface
      * - `maxSortKeys` - The maximum number of sort keys a request can sort by
      *   using a comma separated list (`?sort=-created,title`). Only valid, unique
      *   keys are counted, further keys are ignored. A sort key mapped to multiple
-     *   fields in `sortableFields` counts as one key. Defaults to 3.
+     *   fields in `sortableFields` counts as one key. Defaults to
+     *   `NumericPaginator::MAX_SORT_KEYS`.
      *
      * @var array<string, mixed>
      */
@@ -93,11 +101,26 @@ class NumericPaginator implements PaginatorInterface
         'sortableFields' => null,
         'finder' => 'all',
         'scope' => null,
-        'maxSortKeys' => 3,
+        'maxSortKeys' => self::MAX_SORT_KEYS,
     ];
 
     /**
      * Calculated paging params.
+     *
+     * The sort related params are:
+     *
+     * - `sort` - The requested sort key. For a comma separated sort, the first key.
+     * - `sortDefault` - The sort key of the default order.
+     * - `direction` - The requested direction of `sort`.
+     * - `directionDefault` - The direction of the default order.
+     * - `completeSort` - The order applied to the query, as `field => direction`.
+     * - `sorts` - The requested sort keys mapped to the direction that was
+     *   actually applied, e.g. `['created' => 'desc', 'title' => 'asc']`. For
+     *   sort keys with a default or locked direction this can differ from the
+     *   requested direction. `null` when the default order is used.
+     * - `sortQuery` - The canonical comma separated sort string of a multi-key
+     *   sort, e.g. `-created,title`. Used by `PaginatorHelper` to keep the sort
+     *   in generated links. `null` unless the sort was a comma separated list.
      *
      * @var array
      */
@@ -885,7 +908,7 @@ class NumericPaginator implements PaginatorInterface
         array $entries,
         array $options,
     ): array {
-        $maxSortKeys = max((int)($options['maxSortKeys'] ?? 3), 1);
+        $maxSortKeys = max((int)($options['maxSortKeys'] ?? static::MAX_SORT_KEYS), 1);
         $modelAlias = $object->getAlias();
 
         $order = [];
