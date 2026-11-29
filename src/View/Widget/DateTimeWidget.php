@@ -20,7 +20,6 @@ use Cake\Chronos\ChronosDate;
 use Cake\Chronos\ChronosTime;
 use Cake\Database\Schema\TableSchemaInterface;
 use Cake\View\Form\ContextInterface;
-use Cake\View\StringTemplate;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -36,13 +35,6 @@ use InvalidArgumentException;
  */
 class DateTimeWidget extends BasicWidget
 {
-    /**
-     * Template instance.
-     *
-     * @var \Cake\View\StringTemplate
-     */
-    protected StringTemplate $templates;
-
     /**
      * Data defaults.
      *
