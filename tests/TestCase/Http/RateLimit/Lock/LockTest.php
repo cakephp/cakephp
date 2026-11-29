@@ -82,6 +82,8 @@ class LockTest extends TestCase
      */
     public function testFileLockRetriesWhenFileWasUnlinked(): void
     {
+        $this->skipIf(DS === '\\', 'Windows does not unlink files that are still open.');
+
         $path = $this->path . 'rate_limit_lock_' . substr(hash('xxh3', 'key'), 0, 2);
         $stale = fopen($path, 'c');
         unlink($path);
