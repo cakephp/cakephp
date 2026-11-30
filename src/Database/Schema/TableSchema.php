@@ -829,13 +829,13 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
         if (count($attrs['references']) < 2) {
             throw new DatabaseException('References must contain a table and column.');
         }
-        if (!in_array($attrs['update'], static::$_validForeignKeyActions)) {
+        if (!in_array($attrs['update'], static::$_validForeignKeyActions, true)) {
             throw new DatabaseException(sprintf(
                 'Update action is invalid. Must be one of %s',
                 implode(',', static::$_validForeignKeyActions),
             ));
         }
-        if (!in_array($attrs['delete'], static::$_validForeignKeyActions)) {
+        if (!in_array($attrs['delete'], static::$_validForeignKeyActions, true)) {
             throw new DatabaseException(sprintf(
                 'Delete action is invalid. Must be one of %s',
                 implode(',', static::$_validForeignKeyActions),

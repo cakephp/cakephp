@@ -210,7 +210,7 @@ class Digest
             $ha2 = hash($this->hashType, $a2);
             $response = hash($this->hashType, $ha1 . ':' . $credentials['nonce'] . ':' . $ha2);
         } else {
-            if (!in_array($credentials['qop'], [self::QOP_AUTH, self::QOP_AUTH_INT])) {
+            if (!in_array($credentials['qop'], [self::QOP_AUTH, self::QOP_AUTH_INT], true)) {
                 throw new InvalidArgumentException('Invalid QOP parameter. Valid types are: ' .
                     implode(',', [self::QOP_AUTH, self::QOP_AUTH_INT]));
             }
