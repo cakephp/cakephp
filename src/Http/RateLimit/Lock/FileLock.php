@@ -36,11 +36,11 @@ class FileLock implements LockInterface
     protected const RETRY_MAX_MICROSECONDS = 2000;
 
     /**
-     * @param string $path The cache directory, with trailing separator.
+     * @param string $directory The cache directory, with trailing separator.
      * @param float $waitTimeout Seconds to wait for the lock before giving up.
      */
     public function __construct(
-        protected string $path,
+        protected string $directory,
         protected float $waitTimeout = 1.0,
     ) {
     }
@@ -50,7 +50,7 @@ class FileLock implements LockInterface
      */
     public function withLock(string $key, Closure $callback): mixed
     {
-        $path = $this->path . 'rate_limit_lock_' . substr(hash('xxh3', $key), 0, 2);
+        $path = $this->directory . 'rate_limit_lock_' . substr(hash('xxh3', $key), 0, 2);
         $deadline = microtime(true) + $this->waitTimeout;
 
         while (true) {
