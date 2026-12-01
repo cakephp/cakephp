@@ -2123,12 +2123,6 @@ count = 9
 
 [[issues]]
 file = "src/Container/Definition/Definition.php"
-code = "lint/functions/require-strict-function-call"
-message = "Call to function in_array() requires parameter #3 to be set."
-count = 1
-
-[[issues]]
-file = "src/Container/Definition/Definition.php"
 code = "lint/phpdoc/no-mixed-overruled-by-native"
 message = "Remove the `mixed` tag that the native type overrules."
 count = 1
@@ -2156,12 +2150,6 @@ file = "src/Container/Definition/Definition.php"
 code = "lint/phpdoc/no-useless-var"
 message = "Remove the `@var` tag, which says what the native type says."
 count = 8
-
-[[issues]]
-file = "src/Container/Definition/Definition.php"
-code = "lint/types/require-strict-param"
-message = "the rule's fix changes this file"
-count = 1
 
 [[issues]]
 file = "src/Container/Definition/DefinitionAggregate.php"
@@ -3790,18 +3778,6 @@ message = "Remove the `@var` tag, which says what the native type says."
 count = 1
 
 [[issues]]
-file = "src/Database/Retry/ErrorCodeWaitStrategy.php"
-code = "lint/functions/require-strict-function-call"
-message = "Call to function in_array() requires parameter #3 to be set."
-count = 1
-
-[[issues]]
-file = "src/Database/Retry/ErrorCodeWaitStrategy.php"
-code = "lint/types/require-strict-param"
-message = "the rule's fix changes this file"
-count = 1
-
-[[issues]]
 file = "src/Database/Retry/ReconnectStrategy.php"
 code = "lint/control-flow/no-empty-catch"
 message = "Do not use empty `catch` blocks."
@@ -3911,24 +3887,6 @@ count = 6
 
 [[issues]]
 file = "src/Database/Schema/MysqlSchemaDialect.php"
-code = "lint/functions/require-strict-array-search"
-message = "Pass `true` to `array_search()` for a strict comparison."
-count = 2
-
-[[issues]]
-file = "src/Database/Schema/MysqlSchemaDialect.php"
-code = "lint/functions/require-strict-function-call"
-message = "Call to function array_search() requires parameter #3 to be set."
-count = 2
-
-[[issues]]
-file = "src/Database/Schema/MysqlSchemaDialect.php"
-code = "lint/functions/require-strict-function-call"
-message = "Call to function in_array() requires parameter #3 to be set."
-count = 5
-
-[[issues]]
-file = "src/Database/Schema/MysqlSchemaDialect.php"
 code = "lint/phpdoc/no-superfluous-tags"
 message = "the rule's fix changes this file"
 count = 1
@@ -3938,12 +3896,6 @@ file = "src/Database/Schema/MysqlSchemaDialect.php"
 code = "lint/phpdoc/no-useless-return"
 message = "Remove the `@return` tag, which says what the native type says."
 count = 2
-
-[[issues]]
-file = "src/Database/Schema/MysqlSchemaDialect.php"
-code = "lint/types/require-strict-param"
-message = "the rule's fix changes this file"
-count = 1
 
 [[issues]]
 file = "src/Database/Schema/PostgresSchemaDialect.php"
@@ -3959,12 +3911,6 @@ count = 1
 
 [[issues]]
 file = "src/Database/Schema/PostgresSchemaDialect.php"
-code = "lint/functions/require-strict-function-call"
-message = "Call to function in_array() requires parameter #3 to be set."
-count = 4
-
-[[issues]]
-file = "src/Database/Schema/PostgresSchemaDialect.php"
 code = "lint/phpdoc/no-superfluous-tags"
 message = "the rule's fix changes this file"
 count = 1
@@ -3976,22 +3922,10 @@ message = "Remove the `@return` tag, which says what the native type says."
 count = 5
 
 [[issues]]
-file = "src/Database/Schema/PostgresSchemaDialect.php"
-code = "lint/types/require-strict-param"
-message = "the rule's fix changes this file"
-count = 1
-
-[[issues]]
 file = "src/Database/Schema/SchemaDialect.php"
 code = "lint/control-flow/no-assign-in-condition"
 message = "Avoid assignments in conditions."
 count = 2
-
-[[issues]]
-file = "src/Database/Schema/SchemaDialect.php"
-code = "lint/functions/require-strict-function-call"
-message = "Call to function in_array() requires parameter #3 to be set."
-count = 1
 
 [[issues]]
 file = "src/Database/Schema/SchemaDialect.php"
@@ -4009,12 +3943,6 @@ count = 12
 file = "src/Database/Schema/SchemaDialect.php"
 code = "lint/phpdoc/no-useless-var"
 message = "Remove the `@var` tag, which says what the native type says."
-count = 1
-
-[[issues]]
-file = "src/Database/Schema/SchemaDialect.php"
-code = "lint/types/require-strict-param"
-message = "the rule's fix changes this file"
 count = 1
 
 [[issues]]
@@ -4079,12 +4007,6 @@ count = 1
 
 [[issues]]
 file = "src/Database/Schema/SqlserverSchemaDialect.php"
-code = "lint/functions/require-strict-function-call"
-message = "Call to function in_array() requires parameter #3 to be set."
-count = 1
-
-[[issues]]
-file = "src/Database/Schema/SqlserverSchemaDialect.php"
 code = "lint/phpdoc/no-superfluous-tags"
 message = "the rule's fix changes this file"
 count = 1
@@ -4102,22 +4024,10 @@ message = "Remove the `@var` tag, which says what the native type says."
 count = 1
 
 [[issues]]
-file = "src/Database/Schema/SqlserverSchemaDialect.php"
-code = "lint/types/require-strict-param"
-message = "the rule's fix changes this file"
-count = 1
-
-[[issues]]
 file = "src/Database/Schema/TableSchema.php"
 code = "lint/dead-code/no-useless-cast"
 message = "This cast does not change the value's type; remove it."
 count = 1
-
-[[issues]]
-file = "src/Database/Schema/TableSchema.php"
-code = "lint/functions/require-strict-function-call"
-message = "Call to function in_array() requires parameter #3 to be set."
-count = 2
 
 [[issues]]
 file = "src/Database/Schema/TableSchema.php"
@@ -4136,12 +4046,6 @@ file = "src/Database/Schema/TableSchema.php"
 code = "lint/phpdoc/no-useless-var"
 message = "Remove the `@var` tag, which says what the native type says."
 count = 15
-
-[[issues]]
-file = "src/Database/Schema/TableSchema.php"
-code = "lint/types/require-strict-param"
-message = "the rule's fix changes this file"
-count = 1
 
 [[issues]]
 file = "src/Database/Schema/TableSchemaInterface.php"
@@ -4949,6 +4853,12 @@ count = 2
 
 [[issues]]
 file = "src/Datasource/Paging/NumericPaginator.php"
+code = "lint/dead-code/no-useless-cast"
+message = "This cast does not change the value's type; remove it."
+count = 2
+
+[[issues]]
+file = "src/Datasource/Paging/NumericPaginator.php"
 code = "lint/dead-code/no-useless-phpdoc-type"
 message = "Remove the `@return` union, which takes in the whole native return type."
 count = 1
@@ -4969,7 +4879,7 @@ count = 1
 file = "src/Datasource/Paging/NumericPaginator.php"
 code = "lint/phpdoc/no-useless-return"
 message = "Remove the `@return` tag, which says what the native type says."
-count = 7
+count = 8
 
 [[issues]]
 file = "src/Datasource/Paging/NumericPaginator.php"
@@ -5351,12 +5261,6 @@ count = 1
 
 [[issues]]
 file = "src/Error/Debugger.php"
-code = "lint/functions/require-strict-function-call"
-message = "Call to function in_array() requires parameter #3 to be set."
-count = 1
-
-[[issues]]
-file = "src/Error/Debugger.php"
 code = "lint/phpdoc/no-superfluous-tags"
 message = "the rule's fix changes this file"
 count = 1
@@ -5366,12 +5270,6 @@ file = "src/Error/Debugger.php"
 code = "lint/phpdoc/no-useless-return"
 message = "Remove the `@return` tag, which says what the native type says."
 count = 10
-
-[[issues]]
-file = "src/Error/Debugger.php"
-code = "lint/types/require-strict-param"
-message = "the rule's fix changes this file"
-count = 1
 
 [[issues]]
 file = "src/Error/ErrorLogger.php"
@@ -5969,12 +5867,6 @@ count = 1
 
 [[issues]]
 file = "src/Http/Client/Auth/Digest.php"
-code = "lint/functions/require-strict-function-call"
-message = "Call to function in_array() requires parameter #3 to be set."
-count = 1
-
-[[issues]]
-file = "src/Http/Client/Auth/Digest.php"
 code = "lint/phpdoc/no-superfluous-tags"
 message = "the rule's fix changes this file"
 count = 1
@@ -5990,12 +5882,6 @@ file = "src/Http/Client/Auth/Digest.php"
 code = "lint/phpdoc/no-useless-var"
 message = "Remove the `@var` tag, which says what the native type says."
 count = 3
-
-[[issues]]
-file = "src/Http/Client/Auth/Digest.php"
-code = "lint/types/require-strict-param"
-message = "the rule's fix changes this file"
-count = 1
 
 [[issues]]
 file = "src/Http/Client/Auth/Oauth.php"
@@ -6683,12 +6569,6 @@ count = 5
 
 [[issues]]
 file = "src/Http/ServerRequest.php"
-code = "lint/functions/require-strict-function-call"
-message = "Call to function in_array() requires parameter #3 to be set."
-count = 1
-
-[[issues]]
-file = "src/Http/ServerRequest.php"
 code = "lint/phpdoc/no-mixed-overruled-by-native"
 message = "Remove the `mixed` tag that the native type overrules."
 count = 1
@@ -6710,12 +6590,6 @@ file = "src/Http/ServerRequest.php"
 code = "lint/phpdoc/no-useless-var"
 message = "Remove the `@var` tag, which says what the native type says."
 count = 13
-
-[[issues]]
-file = "src/Http/ServerRequest.php"
-code = "lint/types/require-strict-param"
-message = "the rule's fix changes this file"
-count = 1
 
 [[issues]]
 file = "src/Http/ServerRequestFactory.php"
@@ -7517,12 +7391,6 @@ count = 1
 
 [[issues]]
 file = "src/Mailer/Transport/SmtpTransport.php"
-code = "lint/functions/require-strict-function-call"
-message = "Call to function in_array() requires parameter #3 to be set."
-count = 1
-
-[[issues]]
-file = "src/Mailer/Transport/SmtpTransport.php"
 code = "lint/phpdoc/no-superfluous-tags"
 message = "the rule's fix changes this file"
 count = 1
@@ -7543,12 +7411,6 @@ count = 3
 file = "src/Mailer/Transport/SmtpTransport.php"
 code = "lint/security/no-literal-password"
 message = "Literal passwords or sensitive data should not be stored in code."
-count = 1
-
-[[issues]]
-file = "src/Mailer/Transport/SmtpTransport.php"
-code = "lint/types/require-strict-param"
-message = "the rule's fix changes this file"
 count = 1
 
 [[issues]]
@@ -9359,12 +9221,6 @@ count = 15
 
 [[issues]]
 file = "src/TestSuite/LogTestTrait.php"
-code = "lint/functions/require-strict-function-call"
-message = "Call to function in_array() requires parameter #3 to be set."
-count = 1
-
-[[issues]]
-file = "src/TestSuite/LogTestTrait.php"
 code = "lint/phpdoc/no-superfluous-tags"
 message = "the rule's fix changes this file"
 count = 1
@@ -9374,12 +9230,6 @@ file = "src/TestSuite/LogTestTrait.php"
 code = "lint/phpdoc/no-useless-return"
 message = "Remove the `@return` tag, which says what the native type says."
 count = 7
-
-[[issues]]
-file = "src/TestSuite/LogTestTrait.php"
-code = "lint/types/require-strict-param"
-message = "the rule's fix changes this file"
-count = 1
 
 [[issues]]
 file = "src/TestSuite/MiddlewareDispatcher.php"
@@ -9575,12 +9425,6 @@ count = 1
 
 [[issues]]
 file = "src/Utility/Hash.php"
-code = "lint/functions/require-strict-function-call"
-message = "Call to function in_array() requires parameter #3 to be set."
-count = 1
-
-[[issues]]
-file = "src/Utility/Hash.php"
 code = "lint/operators/no-loose-equality"
 message = 'Loose comparison via "!=" is not allowed.'
 count = 2
@@ -9618,12 +9462,6 @@ count = 2
 [[issues]]
 file = "src/Utility/Hash.php"
 code = "lint/types/no-loose-comparison"
-message = "the rule's fix changes this file"
-count = 1
-
-[[issues]]
-file = "src/Utility/Hash.php"
-code = "lint/types/require-strict-param"
 message = "the rule's fix changes this file"
 count = 1
 
@@ -9739,7 +9577,7 @@ count = 1
 file = "src/Validation/Validation.php"
 code = "lint/dead-code/no-useless-cast"
 message = "This cast does not change the value's type; remove it."
-count = 2
+count = 1
 
 [[issues]]
 file = "src/Validation/Validation.php"
@@ -9793,18 +9631,6 @@ count = 12
 file = "src/Validation/Validation.php"
 code = "lint/types/no-loose-comparison"
 message = "the rule's fix changes this file"
-count = 1
-
-[[issues]]
-file = "src/Validation/Validation.php"
-code = "lint/types/prefer-identical-same-type"
-message = "Use `!==`: both sides have the same type."
-count = 1
-
-[[issues]]
-file = "src/Validation/Validation.php"
-code = "lint/types/prefer-identical-same-type"
-message = "Use `===`: both sides have the same type."
 count = 1
 
 [[issues]]

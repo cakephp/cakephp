@@ -65,7 +65,7 @@
         "mockery/mockery": "^1.6.12",
         "paragonie/csp-builder": "^3.0.2",
         "phpunit/phpunit": "^13.0",
-        "shipfastlabs/pun": "^0.4.6"
+        "shipfastlabs/pun": "^0.4.7"
     },
     "suggest": {
         "ext-curl": "To enable more efficient network calls in Http\\Client.",

@@ -989,8 +989,8 @@ class RouteBuilder
     {
         if (!Configure::read('debug')) {
             triggerWarning(
-                'Using fallbacks() routes in non-development mode is dangerous certain configurations.' .
-                'It is recommended that you only use fallbacks() for prototyping and local development.',
+                'Using fallbacks() routes in non-development mode is dangerous certain configurations.'
+                . 'It is recommended that you only use fallbacks() for prototyping and local development.',
             );
         }
         $routeClass = $routeClass ?: $this->routeClass;
