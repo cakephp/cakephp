@@ -21,6 +21,7 @@ use Cake\Http\Cookie\CookieCollection;
 use Cake\Http\Cookie\CookieInterface;
 use Cake\Http\Exception\NotFoundException;
 use Cake\Http\Link\LinkProvider;
+use Cake\I18n\DateTime as I18nDateTime;
 use DateTime;
 use DateTimeInterface;
 use DateTimeZone;
@@ -851,7 +852,11 @@ class Response implements ResponseInterface, Stringable
         } elseif (is_int($time)) {
             $result = new DateTime(date('Y-m-d H:i:s', $time));
         } else {
-            $result = new DateTime($time ?? 'now');
+            if ($time === null && class_exists(I18nDateTime::class)) {
+                $result = new I18nDateTime();
+            } else {
+                $result = new DateTime($time ?? 'now');
+            }
         }
 
         /** @phpstan-ignore-next-line */
