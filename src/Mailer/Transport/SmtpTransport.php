@@ -265,7 +265,7 @@ class SmtpTransport extends AbstractTransport
     {
         $authType = $this->getConfig('authType');
         if ($authType !== null) {
-            if (!in_array($authType, self::SUPPORTED_AUTH_TYPES)) {
+            if (!in_array($authType, self::SUPPORTED_AUTH_TYPES, true)) {
                 throw new CakeException(
                     'Unsupported auth type. Available types are: ' . implode(', ', self::SUPPORTED_AUTH_TYPES),
                 );

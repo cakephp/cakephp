@@ -43,7 +43,7 @@ class ErrorCodeWaitStrategy implements RetryStrategyInterface
         if (
             $exception instanceof PDOException &&
             $exception->errorInfo &&
-            in_array($exception->errorInfo[1], $this->errorCodes)
+            in_array($exception->errorInfo[1], $this->errorCodes, true)
         ) {
             if ($this->retryInterval > 0) {
                 sleep($this->retryInterval);
