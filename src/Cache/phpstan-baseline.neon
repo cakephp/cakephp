@@ -1,12 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Cannot unset property Cake\\Cache\\Engine\\FileEngine\:\:\$_File because it might have hooks in a subclass\.$#'
-			identifier: unset.possiblyHookedProperty
-			count: 4
-			path: Engine/FileEngine.php
-
-		-
 			message: '#^Call to an undefined method Redis\|RedisCluster\:\:connect\(\)\.$#'
 			identifier: method.notFound
 			count: 2

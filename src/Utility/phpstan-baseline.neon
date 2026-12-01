@@ -13,18 +13,6 @@ parameters:
 			path: Text.php
 
 		-
-			message: '#^Parameter \#1 \$codepoint of function chr expects int\<0, 255\>, int given\.$#'
-			identifier: argument.type
-			count: 3
-			path: Text.php
-
-		-
-			message: '#^Parameter \#1 \$codepoint of function chr expects int\<0, 255\>, int\<min, 127\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: Text.php
-
-		-
 			message: '#^Used function Cake\\I18n\\__d not found\.$#'
 			identifier: function.notFound
 			count: 1
