@@ -178,7 +178,7 @@ abstract class Cell implements EventDispatcherInterface, Stringable
      * @param string|null $template Custom template name to render. If not provided (null), the last
      * value will be used. This value is automatically set by `CellTrait::cell()`.
      * @return string The rendered cell.
-     * @throws \Cake\View\Exception\MissingCellTemplateException|\BadMethodCallException
+     * @throws \Cake\View\Exception\MissingCellTemplateException|\BadMethodCallException|\Error
      */
     public function render(?string $template = null): string
     {
@@ -292,7 +292,6 @@ abstract class Cell implements EventDispatcherInterface, Stringable
             ), E_USER_WARNING);
 
             return '';
-        /** @phpstan-ignore-next-line */
         } catch (Error $e) {
             throw new Error(sprintf(
                 'Could not render cell - %s [%s, line %d]',
