@@ -1,0 +1,15 @@
+includes:
+	- phpstan-baseline.neon
+
+parameters:
+	level: 8
+	treatPhpDocTypesAsCertain: false
+	paths:
+		- ./
+	excludePaths:
+		- vendor/
+	ignoreErrors:
+		-
+			identifier: trait.unused
+		-
+			identifier: missingType.iterableValue

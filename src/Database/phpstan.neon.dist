@@ -1,3 +1,6 @@
+includes:
+	- phpstan-baseline.neon
+
 parameters:
 	level: 8
 	treatPhpDocTypesAsCertain: false
@@ -7,6 +10,8 @@ parameters:
 		- ./
 	excludePaths:
 		- vendor/
+		# These extend, implement or use a type from a package that is not required.
+		- Log/QueryLogger.php
 	ignoreErrors:
 		-
 			identifier: missingType.iterableValue

@@ -1,0 +1,15 @@
+includes:
+	- phpstan-baseline.neon
+
+parameters:
+	level: 8
+	treatPhpDocTypesAsCertain: false
+	paths:
+		- ./
+	excludePaths:
+		- vendor/
+		# These extend, implement or use a type from a package that is not required.
+		- Middleware/LocaleSelectorMiddleware.php
+	ignoreErrors:
+		-
+			identifier: missingType.iterableValue

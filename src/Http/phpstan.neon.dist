@@ -1,3 +1,6 @@
+includes:
+	- phpstan-baseline.neon
+
 parameters:
 	level: 8
 	treatPhpDocTypesAsCertain: false
@@ -9,6 +12,7 @@ parameters:
 		- BaseApplication.php
 		- Runner.php
 		- Session.php
+		- Session/DatabaseSession.php
 		- vendor/
 	ignoreErrors:
 		-

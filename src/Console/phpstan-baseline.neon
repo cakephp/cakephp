@@ -1,0 +1,61 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to method pluginRoutes\(\) on an unknown class Cake\\Routing\\RoutingApplicationInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CommandRunner.php
+
+		-
+			message: '#^Call to method routes\(\) on an unknown class Cake\\Routing\\RoutingApplicationInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CommandRunner.php
+
+		-
+			message: '#^Call to static method createRouteBuilder\(\) on an unknown class Cake\\Routing\\Router\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CommandRunner.php
+
+		-
+			message: '#^Class Cake\\Routing\\RoutingApplicationInterface not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CommandRunner.php
+
+		-
+			message: '#^Parameter \#2 \$command of method Cake\\Console\\CommandCollection\:\:add\(\) expects Cake\\Console\\CommandInterface\|class\-string\<Cake\\Console\\CommandInterface\>, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: CommandRunner.php
+
+		-
+			message: '#^Cannot unset property Cake\\Console\\ConsoleInput\:\:\$_input because it might have hooks in a subclass\.$#'
+			identifier: unset.possiblyHookedProperty
+			count: 1
+			path: ConsoleInput.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 2
+			path: ConsoleOptionParser.php
+
+		-
+			message: '#^Cannot unset property Cake\\Console\\ConsoleOutput\:\:\$_output because it might have hooks in a subclass\.$#'
+			identifier: unset.possiblyHookedProperty
+			count: 1
+			path: ConsoleOutput.php
+
+		-
+			message: '#^Call to method shortenedExport\(\) on an unknown class SebastianBergmann\\Exporter\\Exporter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: TestSuite/Constraint/ContentsContainRow.php
+
+		-
+			message: '#^Instantiated class SebastianBergmann\\Exporter\\Exporter not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: TestSuite/Constraint/ContentsContainRow.php
