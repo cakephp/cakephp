@@ -1303,7 +1303,7 @@ class Hash
             } else {
                 $idMap[$id] = array_merge($result, [$options['children'] => []]);
             }
-            if (!$parentId || !in_array($parentId, $ids)) {
+            if (!$parentId || !in_array($parentId, $ids, true)) {
                 $return[] = &$idMap[$id];
             } else {
                 $idMap[$parentId][$options['children']][] = &$idMap[$id];

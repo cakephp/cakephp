@@ -478,7 +478,7 @@ abstract class SchemaDialect
             $table->addColumn($column['name'], $column);
         }
         foreach ($this->describeIndexes($name) as $index) {
-            if (in_array($index['type'], [TableSchema::CONSTRAINT_UNIQUE, TableSchema::CONSTRAINT_PRIMARY])) {
+            if (in_array($index['type'], [TableSchema::CONSTRAINT_UNIQUE, TableSchema::CONSTRAINT_PRIMARY], true)) {
                 $table->addConstraint($index['name'], $index);
             } else {
                 $table->addIndex($index['name'], $index);
