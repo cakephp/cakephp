@@ -390,8 +390,6 @@ class RouteCollectionTest extends TestCase
 
     /**
      * Get a list of hostnames
-     *
-     * @return array
      */
     public static function hostProvider(): array
     {

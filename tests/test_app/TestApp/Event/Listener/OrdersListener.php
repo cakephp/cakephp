@@ -22,7 +22,6 @@ class OrdersListener
      * Handles receipt sending after an order is placed.
      *
      * @param \Cake\Event\EventInterface $event Dispatched event.
-     * @return void
      */
     #[EventListener('Order.afterPlace')]
     public function sendReceipt(EventInterface $event): void
@@ -34,7 +33,6 @@ class OrdersListener
      * Updates metrics after an order is placed or cancelled.
      *
      * @param \Cake\Event\EventInterface $event Dispatched event.
-     * @return void
      */
     #[EventListener('Order.afterPlace', priority: 5)]
     #[EventListener('Order.afterCancel', priority: 20)]

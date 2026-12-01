@@ -66,8 +66,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Initializes routing collection and attribute resolver configuration.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -86,8 +84,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Clears resolver state between tests.
-     *
-     * @return void
      */
     protected function tearDown(): void
     {
@@ -131,7 +127,6 @@ class AttributeRouteConnectorTest extends TestCase
      * @param class-string<\Cake\Routing\Attribute\Route> $attribute Routing attribute class.
      * @param string $method Expected HTTP method.
      * @param string $scope Controller scope path.
-     * @return void
      */
     #[DataProvider('optionalPathProvider')]
     public function testConnectWithOmittedPath(string $attribute, string $method, string $scope): void
@@ -185,8 +180,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Bare routing attributes are discovered from controller source files.
-     *
-     * @return void
      */
     public function testDiscoverBareGetAttribute(): void
     {
@@ -203,8 +196,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests that helper connects parent class method routes.
-     *
-     * @return void
      */
     public function testConnectInheritsParentMethodRoutes(): void
     {
@@ -224,8 +215,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Repeated GET attributes on one action connect distinct named routes.
-     *
-     * @return void
      */
     public function testConnectRepeatedRouteAttributes(): void
     {
@@ -249,8 +238,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Repeated inherited route attributes are each connected exactly once.
-     *
-     * @return void
      */
     public function testConnectRepeatedInheritedRouteAttributes(): void
     {
@@ -280,8 +267,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Repeated middleware attributes retain their declaration order.
-     *
-     * @return void
      */
     public function testConnectRepeatedMiddlewareAttributes(): void
     {
@@ -299,8 +284,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests that helper derives prefix defaults from controller namespaces.
-     *
-     * @return void
      */
     public function testConnectDerivesPrefixFromControllerNamespace(): void
     {
@@ -321,8 +304,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests that method-level extensions override controller-level extensions.
-     *
-     * @return void
      */
     public function testConnectUsesMethodExtensionsOverride(): void
     {
@@ -342,8 +323,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests branch handling for class existence and controller metadata checks.
-     *
-     * @return void
      */
     public function testConnectSkipsNonExistingAndNonControllerClasses(): void
     {
@@ -378,8 +357,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests branch handling for abstract controller classes.
-     *
-     * @return void
      */
     public function testConnectSkipsAbstractControllerClasses(): void
     {
@@ -415,8 +392,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests helper support for prefix, route class, middleware and persist/host options.
-     *
-     * @return void
      */
     public function testConnectAppliesPrefixRouteClassMiddlewareAndPersistOptions(): void
     {
@@ -501,8 +476,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests that pass parameters default to placeholder order with args-by-name metadata.
-     *
-     * @return void
      */
     public function testConnectUsesPlaceholderNamesAsDefaultPassList(): void
     {
@@ -568,8 +541,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests that explicit empty pass values disable inferred pass behavior.
-     *
-     * @return void
      */
     public function testConnectHonorsExplicitEmptyPassList(): void
     {
@@ -624,8 +595,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests that resource attributes generate REST routes with shared class options.
-     *
-     * @return void
      */
     public function testConnectBuildsResourceRoutesFromAttribute(): void
     {
@@ -674,8 +643,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests that resource routes keep plugin defaults when discovered from plugin classes.
-     *
-     * @return void
      */
     public function testConnectBuildsPluginResourceRoutes(): void
     {
@@ -711,8 +678,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests that resource attributes apply prefix, scope host and class extensions.
-     *
-     * @return void
      */
     public function testConnectBuildsResourceRoutesWithPrefixHostAndExtensions(): void
     {
@@ -772,8 +737,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests metadata extraction for controller and non-controller class names.
-     *
-     * @return void
      */
     public function testExtractControllerMetadata(): void
     {
@@ -801,8 +764,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests connect controller class branch when no class attributes exist.
-     *
-     * @return void
      */
     public function testConnectControllerClassWithoutAttributes(): void
     {
@@ -811,7 +772,6 @@ class AttributeRouteConnectorTest extends TestCase
             /**
              * @param string $className Controller class name.
              * @param array<string, array<int, \Cake\AttributeResolver\ValueObject\AttributeInfo>> $classAttributes Attributes grouped by class.
-             * @return void
              */
             public function callConnectControllerClass(string $className, array $classAttributes): void
             {
@@ -826,8 +786,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests method grouping skips magic names and empty declaring class metadata.
-     *
-     * @return void
      */
     public function testGetMethodAttributeGroupsSkipsMagicAndEmptyDeclaringClass(): void
     {
@@ -872,8 +830,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests method grouping skips non-public method targets.
-     *
-     * @return void
      */
     public function testGetMethodAttributeGroupsSkipsNonPublicMethods(): void
     {
@@ -929,8 +885,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests method grouping does not deduplicate distinct declarations from different files.
-     *
-     * @return void
      */
     public function testGetMethodAttributeGroupsDoesNotCollideAcrossFiles(): void
     {
@@ -978,8 +932,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests args-by-name map includes explicit string keys and values.
-     *
-     * @return void
      */
     public function testBuildArgsByNameMapWithNamedKeys(): void
     {
@@ -1002,8 +954,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests path normalization behavior.
-     *
-     * @return void
      */
     public function testNormalizePath(): void
     {
@@ -1011,7 +961,6 @@ class AttributeRouteConnectorTest extends TestCase
         $helper = new class ($routes) extends AttributeRouteConnector {
             /**
              * @param string $path Raw route path.
-             * @return string
              */
             public function callNormalizePath(string $path): string
             {
@@ -1027,8 +976,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests extraction of special route defaults into options.
-     *
-     * @return void
      */
     public function testExtractSpecialDefaults(): void
     {
@@ -1061,8 +1008,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests that closure middleware from class-level attributes flows through to routes.
-     *
-     * @return void
      */
     public function testConnectAppliesClosureMiddlewareFromClassAttribute(): void
     {
@@ -1111,8 +1056,6 @@ class AttributeRouteConnectorTest extends TestCase
 
     /**
      * Tests that closure middleware from method-level attributes merges with class-level middleware.
-     *
-     * @return void
      */
     public function testConnectAppliesClosureMiddlewareFromMethodAttribute(): void
     {
@@ -1177,8 +1120,6 @@ class AttributeRouteConnectorTest extends TestCase
     /**
      * Tests that Middleware attributes on real controller fixtures are resolved
      * and attached to routes through the full scanner pipeline.
-     *
-     * @return void
      */
     public function testConnectAppliesMiddlewareFromControllerFixture(): void
     {
@@ -1264,7 +1205,6 @@ class AttributeRouteConnectorTest extends TestCase
      *
      * @param string $name Resolver collection name.
      * @param \Cake\AttributeResolver\AttributeCollection $collection Attribute collection.
-     * @return void
      */
     protected function injectResolverCollection(string $name, AttributeCollection $collection): void
     {

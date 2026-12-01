@@ -1685,8 +1685,6 @@ class RouterTest extends TestCase
 
     /**
      * Data for parse and reverse test
-     *
-     * @return array
      */
     public static function parseReverseSymmetryData(): array
     {
@@ -2441,9 +2439,6 @@ class RouterTest extends TestCase
         Router::parseRoutePath('Bookmarks::view/-invalid=cakephp');
     }
 
-    /**
-     * @return array
-     */
     public static function invalidRoutePathProvider(): array
     {
         return [
@@ -3502,9 +3497,6 @@ class RouterTest extends TestCase
         $this->assertSame($result, $expected);
     }
 
-    /**
-     * @return array
-     */
     public static function invalidRoutePathParametersArrayProvider(): array
     {
         return [
@@ -3555,8 +3547,6 @@ class RouterTest extends TestCase
 
     /**
      * Test the url() function which wraps Router::url()
-     *
-     * @return void
      */
     public function testUrlFunction(): void
     {

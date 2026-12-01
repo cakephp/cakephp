@@ -423,8 +423,6 @@ XML;
 
     /**
      * provider for isSuccess.
-     *
-     * @return array
      */
     public static function isSuccessProvider(): array
     {

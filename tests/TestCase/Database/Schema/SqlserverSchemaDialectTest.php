@@ -109,8 +109,6 @@ SQL;
 
     /**
      * Data provider for convert column testing
-     *
-     * @return array
      */
     public static function convertColumnProvider(): array
     {
@@ -664,8 +662,6 @@ SQL;
 
     /**
      * Column provider for creating column sql
-     *
-     * @return array
      */
     public static function columnSqlProvider(): array
     {
@@ -999,8 +995,6 @@ SQL;
 
     /**
      * Provide data for testing constraintSql
-     *
-     * @return array
      */
     public static function constraintSqlProvider(): array
     {
@@ -1163,8 +1157,6 @@ SQL;
 
     /**
      * Provide data for testing constraintSql
-     *
-     * @return array
      */
     public static function indexSqlProvider(): array
     {

@@ -64,8 +64,6 @@ class WindowExpression implements ExpressionInterface, WindowInterface
      *
      * These window expressions only specify a named window and do not
      * specify their own partitions, frame or order.
-     *
-     * @return bool
      */
     public function isNamedOnly(): bool
     {
@@ -326,7 +324,6 @@ class WindowExpression implements ExpressionInterface, WindowInterface
      * @param \Cake\Database\ValueBinder $binder Value binder
      * @param \Cake\Database\ExpressionInterface|string|int|null $offset Frame offset
      * @param string $direction Frame offset direction
-     * @return string
      */
     protected function buildOffsetSql(
         ValueBinder $binder,

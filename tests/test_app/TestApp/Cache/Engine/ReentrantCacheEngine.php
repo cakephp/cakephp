@@ -38,7 +38,6 @@ class ReentrantCacheEngine extends ArrayEngine
 
     /**
      * @param array<string, mixed> $config
-     * @return bool
      */
     public function init(array $config = []): bool
     {
@@ -50,9 +49,6 @@ class ReentrantCacheEngine extends ArrayEngine
         return true;
     }
 
-    /**
-     * @return void
-     */
     public static function reset(): void
     {
         static::$initCount = 0;

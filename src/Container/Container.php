@@ -96,7 +96,6 @@ class Container implements ContainerInterface
      * ```
      *
      * @param array<int|string, array<class-string>|class-string> $definitions
-     * @return \Cake\Container\ContainerInterface
      */
     public function addDefinitions(array $definitions): ContainerInterface
     {

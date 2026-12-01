@@ -80,7 +80,6 @@ class ComparisonExpression implements ExpressionInterface, FieldInterface, Typed
      * Sets the value
      *
      * @param mixed $value The value to compare
-     * @return void
      */
     public function setValue(mixed $value): void
     {
@@ -97,8 +96,6 @@ class ComparisonExpression implements ExpressionInterface, FieldInterface, Typed
 
     /**
      * Returns the value used for comparison
-     *
-     * @return mixed
      */
     public function getValue(): mixed
     {
@@ -109,7 +106,6 @@ class ComparisonExpression implements ExpressionInterface, FieldInterface, Typed
      * Sets the operator to use for the comparison
      *
      * @param string $operator The operator to be used for the comparison.
-     * @return void
      */
     public function setOperator(string $operator): void
     {
@@ -118,8 +114,6 @@ class ComparisonExpression implements ExpressionInterface, FieldInterface, Typed
 
     /**
      * Returns the operator used for comparison
-     *
-     * @return string
      */
     public function getOperator(): string
     {
@@ -251,7 +245,6 @@ class ComparisonExpression implements ExpressionInterface, FieldInterface, Typed
      * @param iterable $value the value to flatten
      * @param \Cake\Database\ValueBinder $binder The value binder to use
      * @param string|null $type the type to cast values to
-     * @return string
      */
     protected function flattenValue(iterable $value, ValueBinder $binder, ?string $type = null): string
     {
@@ -276,7 +269,6 @@ class ComparisonExpression implements ExpressionInterface, FieldInterface, Typed
      * position.
      *
      * @param \Cake\Database\ExpressionInterface|iterable $values The rows to insert
-     * @return array
      */
     protected function collectExpressions(ExpressionInterface|iterable $values): array
     {

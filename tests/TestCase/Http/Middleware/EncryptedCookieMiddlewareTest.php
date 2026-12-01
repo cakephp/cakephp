@@ -106,8 +106,6 @@ class EncryptedCookieMiddlewareTest extends TestCase
 
     /**
      * Data provider for malformed cookies.
-     *
-     * @return array
      */
     public static function malformedCookies(): array
     {

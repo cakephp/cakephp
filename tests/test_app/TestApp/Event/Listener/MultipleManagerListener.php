@@ -23,7 +23,6 @@ class MultipleManagerListener
      * Handles an event from the connector's default event manager.
      *
      * @param \Cake\Event\EventInterface $event Dispatched event.
-     * @return void
      */
     #[EventListener('Order.afterPlace')]
     #[EventListener('Order.afterPlace', manager: 'orders')]
@@ -36,7 +35,6 @@ class MultipleManagerListener
      * Handles an event from the named orders event manager.
      *
      * @param \Cake\Event\EventInterface $event Dispatched event.
-     * @return void
      */
     public function handleOrders(EventInterface $event): void
     {

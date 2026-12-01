@@ -31,7 +31,6 @@ interface ContainerApplicationInterface
      * on service definitions.
      *
      * @param \Cake\Container\ContainerInterface $container The container to add services to
-     * @return void
      */
     public function services(ContainerInterface $container): void;
 

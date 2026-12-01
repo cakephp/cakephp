@@ -282,7 +282,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $name [optional] The field name to fetch.
      * @param \Cake\Validation\ValidationSet|null $set The set of rules for field
-     * @return \Cake\Validation\ValidationSet
      */
     public function field(string $name, ?ValidationSet $set = null): ValidationSet
     {
@@ -298,7 +297,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * Check whether a validator contains any rules for the given field.
      *
      * @param string $name The field name to check.
-     * @return bool
      */
     public function hasField(string $name): bool
     {
@@ -349,7 +347,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $name The name under which the provider should be set.
      * @param object|class-string $object Provider object or class name.
-     * @return void
      */
     public static function addDefaultProvider(string $name, object|string $object): void
     {
@@ -363,7 +360,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @since 5.4.5
      * @param string $name The name of the provider to remove.
-     * @return void
      */
     public static function removeDefaultProvider(string $name): void
     {
@@ -394,7 +390,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * Returns whether a rule set is defined for a field or not
      *
      * @param string $field name of the field to check
-     * @return bool
      */
     public function offsetExists(mixed $field): bool
     {
@@ -405,7 +400,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * Returns the rule set for a field
      *
      * @param string|int $field name of the field to check
-     * @return \Cake\Validation\ValidationSet
      */
     public function offsetGet(mixed $field): ValidationSet
     {
@@ -417,7 +411,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $offset name of the field to set
      * @param \Cake\Validation\ValidationSet|array $value set of rules to apply to field
-     * @return void
      */
     public function offsetSet(mixed $offset, mixed $value): void
     {
@@ -439,7 +432,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * Unsets the rule set for a field
      *
      * @param string $field name of the field to unset
-     * @return void
      */
     public function offsetUnset(mixed $field): void
     {
@@ -458,8 +450,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Returns the number of fields having validation rules
-     *
-     * @return int
      */
     public function count(): int
     {
@@ -1114,7 +1104,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *   to be empty. Valid values are true (always), 'create', 'update'. If a
      *   Closure is passed then the field will allowed to be empty only when
      *   the callback returns false.
-     * @return \Closure|string|bool
      */
     protected function invertWhenClause(Closure|string|bool $when): Closure|string|bool
     {
@@ -2113,7 +2102,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * Get default validation message for decimal validation methods.
      *
      * @param int|null $places The number of decimal places to require.
-     * @return string
      */
     protected function defaultMessageForDecimal(?int $places = null): string
     {
@@ -3097,7 +3085,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field Field name.
      * @param bool $newRecord whether the data to be validated is new or to be updated.
-     * @return bool
      */
     public function isEmptyAllowed(string $field, bool $newRecord): bool
     {
@@ -3114,7 +3101,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field Field name.
      * @param bool $newRecord Whether the data to be validated is new or to be updated.
-     * @return bool
      */
     public function isPresenceRequired(string $field, bool $newRecord): bool
     {
@@ -3160,7 +3146,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * Gets the required message for a field
      *
      * @param string $field Field name
-     * @return string|null
      */
     public function getRequiredMessage(string $field): ?string
     {
@@ -3183,7 +3168,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * Gets the notEmpty message for a field
      *
      * @param string $field Field name
-     * @return string|null
      */
     public function getNotEmptyMessage(string $field): ?string
     {
@@ -3214,7 +3198,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param \Cake\Validation\ValidationSet $field The set of rules for a field.
      * @param array<string, mixed> $context A key value list of data containing the validation context.
-     * @return bool
      */
     protected function checkPresence(ValidationSet $field, array $context): bool
     {
@@ -3238,7 +3221,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param \Cake\Validation\ValidationSet $field the set of rules for a field
      * @param array<string, mixed> $context a key value list of data containing the validation context.
-     * @return bool
      */
     protected function canBeEmpty(ValidationSet $field, array $context): bool
     {
@@ -3262,7 +3244,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param mixed $data Value to check against.
      * @param int $flags A bitmask of EMPTY_* flags which specify what is empty
-     * @return bool
      */
     protected function isEmpty(mixed $data, int $flags): bool
     {

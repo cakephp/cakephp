@@ -260,7 +260,6 @@ class ValidationSetTest extends TestCase
      * @param \Closure $callable The expected validation callable
      * @param string|null $name The expected name of the rule
      * @param string|null $message The expected validation message
-     * @return void
      */
     private function assertRule(ValidationRule $rule, Closure $callable, ?string $name = null, ?string $message = null): void
     {

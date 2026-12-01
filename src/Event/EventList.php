@@ -38,8 +38,6 @@ class EventList implements Countable, IteratorAggregate
 
     /**
      * Empties the list of dispatched events.
-     *
-     * @return void
      */
     public function flush(): void
     {
@@ -50,7 +48,6 @@ class EventList implements Countable, IteratorAggregate
      * Adds an event to the list when event listing is enabled.
      *
      * @param \Cake\Event\EventInterface<Tsubject> $event An event to the list of dispatched events.
-     * @return void
      */
     public function add(EventInterface $event): void
     {
@@ -82,7 +79,6 @@ class EventList implements Countable, IteratorAggregate
      * Checks if an event is in the list.
      *
      * @param string $name Event name.
-     * @return bool
      */
     public function hasEvent(string $name): bool
     {

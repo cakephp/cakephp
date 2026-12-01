@@ -72,7 +72,6 @@ class UploadedFileTest extends TestCase
      * Create a temporary file in TMP.
      *
      * @param string $prefix The file prefix.
-     * @return string
      */
     protected function createTempFile(string $prefix = 'upl'): string
     {

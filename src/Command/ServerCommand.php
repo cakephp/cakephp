@@ -88,7 +88,6 @@ class ServerCommand extends Command
      * Starts up the Command and displays the welcome message.
      * Allows for checking and configuring prior to command or main execution
      *
-     * @return void
      * @link https://book.cakephp.org/5/en/console-commands/commands.html#lifecycle-callbacks
      */
     protected function startup(): void
@@ -169,8 +168,6 @@ class ServerCommand extends Command
 
     /**
      * Returns the command to run PHP's built-in server.
-     *
-     * @return string
      */
     protected function phpCommand(): string
     {
@@ -191,8 +188,6 @@ class ServerCommand extends Command
 
     /**
      * Returns the command to run frankenphp's server.
-     *
-     * @return string
      */
     protected function frankenphpCommand(): string
     {
@@ -209,7 +204,6 @@ class ServerCommand extends Command
      * Hook method for defining this command's option parser.
      *
      * @param \Cake\Console\ConsoleOptionParser $parser The option parser to update
-     * @return \Cake\Console\ConsoleOptionParser
      */
     public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {

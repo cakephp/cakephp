@@ -472,8 +472,6 @@ class ControllerFactoryTest extends TestCase
 
     /**
      * Test invoke passing named data from pass parameters.
-     *
-     * @return void
      */
     public function testInvokeInjectParametersOptionalWithNamedPassedParameters(): void
     {
@@ -499,8 +497,6 @@ class ControllerFactoryTest extends TestCase
 
     /**
      * Test invoke coercing named pass parameters for scalar typed arguments.
-     *
-     * @return void
      */
     public function testInvokeInjectParametersRequiredTypedWithNamedPassedParameters(): void
     {
@@ -528,8 +524,6 @@ class ControllerFactoryTest extends TestCase
 
     /**
      * Test invoke applying args-by-name metadata to positional pass parameters.
-     *
-     * @return void
      */
     public function testInvokeInjectParametersOptionalWithArgsByNameMap(): void
     {
@@ -556,8 +550,6 @@ class ControllerFactoryTest extends TestCase
 
     /**
      * Test invoke applying args-by-name metadata when a mapped index is missing.
-     *
-     * @return void
      */
     public function testInvokeInjectParametersOptionalWithSparseArgsByNameMap(): void
     {
@@ -584,8 +576,6 @@ class ControllerFactoryTest extends TestCase
 
     /**
      * Test invoke injecting typed dependencies from named pass parameters.
-     *
-     * @return void
      */
     public function testInvokeInjectParametersRequiredWithNamedObjectPassedParameter(): void
     {

@@ -1851,8 +1851,6 @@ class IntegrationTestTraitTest extends TestCase
 
     /**
      * Test for assertion message generation for previous.
-     *
-     * @return void
      */
     public function testAssertMessagePrevious(): void
     {
@@ -1865,8 +1863,6 @@ class IntegrationTestTraitTest extends TestCase
 
     /**
      * data provider for assertion failure messages
-     *
-     * @return array
      */
     public static function assertionFailureMessagesProvider(): array
     {
@@ -1930,8 +1926,6 @@ class IntegrationTestTraitTest extends TestCase
 
     /**
      * data provider for HTTP methods
-     *
-     * @return array
      */
     public static function methodsProvider(): array
     {
@@ -2020,8 +2014,6 @@ class IntegrationTestTraitTest extends TestCase
 
     /**
      * data provider for assertion verbose session related tests
-     *
-     * @return array
      */
     public static function assertionFailureSessionVerboseProvider(): array
     {

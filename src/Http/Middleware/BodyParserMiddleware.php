@@ -176,7 +176,6 @@ class BodyParserMiddleware implements MiddlewareInterface
      * Decode JSON into an array.
      *
      * @param string $body The request body to decode
-     * @return array|null
      */
     protected function decodeJson(string $body): ?array
     {
@@ -195,7 +194,6 @@ class BodyParserMiddleware implements MiddlewareInterface
      * Decode XML into an array.
      *
      * @param string $body The request body to decode
-     * @return array
      */
     protected function decodeXml(string $body): array
     {

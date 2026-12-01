@@ -275,7 +275,6 @@ class Form implements EventListenerInterface, EventDispatcherInterface, Validato
      * Used by `execute()` to execute the form's action.
      *
      * @param array $data Form data.
-     * @return bool
      */
     protected function process(array $data): bool
     {

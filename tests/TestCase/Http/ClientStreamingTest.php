@@ -225,7 +225,6 @@ class ClientStreamingTest extends TestCase
     /**
      * @param resource $process The server process.
      * @param array<resource> $pipes Server pipes.
-     * @return void
      */
     protected function stopServer($process, array $pipes): void
     {

@@ -240,8 +240,6 @@ class RouteBuilderTest extends TestCase
 
     /**
      * Test connect() with an invalid route class.
-     *
-     * @return void
      */
     public function testConnectWithInvalidRouteClass(): void
     {
@@ -1222,9 +1220,6 @@ class RouteBuilderTest extends TestCase
         $this->assertSame(['test', 'test2'], $route->getMiddleware());
     }
 
-    /**
-     * @return array
-     */
     public static function httpMethodProvider(): array
     {
         return [
@@ -1485,8 +1480,6 @@ class RouteBuilderTest extends TestCase
 
     /**
      * Test that method-level attribute routes are connected.
-     *
-     * @return void
      */
     public function testConnectAttributesConnectsControllerMethodRoutes(): void
     {

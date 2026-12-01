@@ -1902,8 +1902,6 @@ class ValidationTest extends TestCase
 
     /**
      * [value, places, expected]
-     *
-     * @return array
      */
     public static function providerDecimal(): array
     {
@@ -2824,8 +2822,6 @@ class ValidationTest extends TestCase
 
     /**
      * Provider for uploaded file tests.
-     *
-     * @return array
      */
     public static function uploadedFileProvider(): array
     {

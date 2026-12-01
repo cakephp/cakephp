@@ -86,8 +86,6 @@ class BufferedIterator extends Collection
 
     /**
      * Returns the current key in the iterator
-     *
-     * @return mixed
      */
     public function key(): mixed
     {
@@ -96,8 +94,6 @@ class BufferedIterator extends Collection
 
     /**
      * Returns the current record in the iterator
-     *
-     * @return mixed
      */
     public function current(): mixed
     {
@@ -106,8 +102,6 @@ class BufferedIterator extends Collection
 
     /**
      * Rewinds the collection
-     *
-     * @return void
      */
     public function rewind(): void
     {
@@ -123,8 +117,6 @@ class BufferedIterator extends Collection
 
     /**
      * Returns whether the iterator has more elements
-     *
-     * @return bool
      */
     public function valid(): bool
     {
@@ -154,8 +146,6 @@ class BufferedIterator extends Collection
 
     /**
      * Advances the iterator pointer to the next element
-     *
-     * @return void
      */
     public function next(): void
     {
@@ -172,8 +162,6 @@ class BufferedIterator extends Collection
 
     /**
      * Returns the number of items in this collection.
-     *
-     * @return int
      */
     public function count(): int
     {
@@ -190,8 +178,6 @@ class BufferedIterator extends Collection
 
     /**
      * Magic method used for serializing the iterator instance.
-     *
-     * @return array
      */
     public function __serialize(): array
     {
@@ -206,7 +192,6 @@ class BufferedIterator extends Collection
      * Magic method used to rebuild the iterator instance.
      *
      * @param array $data Data array.
-     * @return void
      */
     public function __unserialize(array $data): void
     {

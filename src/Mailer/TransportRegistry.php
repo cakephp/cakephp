@@ -48,7 +48,6 @@ class TransportRegistry extends ObjectRegistry
      *
      * @param string $class The classname that is missing.
      * @param string|null $plugin The plugin the transport is missing in.
-     * @return void
      * @throws \BadMethodCallException
      */
     protected function throwMissingClassError(string $class, ?string $plugin): void

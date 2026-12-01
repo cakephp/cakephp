@@ -23,7 +23,6 @@ class InvokableListener
      * Invoked for every dispatched event this class is registered for.
      *
      * @param \Cake\Event\EventInterface $event Dispatched event.
-     * @return void
      */
     public function __invoke(EventInterface $event): void
     {
