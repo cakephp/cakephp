@@ -31,8 +31,6 @@ class OauthTest extends TestCase
 
     /**
      * Setup
-     *
-     * @return void
      */
     protected function setUp(): void
     {

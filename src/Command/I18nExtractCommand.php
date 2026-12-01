@@ -136,8 +136,6 @@ class I18nExtractCommand extends Command
 
     /**
      * Method to interact with the user and get path selections.
-     *
-     * @return void
      */
     protected function getPaths(): void
     {
@@ -296,7 +294,6 @@ class I18nExtractCommand extends Command
      * @param string $domain The domain
      * @param string $msgid The message string
      * @param array<string, mixed> $details Context and plural form if any, file and line references
-     * @return void
      */
     protected function addTranslation(string $domain, string $msgid, array $details = []): void
     {
@@ -320,8 +317,6 @@ class I18nExtractCommand extends Command
 
     /**
      * Extract text
-     *
-     * @return void
      */
     protected function extract(): void
     {
@@ -356,7 +351,6 @@ class I18nExtractCommand extends Command
      * Gets the option parser instance and configures it.
      *
      * @param \Cake\Console\ConsoleOptionParser $parser The parser to configure
-     * @return \Cake\Console\ConsoleOptionParser
      */
     public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
@@ -409,8 +403,6 @@ class I18nExtractCommand extends Command
 
     /**
      * Extract tokens out of all files to be processed
-     *
-     * @return void
      */
     protected function extractTokens(): void
     {
@@ -469,7 +461,6 @@ class I18nExtractCommand extends Command
      *
      * @param string $functionName Function name that indicates translatable string (e.g: '__')
      * @param array $map Array containing what variables it will find (e.g: domain, singular, plural)
-     * @return void
      */
     protected function parse(string $functionName, array $map): void
     {
@@ -528,8 +519,6 @@ class I18nExtractCommand extends Command
 
     /**
      * Build the translate template file contents out of obtained strings
-     *
-     * @return void
      */
     protected function buildFiles(): void
     {
@@ -592,7 +581,6 @@ class I18nExtractCommand extends Command
      * @param string $domain The domain
      * @param string $header The header content.
      * @param string $sentence The sentence to store.
-     * @return void
      */
     protected function store(string $domain, string $header, string $sentence): void
     {
@@ -607,8 +595,6 @@ class I18nExtractCommand extends Command
 
     /**
      * Write the files that need to be stored
-     *
-     * @return void
      */
     protected function writeFiles(): void
     {
@@ -779,7 +765,6 @@ class I18nExtractCommand extends Command
      * @param int $line Line number
      * @param string $marker Marker found
      * @param int $count Count
-     * @return void
      */
     protected function markerError(string $file, int $line, string $marker, int $count): void
     {
@@ -819,7 +804,6 @@ class I18nExtractCommand extends Command
      *
      * @param string $file Absolute path to the file being processed.
      * @param string $code File contents.
-     * @return void
      */
     protected function extractFileReflection(string $file, string $code): void
     {
@@ -929,8 +913,6 @@ class I18nExtractCommand extends Command
 
     /**
      * Search files that may contain translatable strings
-     *
-     * @return void
      */
     protected function searchFiles(): void
     {
@@ -972,8 +954,6 @@ class I18nExtractCommand extends Command
     /**
      * Returns whether this execution is meant to extract string only from directories in folder represented by the
      * APP constant, i.e. this task is extracting strings from same application.
-     *
-     * @return bool
      */
     protected function isExtractingApp(): bool
     {

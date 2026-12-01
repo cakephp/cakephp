@@ -114,7 +114,6 @@ class Date extends ChronosDate implements JsonSerializable, Stringable
      * as specified in (https://unicode-org.github.io/icu-docs/apidoc/released/icu4c/classSimpleDateFormat.html#details)
      *
      * @param string|int $format Format.
-     * @return void
      */
     public static function setToStringFormat(string|int $format): void
     {
@@ -133,7 +132,6 @@ class Date extends ChronosDate implements JsonSerializable, Stringable
      *
      * @see \Cake\I18n\Date::i18nFormat()
      * @param \Closure|string|int $format Format.
-     * @return void
      */
     public static function setJsonEncodeFormat(Closure|string|int $format): void
     {
@@ -160,7 +158,6 @@ class Date extends ChronosDate implements JsonSerializable, Stringable
      *
      * @param string $date The date string to parse.
      * @param string|int|null $format Any format accepted by IntlDateFormatter.
-     * @return static|null
      */
     public static function parseDate(string $date, string|int|null $format = null): ?static
     {
@@ -176,7 +173,6 @@ class Date extends ChronosDate implements JsonSerializable, Stringable
      * Get the difference formatter instance.
      *
      * @param \Cake\Chronos\DifferenceFormatterInterface|null $formatter Difference formatter
-     * @return \Cake\I18n\RelativeTimeFormatter
      */
     public static function diffFormatter(?DifferenceFormatterInterface $formatter = null): RelativeTimeFormatter
     {

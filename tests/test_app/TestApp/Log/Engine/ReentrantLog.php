@@ -43,7 +43,6 @@ class ReentrantLog extends BaseLog
      * @param mixed $level
      * @param \Stringable|string $message
      * @param array $context
-     * @return void
      */
     public function log($level, Stringable|string $message, array $context = []): void
     {

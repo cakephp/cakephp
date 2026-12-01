@@ -41,7 +41,6 @@ class PluginConfig
      * in their composer.json file to move plugin outside of vendor/
      *
      * @internal
-     * @return void
      */
     public static function loadInstallerConfig(): void
     {
@@ -135,8 +134,6 @@ class PluginConfig
 
     /**
      * Clear the cached plugins data. Useful for testing.
-     *
-     * @return void
      */
     public static function clearCache(): void
     {

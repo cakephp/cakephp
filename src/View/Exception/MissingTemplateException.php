@@ -46,8 +46,6 @@ class MissingTemplateException extends CakeException
 
     /**
      * Get the formatted exception message.
-     *
-     * @return string
      */
     public function formatMessage(): string
     {
@@ -64,8 +62,6 @@ class MissingTemplateException extends CakeException
 
     /**
      * Get the name to show in the exception message.
-     *
-     * @return string
      */
     protected function displayName(): string
     {

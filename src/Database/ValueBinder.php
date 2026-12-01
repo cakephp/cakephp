@@ -47,7 +47,6 @@ class ValueBinder
      * @param mixed $value The value to be bound
      * @param string|int|null $type the mapped type name, used for casting when sending
      * to database
-     * @return void
      */
     public function bind(string|int $param, mixed $value, string|int|null $type = null): void
     {
@@ -112,8 +111,6 @@ class ValueBinder
 
     /**
      * Clears any bindings that were previously registered
-     *
-     * @return void
      */
     public function reset(): void
     {
@@ -123,8 +120,6 @@ class ValueBinder
 
     /**
      * Resets the bindings count without clearing previously bound values
-     *
-     * @return void
      */
     public function resetCount(): void
     {
@@ -135,7 +130,6 @@ class ValueBinder
      * Binds all the stored values in this object to the passed statement.
      *
      * @param \Cake\Database\StatementInterface $statement The statement to add parameters to.
-     * @return void
      */
     public function attachTo(StatementInterface $statement): void
     {
@@ -151,8 +145,6 @@ class ValueBinder
 
     /**
      * Get verbose debugging data.
-     *
-     * @return array
      */
     public function __debugInfo(): array
     {

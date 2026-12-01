@@ -170,8 +170,6 @@ class XmlTest extends TestCase
 
     /**
      * data provider function for testBuildInvalidData
-     *
-     * @return array
      */
     public static function invalidDataProvider(): array
     {
@@ -564,8 +562,6 @@ XML;
 
     /**
      * data provider for fromArray() failures
-     *
-     * @return array
      */
     public static function invalidArrayDataProvider(): array
     {
@@ -1236,7 +1232,6 @@ XML;
      * Needed function for testClassnameInValueRegressionTest.
      *
      * @ignore
-     * @return array
      */
     public function toArray(): array
     {

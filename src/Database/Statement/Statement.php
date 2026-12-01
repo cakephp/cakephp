@@ -122,7 +122,6 @@ class Statement implements StatementInterface
      * @param string|int $column
      * @param mixed $value
      * @param int $type
-     * @return void
      */
     protected function performBind(string|int $column, mixed $value, int $type): void
     {
@@ -195,7 +194,6 @@ class Statement implements StatementInterface
      * Converts mode name to PDO constant.
      *
      * @param string|int $mode Mode name or PDO constant
-     * @return int
      * @throws \InvalidArgumentException
      */
     protected function convertMode(string|int $mode): int
@@ -268,8 +266,6 @@ class Statement implements StatementInterface
 
     /**
      * Returns prepared query string stored in PDOStatement.
-     *
-     * @return string
      */
     public function queryString(): string
     {

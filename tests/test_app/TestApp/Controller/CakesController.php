@@ -41,8 +41,6 @@ class CakesController extends Controller
 
     /**
      * invalid method
-     *
-     * @return string
      */
     public function invalid(): string
     {

@@ -104,7 +104,6 @@ abstract class BaseApplication implements
 
     /**
      * @param \Cake\Http\MiddlewareQueue $middlewareQueue The middleware queue to set in your App Class
-     * @return \Cake\Http\MiddlewareQueue
      */
     abstract public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue;
 
@@ -157,8 +156,6 @@ abstract class BaseApplication implements
 
     /**
      * Get the plugin collection in use.
-     *
-     * @return \Cake\Core\PluginCollection
      */
     public function getPlugins(): PluginCollection
     {
@@ -211,7 +208,6 @@ abstract class BaseApplication implements
      * By default, this will load `config/routes.php` for ease of use and backwards compatibility.
      *
      * @param \Cake\Routing\RouteBuilder $routes A route builder to add routes into.
-     * @return void
      */
     public function routes(RouteBuilder $routes): void
     {
@@ -268,8 +264,6 @@ abstract class BaseApplication implements
 
     /**
      * Register application events.
-     *
-     * @return void
      */
     protected function registerEvents(): void
     {
@@ -287,8 +281,6 @@ abstract class BaseApplication implements
      *
      * The first time the container is fetched it will be constructed
      * and stored for future calls.
-     *
-     * @return \Cake\Container\ContainerInterface
      */
     public function getContainer(): ContainerInterface
     {
@@ -304,8 +296,6 @@ abstract class BaseApplication implements
      * which defaults to `Cake\Container\Container`. Set it to the name of a
      * class implementing `Cake\Container\ContainerInterface` to use a custom
      * container implementation.
-     *
-     * @return \Cake\Container\ContainerInterface
      */
     protected function buildContainer(): ContainerInterface
     {
@@ -327,7 +317,6 @@ abstract class BaseApplication implements
      * Register application container services.
      *
      * @param \Cake\Container\ContainerInterface $container The Container to update.
-     * @return void
      */
     public function services(ContainerInterface $container): void
     {
@@ -337,7 +326,6 @@ abstract class BaseApplication implements
      * Register application events.
      *
      * @param \Cake\Event\EventManagerInterface $eventManager The global event manager to register listeners on
-     * @return \Cake\Event\EventManagerInterface
      */
     public function events(EventManagerInterface $eventManager): EventManagerInterface
     {
@@ -352,7 +340,6 @@ abstract class BaseApplication implements
      * - Invoke the controller.
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request
-     * @return \Psr\Http\Message\ResponseInterface
      */
     public function handle(
         ServerRequestInterface $request,

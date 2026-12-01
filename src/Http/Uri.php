@@ -350,7 +350,6 @@ class Uri implements UriInterface, Stringable
      * Apply a native mutation using PSR-7 exception semantics.
      *
      * @param callable(\Uri\Rfc3986\Uri): \Uri\Rfc3986\Uri $mutator The native mutation.
-     * @return static
      * @throws \InvalidArgumentException When a component is invalid.
      */
     protected function withNativeUri(callable $mutator): static
@@ -368,7 +367,6 @@ class Uri implements UriInterface, Stringable
      * Percent-encode a user or password component.
      *
      * @param string $part The user info part to filter.
-     * @return string
      */
     protected function filterUserInfoPart(string $part): string
     {
@@ -382,7 +380,6 @@ class Uri implements UriInterface, Stringable
      * Percent-encode a path, leaving already encoded sequences intact.
      *
      * @param string $path The path to filter.
-     * @return string
      */
     protected function filterPath(string $path): string
     {
@@ -396,7 +393,6 @@ class Uri implements UriInterface, Stringable
      * Percent-encode a query string, preserving its delimiters.
      *
      * @param string $query The query string to filter.
-     * @return string
      */
     protected function filterQuery(string $query): string
     {
@@ -409,7 +405,6 @@ class Uri implements UriInterface, Stringable
      * Percent-encode a fragment.
      *
      * @param string $fragment The fragment to filter.
-     * @return string
      */
     protected function filterFragment(string $fragment): string
     {
@@ -424,7 +419,6 @@ class Uri implements UriInterface, Stringable
      * Percent-encode a query key, query value or fragment.
      *
      * @param string $value The value to filter.
-     * @return string
      */
     protected function filterQueryOrFragment(string $value): string
     {
@@ -441,7 +435,6 @@ class Uri implements UriInterface, Stringable
      *
      * @param string $value The value to encode.
      * @param string $pattern The pattern matching the characters to encode.
-     * @return string
      */
     protected function encode(string $value, string $pattern): string
     {

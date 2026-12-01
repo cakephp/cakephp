@@ -442,8 +442,6 @@ class TableSchemaTest extends TestCase
 
     /**
      * Dataprovider for invalid addConstraint calls.
-     *
-     * @return array
      */
     public static function addConstraintErrorProvider(): array
     {
@@ -500,8 +498,6 @@ class TableSchemaTest extends TestCase
 
     /**
      * Dataprovider for invalid addIndex calls
-     *
-     * @return array
      */
     public static function addIndexErrorProvider(): array
     {
@@ -686,8 +682,6 @@ class TableSchemaTest extends TestCase
 
     /**
      * Provider for exceptionally bad foreign key data.
-     *
-     * @return array
      */
     public static function badForeignKeyProvider(): array
     {
@@ -741,8 +735,6 @@ class TableSchemaTest extends TestCase
 
     /**
      * Test that unserialization handles data from previous versions of CakePHP.
-     *
-     * @return void
      */
     public function testUnserializeCompat(): void
     {

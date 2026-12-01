@@ -212,7 +212,6 @@ class UploadedFile implements UploadedFileInterface
     /**
      * Ensure the upload succeeded and hasn't been moved yet.
      *
-     * @return void
      * @throws \RuntimeException
      */
     protected function assertMovable(): void
@@ -232,7 +231,6 @@ class UploadedFile implements UploadedFileInterface
      * Write the uploaded file stream to the given path.
      *
      * @param string $path The target path.
-     * @return void
      * @throws \RuntimeException When the target path can't be opened.
      */
     protected function writeFile(string $path): void
@@ -290,7 +288,6 @@ class UploadedFile implements UploadedFileInterface
      * @param \Psr\Http\Message\StreamInterface $stream The upload source.
      * @param resource $handle The destination handle.
      * @param string $path The destination path for error messages.
-     * @return void
      */
     protected function copyStream(StreamInterface $stream, mixed $handle, string $path): void
     {

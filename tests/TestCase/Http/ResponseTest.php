@@ -211,8 +211,6 @@ class ResponseTest extends TestCase
 
     /**
      * Data provider for content type tests.
-     *
-     * @return array
      */
     public static function charsetTypeProvider(): array
     {
@@ -1078,8 +1076,6 @@ class ResponseTest extends TestCase
 
     /**
      * Provider for various kinds of unacceptable files.
-     *
-     * @return array
      */
     public static function invalidFileProvider(): array
     {
@@ -1194,8 +1190,6 @@ class ResponseTest extends TestCase
 
     /**
      * A data provider for testing various ranges
-     *
-     * @return array
      */
     public static function rangeProvider(): array
     {
@@ -1281,8 +1275,6 @@ class ResponseTest extends TestCase
 
     /**
      * Provider for invalid range header values.
-     *
-     * @return array
      */
     public static function invalidFileRangeProvider(): array
     {

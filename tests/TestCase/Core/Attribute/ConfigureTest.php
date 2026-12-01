@@ -12,9 +12,6 @@ use TypeError;
 
 class ConfigureTest extends TestCase
 {
-    /**
-     * @return void
-     */
     public function testValidConfig(): void
     {
         $apiKey = '987654321';
@@ -26,9 +23,6 @@ class ConfigureTest extends TestCase
         $this->assertSame($apiKey, $client->apiKey);
     }
 
-    /**
-     * @return void
-     */
     public function testMissingConfig(): void
     {
         $container = new Container();

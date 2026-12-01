@@ -45,9 +45,6 @@ class MissingElementException extends MissingTemplateException
         parent::__construct($file, $paths, $code, $previous);
     }
 
-    /**
-     * @return string
-     */
     protected function displayName(): string
     {
         return $this->name;

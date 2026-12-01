@@ -172,7 +172,6 @@ class Response extends Message implements ResponseInterface
      * Validates the complete gzip container, including optional headers and the checksum.
      *
      * @param string $body Gzip encoded body.
-     * @return string
      * @throws \Cake\Core\Exception\CakeException When attempting to decode gzip content without gzdecode.
      */
     protected function decodeGzipBody(string $body): string
@@ -200,7 +199,6 @@ class Response extends Message implements ResponseInterface
      * - Parses and normalizes header names and values.
      *
      * @param list<string> $headers Headers to parse.
-     * @return void
      */
     protected function parseHeaders(array $headers): void
     {
@@ -226,8 +224,6 @@ class Response extends Message implements ResponseInterface
 
     /**
      * Check if the response status code was in the 2xx/3xx range
-     *
-     * @return bool
      */
     public function isOk(): bool
     {
@@ -236,8 +232,6 @@ class Response extends Message implements ResponseInterface
 
     /**
      * Check if the response status code was in the 2xx range
-     *
-     * @return bool
      */
     public function isSuccess(): bool
     {
@@ -246,8 +240,6 @@ class Response extends Message implements ResponseInterface
 
     /**
      * Check if the response had a redirect status code.
-     *
-     * @return bool
      */
     public function isRedirect(): bool
     {
@@ -300,8 +292,6 @@ class Response extends Message implements ResponseInterface
 
     /**
      * Get the encoding if it was set.
-     *
-     * @return string|null
      */
     public function getEncoding(): ?string
     {
@@ -337,8 +327,6 @@ class Response extends Message implements ResponseInterface
      *
      * This method exposes the response's CookieCollection
      * instance allowing you to interact with cookie objects directly.
-     *
-     * @return \Cake\Http\Cookie\CookieCollection
      */
     public function getCookieCollection(): CookieCollection
     {
@@ -381,8 +369,6 @@ class Response extends Message implements ResponseInterface
 
     /**
      * Lazily build the CookieCollection and cookie objects from the response header
-     *
-     * @return \Cake\Http\Cookie\CookieCollection
      */
     protected function buildCookieCollection(): CookieCollection
     {
@@ -396,8 +382,6 @@ class Response extends Message implements ResponseInterface
      *
      * Non-seekable bodies are consumed from their current position. For live
      * responses this waits until EOF and should not be used by monitoring.
-     *
-     * @return string
      */
     public function getStringBody(): string
     {
@@ -431,7 +415,6 @@ class Response extends Message implements ResponseInterface
      *
      * JSON objects and arrays are returned as arrays. JSON null is returned as null.
      *
-     * @return array|null
      * @throws \JsonException When the body is not valid JSON.
      * @throws \UnexpectedValueException When the JSON value is neither an array nor null.
      */
@@ -466,7 +449,6 @@ class Response extends Message implements ResponseInterface
      * Replace the body and discard decoded values from the previous body.
      *
      * @param \Psr\Http\Message\StreamInterface $body The new body.
-     * @return static
      */
     public function withBody(StreamInterface $body): static
     {
@@ -481,8 +463,6 @@ class Response extends Message implements ResponseInterface
 
     /**
      * Get the response body as XML decoded data.
-     *
-     * @return \SimpleXMLElement|null
      */
     public function getXml(): ?SimpleXMLElement
     {

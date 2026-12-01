@@ -73,8 +73,6 @@ class StoppableIterator extends Collection
     /**
      * Evaluates the condition and returns its result, this controls
      * whether more results will be yielded.
-     *
-     * @return bool
      */
     public function valid(): bool
     {

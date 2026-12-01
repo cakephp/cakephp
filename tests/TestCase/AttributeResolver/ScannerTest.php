@@ -680,7 +680,6 @@ class ScannerTest extends TestCase
      * @param array<string> $excludePaths Paths to exclude
      * @param \Cake\AttributeResolver\Parser|null $parser Parser to use
      * @param string|null $basePath Application base path
-     * @return \Cake\AttributeResolver\Scanner
      */
     private function createScanner(
         array $paths,

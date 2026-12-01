@@ -1417,8 +1417,6 @@ class EntityWithConcretePropertiesTest extends TestCase
 
     /**
      * Provides empty values
-     *
-     * @return array
      */
     public function emptyNamesProvider(): array
     {

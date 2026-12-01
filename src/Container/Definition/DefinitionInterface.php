@@ -39,14 +39,8 @@ interface DefinitionInterface extends ContainerAwareInterface
      */
     public function addTag(string $tag): self;
 
-    /**
-     * @return string
-     */
     public function getAlias(): string;
 
-    /**
-     * @return mixed
-     */
     public function getConcrete(): mixed;
 
     /**
@@ -56,23 +50,13 @@ interface DefinitionInterface extends ContainerAwareInterface
 
     /**
      * @param string $tag
-     * @return bool
      */
     public function hasTag(string $tag): bool;
 
-    /**
-     * @return bool
-     */
     public function isShared(): bool;
 
-    /**
-     * @return mixed
-     */
     public function resolve(): mixed;
 
-    /**
-     * @return mixed
-     */
     public function resolveNew(): mixed;
 
     /**

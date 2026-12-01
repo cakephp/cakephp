@@ -195,7 +195,6 @@ class StringAggExpression extends AggregateExpression
      *
      * @param mixed $part Function argument.
      * @param \Cake\Database\ValueBinder $binder Value binder.
-     * @return string
      */
     protected function stringifyPart(mixed $part, ValueBinder $binder): string
     {

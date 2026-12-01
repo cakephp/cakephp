@@ -81,8 +81,6 @@ class DateTimeTest extends TestCase
 
     /**
      * provider for timeAgoInWords() tests
-     *
-     * @return array
      */
     public static function timeAgoProvider(): array
     {
@@ -116,8 +114,6 @@ class DateTimeTest extends TestCase
 
     /**
      * provider for timeAgo with an end date.
-     *
-     * @return array
      */
     public static function timeAgoEndProvider(): array
     {
@@ -536,8 +532,6 @@ class DateTimeTest extends TestCase
 
     /**
      * Data provider for invalid values.
-     *
-     * @return array
      */
     public static function invalidDataProvider(): array
     {

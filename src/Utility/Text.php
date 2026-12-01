@@ -217,7 +217,6 @@ class Text
      * @param array $data A key => val array where each key stands for a placeholder variable name
      *     to be replaced with val
      * @param array<string, mixed> $options An array of options, see description above
-     * @return string
      * @link https://book.cakephp.org/5/en/core-libraries/text.html#text-insert
      */
     public static function insert(string $str, array $data, array $options = []): string
@@ -270,7 +269,6 @@ class Text
      *
      * @param string $str String to clean.
      * @param array<string, mixed> $options Options list.
-     * @return string
      * @see \Cake\Utility\Text::insert()
      * @link https://book.cakephp.org/5/en/core-libraries/text.html#text-cleaninsert
      */
@@ -721,7 +719,6 @@ class Text
      *
      * @param string $text The string being checked for length
      * @param array<string, mixed> $options An array of options.
-     * @return int
      */
     protected static function strlen(string $text, array $options): int
     {
@@ -761,7 +758,6 @@ class Text
      * @param int $start The position to begin extracting.
      * @param int|null $length The desired length.
      * @param array<string, mixed> $options An array of options.
-     * @return string
      */
     protected static function substr(string $text, int $start, ?int $length, array $options): string
     {
@@ -847,7 +843,6 @@ class Text
      * Removes the last word from the input text.
      *
      * @param string $text The input text
-     * @return string
      */
     protected static function removeLastWord(string $text): string
     {
@@ -937,7 +932,6 @@ class Text
      * Check if the string contain multibyte characters
      *
      * @param string $string value to test
-     * @return bool
      */
     public static function isMultibyte(string $string): bool
     {
@@ -999,7 +993,6 @@ class Text
      * to a string
      *
      * @param array<int> $array Array
-     * @return string
      */
     public static function ascii(array $array): string
     {
@@ -1080,7 +1073,6 @@ class Text
      * Set the default transliterator.
      *
      * @param \Transliterator $transliterator A `Transliterator` instance.
-     * @return void
      */
     public static function setTransliterator(Transliterator $transliterator): void
     {
@@ -1101,7 +1093,6 @@ class Text
      * Set default transliterator identifier string.
      *
      * @param string $transliteratorId Transliterator identifier.
-     * @return void
      */
     public static function setTransliteratorId(string $transliteratorId): void
     {
@@ -1122,7 +1113,6 @@ class Text
      *   instance, or a transliterator identifier string. If `null`, the default
      *   transliterator (identifier) set via `setTransliteratorId()` or
      *   `setTransliterator()` will be used.
-     * @return string
      * @see https://secure.php.net/manual/en/transliterator.transliterate.php
      * @link https://book.cakephp.org/5/en/core-libraries/text.html#text-transliterate
      */
@@ -1157,7 +1147,6 @@ class Text
      * @param string $string the string you want to slug
      * @param array<string, mixed>|string $options If string it will be use as replacement character
      *   or an array of options.
-     * @return string
      * @see Text::setTransliterator()
      * @see Text::setTransliteratorId()
      * @link https://book.cakephp.org/5/en/core-libraries/text.html#text-slug
@@ -1207,7 +1196,6 @@ class Text
      * @param int|null $length Number of characters to mask. Null masks from $offset to end of string.
      * @param string $maskCharacter The single Unicode code point character to use as the mask. Defaults to '*'.
      * @throws \InvalidArgumentException If $maskCharacter is not exactly a single character.
-     * @return string
      */
     public static function mask(
         string $string,
@@ -1258,7 +1246,6 @@ class Text
      * @param array<string> $needles List of substrings to search for match (case-sensitive) and mask.
      * @param string $maskCharacter Single masking character.
      * @throws \InvalidArgumentException If $maskCharacter is not exactly a single character.
-     * @return string
      */
     public static function maskValue(string $string, array $needles, string $maskCharacter = '*'): string
     {
@@ -1296,7 +1283,6 @@ class Text
      * @param array<string>|string $patterns One or more regex patterns.
      * @param string $maskCharacter Single masking character.
      * @throws \InvalidArgumentException If $maskCharacter is not exactly a single character.
-     * @return string
      */
     public static function maskRegex(string $string, array|string $patterns, string $maskCharacter = '*'): string
     {
@@ -1340,7 +1326,6 @@ class Text
      * @param int $showLeading Number of leading characters of each match to leave unmasked.
      * @param int $showTrailing Number of trailing characters of each match to leave unmasked.
      * @param string $maskCharacter Single masking character.
-     * @return string
      * @throws \InvalidArgumentException If $maskCharacter is not exactly a single character, or if $showLeading/$showTrailing are negative.
      */
     public static function maskPartialRegex(

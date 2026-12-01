@@ -105,7 +105,6 @@ class MysqlSchemaDialect extends SchemaDialect
      * - onUpdate : set for datetime/timestamp columns with `ON UPDATE` clauses.
      *
      * @param string $tableName The name of the table to describe columns on.
-     * @return array
      */
     public function describeColumns(string $tableName): array
     {
@@ -925,7 +924,6 @@ SQL;
      *
      * @param string $prefix The key prefix
      * @param array $data Key data.
-     * @return string
      */
     protected function keySql(string $prefix, array $data): string
     {

@@ -93,7 +93,6 @@ class Request extends Message implements RequestInterface
      * Add an array of headers to the request.
      *
      * @param array<non-empty-string, string|array<string>> $headers The headers to add.
-     * @return void
      */
     protected function addHeaders(array $headers): void
     {
@@ -221,7 +220,6 @@ class Request extends Message implements RequestInterface
      * Build a Host header, using IDNA for HTTP hostnames.
      *
      * @param \Psr\Http\Message\UriInterface $uri Request URI.
-     * @return string
      */
     protected function getHostHeader(UriInterface $uri): string
     {
@@ -240,7 +238,6 @@ class Request extends Message implements RequestInterface
      * Set and validate the HTTP method.
      *
      * @param string $method The HTTP method.
-     * @return void
      * @throws \InvalidArgumentException When the method is not a valid token.
      */
     protected function setMethod(string $method): void

@@ -65,7 +65,6 @@ class CommandFactory implements CommandFactoryInterface
      * Those commands are auto-wired by the container.
      *
      * @param class-string<\Cake\Console\CommandInterface> $className Command class name.
-     * @return bool
      */
     protected function hasConstructorDependencies(string $className): bool
     {

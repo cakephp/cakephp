@@ -61,7 +61,6 @@ return RectorConfig::configure()
         \Rector\DeadCode\Rector\ClassMethod\RemoveUnusedConstructorParamRector::class,
         \Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector::class,
         \Rector\DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector::class,
-        \Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector::class,
         \Rector\DeadCode\Rector\ConstFetch\RemovePhpVersionIdCheckRector::class,
         \Rector\DeadCode\Rector\Expression\RemoveDeadStmtRector::class,
         \Rector\DeadCode\Rector\For_\RemoveDeadIfForeachForRector::class,

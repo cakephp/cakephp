@@ -60,8 +60,6 @@ class Collection extends IteratorIterator implements CollectionInterface
 
     /**
      * Returns an array for serializing this object.
-     *
-     * @return array
      */
     public function __serialize(): array
     {
@@ -72,7 +70,6 @@ class Collection extends IteratorIterator implements CollectionInterface
      * Rebuilds the Collection instance.
      *
      * @param array $data Data array.
-     * @return void
      */
     public function __unserialize(array $data): void
     {

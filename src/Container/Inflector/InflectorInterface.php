@@ -5,14 +5,10 @@ namespace Cake\Container\Inflector;
 
 interface InflectorInterface
 {
-    /**
-     * @return string
-     */
     public function getType(): string;
 
     /**
      * @param object $object
-     * @return void
      */
     public function inflect(object $object): void;
 

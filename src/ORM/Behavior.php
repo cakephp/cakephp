@@ -177,7 +177,6 @@ class Behavior implements EventListenerInterface
      * the constructor and call parent.
      *
      * @param array<string, mixed> $config The configuration settings provided to this behavior.
-     * @return void
      */
     public function initialize(array $config): void
     {
@@ -232,7 +231,6 @@ class Behavior implements EventListenerInterface
      *
      * Checks that implemented keys contain values pointing at callable.
      *
-     * @return void
      * @throws \Cake\Core\Exception\CakeException if config are invalid
      */
     public function verifyConfig(): void
@@ -323,7 +321,6 @@ class Behavior implements EventListenerInterface
      * of child classes such that it is not necessary to use reflections to derive the available
      * method list. See core behaviors for examples
      *
-     * @return array
      * @throws \ReflectionException
      */
     public function implementedFinders(): array
@@ -410,7 +407,6 @@ class Behavior implements EventListenerInterface
      * Methods starting with `_` will be ignored, as will methods
      * declared on Cake\ORM\Behavior
      *
-     * @return array
      * @throws \ReflectionException
      */
     protected function reflectionCache(): array

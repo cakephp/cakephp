@@ -58,7 +58,6 @@ class MiddlewareQueue implements Countable, SeekableIterator
      * Resolve middleware name to a PSR 15 compliant middleware instance.
      *
      * @param \Psr\Http\Server\MiddlewareInterface|\Closure|string $middleware The middleware to resolve.
-     * @return \Psr\Http\Server\MiddlewareInterface
      * @throws \InvalidArgumentException If Middleware not found.
      */
     protected function resolve(MiddlewareInterface|Closure|string $middleware): MiddlewareInterface
@@ -222,8 +221,6 @@ class MiddlewareQueue implements Countable, SeekableIterator
      * Get the number of connected middleware layers.
      *
      * Implement the Countable interface.
-     *
-     * @return int
      */
     public function count(): int
     {
@@ -234,7 +231,6 @@ class MiddlewareQueue implements Countable, SeekableIterator
      * Seeks to a given position in the queue.
      *
      * @param int $position The position to seek to.
-     * @return void
      * @see \SeekableIterator::seek()
      */
     public function seek(int $position): void
@@ -249,7 +245,6 @@ class MiddlewareQueue implements Countable, SeekableIterator
     /**
      * Rewinds back to the first element of the queue.
      *
-     * @return void
      * @see \Iterator::rewind()
      */
     public function rewind(): void
@@ -260,7 +255,6 @@ class MiddlewareQueue implements Countable, SeekableIterator
     /**
      *  Returns the current middleware.
      *
-     * @return \Psr\Http\Server\MiddlewareInterface
      * @see \Iterator::current()
      */
     public function current(): MiddlewareInterface
@@ -279,7 +273,6 @@ class MiddlewareQueue implements Countable, SeekableIterator
     /**
      * Return the key of the middleware.
      *
-     * @return int
      * @see \Iterator::key()
      */
     public function key(): int
@@ -290,7 +283,6 @@ class MiddlewareQueue implements Countable, SeekableIterator
     /**
      * Moves the current position to the next middleware.
      *
-     * @return void
      * @see \Iterator::next()
      */
     public function next(): void
@@ -301,7 +293,6 @@ class MiddlewareQueue implements Countable, SeekableIterator
     /**
      * Checks if current position is valid.
      *
-     * @return bool
      * @see \Iterator::valid()
      */
     public function valid(): bool

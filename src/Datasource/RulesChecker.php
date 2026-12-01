@@ -297,7 +297,6 @@ class RulesChecker
      * @param \Cake\Datasource\EntityInterface $entity The entity to check for validity.
      * @param string $mode Either 'create, 'update' or 'delete'.
      * @param array<string, mixed> $options Extra options to pass to checker functions.
-     * @return bool
      * @throws \InvalidArgumentException if an invalid mode is passed.
      */
     public function check(EntityInterface $entity, string $mode, array $options = []): bool
@@ -316,7 +315,6 @@ class RulesChecker
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to check for validity.
      * @param array<string, mixed> $options Extra options to pass to checker functions.
-     * @return bool
      */
     public function checkCreate(EntityInterface $entity, array $options = []): bool
     {
@@ -333,7 +331,6 @@ class RulesChecker
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to check for validity.
      * @param array<string, mixed> $options Extra options to pass to checker functions.
-     * @return bool
      */
     public function checkUpdate(EntityInterface $entity, array $options = []): bool
     {
@@ -350,7 +347,6 @@ class RulesChecker
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to check for validity.
      * @param array<string, mixed> $options Extra options to pass to checker functions.
-     * @return bool
      */
     public function checkDelete(EntityInterface $entity, array $options = []): bool
     {
@@ -364,7 +360,6 @@ class RulesChecker
      * @param \Cake\Datasource\EntityInterface $entity The entity to check for validity.
      * @param array<string, mixed> $options Extra options to pass to checker functions.
      * @param array<\Cake\Datasource\RuleInvoker> $rules The list of rules that must be checked.
-     * @return bool
      */
     protected function checkRules(EntityInterface $entity, array $options = [], array $rules = []): bool
     {
@@ -384,7 +379,6 @@ class RulesChecker
      * @param callable $rule The rule to decorate
      * @param array|string|null $name The alias for a rule or an array of options
      * @param array<string, mixed> $options The options containing the error message and field.
-     * @return \Cake\Datasource\RuleInvoker
      */
     protected function addError(callable $rule, array|string|null $name = null, array $options = []): RuleInvoker
     {
@@ -407,7 +401,6 @@ class RulesChecker
      *
      * @param string $name The name to check
      * @param array<\Cake\Datasource\RuleInvoker> $rules The rules array to check
-     * @return void
      * @throws \Cake\Core\Exception\CakeException
      */
     protected function checkName(string $name, array $rules): void

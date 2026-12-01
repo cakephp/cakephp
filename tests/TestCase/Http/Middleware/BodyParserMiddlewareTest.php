@@ -33,8 +33,6 @@ class BodyParserMiddlewareTest extends TestCase
      * Data provider for HTTP method tests.
      *
      * HEAD and GET do not populate $_POST or request->data.
-     *
-     * @return array
      */
     public static function safeHttpMethodProvider(): array
     {
@@ -46,8 +44,6 @@ class BodyParserMiddlewareTest extends TestCase
 
     /**
      * Data provider for HTTP methods that can contain request bodies.
-     *
-     * @return array
      */
     public static function httpMethodProvider(): array
     {
@@ -58,8 +54,6 @@ class BodyParserMiddlewareTest extends TestCase
 
     /**
      * Data provider for JSON scalar and how it should be parsed
-     *
-     * @return array
      */
     public static function jsonScalarValues(): array
     {

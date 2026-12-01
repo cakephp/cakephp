@@ -45,8 +45,6 @@ class SlidingWindowRateLimiterTest extends TestCase
 
     /**
      * setUp method
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -63,8 +61,6 @@ class SlidingWindowRateLimiterTest extends TestCase
 
     /**
      * tearDown method
-     *
-     * @return void
      */
     public function tearDown(): void
     {
@@ -75,8 +71,6 @@ class SlidingWindowRateLimiterTest extends TestCase
 
     /**
      * Test basic rate limiting
-     *
-     * @return void
      */
     public function testBasicAttempt(): void
     {
@@ -90,8 +84,6 @@ class SlidingWindowRateLimiterTest extends TestCase
 
     /**
      * Test rate limit exceeded
-     *
-     * @return void
      */
     public function testRateLimitExceeded(): void
     {
@@ -114,8 +106,6 @@ class SlidingWindowRateLimiterTest extends TestCase
 
     /**
      * Test different identifiers have separate limits
-     *
-     * @return void
      */
     public function testSeparateIdentifiers(): void
     {
@@ -138,8 +128,6 @@ class SlidingWindowRateLimiterTest extends TestCase
 
     /**
      * Test cost parameter
-     *
-     * @return void
      */
     public function testCost(): void
     {
@@ -170,8 +158,6 @@ class SlidingWindowRateLimiterTest extends TestCase
 
     /**
      * Test reset functionality
-     *
-     * @return void
      */
     public function testReset(): void
     {
@@ -197,8 +183,6 @@ class SlidingWindowRateLimiterTest extends TestCase
 
     /**
      * Test the previous window is weighted by its remaining overlap
-     *
-     * @return void
      */
     public function testSlidingWindowDecay(): void
     {
@@ -217,8 +201,6 @@ class SlidingWindowRateLimiterTest extends TestCase
 
     /**
      * Test an exhausted limit stays exhausted for the rest of the window
-     *
-     * @return void
      */
     public function testNoDecayWithinCurrentWindow(): void
     {
@@ -245,8 +227,6 @@ class SlidingWindowRateLimiterTest extends TestCase
 
     /**
      * Test repeated attempts do not decay the previous window again
-     *
-     * @return void
      */
     public function testRepeatedAttemptsDoNotCompoundDecay(): void
     {
@@ -273,8 +253,6 @@ class SlidingWindowRateLimiterTest extends TestCase
 
     /**
      * Test the previous window is dropped once it no longer overlaps
-     *
-     * @return void
      */
     public function testPreviousWindowExpires(): void
     {
@@ -292,8 +270,6 @@ class SlidingWindowRateLimiterTest extends TestCase
 
     /**
      * Test cache entries in the old single-counter format are still honored
-     *
-     * @return void
      */
     public function testLegacyCacheEntry(): void
     {
@@ -310,8 +286,6 @@ class SlidingWindowRateLimiterTest extends TestCase
 
     /**
      * Test window expiration
-     *
-     * @return void
      */
     public function testWindowExpiration(): void
     {
@@ -337,8 +311,6 @@ class SlidingWindowRateLimiterTest extends TestCase
 
     /**
      * Test reset time calculation
-     *
-     * @return void
      */
     public function testResetTime(): void
     {
@@ -355,8 +327,6 @@ class SlidingWindowRateLimiterTest extends TestCase
 
     /**
      * Test that a zero window is rejected
-     *
-     * @return void
      */
     public function testZeroWindow(): void
     {
