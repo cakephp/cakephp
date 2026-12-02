@@ -31,6 +31,14 @@ class PostgresSchemaDialect extends SchemaDialect
     public const DEFAULT_SRID = 4326;
 
     /**
+     * @var list<string>
+     */
+    protected const POSTGIS_CONTAINER_TYPES = [
+        TableSchemaInterface::TYPE_GEOMETRY,
+        TableSchemaInterface::TYPE_GEOGRAPHY,
+    ];
+
+    /**
      * @const string
      */
     final protected const DEFAULT_SCHEMA = 'public';
@@ -221,7 +229,7 @@ class PostgresSchemaDialect extends SchemaDialect
             return ['type' => TableSchemaInterface::TYPE_JSON, 'length' => null];
         }
 
-        if (in_array($col, ['geometry', 'geography'], true)) {
+        if (in_array($col, static::POSTGIS_CONTAINER_TYPES, true)) {
             return ['type' => $col, 'length' => null];
         }
 
@@ -309,7 +317,7 @@ class PostgresSchemaDialect extends SchemaDialect
 
         $postgisColumns = [];
         $udtTypes = array_column($rows, 'udt_name');
-        foreach (['geometry', 'geography'] as $postgisType) {
+        foreach (static::POSTGIS_CONTAINER_TYPES as $postgisType) {
             if (in_array($postgisType, $udtTypes, true)) {
                 $postgisColumns += $this->describePostgisColumns($postgisType, $name, $schema, $config['database']);
             }
@@ -363,7 +371,7 @@ class PostgresSchemaDialect extends SchemaDialect
 
             // Add PostGIS metadata for geometry/geography columns
             if (isset($postgisColumns[$row['name']])) {
-                $field['geometryType'] = ucfirst(strtolower($postgisColumns[$row['name']]['type']));
+                $field['subtype'] = ucfirst(strtolower($postgisColumns[$row['name']]['type']));
                 $field['srid'] = $postgisColumns[$row['name']]['srid'];
             }
 
@@ -815,8 +823,21 @@ class PostgresSchemaDialect extends SchemaDialect
             unset($column['default']);
         }
 
+        // An explicit subtype on a geometry/geography column selects the PostGIS
+        // container and subtype. Without it, the legacy GEOGRAPHY mapping is used.
+        $hasSubtype = in_array($column['type'], static::POSTGIS_CONTAINER_TYPES, true) &&
+            !empty($column['subtype']);
+
         $foundType = false;
-        if (isset($typeMap[$column['type']])) {
+        if ($hasSubtype) {
+            $out .= sprintf(
+                ' %s(%s, %d)',
+                strtoupper($column['type']),
+                $column['subtype'],
+                $column['srid'] ?? self::DEFAULT_SRID,
+            );
+            $foundType = true;
+        } elseif (isset($typeMap[$column['type']])) {
             $out .= $typeMap[$column['type']];
             $foundType = true;
         }
@@ -879,7 +900,7 @@ class PostgresSchemaDialect extends SchemaDialect
         ) {
             $out .= '(' . $column['length'] . ',' . (int)$column['precision'] . ')';
         }
-        if (in_array($column['type'], TableSchemaInterface::GEOSPATIAL_TYPES, true)) {
+        if (!$hasSubtype && in_array($column['type'], TableSchemaInterface::GEOSPATIAL_TYPES, true)) {
             $out = sprintf($out, $column['srid'] ?? self::DEFAULT_SRID);
         }
 

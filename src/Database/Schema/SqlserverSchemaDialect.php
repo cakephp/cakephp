@@ -221,9 +221,7 @@ class SqlserverSchemaDialect extends SchemaDialect
             return ['type' => TableSchemaInterface::TYPE_GEOMETRY];
         }
         if ($col === 'geography') {
-            // SQLserver only has one generic geometry type that
-            // we map to point.
-            return ['type' => TableSchemaInterface::TYPE_POINT];
+            return ['type' => TableSchemaInterface::TYPE_GEOGRAPHY];
         }
 
         return ['type' => TableSchemaInterface::TYPE_STRING, 'length' => null];

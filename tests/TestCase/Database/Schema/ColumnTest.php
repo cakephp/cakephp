@@ -17,7 +17,7 @@ class ColumnTest extends TestCase
 {
     /**
      * Unserializing column data created by an older CakePHP version (where a
-     * promoted property such as `fixed` or `geometryType` did not yet exist)
+     * promoted property such as `fixed` or `subtype` did not yet exist)
      * must not throw "must not be accessed before initialization".
      *
      * @link https://github.com/cakephp/cakephp/issues/19562
@@ -29,7 +29,7 @@ class ColumnTest extends TestCase
         // Simulate a legacy serialized payload: remove properties added after
         // Column first shipped so they are absent from the serialized data.
         Closure::bind(function (): void {
-            unset($this->fixed, $this->geometryType);
+            unset($this->fixed, $this->subtype);
         }, $column, Column::class)();
 
         $restored = unserialize(serialize($column));
@@ -38,7 +38,7 @@ class ColumnTest extends TestCase
         $this->assertNull($restored->getFixed());
         $result = $restored->toArray();
         $this->assertNull($result['fixed']);
-        $this->assertArrayNotHasKey('geometryType', $result);
+        $this->assertArrayNotHasKey('subtype', $result);
     }
 
     public function testSetName(): void
