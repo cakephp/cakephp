@@ -19,22 +19,17 @@ RUN set -eux; \
         libxslt-dev \
         libzip-dev \
         postgresql-dev; \
-    apk add --no-cache \
-        freetype \
-        gmp \
-        icu-libs \
-        libintl \
-        libjpeg-turbo \
-        libpng \
-        libpq \
-        libwebp \
-        libxml2 \
-        libxslt \
-        libzip; \
     docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp; \
     docker-php-ext-install -j "$(nproc)" \
         bcmath exif gd gettext gmp intl mysqli pcntl \
         pdo_mysql pdo_pgsql pgsql soap sockets xsl zip; \
+    runDeps="$( \
+        scanelf --needed --nobanner --format '%n#p' --recursive /usr/local/lib/php/extensions \
+            | tr ',' '\n' \
+            | sort -u \
+            | awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' \
+    )"; \
+    apk add --no-cache --virtual .php-ext-rundeps $runDeps; \
     apk del .build-deps; \
     php -r 'foreach (["bcmath", "exif", "gd", "gettext", "gmp", "intl", "mysqli", "pcntl", "pdo_mysql", "pdo_pgsql", "pdo_sqlite", "pgsql", "soap", "sockets", "sqlite3", "xsl", "zip"] as $extension) { if (!extension_loaded($extension)) { fwrite(STDERR, "Missing PHP extension: $extension\n"); exit(1); } }'; \
     php-fpm -t
