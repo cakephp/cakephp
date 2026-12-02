@@ -21,6 +21,7 @@ use Cake\Http\Cookie\CookieCollection;
 use Cake\Http\Cookie\CookieInterface;
 use Cake\Http\Exception\NotFoundException;
 use Cake\Http\Link\LinkProvider;
+use Cake\Utility\Text;
 use DateTime;
 use DateTimeInterface;
 use DateTimeZone;
@@ -898,12 +899,23 @@ class Response implements ResponseInterface, Stringable
      */
     public function withDownload(string $filename): static
     {
+        // ASCII fallback for clients that ignore `filename*`: transliterate what can be
+        // transliterated, then replace what is left and the characters a quoted string can't hold
+        $fallback = $filename;
+        if (preg_match('//u', $filename)) {
+            $fallback = Text::transliterate($filename);
+        }
         $pattern = '/[^\x20-\x7e]|["\\\\%]/';
-        $fallback = (string)(preg_replace($pattern . 'u', '_', $filename) ?? preg_replace($pattern, '_', $filename));
+        $fallback = (string)(preg_replace($pattern . 'u', '_', $fallback) ?? preg_replace($pattern, '_', $fallback));
 
         $disposition = 'attachment; filename="' . $fallback . '"';
         if ($fallback !== $filename) {
-            $disposition .= "; filename*=UTF-8''" . rawurlencode($filename);
+            // RFC 8187 attr-char allows these without percent-encoding
+            $encoded = strtr(rawurlencode($filename), [
+                '%21' => '!', '%23' => '#', '%24' => '$', '%26' => '&',
+                '%2B' => '+', '%5E' => '^', '%60' => '`', '%7C' => '|',
+            ]);
+            $disposition .= "; filename*=UTF-8''" . $encoded;
         }
 
         return $this->withHeader('Content-Disposition', $disposition);

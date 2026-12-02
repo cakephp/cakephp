@@ -364,15 +364,31 @@ class ResponseTest extends TestCase
         return [
             'non-ASCII' => [
                 'rapor-çalışma.pdf',
-                'attachment; filename="rapor-_al__ma.pdf"; filename*=UTF-8\'\'rapor-%C3%A7al%C4%B1%C5%9Fma.pdf',
+                'attachment; filename="rapor-calisma.pdf"; filename*=UTF-8\'\'rapor-%C3%A7al%C4%B1%C5%9Fma.pdf',
             ],
             'non-Latin' => [
                 'пример.txt',
-                'attachment; filename="______.txt"; filename*=UTF-8\'\'%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80.txt',
+                'attachment; filename="primer.txt"; filename*=UTF-8\'\'%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80.txt',
             ],
             'quotes' => [
                 'the "best" report.csv',
                 'attachment; filename="the _best_ report.csv"; filename*=UTF-8\'\'the%20%22best%22%20report.csv',
+            ],
+            'German' => [
+                'Größe-Übersicht.pdf',
+                'attachment; filename="Grosse-Ubersicht.pdf"; filename*=UTF-8\'\'Gr%C3%B6%C3%9Fe-%C3%9Cbersicht.pdf',
+            ],
+            'characters not transliterated to ASCII' => [
+                '😀 notes.txt',
+                'attachment; filename="_ notes.txt"; filename*=UTF-8\'\'%F0%9F%98%80%20notes.txt',
+            ],
+            'attr-chars are not percent-encoded' => [
+                'ç!#$&+^`|.txt',
+                'attachment; filename="c!#$&+^`|.txt"; filename*=UTF-8\'\'%C3%A7!#$&+^`|.txt',
+            ],
+            'invalid UTF-8' => [
+                "a\xffb.txt",
+                'attachment; filename="a_b.txt"; filename*=UTF-8\'\'a%FFb.txt',
             ],
             'backslash and percent' => [
                 'a\\b 100%.txt',
