@@ -2765,7 +2765,7 @@ class SelectQueryTest extends TestCase
         $result = $table->find()
             ->contain(['Authors' => function (SelectQuery $q) {
                 return $q->select([
-                    'author' => $q->func()->concat(['Authors.name' => 'literal', '!']),
+                    'author' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
                 ]);
             }])
             ->where(['Articles.id' => 1])
@@ -2786,7 +2786,7 @@ class SelectQueryTest extends TestCase
             ->select(['Articles.id', 'Articles.author_id', 'Authors.name'])
             ->contain(['Authors' => function (SelectQuery $q) {
                 return $q->select([
-                    'author_label' => $q->func()->concat(['Authors.name' => 'literal', '!']),
+                    'author_label' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
                 ]);
             }])
             ->where(['Articles.id' => 1])
@@ -2811,7 +2811,7 @@ class SelectQueryTest extends TestCase
             ->contain([
                 'Articles' => function (SelectQuery $q) {
                     return $q->select([
-                        'article_label' => $q->func()->concat(['Articles.title' => 'literal', '!']),
+                        'article_label' => $q->func()->concat(['Articles.title' => 'identifier', '!']),
                     ]);
                 },
                 'Articles.Authors',
@@ -2839,7 +2839,7 @@ class SelectQueryTest extends TestCase
                 'Articles' => function (SelectQuery $q) {
                     return $q
                         ->select([
-                            'article_label' => $q->func()->concat(['Articles.title' => 'literal', '!']),
+                            'article_label' => $q->func()->concat(['Articles.title' => 'identifier', '!']),
                         ])
                         ->contain('Authors');
                 },
@@ -2864,7 +2864,7 @@ class SelectQueryTest extends TestCase
             ->contain(['Authors' => function (SelectQuery $q) {
                 return $q
                     ->select([
-                        'author_label' => $q->func()->concat(['Authors.name' => 'literal', '!']),
+                        'author_label' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
                     ])
                     ->formatResults(function (CollectionInterface $authors) {
                         return $authors->map(function (EntityInterface $author) {
@@ -2893,7 +2893,7 @@ class SelectQueryTest extends TestCase
         $result = $table->find()
             ->matching('Authors', function (SelectQuery $q) {
                 return $q->select([
-                    'author_label' => $q->func()->concat(['Authors.name' => 'literal', '!']),
+                    'author_label' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
                 ]);
             })
             ->where(['Articles.id' => 1])
@@ -2914,7 +2914,7 @@ class SelectQueryTest extends TestCase
         $result = $table->find()
             ->contain(['Authors' => function (SelectQuery $q) {
                 return $q->select([
-                    'Authors__full_name' => $q->func()->concat(['Authors.name' => 'literal', '!']),
+                    'Authors__full_name' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
                 ]);
             }])
             ->where(['Articles.id' => 1])
