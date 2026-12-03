@@ -19,6 +19,7 @@ namespace Cake\Test\TestCase\ORM\Query;
 use AssertionError;
 use Cake\Cache\CacheEngine;
 use Cake\Cache\Engine\FileEngine;
+use Cake\Collection\CollectionInterface;
 use Cake\Database\Connection;
 use Cake\Database\Driver\Mysql;
 use Cake\Database\Driver\Sqlite;
@@ -33,6 +34,7 @@ use Cake\Database\StatementInterface;
 use Cake\Database\TypeMap;
 use Cake\Database\ValueBinder;
 use Cake\Datasource\ConnectionManager;
+use Cake\Datasource\EntityInterface;
 use Cake\Datasource\ResultSetInterface;
 use Cake\Event\EventInterface;
 use Cake\I18n\DateTime;
@@ -2749,6 +2751,178 @@ class SelectQueryTest extends TestCase
         // The name field we selected should also be present
         $this->assertTrue($result->author->has('name'));
         $this->assertEquals('mariano', $result->author->name);
+    }
+
+    /**
+     * A contain selecting only aliases that land on the source row must not
+     * get the target primary key added, or the target entity overwrites them.
+     */
+    public function testContainWithOnlySourceRowAliases(): void
+    {
+        $table = $this->getTableLocator()->get('Articles');
+        $table->belongsTo('Authors');
+
+        $result = $table->find()
+            ->contain(['Authors' => function (SelectQuery $q) {
+                return $q->select([
+                    'author' => $q->func()->concat(['Authors.name' => 'literal', '!']),
+                ]);
+            }])
+            ->where(['Articles.id' => 1])
+            ->first();
+
+        $this->assertSame('mariano!', $result->author);
+    }
+
+    /**
+     * Target fields selected on the parent query still get the primary key added.
+     */
+    public function testContainWithSourceRowAliasAndParentTargetField(): void
+    {
+        $table = $this->getTableLocator()->get('Articles');
+        $table->belongsTo('Authors');
+
+        $result = $table->find()
+            ->select(['Articles.id', 'Articles.author_id', 'Authors.name'])
+            ->contain(['Authors' => function (SelectQuery $q) {
+                return $q->select([
+                    'author_label' => $q->func()->concat(['Authors.name' => 'literal', '!']),
+                ]);
+            }])
+            ->where(['Articles.id' => 1])
+            ->first();
+
+        $this->assertSame('mariano!', $result->author_label);
+        $this->assertInstanceOf(Entity::class, $result->author);
+        $this->assertSame(1, $result->author->id);
+        $this->assertSame('mariano', $result->author->name);
+    }
+
+    /**
+     * A target row is still built when nested associations have to be attached to it.
+     */
+    public function testContainWithSourceRowAliasAndNestedAssociation(): void
+    {
+        $table = $this->getTableLocator()->get('Comments');
+        $table->belongsTo('Articles');
+        $table->Articles->belongsTo('Authors');
+
+        $result = $table->find()
+            ->contain([
+                'Articles' => function (SelectQuery $q) {
+                    return $q->select([
+                        'article_label' => $q->func()->concat(['Articles.title' => 'literal', '!']),
+                    ]);
+                },
+                'Articles.Authors',
+            ])
+            ->where(['Comments.id' => 1])
+            ->first();
+
+        $this->assertSame('First Article!', $result->article_label);
+        $this->assertInstanceOf(Entity::class, $result->article);
+        $this->assertSame(1, $result->article->id);
+        $this->assertSame('mariano', $result->article->author->name);
+    }
+
+    /**
+     * Nested associations added inside the query builder also need the target row.
+     */
+    public function testContainWithSourceRowAliasAndBuilderNestedAssociation(): void
+    {
+        $table = $this->getTableLocator()->get('Comments');
+        $table->belongsTo('Articles');
+        $table->Articles->belongsTo('Authors');
+
+        $result = $table->find()
+            ->contain([
+                'Articles' => function (SelectQuery $q) {
+                    return $q
+                        ->select([
+                            'article_label' => $q->func()->concat(['Articles.title' => 'literal', '!']),
+                        ])
+                        ->contain('Authors');
+                },
+            ])
+            ->where(['Comments.id' => 1])
+            ->first();
+
+        $this->assertSame('First Article!', $result->article_label);
+        $this->assertSame(1, $result->article->id);
+        $this->assertSame('mariano', $result->article->author->name);
+    }
+
+    /**
+     * Result formatters of the association still get the target entity.
+     */
+    public function testContainWithSourceRowAliasAndFormatter(): void
+    {
+        $table = $this->getTableLocator()->get('Articles');
+        $table->belongsTo('Authors');
+
+        $result = $table->find()
+            ->contain(['Authors' => function (SelectQuery $q) {
+                return $q
+                    ->select([
+                        'author_label' => $q->func()->concat(['Authors.name' => 'literal', '!']),
+                    ])
+                    ->formatResults(function (CollectionInterface $authors) {
+                        return $authors->map(function (EntityInterface $author) {
+                            $author->set('formatted', true);
+
+                            return $author;
+                        });
+                    });
+            }])
+            ->where(['Articles.id' => 1])
+            ->first();
+
+        $this->assertSame('mariano!', $result->author_label);
+        $this->assertSame(1, $result->author->id);
+        $this->assertTrue($result->author->formatted);
+    }
+
+    /**
+     * Matching data keeps the target primary key when only source row aliases are selected.
+     */
+    public function testMatchingWithSourceRowAlias(): void
+    {
+        $table = $this->getTableLocator()->get('Articles');
+        $table->belongsTo('Authors');
+
+        $result = $table->find()
+            ->matching('Authors', function (SelectQuery $q) {
+                return $q->select([
+                    'author_label' => $q->func()->concat(['Authors.name' => 'literal', '!']),
+                ]);
+            })
+            ->where(['Articles.id' => 1])
+            ->first();
+
+        $this->assertSame('mariano!', $result->author_label);
+        $this->assertSame(1, $result->_matchingData['Authors']->id);
+    }
+
+    /**
+     * Prefixed aliases are nested into the target entity, so the primary key is added.
+     */
+    public function testContainWithPrefixedExpressionAlias(): void
+    {
+        $table = $this->getTableLocator()->get('Articles');
+        $table->belongsTo('Authors');
+
+        $result = $table->find()
+            ->contain(['Authors' => function (SelectQuery $q) {
+                return $q->select([
+                    'Authors__full_name' => $q->func()->concat(['Authors.name' => 'literal', '!']),
+                ]);
+            }])
+            ->where(['Articles.id' => 1])
+            ->first();
+
+        $this->assertInstanceOf(Entity::class, $result->author);
+        $this->assertSame(1, $result->author->id);
+        $this->assertSame('mariano!', $result->author->full_name);
     }
 
     /**
