@@ -133,6 +133,7 @@ class RedisEngineTest extends TestCase
             'clearUsesFlushDb' => false,
             'failover' => null,
             'allowedClasses' => true,
+            'username' => null,
         ];
         $this->assertEquals($expecting, $config);
     }
@@ -168,6 +169,7 @@ class RedisEngineTest extends TestCase
             'clearUsesFlushDb' => false,
             'failover' => null,
             'allowedClasses' => true,
+            'username' => null,
         ];
         $this->assertEquals($expecting, $config);
     }
@@ -252,6 +254,7 @@ class RedisEngineTest extends TestCase
             'clearUsesFlushDb' => false,
             'failover' => null,
             'allowedClasses' => true,
+            'username' => null,
         ];
         $this->assertEquals($expecting, $config);
     }

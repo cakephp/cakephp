@@ -138,6 +138,7 @@ class RedisClusterEngineTest extends TestCase
             'clearUsesFlushDb' => false,
             'failover' => null,
             'allowedClasses' => true,
+            'username' => null,
         ];
         $this->assertEquals($expecting, $config);
     }
