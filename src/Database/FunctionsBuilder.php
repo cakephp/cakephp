@@ -422,7 +422,7 @@ class FunctionsBuilder
             $path = new JsonPathExpression($path);
         }
 
-        $params = $this->toLiteralParam($expression) + [$path];
+        $params = array_merge($this->toLiteralParam($expression), [$path]);
 
         return new FunctionExpression('JSON_EXISTS', $params, [], 'boolean');
     }
@@ -452,7 +452,7 @@ class FunctionsBuilder
             $path = new JsonPathExpression($path);
         }
 
-        $params = $this->toLiteralParam($expression) + [$path];
+        $params = array_merge($this->toLiteralParam($expression), [$path]);
 
         return new FunctionExpression('JSON_VALUE', $params, $types, $returnType ?? $path->getReturnType());
     }
