@@ -175,14 +175,10 @@ class RedisEngineTest extends TestCase
     }
 
     /**
-     * Test that the username and password from the DSN userinfo reach the config.
+     * Test that username and password are sent together to auth() for Redis ACL.
      */
-    public function testConfigDsnWithUsername(): void
+    public function testConnectWithUsername(): void
     {
-        Cache::setConfig('redis_dsn_acl', [
-            'url' => 'redis://cake:secret@localhost:' . $this->port . '?database=1&prefix=redis_',
-        ]);
-
         $Redis = Mockery::mock(RedisEngine::class)
             ->makePartial();
 
