@@ -233,6 +233,7 @@ class RedisEngineTest extends TestCase
             'password string' => ['secret', null],
             'credentials array' => [['cake', 'secret'], null],
             'default username' => ['secret', 'default'],
+            'zero password' => ['0', null],
         ];
     }
 
@@ -289,6 +290,9 @@ class RedisEngineTest extends TestCase
             'credentials array as password' => [null, ['cake', 'secret'], ['cake', 'secret']],
             'default username' => ['default', 'secret', 'secret'],
             'username and password' => ['cake', 'secret', ['cake', 'secret']],
+            'empty username' => ['', 'secret', 'secret'],
+            'zero username' => ['0', 'secret', ['0', 'secret']],
+            'zero password' => ['cake', '0', ['cake', '0']],
         ];
     }
 

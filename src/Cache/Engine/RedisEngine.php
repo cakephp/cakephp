@@ -281,7 +281,7 @@ class RedisEngine extends CacheEngine
             return false;
         }
 
-        if ($return && $this->_config['password']) {
+        if ($return && $this->hasCredential($this->_config['password'])) {
             $return = $this->_Redis->auth($this->authCredentials());
         }
         if ($return) {
@@ -302,11 +302,28 @@ class RedisEngine extends CacheEngine
     protected function authCredentials(): mixed
     {
         $username = $this->_config['username'];
-        if ($username && $username !== 'default' && $this->_config['password']) {
+        if (
+            $this->hasCredential($username) &&
+            $username !== 'default' &&
+            $this->hasCredential($this->_config['password'])
+        ) {
             return [$username, $this->_config['password']];
         }
 
         return $this->_config['password'];
+    }
+
+    /**
+     * Check whether a username or password is set.
+     *
+     * Unlike a truthy check, values such as `'0'` are treated as set.
+     *
+     * @param mixed $value The configured username or password.
+     * @return bool
+     */
+    protected function hasCredential(mixed $value): bool
+    {
+        return !in_array($value, [null, false, '', []], true);
     }
 
     /**
