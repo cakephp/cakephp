@@ -284,7 +284,7 @@ class RedisEngine extends CacheEngine
         if ($return && $this->_config['password']) {
             $credentials = $this->_config['username']
                 ? [$this->_config['username'], $this->_config['password']]
-                : [$this->_config['password']];
+                : $this->_config['password'];
             $return = $this->_Redis->auth($credentials);
         }
         if ($return) {
