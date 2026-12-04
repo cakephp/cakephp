@@ -22,6 +22,7 @@ use Cake\Cache\Engine\RedisEngine;
 use Cake\TestSuite\TestCase;
 use DateInterval;
 use Mockery;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Redis;
 use stdClass;
 use function Cake\Core\env;
@@ -224,9 +225,22 @@ class RedisEngineTest extends TestCase
     }
 
     /**
-     * Test that only the password is sent to auth() when no username is configured.
+     * @return array<string, array{0: array|string}>
      */
-    public function testConnectWithPasswordOnly(): void
+    public static function passwordOnlyProvider(): array
+    {
+        return [
+            'password string' => ['secret'],
+            'credentials array' => [['cake', 'secret']],
+        ];
+    }
+
+    /**
+     * Test that the password is sent to auth() as-is when no username is configured,
+     * keeping support for passing `['user', 'secret']` as the password.
+     */
+    #[DataProvider('passwordOnlyProvider')]
+    public function testConnectWithPasswordOnly(array|string $password): void
     {
         $Redis = Mockery::mock(RedisEngine::class)
             ->makePartial();
@@ -239,7 +253,7 @@ class RedisEngineTest extends TestCase
 
         $phpredis->shouldReceive('auth')
             ->once()
-            ->with(['secret'])
+            ->with($password)
             ->andReturn(true);
 
         $phpredis->shouldReceive('select')
@@ -254,7 +268,7 @@ class RedisEngineTest extends TestCase
         $config = [
             'port' => $this->port,
             'persistent' => false,
-            'password' => 'secret',
+            'password' => $password,
         ];
 
         $this->assertTrue($Redis->init($config + Cache::pool('redis')->getConfig()));
