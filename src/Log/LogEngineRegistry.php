@@ -75,8 +75,10 @@ class LogEngineRegistry extends ObjectRegistry
         }
 
         if (is_callable($class)) {
-            return $class($alias);
+            $class = $class($alias);
         }
+
+        assert($class instanceof LoggerInterface, 'Logger must implement Psr\Log\LoggerInterface');
 
         return $class;
     }
