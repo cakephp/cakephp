@@ -282,7 +282,8 @@ class RedisEngine extends CacheEngine
         }
 
         if ($return && $this->_config['password']) {
-            $credentials = $this->_config['username']
+            // The `default` user only needs the password, which keeps Redis < 6 working.
+            $credentials = $this->_config['username'] && $this->_config['username'] !== 'default'
                 ? [$this->_config['username'], $this->_config['password']]
                 : $this->_config['password'];
             $return = $this->_Redis->auth($credentials);
