@@ -224,6 +224,43 @@ class RedisEngineTest extends TestCase
     }
 
     /**
+     * Test that only the password is sent to auth() when no username is configured.
+     */
+    public function testConnectWithPasswordOnly(): void
+    {
+        $Redis = Mockery::mock(RedisEngine::class)
+            ->makePartial();
+
+        $phpredis = Mockery::mock(Redis::class);
+
+        $phpredis->shouldReceive('connect')
+            ->once()
+            ->andReturn(true);
+
+        $phpredis->shouldReceive('auth')
+            ->once()
+            ->with(['secret'])
+            ->andReturn(true);
+
+        $phpredis->shouldReceive('select')
+            ->once()
+            ->andReturn(true);
+
+        $Redis->shouldAllowMockingProtectedMethods();
+        $Redis->shouldReceive('_createRedisInstance')
+            ->once()
+            ->andReturn($phpredis);
+
+        $config = [
+            'port' => $this->port,
+            'persistent' => false,
+            'password' => 'secret',
+        ];
+
+        $this->assertTrue($Redis->init($config + Cache::pool('redis')->getConfig()));
+    }
+
+    /**
      * testConfigDsnSSLContext method
      */
     public function testConfigDsnSSLContext(): void
