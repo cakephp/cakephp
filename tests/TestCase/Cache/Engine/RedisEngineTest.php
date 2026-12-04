@@ -225,22 +225,24 @@ class RedisEngineTest extends TestCase
     }
 
     /**
-     * @return array<string, array{0: array|string}>
+     * @return array<string, array{0: array|string, 1: string|null}>
      */
     public static function passwordOnlyProvider(): array
     {
         return [
-            'password string' => ['secret'],
-            'credentials array' => [['cake', 'secret']],
+            'password string' => ['secret', null],
+            'credentials array' => [['cake', 'secret'], null],
+            'default username' => ['secret', 'default'],
         ];
     }
 
     /**
-     * Test that the password is sent to auth() as-is when no username is configured,
-     * keeping support for passing `['user', 'secret']` as the password.
+     * Test that the password is sent to auth() as-is when no username, or the
+     * `default` username, is configured. Keeps support for passing
+     * `['user', 'secret']` as the password and for Redis < 6.
      */
     #[DataProvider('passwordOnlyProvider')]
-    public function testConnectWithPasswordOnly(array|string $password): void
+    public function testConnectWithPasswordOnly(array|string $password, ?string $username): void
     {
         $Redis = Mockery::mock(RedisEngine::class)
             ->makePartial();
@@ -268,6 +270,7 @@ class RedisEngineTest extends TestCase
         $config = [
             'port' => $this->port,
             'persistent' => false,
+            'username' => $username,
             'password' => $password,
         ];
 
