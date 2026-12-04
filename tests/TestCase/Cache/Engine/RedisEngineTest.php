@@ -175,6 +175,17 @@ class RedisEngineTest extends TestCase
     }
 
     /**
+     * Test that the username and password from the DSN userinfo are parsed into the config.
+     */
+    public function testConfigDsnWithUsername(): void
+    {
+        $config = Cache::parseDsn('redis://cake:secret@localhost:6379');
+
+        $this->assertSame('cake', $config['username']);
+        $this->assertSame('secret', $config['password']);
+    }
+
+    /**
      * Test that username and password are sent together to auth() for Redis ACL.
      */
     public function testConnectWithUsername(): void
