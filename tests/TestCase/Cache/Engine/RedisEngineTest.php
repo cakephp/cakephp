@@ -581,6 +581,64 @@ class RedisEngineTest extends TestCase
     }
 
     /**
+     * @return array<string, array{0: string|null, 1: array|string, 2: string}>
+     */
+    public static function persistentIdUserProvider(): array
+    {
+        return [
+            'password only' => [null, 'secret', ''],
+            'default username' => ['default', 'secret', ''],
+            'username' => ['cake', 'secret', ':cake'],
+            'credentials array as password' => [null, ['cake', 'secret'], ':cake'],
+            'associative credentials array as password' => [null, ['user' => 'cake', 'pass' => 'secret'], ':cake'],
+            'default user in credentials array' => [null, ['default', 'secret'], ''],
+        ];
+    }
+
+    /**
+     * Test that persistent connections for different ACL users get different ids.
+     */
+    #[DataProvider('persistentIdUserProvider')]
+    public function testConnectPersistentIdIncludesUser(?string $username, array|string $password, string $suffix): void
+    {
+        $Redis = Mockery::mock(RedisEngine::class)
+            ->makePartial()
+            ->shouldAllowMockingProtectedMethods();
+        $phpredis = Mockery::mock(Redis::class);
+
+        $expectedPersistentId = $this->port . $Redis->getConfig('timeout') . $Redis->getConfig('database') . $suffix;
+
+        $phpredis->shouldReceive('pconnect')
+            ->once()
+            ->with(
+                $Redis->getConfig('server'),
+                (int)$this->port,
+                (int)$Redis->getConfig('timeout'),
+                $expectedPersistentId,
+            )
+            ->andReturn(true);
+
+        $phpredis->shouldReceive('auth')
+            ->once()
+            ->andReturn(true);
+
+        $phpredis->shouldReceive('select')
+            ->once()
+            ->andReturn(true);
+
+        $Redis->shouldReceive('_createRedisInstance')
+            ->once()
+            ->andReturn($phpredis);
+
+        $config = [
+            'port' => $this->port,
+            'username' => $username,
+            'password' => $password,
+        ];
+        $this->assertTrue($Redis->init($config + Cache::pool('redis')->getConfig()));
+    }
+
+    /**
      * testConnectPersistentContext method
      */
     public function testConnectPersistentContext(): void
