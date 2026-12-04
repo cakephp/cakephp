@@ -200,7 +200,7 @@ class RedisEngine extends CacheEngine
                 (float)$this->_config['timeout'],
                 (float)$this->_config['readTimeout'],
                 $this->_config['persistent'],
-                $this->_config['password'],
+                $this->authCredentials(),
                 $this->_config['tls'] ? ['ssl' => $ssl] : null, // @codeCoverageIgnore
             );
 
@@ -282,17 +282,31 @@ class RedisEngine extends CacheEngine
         }
 
         if ($return && $this->_config['password']) {
-            // The `default` user only needs the password, which keeps Redis < 6 working.
-            $credentials = $this->_config['username'] && $this->_config['username'] !== 'default'
-                ? [$this->_config['username'], $this->_config['password']]
-                : $this->_config['password'];
-            $return = $this->_Redis->auth($credentials);
+            $return = $this->_Redis->auth($this->authCredentials());
         }
         if ($return) {
             return $this->_Redis->select((int)$this->_config['database']);
         }
 
         return $return;
+    }
+
+    /**
+     * Get the credentials to authenticate with.
+     *
+     * Returns `[username, password]` when both are configured. Otherwise, and
+     * for the `default` user so Redis < 6 keeps working, `password` is returned as-is.
+     *
+     * @return mixed
+     */
+    protected function authCredentials(): mixed
+    {
+        $username = $this->_config['username'];
+        if ($username && $username !== 'default' && $this->_config['password']) {
+            return [$username, $this->_config['password']];
+        }
+
+        return $this->_config['password'];
     }
 
     /**

@@ -278,6 +278,38 @@ class RedisEngineTest extends TestCase
     }
 
     /**
+     * @return array<string, array{0: string|null, 1: array|string|false, 2: array|string|false}>
+     */
+    public static function authCredentialsProvider(): array
+    {
+        return [
+            'no password' => [null, false, false],
+            'username without password' => ['cake', false, false],
+            'password only' => [null, 'secret', 'secret'],
+            'credentials array as password' => [null, ['cake', 'secret'], ['cake', 'secret']],
+            'default username' => ['default', 'secret', 'secret'],
+            'username and password' => ['cake', 'secret', ['cake', 'secret']],
+        ];
+    }
+
+    /**
+     * Test the credentials used by both standalone and cluster connections.
+     */
+    #[DataProvider('authCredentialsProvider')]
+    public function testAuthCredentials(?string $username, array|string|false $password, array|string|false $expected): void
+    {
+        $engine = new class extends RedisEngine {
+            public function getAuthCredentials(): mixed
+            {
+                return $this->authCredentials();
+            }
+        };
+        $engine->setConfig(['username' => $username, 'password' => $password]);
+
+        $this->assertSame($expected, $engine->getAuthCredentials());
+    }
+
+    /**
      * testConfigDsnSSLContext method
      */
     public function testConfigDsnSSLContext(): void
