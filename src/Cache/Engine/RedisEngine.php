@@ -314,6 +314,29 @@ class RedisEngine extends CacheEngine
     }
 
     /**
+     * Get the ACL user that the connection authenticates as.
+     *
+     * Covers both the `username` option and a `['user', 'secret']` or
+     * `['user' => ..., 'pass' => ...]` credentials array set as `password`.
+     *
+     * @return string|null The user, or null when none is set or it is `default`.
+     */
+    protected function authUser(): ?string
+    {
+        $credentials = $this->authCredentials();
+        if (!is_array($credentials) || count($credentials) < 2) {
+            return null;
+        }
+
+        $user = $credentials['user'] ?? $credentials[0] ?? null;
+        if (!$this->hasCredential($user) || $user === 'default') {
+            return null;
+        }
+
+        return (string)$user;
+    }
+
+    /**
      * Check whether a username or password is set.
      *
      * Unlike a truthy check, values such as `'0'` are treated as set.
@@ -366,6 +389,12 @@ class RedisEngine extends CacheEngine
     protected function _connectPersistent(string $server, array $ssl): bool
     {
         $persistentId = $this->_config['port'] . $this->_config['timeout'] . $this->_config['database'];
+
+        // Keep connections for different ACL users apart so they are not reused across identities.
+        $user = $this->authUser();
+        if ($user !== null) {
+            $persistentId .= ':' . $user;
+        }
 
         if ($ssl === []) {
             return $this->_Redis->pconnect(
