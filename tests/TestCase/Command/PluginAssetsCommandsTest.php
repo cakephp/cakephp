@@ -336,9 +336,9 @@ class PluginAssetsCommandsTest extends TestCase
 
         $this->exec('plugin assets copy');
 
-        $this->assertTrue(is_dir($this->wwwRoot . 'test_plugin'));
+        $this->assertDirectoryExists($this->wwwRoot . 'test_plugin');
 
-        $this->assertTrue(is_dir($this->wwwRoot . 'company' . DS . 'test_plugin_three'));
+        $this->assertDirectoryExists($this->wwwRoot . 'company' . DS . 'test_plugin_three');
 
         $this->exec('plugin assets remove');
 
@@ -364,7 +364,7 @@ class PluginAssetsCommandsTest extends TestCase
         $this->assertTrue(is_link($path));
 
         $newfilectime = filectime($path);
-        $this->assertTrue($newfilectime !== $filectime);
+        $this->assertNotSame($filectime, $newfilectime);
 
         $path = $this->wwwRoot . 'company' . DS . 'test_plugin_three';
         mkdir($path, 0777, true);
@@ -374,6 +374,6 @@ class PluginAssetsCommandsTest extends TestCase
         $this->exec('plugin assets copy Company/TestPluginThree --overwrite');
 
         $newfilectime = filectime($path);
-        $this->assertTrue($newfilectime > $filectime);
+        $this->assertGreaterThan($filectime, $newfilectime);
     }
 }

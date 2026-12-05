@@ -244,7 +244,7 @@ class TestFixtureTest extends TestCase
             ->andReturn($statement)
             ->once();
 
-        $this->assertSame(true, $fixture->insert($db));
+        $this->assertTrue($fixture->insert($db));
     }
 
     /**
