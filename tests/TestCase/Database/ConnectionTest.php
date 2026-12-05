@@ -1243,7 +1243,7 @@ class ConnectionTest extends TestCase
 
         $newDriver->expects($this->once())
             ->method('execute')
-            ->will($this->throwException(new Exception('server gone away')));
+            ->willThrowException(new Exception('server gone away'));
 
         try {
             $conn->execute('SELECT 1');
