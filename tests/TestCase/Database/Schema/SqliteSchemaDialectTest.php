@@ -1284,10 +1284,10 @@ SQL;
         $dialect = new SqliteSchemaDialect($driver);
 
         $table = (new TableSchema('articles'))->addColumn($name, $data);
-        $this->assertEquals($expected, $dialect->columnSql($table, $name));
+        $this->assertSame($expected, $dialect->columnSql($table, $name));
 
         $data['name'] = $name;
-        $this->assertEquals($expected, $dialect->columnDefinitionSql($data));
+        $this->assertSame($expected, $dialect->columnDefinitionSql($data));
     }
 
     /**
@@ -1424,7 +1424,7 @@ SQL;
             'type' => 'integer',
         ])->addConstraint($name, $data);
 
-        $this->assertEquals($expected, $schema->constraintSql($table, $name));
+        $this->assertSame($expected, $schema->constraintSql($table, $name));
     }
 
     /**
@@ -1459,7 +1459,7 @@ SQL;
             'type' => 'integer',
         ])->addIndex($name, $data);
 
-        $this->assertEquals($expected, $schema->indexSql($table, $name));
+        $this->assertSame($expected, $schema->indexSql($table, $name));
     }
 
     /**

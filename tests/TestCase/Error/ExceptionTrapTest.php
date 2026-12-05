@@ -166,7 +166,7 @@ class ExceptionTrapTest extends TestCase
 
         $this->assertStringContainsString('nope', $out[0]);
         $this->assertStringContainsString('Caused by [RuntimeException] underlying error', $out[0]);
-        $this->assertEquals(2, substr_count($out[0], 'Stack Trace'));
+        $this->assertSame(2, substr_count($out[0], 'Stack Trace'));
     }
 
     public function testHandleExceptionConsoleWithAttributes(): void

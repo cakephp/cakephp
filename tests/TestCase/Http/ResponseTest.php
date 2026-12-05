@@ -1248,7 +1248,7 @@ class ResponseTest extends TestCase
         $this->assertSame('binary', $new->getHeaderLine('Content-Transfer-Encoding'));
         $this->assertSame('bytes', $new->getHeaderLine('Accept-Ranges'));
         $this->assertEquals($length, $new->getHeaderLine('Content-Length'));
-        $this->assertEquals($offsetResponse, $new->getHeaderLine('Content-Range'));
+        $this->assertSame($offsetResponse, $new->getHeaderLine('Content-Range'));
     }
 
     /**

@@ -1026,10 +1026,10 @@ SQL;
         $schema = new SqlserverSchemaDialect($driver);
 
         $table = (new TableSchema('schema_articles'))->addColumn($name, $data);
-        $this->assertEquals($expected, $schema->columnSql($table, $name));
+        $this->assertSame($expected, $schema->columnSql($table, $name));
 
         $data['name'] = $name;
-        $this->assertEquals($expected, $schema->columnDefinitionSql($data));
+        $this->assertSame($expected, $schema->columnDefinitionSql($data));
     }
 
     /**
@@ -1099,7 +1099,7 @@ SQL;
             'type' => 'integer',
         ])->addConstraint($name, $data);
 
-        $this->assertEquals($expected, $schema->constraintSql($table, $name));
+        $this->assertSame($expected, $schema->constraintSql($table, $name));
     }
 
     /**

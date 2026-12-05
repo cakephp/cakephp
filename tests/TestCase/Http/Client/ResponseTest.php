@@ -300,7 +300,7 @@ XML;
     #[DataProvider('isSuccessProvider')]
     public function testIsSuccess(bool $expected, Response $response): void
     {
-        $this->assertEquals($expected, $response->isSuccess());
+        $this->assertSame($expected, $response->isSuccess());
     }
 
     /**

@@ -269,11 +269,11 @@ class ConnectionTest extends TestCase
         $this->skipIf(!extension_loaded('pdo_sqlite'), 'Skipping as SQLite extension is missing');
         $config = ConnectionManager::getConfig('test') + ['read' => [], 'write' => []];
         $connection = new Connection($config);
-        $this->assertEquals(Connection::ROLE_WRITE, $connection->role());
+        $this->assertSame(Connection::ROLE_WRITE, $connection->role());
 
         $config = ['name' => 'test:read'] + $config;
         $connection = new Connection($config);
-        $this->assertEquals(Connection::ROLE_READ, $connection->role());
+        $this->assertSame(Connection::ROLE_READ, $connection->role());
     }
 
     public function testDisabledReadWriteDriver(): void

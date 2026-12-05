@@ -144,7 +144,7 @@ class PluralRulesTest extends TestCase
     #[DataProvider('localesProvider')]
     public function testCalculateBuiltInPluralForms(string $locale, int $number, int $expected): void
     {
-        $this->assertEquals($expected, PluralRules::calculate($locale, $number));
+        $this->assertSame($expected, PluralRules::calculate($locale, $number));
     }
 
     /**
@@ -169,7 +169,7 @@ class PluralRulesTest extends TestCase
     public function testCalculateCustomResolver(string $ruleLocale, string $calcLocale, int $number, int $expected): void
     {
         PluralRules::setRule($ruleLocale, fn(int $n) => $n * 2);
-        $this->assertEquals($expected, PluralRules::calculate($calcLocale, $number));
+        $this->assertSame($expected, PluralRules::calculate($calcLocale, $number));
     }
 
     /**
