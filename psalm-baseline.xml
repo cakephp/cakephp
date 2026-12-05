@@ -12,9 +12,9 @@
     }]]></code>
     </OverriddenMethodAccess>
   </file>
-  <file src="src/Http/MiddlewareQueue.php">
-    <ParamNameMismatch>
-      <code><![CDATA[$position]]></code>
-    </ParamNameMismatch>
+  <file src="src/TestSuite/TestCase.php">
+    <NoValue>
+      <code><![CDATA[return $this->capturedError;]]></code>
+    </NoValue>
   </file>
 </files>
