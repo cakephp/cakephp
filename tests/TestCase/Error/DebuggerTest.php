@@ -400,7 +400,7 @@ TEXT;
      */
     public function testExportVarMockObject(): void
     {
-        $result = Debugger::exportVar($this->getMockBuilder(Table::class)->getMock());
+        $result = Debugger::exportVar($this->createMock(Table::class));
         $this->assertStringStartsWith('object(Mock', $result);
         $this->assertStringContainsString('_Table_', $result);
     }

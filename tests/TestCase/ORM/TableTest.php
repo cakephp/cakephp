@@ -1964,9 +1964,7 @@ class TableTest extends TestCase
      */
     public function testAddBehavior(): void
     {
-        $mock = $this->getMockBuilder(BehaviorRegistry::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mock = $this->createMock(BehaviorRegistry::class);
         $mock->expects($this->once())
             ->method('load')
             ->with('Sluggable');
@@ -2015,9 +2013,7 @@ class TableTest extends TestCase
      */
     public function testRemoveBehavior(): void
     {
-        $mock = $this->getMockBuilder(BehaviorRegistry::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mock = $this->createMock(BehaviorRegistry::class);
         $mock->expects($this->once())
             ->method('unload')
             ->with('Sluggable');
@@ -2943,7 +2939,7 @@ class TableTest extends TestCase
         $table = $this->fetchTable('Users');
         $table->setConnection($connection);
 
-        $statement = $this->getMockBuilder(StatementInterface::class)->getMock();
+        $statement = $this->createMock(StatementInterface::class);
         $statement->expects($this->once())
             ->method('errorCode')
             ->willReturn('00000');
@@ -3547,7 +3543,7 @@ class TableTest extends TestCase
     {
         $entity = new Entity(['id' => 1, 'name' => 'mark']);
 
-        $mock = $this->getMockBuilder(EventManager::class)->getMock();
+        $mock = $this->createMock(EventManager::class);
         $mock->method('dispatch')
             ->willReturnCallback(function (EventInterface $event) {
                 $event->stopPropagation();
@@ -3568,7 +3564,7 @@ class TableTest extends TestCase
     {
         $entity = new Entity(['id' => 1, 'name' => 'mark']);
 
-        $mock = $this->getMockBuilder(EventManager::class)->getMock();
+        $mock = $this->createMock(EventManager::class);
         $mock->method('dispatch')
             ->willReturnCallback(function (EventInterface $event) {
                 $event->stopPropagation();
