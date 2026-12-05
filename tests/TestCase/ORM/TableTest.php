@@ -223,13 +223,13 @@ class TableTest extends TestCase
         $table = new Table(['table' => 'users']);
 
         $query = $table->query();
-        $this->assertEquals('users', $query->getRepository()->getTable());
+        $this->assertSame('users', $query->getRepository()->getTable());
 
         $query = $table->selectQuery();
-        $this->assertEquals('users', $query->getRepository()->getTable());
+        $this->assertSame('users', $query->getRepository()->getTable());
 
         $query = $table->subquery();
-        $this->assertEquals('users', $query->getRepository()->getTable());
+        $this->assertSame('users', $query->getRepository()->getTable());
 
         $sql = $query->select(['username'])->sql();
         $this->assertRegExpSql(

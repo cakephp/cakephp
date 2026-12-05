@@ -41,7 +41,7 @@ class FunctionsTest extends TestCase
         }
         $result = toDateTime($rawValue, $format);
         $this->assertNotNull($result);
-        $this->assertEquals($expected->format($format), $result->format($format));
+        $this->assertSame($expected->format($format), $result->format($format));
     }
 
     /**
@@ -117,7 +117,7 @@ class FunctionsTest extends TestCase
         }
         $result = toDate($rawValue, $format);
         $this->assertNotNull($result);
-        $this->assertEquals($expected->format($format), $result->format($format));
+        $this->assertSame($expected->format($format), $result->format($format));
     }
 
     /**

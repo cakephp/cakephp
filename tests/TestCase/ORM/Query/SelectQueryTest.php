@@ -343,7 +343,7 @@ class SelectQueryTest extends TestCase
             ->toArray();
         $expected[0]['articles'] = [];
         $this->assertEquals($expected, $results);
-        $this->assertEquals($table->getAssociation('articles')->getStrategy(), $strategy);
+        $this->assertSame($table->getAssociation('articles')->getStrategy(), $strategy);
     }
 
     /**
@@ -717,7 +717,7 @@ class SelectQueryTest extends TestCase
             ],
         ];
         $this->assertEquals($expected, $results);
-        $this->assertEquals($table->getAssociation('Tags')->getStrategy(), $strategy);
+        $this->assertSame($table->getAssociation('Tags')->getStrategy(), $strategy);
     }
 
     /**
@@ -920,7 +920,7 @@ class SelectQueryTest extends TestCase
         $firstCount = $query->count();
         $firstResults = $query->toArray();
 
-        $this->assertEquals(3, $firstCount);
+        $this->assertSame(3, $firstCount);
         $this->assertCount(3, $firstResults);
 
         $article->delete(reset($firstResults));
@@ -931,7 +931,7 @@ class SelectQueryTest extends TestCase
         $secondCount = $query->count();
         $secondResults = $query->toArray();
 
-        $this->assertEquals(2, $secondCount);
+        $this->assertSame(2, $secondCount);
         $this->assertCount(2, $secondResults);
     }
 
@@ -1699,7 +1699,7 @@ class SelectQueryTest extends TestCase
         ]);
         $query->where(['id' => 1]);
         $this->assertCount(1, $query->all());
-        $this->assertEquals(1, $query->count());
+        $this->assertSame(1, $query->count());
     }
 
     /**
@@ -1781,7 +1781,7 @@ class SelectQueryTest extends TestCase
         $query->select(['author_id', 's' => $query->func()->sum('id')])
             ->groupBy(['author_id']);
         $result = $query->count();
-        $this->assertEquals(2, $result);
+        $this->assertSame(2, $result);
     }
 
     /**
@@ -1894,7 +1894,7 @@ class SelectQueryTest extends TestCase
             });
 
         $result = $query->count();
-        $this->assertEquals(1, $result);
+        $this->assertSame(1, $result);
     }
 
     /**
@@ -1965,7 +1965,7 @@ class SelectQueryTest extends TestCase
         $result->closeCursor();
 
         $this->assertInstanceOf(StatementInterface::class, $result);
-        $this->assertEquals(2, $result->rowCount());
+        $this->assertSame(2, $result->rowCount());
     }
 
     /**
