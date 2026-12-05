@@ -167,7 +167,7 @@ class TypeFactoryTest extends TestCase
     public function testSetAndGetMap(): void
     {
         $types = TypeFactory::buildAll();
-        $this->assertFalse(isset($types['foo']));
+        $this->assertArrayNotHasKey('foo', $types);
 
         TypeFactory::set('foo', new FooType());
         $this->assertNull(TypeFactory::getMapped('foo'));
@@ -182,11 +182,11 @@ class TypeFactoryTest extends TestCase
     public function testSetAndBuild(): void
     {
         $types = TypeFactory::buildAll();
-        $this->assertFalse(isset($types['foo']));
+        $this->assertArrayNotHasKey('foo', $types);
 
         TypeFactory::set('foo', new FooType());
         $types = TypeFactory::buildAll();
-        $this->assertTrue(isset($types['foo']));
+        $this->assertArrayHasKey('foo', $types);
     }
 
     /**

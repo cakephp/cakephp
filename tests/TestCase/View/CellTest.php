@@ -349,7 +349,7 @@ class CellTest extends TestCase
         /** @var \TestApp\View\Cell\ArticlesCell $cell */
         $cell = $this->View->cell('Articles', [], ['limit' => 10, 'nope' => 'nope']);
         $this->assertSame(10, $cell->limit);
-        $this->assertTrue(!isset($cell->nope), 'Not a valid option');
+        $this->assertFalse(isset($cell->nope), 'Not a valid option');
     }
 
     /**

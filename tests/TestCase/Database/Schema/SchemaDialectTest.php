@@ -90,10 +90,10 @@ class SchemaDialectTest extends TestCase
         foreach ($result as $column) {
             // Validate the interface for column array shape
             $this->assertArrayHasKey('name', $column);
-            $this->assertTrue(is_string($column['name']));
+            $this->assertIsString($column['name']);
 
             $this->assertArrayHasKey('type', $column);
-            $this->assertTrue(is_string($column['type']));
+            $this->assertIsString($column['type']);
 
             $this->assertArrayHasKey('length', $column);
             $this->assertTrue(is_int($column['length']) || $column['length'] === null);
@@ -101,7 +101,7 @@ class SchemaDialectTest extends TestCase
             $this->assertArrayHasKey('default', $column);
 
             $this->assertArrayHasKey('null', $column);
-            $this->assertTrue(is_bool($column['null']));
+            $this->assertIsBool($column['null']);
 
             $this->assertArrayHasKey('comment', $column);
             $this->assertTrue(is_string($column['comment']) || $column['comment'] === null);
@@ -118,15 +118,15 @@ class SchemaDialectTest extends TestCase
         foreach ($result as $index) {
             // Validate the interface for column array shape
             $this->assertArrayHasKey('name', $index);
-            $this->assertTrue(is_string($index['name']));
+            $this->assertIsString($index['name']);
 
             $this->assertArrayHasKey('type', $index);
-            $this->assertTrue(is_string($index['type']));
+            $this->assertIsString($index['type']);
 
             $this->assertArrayHasKey('length', $index);
 
             $this->assertArrayHasKey('columns', $index);
-            $this->assertTrue(is_array($index['columns']));
+            $this->assertIsArray($index['columns']);
         }
     }
 
@@ -137,16 +137,16 @@ class SchemaDialectTest extends TestCase
         foreach ($result as $key) {
             // Validate the interface for column array shape
             $this->assertArrayHasKey('name', $key);
-            $this->assertTrue(is_string($key['name']));
+            $this->assertIsString($key['name']);
 
             $this->assertArrayHasKey('type', $key);
-            $this->assertTrue(is_string($key['type']));
+            $this->assertIsString($key['type']);
 
             $this->assertArrayHasKey('columns', $key);
-            $this->assertTrue(is_array($key['columns']));
+            $this->assertIsArray($key['columns']);
 
             $this->assertArrayHasKey('references', $key);
-            $this->assertTrue(is_array($key['references']));
+            $this->assertIsArray($key['references']);
 
             $this->assertArrayHasKey('update', $key);
             $this->assertTrue(is_string($key['update']) || $key['update'] === null);
@@ -158,14 +158,14 @@ class SchemaDialectTest extends TestCase
     public function testDescribeOptions(): void
     {
         $result = $this->dialect->describeOptions('orders');
-        $this->assertTrue(is_array($result));
+        $this->assertIsArray($result);
     }
 
     public function testDescribeOptionsMysql(): void
     {
         $this->skipIf(!(ConnectionManager::get('test')->getDriver() instanceof Mysql), 'requires mysql');
         $result = $this->dialect->describeOptions('orders');
-        $this->assertTrue(is_array($result));
+        $this->assertIsArray($result);
         $this->assertArrayHasKey('engine', $result);
         $this->assertArrayHasKey('collation', $result);
     }
