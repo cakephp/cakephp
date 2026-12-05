@@ -208,11 +208,11 @@ class BreadcrumbsHelperTest extends TestCase
         $this->breadcrumbs->add('Products', '/products');
 
         $crumbs = $this->breadcrumbs->getCrumbs();
-        $this->assertSame(count($crumbs), 2);
+        $this->assertSame(2, count($crumbs));
 
         $this->breadcrumbs->reset();
         $actual = $this->breadcrumbs->getCrumbs();
-        $this->assertEquals($actual, []);
+        $this->assertEquals([], $actual);
     }
 
     /**

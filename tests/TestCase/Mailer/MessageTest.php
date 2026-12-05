@@ -703,27 +703,27 @@ HTML;
         $this->message->addBcc('bcc2@cakephp.org', 'Bcc2 CakePHP');
         $this->message->addReplyTo('replyto2@cakephp.org', 'ReplyTo2 CakePHP');
 
-        $this->assertSame($this->message->getFrom(), ['cake@cakephp.org' => 'CakePHP']);
-        $this->assertSame($this->message->getReplyTo(), ['replyto@cakephp.org' => 'ReplyTo CakePHP', 'replyto2@cakephp.org' => 'ReplyTo2 CakePHP']);
-        $this->assertSame($this->message->getReadReceipt(), ['readreceipt@cakephp.org' => 'ReadReceipt CakePHP']);
-        $this->assertSame($this->message->getReturnPath(), ['returnpath@cakephp.org' => 'ReturnPath CakePHP']);
-        $this->assertSame($this->message->getTo(), ['to@cakephp.org' => 'To, CakePHP', 'to2@cakephp.org' => 'To2 CakePHP']);
-        $this->assertSame($this->message->getCc(), ['cc@cakephp.org' => 'Cc CakePHP', 'cc2@cakephp.org' => 'Cc2 CakePHP']);
-        $this->assertSame($this->message->getBcc(), ['bcc@cakephp.org' => 'Bcc CakePHP', 'bcc2@cakephp.org' => 'Bcc2 CakePHP']);
+        $this->assertSame(['cake@cakephp.org' => 'CakePHP'], $this->message->getFrom());
+        $this->assertSame(['replyto@cakephp.org' => 'ReplyTo CakePHP', 'replyto2@cakephp.org' => 'ReplyTo2 CakePHP'], $this->message->getReplyTo());
+        $this->assertSame(['readreceipt@cakephp.org' => 'ReadReceipt CakePHP'], $this->message->getReadReceipt());
+        $this->assertSame(['returnpath@cakephp.org' => 'ReturnPath CakePHP'], $this->message->getReturnPath());
+        $this->assertSame(['to@cakephp.org' => 'To, CakePHP', 'to2@cakephp.org' => 'To2 CakePHP'], $this->message->getTo());
+        $this->assertSame(['cc@cakephp.org' => 'Cc CakePHP', 'cc2@cakephp.org' => 'Cc2 CakePHP'], $this->message->getCc());
+        $this->assertSame(['bcc@cakephp.org' => 'Bcc CakePHP', 'bcc2@cakephp.org' => 'Bcc2 CakePHP'], $this->message->getBcc());
 
         $headers = $this->message->getHeaders(array_fill_keys(['from', 'replyTo', 'readReceipt', 'returnPath', 'to', 'cc', 'bcc'], true));
-        $this->assertSame($headers['From'], 'CakePHP <cake@cakephp.org>');
-        $this->assertSame($headers['Reply-To'], 'ReplyTo CakePHP <replyto@cakephp.org>, ReplyTo2 CakePHP <replyto2@cakephp.org>');
-        $this->assertSame($headers['Disposition-Notification-To'], 'ReadReceipt CakePHP <readreceipt@cakephp.org>');
-        $this->assertSame($headers['Return-Path'], 'ReturnPath CakePHP <returnpath@cakephp.org>');
-        $this->assertSame($headers['To'], '"To, CakePHP" <to@cakephp.org>, To2 CakePHP <to2@cakephp.org>');
-        $this->assertSame($headers['Cc'], 'Cc CakePHP <cc@cakephp.org>, Cc2 CakePHP <cc2@cakephp.org>');
-        $this->assertSame($headers['Bcc'], 'Bcc CakePHP <bcc@cakephp.org>, Bcc2 CakePHP <bcc2@cakephp.org>');
+        $this->assertSame('CakePHP <cake@cakephp.org>', $headers['From']);
+        $this->assertSame('ReplyTo CakePHP <replyto@cakephp.org>, ReplyTo2 CakePHP <replyto2@cakephp.org>', $headers['Reply-To']);
+        $this->assertSame('ReadReceipt CakePHP <readreceipt@cakephp.org>', $headers['Disposition-Notification-To']);
+        $this->assertSame('ReturnPath CakePHP <returnpath@cakephp.org>', $headers['Return-Path']);
+        $this->assertSame('"To, CakePHP" <to@cakephp.org>, To2 CakePHP <to2@cakephp.org>', $headers['To']);
+        $this->assertSame('Cc CakePHP <cc@cakephp.org>, Cc2 CakePHP <cc2@cakephp.org>', $headers['Cc']);
+        $this->assertSame('Bcc CakePHP <bcc@cakephp.org>, Bcc2 CakePHP <bcc2@cakephp.org>', $headers['Bcc']);
 
         $this->message->setReplyTo(['replyto@cakephp.org' => 'ReplyTo CakePHP', 'replyto2@cakephp.org' => 'ReplyTo2 CakePHP']);
-        $this->assertSame($this->message->getReplyTo(), ['replyto@cakephp.org' => 'ReplyTo CakePHP', 'replyto2@cakephp.org' => 'ReplyTo2 CakePHP']);
+        $this->assertSame(['replyto@cakephp.org' => 'ReplyTo CakePHP', 'replyto2@cakephp.org' => 'ReplyTo2 CakePHP'], $this->message->getReplyTo());
         $headers = $this->message->getHeaders(array_fill_keys(['replyTo'], true));
-        $this->assertSame($headers['Reply-To'], 'ReplyTo CakePHP <replyto@cakephp.org>, ReplyTo2 CakePHP <replyto2@cakephp.org>');
+        $this->assertSame('ReplyTo CakePHP <replyto@cakephp.org>, ReplyTo2 CakePHP <replyto2@cakephp.org>', $headers['Reply-To']);
     }
 
     /**
@@ -860,7 +860,7 @@ HTML;
         $this->assertSame('You have a new message.', $this->message->getSubject());
 
         $this->message->setSubject('You have a new message, I think.');
-        $this->assertSame($this->message->getSubject(), 'You have a new message, I think.');
+        $this->assertSame('You have a new message, I think.', $this->message->getSubject());
         $this->message->setSubject('1');
         $this->assertSame('1', $this->message->getSubject());
 
@@ -1240,10 +1240,10 @@ HTML;
     public function testCharset(): void
     {
         $this->message->setCharset('UTF-8');
-        $this->assertSame($this->message->getCharset(), 'UTF-8');
+        $this->assertSame('UTF-8', $this->message->getCharset());
 
         $this->message->setCharset('ISO-2022-JP');
-        $this->assertSame($this->message->getCharset(), 'ISO-2022-JP');
+        $this->assertSame('ISO-2022-JP', $this->message->getCharset());
 
         $charset = $this->message->setCharset('Shift_JIS');
         $this->assertSame('Shift_JIS', $charset->getCharset());
@@ -1255,10 +1255,10 @@ HTML;
     public function testHeaderCharset(): void
     {
         $this->message->setHeaderCharset('UTF-8');
-        $this->assertSame($this->message->getHeaderCharset(), 'UTF-8');
+        $this->assertSame('UTF-8', $this->message->getHeaderCharset());
 
         $this->message->setHeaderCharset('ISO-2022-JP');
-        $this->assertSame($this->message->getHeaderCharset(), 'ISO-2022-JP');
+        $this->assertSame('ISO-2022-JP', $this->message->getHeaderCharset());
 
         $charset = $this->message->setHeaderCharset('Shift_JIS');
         $this->assertSame('Shift_JIS', $charset->getHeaderCharset());
@@ -1503,8 +1503,9 @@ HTML;
     {
         $lines = explode("\r\n", $message);
         foreach ($lines as $line) {
-            $this->assertTrue(
-                strlen($line) <= Message::LINE_LENGTH_MUST,
+            $this->assertLessThanOrEqual(
+                Message::LINE_LENGTH_MUST,
+                strlen($line),
                 'Line length exceeds the max. limit of Message::LINE_LENGTH_MUST',
             );
         }

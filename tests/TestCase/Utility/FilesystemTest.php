@@ -50,7 +50,7 @@ class FilesystemTest extends TestCase
     {
         $path = $this->vfsPath . DS . 'tests' . DS . 'first' . DS . 'second' . DS . 'third';
         $this->fs->mkdir($path);
-        $this->assertTrue(is_dir($path));
+        $this->assertDirectoryExists($path);
     }
 
     public function testDumpFile(): void
@@ -58,11 +58,11 @@ class FilesystemTest extends TestCase
         $path = $this->vfsPath . DS . 'foo.txt';
 
         $this->fs->dumpFile($path, 'bar');
-        $this->assertEquals(file_get_contents($path), 'bar');
+        $this->assertEquals('bar', file_get_contents($path));
 
         $path = $this->vfsPath . DS . 'empty.txt';
         $this->fs->dumpFile($path, '');
-        $this->assertSame(file_get_contents($path), '');
+        $this->assertSame('', file_get_contents($path));
     }
 
     public function testCopyDir(): void
@@ -109,7 +109,7 @@ class FilesystemTest extends TestCase
         @symlink($target, $link);
 
         $this->assertTrue($this->fs->deleteDir($path));
-        $this->assertFalse(file_exists($link));
+        $this->assertFileDoesNotExist($link);
     }
 
     public function testFindRecursive(): void

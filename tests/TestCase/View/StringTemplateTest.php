@@ -443,16 +443,16 @@ class StringTemplateTest extends TestCase
             '/Passing a non-array as first argument to `StringTemplate::addClass\(\)` is deprecated/',
             function (): void {
                 $result = $this->template->addClass('', 'new_class');
-                $this->assertEquals($result, ['class' => ['new_class']]);
+                $this->assertEquals(['class' => ['new_class']], $result);
 
                 $result = $this->template->addClass(null, 'new_class');
-                $this->assertEquals($result, ['class' => ['new_class']]);
+                $this->assertEquals(['class' => ['new_class']], $result);
 
                 $result = $this->template->addClass(false, 'new_class');
-                $this->assertEquals($result, ['class' => ['new_class']]);
+                $this->assertEquals(['class' => ['new_class']], $result);
 
                 $result = $this->template->addClass(new stdClass(), 'new_class');
-                $this->assertEquals($result, ['class' => ['new_class']]);
+                $this->assertEquals(['class' => ['new_class']], $result);
             },
         );
     }
@@ -468,7 +468,7 @@ class StringTemplateTest extends TestCase
             '/Passing a non-array as first argument to `StringTemplate::addClass\(\)` is deprecated/',
             function (): void {
                 $result = $this->template->addClass('current', 'new_class');
-                $this->assertEquals($result, ['class' => ['current', 'new_class']]);
+                $this->assertEquals(['class' => ['current', 'new_class']], $result);
             },
         );
     }
@@ -479,7 +479,7 @@ class StringTemplateTest extends TestCase
     public function testAddClassMethodUnique(): void
     {
         $result = $this->template->addClass(['class' => ['new_class']], 'new_class');
-        $this->assertEquals($result, ['class' => ['new_class']]);
+        $this->assertEquals(['class' => ['new_class']], $result);
     }
 
     /**
@@ -498,11 +498,11 @@ class StringTemplateTest extends TestCase
             'new_class',
             'class',
         );
-        $this->assertEquals($result, [
+        $this->assertEquals([
             'class' => ['current_class', 'new_class'],
             'other_index1' => false,
             'type' => 'text',
-        ]);
+        ], $result);
 
         $result = $this->template->addClass(
             [
@@ -513,11 +513,11 @@ class StringTemplateTest extends TestCase
             'new_class',
             'my_class',
         );
-        $this->assertEquals($result, [
+        $this->assertEquals([
             'other_index1' => false,
             'type' => 'text',
             'my_class' => ['current_class', 'new_class'],
-        ]);
+        ], $result);
 
         $result = $this->template->addClass(
             [
@@ -529,12 +529,12 @@ class StringTemplateTest extends TestCase
             'new_class',
             'nonexistent',
         );
-        $this->assertEquals($result, [
+        $this->assertEquals([
             'class' => [
                 'current_class',
                 'text',
             ],
             'nonexistent' => ['new_class'],
-        ]);
+        ], $result);
     }
 }

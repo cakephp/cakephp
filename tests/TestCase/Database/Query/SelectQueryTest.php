@@ -4262,7 +4262,7 @@ class SelectQueryTest extends TestCase
 
         $statement = $query->execute();
         $results = $statement->fetchColumn(2);
-        $this->assertSame(false, $results);
+        $this->assertFalse($results);
         $statement->closeCursor();
     }
 

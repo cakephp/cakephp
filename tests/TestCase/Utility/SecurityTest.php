@@ -57,10 +57,10 @@ class SecurityTest extends TestCase
         $this->assertSame(40, strlen(Security::hash($key, 'sha1', true)));
 
         $result = Security::hash($key, null, $hash);
-        $this->assertSame($result, 'e38fcb877dccb6a94729a81523851c931a46efb1');
+        $this->assertSame('e38fcb877dccb6a94729a81523851c931a46efb1', $result);
 
         $result = Security::hash($key, 'sha1', $hash);
-        $this->assertSame($result, 'e38fcb877dccb6a94729a81523851c931a46efb1');
+        $this->assertSame('e38fcb877dccb6a94729a81523851c931a46efb1', $result);
 
         $hashType = 'sha1';
         Security::setHash($hashType);
