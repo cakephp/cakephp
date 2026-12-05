@@ -447,7 +447,7 @@ class HostHeaderMiddlewareTest extends TestCase
     #[DataProvider('requestHostSourceProvider')]
     public function testRequestHostSource(string $uriHost, string $headerHost, bool $trusted): void
     {
-        $request = (new ServerRequest(['uri' => new Uri('https://' . $uriHost)]))
+        $request = new ServerRequest(['uri' => new Uri('https://' . $uriHost)])
             ->withHeader('Host', $headerHost)
             ->withHeader('X-Forwarded-Host', $headerHost);
         $middleware = new HostHeaderMiddleware();
