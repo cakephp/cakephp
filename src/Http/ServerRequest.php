@@ -29,7 +29,6 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\StreamInterface;
 use Psr\Http\Message\UploadedFileInterface;
 use Psr\Http\Message\UriInterface;
-
 use function Cake\Core\env;
 
 /**
@@ -302,7 +301,7 @@ class ServerRequest implements ServerRequestInterface
         if (!(is_array($post) || is_object($post) || $post === null)) {
             throw new InvalidArgumentException(sprintf(
                 '`post` key must be an array, object or null.'
-                . ' Got `%s` instead.',
+                    . ' Got `%s` instead.',
                 get_debug_type($post),
             ));
         }

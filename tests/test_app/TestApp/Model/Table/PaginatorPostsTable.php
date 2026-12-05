@@ -17,7 +17,6 @@ namespace TestApp\Model\Table;
 
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
-
 use function Cake\Database\Expression\greaterThan;
 
 /**

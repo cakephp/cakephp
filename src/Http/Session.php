@@ -22,9 +22,7 @@ use Cake\Error\Debugger;
 use Cake\Utility\Hash;
 use InvalidArgumentException;
 use SessionHandlerInterface;
-
 use function Cake\Core\env;
-
 use const PHP_SESSION_ACTIVE;
 
 /**
@@ -157,8 +155,9 @@ class Session
                     'session.use_trans_sid' => 0,
                     'session.serialize_handler' => 'php',
                     'session.use_cookies' => 1,
-                    'session.save_path' => (defined('TMP') ? TMP : sys_get_temp_dir() . DIRECTORY_SEPARATOR)
-                         . 'sessions',
+                    'session.save_path' =>
+                        (defined('TMP') ? TMP : sys_get_temp_dir() . DIRECTORY_SEPARATOR)
+                            . 'sessions',
                     'session.save_handler' => 'files',
                 ],
             ],
@@ -248,7 +247,7 @@ class Session
             $this->engine($class, $config['handler']);
         }
 
-        $this->isCLI = (PHP_SAPI === 'cli' || PHP_SAPI === 'phpdbg');
+        $this->isCLI = PHP_SAPI === 'cli' || PHP_SAPI === 'phpdbg';
         session_register_shutdown();
     }
 
@@ -633,10 +632,12 @@ class Session
     {
         $sessionName = session_name();
 
-        return !ini_get('session.use_cookies')
-            || ($sessionName !== false && isset($_COOKIE[$sessionName]))
-            || $this->isCLI
-            || (ini_get('session.use_trans_sid') && $sessionName !== false && isset($_GET[$sessionName]));
+        return (
+            !ini_get('session.use_cookies')
+                || ($sessionName !== false && isset($_COOKIE[$sessionName]))
+                || $this->isCLI
+                || (ini_get('session.use_trans_sid') && $sessionName !== false && isset($_GET[$sessionName]))
+        );
     }
 
     /**
@@ -677,7 +678,7 @@ class Session
         $result = false;
 
         $checkTime = $time !== null && $this->lifetime > 0;
-        if ($checkTime && (time() - (int)$time > $this->lifetime)) {
+        if ($checkTime && time() - (int)$time > $this->lifetime) {
             $result = true;
         }
 

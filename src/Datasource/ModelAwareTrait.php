@@ -19,7 +19,6 @@ namespace Cake\Datasource;
 use Cake\Datasource\Exception\MissingModelException;
 use Cake\Datasource\Locator\LocatorInterface;
 use UnexpectedValueException;
-
 use function Cake\Core\pluginSplit;
 
 /**

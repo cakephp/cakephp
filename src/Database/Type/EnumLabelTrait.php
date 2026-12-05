@@ -19,7 +19,6 @@ namespace Cake\Database\Type;
 use Cake\Database\Type\Attribute\Label;
 use Cake\Utility\Inflector;
 use ReflectionClassConstant;
-
 use function Cake\I18n\__dx;
 
 /**

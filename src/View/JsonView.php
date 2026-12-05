@@ -17,7 +17,6 @@ declare(strict_types=1);
 namespace Cake\View;
 
 use Cake\Core\Configure;
-
 use function Cake\Core\h;
 
 /**
@@ -138,7 +137,8 @@ class JsonView extends SerializedView
     {
         $data = $this->dataToSerialize($serialize);
 
-        $jsonOptions = $this->getConfig('jsonOptions')
+        $jsonOptions =
+            $this->getConfig('jsonOptions')
             ?? JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_PARTIAL_OUTPUT_ON_ERROR;
         if ($jsonOptions === false) {
             $jsonOptions = 0;

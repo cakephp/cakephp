@@ -19,7 +19,6 @@ namespace Cake\Test\TestCase\ORM\Query;
 use Cake\Database\Driver\Postgres;
 use Cake\ORM\Query\SelectQuery;
 use Cake\TestSuite\TestCase;
-
 use function Cake\Database\Expression\lessThan;
 
 class CaseExpressionQueryTest extends TestCase
@@ -30,7 +29,8 @@ class CaseExpressionQueryTest extends TestCase
 
     public function testOverwrittenReturnType(): void
     {
-        $query = $this->getTableLocator()->get('Products')
+        $query = $this->getTableLocator()
+            ->get('Products')
             ->unhydratedFind()
             ->select(function (SelectQuery $query) {
                 return [
@@ -69,7 +69,8 @@ class CaseExpressionQueryTest extends TestCase
 
     public function testInferredReturnType(): void
     {
-        $query = $this->getTableLocator()->get('Products')
+        $query = $this->getTableLocator()
+            ->get('Products')
             ->unhydratedFind()
             ->select(function (SelectQuery $query) {
                 $expression = $query->expr()

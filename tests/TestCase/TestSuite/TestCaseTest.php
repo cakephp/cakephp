@@ -43,7 +43,6 @@ use TestApp\Model\Table\SecondaryPostsTable;
 use TestPlugin\Model\Entity\Author;
 use TestPlugin\Model\Table\AuthorsTable;
 use TestPlugin\Model\Table\TestPluginCommentsTable;
-
 use function Cake\Core\deprecationWarning;
 
 /**
@@ -191,7 +190,7 @@ class TestCaseTest extends TestCase
     {
         $errorLevel = error_reporting();
         $this->withErrorReporting(E_USER_WARNING, function (): void {
-              $this->assertSame(E_USER_WARNING, error_reporting());
+            $this->assertSame(E_USER_WARNING, error_reporting());
         });
         $this->assertSame($errorLevel, error_reporting());
     }
@@ -300,8 +299,7 @@ class TestCaseTest extends TestCase
     public function testDeprecatedWithNoDeprecation(): void
     {
         try {
-            $this->deprecated(function (): void {
-            });
+            $this->deprecated(function (): void {});
 
             $this->fail();
         } catch (Exception $e) {

@@ -19,7 +19,6 @@ namespace Cake\Test\TestCase\Console;
 use Cake\Console\ConsoleInput;
 use Cake\Console\Exception\ConsoleException;
 use Cake\TestSuite\TestCase;
-
 use function Cake\Core\env;
 
 /**
@@ -56,8 +55,8 @@ class ConsoleInputTest extends TestCase
             $this->assertFalse($this->in->dataAvailable());
         } catch (ConsoleException) {
             $this->markTestSkipped(
-                'stream_select raised an exception. ' .
-                'This can happen when FD_SETSIZE is too small.',
+                'stream_select raised an exception. '
+                    . 'This can happen when FD_SETSIZE is too small.',
             );
         }
     }

@@ -17,7 +17,6 @@ declare(strict_types=1);
 use Cake\Core\Configure;
 use Cake\Error\Debugger;
 use Psy\Shell;
-
 use function Cake\Core\triggerWarning;
 
 if (!function_exists('debug')) {

@@ -25,7 +25,6 @@ use Cake\Http\Cookie\CookieInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Link\LinkInterface;
 use RuntimeException;
-
 use function Cake\Core\triggerWarning;
 
 /**
@@ -43,8 +42,7 @@ class ResponseEmitter
     public function __construct(
         protected int $maxBufferLength = 8192,
         protected bool $flushOutputBuffers = false,
-    ) {
-    }
+    ) {}
 
     /**
      * Emit a response.

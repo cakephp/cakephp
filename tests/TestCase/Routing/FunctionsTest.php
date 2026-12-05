@@ -18,7 +18,6 @@ namespace Cake\Test\TestCase\Routing;
 
 use Cake\Routing\Router;
 use Cake\TestSuite\TestCase;
-
 use function Cake\Routing\url;
 use function Cake\Routing\urlArray;
 

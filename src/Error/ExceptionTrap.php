@@ -11,7 +11,6 @@ use Cake\Routing\Router;
 use InvalidArgumentException;
 use Psr\Http\Message\ServerRequestInterface;
 use Throwable;
-
 use function Cake\Core\env;
 use function Cake\Core\triggerWarning;
 
@@ -123,8 +122,8 @@ class ExceptionTrap
         if (is_string($class)) {
             if (!is_subclass_of($class, ExceptionRendererInterface::class)) {
                 throw new InvalidArgumentException(
-                    "Cannot use `{$class}` as an `exceptionRenderer`. " .
-                    'It must be an instance of `Cake\Error\ExceptionRendererInterface`.',
+                    "Cannot use `{$class}` as an `exceptionRenderer`. "
+                        . 'It must be an instance of `Cake\Error\ExceptionRendererInterface`.',
                 );
             }
 

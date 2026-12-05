@@ -26,7 +26,6 @@ use Cake\Datasource\ConnectionManager;
 use Cake\Datasource\FixtureInterface;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\Utility\Inflector;
-
 use function Cake\Core\namespaceSplit;
 
 /**
@@ -248,8 +247,9 @@ class TestFixture implements FixtureInterface
                 ));
                 if ($invalidFields !== []) {
                     throw new CakeException(
-                        "Record #{$index} in fixture has additional fields that do not exist in the schema. " .
-                        'Remove the following fields: ' . json_encode($invalidFields),
+                        "Record #{$index} in fixture has additional fields that do not exist in the schema. "
+                            . 'Remove the following fields: '
+                            . json_encode($invalidFields),
                     );
                 }
             } else {

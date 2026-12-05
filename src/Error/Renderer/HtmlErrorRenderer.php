@@ -19,7 +19,6 @@ namespace Cake\Error\Renderer;
 use Cake\Error\Debugger;
 use Cake\Error\ErrorRendererInterface;
 use Cake\Error\PhpError;
-
 use function Cake\Core\h;
 
 /**
@@ -70,15 +69,15 @@ class HtmlErrorRenderer implements ErrorRendererInterface
         $code = implode("\n", $excerpt);
 
         return <<<HTML
-<div class="cake-error">
-    {$toggle}: {$description} [in <b>{$path}</b>, line <b>{$line}</b>]
-    <div id="{$id}-trace" class="cake-stack-trace" style="display: none;">
-        {$codeToggle}
-        <pre id="{$id}-code" class="cake-code-dump" style="display: none;">{$code}</pre>
-        <pre class="cake-trace">{$trace}</pre>
-    </div>
-</div>
-HTML;
+            <div class="cake-error">
+                {$toggle}: {$description} [in <b>{$path}</b>, line <b>{$line}</b>]
+                <div id="{$id}-trace" class="cake-stack-trace" style="display: none;">
+                    {$codeToggle}
+                    <pre id="{$id}-code" class="cake-code-dump" style="display: none;">{$code}</pre>
+                    <pre class="cake-trace">{$trace}</pre>
+                </div>
+            </div>
+            HTML;
     }
 
     /**
@@ -95,12 +94,13 @@ HTML;
 
         // phpcs:disable
         return <<<HTML
-<a href="javascript:void(0);"
-  onclick="document.getElementById('{$selector}').style.display = (document.getElementById('{$selector}').style.display == 'none' ? '' : 'none')"
->
-    {$text}
-</a>
-HTML;
+            <a href="javascript:void(0);"
+              onclick="document.getElementById('{$selector}').style.display = (document.getElementById('{$selector}').style.display == 'none' ? '' : 'none')"
+            >
+                {$text}
+            </a>
+            HTML;
+
         // phpcs:enable
     }
 }

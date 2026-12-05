@@ -17,7 +17,6 @@ declare(strict_types=1);
 // phpcs:disable PSR1.Files.SideEffects
 
 use Psr\Http\Message\UriInterface;
-
 use function Cake\Routing\url as cakeUrl;
 use function Cake\Routing\urlArray as cakeUrlArray;
 

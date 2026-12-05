@@ -17,7 +17,6 @@ declare(strict_types=1);
 namespace Cake\View;
 
 use JsonSerializable;
-
 use function Cake\Core\h;
 
 /**
@@ -32,9 +31,7 @@ final readonly class HtmlString implements HtmlStringable, JsonSerializable
      *
      * @param string $value The trusted HTML.
      */
-    public function __construct(private string $value)
-    {
-    }
+    public function __construct(private string $value) {}
 
     /**
      * Return the original markup.

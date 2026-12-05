@@ -17,7 +17,6 @@ declare(strict_types=1);
 namespace Cake\View\Form;
 
 use Cake\Utility\Hash;
-
 use function Cake\I18n\__d;
 
 /**
@@ -104,8 +103,8 @@ class ArrayContext implements ContextInterface
     public function getPrimaryKey(): array
     {
         if (
-            empty($this->context['schema']['_constraints']) ||
-            !is_array($this->context['schema']['_constraints'])
+            empty($this->context['schema']['_constraints'])
+            || !is_array($this->context['schema']['_constraints'])
         ) {
             return [];
         }

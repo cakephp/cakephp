@@ -33,7 +33,6 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Throwable;
-
 use function Cake\Core\triggerWarning;
 
 /**
@@ -201,7 +200,7 @@ class ErrorHandlerMiddleware implements MiddlewareInterface
     protected function loadRoutes(): void
     {
         if (
-            !($this->app instanceof RoutingApplicationInterface)
+            !$this->app instanceof RoutingApplicationInterface
             || Router::routes()
         ) {
             return;

@@ -19,7 +19,6 @@ namespace Cake\Log\Engine;
 use Cake\Log\Formatter\DefaultFormatter;
 use Cake\Utility\Text;
 use Stringable;
-
 use function Cake\Core\triggerWarning;
 
 /**
@@ -192,8 +191,8 @@ class FileLog extends BaseLog
         clearstatcache(true, $filePath);
 
         if (
-            !is_file($filePath) ||
-            filesize($filePath) < $this->size
+            !is_file($filePath)
+            || filesize($filePath) < $this->size
         ) {
             return null;
         }

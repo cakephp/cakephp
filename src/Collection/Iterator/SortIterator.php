@@ -21,7 +21,6 @@ use Cake\Chronos\ChronosTime;
 use Cake\Collection\Collection;
 use DateTimeInterface;
 use Iterator;
-
 use const SORT_DESC;
 use const SORT_NUMERIC;
 
@@ -83,9 +82,9 @@ class SortIterator extends Collection
         foreach ($items as $key => $val) {
             $val = $callback($val);
             $isDateTime =
-                $val instanceof ChronosDate ||
-                $val instanceof ChronosTime ||
-                $val instanceof DateTimeInterface;
+                $val instanceof ChronosDate
+                || $val instanceof ChronosTime
+                || $val instanceof DateTimeInterface;
             if ($isDateTime && $type === SORT_NUMERIC) {
                 $val = $val->format('U');
             }

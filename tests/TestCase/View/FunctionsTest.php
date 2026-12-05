@@ -20,7 +20,6 @@ use Cake\TestSuite\TestCase;
 use Cake\View\Helper\HtmlHelper;
 use Cake\View\HtmlString;
 use Cake\View\View;
-
 use function Cake\Core\h;
 use function Cake\View\html;
 

@@ -21,7 +21,6 @@ use Cake\Core\Plugin;
 use Cake\TestSuite\IntegrationTestTrait;
 use Cake\TestSuite\TestCase;
 use RuntimeException;
-
 use function Cake\TestSuite\enablePluginLoadingForTests;
 
 /**

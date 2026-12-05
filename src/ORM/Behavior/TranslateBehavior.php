@@ -28,7 +28,6 @@ use Cake\ORM\PropertyMarshalInterface;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
 use Cake\Utility\Inflector;
-
 use function Cake\Core\namespaceSplit;
 use function Cake\Database\Expression\in;
 
@@ -339,14 +338,13 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
     {
         $targetAlias = $this->getStrategy()->getTranslationTable()->getAlias();
 
-        return $query
-            ->contain([$targetAlias => function (QueryInterface $query) use ($locales, $targetAlias) {
-                if ($locales) {
-                    $query->where(["{$targetAlias}.locale" => in($locales)]);
-                }
+        return $query->contain([$targetAlias => function (QueryInterface $query) use ($locales, $targetAlias) {
+            if ($locales) {
+                $query->where(["{$targetAlias}.locale" => in($locales)]);
+            }
 
-                return $query;
-            }])
+            return $query;
+        }])
             ->formatResults($this->getStrategy()->groupTranslations(...), SelectQuery::PREPEND);
     }
 

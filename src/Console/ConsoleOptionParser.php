@@ -157,14 +157,16 @@ class ConsoleOptionParser
                 'short' => 'v',
                 'help' => 'Enable verbose output.',
                 'boolean' => true,
-            ])->addOption('quiet', [
-                'short' => 'q',
-                'help' => 'Enable quiet output and non-interactive mode.',
-                'boolean' => true,
-            ])->addOption('no-interaction', [
-                'help' => 'Disable interactive prompts. Prompts use their default value.',
-                'boolean' => true,
-            ]);
+            ])
+                ->addOption('quiet', [
+                    'short' => 'q',
+                    'help' => 'Enable quiet output and non-interactive mode.',
+                    'boolean' => true,
+                ])
+                ->addOption('no-interaction', [
+                    'help' => 'Disable interactive prompts. Prompts use their default value.',
+                    'boolean' => true,
+                ]);
         }
     }
 
@@ -645,8 +647,8 @@ class ConsoleOptionParser
             if (!isset($params[$name]) && $prompt && $interactive) {
                 if (!$io) {
                     throw new ConsoleException(
-                        'Cannot use interactive option prompts without a ConsoleIo instance. ' .
-                        'Please provide a `$io` parameter to `parse()`.',
+                        'Cannot use interactive option prompts without a ConsoleIo instance. '
+                            . 'Please provide a `$io` parameter to `parse()`.',
                     );
                 }
                 $choices = $option->choices();

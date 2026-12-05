@@ -22,7 +22,6 @@ use Cake\View\Helper;
 use Cake\View\HtmlStringable;
 use Cake\View\StringTemplateTrait;
 use InvalidArgumentException;
-
 use function Cake\Core\h;
 
 /**

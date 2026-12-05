@@ -24,7 +24,6 @@ use Cake\Lock\Engine\RedisLockEngine;
 use Cake\Lock\Exception\InvalidArgumentException;
 use Closure;
 use RuntimeException;
-
 use function Cake\Core\triggerWarning;
 
 /**

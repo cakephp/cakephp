@@ -18,7 +18,6 @@ namespace Cake\ORM\Rule;
 
 use Cake\Datasource\EntityInterface;
 use Cake\Utility\Hash;
-
 use function Cake\Database\Expression\equals;
 
 /**

@@ -23,7 +23,6 @@ use Cake\TestSuite\TestCase;
 use DateInterval;
 use Exception;
 use Memcached;
-
 use function Cake\Core\env;
 
 /**
@@ -401,6 +400,7 @@ class MemcachedEngineTest extends TestCase
             if (!$Memcached->addServer($host, (int)$port)) {
                 $available = false;
             }
+
             // phpcs:enable
         }
 

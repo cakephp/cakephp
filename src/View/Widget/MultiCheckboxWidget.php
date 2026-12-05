@@ -20,7 +20,6 @@ use Cake\View\Form\ContextInterface;
 use Cake\View\Helper\IdGeneratorTrait;
 use Cake\View\StringTemplate;
 use InvalidArgumentException;
-
 use function Cake\Core\h;
 
 /**
@@ -178,10 +177,13 @@ class MultiCheckboxWidget extends BasicWidget
             $checkbox['disabled'] = $this->isDisabled((string)$checkbox['value'], $data['disabled']);
             if (empty($checkbox['id'])) {
                 if (isset($data['id'])) {
-                    $checkbox['id'] = $data['id'] . '-' . trim(
-                        $this->idSuffix((string)$checkbox['value']),
-                        '-',
-                    );
+                    $checkbox['id'] =
+                        $data['id']
+                        . '-'
+                        . trim(
+                            $this->idSuffix((string)$checkbox['value']),
+                            '-',
+                        );
                 } else {
                     $checkbox['id'] = $this->id($checkbox['name'], (string)$checkbox['value']);
                 }

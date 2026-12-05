@@ -24,7 +24,6 @@ use DateInterval;
 use Mockery;
 use Redis;
 use stdClass;
-
 use function Cake\Core\env;
 
 /**
