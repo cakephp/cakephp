@@ -623,7 +623,7 @@ class Text
             $openTags = [];
             $truncate = '';
 
-            preg_match_all('/(<\/?([\w+]+)[^>]*>)?([^<>]*)/', $text, $tags, PREG_SET_ORDER);
+            preg_match_all('/(<\/?([\w+-]+)[^>]*>)?([^<>]*)/', $text, $tags, PREG_SET_ORDER);
             foreach ($tags as $tag) {
                 $contentLength = 0;
                 if (!in_array($tag[2], static::$_defaultHtmlNoCount, true)) {
@@ -633,13 +633,14 @@ class Text
                 if ($truncate === '') {
                     if (
                         !preg_match(
-                            '/img|br|input|hr|area|base|basefont|col|frame|isindex|link|meta|param/i',
+                            '/^(area|base|basefont|br|col|embed|frame|hr|img|input|isindex|link|meta|param' .
+                                '|source|track|wbr)$/i',
                             $tag[2],
                         )
                     ) {
-                        if (preg_match('/<[\w]+[^>]*>/', $tag[0])) {
+                        if (preg_match('/<[\w-]+[^>]*>/', $tag[0])) {
                             array_unshift($openTags, $tag[2]);
-                        } elseif (preg_match('/<\/([\w]+)[^>]*>/', $tag[0], $closeTag)) {
+                        } elseif (preg_match('/<\/([\w-]+)[^>]*>/', $tag[0], $closeTag)) {
                             $pos = array_search($closeTag[1], $openTags, true);
                             if ($pos !== false) {
                                 array_splice($openTags, $pos, 1);
