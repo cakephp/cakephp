@@ -1210,7 +1210,7 @@ class TableTest extends TestCase
 
         $query->expects($this->once())
             ->method('execute')
-            ->will($this->throwException(new DatabaseException('Not good')));
+            ->willThrowException(new DatabaseException('Not good'));
 
         $table->updateAll(['username' => 'mark'], []);
     }
@@ -1270,7 +1270,7 @@ class TableTest extends TestCase
 
         $query->expects($this->once())
             ->method('execute')
-            ->will($this->throwException(new DatabaseException('Not good')));
+            ->willThrowException(new DatabaseException('Not good'));
 
         $table->deleteAll(['id >' => 4]);
     }
@@ -2745,7 +2745,7 @@ class TableTest extends TestCase
         $connection->expects($this->once())->method('begin');
         $connection->expects($this->once())->method('rollback');
         $query->expects($this->once())->method('execute')
-            ->will($this->throwException(new PDOException()));
+            ->willThrowException(new PDOException());
 
         $data = new Entity([
             'username' => 'superuser',
