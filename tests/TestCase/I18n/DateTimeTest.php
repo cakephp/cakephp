@@ -803,7 +803,7 @@ class DateTimeTest extends TestCase
 
         DateTime::disableLenientParsing();
         $time = DateTime::parseDate('04/21/2013');
-        $this->assertSame(null, $time);
+        $this->assertNull($time);
 
         DateTime::enableLenientParsing();
         $time = DateTime::parseDate('04/21/2013');

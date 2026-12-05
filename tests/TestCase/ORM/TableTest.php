@@ -3426,12 +3426,12 @@ class TableTest extends TestCase
         ]);
 
         $section = $sections->get(1, contain: 'Members');
-        $this->assertSame(1, count($section->members));
+        $this->assertCount(1, $section->members);
 
         $this->assertFalse($sections->delete($section));
 
         $section = $sections->get(1, contain: 'Members');
-        $this->assertSame(1, count($section->members));
+        $this->assertCount(1, $section->members);
     }
 
     /**
