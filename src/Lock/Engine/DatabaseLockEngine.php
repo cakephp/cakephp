@@ -49,6 +49,11 @@ use PDOException;
  * - The `ttl` is not enforced by the database. Locks do not expire on their own,
  *   but they can never outlive the process holding them. `refresh()` is a no-op.
  * - If the connection is lost (and reconnected), all locks held by it are lost.
+ * - With persistent connections (`'persistent' => true`) or driver level
+ *   connection pooling (e.g. ODBC pooling of `pdo_sqlsrv` on Windows), closing
+ *   the connection in PHP does not end the database session. A lock that is
+ *   not released explicitly then stays held until the pooled session is reused
+ *   or closed. Use a non-persistent connection for this engine.
  * - `forceRelease()` can only release locks held by this engine's connection.
  *   Locks held by other sessions cannot be released without ending that session.
  *
@@ -475,6 +480,6 @@ class DatabaseLockEngine extends LockEngine
     {
         $value = $this->connection->execute($sql, $params)->fetchColumn(0);
 
-        return $value === true || $value === 't' || $value === 1 || $value === '1';
+        return in_array($value, [true, 't', 1, '1'], true);
     }
 }

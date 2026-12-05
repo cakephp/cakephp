@@ -19,6 +19,7 @@ namespace Cake\Test\TestCase\Lock\Engine;
 use Cake\Database\Connection;
 use Cake\Database\Driver\Mysql;
 use Cake\Database\Driver\Sqlite;
+use Cake\Database\Driver\Sqlserver;
 use Cake\Datasource\ConnectionManager;
 use Cake\Lock\AcquiredLock;
 use Cake\Lock\Engine\DatabaseLockEngine;
@@ -102,10 +103,12 @@ class DatabaseLockEngineTest extends TestCase
      */
     public function testInitUnsupportedDriver(): void
     {
-        $connection = new Connection(['driver' => Sqlite::class, 'database' => ':memory:']);
+        // A stub, so the test doesn't need the pdo_sqlite extension.
+        $connection = $this->createStub(Connection::class);
+        $connection->method('getDriver')->willReturn($this->createStub(Sqlite::class));
 
         $this->expectException(LockException::class);
-        $this->expectExceptionMessage('does not support the `Cake\Database\Driver\Sqlite` driver');
+        $this->expectExceptionMessage('Supported drivers are MySQL, MariaDB, PostgreSQL and SQL Server.');
 
         $engine = new DatabaseLockEngine();
         $engine->init(['connection' => $connection]);
@@ -242,6 +245,12 @@ class DatabaseLockEngineTest extends TestCase
      */
     public function testLockReleasedOnDisconnect(): void
     {
+        // pdo_sqlsrv pools connections, so disconnecting doesn't end the session.
+        $this->skipIf(
+            ConnectionManager::get('test')->getDriver() instanceof Sqlserver,
+            'SQL Server keeps the session open in the connection pool.',
+        );
+
         $lock = $this->otherEngine->acquire('test-resource', 60);
         $this->assertInstanceOf(AcquiredLock::class, $lock);
         $this->assertTrue($this->engine->isLocked('test-resource'));
