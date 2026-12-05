@@ -102,4 +102,13 @@ class CacheSessionTest extends TestCase
         $this->expectExceptionMessage('The cache configuration name to use is required');
         new CacheSession(['foo' => 'bar']);
     }
+
+    /**
+     * Test that the updateTimestamp method works.
+     */
+    public function testUpdateTimestamp(): void
+    {
+        $this->storage->updateTimestamp('abc123', 'some data');
+        $this->assertEquals('some data', $this->storage->read('abc123'));
+    }
 }

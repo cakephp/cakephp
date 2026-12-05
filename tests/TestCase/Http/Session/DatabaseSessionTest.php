@@ -157,4 +157,17 @@ class DatabaseSessionTest extends TestCase
         $data = $this->getTableLocator()->get('Sessions')->get('key')->data;
         $this->assertSame(serialize($entity), stream_get_contents($data));
     }
+
+    /**
+     * Test that the updateTimestamp method works.
+     */
+    public function testUpdateTimestamp(): void
+    {
+        $this->getTableLocator()->clear();
+
+        $storage = new DatabaseSession();
+        $storage->updateTimestamp('abc123', 'some data');
+        $data = $this->getTableLocator()->get('Sessions')->get('abc123')->data;
+        $this->assertEquals('some data', stream_get_contents($data));
+    }
 }
