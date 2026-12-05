@@ -61,6 +61,7 @@ class RedisEngine extends CacheEngine
      * - `duration` Specify how long items in this cache configuration last.
      * - `groups` List of groups or 'tags' associated to every key stored in this config.
      *    handy for deleting a complete group from cache.
+     * - `username` Redis ACL username (Redis 6+). Used together with `password`.
      * - `password` Redis server password.
      * - `persistent` Connect to the Redis server with a persistent connection
      * - `port` port number to the Redis server.
@@ -98,6 +99,7 @@ class RedisEngine extends CacheEngine
         'database' => 0,
         'duration' => 3600,
         'groups' => [],
+        'username' => null,
         'password' => false,
         'persistent' => true,
         'port' => 6379,
@@ -198,7 +200,7 @@ class RedisEngine extends CacheEngine
                 (float)$this->_config['timeout'],
                 (float)$this->_config['readTimeout'],
                 $this->_config['persistent'],
-                $this->_config['password'],
+                $this->authCredentials(),
                 $this->_config['tls'] ? ['ssl' => $ssl] : null, // @codeCoverageIgnore
             );
 
@@ -279,14 +281,72 @@ class RedisEngine extends CacheEngine
             return false;
         }
 
-        if ($return && $this->_config['password']) {
-            $return = $this->_Redis->auth($this->_config['password']);
+        if ($return && $this->hasCredential($this->_config['password'])) {
+            $return = $this->_Redis->auth($this->authCredentials());
         }
         if ($return) {
             return $this->_Redis->select((int)$this->_config['database']);
         }
 
         return $return;
+    }
+
+    /**
+     * Get the credentials to authenticate with.
+     *
+     * Returns `[username, password]` when both are configured. Otherwise, and
+     * for the `default` user so Redis < 6 keeps working, `password` is returned as-is.
+     *
+     * @return mixed
+     */
+    protected function authCredentials(): mixed
+    {
+        $username = $this->_config['username'];
+        if (
+            $this->hasCredential($username) &&
+            $username !== 'default' &&
+            $this->hasCredential($this->_config['password'])
+        ) {
+            return [$username, $this->_config['password']];
+        }
+
+        return $this->_config['password'];
+    }
+
+    /**
+     * Get the ACL user that the connection authenticates as.
+     *
+     * Covers both the `username` option and a `['user', 'secret']` or
+     * `['user' => ..., 'pass' => ...]` credentials array set as `password`.
+     *
+     * @return string|null The user, or null when none is set or it is `default`.
+     */
+    protected function authUser(): ?string
+    {
+        $credentials = $this->authCredentials();
+        if (!is_array($credentials) || count($credentials) < 2) {
+            return null;
+        }
+
+        $user = $credentials['user'] ?? $credentials[0] ?? null;
+        if (!$this->hasCredential($user) || $user === 'default') {
+            return null;
+        }
+
+        return (string)$user;
+    }
+
+    /**
+     * Check whether a username or password is set.
+     *
+     * Unlike a truthy check, values such as `'0'` are treated as set.
+     *
+     * @param mixed $value The configured username or password.
+     * @return bool
+     */
+    protected function hasCredential(mixed $value): bool
+    {
+        return !in_array($value, [null, false, '', []], true);
     }
 
     /**
@@ -329,6 +389,12 @@ class RedisEngine extends CacheEngine
     protected function _connectPersistent(string $server, array $ssl): bool
     {
         $persistentId = $this->_config['port'] . $this->_config['timeout'] . $this->_config['database'];
+
+        // Keep connections for different ACL users apart so they are not reused across identities.
+        $user = $this->authUser();
+        if ($user !== null) {
+            $persistentId .= ':' . $user;
+        }
 
         if ($ssl === []) {
             return $this->_Redis->pconnect(

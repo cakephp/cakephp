@@ -22,6 +22,7 @@ use Cake\Cache\Engine\RedisEngine;
 use Cake\TestSuite\TestCase;
 use DateInterval;
 use Mockery;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Redis;
 use stdClass;
 use function Cake\Core\env;
@@ -133,6 +134,7 @@ class RedisEngineTest extends TestCase
             'clearUsesFlushDb' => false,
             'failover' => null,
             'allowedClasses' => true,
+            'username' => null,
         ];
         $this->assertEquals($expecting, $config);
     }
@@ -168,8 +170,147 @@ class RedisEngineTest extends TestCase
             'clearUsesFlushDb' => false,
             'failover' => null,
             'allowedClasses' => true,
+            'username' => null,
         ];
         $this->assertEquals($expecting, $config);
+    }
+
+    /**
+     * Test that the username and password from the DSN userinfo are parsed into the config.
+     */
+    public function testConfigDsnWithUsername(): void
+    {
+        $config = Cache::parseDsn('redis://cake:secret@localhost:6379');
+
+        $this->assertSame('cake', $config['username']);
+        $this->assertSame('secret', $config['password']);
+    }
+
+    /**
+     * Test that username and password are sent together to auth() for Redis ACL.
+     */
+    public function testConnectWithUsername(): void
+    {
+        $Redis = Mockery::mock(RedisEngine::class)
+            ->makePartial();
+
+        $phpredis = Mockery::mock(Redis::class);
+
+        $phpredis->shouldReceive('connect')
+            ->once()
+            ->andReturn(true);
+
+        $phpredis->shouldReceive('auth')
+            ->once()
+            ->with(['cake', 'secret'])
+            ->andReturn(true);
+
+        $phpredis->shouldReceive('select')
+            ->once()
+            ->andReturn(true);
+
+        $Redis->shouldAllowMockingProtectedMethods();
+        $Redis->shouldReceive('_createRedisInstance')
+            ->once()
+            ->andReturn($phpredis);
+
+        $config = [
+            'port' => $this->port,
+            'persistent' => false,
+            'username' => 'cake',
+            'password' => 'secret',
+        ];
+
+        $this->assertTrue($Redis->init($config + Cache::pool('redis')->getConfig()));
+    }
+
+    /**
+     * @return array<string, array{0: array|string, 1: string|null}>
+     */
+    public static function passwordOnlyProvider(): array
+    {
+        return [
+            'password string' => ['secret', null],
+            'credentials array' => [['cake', 'secret'], null],
+            'default username' => ['secret', 'default'],
+            'zero password' => ['0', null],
+        ];
+    }
+
+    /**
+     * Test that the password is sent to auth() as-is when no username, or the
+     * `default` username, is configured. Keeps support for passing
+     * `['user', 'secret']` as the password and for Redis < 6.
+     */
+    #[DataProvider('passwordOnlyProvider')]
+    public function testConnectWithPasswordOnly(array|string $password, ?string $username): void
+    {
+        $Redis = Mockery::mock(RedisEngine::class)
+            ->makePartial();
+
+        $phpredis = Mockery::mock(Redis::class);
+
+        $phpredis->shouldReceive('connect')
+            ->once()
+            ->andReturn(true);
+
+        $phpredis->shouldReceive('auth')
+            ->once()
+            ->with($password)
+            ->andReturn(true);
+
+        $phpredis->shouldReceive('select')
+            ->once()
+            ->andReturn(true);
+
+        $Redis->shouldAllowMockingProtectedMethods();
+        $Redis->shouldReceive('_createRedisInstance')
+            ->once()
+            ->andReturn($phpredis);
+
+        $config = [
+            'port' => $this->port,
+            'persistent' => false,
+            'username' => $username,
+            'password' => $password,
+        ];
+
+        $this->assertTrue($Redis->init($config + Cache::pool('redis')->getConfig()));
+    }
+
+    /**
+     * @return array<string, array{0: string|null, 1: array|string|false, 2: array|string|false}>
+     */
+    public static function authCredentialsProvider(): array
+    {
+        return [
+            'no password' => [null, false, false],
+            'username without password' => ['cake', false, false],
+            'password only' => [null, 'secret', 'secret'],
+            'credentials array as password' => [null, ['cake', 'secret'], ['cake', 'secret']],
+            'default username' => ['default', 'secret', 'secret'],
+            'username and password' => ['cake', 'secret', ['cake', 'secret']],
+            'empty username' => ['', 'secret', 'secret'],
+            'zero username' => ['0', 'secret', ['0', 'secret']],
+            'zero password' => ['cake', '0', ['cake', '0']],
+        ];
+    }
+
+    /**
+     * Test the credentials used by both standalone and cluster connections.
+     */
+    #[DataProvider('authCredentialsProvider')]
+    public function testAuthCredentials(?string $username, array|string|false $password, array|string|false $expected): void
+    {
+        $engine = new class extends RedisEngine {
+            public function getAuthCredentials(): mixed
+            {
+                return $this->authCredentials();
+            }
+        };
+        $engine->setConfig(['username' => $username, 'password' => $password]);
+
+        $this->assertSame($expected, $engine->getAuthCredentials());
     }
 
     /**
@@ -210,6 +351,7 @@ class RedisEngineTest extends TestCase
             'clearUsesFlushDb' => false,
             'failover' => null,
             'allowedClasses' => true,
+            'username' => null,
         ];
         $this->assertEquals($expecting, $config);
     }
@@ -434,6 +576,64 @@ class RedisEngineTest extends TestCase
         $config = [
             'port' => $this->port,
             'tls' => true,
+        ];
+        $this->assertTrue($Redis->init($config + Cache::pool('redis')->getConfig()));
+    }
+
+    /**
+     * @return array<string, array{0: string|null, 1: array|string, 2: string}>
+     */
+    public static function persistentIdUserProvider(): array
+    {
+        return [
+            'password only' => [null, 'secret', ''],
+            'default username' => ['default', 'secret', ''],
+            'username' => ['cake', 'secret', ':cake'],
+            'credentials array as password' => [null, ['cake', 'secret'], ':cake'],
+            'associative credentials array as password' => [null, ['user' => 'cake', 'pass' => 'secret'], ':cake'],
+            'default user in credentials array' => [null, ['default', 'secret'], ''],
+        ];
+    }
+
+    /**
+     * Test that persistent connections for different ACL users get different ids.
+     */
+    #[DataProvider('persistentIdUserProvider')]
+    public function testConnectPersistentIdIncludesUser(?string $username, array|string $password, string $suffix): void
+    {
+        $Redis = Mockery::mock(RedisEngine::class)
+            ->makePartial()
+            ->shouldAllowMockingProtectedMethods();
+        $phpredis = Mockery::mock(Redis::class);
+
+        $expectedPersistentId = $this->port . $Redis->getConfig('timeout') . $Redis->getConfig('database') . $suffix;
+
+        $phpredis->shouldReceive('pconnect')
+            ->once()
+            ->with(
+                $Redis->getConfig('server'),
+                (int)$this->port,
+                (int)$Redis->getConfig('timeout'),
+                $expectedPersistentId,
+            )
+            ->andReturn(true);
+
+        $phpredis->shouldReceive('auth')
+            ->once()
+            ->andReturn(true);
+
+        $phpredis->shouldReceive('select')
+            ->once()
+            ->andReturn(true);
+
+        $Redis->shouldReceive('_createRedisInstance')
+            ->once()
+            ->andReturn($phpredis);
+
+        $config = [
+            'port' => $this->port,
+            'username' => $username,
+            'password' => $password,
         ];
         $this->assertTrue($Redis->init($config + Cache::pool('redis')->getConfig()));
     }
