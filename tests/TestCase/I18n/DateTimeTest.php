@@ -713,37 +713,37 @@ class DateTimeTest extends TestCase
     public function testParseDateTime(): void
     {
         $time = DateTime::parseDateTime('01/01/1970 00:00am');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('1970-01-01 00:00', $time->format('Y-m-d H:i'));
         $this->assertSame(date_default_timezone_get(), $time->tzName);
 
         $time = DateTime::parseDateTime('10/13/2013 12:54am');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-13 00:54', $time->format('Y-m-d H:i'));
         $this->assertSame(date_default_timezone_get(), $time->tzName);
 
         // Default format does not include time zone in time string
         // Time zone is ignored and is interpreted as default time zone
         $time = DateTime::parseDateTime('10/13/2013 12:54am GMT+08:00');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-13 00:54', $time->format('Y-m-d H:i'));
         $this->assertSame(date_default_timezone_get(), $time->tzName);
 
         // Unlike DateTime constructor, the instance is not created with the time zone
         // in time string but converted to default time zone.
         $time = DateTime::parseDateTime('10/13/2013 12:54:00am GMT+08:00', [IntlDateFormatter::SHORT, IntlDateFormatter::FULL]);
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-12 16:54', $time->format('Y-m-d H:i'));
         $this->assertSame(date_default_timezone_get(), $time->tzName);
 
         $time = DateTime::parseDateTime('10/13/2013 12:54am', null, 'Europe/London');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-13 00:54', $time->format('Y-m-d H:i'));
         $this->assertSame('Europe/London', $time->tzName);
 
         DateTime::setDefaultLocale('fr-FR');
         $time = DateTime::parseDateTime('13 10, 2013 12:54');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-13 12:54', $time->format('Y-m-d H:i'));
 
         $time = DateTime::parseDateTime('13 foo 10 2013 12:54');
@@ -756,23 +756,23 @@ class DateTimeTest extends TestCase
     public function testParseDate(): void
     {
         $time = DateTime::parseDate('10/13/2013 12:54am');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-13 00:00', $time->format('Y-m-d H:i'));
 
         $time = DateTime::parseDate('10/13/2013');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-13 00:00', $time->format('Y-m-d H:i'));
 
         DateTime::setDefaultLocale('fr-FR');
         $time = DateTime::parseDate('13 10, 2013 12:54');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-13 00:00', $time->format('Y-m-d H:i'));
 
         $time = DateTime::parseDate('13 foo 10 2013 12:54');
         $this->assertNull($time);
 
         $time = DateTime::parseDate('13 10, 2013', 'dd M, y');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-13', $time->format('Y-m-d'));
     }
 
@@ -782,12 +782,12 @@ class DateTimeTest extends TestCase
     public function testParseTime(): void
     {
         $time = DateTime::parseTime('12:54am');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('00:54:00', $time->format('H:i:s'));
 
         DateTime::setDefaultLocale('fr-FR');
         $time = DateTime::parseTime('23:54');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('23:54:00', $time->format('H:i:s'));
 
         $time = DateTime::parseTime('31c2:54');

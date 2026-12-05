@@ -41,6 +41,7 @@ use InvalidArgumentException;
 use Mockery;
 use PDO;
 use Psr\Log\AbstractLogger;
+use Psr\Log\LoggerInterface;
 use ReflectionMethod;
 use ReflectionProperty;
 use RuntimeException;
@@ -260,7 +261,7 @@ class ConnectionTest extends TestCase
         $config = ConnectionManager::getConfig('test') + ['log' => true, 'write' => ['database' => 'read_test.db', 'log' => false]];
         $connection = new Connection($config);
         $this->assertNotSame($connection->getDriver(Connection::ROLE_READ), $connection->getDriver(Connection::ROLE_WRITE));
-        $this->assertNotNull($connection->getDriver(Connection::ROLE_READ)->getLogger());
+        $this->assertInstanceOf(LoggerInterface::class, $connection->getDriver(Connection::ROLE_READ)->getLogger());
         $this->assertNull($connection->getDriver(Connection::ROLE_WRITE)->getLogger());
     }
 
@@ -300,7 +301,7 @@ class ConnectionTest extends TestCase
         } catch (MissingConnectionException $e) {
         }
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(MissingConnectionException::class, $e);
         $this->assertStringStartsWith(
             sprintf(
                 'Connection to %s could not be established:',

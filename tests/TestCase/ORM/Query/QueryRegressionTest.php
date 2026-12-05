@@ -819,7 +819,7 @@ class QueryRegressionTest extends TestCase
     {
         $results = $this->getTableLocator()->get('Articles')->find()->all();
         $this->assertSame(3, $results->count());
-        $this->assertNotNull($results->first());
+        $this->assertInstanceOf(EntityInterface::class, $results->first());
         $this->assertCount(3, $results->toArray());
     }
 
@@ -1767,7 +1767,7 @@ class QueryRegressionTest extends TestCase
             ->where(['Authors.id' => 1]);
 
         $result = $query->first();
-        $this->assertNotNull($result);
+        $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertNotEmpty($result->articles, 'Author should have articles');
 
         // Check that we got exactly 2 articles due to the limit (not less)
@@ -1798,7 +1798,7 @@ class QueryRegressionTest extends TestCase
             ->where(['Authors.id' => 1]);
 
         $result = $query->first();
-        $this->assertNotNull($result);
+        $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertGreaterThan(2, count($result->articles), 'Should have all articles when no limit');
 
         $titles = collection($result->articles)->extract('title')->toArray();
@@ -1814,7 +1814,7 @@ class QueryRegressionTest extends TestCase
             ->where(['Authors.id' => 1]);
 
         $result = $query->first();
-        $this->assertNotNull($result);
+        $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertCount(1, $result->articles, 'Should return exactly 1 article when limit is 1');
     }
 
