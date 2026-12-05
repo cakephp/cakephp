@@ -42,7 +42,7 @@ trait EngineEventsTrait
         $manager = Cache::pool($this->engine)->getEventManager();
         $manager->on(CacheBeforeGetEvent::NAME, function (CacheBeforeGetEvent $event) use (&$beforeEventIsCalled): void {
             $this->assertSame('cake_test', $event->getKey());
-            $this->assertSame(null, $event->getDefault());
+            $this->assertNull($event->getDefault());
             $beforeEventIsCalled = true;
         });
         $manager->on(CacheAfterGetEvent::NAME, function (CacheAfterGetEvent $event) use (&$afterEventIsCalled): void {
