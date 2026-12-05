@@ -1019,7 +1019,7 @@ SQL;
         $this->assertStringContainsString('`age` >= 18', $constraint['expression']);
 
         $key = $result->constraint('age_check');
-        assert($key instanceof CheckConstraint);
+        $this->assertInstanceOf(CheckConstraint::class, $key);
         $this->assertSame('age_check', $key->getName());
         $this->assertStringContainsString('`age` >= 18', $key->getExpression());
 

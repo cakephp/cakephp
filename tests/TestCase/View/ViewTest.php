@@ -1914,11 +1914,11 @@ TEXT;
         $this->assertSame($this->View, $result);
 
         $autoLayout = $this->View->isAutoLayoutEnabled();
-        $this->assertSame(false, $autoLayout);
+        $this->assertFalse($autoLayout);
 
         $this->View->enableAutoLayout();
         $autoLayout = $this->View->isAutoLayoutEnabled();
-        $this->assertSame(true, $autoLayout);
+        $this->assertTrue($autoLayout);
     }
 
     /**

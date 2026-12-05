@@ -263,7 +263,7 @@ class SqliteTest extends TestCase
         Configure::write('ORM.mapJsonTypeForSqlite', true);
         $connection = ConnectionManager::get('test');
         $this->skipIf(!($connection->getDriver() instanceof Sqlite));
-        assert($connection instanceof Connection);
+        $this->assertInstanceOf(Connection::class, $connection);
 
         $connection->execute('CREATE TABLE json_test (id INTEGER PRIMARY KEY, data JSON_TEXT);');
         $table = $this->getTableLocator()->get('json_test');

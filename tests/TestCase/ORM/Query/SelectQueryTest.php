@@ -1273,9 +1273,7 @@ class SelectQueryTest extends TestCase
         $results = $query->select()->toArray();
 
         $this->assertCount(3, $results);
-        foreach ($results as $r) {
-            $this->assertInstanceOf(Entity::class, $r);
-        }
+        $this->assertContainsOnlyInstancesOf(Entity::class, $results);
 
         $first = $results[0];
         $this->assertEquals(1, $first->id);
@@ -1301,9 +1299,7 @@ class SelectQueryTest extends TestCase
             ->toArray();
 
         $first = $results[0];
-        foreach ($first->articles as $r) {
-            $this->assertInstanceOf(Entity::class, $r);
-        }
+        $this->assertContainsOnlyInstancesOf(Entity::class, $first->articles);
 
         $this->assertCount(2, $first->articles);
         $expected = [
@@ -1343,9 +1339,7 @@ class SelectQueryTest extends TestCase
             ->toArray();
 
         $first = $results[0];
-        foreach ($first->tags as $r) {
-            $this->assertInstanceOf(Entity::class, $r);
-        }
+        $this->assertContainsOnlyInstancesOf(Entity::class, $first->tags);
 
         $this->assertCount(2, $first->tags);
         $expected = [
@@ -1401,9 +1395,7 @@ class SelectQueryTest extends TestCase
             ->toArray();
 
         $first = $results[0];
-        foreach ($first->tags as $r) {
-            $this->assertInstanceOf(Entity::class, $r);
-        }
+        $this->assertContainsOnlyInstancesOf(Entity::class, $first->tags);
 
         $this->assertCount(2, $first->tags);
         $expected = [
@@ -1517,9 +1509,7 @@ class SelectQueryTest extends TestCase
         $results = $query->select()->toArray();
 
         $this->assertCount(3, $results);
-        foreach ($results as $r) {
-            $this->assertInstanceOf($class, $r);
-        }
+        $this->assertContainsOnlyInstancesOf($class, $results);
 
         $first = $results[0];
         $this->assertEquals(1, $first->id);
@@ -1555,9 +1545,7 @@ class SelectQueryTest extends TestCase
 
         $first = $results[0];
         $this->assertInstanceOf($authorEntity, $first);
-        foreach ($first->articles as $r) {
-            $this->assertInstanceOf($articleEntity, $r);
-        }
+        $this->assertContainsOnlyInstancesOf($articleEntity, $first->articles);
 
         $this->assertCount(2, $first->articles);
         $expected = [

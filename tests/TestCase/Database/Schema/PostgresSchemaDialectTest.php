@@ -122,7 +122,7 @@ SQL;
         $constraint = $table->constraint($name);
         foreach ($expected as $key => $value) {
             if ($key == 'references') {
-                assert($constraint instanceof ForeignKey);
+                $this->assertInstanceOf(ForeignKey::class, $constraint);
                 $this->assertEquals($value[0], $constraint->getReferencedTable());
                 $this->assertEquals((array)$value[1], $constraint->getReferencedColumns());
                 continue;
@@ -893,7 +893,7 @@ SQL;
         $this->assertSame('author_id > 0', $constraint['expression']);
 
         $constraint = $result->constraint('author_id_value_check');
-        assert($constraint instanceof CheckConstraint);
+        $this->assertInstanceOf(CheckConstraint::class, $constraint);
         $this->assertSame('author_id_value_check', $constraint->getName());
         $this->assertSame('author_id > 0', $constraint->getExpression());
     }
