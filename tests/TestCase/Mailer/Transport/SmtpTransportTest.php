@@ -184,7 +184,7 @@ class SmtpTransportTest extends TestCase
 
         $this->SmtpTransport->setConfig($this->credentials);
         $this->SmtpTransport->connect();
-        $this->assertEquals($this->SmtpTransport->getAuthType(), 'PLAIN');
+        $this->assertEquals('PLAIN', $this->SmtpTransport->getAuthType());
     }
 
     public function testConnectEhloWithAuthLogin(): void
@@ -206,7 +206,7 @@ class SmtpTransportTest extends TestCase
 
         $this->SmtpTransport->setConfig($this->credentials);
         $this->SmtpTransport->connect();
-        $this->assertEquals($this->SmtpTransport->getAuthType(), 'LOGIN');
+        $this->assertEquals('LOGIN', $this->SmtpTransport->getAuthType());
     }
 
     /**
@@ -276,7 +276,7 @@ class SmtpTransportTest extends TestCase
 
         $this->SmtpTransport->setConfig(['authType' => SmtpTransport::AUTH_XOAUTH2]);
         $this->SmtpTransport->connect();
-        $this->assertEquals($this->SmtpTransport->getAuthType(), SmtpTransport::AUTH_XOAUTH2);
+        $this->assertEquals(SmtpTransport::AUTH_XOAUTH2, $this->SmtpTransport->getAuthType());
     }
 
     public function testExceptionInvalidAuthType(): void

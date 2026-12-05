@@ -3065,12 +3065,12 @@ class ValidatorTest extends TestCase
     public function testGetDefaultProvider(): void
     {
         Validator::addDefaultProvider('test-provider', 'MyNameSpace\Validation\MyProvider');
-        $this->assertEquals(Validator::getDefaultProvider('test-provider'), 'MyNameSpace\Validation\MyProvider', 'Default provider `test-provider` is missing');
+        $this->assertEquals('MyNameSpace\Validation\MyProvider', Validator::getDefaultProvider('test-provider'), 'Default provider `test-provider` is missing');
 
         $this->assertNull(Validator::getDefaultProvider('invalid-provider'), 'Default provider (`invalid-provider`) should be missing');
 
         Validator::addDefaultProvider('test-provider2', 'MyNameSpace\Validation\MySecondProvider');
-        $this->assertEquals(Validator::getDefaultProviders(), ['test-provider', 'test-provider2'], 'Default providers incorrect');
+        $this->assertEquals(['test-provider', 'test-provider2'], Validator::getDefaultProviders(), 'Default providers incorrect');
     }
 
     /**

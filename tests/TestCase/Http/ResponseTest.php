@@ -1029,7 +1029,7 @@ class ResponseTest extends TestCase
 
         $this->assertNotSame($response, $newResponse);
         $this->assertNotSame($response->getCookieCollection(), $newResponse->getCookieCollection());
-        $this->assertSame($newResponse->getCookie('foo')['value'], 'bar');
+        $this->assertSame('bar', $newResponse->getCookie('foo')['value']);
     }
 
     /**

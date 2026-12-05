@@ -168,7 +168,7 @@ class BelongsToTest extends TestCase
         $article = $table->find()->contain(['FooAuthors'])->first();
 
         $this->assertTrue(isset($article->foo_author));
-        $this->assertEquals($article->foo_author->name, 'mariano');
+        $this->assertEquals('mariano', $article->foo_author->name);
         $this->assertNull($article->Authors);
     }
 
