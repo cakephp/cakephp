@@ -249,7 +249,7 @@ class TestFixtureTest extends TestCase
             ->andReturn($statement)
             ->once();
 
-        $fixture->insert($db);
+        $this->assertNull($fixture->insert($db));
     }
 
     /**

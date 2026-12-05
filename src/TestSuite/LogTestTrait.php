@@ -104,7 +104,7 @@ trait LogTestTrait
                 continue;
             }
             $levels = $engineObj->levels();
-            if (in_array($level, $levels)) {
+            if (in_array($level, $levels, true)) {
                 $this->assertEquals(0, count($engineObj->read()), $failMsg);
             }
         }

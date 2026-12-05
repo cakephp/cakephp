@@ -192,7 +192,7 @@ class DateTest extends TestCase
 
         DateTime::disableLenientParsing();
         $date = Date::parseDate('04/21/2013');
-        $this->assertSame(null, $date);
+        $this->assertNull($date);
 
         DateTime::enableLenientParsing();
         $date = Date::parseDate('04/21/2013');

@@ -39,12 +39,12 @@ class RequestFactoryTest extends TestCase
         $request = $factory->createRequest('POST', 'http://example.com');
 
         $this->assertSame('http://example.com', (string)$request->getUri());
-        $this->assertStringContainsString($request->getMethod(), 'POST');
+        $this->assertStringContainsString('POST', $request->getMethod());
 
         $uri = new Uri('http://example.com');
         $request = $factory->createRequest('GET', $uri);
 
         $this->assertSame($uri, $request->getUri());
-        $this->assertStringContainsString($request->getMethod(), 'GET');
+        $this->assertStringContainsString('GET', $request->getMethod());
     }
 }

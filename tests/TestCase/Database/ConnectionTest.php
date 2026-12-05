@@ -1234,7 +1234,7 @@ class ConnectionTest extends TestCase
         $statement->execute();
         $statement->closeCursor();
 
-        $newDriver = $this->getMockBuilder(Driver::class)->getMock();
+        $newDriver = $this->createMock(Driver::class);
         $prop = new ReflectionProperty($conn, 'readDriver');
         $prop->setValue($conn, $newDriver);
         $prop = new ReflectionProperty($conn, 'writeDriver');
@@ -1264,7 +1264,7 @@ class ConnectionTest extends TestCase
 
         $conn->begin();
 
-        $newDriver = $this->getMockBuilder(Driver::class)->getMock();
+        $newDriver = $this->createMock(Driver::class);
         $prop = new ReflectionProperty($conn, 'readDriver');
         $prop->setValue($conn, $newDriver);
         $prop = new ReflectionProperty($conn, 'writeDriver');

@@ -352,7 +352,7 @@ class CellTest extends TestCase
         /** @var \TestApp\View\Cell\ArticlesCell $cell */
         $cell = $this->View->cell('Articles', [], ['limit' => 10, 'nope' => 'nope']);
         $this->assertSame(10, $cell->limit);
-        $this->assertTrue(!isset($cell->nope), 'Not a valid option');
+        $this->assertFalse(isset($cell->nope), 'Not a valid option');
     }
 
     /**
@@ -512,21 +512,23 @@ class CellTest extends TestCase
         $beforeEventIsCalled = false;
         $afterEventIsCalled = false;
         $manager = $this->View->getEventManager();
-        $manager->on('Cell.beforeAction', function ($event, $eventCell, $action, $eventArgs) use (
-            $cell,
-            $args,
-            &$beforeEventIsCalled,
-        ): void {
+        $manager->on('Cell.beforeAction', function (
+            $event,
+            $eventCell,
+            $action,
+            $eventArgs,
+        ) use ($cell, $args, &$beforeEventIsCalled): void {
             $this->assertSame($eventCell, $cell);
             $this->assertEquals('doEcho', $action);
             $this->assertEquals($args, $eventArgs);
             $beforeEventIsCalled = true;
         });
-        $manager->on('Cell.afterAction', function ($event, $eventCell, $action, $eventArgs) use (
-            $cell,
-            $args,
-            &$afterEventIsCalled,
-        ): void {
+        $manager->on('Cell.afterAction', function (
+            $event,
+            $eventCell,
+            $action,
+            $eventArgs,
+        ) use ($cell, $args, &$afterEventIsCalled): void {
             $this->assertSame($eventCell, $cell);
             $this->assertEquals('doEcho', $action);
             $this->assertEquals($args, $eventArgs);

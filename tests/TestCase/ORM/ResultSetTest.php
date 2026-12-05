@@ -302,6 +302,6 @@ class ResultSetTest extends TestCase
         $min = $query->all()->min('counter');
         $max = $query->all()->max('counter');
 
-        $this->assertTrue($max > $min);
+        $this->assertGreaterThan($min, $max);
     }
 }

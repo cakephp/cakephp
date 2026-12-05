@@ -393,7 +393,7 @@ class Debugger
                 );
             }
         }
-        if (in_array($options['format'], ['array', 'points', 'shortPoints'])) {
+        if (in_array($options['format'], ['array', 'points', 'shortPoints'], true)) {
             return $back;
         }
 

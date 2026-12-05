@@ -277,12 +277,6 @@ message = "This arrow function does not use `$this` and should be declared stati
 count = 1
 
 [[issues]]
-file = "src/Container/Definition/Definition.php"
-code = "strict-behavior"
-message = "Call to `in_array` must enforce strict comparison."
-count = 1
-
-[[issues]]
 file = "src/Container/Definition/DefinitionInterface.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
@@ -505,12 +499,6 @@ message = "This closure does not use `$this` and should be declared static."
 count = 1
 
 [[issues]]
-file = "src/Database/Retry/ErrorCodeWaitStrategy.php"
-code = "strict-behavior"
-message = "Call to `in_array` must enforce strict comparison."
-count = 1
-
-[[issues]]
 file = "src/Database/Schema/Index.php"
 code = "tagged-todo"
 message = "TODO should be tagged with (@username) or (#issue)."
@@ -524,18 +512,6 @@ count = 1
 
 [[issues]]
 file = "src/Database/Schema/MysqlSchemaDialect.php"
-code = "strict-behavior"
-message = "Call to `array_search` must enforce strict comparison."
-count = 2
-
-[[issues]]
-file = "src/Database/Schema/MysqlSchemaDialect.php"
-code = "strict-behavior"
-message = "Call to `in_array` must enforce strict comparison."
-count = 5
-
-[[issues]]
-file = "src/Database/Schema/MysqlSchemaDialect.php"
 code = "tagged-todo"
 message = "TODO should be tagged with (@username) or (#issue)."
 count = 2
@@ -547,12 +523,6 @@ message = "String concatenation with `sprintf` can be simplified."
 count = 1
 
 [[issues]]
-file = "src/Database/Schema/PostgresSchemaDialect.php"
-code = "strict-behavior"
-message = "Call to `in_array` must enforce strict comparison."
-count = 4
-
-[[issues]]
 file = "src/Database/Schema/SchemaDialect.php"
 code = "no-assign-in-condition"
 message = "Avoid assignments in conditions."
@@ -562,12 +532,6 @@ count = 2
 file = "src/Database/Schema/SchemaDialect.php"
 code = "prefer-static-closure"
 message = "This arrow function does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
-file = "src/Database/Schema/SchemaDialect.php"
-code = "strict-behavior"
-message = "Call to `in_array` must enforce strict comparison."
 count = 1
 
 [[issues]]
@@ -583,22 +547,10 @@ message = "String concatenation with `sprintf` can be simplified."
 count = 1
 
 [[issues]]
-file = "src/Database/Schema/SqlserverSchemaDialect.php"
-code = "strict-behavior"
-message = "Call to `in_array` must enforce strict comparison."
-count = 1
-
-[[issues]]
 file = "src/Database/Schema/TableSchema.php"
 code = "prefer-static-closure"
 message = "This arrow function does not use `$this` and should be declared static."
 count = 1
-
-[[issues]]
-file = "src/Database/Schema/TableSchema.php"
-code = "strict-behavior"
-message = "Call to `in_array` must enforce strict comparison."
-count = 2
 
 [[issues]]
 file = "src/Database/Schema/TableSchema.php"
@@ -715,12 +667,6 @@ message = "Avoid boolean flag parameters."
 count = 3
 
 [[issues]]
-file = "src/Error/Debugger.php"
-code = "strict-behavior"
-message = "Call to `in_array` must enforce strict comparison."
-count = 1
-
-[[issues]]
 file = "src/Error/ErrorLogger.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
@@ -802,12 +748,6 @@ count = 1
 file = "src/Http/Client/Adapter/Curl.php"
 code = "no-nested-ternary"
 message = "Nested ternary expressions are confusing due to PHP's operator associativity rules."
-count = 1
-
-[[issues]]
-file = "src/Http/Client/Auth/Digest.php"
-code = "strict-behavior"
-message = "Call to `in_array` must enforce strict comparison."
 count = 1
 
 [[issues]]
@@ -899,12 +839,6 @@ file = "src/Http/ServerRequest.php"
 code = "no-redundant-math"
 message = "Redundant multiplication by `-1`: multiplication by -1 is equivalent to negation."
 count = 2
-
-[[issues]]
-file = "src/Http/ServerRequest.php"
-code = "strict-behavior"
-message = "Call to `in_array` must enforce strict comparison."
-count = 1
 
 [[issues]]
 file = "src/Http/Session.php"
@@ -1030,12 +964,6 @@ count = 1
 file = "src/Mailer/Transport/SmtpTransport.php"
 code = "prefer-static-closure"
 message = "This closure does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
-file = "src/Mailer/Transport/SmtpTransport.php"
-code = "strict-behavior"
-message = "Call to `in_array` must enforce strict comparison."
 count = 1
 
 [[issues]]
@@ -1393,12 +1321,6 @@ message = "Avoid boolean flag parameters."
 count = 1
 
 [[issues]]
-file = "src/TestSuite/LogTestTrait.php"
-code = "strict-behavior"
-message = "Call to `in_array` must enforce strict comparison."
-count = 1
-
-[[issues]]
 file = "src/TestSuite/TestCase.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
@@ -1463,12 +1385,6 @@ file = "src/Utility/Hash.php"
 code = "sensitive-parameter"
 message = "Parameters that may contain sensitive information should be marked with the `#[SensitiveParameter]` attribute."
 count = 2
-
-[[issues]]
-file = "src/Utility/Hash.php"
-code = "strict-behavior"
-message = "Call to `in_array` must enforce strict comparison."
-count = 1
 
 [[issues]]
 file = "src/Utility/Inflector.php"

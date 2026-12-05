@@ -1890,8 +1890,8 @@ class FormHelperTest extends TestCase
         $this->Form->create();
         $result = $this->Form->getFormProtector()->__debugInfo()['unlockedFields'];
         $this->assertEquals(
-            $this->View->getRequest()->getAttribute('formTokenData'),
             ['unlockedFields' => $result],
+            $this->View->getRequest()->getAttribute('formTokenData'),
         );
 
         $this->Form->hidden('Addresses.id', ['value' => '123456']);
@@ -1968,8 +1968,8 @@ class FormHelperTest extends TestCase
         $this->Form->create();
         $result = $this->Form->getFormProtector()->__debugInfo()['unlockedFields'];
         $this->assertEquals(
-            $this->View->getRequest()->getAttribute('formTokenData'),
             ['unlockedFields' => $result],
+            $this->View->getRequest()->getAttribute('formTokenData'),
         );
 
         $this->Form->hidden('Addresses.id', ['value' => '123456']);
@@ -2045,8 +2045,8 @@ class FormHelperTest extends TestCase
         $this->Form->create();
         $result = $this->Form->getFormProtector()->__debugInfo()['unlockedFields'];
         $this->assertEquals(
-            $this->View->getRequest()->getAttribute('formTokenData'),
             ['unlockedFields' => $result],
+            $this->View->getRequest()->getAttribute('formTokenData'),
         );
 
         $this->Form->hidden('Addresses.id', ['value' => '123456']);
@@ -2102,8 +2102,8 @@ class FormHelperTest extends TestCase
         $this->Form->create();
         $result = $this->Form->getFormProtector()->__debugInfo()['unlockedFields'];
         $this->assertEquals(
-            $this->View->getRequest()->getAttribute('formTokenData'),
             ['unlockedFields' => $result],
+            $this->View->getRequest()->getAttribute('formTokenData'),
         );
 
         $this->Form->hidden('Addresses.id', ['value' => '123456']);

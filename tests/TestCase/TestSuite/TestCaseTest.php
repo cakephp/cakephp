@@ -462,7 +462,7 @@ class TestCaseTest extends TestCase
         $Posts->expects($this->once())
             ->method('save')
             ->willReturn(false);
-        $this->assertSame(false, $Posts->save($entity));
+        $this->assertFalse($Posts->save($entity));
         $this->assertSame(Entity::class, $Posts->getEntityClass());
         $this->assertInstanceOf(Connection::class, $Posts->getConnection());
         $this->assertSame('test', $Posts->getConnection()->configName());

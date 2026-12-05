@@ -626,7 +626,7 @@ class ServerRequest implements ServerRequestInterface
             return isset($this->params[$key]) && $this->params[$key] === $value;
         }
         if (isset($detect['options'])) {
-            return isset($this->params[$key]) && in_array($this->params[$key], $detect['options']);
+            return isset($this->params[$key]) && in_array($this->params[$key], $detect['options'], true);
         }
 
         return false;

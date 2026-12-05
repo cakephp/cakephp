@@ -26,12 +26,12 @@ class InflectorTest extends TestCase
         $methods = new ReflectionClass($inflector)->getProperty('methods');
 
         self::assertSame(
-            $methods->getValue($inflector),
             [
                 'method1' => ['arg1'],
                 'method2' => ['arg1'],
                 'method3' => ['arg1'],
             ],
+            $methods->getValue($inflector),
         );
     }
 
@@ -50,12 +50,12 @@ class InflectorTest extends TestCase
         $properties = new ReflectionClass($inflector)->getProperty('properties');
 
         self::assertSame(
-            $properties->getValue($inflector),
             [
                 'property1' => 'value',
                 'property2' => 'value',
                 'property3' => 'value',
             ],
+            $properties->getValue($inflector),
         );
     }
 

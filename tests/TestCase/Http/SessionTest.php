@@ -492,7 +492,7 @@ class SessionTest extends TestCase
 
         $session->write('SessionTestCase', '0');
         $this->assertSame('0', $session->read('SessionTestCase'));
-        $this->assertNotSame($session->read('SessionTestCase'), 0);
+        $this->assertNotSame(0, $session->read('SessionTestCase'));
 
         $session->write('SessionTestCase', false);
         $this->assertFalse($session->read('SessionTestCase'));

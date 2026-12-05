@@ -1923,9 +1923,7 @@ class TableTest extends TestCase
      */
     public function testAddBehavior(): void
     {
-        $mock = $this->getMockBuilder(BehaviorRegistry::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mock = $this->createMock(BehaviorRegistry::class);
         $mock->expects($this->once())
             ->method('load')
             ->with('Sluggable');
@@ -1974,9 +1972,7 @@ class TableTest extends TestCase
      */
     public function testRemoveBehavior(): void
     {
-        $mock = $this->getMockBuilder(BehaviorRegistry::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mock = $this->createMock(BehaviorRegistry::class);
         $mock->expects($this->once())
             ->method('unload')
             ->with('Sluggable');
@@ -2916,7 +2912,7 @@ class TableTest extends TestCase
         $table = $this->fetchTable('Users');
         $table->setConnection($connection);
 
-        $statement = $this->getMockBuilder(StatementInterface::class)->getMock();
+        $statement = $this->createMock(StatementInterface::class);
         $statement->expects($this->once())
             ->method('errorCode')
             ->willReturn('00000');
@@ -3406,12 +3402,12 @@ class TableTest extends TestCase
         ]);
 
         $section = $sections->get(1, contain: 'Members');
-        $this->assertSame(1, count($section->members));
+        $this->assertCount(1, $section->members);
 
         $this->assertFalse($sections->delete($section));
 
         $section = $sections->get(1, contain: 'Members');
-        $this->assertSame(1, count($section->members));
+        $this->assertCount(1, $section->members);
     }
 
     /**
@@ -3523,7 +3519,7 @@ class TableTest extends TestCase
     {
         $entity = new Entity(['id' => 1, 'name' => 'mark']);
 
-        $mock = $this->getMockBuilder(EventManager::class)->getMock();
+        $mock = $this->createMock(EventManager::class);
         $mock->method('dispatch')
             ->willReturnCallback(function (EventInterface $event) {
                 $event->stopPropagation();
@@ -3544,7 +3540,7 @@ class TableTest extends TestCase
     {
         $entity = new Entity(['id' => 1, 'name' => 'mark']);
 
-        $mock = $this->getMockBuilder(EventManager::class)->getMock();
+        $mock = $this->createMock(EventManager::class);
         $mock->method('dispatch')
             ->willReturnCallback(function (EventInterface $event) {
                 $event->stopPropagation();
@@ -5248,9 +5244,11 @@ class TableTest extends TestCase
         $actualOptions = null;
         $tags->junction()->getEventManager()->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (
-                &$actualOptions,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+            ) use (&$actualOptions): void {
                 $actualOptions = $options->getArrayCopy();
             },
         );
@@ -5284,9 +5282,11 @@ class TableTest extends TestCase
         $actualOptions = null;
         $tags->junction()->getEventManager()->on(
             'Model.beforeSave',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (
-                &$actualOptions,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+            ) use (&$actualOptions): void {
                 $actualOptions = $options->getArrayCopy();
             },
         );
@@ -5322,9 +5322,11 @@ class TableTest extends TestCase
         $actualOptions = null;
         $tags->junction()->getEventManager()->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (
-                &$actualOptions,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+            ) use (&$actualOptions): void {
                 $actualOptions = $options->getArrayCopy();
             },
         );
@@ -5355,17 +5357,21 @@ class TableTest extends TestCase
         $actualDeleteOptions = null;
         $tags->junction()->getEventManager()->on(
             'Model.beforeSave',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (
-                &$actualSaveOptions,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+            ) use (&$actualSaveOptions): void {
                 $actualSaveOptions = $options->getArrayCopy();
             },
         );
         $tags->junction()->getEventManager()->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (
-                &$actualDeleteOptions,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+            ) use (&$actualDeleteOptions): void {
                 $actualDeleteOptions = $options->getArrayCopy();
             },
         );
@@ -5417,9 +5423,11 @@ class TableTest extends TestCase
         $actualOptions = null;
         $articles->getTarget()->getEventManager()->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (
-                &$actualOptions,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+            ) use (&$actualOptions): void {
                 $actualOptions = $options->getArrayCopy();
             },
         );
@@ -5454,9 +5462,11 @@ class TableTest extends TestCase
         $actualOptions = null;
         $articles->getTarget()->getEventManager()->on(
             'Model.beforeSave',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (
-                &$actualOptions,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+            ) use (&$actualOptions): void {
                 $actualOptions = $options->getArrayCopy();
             },
         );
@@ -5498,9 +5508,11 @@ class TableTest extends TestCase
         $actualOptions = null;
         $articles->getTarget()->getEventManager()->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (
-                &$actualOptions,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+            ) use (&$actualOptions): void {
                 $actualOptions = $options->getArrayCopy();
             },
         );
@@ -5535,17 +5547,21 @@ class TableTest extends TestCase
         $actualDeleteOptions = null;
         $articles->getTarget()->getEventManager()->on(
             'Model.beforeSave',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (
-                &$actualSaveOptions,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+            ) use (&$actualSaveOptions): void {
                 $actualSaveOptions = $options->getArrayCopy();
             },
         );
         $articles->getTarget()->getEventManager()->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (
-                &$actualDeleteOptions,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+            ) use (&$actualDeleteOptions): void {
                 $actualDeleteOptions = $options->getArrayCopy();
             },
         );
@@ -5599,9 +5615,11 @@ class TableTest extends TestCase
         $actualOptions = null;
         $tags->junction()->getEventManager()->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (
-                &$actualOptions,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+            ) use (&$actualOptions): void {
                 $actualOptions = $options->getArrayCopy();
             },
         );
@@ -5631,9 +5649,11 @@ class TableTest extends TestCase
         $actualOptions = null;
         $articles->getTarget()->getEventManager()->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (
-                &$actualOptions,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+            ) use (&$actualOptions): void {
                 $actualOptions = $options->getArrayCopy();
             },
         );
@@ -6443,9 +6463,12 @@ class TableTest extends TestCase
             ->getEventManager()
             ->on(
                 'Model.beforeFind',
-                function (EventInterface $event, SelectQuery $query, ArrayObject $options, bool $primary) use (
-                    &$associationBeforeFindCount,
-                ): void {
+                function (
+                    EventInterface $event,
+                    SelectQuery $query,
+                    ArrayObject $options,
+                    bool $primary,
+                ) use (&$associationBeforeFindCount): void {
                     $this->assertIsBool($primary);
                     $associationBeforeFindCount++;
                 },
@@ -6454,9 +6477,12 @@ class TableTest extends TestCase
         $beforeFindCount = 0;
         $eventManager->on(
             'Model.beforeFind',
-            function (EventInterface $event, SelectQuery $query, ArrayObject $options, bool $primary) use (
-                &$beforeFindCount,
-            ): void {
+            function (
+                EventInterface $event,
+                SelectQuery $query,
+                ArrayObject $options,
+                bool $primary,
+            ) use (&$beforeFindCount): void {
                 $this->assertIsBool($primary);
                 $beforeFindCount++;
             },
@@ -6468,9 +6494,11 @@ class TableTest extends TestCase
         $buildValidatorCount = 0;
         $eventManager->on(
             'Model.buildValidator',
-            $callback = function (EventInterface $event, Validator $validator, $name) use (
-                &$buildValidatorCount,
-            ): void {
+            $callback = function (
+                EventInterface $event,
+                Validator $validator,
+                $name,
+            ) use (&$buildValidatorCount): void {
                 $this->assertIsString($name);
                 $buildValidatorCount++;
             },
@@ -6490,18 +6518,25 @@ class TableTest extends TestCase
         );
         $eventManager->on(
             'Model.beforeRules',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options, $operation) use (
-                &$beforeRulesCount,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+                $operation,
+            ) use (&$beforeRulesCount): void {
                 $this->assertIsString($operation);
                 $beforeRulesCount++;
             },
         );
         $eventManager->on(
             'Model.afterRules',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options, $result, $operation) use (
-                &$afterRulesCount,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+                $result,
+                $operation,
+            ) use (&$afterRulesCount): void {
                 $this->assertIsBool($result);
                 $this->assertIsString($operation);
                 $afterRulesCount++;
@@ -6509,17 +6544,21 @@ class TableTest extends TestCase
         );
         $eventManager->on(
             'Model.beforeSave',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (
-                &$beforeSaveCount,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+            ) use (&$beforeSaveCount): void {
                 $beforeSaveCount++;
             },
         );
         $eventManager->on(
             'Model.afterSave',
-            $afterSaveCallback = function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (
-                &$afterSaveCount,
-            ): void {
+            $afterSaveCallback = function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+            ) use (&$afterSaveCount): void {
                 $afterSaveCount++;
             },
         );
@@ -6534,17 +6573,21 @@ class TableTest extends TestCase
         $afterDeleteCount = 0;
         $eventManager->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (
-                &$beforeDeleteCount,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+            ) use (&$beforeDeleteCount): void {
                 $beforeDeleteCount++;
             },
         );
         $eventManager->on(
             'Model.afterDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (
-                &$afterDeleteCount,
-            ): void {
+            function (
+                EventInterface $event,
+                EntityInterface $entity,
+                ArrayObject $options,
+            ) use (&$afterDeleteCount): void {
                 $afterDeleteCount++;
             },
         );
@@ -6713,14 +6756,14 @@ class TableTest extends TestCase
         $this->assertEquals(['title' => 'albert'], $entity->getInvalid());
 
         $entity->title = 'alex';
-        $this->assertSame($entity->getOriginal('title'), 'mark');
+        $this->assertSame('mark', $entity->getOriginal('title'));
 
         $entity->clean();
 
         $this->assertEmpty($entity->getErrors());
         $this->assertFalse($entity->isDirty());
         $this->assertEquals([], $entity->getInvalid());
-        $this->assertSame($entity->getOriginal('title'), 'alex');
+        $this->assertSame('alex', $entity->getOriginal('title'));
     }
 
     /**

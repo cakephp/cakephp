@@ -271,7 +271,7 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
         }
 
         // stop recursive resolving
-        if (is_string($concrete) && in_array($concrete, $this->recursiveCheck)) {
+        if (is_string($concrete) && in_array($concrete, $this->recursiveCheck, true)) {
             $this->resolved = $concrete;
 
             return $concrete;

@@ -106,7 +106,7 @@ class CommandCollection implements IteratorAggregate, Countable
      * Remove a command from the collection if it exists.
      *
      * @param string $name The named shell.
-     * : static
+     * @return $this
      */
     public function remove(string $name): static
     {

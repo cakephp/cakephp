@@ -3110,8 +3110,8 @@ class ValidatorTest extends TestCase
     {
         Validator::addDefaultProvider('test-provider', 'MyNameSpace\Validation\MyProvider');
         $this->assertEquals(
-            Validator::getDefaultProvider('test-provider'),
             'MyNameSpace\Validation\MyProvider',
+            Validator::getDefaultProvider('test-provider'),
             'Default provider `test-provider` is missing',
         );
 
@@ -3122,8 +3122,8 @@ class ValidatorTest extends TestCase
 
         Validator::addDefaultProvider('test-provider2', 'MyNameSpace\Validation\MySecondProvider');
         $this->assertEquals(
-            Validator::getDefaultProviders(),
             ['test-provider', 'test-provider2'],
+            Validator::getDefaultProviders(),
             'Default providers incorrect',
         );
     }

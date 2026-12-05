@@ -438,10 +438,16 @@ class FunctionsBuilderTest extends TestCase
 
     public function testJsonExists(): void
     {
+        // Test literal + path.
         $function = $this->functions->jsonExists('field', '$');
         $this->assertInstanceOf(FunctionExpression::class, $function);
         $this->assertSame('JSON_EXISTS(field, :param0)', $function->sql(new ValueBinder()));
         $this->assertSame('boolean', $function->getReturnType());
+
+        // Test expression + path.
+        $json = $this->functions->cast('field', 'json');
+        $function = $this->functions->jsonExists($json, '$.a');
+        $this->assertSame('JSON_EXISTS(CAST(field AS json), :param0)', $function->sql(new ValueBinder()));
     }
 
     /**
@@ -449,10 +455,16 @@ class FunctionsBuilderTest extends TestCase
      */
     public function testJsonValue(): void
     {
+        // Test literal + path.
         $function = $this->functions->jsonValue('field', '$');
         $this->assertInstanceOf(FunctionExpression::class, $function);
         $this->assertSame('JSON_VALUE(field, :param0)', $function->sql(new ValueBinder()));
         $this->assertSame('string', $function->getReturnType());
+
+        // Test expression + path.
+        $json = $this->functions->cast('field', 'json');
+        $function = $this->functions->jsonValue($json, '$.a');
+        $this->assertSame('JSON_VALUE(CAST(field AS json), :param0)', $function->sql(new ValueBinder()));
     }
 
     /**

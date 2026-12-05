@@ -253,7 +253,7 @@ class PostgresSchemaDialect extends SchemaDialect
         $postgisColumns = [];
         $udtTypes = array_column($rows, 'udt_name');
         foreach (['geometry', 'geography'] as $postgisType) {
-            if (in_array($postgisType, $udtTypes)) {
+            if (in_array($postgisType, $udtTypes, true)) {
                 $postgisColumns += $this->describePostgisColumns($postgisType, $name, $schema, $config['database']);
             }
         }
@@ -783,7 +783,7 @@ class PostgresSchemaDialect extends SchemaDialect
             TableSchemaInterface::TYPE_TIMESTAMP_FRACTIONAL,
             TableSchemaInterface::TYPE_TIMESTAMP_TIMEZONE,
         ];
-        if (in_array($column['type'], $hasPrecision) && isset($column['precision'])) {
+        if (in_array($column['type'], $hasPrecision, true) && isset($column['precision'])) {
             $out .= '(' . $column['precision'] . ')';
         }
 
@@ -796,7 +796,7 @@ class PostgresSchemaDialect extends SchemaDialect
         ) {
             $out .= '(' . $column['length'] . ',' . (int)$column['precision'] . ')';
         }
-        if (in_array($column['type'], TableSchemaInterface::GEOSPATIAL_TYPES)) {
+        if (in_array($column['type'], TableSchemaInterface::GEOSPATIAL_TYPES, true)) {
             $out = sprintf($out, $column['srid'] ?? self::DEFAULT_SRID);
         }
 
@@ -822,7 +822,7 @@ class PostgresSchemaDialect extends SchemaDialect
         }
         if (
             isset($column['default'])
-            && in_array($column['type'], $datetimeTypes)
+            && in_array($column['type'], $datetimeTypes, true)
             && is_string($column['default'])
             && strtolower($column['default']) === 'current_timestamp'
         ) {

@@ -164,7 +164,7 @@ class BelongsToTest extends TestCase
         $article = $table->find()->contain(['FooAuthors'])->first();
 
         $this->assertTrue(isset($article->foo_author));
-        $this->assertEquals($article->foo_author->name, 'mariano');
+        $this->assertEquals('mariano', $article->foo_author->name);
         $this->assertNull($article->Authors);
     }
 
@@ -357,9 +357,11 @@ class BelongsToTest extends TestCase
             'targetTable' => $this->company,
         ];
         $called = false;
-        $this->company->getEventManager()->on('Model.beforeFind', function ($event, $query, $options) use (
-            &$called,
-        ): void {
+        $this->company->getEventManager()->on('Model.beforeFind', function (
+            $event,
+            $query,
+            $options,
+        ) use (&$called): void {
             $this->assertInstanceOf(Event::class, $event);
             $this->assertInstanceOf(SelectQuery::class, $query);
             $this->assertInstanceOf(ArrayObject::class, $options);
@@ -380,9 +382,11 @@ class BelongsToTest extends TestCase
             'targetTable' => $this->company,
         ];
         $called = false;
-        $this->company->getEventManager()->on('Model.beforeFind', function ($event, $query, $options) use (
-            &$called,
-        ): void {
+        $this->company->getEventManager()->on('Model.beforeFind', function (
+            $event,
+            $query,
+            $options,
+        ) use (&$called): void {
             $this->assertSame('more', $options['something']);
             $called = true;
         });

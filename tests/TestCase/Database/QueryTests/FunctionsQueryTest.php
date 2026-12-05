@@ -159,9 +159,15 @@ class FunctionsQueryTest extends TestCase
         ]);
 
         $query = new SelectQuery($this->connection);
+        $json = $this->quoteString(json_encode(['a' => 1]));
+        if ($this->connection->getDriver() instanceof Sqlserver) {
+            // SQL Server only supports RETURNING when the input has the json type.
+            $json = $query->func()->cast($json, 'json');
+        }
+
         $result = $query->select([
             'value' => $query->func()->jsonValue(
-                $this->quoteString(json_encode(['a' => 1])),
+                $json,
                 new JsonPathExpression('$.a')->returning('float'),
             ),
         ])

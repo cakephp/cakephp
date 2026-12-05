@@ -57,13 +57,16 @@ class SocketTest extends TestCase
     {
         $this->Socket = new Socket();
         $config = $this->Socket->getConfig();
-        $this->assertSame($config, [
-            'persistent' => false,
-            'host' => 'localhost',
-            'protocol' => 'tcp',
-            'port' => 80,
-            'timeout' => 30,
-        ]);
+        $this->assertSame(
+            [
+                'persistent' => false,
+                'host' => 'localhost',
+                'protocol' => 'tcp',
+                'port' => 80,
+                'timeout' => 30,
+            ],
+            $config,
+        );
 
         $this->Socket->reset();
         $this->Socket->__construct(['host' => 'foo-bar']);

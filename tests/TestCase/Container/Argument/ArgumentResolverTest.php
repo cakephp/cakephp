@@ -56,7 +56,7 @@ class ArgumentResolverTest extends TestCase
             use ContainerAwareTrait;
         };
 
-        $container = $this->getMockBuilder(Container::class)->getMock();
+        $container = $this->createMock(Container::class);
 
         $container->expects($this->once())
             ->method('has')
@@ -79,12 +79,12 @@ class ArgumentResolverTest extends TestCase
 
     public function testResolverResolvesArgumentsViaReflection(): void
     {
-        $method = $this->getMockBuilder(ReflectionFunctionAbstract::class)->getMock();
-        $param1 = $this->getMockBuilder(ReflectionParameter::class)->disableOriginalConstructor()->getMock();
-        $param2 = $this->getMockBuilder(ReflectionParameter::class)->disableOriginalConstructor()->getMock();
-        $param3 = $this->getMockBuilder(ReflectionParameter::class)->disableOriginalConstructor()->getMock();
-        $class = $this->getMockBuilder(ReflectionNamedType::class)->disableOriginalConstructor()->getMock();
-        $container = $this->getMockBuilder(Container::class)->getMock();
+        $method = $this->createMock(ReflectionFunctionAbstract::class);
+        $param1 = $this->createMock(ReflectionParameter::class);
+        $param2 = $this->createMock(ReflectionParameter::class);
+        $param3 = $this->createMock(ReflectionParameter::class);
+        $class = $this->createMock(ReflectionNamedType::class);
+        $container = $this->createMock(Container::class);
 
         $class->expects(self::once())->method('getName')->willReturn('Class');
         $param1->expects(self::once())->method('getName')->willReturn('param1');
@@ -132,8 +132,8 @@ class ArgumentResolverTest extends TestCase
     {
         $this->expectException(NotFoundExceptionInterface::class);
 
-        $method = $this->getMockBuilder(ReflectionFunctionAbstract::class)->getMock();
-        $param = $this->getMockBuilder(ReflectionParameter::class)->disableOriginalConstructor()->getMock();
+        $method = $this->createMock(ReflectionFunctionAbstract::class);
+        $param = $this->createMock(ReflectionParameter::class);
 
         $param->expects(self::once())->method('getName')->willReturn('param1');
         $param->expects(self::once())->method('getType')->willReturn(null);
