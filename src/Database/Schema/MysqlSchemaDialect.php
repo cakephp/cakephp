@@ -30,6 +30,21 @@ use PDOException;
 class MysqlSchemaDialect extends SchemaDialect
 {
     /**
+     * Format of the column SRID clause, `%d` is replaced with the SRID.
+     *
+     * @var string
+     */
+    protected const SRID_CLAUSE = ' SRID %d';
+
+    /**
+     * Whether the SRID clause must directly follow the column type
+     * instead of coming after the nullability.
+     *
+     * @var bool
+     */
+    protected const SRID_FOLLOWS_TYPE = false;
+
+    /**
      * Generate the SQL to list the tables and views.
      *
      * @param array<string, mixed> $config The connection configuration to use for
@@ -738,6 +753,8 @@ SQL;
             TableSchemaInterface::TYPE_NATIVE_UUID => ' UUID',
             TableSchemaInterface::TYPE_JSON => $nativeJson ? ' JSON' : ' LONGTEXT',
             TableSchemaInterface::TYPE_GEOMETRY => ' GEOMETRY',
+            // MySQL has no geography type; geographic behavior comes from the SRID.
+            TableSchemaInterface::TYPE_GEOGRAPHY => ' GEOMETRY',
             TableSchemaInterface::TYPE_POINT => ' POINT',
             TableSchemaInterface::TYPE_LINESTRING => ' LINESTRING',
             TableSchemaInterface::TYPE_POLYGON => ' POLYGON',
@@ -841,6 +858,15 @@ SQL;
             $out .= '(' . (int)$column['precision'] . ')';
         }
 
+        $geospatialTypes = [...TableSchemaInterface::GEOSPATIAL_TYPES, TableSchemaInterface::TYPE_GEOGRAPHY];
+        $sridSql = '';
+        if (isset($column['srid']) && in_array($column['type'], $geospatialTypes, true)) {
+            $sridSql = sprintf(static::SRID_CLAUSE, $column['srid']);
+        }
+        if (static::SRID_FOLLOWS_TYPE) {
+            $out .= $sridSql;
+        }
+
         if (
             in_array($column['type'], $hasUnsigned, true) &&
             isset($column['unsigned']) &&
@@ -882,12 +908,12 @@ SQL;
             $out .= ' NULL';
             unset($column['default']);
         }
-        if (isset($column['srid']) && in_array($column['type'], TableSchemaInterface::GEOSPATIAL_TYPES, true)) {
-            $out .= " SRID {$column['srid']}";
+        if (!static::SRID_FOLLOWS_TYPE) {
+            $out .= $sridSql;
         }
 
         $defaultExpressionTypes = array_merge(
-            TableSchemaInterface::GEOSPATIAL_TYPES,
+            $geospatialTypes,
             [TableSchemaInterface::TYPE_BINARY, TableSchemaInterface::TYPE_TEXT, TableSchemaInterface::TYPE_JSON],
         );
         if (in_array($column['type'], $defaultExpressionTypes, true) && isset($column['default'])) {

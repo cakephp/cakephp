@@ -46,7 +46,7 @@ class Column
      * @param bool|null $unsigned Whether the column is unsigned
      * @param string|null $collate Collation for the column
      * @param int|null $srid SRID for geometry fields
-     * @param string|null $geometryType Geometry type for geometry fields (e.g., Point, Polygon)
+     * @param string|null $subtype Subtype for geometry and geography fields (e.g., Point, Polygon)
      * @param string|null $baseType The basic schema type if the column type is a complex/custom type.
      * @param bool|null $fixed Whether the column is fixed-length (BINARY vs VARBINARY)
      * @param string|null $charset Character set for the column
@@ -67,7 +67,7 @@ class Column
         protected ?bool $unsigned = null,
         protected ?string $collate = null,
         protected ?int $srid = null,
-        protected ?string $geometryType = null,
+        protected ?string $subtype = null,
         protected ?string $baseType = null,
         protected ?bool $fixed = null,
         protected ?string $charset = null,
@@ -78,7 +78,7 @@ class Column
      * Re-initializes nullable properties that may be absent when unserializing
      * column data produced by an older CakePHP version.
      *
-     * Nullable column attributes were added incrementally (e.g. `geometryType`
+     * Nullable column attributes were added incrementally (e.g. `subtype`
      * and `fixed` after `Column` first shipped). A serialized payload created
      * before a given promoted property existed does not contain it, and PHP does
      * not apply the promoted default on the unserialize path. Reading such a
@@ -101,7 +101,7 @@ class Column
         $this->unsigned ??= null;
         $this->collate ??= null;
         $this->srid ??= null;
-        $this->geometryType ??= null;
+        $this->subtype ??= null;
         $this->baseType ??= null;
         $this->fixed ??= null;
         $this->charset ??= null;
@@ -566,26 +566,26 @@ class Column
     }
 
     /**
-     * Sets the geometry type for geometry fields.
+     * Sets the subtype for geometry and geography fields.
      *
-     * @param string $geometryType Geometry type (e.g., Point, Polygon)
+     * @param string $subtype Subtype (e.g., Point, Polygon)
      * @return $this
      */
-    public function setGeometryType(string $geometryType)
+    public function setSubtype(string $subtype)
     {
-        $this->geometryType = $geometryType;
+        $this->subtype = $subtype;
 
         return $this;
     }
 
     /**
-     * Gets the geometry type for geometry fields.
+     * Gets the subtype for geometry and geography fields.
      *
      * @return string|null
      */
-    public function getGeometryType(): ?string
+    public function getSubtype(): ?string
     {
-        return $this->geometryType;
+        return $this->subtype;
     }
 
     /**
@@ -646,7 +646,7 @@ class Column
             'charset',
             'collate',
             'srid',
-            'geometryType',
+            'subtype',
             'increment',
             'generated',
             'fixed',
@@ -682,7 +682,7 @@ class Column
     /**
      * Convert an index into an array that is compatible with the Column constructor.
      *
-     * @return array{name: ?string, baseType: ?string, type: string, length: ?int, null: ?bool, default: mixed, generated: ?string, unsigned: ?bool, onUpdate: ?string, charset: ?string, collate: ?string, precision: ?int, srid: ?int, comment: ?string, autoIncrement: bool, identity: bool, fixed: ?bool, geometryType?: ?string}
+     * @return array{name: ?string, baseType: ?string, type: string, length: ?int, null: ?bool, default: mixed, generated: ?string, unsigned: ?bool, onUpdate: ?string, charset: ?string, collate: ?string, precision: ?int, srid: ?int, comment: ?string, autoIncrement: bool, identity: bool, fixed: ?bool, subtype?: ?string}
      */
     public function toArray(): array
     {
@@ -717,9 +717,9 @@ class Column
             'fixed' => $this->getFixed(),
         ];
 
-        // Only include geometryType when set (for PostGIS reflection)
-        if ($this->getGeometryType() !== null) {
-            $result['geometryType'] = $this->getGeometryType();
+        // Only include subtype when set (for PostGIS reflection)
+        if ($this->getSubtype() !== null) {
+            $result['subtype'] = $this->getSubtype();
         }
 
         return $result;

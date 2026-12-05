@@ -1534,6 +1534,16 @@ SQL;
                 ['type' => 'polygon', 'null' => false, 'srid' => 4326],
                 '`p` POLYGON NOT NULL SRID 4326',
             ],
+            [
+                'g',
+                ['type' => 'geography'],
+                '`g` GEOMETRY',
+            ],
+            [
+                'g',
+                ['type' => 'geography', 'null' => false, 'srid' => 4326],
+                '`g` GEOMETRY NOT NULL SRID 4326',
+            ],
             // Bit
             [
                 'active',

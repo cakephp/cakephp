@@ -14,3 +14,21 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: cakephp
+  # mariadb:
+  #   image: mariadb:11.8
+  #   ports:
+  #     - 3307:3306
+  #   environment:
+  #     MARIADB_ROOT_PASSWORD: root
+  #     MARIADB_DATABASE: cakephp
+  # sqlserver:
+  #   image: mcr.microsoft.com/mssql/server:2025-latest
+  #   ports:
+  #     - 1433:1433
+  #   environment:
+  #     ACCEPT_EULA: Y
+  #     MSSQL_SA_PASSWORD: Password123!
+  #   healthcheck:
+  #     test: /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P 'Password123!' -Q 'SELECT 1' || exit 1
+  #     interval: 5s
+  #     retries: 20

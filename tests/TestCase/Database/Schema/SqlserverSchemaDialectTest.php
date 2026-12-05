@@ -325,7 +325,7 @@ SQL;
                 null,
                 null,
                 null,
-                ['type' => 'point', 'null' => true],
+                ['type' => 'geography', 'null' => true],
             ],
         ];
     }
@@ -1018,6 +1018,11 @@ SQL;
                 'g',
                 ['type' => 'geometry', 'null' => false, 'srid' => 4326],
                 '[g] GEOMETRY NOT NULL',
+            ],
+            [
+                'g',
+                ['type' => 'geography'],
+                '[g] GEOGRAPHY',
             ],
             [
                 'p',

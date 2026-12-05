@@ -214,6 +214,13 @@ interface TableSchemaInterface extends SchemaInterface
     public const TYPE_GEOMETRY = 'geometry';
 
     /**
+     * Geography column type
+     *
+     * @var string
+     */
+    public const TYPE_GEOGRAPHY = 'geography';
+
+    /**
      * Point column type
      *
      * @var string

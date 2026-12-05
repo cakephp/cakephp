@@ -753,7 +753,7 @@ SQL;
                 'length' => null,
                 'precision' => null,
                 'comment' => null,
-                'geometryType' => 'Geometry',
+                'subtype' => 'Geometry',
                 'srid' => 0,
             ],
             'geometry_point' => [
@@ -763,7 +763,7 @@ SQL;
                 'length' => null,
                 'precision' => null,
                 'comment' => null,
-                'geometryType' => 'Point',
+                'subtype' => 'Point',
                 'srid' => 0,
             ],
             'geometry_point_4236' => [
@@ -773,7 +773,7 @@ SQL;
                 'length' => null,
                 'precision' => null,
                 'comment' => null,
-                'geometryType' => 'Point',
+                'subtype' => 'Point',
                 'srid' => 4236,
             ],
             'geography_geometry' => [
@@ -783,7 +783,7 @@ SQL;
                 'length' => null,
                 'precision' => null,
                 'comment' => null,
-                'geometryType' => 'Geometry',
+                'subtype' => 'Geometry',
                 'srid' => 0,
             ],
             'geography_point' => [
@@ -793,7 +793,7 @@ SQL;
                 'length' => null,
                 'precision' => null,
                 'comment' => null,
-                'geometryType' => 'Point',
+                'subtype' => 'Point',
                 'srid' => 4326,
             ],
             'geography_point_0' => [
@@ -803,7 +803,7 @@ SQL;
                 'length' => null,
                 'precision' => null,
                 'comment' => null,
-                'geometryType' => 'Point',
+                'subtype' => 'Point',
                 'srid' => 4326,
             ],
         ];
@@ -1423,6 +1423,32 @@ SQL;
                 ['type' => 'polygon', 'null' => false, 'srid' => 4326],
                 '"p" GEOGRAPHY(POLYGON, 4326) NOT NULL',
             ],
+            [
+                'g',
+                ['type' => 'geometry', 'subtype' => 'Point', 'srid' => 3857],
+                '"g" GEOMETRY(Point, 3857)',
+            ],
+            [
+                'g',
+                ['type' => 'geometry', 'subtype' => 'Multipolygon', 'null' => false],
+                '"g" GEOMETRY(Multipolygon, 4326) NOT NULL',
+            ],
+            [
+                'g',
+                ['type' => 'geography', 'subtype' => 'Polygon', 'srid' => 0],
+                '"g" GEOGRAPHY(Polygon, 0)',
+            ],
+            [
+                'g',
+                ['type' => 'geography'],
+                '"g" GEOGRAPHY',
+            ],
+            // The shorthand types are authoritative over subtype
+            [
+                'p',
+                ['type' => 'point', 'subtype' => 'Polygon'],
+                '"p" GEOGRAPHY(POINT, 4326)',
+            ],
             // Network address types
             [
                 'network',
@@ -1831,6 +1857,86 @@ SQL;
 
         $this->assertCount(1, $result);
         $this->assertTextEquals($expected, $result[0]);
+    }
+
+    public function testCreateSqlGeospacialTypesWithSubtype(): void
+    {
+        $driver = $this->_getMockedDriver();
+        $connection = Mockery::mock(Connection::class)->makePartial();
+        $connection->shouldReceive('getWriteDriver')
+            ->andReturn($driver);
+
+        // Shaped like the output of describeColumns()
+        $table = (new TableSchema('ref_table'))
+            ->addColumn('geometry_point', [
+                'type' => 'geometry',
+                'subtype' => 'Point',
+                'srid' => 4236,
+            ])
+            ->addColumn('geography_point', [
+                'type' => 'geography',
+                'subtype' => 'Point',
+                'srid' => 4326,
+            ])
+            ->addColumn('geometry_any', [
+                'type' => 'geometry',
+                'subtype' => 'Geometry',
+                'srid' => 0,
+            ]);
+
+        $expected = <<<SQL
+            CREATE TABLE "ref_table" (
+            "geometry_point" GEOMETRY(Point, 4236),
+            "geography_point" GEOGRAPHY(Point, 4326),
+            "geometry_any" GEOMETRY(Geometry, 0)
+            )
+            SQL;
+
+        $result = $table->createSql($connection);
+
+        $this->assertCount(1, $result);
+        $this->assertTextEquals($expected, $result[0]);
+    }
+
+    public function testCreateAndDescribeSubtype(): void
+    {
+        $this->_needsConnection();
+        /** @var \Cake\Database\Connection $connection */
+        $connection = ConnectionManager::get('test');
+
+        try {
+            $connection->execute('CREATE EXTENSION IF NOT EXISTS postgis');
+        } catch (Exception) {
+            $this->markTestSkipped('PostGIS extension is not available');
+        }
+
+        $definitions = [
+            'geometry_point' => ['type' => 'geometry', 'subtype' => 'Point', 'srid' => 3857],
+            'geometry_multipolygon' => ['type' => 'geometry', 'subtype' => 'Multipolygon', 'srid' => 4326],
+            'geometry_any' => ['type' => 'geometry', 'subtype' => 'Geometry', 'srid' => 0],
+            'geography_polygon' => ['type' => 'geography', 'subtype' => 'Polygon', 'srid' => 4326],
+        ];
+        $table = new TableSchema('ref_table');
+        foreach ($definitions as $name => $definition) {
+            $table->addColumn($name, $definition);
+        }
+
+        $connection->execute('DROP TABLE IF EXISTS ref_table');
+        try {
+            foreach ($table->createSql($connection) as $sql) {
+                $connection->execute($sql);
+            }
+            $result = (new SchemaCollection($connection))->describe('ref_table');
+        } finally {
+            $connection->execute('DROP TABLE IF EXISTS ref_table');
+        }
+
+        foreach ($definitions as $name => $definition) {
+            $column = $result->getColumn($name);
+            $this->assertSame($definition['type'], $column['type'], "Type mismatch in {$name}");
+            $this->assertSame($definition['subtype'], $column['subtype'], "Subtype mismatch in {$name}");
+            $this->assertSame($definition['srid'], $column['srid'], "SRID mismatch in {$name}");
+        }
     }
 
     /**
