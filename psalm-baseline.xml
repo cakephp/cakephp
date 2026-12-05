@@ -24,4 +24,9 @@
     }]]></code>
     </OverriddenMethodAccess>
   </file>
+  <file src="src/Http/MiddlewareQueue.php">
+    <ParamNameMismatch>
+      <code><![CDATA[$position]]></code>
+    </ParamNameMismatch>
+  </file>
 </files>

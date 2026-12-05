@@ -245,17 +245,17 @@ class MiddlewareQueue implements Countable, SeekableIterator
     /**
      * Seeks to a given position in the queue.
      *
-     * @param int $offset The position to seek to.
+     * @param int $position The position to seek to.
      * @return void
      * @see \SeekableIterator::seek()
      */
-    public function seek(int $offset): void
+    public function seek(int $position): void
     {
-        if (!isset($this->queue[$offset])) {
-            throw new OutOfBoundsException(sprintf('Invalid seek position (%s).', $offset));
+        if (!isset($this->queue[$position])) {
+            throw new OutOfBoundsException(sprintf('Invalid seek position (%s).', $position));
         }
 
-        $this->position = $offset;
+        $this->position = $position;
     }
 
     /**
