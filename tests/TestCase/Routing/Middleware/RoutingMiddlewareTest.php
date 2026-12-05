@@ -461,7 +461,7 @@ class RoutingMiddlewareTest extends TestCase
      */
     public function testAppWithoutContainerApplicationInterface(): void
     {
-        $app = new class implements RoutingApplicationInterface {
+        $app = new class () implements RoutingApplicationInterface {
             public function routes(RouteBuilder $routes): void
             {
             }

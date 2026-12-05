@@ -44,7 +44,7 @@ class ClientTest extends TestCase
 {
     public function testCustomAdapterOptionsArePreserved(): void
     {
-        $adapter = new class implements AdapterInterface {
+        $adapter = new class () implements AdapterInterface {
             /**
              * @var array<string, mixed>
              */
@@ -67,7 +67,7 @@ class ClientTest extends TestCase
 
     public function testEmptyAdapterResponseIsRejected(): void
     {
-        $adapter = new class implements AdapterInterface {
+        $adapter = new class () implements AdapterInterface {
             public function send(RequestInterface $request, array $options): array
             {
                 return [];
@@ -80,7 +80,7 @@ class ClientTest extends TestCase
 
     public function testSendRequestPreservesPsrExceptionContract(): void
     {
-        $adapter = new class implements AdapterInterface {
+        $adapter = new class () implements AdapterInterface {
             public function send(RequestInterface $request, array $options): array
             {
                 return [new Response(['Invalid Header Name: value'])];

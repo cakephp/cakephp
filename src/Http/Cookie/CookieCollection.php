@@ -96,8 +96,8 @@ class CookieCollection implements IteratorAggregate, Countable
                     $cookieDomain = $hostOnly ? $sourceDomain : static::normalizeDomain($cookie->getDomain());
                     $cookie = $cookie->withDomain($cookieDomain);
                     $domainMatch = $cookieDomain === $sourceDomain || (
-                        filter_var(trim($sourceDomain, '[]'), FILTER_VALIDATE_IP) === false &&
-                        str_ends_with($sourceDomain, ".{$cookieDomain}")
+                        filter_var(trim($sourceDomain, '[]'), FILTER_VALIDATE_IP) === false
+                        && str_ends_with($sourceDomain, ".{$cookieDomain}")
                     );
                     if (!str_starts_with($cookie->getPath(), '/')) {
                         $cookie = $cookie->withPath($defaults['path'] ?? '/');

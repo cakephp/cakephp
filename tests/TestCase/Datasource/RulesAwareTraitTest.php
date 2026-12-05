@@ -29,7 +29,7 @@ class RulesAwareTraitTest extends TestCase
      */
     public function testRulesCheckerWithoutEventDispatcher(): void
     {
-        $subject = new class {
+        $subject = new class () {
             use RulesAwareTrait;
         };
 

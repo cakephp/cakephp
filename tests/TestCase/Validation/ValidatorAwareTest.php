@@ -25,7 +25,7 @@ class ValidatorAwareTest extends TestCase
 {
     public function testStandaloneObjectCanUseDefaultValidatorWithoutProvider(): void
     {
-        $object = new class implements ValidatorAwareInterface {
+        $object = new class () implements ValidatorAwareInterface {
             use ValidatorAwareTrait;
 
             public function validationDefault(Validator $validator): Validator

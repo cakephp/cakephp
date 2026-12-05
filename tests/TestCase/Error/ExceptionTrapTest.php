@@ -351,7 +351,7 @@ class ExceptionTrapTest extends TestCase
 
     public function testHandleLastErrorIncludesFatalErrorTrace(): void
     {
-        $trap = new class extends ExceptionTrap {
+        $trap = new class () extends ExceptionTrap {
             public ?array $fatalError = null;
 
             public function processLastError(?array $error): void
