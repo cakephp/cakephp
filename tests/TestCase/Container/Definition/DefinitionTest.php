@@ -72,7 +72,7 @@ class DefinitionTest extends TestCase
 
     public function testDefinitionResolvesClassWithMethodCalls(): void
     {
-        $container = $this->getMockBuilder(Container::class)->getMock();
+        $container = $this->createMock(Container::class);
         $bar = new Bar();
 
         $container->expects(self::once())->method('has')->with(self::equalTo(Bar::class))->willReturn(true);
@@ -90,7 +90,7 @@ class DefinitionTest extends TestCase
 
     public function testDefinitionResolvesClassWithDefinedArgs(): void
     {
-        $container = $this->getMockBuilder(Container::class)->getMock();
+        $container = $this->createMock(Container::class);
         $bar = new Bar();
 
         $container->expects(self::once())->method('has')->with(self::equalTo(Bar::class))->willReturn(true);
@@ -121,7 +121,7 @@ class DefinitionTest extends TestCase
     {
         $aliasDefinition = new Definition('alias', new ResolvableArgument('class'));
         $definition = new Definition('class', Foo::class);
-        $container = $this->getMockBuilder(Container::class)->getMock();
+        $container = $this->createMock(Container::class);
 
         $expected = $definition->resolve();
 

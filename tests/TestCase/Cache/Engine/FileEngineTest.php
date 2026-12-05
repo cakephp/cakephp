@@ -390,9 +390,9 @@ class FileEngineTest extends TestCase
     public function testWriteQuotedString(): void
     {
         Cache::write('App.doubleQuoteTest', '"this is a quoted string"', 'file_test');
-        $this->assertSame(Cache::read('App.doubleQuoteTest', 'file_test'), '"this is a quoted string"');
+        $this->assertSame('"this is a quoted string"', Cache::read('App.doubleQuoteTest', 'file_test'));
         Cache::write('App.singleQuoteTest', "'this is a quoted string'", 'file_test');
-        $this->assertSame(Cache::read('App.singleQuoteTest', 'file_test'), "'this is a quoted string'");
+        $this->assertSame("'this is a quoted string'", Cache::read('App.singleQuoteTest', 'file_test'));
 
         Cache::drop('file_test');
         Cache::setConfig('file_test', [
@@ -401,9 +401,9 @@ class FileEngineTest extends TestCase
             'path' => TMP . 'tests',
         ]);
 
-        $this->assertSame(Cache::read('App.doubleQuoteTest', 'file_test'), '"this is a quoted string"');
+        $this->assertSame('"this is a quoted string"', Cache::read('App.doubleQuoteTest', 'file_test'));
         Cache::write('App.singleQuoteTest', "'this is a quoted string'", 'file_test');
-        $this->assertSame(Cache::read('App.singleQuoteTest', 'file_test'), "'this is a quoted string'");
+        $this->assertSame("'this is a quoted string'", Cache::read('App.singleQuoteTest', 'file_test'));
         Cache::delete('App.singleQuoteTest', 'file_test');
         Cache::delete('App.doubleQuoteTest', 'file_test');
     }

@@ -1311,8 +1311,9 @@ class MailerTest extends TestCase
     {
         $lines = explode("\r\n", $message);
         foreach ($lines as $line) {
-            $this->assertTrue(
-                strlen($line) <= Message::LINE_LENGTH_MUST,
+            $this->assertLessThanOrEqual(
+                Message::LINE_LENGTH_MUST,
+                strlen($line),
                 'Line length exceeds the max. limit of Message::LINE_LENGTH_MUST',
             );
         }

@@ -1342,11 +1342,11 @@ class RulesCheckerIntegrationTest extends TestCase
         $rules->add($rules->validCount('tags', 3));
 
         $this->assertFalse($table->save($entity));
-        $this->assertEquals($entity->getErrors(), [
+        $this->assertEquals([
             'tags' => [
                 'validCount' => 'The count does not match >3',
             ],
-        ]);
+        ], $entity->getErrors());
 
         // Testing that undesired types fail
         $entity->tags = null;
