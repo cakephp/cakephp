@@ -724,7 +724,7 @@ class ViewTest extends TestCase
     {
         $this->View->setRequest($this->View->getRequest()->withParam('plugin', 'TestPlugin'));
         $result = $this->View->element('../Tests/index');
-        $this->assertEquals($result, 'test plugin index');
+        $this->assertEquals('test plugin index', $result);
     }
 
     /**
@@ -878,9 +878,9 @@ class ViewTest extends TestCase
         $this->assertSame(View::TYPE_TEMPLATE, $listener->beforeRenderViewType);
         $this->assertSame(View::TYPE_TEMPLATE, $listener->afterRenderViewType);
 
-        $this->assertSame($View->getCurrentType(), View::TYPE_TEMPLATE);
+        $this->assertSame(View::TYPE_TEMPLATE, $View->getCurrentType());
         $View->element('test_element', [], ['callbacks' => true]);
-        $this->assertSame($View->getCurrentType(), View::TYPE_TEMPLATE);
+        $this->assertSame(View::TYPE_TEMPLATE, $View->getCurrentType());
 
         $this->assertSame(View::TYPE_ELEMENT, $listener->beforeRenderViewType);
         $this->assertSame(View::TYPE_ELEMENT, $listener->afterRenderViewType);
@@ -1890,7 +1890,7 @@ TEXT;
         $this->assertSame($this->View, $result);
 
         $templatePath = $this->View->getTemplatePath();
-        $this->assertSame($templatePath, 'foo');
+        $this->assertSame('foo', $templatePath);
     }
 
     /**
@@ -1902,7 +1902,7 @@ TEXT;
         $this->assertSame($this->View, $result);
 
         $layoutPath = $this->View->getLayoutPath();
-        $this->assertSame($layoutPath, 'foo');
+        $this->assertSame('foo', $layoutPath);
     }
 
     /**
@@ -1914,11 +1914,11 @@ TEXT;
         $this->assertSame($this->View, $result);
 
         $autoLayout = $this->View->isAutoLayoutEnabled();
-        $this->assertSame($autoLayout, false);
+        $this->assertSame(false, $autoLayout);
 
         $this->View->enableAutoLayout();
         $autoLayout = $this->View->isAutoLayoutEnabled();
-        $this->assertSame($autoLayout, true);
+        $this->assertSame(true, $autoLayout);
     }
 
     /**
@@ -1943,7 +1943,7 @@ TEXT;
         $this->assertSame($this->View, $result);
 
         $theme = $this->View->getTheme();
-        $this->assertSame($theme, 'foo');
+        $this->assertSame('foo', $theme);
     }
 
     /**
@@ -1955,7 +1955,7 @@ TEXT;
         $this->assertSame($this->View, $result);
 
         $template = $this->View->getTemplate();
-        $this->assertSame($template, 'foo');
+        $this->assertSame('foo', $template);
     }
 
     /**
@@ -1967,7 +1967,7 @@ TEXT;
         $this->assertSame($this->View, $result);
 
         $layout = $this->View->getLayout();
-        $this->assertSame($layout, 'foo');
+        $this->assertSame('foo', $layout);
     }
 
     /**

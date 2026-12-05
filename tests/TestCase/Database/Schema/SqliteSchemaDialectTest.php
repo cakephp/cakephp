@@ -1334,7 +1334,7 @@ SQL;
                 'columns' => ['id'],
             ]);
         $result = $schema->columnSql($table, 'id');
-        $this->assertSame($result, '"id" BIGINT NOT NULL');
+        $this->assertSame('"id" BIGINT NOT NULL', $result);
 
         $result = $schema->constraintSql($table, 'primary');
         $this->assertSame('CONSTRAINT "primary" PRIMARY KEY ("id")', $result, 'Bigint primary keys are not special.');

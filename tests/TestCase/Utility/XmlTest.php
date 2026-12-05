@@ -346,12 +346,12 @@ XML;
         ];
         $obj = Xml::fromArray($xml, ['format' => 'tags']);
         $this->assertSame(6, count($obj));
-        $this->assertSame((string)$obj->bool, '1');
-        $this->assertSame((string)$obj->int, '1');
-        $this->assertSame((string)$obj->float, '10.2');
-        $this->assertSame((string)$obj->string, 'ok');
-        $this->assertSame((string)$obj->null, '');
-        $this->assertSame((string)$obj->array, '');
+        $this->assertSame('1', (string)$obj->bool);
+        $this->assertSame('1', (string)$obj->int);
+        $this->assertSame('10.2', (string)$obj->float);
+        $this->assertSame('ok', (string)$obj->string);
+        $this->assertSame('', (string)$obj->null);
+        $this->assertSame('', (string)$obj->array);
 
         $xml = [
             'tags' => [

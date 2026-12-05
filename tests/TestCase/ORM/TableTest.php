@@ -6469,14 +6469,14 @@ class TableTest extends TestCase
         $this->assertEquals(['title' => 'albert'], $entity->getInvalid());
 
         $entity->title = 'alex';
-        $this->assertSame($entity->getOriginal('title'), 'mark');
+        $this->assertSame('mark', $entity->getOriginal('title'));
 
         $entity->clean();
 
         $this->assertEmpty($entity->getErrors());
         $this->assertFalse($entity->isDirty());
         $this->assertEquals([], $entity->getInvalid());
-        $this->assertSame($entity->getOriginal('title'), 'alex');
+        $this->assertSame('alex', $entity->getOriginal('title'));
     }
 
     /**
