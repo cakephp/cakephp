@@ -519,7 +519,7 @@ trait IntegrationTestTrait
                 $this->requestSession->write($_SESSION);
             }
             $this->response = $response;
-        } catch (PHPUnitException | DatabaseException $e) {
+        } catch (PHPUnitException|DatabaseException $e) {
             throw $e;
         } catch (Throwable $e) {
             $this->exception = $e;

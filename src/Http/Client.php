@@ -508,7 +508,7 @@ class Client implements EventDispatcherInterface, ClientInterface
     {
         try {
             return $this->send($request, $this->config);
-        } catch (InvalidArgumentException | RuntimeException $error) {
+        } catch (InvalidArgumentException|RuntimeException $error) {
             if ($error instanceof ClientExceptionInterface) {
                 throw $error;
             }

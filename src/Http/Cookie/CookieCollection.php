@@ -111,7 +111,7 @@ class CookieCollection implements IteratorAggregate, Countable
                         unset($hostOnlyDomains[$cookie->getId()]);
                     }
                 }
-            } catch (Exception | TypeError) {
+            } catch (Exception|TypeError) {
                 // @mago-expect lint:no-empty-catch-clause Don't blow up on invalid cookies
             }
         }
