@@ -169,7 +169,7 @@ class SortableFieldsBuilderTest extends TestCase
         $builder = SortableFieldsBuilder::create([
             'name' => 'Users.name',
         ]);
-        $this->assertNotNull($builder);
+        $this->assertInstanceOf(SortableFieldsBuilder::class, $builder);
 
         $result = $builder->resolve('name', 'asc', true);
         $this->assertSame(['Users.name' => 'asc'], $result);
@@ -188,7 +188,7 @@ class SortableFieldsBuilderTest extends TestCase
         $builder = SortableFieldsBuilder::create([
             'name' => 'Users.name',
         ]);
-        $this->assertNotNull($builder);
+        $this->assertInstanceOf(SortableFieldsBuilder::class, $builder);
 
         $result = $builder->resolve('invalid', 'asc', true);
         $this->assertNull($result);
@@ -204,7 +204,7 @@ class SortableFieldsBuilderTest extends TestCase
         $builder = SortableFieldsBuilder::create([
             'newest' => ['created', 'title'],
         ]);
-        $this->assertNotNull($builder);
+        $this->assertInstanceOf(SortableFieldsBuilder::class, $builder);
 
         $result = $builder->resolve('newest', 'desc', true);
         $expected = [
@@ -227,7 +227,7 @@ class SortableFieldsBuilderTest extends TestCase
                 SortField::asc('title'),
             ],
         ]);
-        $this->assertNotNull($builder);
+        $this->assertInstanceOf(SortableFieldsBuilder::class, $builder);
 
         // Without direction specified - use defaults
         $result = $builder->resolve('popular', 'asc', false);
@@ -263,7 +263,7 @@ class SortableFieldsBuilderTest extends TestCase
                 SortField::asc('title'),
             ],
         ]);
-        $this->assertNotNull($builder);
+        $this->assertInstanceOf(SortableFieldsBuilder::class, $builder);
 
         // Try to override locked field with asc
         $result = $builder->resolve('relevance', 'asc', true);
@@ -287,7 +287,7 @@ class SortableFieldsBuilderTest extends TestCase
                 'created' => 'desc',
             ],
         ]);
-        $this->assertNotNull($builder);
+        $this->assertInstanceOf(SortableFieldsBuilder::class, $builder);
 
         // No direction specified - use defaults
         $result = $builder->resolve('custom', 'asc', false);
@@ -322,7 +322,7 @@ class SortableFieldsBuilderTest extends TestCase
     public function testResolveWithSimpleArray(): void
     {
         $builder = SortableFieldsBuilder::create(['title', 'created', 'author_id']);
-        $this->assertNotNull($builder);
+        $this->assertInstanceOf(SortableFieldsBuilder::class, $builder);
 
         $result = $builder->resolve('title', 'asc', true);
         $this->assertSame(['title' => 'asc'], $result);
