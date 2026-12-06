@@ -637,13 +637,13 @@ SQL;
             // Integration test for column() method.
             $col = $result->column($field);
             $this->assertEquals($definition['type'], $col->getType());
-            $this->assertEquals($definition['null'], $col->getNull());
+            $this->assertSame($definition['null'], $col->getNull());
             $this->assertEquals($definition['length'], $col->getLength());
             $this->assertEquals($definition['default'], $col->getDefault());
             $this->assertEquals($definition['precision'], $col->getPrecision());
             $this->assertEquals($definition['comment'], $col->getComment());
             if (isset($definition['onUpdate'])) {
-                $this->assertEquals($definition['onUpdate'], $col->getOnUpdate());
+                $this->assertSame($definition['onUpdate'], $col->getOnUpdate());
             } else {
                 $this->assertNull($col->getOnUpdate());
             }
@@ -896,18 +896,18 @@ SQL;
         $this->assertEquals($expected['primary'], $result->getConstraint('primary'));
         $primary = $result->constraint('primary');
         $this->assertEquals($expected['primary']['columns'], $primary->getColumns());
-        $this->assertEquals('primary', $primary->getName());
+        $this->assertSame('primary', $primary->getName());
 
         $this->assertEquals($expected['length_idx'], $result->getConstraint('length_idx'));
         $key = $result->constraint('length_idx');
-        $this->assertEquals('length_idx', $key->getName());
+        $this->assertSame('length_idx', $key->getName());
         $this->assertEquals($expected['length_idx']['columns'], $key->getColumns());
         $this->assertEquals(['title' => 4], $key->getLength());
 
         $this->assertEquals($expected['schema_articles_ibfk_1'], $result->getConstraint('schema_articles_ibfk_1'));
         $this->assertEquals($expected['unique_id_idx'], $result->getConstraint('unique_id_idx'));
         $key = $result->constraint('unique_id_idx');
-        $this->assertEquals('unique_id_idx', $key->getName());
+        $this->assertSame('unique_id_idx', $key->getName());
         $this->assertEquals($expected['unique_id_idx']['columns'], $key->getColumns());
         $this->assertSame([], $key->getLength(), 'length should be an empty array as it has been set.');
 
@@ -1072,8 +1072,8 @@ SQL;
         $this->assertStringContainsString('`age` >= 18', $constraint['expression']);
 
         $key = $result->constraint('age_check');
-        assert($key instanceof CheckConstraint);
-        $this->assertEquals('age_check', $key->getName());
+        $this->assertInstanceOf(CheckConstraint::class, $key);
+        $this->assertSame('age_check', $key->getName());
         $this->assertStringContainsString('`age` >= 18', $key->getExpression());
 
         $connection->execute('DROP TABLE IF EXISTS schema_constraints');
@@ -1652,10 +1652,10 @@ SQL;
         $dialect = new $this->schemaDialectClass($driver);
 
         $table = new TableSchema('articles')->addColumn($name, $data);
-        $this->assertEquals($expected, $dialect->columnSql($table, $name));
+        $this->assertSame($expected, $dialect->columnSql($table, $name));
 
         $data['name'] = $name;
-        $this->assertEquals($expected, $dialect->columnDefinitionSql($data));
+        $this->assertSame($expected, $dialect->columnDefinitionSql($data));
     }
 
     /**
@@ -1752,7 +1752,7 @@ SQL;
             'type' => 'integer',
         ])->addConstraint($name, $data);
 
-        $this->assertEquals($expected, $schema->constraintSql($table, $name));
+        $this->assertSame($expected, $schema->constraintSql($table, $name));
     }
 
     /**
@@ -1792,7 +1792,7 @@ SQL;
             'type' => 'integer',
         ])->addIndex($name, $data);
 
-        $this->assertEquals($expected, $schema->indexSql($table, $name));
+        $this->assertSame($expected, $schema->indexSql($table, $name));
     }
 
     /**

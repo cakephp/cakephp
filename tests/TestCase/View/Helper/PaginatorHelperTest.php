@@ -95,7 +95,7 @@ class PaginatorHelperTest extends TestCase
         I18n::setLocale(I18n::getDefaultLocale());
     }
 
-    protected function setPaginatedResult(array $params, bool $merge = true)
+    protected function setPaginatedResult(array $params, bool $merge = true): void
     {
         if ($merge) {
             $params += [

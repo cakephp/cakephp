@@ -110,9 +110,9 @@ class TableSchemaTest extends TestCase
         $this->assertEquals(['title', 'body'], $table->columns());
 
         $col = $table->column('title');
-        $this->assertEquals('title', $col->getName());
-        $this->assertEquals('string', $col->getType());
-        $this->assertEquals(25, $col->getLength());
+        $this->assertSame('title', $col->getName());
+        $this->assertSame('string', $col->getType());
+        $this->assertSame(25, $col->getLength());
         $this->assertFalse($col->getNull());
     }
 
@@ -381,7 +381,7 @@ class TableSchemaTest extends TestCase
 
         // TODO make the constraint name work for postgres_name too.
         $primary = $table->constraint('primary');
-        $this->assertEquals('postgres_name', $primary->getName(), 'constraint objects should preserve the name');
+        $this->assertSame('postgres_name', $primary->getName(), 'constraint objects should preserve the name');
     }
 
     /**
@@ -435,9 +435,9 @@ class TableSchemaTest extends TestCase
         $this->assertEquals('age > 19', $check['expression']);
 
         $check = $table->constraint('age_check');
-        assert($check instanceof CheckConstraint);
-        $this->assertEquals('age_check', $check->getName());
-        $this->assertEquals('age > 19', $check->getExpression());
+        $this->assertInstanceOf(CheckConstraint::class, $check);
+        $this->assertSame('age_check', $check->getName());
+        $this->assertSame('age > 19', $check->getExpression());
     }
 
     /**
@@ -490,9 +490,9 @@ class TableSchemaTest extends TestCase
         $this->assertEquals(['faster', 'no_columns'], $table->indexes());
 
         $index = $table->index('faster');
-        $this->assertEquals('faster', $index->getName());
+        $this->assertSame('faster', $index->getName());
         $this->assertEquals(['title'], $index->getColumns());
-        $this->assertEquals(TableSchema::INDEX_INDEX, $index->getType());
+        $this->assertSame(TableSchema::INDEX_INDEX, $index->getType());
 
         $noCols = $table->index('no_columns');
         $this->assertEquals([], $noCols->getColumns());
@@ -753,11 +753,11 @@ class TableSchemaTest extends TestCase
         $schema = unserialize(trim($state));
 
         $this->assertInstanceOf(TableSchema::class, $schema);
-        $this->assertEquals('articles', $schema->name());
+        $this->assertSame('articles', $schema->name());
         $this->assertCount(6, $schema->columns());
         $this->assertCount(2, $schema->indexes());
         $this->assertCount(1, $schema->constraints());
-        $this->assertEquals('string', $schema->column('title')->getType());
+        $this->assertSame('string', $schema->column('title')->getType());
         $this->assertEquals('string', $schema->getColumn('title')['type']);
         $this->assertEquals(['id'], $schema->constraint('primary')->getColumns());
         $this->assertEquals(['id'], $schema->getConstraint('primary')['columns']);

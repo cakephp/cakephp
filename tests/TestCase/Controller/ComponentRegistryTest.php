@@ -18,6 +18,7 @@ namespace Cake\Test\TestCase\Controller;
 
 use Cake\Container\Container;
 use Cake\Container\ReflectionContainer;
+use Cake\Controller\Component;
 use Cake\Controller\Component\FlashComponent;
 use Cake\Controller\Component\FormProtectionComponent;
 use Cake\Controller\ComponentRegistry;
@@ -381,6 +382,6 @@ class ComponentRegistryTest extends TestCase
         foreach ($this->Components as $component) {
             $result = $component;
         }
-        $this->assertNotNull($result);
+        $this->assertInstanceOf(Component::class, $result);
     }
 }

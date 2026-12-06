@@ -122,7 +122,7 @@ SQL;
         $constraint = $table->constraint($name);
         foreach ($expected as $key => $value) {
             if ($key == 'references') {
-                assert($constraint instanceof ForeignKey);
+                $this->assertInstanceOf(ForeignKey::class, $constraint);
                 $this->assertEquals($value[0], $constraint->getReferencedTable());
                 $this->assertEquals((array)$value[1], $constraint->getReferencedColumns());
                 continue;
@@ -883,7 +883,7 @@ SQL;
         $this->assertSame('author_id > 0', $constraint['expression']);
 
         $constraint = $result->constraint('author_id_value_check');
-        assert($constraint instanceof CheckConstraint);
+        $this->assertInstanceOf(CheckConstraint::class, $constraint);
         $this->assertSame('author_id_value_check', $constraint->getName());
         $this->assertSame('author_id > 0', $constraint->getExpression());
     }
@@ -1449,10 +1449,10 @@ SQL;
         $schema = new PostgresSchemaDialect($driver);
 
         $table = new TableSchema('schema_articles')->addColumn($name, $data);
-        $this->assertEquals($expected, $schema->columnSql($table, $name));
+        $this->assertSame($expected, $schema->columnSql($table, $name));
 
         $data['name'] = $name;
-        $this->assertEquals($expected, $schema->columnDefinitionSql($data));
+        $this->assertSame($expected, $schema->columnDefinitionSql($data));
     }
 
     /**

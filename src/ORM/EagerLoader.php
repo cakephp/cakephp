@@ -422,6 +422,7 @@ class EagerLoader
                     'aliasPath' => $loadable->aliasPath(),
                     'propertyPath' => $loadable->propertyPath(),
                     'includeFields' => $includeFields,
+                    'hasNestedAssociations' => $loadable->associations() !== [],
                 ];
                 $loadable->instance()->attachTo($query, $config);
                 $processed[$alias] = true;

@@ -154,7 +154,7 @@ class CacheTest extends TestCase
         Cache::drop('tests');
         unlink($filename);
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(InvalidArgumentException::class, $e);
         $this->assertStringEndsWith('cannot fallback to itself.', $e->getMessage());
         $this->assertInstanceOf('RunTimeException', $e->getPrevious());
     }

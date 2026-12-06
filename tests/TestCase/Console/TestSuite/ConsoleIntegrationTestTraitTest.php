@@ -301,6 +301,6 @@ STDERR
 ###################################
 
 TEXT;
-        $this->assertEquals($expected, str_replace("\r\n", "\n", $result));
+        $this->assertSame($expected, str_replace("\r\n", "\n", $result));
     }
 }

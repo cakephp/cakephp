@@ -1776,7 +1776,7 @@ TEXT;
         } catch (Exception $e) {
         }
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(Exception::class, $e);
         $this->assertSame('Exception with open buffers', $e->getMessage());
         $this->assertSame($bufferLevel, ob_get_level());
     }
@@ -1814,7 +1814,7 @@ TEXT;
         Cache::clear('test_view');
         Cache::drop('test_view');
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(Exception::class, $e);
         $this->assertSame('Exception with open buffers', $e->getMessage());
         $this->assertSame($bufferLevel, ob_get_level());
     }
@@ -1915,11 +1915,11 @@ TEXT;
         $this->assertSame($this->View, $result);
 
         $autoLayout = $this->View->isAutoLayoutEnabled();
-        $this->assertSame(false, $autoLayout);
+        $this->assertFalse($autoLayout);
 
         $this->View->enableAutoLayout();
         $autoLayout = $this->View->isAutoLayoutEnabled();
-        $this->assertSame(true, $autoLayout);
+        $this->assertTrue($autoLayout);
     }
 
     /**

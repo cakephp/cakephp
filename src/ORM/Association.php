@@ -957,7 +957,7 @@ abstract class Association
             $surrogate->isAutoFieldsEnabled()
         ) {
             $fields = array_merge($fields, $this->getTarget()->getSchema()->columns());
-        } elseif ($fields !== []) {
+        } elseif ($fields !== [] && $this->needsTargetRow($query, $surrogate, $fields, $options)) {
             // Ensure primary key fields are always included when specific fields are selected
             // This prevents issues with entity hydration when only nullable columns are selected
             $primaryKey = $this->getTarget()->getPrimaryKey();
@@ -981,6 +981,44 @@ abstract class Association
 
         $query->select($query->aliasFields($fields, $this->name));
         $query->addDefaultTypes($this->getTarget(), $this->name);
+    }
+
+    /**
+     * Checks whether the result needs a target row, so its primary key has to be selected.
+     *
+     * Aliases without the `{Alias}__` prefix end up on the source row instead, so a
+     * select made only of those must not cause an (empty) target entity to be built,
+     * unless matching data, nested associations or result formatters need it.
+     *
+     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query The parent query
+     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $surrogate The query built for this association
+     * @param array $fields The fields selected for this association
+     * @param array<string, mixed> $options options passed to the method `attachTo`
+     * @return bool
+     */
+    protected function needsTargetRow(SelectQuery $query, SelectQuery $surrogate, array $fields, array $options): bool
+    {
+        if (!empty($options['matching']) || !empty($options['hasNestedAssociations'])) {
+            return true;
+        }
+
+        $loader = $surrogate->getEagerLoader();
+        if ($loader->getContain() || $loader->getMatching() || $surrogate->getResultFormatters()) {
+            return true;
+        }
+
+        $prefix = $this->_name . '__';
+        $aliases = array_merge(
+            array_keys($query->aliasFields($fields, $this->_name)),
+            array_keys($query->aliasFields($query->clause('select'))),
+        );
+        foreach ($aliases as $alias) {
+            if (is_string($alias) && str_starts_with($alias, $prefix)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

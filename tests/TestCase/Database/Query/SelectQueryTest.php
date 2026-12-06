@@ -3109,7 +3109,7 @@ class SelectQueryTest extends TestCase
             ->select(['d' => $query->func()->dateDiff(['2012-01-05', '2012-01-02'])])
             ->execute()
             ->fetchAll('assoc');
-        $this->assertEquals(3, abs((int)$result[0]['d']));
+        $this->assertSame(3, abs((int)$result[0]['d']));
 
         $query = new SelectQuery($this->connection);
         $result = $query

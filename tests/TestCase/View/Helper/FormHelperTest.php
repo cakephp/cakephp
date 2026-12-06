@@ -2540,6 +2540,46 @@ class FormHelperTest extends TestCase
     }
 
     /**
+     * Test unlockField removing from fields array but only leafs
+     */
+    public function testUnlockFieldRemovingFromFieldsLeafOnly(): void
+    {
+        $this->View->setRequest($this->View->getRequest()->withAttribute('formTokenData', [
+            'unlockedFields' => [],
+        ]));
+        $this->Form->create($this->article);
+        $this->Form->unlockField('x');
+
+        $this->Form->hidden('Article.id', ['value' => 1]);
+        $this->Form->text('Article.title');
+        $this->Form->text('Article.x');
+        $this->Form->text('Article.x.foo');
+
+        $result = $this->Form->getFormProtector()->__debugInfo()['fields'];
+        $this->assertEquals(['Article.title', 'Article.x.foo', 'Article.id' => '1'], $result);
+    }
+
+    /**
+     * Test unlockField removing from fields array but only leafs
+     */
+    public function testUnlockFieldRemoveLeafOnlyAfter(): void
+    {
+        $this->View->setRequest($this->View->getRequest()->withAttribute('formTokenData', [
+            'unlockedFields' => [],
+        ]));
+        $this->Form->create($this->article);
+        $this->Form->hidden('Article.id', ['value' => 1]);
+        $this->Form->text('Article.title');
+        $this->Form->text('Article.x');
+        $this->Form->text('Article.x.foo');
+
+        $this->Form->unlockField('x');
+
+        $result = $this->Form->getFormProtector()->__debugInfo()['fields'];
+        $this->assertEquals(['Article.title', 'Article.id' => '1', 2 => 'Article.x.foo'], $result);
+    }
+
+    /**
      * testResetUnlockFields method
      *
      * Test reset unlockFields, when create new form.

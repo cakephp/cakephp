@@ -699,7 +699,7 @@ class WebExceptionRendererTest extends TestCase
         $exceptionRenderer = new WebExceptionRenderer($exception);
         $response = $exceptionRenderer->render();
 
-        $this->assertEquals($code, $response->getStatusCode());
+        $this->assertSame($code, $response->getStatusCode());
         $body = (string)$response->getBody();
         foreach ($patterns as $pattern) {
             $this->assertMatchesRegularExpression($pattern, $body);

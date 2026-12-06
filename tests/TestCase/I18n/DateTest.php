@@ -225,7 +225,7 @@ class DateTest extends TestCase
     {
         $date = new Date($input);
         $result = $date->timeAgoInWords();
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**
@@ -298,7 +298,7 @@ class DateTest extends TestCase
     {
         $time = new Date($input);
         $result = $time->timeAgoInWords(['end' => $end]);
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**

@@ -550,13 +550,13 @@ class RouteBuilderTest extends TestCase
     {
         $routes = new RouteBuilder($this->collection, '/b', ['key' => 'value']);
         $routes->plugin('Contacts', function (RouteBuilder $r): void {
-            $this->assertEquals('contacts.', $r->namePrefix());
+            $this->assertSame('contacts.', $r->namePrefix());
         }, ['_namePrefix' => 'contacts.']);
 
         $routes = new RouteBuilder($this->collection, '/b', ['key' => 'value']);
         $routes->namePrefix('default.');
         $routes->plugin('Blog', function (RouteBuilder $r): void {
-            $this->assertEquals('default.blog.', $r->namePrefix(), 'Should combine nameprefix');
+            $this->assertSame('default.blog.', $r->namePrefix(), 'Should combine nameprefix');
         }, ['_namePrefix' => 'blog.']);
     }
 
