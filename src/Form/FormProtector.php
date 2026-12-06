@@ -126,7 +126,13 @@ class FormProtector
 
         foreach ($this->unlockedFields as $unlockField) {
             $unlockParts = explode('.', $unlockField);
-            if (array_values(array_intersect($field, $unlockParts)) === $unlockParts) {
+            $fieldParts = array_values($field);
+            // Only match exact or tail of fields.
+            // Historically, unlocks matched *anywhere* but that been restricted.
+            if (
+                $fieldParts === $unlockParts ||
+                array_slice($fieldParts, count($unlockParts) * -1) === $unlockParts
+            ) {
                 return $this;
             }
         }
@@ -193,9 +199,10 @@ class FormProtector
             $this->unlockedFields[] = $name;
         }
 
-        $index = array_search($name, $this->fields, true);
-        if ($index !== false) {
-            unset($this->fields[$index]);
+        foreach ($this->fields as $index => $field) {
+            if (str_ends_with($field, $name)) {
+                unset($this->fields[$index]);
+            }
         }
         unset($this->fields[$name]);
 
@@ -331,11 +338,17 @@ class FormProtector
         /** @var string $key */
         foreach ($fieldList as $i => $key) {
             $isLocked = in_array($key, $locked, true);
+            $keyParts = explode('.', (string)$key);
 
             foreach ($unlockedFields as $off) {
                 $off = explode('.', $off);
-                $field = array_values(array_intersect(explode('.', $key), $off));
-                $isUnlocked = ($field === $off);
+
+                // Unlocked fields match exactly, or tail suffix.
+                // Historically, unlocks matched *anywhere* but that been restricted.
+                $isUnlocked = (
+                    $keyParts === $off ||
+                    array_slice($keyParts, count($off) * -1) === $off
+                );
                 if ($isUnlocked) {
                     break;
                 }
