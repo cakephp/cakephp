@@ -27,8 +27,6 @@ class RequestActionController extends AppController
 {
     /**
      * The default model to use.
-     *
-     * @var string|null
      */
     protected ?string $modelClass = 'Posts';
 

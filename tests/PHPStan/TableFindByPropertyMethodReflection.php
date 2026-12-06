@@ -14,14 +14,8 @@ use PHPStan\Type\Type;
 
 class TableFindByPropertyMethodReflection implements MethodReflection
 {
-    /**
-     * @var string
-     */
     private string $name;
 
-    /**
-     * @var \PHPStan\Reflection\ClassReflection
-     */
     private ClassReflection $declaringClass;
 
     public function __construct(string $name, ClassReflection $declaringClass)

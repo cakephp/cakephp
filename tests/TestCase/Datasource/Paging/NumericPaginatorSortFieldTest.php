@@ -35,14 +35,8 @@ class NumericPaginatorSortFieldTest extends TestCase
         'core.Authors',
     ];
 
-    /**
-     * @var \Cake\ORM\Table
-     */
     protected Table $table;
 
-    /**
-     * @var \Cake\Datasource\Paging\NumericPaginator
-     */
     protected NumericPaginator $paginator;
 
     /**

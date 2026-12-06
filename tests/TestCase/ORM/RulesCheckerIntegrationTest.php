@@ -1666,7 +1666,6 @@ class RulesCheckerIntegrationTest extends TestCase
      */
     public function testIsLinkedToMessageWithI18n(): void
     {
-        /** @var \Cake\I18n\Translator $translator */
         $translator = I18n::getTranslator('cake');
 
         $messageId = 'Cannot modify row: a constraint for the `{0}` association fails.';
@@ -1709,7 +1708,6 @@ class RulesCheckerIntegrationTest extends TestCase
      */
     public function testIsNotLinkedToMessageWithI18n(): void
     {
-        /** @var \Cake\I18n\Translator $translator */
         $translator = I18n::getTranslator('cake');
 
         $messageId = 'Cannot modify row: a constraint for the `{0}` association fails.';
@@ -1747,7 +1745,6 @@ class RulesCheckerIntegrationTest extends TestCase
      */
     public function testIsLinkedToMessageWithoutI18n(): void
     {
-        /** @var \Cake\I18n\Translator $translator */
         $translator = I18n::getTranslator('cake');
 
         $messageId = 'Cannot modify row: a constraint for the `{0}` association fails.';
@@ -1798,7 +1795,6 @@ class RulesCheckerIntegrationTest extends TestCase
      */
     public function testIsNotLinkedToMessageWithoutI18n(): void
     {
-        /** @var \Cake\I18n\Translator $translator */
         $translator = I18n::getTranslator('cake');
 
         $messageId = 'Cannot modify row: a constraint for the `{0}` association fails.';

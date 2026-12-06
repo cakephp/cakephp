@@ -25,9 +25,6 @@ use Throwable;
 
 class JsonStreamResponseTest extends TestCase
 {
-    /**
-     * @var bool|null
-     */
     protected bool|null $originalDebug = null;
 
     protected function setUp(): void

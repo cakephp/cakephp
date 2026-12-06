@@ -13,8 +13,6 @@ class CakesController extends Controller
 {
     /**
      * The default model to use.
-     *
-     * @var string
      */
     protected ?string $modelClass = 'Posts';
 
