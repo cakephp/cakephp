@@ -79,7 +79,6 @@ class DependenciesController extends Controller
     }
 
     /**
-     * @param \TestApp\ReflectionDependency $dep
      * @return \Cake\Http\Response
      */
     public function reflectionDep(ReflectionDependency $dep): Response
