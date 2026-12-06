@@ -27,8 +27,6 @@ return RectorConfig::configure()
         SetList::CODE_QUALITY,
         SetList::CODING_STYLE,
         SetList::DEAD_CODE,
-        SetList::EARLY_RETURN,
-        SetList::INSTANCEOF,
         SetList::TYPE_DECLARATION,
     ])
 
@@ -52,7 +50,6 @@ return RectorConfig::configure()
         \Rector\CodingStyle\Rector\FuncCall\StrictArraySearchRector::class,
         \Rector\CodingStyle\Rector\FuncCall\VersionCompareFuncCallToConstantRector::class,
         \Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector::class,
-        \Rector\CodingStyle\Rector\Stmt\NewlineAfterStatementRector::class,
         \Rector\CodingStyle\Rector\String_\UseClassKeywordForClassNameResolutionRector::class,
         \Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector::class,
         \Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector::class,
