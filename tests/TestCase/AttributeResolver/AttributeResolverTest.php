@@ -115,7 +115,7 @@ class AttributeResolverTest extends TestCase
         $collection2 = AttributeResolver::collection('test');
 
         $this->assertInstanceOf(AttributeCollection::class, $collection2);
-        $this->assertSame($collection1->count(), $collection2->count());
+        $this->assertCount($collection1->count(), $collection2);
     }
 
     public function testResolveUsesInMemoryCache(): void
@@ -238,7 +238,7 @@ class AttributeResolverTest extends TestCase
 
         // Should not contain any TestRoute attributes
         $routes = $collection->withAttribute(TestRoute::class);
-        $this->assertSame(0, $routes->count());
+        $this->assertCount(0, $routes);
     }
 
     public function testResolveWithMultipleConfigs(): void
@@ -385,6 +385,6 @@ class AttributeResolverTest extends TestCase
         $collection2 = AttributeResolver::collection('test');
 
         $this->assertInstanceOf(AttributeCollection::class, $collection2);
-        $this->assertSame($collection1->count(), $collection2->count());
+        $this->assertCount($collection1->count(), $collection2);
     }
 }
