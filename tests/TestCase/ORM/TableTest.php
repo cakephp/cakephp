@@ -1881,9 +1881,7 @@ class TableTest extends TestCase
             ->contain(['Authors' => ['Articles' => ['strategy' => 'select']]])
             ->first();
         $this->assertCount(2, $result->author->articles);
-        foreach ($result->author->articles as $article) {
-            $this->assertInstanceOf(Article::class, $article);
-        }
+        $this->assertContainsOnlyInstancesOf(Article::class, $result->author->articles);
     }
 
     /**

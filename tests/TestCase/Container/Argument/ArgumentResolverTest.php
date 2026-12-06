@@ -104,8 +104,8 @@ class ArgumentResolverTest extends TestCase
 
         $method->expects(self::once())->method('getParameters')->willReturn([$param1, $param2, $param3]);
 
-        $container->expects(self::once())->method('has')->with($this->equalTo('Class'))->willReturn(true);
-        $container->expects(self::once())->method('get')->with($this->equalTo('Class'))->willReturn('classObject');
+        $container->expects(self::once())->method('has')->with('Class')->willReturn(true);
+        $container->expects(self::once())->method('get')->with('Class')->willReturn('classObject');
 
         $resolver = new class implements ArgumentResolverInterface {
             use ArgumentResolverTrait;
