@@ -39,7 +39,7 @@ class TestsAppsController extends AppController
     /**
      * @return \Cake\Http\Response
      */
-    public function some_method()
+    public function some_method(): Response
     {
         return $this->response->withStringBody('5');
     }
@@ -69,7 +69,7 @@ class TestsAppsController extends AppController
     /**
      * @return \Cake\Http\Response
      */
-    public function set_type()
+    public function set_type(): Response
     {
         return $this->response->withType('json');
     }

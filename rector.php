@@ -89,7 +89,6 @@ return RectorConfig::configure()
         \Rector\TypeDeclaration\Rector\ClassMethod\BoolReturnTypeFromBooleanConstReturnsRector::class,
         \Rector\TypeDeclaration\Rector\ClassMethod\ReturnNeverTypeRector::class,
         \Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictFluentReturnRector::class,
-        \Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictTypedCallRector::class,
         \Rector\TypeDeclaration\Rector\ClassMethod\ReturnUnionTypeRector::class,
         \Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector::class,
         \Rector\TypeDeclaration\Rector\Class_\TypedPropertyFromCreateMockAssignRector::class,
