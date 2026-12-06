@@ -57,9 +57,9 @@ class FormProtectorTest extends TestCase
         $result = $protector->validate($data, $this->url, $this->sessionId);
 
         if ($errorMessage === null) {
-            $this->assertTrue($result);
+            $this->assertTrue($result, 'expected validate() to pass');
         } else {
-            $this->assertFalse($result);
+            $this->assertFalse($result, 'expected validate() to fail');
             $this->assertSame($errorMessage, $protector->getError());
         }
     }
@@ -842,5 +842,74 @@ class FormProtectorTest extends TestCase
         ];
         Configure::write('debug', false);
         $this->validate($data, 'Unexpected `_Token.debug` found in request data');
+    }
+
+    public static function unlockedFieldMatchLeafProvider(): array
+    {
+        return [
+            [
+                [
+                    'Model' => [
+                        'id' => 1,
+                        'username' => 'mark',
+                    ],
+                    'x' => 12,
+                    'y' => 12,
+                ],
+                ['Model.id'],
+                null,
+            ],
+            [
+                // x is accepted as a leaf field
+                [
+                    'Model' => [
+                        'id' => 1,
+                        'username' => 'mark',
+                        'x' => 'accept',
+                    ],
+                ],
+                ['Model.id'],
+                null,
+            ],
+            [
+                [
+                    'Model' => [
+                        'id' => 1,
+                        'username' => 'mark',
+                    ],
+                    // y is in the middle of a field path and should not be unlocked.
+                    'items' => [
+                        0 => ['id' => 1],
+                        'y' => ['id' => 'reject'],
+                    ],
+                    'x' => 12,
+                    'y' => 12,
+                ],
+                ['Model.id', 'items.0.id'],
+                'Unexpected field `items.y.id` in POST data',
+            ],
+        ];
+    }
+
+    /**
+     * test that unlocked fields are suffix matched
+     *
+     * @dataProvider unlockedFieldMatchLeafProvider
+     */
+    public function testValidateUnlockedFieldOnlyMatchLeaf(array $data, array $fields, ?string $errorMessage): void
+    {
+        $unlocked = 'Model.username|x|y';
+        $debug = urlencode(json_encode([$this->url, $fields, ['Model.username', 'x', 'y']]));
+        $fields = urlencode(
+            hash_hmac(
+                'sha1',
+                $this->url . serialize($fields) . $unlocked . $this->sessionId,
+                Security::getSalt(),
+            ),
+        );
+        $token = compact('fields', 'unlocked', 'debug');
+        $data['_Token'] = $token;
+
+        $this->validate($data, $errorMessage);
     }
 }
