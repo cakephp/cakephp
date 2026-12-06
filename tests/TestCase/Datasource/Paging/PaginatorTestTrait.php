@@ -290,6 +290,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
         ], $result);
 
         $defaults = $this->Paginator->getDefaults('Posts', $settings);
@@ -302,6 +303,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
             'scope' => null,
         ];
         $this->assertEquals($expected, $result);
@@ -338,6 +340,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'scope' => null,
             'maxSortKeys' => 3,
+            'stableSort' => false,
         ];
         $this->assertEquals($expected, $result);
 
@@ -359,6 +362,7 @@ trait PaginatorTestTrait
             'scope' => 'nonexistent',
             'sortableFields' => null,
             'maxSortKeys' => 3,
+            'stableSort' => false,
         ];
         $this->assertEquals($expected, $result);
 
@@ -380,6 +384,7 @@ trait PaginatorTestTrait
             'scope' => 'scope',
             'sortableFields' => null,
             'maxSortKeys' => 3,
+            'stableSort' => false,
         ];
         $this->assertEquals($expected, $result);
     }
@@ -410,6 +415,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'scope' => null,
             'maxSortKeys' => 3,
+            'stableSort' => false,
         ];
         $this->assertEquals($expected, $result);
     }
@@ -438,6 +444,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
             'scope' => null,
         ];
         $this->assertEquals($expected, $result);
@@ -471,6 +478,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
             'scope' => null,
         ];
         $this->assertEquals($expected, $result);
@@ -507,6 +515,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
             'scope' => null,
         ];
         $this->assertEquals($expected, $result);
@@ -532,6 +541,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
             'scope' => null,
         ];
         $this->assertEquals($expected, $result);
@@ -551,6 +561,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
             'scope' => null,
         ];
         $this->assertEquals($expected, $result);
@@ -582,6 +593,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
             'scope' => null,
         ];
         $this->assertEquals($expected, $result);
@@ -607,6 +619,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
             'scope' => null,
         ];
         $this->assertEquals($expected, $result);
