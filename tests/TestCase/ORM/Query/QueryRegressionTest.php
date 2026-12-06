@@ -818,7 +818,7 @@ class QueryRegressionTest extends TestCase
     public function testFirstOnResultSet(): void
     {
         $results = $this->getTableLocator()->get('Articles')->find()->all();
-        $this->assertSame(3, $results->count());
+        $this->assertCount(3, $results);
         $this->assertInstanceOf(EntityInterface::class, $results->first());
         $this->assertCount(3, $results->toArray());
     }
