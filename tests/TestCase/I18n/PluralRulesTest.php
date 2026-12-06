@@ -38,8 +38,6 @@ class PluralRulesTest extends TestCase
     /**
      * Returns the notable combinations for locales and numbers
      * with the respective plural form that should be selected
-     *
-     * @return array
      */
     public static function localesProvider(): array
     {
@@ -149,8 +147,6 @@ class PluralRulesTest extends TestCase
 
     /**
      * Data provider for custom plural rule that returns double the number
-     *
-     * @return array
      */
     public static function customResolverProvider(): array
     {

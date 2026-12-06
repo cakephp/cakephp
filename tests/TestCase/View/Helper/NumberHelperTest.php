@@ -56,8 +56,6 @@ class NumberHelperTest extends TestCase
 
     /**
      * Provider for method proxying.
-     *
-     * @return array
      */
     public static function methodProvider(): array
     {

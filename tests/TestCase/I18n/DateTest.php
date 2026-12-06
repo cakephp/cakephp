@@ -197,8 +197,6 @@ class DateTest extends TestCase
 
     /**
      * provider for timeAgoInWords() tests
-     *
-     * @return array
      */
     public static function timeAgoProvider(): array
     {
@@ -246,8 +244,6 @@ class DateTest extends TestCase
 
     /**
      * provider for timeAgo with an end date.
-     *
-     * @return array
      */
     public static function timeAgoEndProvider(): array
     {

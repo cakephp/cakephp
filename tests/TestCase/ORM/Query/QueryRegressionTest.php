@@ -301,8 +301,6 @@ class QueryRegressionTest extends TestCase
 
     /**
      * Returns an array with the saving strategies for a belongsTo association
-     *
-     * @return array
      */
     public static function strategyProvider(): array
     {
@@ -1152,7 +1150,6 @@ class QueryRegressionTest extends TestCase
      * default types set for columns.
      *
      * @see https://github.com/cakephp/cakephp/issues/13049
-     * @return void
      */
     public function testTypemapInFunctions3(): void
     {
@@ -1727,7 +1724,6 @@ class QueryRegressionTest extends TestCase
      * properly propagated in eager loaded associations.
      *
      * @see https://github.com/cakephp/cakephp/issues/11395
-     * @return void
      */
     public function testEagerLoadingWithOrderAndLimitPreservation(): void
     {

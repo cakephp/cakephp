@@ -37,8 +37,6 @@ class BindingKeyTest extends TestCase
 
     /**
      * Data provider for the two types of strategies BelongsTo and HasOne implements
-     *
-     * @return array
      */
     public static function strategiesProviderJoinable(): array
     {
@@ -47,8 +45,6 @@ class BindingKeyTest extends TestCase
 
     /**
      * Data provider for the two types of strategies HasMany and BelongsToMany implements
-     *
-     * @return array
      */
     public static function strategiesProviderExternal(): array
     {

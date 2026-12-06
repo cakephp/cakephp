@@ -164,7 +164,6 @@ class RequestActionController extends AppController
      * Tests exception handling
      *
      * @throws \Cake\Http\Exception\NotFoundException
-     * @return void
      */
     public function error_method(): never
     {

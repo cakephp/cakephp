@@ -1378,8 +1378,6 @@ class ServerRequestTest extends TestCase
 
     /**
      * Data provider for testing reading values with ServerRequest::getParam()
-     *
-     * @return array
      */
     public static function paramReadingDataProvider(): array
     {
@@ -2062,8 +2060,6 @@ class ServerRequestTest extends TestCase
 
     /**
      * Data provider for emulated property tests.
-     *
-     * @return array
      */
     public static function emulatedPropertyProvider(): array
     {

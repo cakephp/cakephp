@@ -173,8 +173,6 @@ class ExceptionsTest extends TestCase
 
     /**
      * Provides pairs of exception name and default code.
-     *
-     * @return array
      */
     public static function exceptionProvider(): array
     {

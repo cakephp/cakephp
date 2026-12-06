@@ -172,9 +172,6 @@ class ConsoleInputArgumentTest extends TestCase
         $this->assertTrue($input->validChoice('red'));
     }
 
-    /**
-     * @return array
-     */
     public static function dataValidChoiceSeparatorSuccess(): array
     {
         return [
