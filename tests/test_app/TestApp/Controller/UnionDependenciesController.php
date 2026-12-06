@@ -29,7 +29,7 @@ class UnionDependenciesController extends Controller
         $this->inject = $inject;
     }
 
-    public function typedUnion(string|int $one)
+    public function typedUnion(string|int $one): Response
     {
         return $this->response->withStringBody(json_encode(compact('one')));
     }

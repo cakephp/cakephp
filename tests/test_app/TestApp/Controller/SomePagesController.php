@@ -16,6 +16,7 @@ declare(strict_types=1);
 namespace TestApp\Controller;
 
 use Cake\Controller\Controller;
+use Cake\Http\Response;
 
 /**
  * SomePagesController class
@@ -47,7 +48,7 @@ class SomePagesController extends Controller
      *
      * @return \Cake\Http\Response
      */
-    public function responseGenerator()
+    public function responseGenerator(): Response
     {
         return $this->response->withStringBody('new response');
     }

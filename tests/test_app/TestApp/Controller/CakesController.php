@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace TestApp\Controller;
 
 use Cake\Controller\Controller;
+use Cake\Http\Response;
 use Psr\Http\Message\ResponseInterface;
 
 /**
@@ -23,7 +24,7 @@ class CakesController extends Controller
      *
      * @return \Cake\Http\Response
      */
-    public function index()
+    public function index(): Response
     {
         return $this->response->withStringBody('Hello Jane');
     }
