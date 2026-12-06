@@ -590,7 +590,7 @@ class OauthTest extends TestCase
         $this->assertSame($expected, ftell($passphrase));
     }
 
-    protected function assertSignatureFormat($result)
+    protected function assertSignatureFormat($result): void
     {
         $this->assertMatchesRegularExpression(
             '/oauth_signature="[a-zA-Z0-9\/=+]+"/',
