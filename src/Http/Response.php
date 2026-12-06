@@ -21,6 +21,7 @@ use Cake\Http\Cookie\CookieCollection;
 use Cake\Http\Cookie\CookieInterface;
 use Cake\Http\Exception\NotFoundException;
 use Cake\Http\Link\LinkProvider;
+use Cake\Utility\Text;
 use DateTime;
 use DateTimeInterface;
 use DateTimeZone;
@@ -889,12 +890,35 @@ class Response implements ResponseInterface, Stringable
     /**
      * Create a new instance with the Content-Disposition header set.
      *
+     * A filename with non-ASCII characters, quotes, backslashes or percent signs is sent as
+     * a UTF-8 encoded `filename*` parameter (RFC 6266 and RFC 8187), with an ASCII
+     * fallback in `filename` for clients that do not support it.
+     *
      * @param string $filename The name of the file as the browser will download the response
      * @return static
      */
     public function withDownload(string $filename): static
     {
-        return $this->withHeader('Content-Disposition', 'attachment; filename="' . $filename . '"');
+        // ASCII fallback for clients that ignore `filename*`: transliterate what can be
+        // transliterated, then replace what is left and the characters a quoted string can't hold
+        $fallback = $filename;
+        if (preg_match('//u', $filename)) {
+            $fallback = Text::transliterate($filename);
+        }
+        $pattern = '/[^\x20-\x7e]|["\\\\%]/';
+        $fallback = (string)(preg_replace($pattern . 'u', '_', $fallback) ?? preg_replace($pattern, '_', $fallback));
+
+        $disposition = 'attachment; filename="' . $fallback . '"';
+        if ($fallback !== $filename) {
+            // RFC 8187 attr-char allows these without percent-encoding
+            $encoded = strtr(rawurlencode($filename), [
+                '%21' => '!', '%23' => '#', '%24' => '$', '%26' => '&',
+                '%2B' => '+', '%5E' => '^', '%60' => '`', '%7C' => '|',
+            ]);
+            $disposition .= "; filename*=UTF-8''" . $encoded;
+        }
+
+        return $this->withHeader('Content-Disposition', $disposition);
     }
 
     /**
