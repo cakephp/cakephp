@@ -1012,13 +1012,11 @@ abstract class Association
             array_keys($query->aliasFields($fields, $this->name)),
             array_keys($query->aliasFields($query->clause('select'))),
         );
-        foreach ($aliases as $alias) {
-            if (is_string($alias) && str_starts_with($alias, $prefix)) {
-                return true;
-            }
-        }
 
-        return false;
+        return array_any(
+            $aliases,
+            fn(int|string $alias) => is_string($alias) && str_starts_with($alias, $prefix),
+        );
     }
 
     /**
