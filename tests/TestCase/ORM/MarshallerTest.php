@@ -1429,9 +1429,9 @@ class MarshallerTest extends TestCase
     }
 
     /**
-     * Test merge() with belongsTo and accessibleFields options
+     * Test merge() with belongsTo and patchableFields options
      */
-    public function testMergeAccessibleFieldsBelongsTo(): void
+    public function testMergePatchableFieldsBelongsTo(): void
     {
         $entity = new Entity([
             'id' => 1,
@@ -1447,7 +1447,7 @@ class MarshallerTest extends TestCase
         $result = $marshall->merge(
             $entity,
             $data,
-            ['associated' => ['Users' => ['accessibleFields' => ['username' => true, 'password' => false]]]],
+            ['associated' => ['Users' => ['patchableFields' => ['username' => true, 'password' => false]]]],
         );
 
         $this->assertSame($entity, $result);
@@ -1458,9 +1458,9 @@ class MarshallerTest extends TestCase
     }
 
     /**
-     * Test merge() with hasMany and accessibleFields options
+     * Test merge() with hasMany and patchableFields options
      */
-    public function testMergeAccessibleFieldsHasMany(): void
+    public function testMergePatchableFieldsHasMany(): void
     {
         $entity = new Entity([
             'id' => 1,
@@ -1480,7 +1480,7 @@ class MarshallerTest extends TestCase
         $result = $marshall->merge(
             $entity,
             $data,
-            ['associated' => ['Comments' => ['accessibleFields' => ['comment' => true, 'published' => false]]]],
+            ['associated' => ['Comments' => ['patchableFields' => ['comment' => true, 'published' => false]]]],
         );
 
         $this->assertSame($entity, $result);
@@ -1491,9 +1491,9 @@ class MarshallerTest extends TestCase
     }
 
     /**
-     * Test merge() with belongsToMany and accessibleFields options
+     * Test merge() with belongsToMany and patchableFields options
      */
-    public function testMergeAccessibleFieldsBelongsToMany(): void
+    public function testMergePatchableFieldsBelongsToMany(): void
     {
         $entity = new Entity([
             'id' => 1,
@@ -1514,7 +1514,7 @@ class MarshallerTest extends TestCase
         $result = $marshall->merge(
             $entity,
             $data,
-            ['associated' => ['Tags' => ['accessibleFields' => ['name' => true, 'description' => false]]]],
+            ['associated' => ['Tags' => ['patchableFields' => ['name' => true, 'description' => false]]]],
         );
 
         $this->assertSame($entity, $result);

@@ -1007,9 +1007,9 @@ abstract class Association
             return true;
         }
 
-        $prefix = $this->_name . '__';
+        $prefix = $this->name . '__';
         $aliases = array_merge(
-            array_keys($query->aliasFields($fields, $this->_name)),
+            array_keys($query->aliasFields($fields, $this->name)),
             array_keys($query->aliasFields($query->clause('select'))),
         );
         foreach ($aliases as $alias) {
