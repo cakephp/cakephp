@@ -1,0 +1,31 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to method setOutputAs\(\) on an unknown class Cake\\Console\\ConsoleOutput\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Engine/ConsoleLog.php
+
+		-
+			message: '#^Call to method write\(\) on an unknown class Cake\\Console\\ConsoleOutput\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Engine/ConsoleLog.php
+
+		-
+			message: '#^Class Cake\\Console\\ConsoleOutput not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Engine/ConsoleLog.php
+
+		-
+			message: '#^Instantiated class Cake\\Console\\ConsoleOutput not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Engine/ConsoleLog.php
+
+		-
+			message: '#^Property Cake\\Log\\Engine\\ConsoleLog\:\:\$_output has unknown class Cake\\Console\\ConsoleOutput as its type\.$#'
+			identifier: class.notFound
+			count: 2
+			path: Engine/ConsoleLog.php

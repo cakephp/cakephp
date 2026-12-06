@@ -1,0 +1,55 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Instantiated class Cake\\I18n\\DateTime not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: Behavior/TimestampBehavior.php
+
+		-
+			message: '#^Method Cake\\ORM\\Behavior\\TimestampBehavior\:\:timestamp\(\) has invalid return type Cake\\I18n\\DateTime\.$#'
+			identifier: class.notFound
+			count: 2
+			path: Behavior/TimestampBehavior.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$class contains unknown class Cake\\I18n\\DateTime\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Behavior/TimestampBehavior.php
+
+		-
+			message: '#^Property Cake\\ORM\\Behavior\\TimestampBehavior\:\:\$_ts has unknown class Cake\\I18n\\DateTime as its type\.$#'
+			identifier: class.notFound
+			count: 2
+			path: Behavior/TimestampBehavior.php
+
+		-
+			message: '#^Call to static method getLocale\(\) on an unknown class Cake\\I18n\\I18n\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Behavior/Translate/EavStrategy.php
+
+		-
+			message: '#^Call to static method getLocale\(\) on an unknown class Cake\\I18n\\I18n\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Behavior/Translate/ShadowTableStrategy.php
+
+		-
+			message: '#^Call to static method getDefaultLocale\(\) on an unknown class Cake\\I18n\\I18n\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Behavior/TranslateBehavior.php
+
+		-
+			message: '#^Function Cake\\I18n\\__d not found\.$#'
+			identifier: function.notFound
+			count: 5
+			path: RulesChecker.php
+
+		-
+			message: '#^Used function Cake\\I18n\\__d not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: RulesChecker.php
