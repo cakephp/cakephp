@@ -382,7 +382,7 @@ class ServerRequest implements ServerRequestInterface
             if (count($this->trustedProxies) > 0) {
                 // Skip trusted proxies and use the right-most IP that isn't
                 // from a trusted proxy.
-                $untrusted = array_diff($addresses, $this->trustedProxies);
+                $untrusted = array_values(array_diff($addresses, $this->trustedProxies));
 
                 return $untrusted[count($untrusted) - 1];
             }
