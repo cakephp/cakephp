@@ -892,7 +892,9 @@ class Marshaller
             $nested = (array)$associated[$junctionProperty];
         }
 
-        $options['patchableFields'] = [$junctionProperty => true];
+        if (!isset($options['patchableFields'])) {
+            $options['patchableFields'] = [$junctionProperty => true];
+        }
 
         $records = $this->mergeMany($original, $value, $options);
         foreach ($records as $record) {

@@ -1107,7 +1107,7 @@ class CollectionTest extends TestCase
     {
         $list = (new Collection($list))->buffered();
         $collection = new Collection($list);
-        $this->assertSame(8, $collection->append($list)->count());
+        $this->assertCount(8, $collection->append($list));
     }
 
     /**

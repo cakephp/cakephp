@@ -31,6 +31,7 @@ use SimpleXMLElement;
 use TestApp\Model\Enum\ArticleStatus;
 use TestApp\Model\Enum\NonBacked;
 use TestApp\Model\Enum\Priority;
+use Throwable;
 use TypeError;
 
 /**
@@ -55,7 +56,7 @@ class XmlTest extends TestCase
             $this->fail('This line should not be executed because of exception above.');
         } catch (XmlException $exception) {
             $cause = $exception->getPrevious();
-            $this->assertNotNull($cause);
+            $this->assertInstanceOf(Throwable::class, $cause);
             $this->assertInstanceOf(Exception::class, $cause);
         }
     }

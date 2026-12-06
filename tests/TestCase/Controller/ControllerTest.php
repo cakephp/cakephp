@@ -513,7 +513,7 @@ class ControllerTest extends TestCase
 
         $response = $Controller->redirect('http://cakephp.org', (int)$code);
         $this->assertSame($response, $Controller->getResponse());
-        $this->assertEquals($code, $response->getStatusCode());
+        $this->assertSame($code, $response->getStatusCode());
         $this->assertSame('http://cakephp.org', $response->getHeaderLine('Location'));
         $this->assertFalse($Controller->isAutoRenderEnabled());
     }
@@ -758,7 +758,7 @@ class ControllerTest extends TestCase
         try {
             $Controller->getAction();
         } catch (MissingActionException $e) {
-            $this->assertEquals(
+            $this->assertSame(
                 'Action `TestController::missing()` could not be found, or is not accessible.',
                 $e->getMessage(),
             );

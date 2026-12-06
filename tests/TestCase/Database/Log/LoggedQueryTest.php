@@ -37,6 +37,8 @@ class LoggedQueryTest extends TestCase
 
     protected function setUp(): void
     {
+        parent::setUp();
+
         $this->driver = ConnectionManager::get('test')->getDriver();
 
         if ($this->driver instanceof Sqlserver) {

@@ -109,7 +109,7 @@ class ConsoleInputArgumentTest extends TestCase
             'red',
         );
         $output = $input->usage();
-        $this->assertEquals('[<red|blue>]', $output);
+        $this->assertSame('[<red|blue>]', $output);
     }
 
     /**
@@ -125,7 +125,7 @@ class ConsoleInputArgumentTest extends TestCase
             'red',
         );
         $output = $input->usage();
-        $this->assertEquals('<red|blue>', $output);
+        $this->assertSame('<red|blue>', $output);
     }
 
     /**
@@ -260,6 +260,6 @@ class ConsoleInputArgumentTest extends TestCase
 
 XML;
 
-        $this->assertEquals($expected, (string)$xml->asXML());
+        $this->assertSame($expected, (string)$xml->asXML());
     }
 }
