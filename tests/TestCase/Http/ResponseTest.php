@@ -302,6 +302,8 @@ class ResponseTest extends TestCase
     {
         $response = new Response();
         $since = time();
+        $now = new DateTime($since);
+        DateTime::setTestNow($now);
         $time = $since;
 
         $new = $response->withCache($since, $time);
