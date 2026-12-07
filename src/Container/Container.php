@@ -161,7 +161,7 @@ class Container implements ContainerInterface
      * @throws \Psr\Container\ContainerExceptionInterface
      * @throws \Psr\Container\NotFoundExceptionInterface
      */
-    public function get(string $id)
+    public function get(string $id): mixed
     {
         return $this->resolve($id);
     }
