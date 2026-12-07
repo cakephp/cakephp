@@ -34,8 +34,6 @@ class ConnectionHelper
      * to `test_files`.
      *
      * The `default` connection is aliased to `test`.
-     *
-     * @return void
      */
     public static function addTestAliases(): void
     {
@@ -59,7 +57,6 @@ class ConnectionHelper
      * Enables query logging for all database connections.
      *
      * @param array<int, string>|null $connections Connection names or null for all.
-     * @return void
      */
     public static function enableQueryLogging(?array $connections = null): void
     {
@@ -82,7 +79,6 @@ class ConnectionHelper
      *
      * @param string $connectionName Connection name
      * @param array<string>|null $tables List of tables names or null for all.
-     * @return void
      */
     public static function dropTables(string $connectionName, ?array $tables = null): void
     {
@@ -118,7 +114,6 @@ class ConnectionHelper
      *
      * @param string $connectionName Connection name
      * @param array<string>|null $tables List of tables names or null for all.
-     * @return void
      */
     public static function truncateTables(string $connectionName, ?array $tables = null): void
     {
@@ -146,7 +141,6 @@ class ConnectionHelper
      *
      * @param \Cake\Database\Connection $connection Database connection
      * @param \Closure $callback callback
-     * @return void
      */
     public static function runWithoutConstraints(Connection $connection, Closure $callback): void
     {

@@ -78,7 +78,6 @@ class Configure
      * @param array<string, mixed>|string $config The key to write, can be a dot notation value.
      * Alternatively can be an array containing key(s) and value(s).
      * @param mixed $value Value to set for the given key.
-     * @return void
      * @link https://book.cakephp.org/5/en/development/configuration.html#writing-configuration-data
      */
     public static function write(array|string $config, mixed $value = null): void
@@ -177,7 +176,6 @@ class Configure
      * ```
      *
      * @param string $var the var to be deleted
-     * @return void
      * @link https://book.cakephp.org/5/en/development/configuration.html#deleting-configuration-data
      */
     public static function delete(string $var): void
@@ -247,7 +245,6 @@ class Configure
      * @param string $name The name of the engine being configured. This alias is used later to
      *   read values from a specific engine.
      * @param \Cake\Core\Configure\ConfigEngineInterface $engine The engine to append.
-     * @return void
      */
     public static function config(string $name, ConfigEngineInterface $engine): void
     {
@@ -258,7 +255,6 @@ class Configure
      * Returns true if the Engine objects is configured.
      *
      * @param string $name Engine name.
-     * @return bool
      */
     public static function isConfigured(string $name): bool
     {
@@ -319,7 +315,6 @@ class Configure
      * @param string $key name of configuration resource to load.
      * @param string $config Name of the configured engine to use to read the resource identified by $key.
      * @param bool $merge if config files should be merged instead of simply overridden
-     * @return void
      * @throws \Cake\Core\Exception\CakeException if the $config engine is not found
      * @link https://book.cakephp.org/5/en/development/configuration.html#reading-and-writing-configuration-files
      */
@@ -481,8 +476,6 @@ class Configure
 
     /**
      * Clear all values stored in Configure.
-     *
-     * @return void
      */
     public static function clear(): void
     {

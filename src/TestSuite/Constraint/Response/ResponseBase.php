@@ -59,8 +59,6 @@ abstract class ResponseBase extends Constraint
 
     /**
      * Get the response as a Cake response.
-     *
-     * @return \Cake\Http\Response
      */
     protected function getResponse(): Response
     {

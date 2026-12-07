@@ -19,13 +19,11 @@ interface ServiceProviderAggregateInterface extends ContainerAwareInterface, Ite
 
     /**
      * @param string $id
-     * @return bool
      */
     public function provides(string $id): bool;
 
     /**
      * @param string $service
-     * @return void
      */
     public function register(string $service): void;
 }

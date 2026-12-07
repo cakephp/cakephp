@@ -62,8 +62,6 @@ class CastExpression implements ExpressionInterface, TypedResultInterface
 
     /**
      * Gets the value to be cast
-     *
-     * @return \Cake\Database\ExpressionInterface|string
      */
     public function getValue(): ExpressionInterface|string
     {
@@ -85,8 +83,6 @@ class CastExpression implements ExpressionInterface, TypedResultInterface
 
     /**
      * Gets the target SQL data type
-     *
-     * @return string
      */
     public function getType(): string
     {

@@ -33,8 +33,6 @@ class PluginBootstrapTest extends TestCase
 
     /**
      * Test that enablePluginLoadingForTests stores plugin configuration
-     *
-     * @return void
      */
     public function testEnablePluginLoadingForTests(): void
     {
@@ -68,8 +66,6 @@ class PluginBootstrapTest extends TestCase
 
     /**
      * Test that loadAllPlugins method reads from configuration
-     *
-     * @return void
      */
     public function testLoadAllPluginsWithConfiguredPlugins(): void
     {
@@ -98,8 +94,6 @@ class PluginBootstrapTest extends TestCase
 
     /**
      * Test that enablePluginLoadingForTests throws exception for missing file
-     *
-     * @return void
      */
     public function testEnablePluginLoadingForTestsWithMissingFile(): void
     {
@@ -116,8 +110,6 @@ class PluginBootstrapTest extends TestCase
 
     /**
      * Test that enablePluginLoadingForTests raises error for invalid plugins.php return value
-     *
-     * @return void
      */
     public function testEnablePluginLoadingForTestsWithInvalidReturn(): void
     {

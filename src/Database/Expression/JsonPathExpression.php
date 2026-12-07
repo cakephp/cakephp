@@ -213,7 +213,6 @@ class JsonPathExpression implements ExpressionInterface, TypedResultInterface
      * @param string $origin The behavior origin.
      * @param array $config The behavior config.
      * @param \Cake\Database\ValueBinder $binder The value binder.
-     * @return string
      */
     protected function behaviorSql(string $origin, array $config, ValueBinder $binder): string
     {

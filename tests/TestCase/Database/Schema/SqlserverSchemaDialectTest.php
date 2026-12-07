@@ -109,8 +109,6 @@ SQL;
 
     /**
      * Data provider for convert column testing
-     *
-     * @return array
      */
     public static function convertColumnProvider(): array
     {
@@ -664,8 +662,6 @@ SQL;
 
     /**
      * Column provider for creating column sql
-     *
-     * @return array
      */
     public static function columnSqlProvider(): array
     {
@@ -991,16 +987,14 @@ SQL;
         $schema = new SqlserverSchemaDialect($driver);
 
         $table = new TableSchema('schema_articles')->addColumn($name, $data);
-        $this->assertEquals($expected, $schema->columnSql($table, $name));
+        $this->assertSame($expected, $schema->columnSql($table, $name));
 
         $data['name'] = $name;
-        $this->assertEquals($expected, $schema->columnDefinitionSql($data));
+        $this->assertSame($expected, $schema->columnDefinitionSql($data));
     }
 
     /**
      * Provide data for testing constraintSql
-     *
-     * @return array
      */
     public static function constraintSqlProvider(): array
     {
@@ -1064,7 +1058,7 @@ SQL;
             'type' => 'integer',
         ])->addConstraint($name, $data);
 
-        $this->assertEquals($expected, $schema->constraintSql($table, $name));
+        $this->assertSame($expected, $schema->constraintSql($table, $name));
     }
 
     /**
@@ -1163,8 +1157,6 @@ SQL;
 
     /**
      * Provide data for testing constraintSql
-     *
-     * @return array
      */
     public static function indexSqlProvider(): array
     {

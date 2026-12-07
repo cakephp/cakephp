@@ -30,15 +30,11 @@ class FinderTest extends TestCase
 {
     /**
      * Test virtual filesystem
-     *
-     * @var string
      */
     protected string $root;
 
     /**
      * Setup test
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -125,7 +121,7 @@ class FinderTest extends TestCase
             $count++;
         }
 
-        $this->assertEquals(6, $count);
+        $this->assertSame(6, $count);
     }
 
     public function testNamePattern(): void
@@ -179,7 +175,7 @@ class FinderTest extends TestCase
         }
 
         // Should find files at depth 0, 1, and 2
-        $this->assertEquals(5, $count);
+        $this->assertSame(5, $count);
 
         $finder = new Finder();
         $files = $finder
@@ -307,7 +303,7 @@ class FinderTest extends TestCase
             $count++;
         }
 
-        $this->assertEquals(5, $count);
+        $this->assertSame(5, $count);
     }
 
     public function testGlobPatternWithPath(): void
@@ -344,7 +340,7 @@ class FinderTest extends TestCase
             $this->assertEquals('js', $file->getExtension());
             $count++;
         }
-        $this->assertEquals(1, $count);
+        $this->assertSame(1, $count);
 
         // Test .css files
         $finder2 = new Finder();
@@ -358,7 +354,7 @@ class FinderTest extends TestCase
             $this->assertEquals('css', $file->getExtension());
             $count++;
         }
-        $this->assertEquals(1, $count);
+        $this->assertSame(1, $count);
     }
 
     public function testGlobPatternWithExclude(): void
@@ -413,7 +409,7 @@ class FinderTest extends TestCase
         }
 
         // Should find all PHP files under src/
-        $this->assertEquals(5, $count);
+        $this->assertSame(5, $count);
     }
 
     public function testPatternMethodControllers(): void
@@ -466,7 +462,7 @@ class FinderTest extends TestCase
             $count++;
         }
 
-        $this->assertEquals(1, $count);
+        $this->assertSame(1, $count);
     }
 
     public function testPatternWithExclude(): void
@@ -563,7 +559,7 @@ class FinderTest extends TestCase
         }
 
         // 2 controllers + 1 view file
-        $this->assertEquals(3, $count);
+        $this->assertSame(3, $count);
     }
 
     public function testPatternWithMultipleInPaths(): void
@@ -598,7 +594,7 @@ class FinderTest extends TestCase
             $count++;
         }
 
-        $this->assertEquals(0, $count);
+        $this->assertSame(0, $count);
     }
 
     public function testNameAndPathCombination(): void

@@ -128,7 +128,6 @@ class Stream implements AdapterInterface
      *
      * @param \Psr\Http\Message\RequestInterface $request The request to build context from.
      * @param array<string, mixed> $options Additional request options.
-     * @return void
      */
     protected function buildContext(RequestInterface $request, array $options): void
     {
@@ -152,7 +151,6 @@ class Stream implements AdapterInterface
      *
      * @param \Psr\Http\Message\RequestInterface $request The request being sent.
      * @param array<string, mixed> $options Array of options to use.
-     * @return void
      */
     protected function buildHeaders(RequestInterface $request, array $options): void
     {
@@ -171,7 +169,6 @@ class Stream implements AdapterInterface
      *
      * @param \Psr\Http\Message\RequestInterface $request The request being sent.
      * @param array<string, mixed> $options Array of options to use.
-     * @return void
      */
     protected function buildContent(RequestInterface $request, array $options): void
     {
@@ -185,7 +182,6 @@ class Stream implements AdapterInterface
      *
      * @param \Psr\Http\Message\RequestInterface $request The request being sent.
      * @param array<string, mixed> $options Array of options to use.
-     * @return void
      */
     protected function buildOptions(RequestInterface $request, array $options): void
     {
@@ -211,7 +207,6 @@ class Stream implements AdapterInterface
      *
      * @param \Psr\Http\Message\RequestInterface $request The request being sent.
      * @param array<string, mixed> $options Array of options to use.
-     * @return void
      */
     protected function buildSslContext(RequestInterface $request, array $options): void
     {
@@ -342,7 +337,6 @@ class Stream implements AdapterInterface
      *
      * @param list<string> $headers Unparsed headers.
      * @param \Psr\Http\Message\StreamInterface|string $body The response body.
-     * @return \Cake\Http\Client\Response
      */
     protected function buildResponse(array $headers, string|StreamInterface $body): Response
     {
@@ -365,7 +359,6 @@ class Stream implements AdapterInterface
      *
      * @param string $url The url to connect to.
      * @param \Psr\Http\Message\RequestInterface $request The request object.
-     * @return void
      * @throws \Psr\Http\Client\RequestExceptionInterface
      */
     protected function open(string $url, RequestInterface $request): void

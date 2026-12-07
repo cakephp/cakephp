@@ -39,7 +39,6 @@ class BodyContains extends ResponseBase
      * Checks assertion
      *
      * @param mixed $other Expected type
-     * @return bool
      */
     public function matches(mixed $other): bool
     {
@@ -53,8 +52,6 @@ class BodyContains extends ResponseBase
 
     /**
      * Assertion message
-     *
-     * @return string
      */
     public function toString(): string
     {

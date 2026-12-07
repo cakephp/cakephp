@@ -422,8 +422,6 @@ class TextTest extends TestCase
 
     /**
      * data provider for testWordWrap method
-     *
-     * @return array
      */
     public static function wordWrapProvider(): array
     {
@@ -825,6 +823,40 @@ HTML;
         $result = $this->Text->highlight($text, $phrases, ['format' => '<b>\1</b>', 'limit' => 1]);
         $expected = '<b>This</b> is a test <b>text</b> with some more text';
         $this->assertSame($expected, $result);
+    }
+
+    /**
+     * Test that truncate() closes the elements it leaves open, and only those.
+     */
+    #[DataProvider('truncateHtmlOpenTagsProvider')]
+    public function testTruncateHtmlOpenTags(string $text, string $expected): void
+    {
+        $this->assertSame($expected, $this->Text->truncate($text, 8, ['html' => true]));
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function truncateHtmlOpenTagsProvider(): array
+    {
+        return [
+            'name containing br' => [
+                '<p>The <abbr title="x">HyperText</abbr></p>',
+                '<p>The <abbr title="x">Hyp…</abbr></p>',
+            ],
+            'name containing area' => ['<textarea>hello world</textarea>', '<textarea>hello w…</textarea>'],
+            'name containing frame' => ['<iframe>hello world</iframe>', '<iframe>hello w…</iframe>'],
+            'custom element' => ['<my-element>hello world</my-element>', '<my-element>hello w…</my-element>'],
+            'closed custom element' => ['<my-element>hello</my-element> world', '<my-element>hello</my-element> w…'],
+            'void elements' => [
+                '<p><img src="a"><BR><wbr><embed src="b">hello world</p>',
+                '<p><img src="a"><BR><wbr><embed src="b">hello w…</p>',
+            ],
+            'void elements of media' => [
+                '<video><source src="a"><track src="b">hello world</video>',
+                '<video><source src="a"><track src="b">hello w…</video>',
+            ],
+        ];
     }
 
     /**
@@ -1633,8 +1665,6 @@ HTML;
 
     /**
      * filesizes dataprovider
-     *
-     * @return array
      */
     public static function filesizes(): array
     {
@@ -1696,8 +1726,6 @@ HTML;
 
     /**
      * Data provider for testTransliterate()
-     *
-     * @return array
      */
     public static function transliterateInputProvider(): array
     {
@@ -1770,9 +1798,6 @@ HTML;
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * @return array
-     */
     public static function slugInputProvider(): array
     {
         return [

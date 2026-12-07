@@ -91,8 +91,6 @@ class Mariadb extends Mysql
 
     /**
      * Returns connected server version.
-     *
-     * @return string
      */
     public function version(): string
     {

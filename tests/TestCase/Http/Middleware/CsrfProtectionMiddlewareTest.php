@@ -40,8 +40,6 @@ class CsrfProtectionMiddlewareTest extends TestCase
      * Data provider for HTTP method tests.
      *
      * HEAD and GET do not populate $_POST or request->data.
-     *
-     * @return array
      */
     public static function safeHttpMethodProvider(): array
     {
@@ -53,8 +51,6 @@ class CsrfProtectionMiddlewareTest extends TestCase
 
     /**
      * Data provider for HTTP methods that can contain request bodies.
-     *
-     * @return array
      */
     public static function httpMethodProvider(): array
     {
@@ -104,7 +100,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
         $requestAttr = $updatedRequest->getAttribute('csrfToken');
 
         $this->assertNotEquals($cookie['value'], $requestAttr);
-        $this->assertEquals(strlen($cookie['value']) * 2, strlen($requestAttr));
+        $this->assertSame(strlen($cookie['value']) * 2, strlen($requestAttr));
         $this->assertMatchesRegularExpression('/^[A-Z0-9\/+]+=*$/i', $requestAttr);
     }
 
@@ -158,8 +154,6 @@ class CsrfProtectionMiddlewareTest extends TestCase
 
     /**
      * Test that the CSRF tokens are regenerated when token is not valid
-     *
-     * @return void
      */
     public function testRegenerateTokenOnGetWithInvalidData(): void
     {
@@ -341,8 +335,6 @@ class CsrfProtectionMiddlewareTest extends TestCase
 
     /**
      * Test that invalid string cookies are rejected.
-     *
-     * @return void
      */
     public function testInvalidTokenStringCookies(): void
     {
@@ -360,8 +352,6 @@ class CsrfProtectionMiddlewareTest extends TestCase
 
     /**
      * Test that empty value cookies are rejected
-     *
-     * @return void
      */
     public function testInvalidTokenEmptyStringCookies(): void
     {

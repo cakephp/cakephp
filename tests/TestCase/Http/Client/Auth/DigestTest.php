@@ -50,9 +50,6 @@ class DigestTest extends TestCase
         $this->auth = $this->getDigestMock();
     }
 
-    /**
-     * @return Digest
-     */
     protected function getDigestMock(): Digest
     {
         return new class ($this->client) extends Digest {
@@ -332,8 +329,6 @@ class DigestTest extends TestCase
 
     /**
      * testAlgorithms method
-     *
-     * @return void
      */
     #[DataProvider('algorithmsProvider')]
     public function testAlgorithms($message, $headers, $method, $data, $expected): void

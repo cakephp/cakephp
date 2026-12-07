@@ -486,7 +486,7 @@ class EntityTest extends TestCase
         $entity = new Entity();
         $entity->things = ['a', 'b'];
         $entity->things[] = 'c';
-        $this->assertEquals(['a', 'b', 'c'], $entity->things);
+        $this->assertSame(['a', 'b', 'c'], $entity->things);
     }
 
     /**
@@ -1597,8 +1597,6 @@ class EntityTest extends TestCase
 
     /**
      * Provides empty values
-     *
-     * @return array
      */
     public function emptyNamesProvider(): array
     {
@@ -1735,15 +1733,15 @@ class EntityTest extends TestCase
     {
         $entity = new Entity(['foo' => null]);
         $return = $entity->isOriginalField('foo');
-        $this->assertSame(true, $return);
+        $this->assertTrue($return);
 
         $entity = new Entity([]);
         $entity->set('foo', null);
         $return = $entity->isOriginalField('foo');
-        $this->assertSame(false, $return);
+        $this->assertFalse($return);
 
         $return = $entity->isOriginalField('bar');
-        $this->assertSame(false, $return);
+        $this->assertFalse($return);
     }
 
     /**
@@ -1773,12 +1771,12 @@ class EntityTest extends TestCase
         $entity->set('foo', 'bar');
 
         $return = $entity->isOriginalField('foo');
-        $this->assertSame(false, $return);
+        $this->assertFalse($return);
 
         $entity->setDirty('foo', false);
 
         $return = $entity->isOriginalField('foo');
-        $this->assertSame(true, $return);
+        $this->assertTrue($return);
     }
 
     /**
@@ -1790,12 +1788,12 @@ class EntityTest extends TestCase
         $entity->set('foo', 'bar');
 
         $return = $entity->isOriginalField('foo');
-        $this->assertSame(false, $return);
+        $this->assertFalse($return);
 
         $entity->clean();
 
         $return = $entity->isOriginalField('foo');
-        $this->assertSame(true, $return);
+        $this->assertTrue($return);
     }
 
     /**

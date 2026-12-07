@@ -249,16 +249,16 @@ class HttpsEnforcerMiddlewareTest extends TestCase
         $middleware = new HttpsEnforcerMiddleware();
         $result = $middleware->process($request, $handler);
         $this->assertInstanceOf(RedirectResponse::class, $result);
-        $this->assertEquals('https://localhost/posts/add', $result->getHeaderLine('Location'));
+        $this->assertSame('https://localhost/posts/add', $result->getHeaderLine('Location'));
 
         $middleware = new HttpsEnforcerMiddleware(['trustedProxies' => ['10.1.0.1']]);
         $result = $middleware->process($request, $handler);
         $this->assertInstanceOf(RedirectResponse::class, $result);
-        $this->assertEquals('https://localhost/posts/add', $result->getHeaderLine('Location'));
+        $this->assertSame('https://localhost/posts/add', $result->getHeaderLine('Location'));
 
         $middleware = new HttpsEnforcerMiddleware(['trustedProxies' => ['8.8.8.8']]);
         $result = $middleware->process($request, $handler);
         $this->assertInstanceOf(Response::class, $result);
-        $this->assertEquals(200, $result->getStatusCode());
+        $this->assertSame(200, $result->getStatusCode());
     }
 }

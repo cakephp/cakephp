@@ -782,7 +782,7 @@ trait PaginatorTestTrait
             $this->Paginator->paginate($table, $params);
             $this->fail('No exception raised');
         } catch (PageOutOfBoundsException $exception) {
-            $this->assertEquals(
+            $this->assertSame(
                 'Page number `3000` could not be found.',
                 $exception->getMessage(),
             );
@@ -1091,9 +1091,6 @@ trait PaginatorTestTrait
         $this->assertSame('created', $result['sort']);
     }
 
-    /**
-     * @return array
-     */
     public static function checkLimitProvider(): array
     {
         return [

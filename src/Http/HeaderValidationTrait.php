@@ -31,7 +31,6 @@ trait HeaderValidationTrait
      * Validate a header name.
      *
      * @param string $name The header name.
-     * @return void
      * @phpstan-assert non-empty-string $name
      * @throws \InvalidArgumentException When the name isn't a valid RFC 7230 token.
      */

@@ -109,7 +109,6 @@ class Sqlserver extends Driver
      * information see: https://github.com/Microsoft/msphpsql/issues/65).
      *
      * @throws \InvalidArgumentException if an unsupported setting is in the driver config
-     * @return void
      */
     public function connect(): void
     {
@@ -486,7 +485,6 @@ class Sqlserver extends Driver
      * SQL dialect.
      *
      * @param \Cake\Database\Expression\StringAggExpression $expression The expression to convert to TSQL.
-     * @return void
      */
     protected function transformStringAggExpression(StringAggExpression $expression): void
     {
@@ -500,7 +498,6 @@ class Sqlserver extends Driver
      * SQL dialect.
      *
      * @param \Cake\Database\Expression\FunctionExpression $expression The function expression to convert to TSQL.
-     * @return void
      */
     protected function transformFunctionExpression(FunctionExpression $expression): void
     {

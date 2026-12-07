@@ -32,8 +32,6 @@ class HashTest extends TestCase
 {
     /**
      * Data provider
-     *
-     * @return array
      */
     public static function articleData(): array
     {
@@ -268,8 +266,6 @@ class HashTest extends TestCase
 
     /**
      * Data provider
-     *
-     * @return array
      */
     public static function articleDataSets(): array
     {
@@ -281,8 +277,6 @@ class HashTest extends TestCase
 
     /**
      * Data provider
-     *
-     * @return array
      */
     public static function userData(): array
     {
@@ -412,27 +406,27 @@ class HashTest extends TestCase
     public function testDimensions(): void
     {
         $result = Hash::dimensions([]);
-        $this->assertSame($result, 0);
+        $this->assertSame(0, $result);
 
         $data = ['one', '2', 'three'];
         $result = Hash::dimensions($data);
-        $this->assertSame($result, 1);
+        $this->assertSame(1, $result);
 
         $data = ['1' => '1.1', '2', '3'];
         $result = Hash::dimensions($data);
-        $this->assertSame($result, 1);
+        $this->assertSame(1, $result);
 
         $data = ['1' => ['1.1' => '1.1.1'], '2', '3' => ['3.1' => '3.1.1']];
         $result = Hash::dimensions($data);
-        $this->assertSame($result, 2);
+        $this->assertSame(2, $result);
 
         $data = ['1' => '1.1', '2', '3' => ['3.1' => '3.1.1']];
         $result = Hash::dimensions($data);
-        $this->assertSame($result, 1);
+        $this->assertSame(1, $result);
 
         $data = ['1' => ['1.1' => '1.1.1'], '2', '3' => ['3.1' => ['3.1.1' => '3.1.1.1']]];
         $result = Hash::dimensions($data);
-        $this->assertSame($result, 2);
+        $this->assertSame(2, $result);
     }
 
     /**
@@ -642,7 +636,7 @@ class HashTest extends TestCase
     public function testMerge(): void
     {
         $result = Hash::merge(['foo'], ['bar']);
-        $this->assertSame($result, ['foo', 'bar']);
+        $this->assertSame(['foo', 'bar'], $result);
 
         $a = ['foo', 'foo2'];
         $b = ['bar', 'bar2'];
@@ -715,7 +709,7 @@ class HashTest extends TestCase
         $this->assertSame($expected, $result);
 
         $result = Hash::merge(['foo'], ['user' => 'bob', 'no-bar'], 'bar');
-        $this->assertSame($result, ['foo', 'user' => 'bob', 'no-bar', 'bar']);
+        $this->assertSame(['foo', 'user' => 'bob', 'no-bar', 'bar'], $result);
 
         $a = ['users' => ['lisa' => ['id' => 5, 'pw' => 'secret']], 'cakephp'];
         $b = ['users' => ['lisa' => ['pw' => 'new-pass', 'age' => 23]], 'ice-cream'];

@@ -72,7 +72,6 @@ trait MessageTrait
      * Return an instance with the specified HTTP protocol version.
      *
      * @param string $version HTTP protocol version.
-     * @return static
      * @throws \InvalidArgumentException For unsupported protocol versions.
      */
     public function withProtocolVersion(string $version): static
@@ -99,7 +98,6 @@ trait MessageTrait
      * Checks if a header exists by the given case-insensitive name.
      *
      * @param string $name Case-insensitive header name.
-     * @return bool
      */
     public function hasHeader(string $name): bool
     {
@@ -139,7 +137,6 @@ trait MessageTrait
      *
      * @param string $name Case-insensitive header name.
      * @param array<string>|string $value Header value(s).
-     * @return static
      * @throws \InvalidArgumentException For invalid header names or values.
      * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingNativeTypeHint
      */
@@ -159,7 +156,6 @@ trait MessageTrait
      *
      * @param string $name Case-insensitive header name.
      * @param array<string>|string $value Header value(s).
-     * @return static
      * @throws \InvalidArgumentException For invalid header names or values.
      * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingNativeTypeHint
      */
@@ -184,7 +180,6 @@ trait MessageTrait
      * Return an instance without the specified header.
      *
      * @param string $name Case-insensitive header name.
-     * @return static
      */
     public function withoutHeader(string $name): static
     {
@@ -196,8 +191,6 @@ trait MessageTrait
 
     /**
      * Gets the body of the message.
-     *
-     * @return \Psr\Http\Message\StreamInterface
      */
     public function getBody(): StreamInterface
     {
@@ -208,7 +201,6 @@ trait MessageTrait
      * Return an instance with the specified message body.
      *
      * @param \Psr\Http\Message\StreamInterface $body The new body.
-     * @return static
      */
     public function withBody(StreamInterface $body): static
     {
@@ -220,7 +212,6 @@ trait MessageTrait
      *
      * @param non-empty-string $name The header name.
      * @param non-empty-list<string> $value The filtered header values.
-     * @return void
      */
     protected function replaceHeader(string $name, array $value): void
     {
@@ -233,7 +224,6 @@ trait MessageTrait
      * Remove a header from the current instance.
      *
      * @param string $name Case-insensitive header name.
-     * @return void
      */
     protected function removeHeader(string $name): void
     {
@@ -250,7 +240,6 @@ trait MessageTrait
      *
      * @param int $code HTTP status code.
      * @param string $reasonPhrase Optional reason phrase.
-     * @return void
      */
     protected function assertStatus(int $code, string $reasonPhrase): void
     {

@@ -1417,8 +1417,6 @@ class EntityWithConcretePropertiesTest extends TestCase
 
     /**
      * Provides empty values
-     *
-     * @return array
      */
     public function emptyNamesProvider(): array
     {
@@ -1559,17 +1557,17 @@ class EntityWithConcretePropertiesTest extends TestCase
             protected $foo;
         };
         $return = $entity->isOriginalField('foo');
-        $this->assertSame(true, $return);
+        $this->assertTrue($return);
 
         $entity = new class () extends Entity {
             protected $foo;
         };
         $entity->set('foo', null);
         $return = $entity->isOriginalField('foo');
-        $this->assertSame(false, $return);
+        $this->assertFalse($return);
 
         $return = $entity->isOriginalField('bar');
-        $this->assertSame(false, $return);
+        $this->assertFalse($return);
     }
 
     /**
@@ -1609,12 +1607,12 @@ class EntityWithConcretePropertiesTest extends TestCase
         $entity->set('foo', 'bar');
 
         $return = $entity->isOriginalField('foo');
-        $this->assertSame(false, $return);
+        $this->assertFalse($return);
 
         $entity->setDirty('foo', false);
 
         $return = $entity->isOriginalField('foo');
-        $this->assertSame(true, $return);
+        $this->assertTrue($return);
     }
 
     /**
@@ -1628,12 +1626,12 @@ class EntityWithConcretePropertiesTest extends TestCase
         $entity->set('foo', 'bar');
 
         $return = $entity->isOriginalField('foo');
-        $this->assertSame(false, $return);
+        $this->assertFalse($return);
 
         $entity->clean();
 
         $return = $entity->isOriginalField('foo');
-        $this->assertSame(true, $return);
+        $this->assertTrue($return);
     }
 
     /**

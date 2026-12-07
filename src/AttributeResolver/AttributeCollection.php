@@ -109,7 +109,6 @@ class AttributeCollection implements IteratorAggregate, Countable
      *
      * @param int $id Item ID
      * @param array<string, mixed> $item Item data
-     * @return void
      */
     protected function indexItem(int $id, array $item): void
     {
@@ -141,7 +140,6 @@ class AttributeCollection implements IteratorAggregate, Countable
      * Hydrate a single item by ID.
      *
      * @param int $id Item ID
-     * @return \Cake\AttributeResolver\ValueObject\AttributeInfo
      */
     protected function hydrate(int $id): AttributeInfo
     {
@@ -156,7 +154,6 @@ class AttributeCollection implements IteratorAggregate, Countable
      * Create a filtered clone with specific active IDs.
      *
      * @param array<int> $ids Active item IDs
-     * @return static
      */
     protected function withActiveIds(array $ids): static
     {
@@ -167,7 +164,6 @@ class AttributeCollection implements IteratorAggregate, Countable
      * Intersect matching IDs with currently active IDs.
      *
      * @param array<int> $matchingIds Matching item IDs from index
-     * @return static
      */
     protected function intersectWithActive(array $matchingIds): static
     {
@@ -198,8 +194,6 @@ class AttributeCollection implements IteratorAggregate, Countable
 
     /**
      * Get first item or null if empty.
-     *
-     * @return \Cake\AttributeResolver\ValueObject\AttributeInfo|null
      */
     public function first(): ?AttributeInfo
     {
@@ -235,7 +229,6 @@ class AttributeCollection implements IteratorAggregate, Countable
      * Filter with a callback. Triggers full hydration.
      *
      * @param \Closure $callback Closure to filter elements
-     * @return static
      */
     public function filter(Closure $callback): static
     {
@@ -253,7 +246,6 @@ class AttributeCollection implements IteratorAggregate, Countable
      * Filter by attribute name(s). Uses index for fast lookup.
      *
      * @param array<string>|string $names Attribute class name(s) to filter by
-     * @return static
      */
     public function withAttribute(string|array $names): static
     {
@@ -278,7 +270,6 @@ class AttributeCollection implements IteratorAggregate, Countable
      * - 'App\\Model\\Entity\\User' - exact match
      *
      * @param string $pattern Namespace pattern with optional wildcards (*)
-     * @return static
      */
     public function withNamespace(string $pattern): static
     {
@@ -293,7 +284,6 @@ class AttributeCollection implements IteratorAggregate, Countable
      * Filter by target type(s). Uses index for fast lookup.
      *
      * @param \Cake\AttributeResolver\Enum\AttributeTargetType|array<\Cake\AttributeResolver\Enum\AttributeTargetType> $types Target type(s) to filter by
-     * @return static
      */
     public function withTargetType(AttributeTargetType|array $types): static
     {
@@ -314,7 +304,6 @@ class AttributeCollection implements IteratorAggregate, Countable
      * Filter by class name(s). Uses index for fast lookup.
      *
      * @param array<string>|string $names Class name(s) to filter by
-     * @return static
      */
     public function withClassName(string|array $names): static
     {
@@ -334,7 +323,6 @@ class AttributeCollection implements IteratorAggregate, Countable
      * Filter by partial attribute name match (case-sensitive).
      *
      * @param string $search String to search for in attribute names
-     * @return static
      */
     public function withAttributeContains(string $search): static
     {
@@ -347,7 +335,6 @@ class AttributeCollection implements IteratorAggregate, Countable
      * Filter by partial class name match (case-sensitive).
      *
      * @param string $search String to search for in class names
-     * @return static
      */
     public function withClassNameContains(string $search): static
     {
@@ -360,7 +347,6 @@ class AttributeCollection implements IteratorAggregate, Countable
      * Filter by plugin name.
      *
      * @param string|null $pluginName Plugin name to filter by, or null for app-level attributes
-     * @return static
      */
     public function withPlugin(?string $pluginName): static
     {

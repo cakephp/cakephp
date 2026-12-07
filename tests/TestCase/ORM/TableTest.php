@@ -225,13 +225,13 @@ class TableTest extends TestCase
         $table = new Table(['table' => 'users']);
 
         $query = $table->query();
-        $this->assertEquals('users', $query->getRepository()->getTable());
+        $this->assertSame('users', $query->getRepository()->getTable());
 
         $query = $table->selectQuery();
-        $this->assertEquals('users', $query->getRepository()->getTable());
+        $this->assertSame('users', $query->getRepository()->getTable());
 
         $query = $table->subquery();
-        $this->assertEquals('users', $query->getRepository()->getTable());
+        $this->assertSame('users', $query->getRepository()->getTable());
 
         $sql = $query->select(['username'])->sql();
         $this->assertRegExpSql(
@@ -1207,7 +1207,7 @@ class TableTest extends TestCase
 
         $query->expects($this->once())
             ->method('execute')
-            ->will($this->throwException(new DatabaseException('Not good')));
+            ->willThrowException(new DatabaseException('Not good'));
 
         $table->updateAll(['username' => 'mark'], []);
     }
@@ -1285,7 +1285,7 @@ class TableTest extends TestCase
 
         $query->expects($this->once())
             ->method('execute')
-            ->will($this->throwException(new DatabaseException('Not good')));
+            ->willThrowException(new DatabaseException('Not good'));
 
         $table->deleteAll(['id' => greaterThan(4)]);
     }
@@ -1824,9 +1824,7 @@ class TableTest extends TestCase
             ->contain(['Authors' => ['Articles' => ['strategy' => 'select']]])
             ->first();
         $this->assertCount(2, $result->author->articles);
-        foreach ($result->author->articles as $article) {
-            $this->assertInstanceOf(Article::class, $article);
-        }
+        $this->assertContainsOnlyInstancesOf(Article::class, $result->author->articles);
     }
 
     /**
@@ -1920,9 +1918,7 @@ class TableTest extends TestCase
      */
     public function testAddBehavior(): void
     {
-        $mock = $this->getMockBuilder(BehaviorRegistry::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mock = $this->createMock(BehaviorRegistry::class);
         $mock->expects($this->once())
             ->method('load')
             ->with('Sluggable');
@@ -1971,9 +1967,7 @@ class TableTest extends TestCase
      */
     public function testRemoveBehavior(): void
     {
-        $mock = $this->getMockBuilder(BehaviorRegistry::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mock = $this->createMock(BehaviorRegistry::class);
         $mock->expects($this->once())
             ->method('unload')
             ->with('Sluggable');
@@ -2722,7 +2716,7 @@ class TableTest extends TestCase
         $connection->expects($this->once())->method('begin');
         $connection->expects($this->once())->method('rollback');
         $query->expects($this->once())->method('execute')
-            ->will($this->throwException(new PDOException()));
+            ->willThrowException(new PDOException());
 
         $data = new Entity([
             'username' => 'superuser',
@@ -2916,7 +2910,7 @@ class TableTest extends TestCase
         $table = $this->fetchTable('Users');
         $table->setConnection($connection);
 
-        $statement = $this->getMockBuilder(StatementInterface::class)->getMock();
+        $statement = $this->createMock(StatementInterface::class);
         $statement->expects($this->once())
             ->method('errorCode')
             ->willReturn('00000');
@@ -3403,12 +3397,12 @@ class TableTest extends TestCase
         ]);
 
         $section = $sections->get(1, contain: 'Members');
-        $this->assertSame(1, count($section->members));
+        $this->assertCount(1, $section->members);
 
         $this->assertFalse($sections->delete($section));
 
         $section = $sections->get(1, contain: 'Members');
-        $this->assertSame(1, count($section->members));
+        $this->assertCount(1, $section->members);
     }
 
     /**
@@ -3520,7 +3514,7 @@ class TableTest extends TestCase
     {
         $entity = new Entity(['id' => 1, 'name' => 'mark']);
 
-        $mock = $this->getMockBuilder(EventManager::class)->getMock();
+        $mock = $this->createMock(EventManager::class);
         $mock->method('dispatch')
             ->willReturnCallback(function (EventInterface $event) {
                 $event->stopPropagation();
@@ -3541,7 +3535,7 @@ class TableTest extends TestCase
     {
         $entity = new Entity(['id' => 1, 'name' => 'mark']);
 
-        $mock = $this->getMockBuilder(EventManager::class)->getMock();
+        $mock = $this->createMock(EventManager::class);
         $mock->method('dispatch')
             ->willReturnCallback(function (EventInterface $event) {
                 $event->stopPropagation();
@@ -6625,14 +6619,14 @@ class TableTest extends TestCase
         $this->assertEquals(['title' => 'albert'], $entity->getInvalid());
 
         $entity->title = 'alex';
-        $this->assertSame($entity->getOriginal('title'), 'mark');
+        $this->assertSame('mark', $entity->getOriginal('title'));
 
         $entity->clean();
 
         $this->assertEmpty($entity->getErrors());
         $this->assertFalse($entity->isDirty());
         $this->assertEquals([], $entity->getInvalid());
-        $this->assertSame($entity->getOriginal('title'), 'alex');
+        $this->assertSame('alex', $entity->getOriginal('title'));
     }
 
     /**

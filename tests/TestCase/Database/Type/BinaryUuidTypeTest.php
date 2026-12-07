@@ -66,7 +66,7 @@ class BinaryUuidTypeTest extends TestCase
         );
 
         $result = $matches[0];
-        $this->assertSame(count($result), 2);
+        $this->assertCount(2, $result);
 
         $fh = fopen(__FILE__, 'r');
         $result = $this->type->toPHP($fh, $this->driver);

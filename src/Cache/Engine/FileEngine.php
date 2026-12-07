@@ -327,7 +327,6 @@ class FileEngine extends CacheEngine
      * Used to clear a directory of matching files.
      *
      * @param string $path The path to search.
-     * @return void
      */
     protected function clearDirectory(string $path): void
     {
@@ -448,8 +447,6 @@ class FileEngine extends CacheEngine
 
     /**
      * Determine if cache directory is writable
-     *
-     * @return bool
      */
     protected function active(): bool
     {

@@ -154,7 +154,7 @@ class CacheTest extends TestCase
         Cache::drop('tests');
         unlink($filename);
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(InvalidArgumentException::class, $e);
         $this->assertStringEndsWith('cannot fallback to itself.', $e->getMessage());
         $this->assertInstanceOf('RunTimeException', $e->getPrevious());
     }
@@ -371,8 +371,6 @@ class CacheTest extends TestCase
 
     /**
      * Data provider for valid config data sets.
-     *
-     * @return array
      */
     public static function configProvider(): array
     {
@@ -658,10 +656,10 @@ class CacheTest extends TestCase
         $this->assertNull(Cache::read('App.nullTest', 'tests'));
 
         Cache::write('App.zeroTest', 0, 'tests');
-        $this->assertSame(Cache::read('App.zeroTest', 'tests'), 0);
+        $this->assertSame(0, Cache::read('App.zeroTest', 'tests'));
 
         Cache::write('App.zeroTest2', '0', 'tests');
-        $this->assertSame(Cache::read('App.zeroTest2', 'tests'), '0');
+        $this->assertSame('0', Cache::read('App.zeroTest2', 'tests'));
     }
 
     /**
@@ -697,8 +695,8 @@ class CacheTest extends TestCase
         $this->assertFalse($read['App.falseTest']);
         $this->assertTrue($read['App.trueTest']);
         $this->assertNull($read['App.nullTest']);
-        $this->assertSame($read['App.zeroTest'], 0);
-        $this->assertSame($read['App.zeroTest2'], '0');
+        $this->assertSame(0, $read['App.zeroTest']);
+        $this->assertSame('0', $read['App.zeroTest2']);
     }
 
     /**
@@ -724,7 +722,7 @@ class CacheTest extends TestCase
         $this->assertNull($read['App.nullTest']);
         $this->assertNull($read['App.zeroTest']);
         $this->assertNull($read['App.zeroTest2']);
-        $this->assertSame($read['App.keepTest'], 'keepMe');
+        $this->assertSame('keepMe', $read['App.keepTest']);
     }
 
     /**
@@ -778,7 +776,7 @@ class CacheTest extends TestCase
         ]);
 
         $this->assertTrue(Cache::write('key_1', 'hello', 'test_cache_disable_1'));
-        $this->assertSame(Cache::read('key_1', 'test_cache_disable_1'), 'hello');
+        $this->assertSame('hello', Cache::read('key_1', 'test_cache_disable_1'));
 
         Cache::disable();
 
@@ -803,7 +801,7 @@ class CacheTest extends TestCase
         Cache::enable();
 
         $this->assertTrue(Cache::write('key_5', 'hello', 'test_cache_disable_2'));
-        $this->assertSame(Cache::read('key_5', 'test_cache_disable_2'), 'hello');
+        $this->assertSame('hello', Cache::read('key_5', 'test_cache_disable_2'));
 
         Cache::disable();
         $this->assertTrue(Cache::write('key_6', 'hello', 'test_cache_disable_2'));
@@ -830,8 +828,8 @@ class CacheTest extends TestCase
         Cache::write('key_1', 'hello', 'configTest');
         Cache::write('key_2', 'hello again', 'anotherConfigTest');
 
-        $this->assertSame(Cache::read('key_1', 'configTest'), 'hello');
-        $this->assertSame(Cache::read('key_2', 'anotherConfigTest'), 'hello again');
+        $this->assertSame('hello', Cache::read('key_1', 'configTest'));
+        $this->assertSame('hello again', Cache::read('key_2', 'anotherConfigTest'));
 
         $result = Cache::clearAll();
         $this->assertTrue($result['configTest']);

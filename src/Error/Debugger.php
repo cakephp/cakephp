@@ -106,7 +106,6 @@ class Debugger
      * Returns a reference to the Debugger singleton object instance.
      *
      * @param class-string<\Cake\Error\Debugger>|null $class Class name.
-     * @return static
      */
     public static function getInstance(?string $class = null): static
     {
@@ -154,7 +153,6 @@ class Debugger
      *
      * @param string $name The name of the editor.
      * @param \Closure|string $template The string template or closure
-     * @return void
      */
     public static function addEditor(string $name, Closure|string $template): void
     {
@@ -166,7 +164,6 @@ class Debugger
      * Choose the editor link style you want to use.
      *
      * @param string $name The editor name.
-     * @return void
      */
     public static function setEditor(string $name): void
     {
@@ -218,7 +215,6 @@ class Debugger
      *
      * @param mixed $var The variable to dump.
      * @param int $maxDepth The depth to output to. Defaults to 3.
-     * @return void
      * @see \Cake\Error\Debugger::exportVar()
      * @link https://book.cakephp.org/5/en/development/debugging.html#outputting-values
      */
@@ -234,7 +230,6 @@ class Debugger
      * @param mixed $var Variable or content to log.
      * @param string|int $level Type of log to use. Defaults to 'debug'.
      * @param int $maxDepth The depth to output to. Defaults to 3.
-     * @return void
      */
     public static function log(mixed $var, string|int $level = 'debug', int $maxDepth = 3): void
     {
@@ -485,7 +480,6 @@ class Debugger
      * implement the function as it is the case of the HipHop interpreter
      *
      * @param string $str The string to convert.
-     * @return string
      */
     protected static function highlight(string $str): string
     {
@@ -509,7 +503,6 @@ class Debugger
     /**
      * Get the configured export formatter or infer one based on the environment.
      *
-     * @return \Cake\Error\Debug\FormatterInterface
      * @unstable This method is not stable and may change in the future.
      * @since 4.1.0
      */
@@ -668,7 +661,6 @@ class Debugger
      *
      * @param object $var Object to convert.
      * @param \Cake\Error\Debug\DebugContext $context The dump context.
-     * @return \Cake\Error\Debug\NodeInterface
      * @see \Cake\Error\Debugger::exportVar()
      */
     protected static function exportObject(object $var, DebugContext $context): NodeInterface
@@ -766,7 +758,6 @@ class Debugger
      *    data encoded as HTML. If false, plain text formatting will be used.
      *    If null, the format will be chosen based on the configured exportFormatter, or
      *    environment conditions.
-     * @return void
      */
     public static function printVar(mixed $var, array $location = [], ?bool $showHtml = null): void
     {
@@ -812,8 +803,6 @@ class Debugger
 
     /**
      * Verifies that the application's salt and cipher seed value has been changed from the default value.
-     *
-     * @return void
      */
     public static function checkSecurityKeys(): void
     {

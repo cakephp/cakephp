@@ -116,7 +116,6 @@ class LoggedQuery implements JsonSerializable, Stringable
      * Pass `null` to clear a previously-registered redactor.
      *
      * @param \Closure|null $redactor `fn(string, array): array{0: string, 1: array}`
-     * @return void
      */
     public static function setRedactor(?Closure $redactor): void
     {
@@ -156,8 +155,6 @@ class LoggedQuery implements JsonSerializable, Stringable
     /**
      * Helper function used to replace query placeholders by the real
      * params used to execute the query
-     *
-     * @return string
      */
     protected function interpolate(): string
     {
@@ -232,8 +229,6 @@ class LoggedQuery implements JsonSerializable, Stringable
 
     /**
      * Get the connection name from the driver config.
-     *
-     * @return string
      */
     public function getConnectionName(): string
     {
@@ -248,7 +243,6 @@ class LoggedQuery implements JsonSerializable, Stringable
      * Set logging context for this query.
      *
      * @param array<string, mixed> $context Context data.
-     * @return void
      */
     public function setContext(array $context): void
     {
@@ -288,8 +282,6 @@ class LoggedQuery implements JsonSerializable, Stringable
 
     /**
      * Returns the string representation of this logged query
-     *
-     * @return string
      */
     public function __toString(): string
     {

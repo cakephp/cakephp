@@ -106,7 +106,7 @@ class CommandCollection implements IteratorAggregate, Countable
      * Remove a command from the collection if it exists.
      *
      * @param string $name The named shell.
-     * : static
+     * @return $this
      */
     public function remove(string $name): static
     {
@@ -136,7 +136,6 @@ class CommandCollection implements IteratorAggregate, Countable
      * Check whether the named shell exists in the collection.
      *
      * @param string $name The named shell.
-     * @return bool
      */
     public function has(string $name): bool
     {
@@ -173,8 +172,6 @@ class CommandCollection implements IteratorAggregate, Countable
      * Implementation of Countable.
      *
      * Get the number of commands in the collection.
-     *
-     * @return int
      */
     public function count(): int
     {

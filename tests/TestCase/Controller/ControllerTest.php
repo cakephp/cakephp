@@ -487,8 +487,6 @@ class ControllerTest extends TestCase
 
     /**
      * Generates status codes for redirect test.
-     *
-     * @return array
      */
     public static function statusCodeProvider(): array
     {
@@ -513,7 +511,7 @@ class ControllerTest extends TestCase
 
         $response = $Controller->redirect('http://cakephp.org', (int)$code);
         $this->assertSame($response, $Controller->getResponse());
-        $this->assertEquals($code, $response->getStatusCode());
+        $this->assertSame($code, $response->getStatusCode());
         $this->assertSame('http://cakephp.org', $response->getHeaderLine('Location'));
         $this->assertFalse($Controller->isAutoRenderEnabled());
     }
@@ -690,8 +688,8 @@ class ControllerTest extends TestCase
         $this->assertInstanceOf(PaginatedInterface::class, $results);
         $this->assertCount(3, $results);
 
-        $this->assertSame($results->currentPage(), 1);
-        $this->assertSame($results->pageCount(), 1);
+        $this->assertSame(1, $results->currentPage());
+        $this->assertSame(1, $results->pageCount());
         $this->assertFalse($results->hasPrevPage());
         $this->assertFalse($results->hasPrevPage());
         $this->assertNull($results->pagingParam('scope'));
@@ -703,11 +701,11 @@ class ControllerTest extends TestCase
         $this->assertInstanceOf(PaginatedInterface::class, $results);
         $this->assertCount(1, $results);
 
-        $this->assertSame($results->currentPage(), 2);
-        $this->assertSame($results->pageCount(), 2);
+        $this->assertSame(2, $results->currentPage());
+        $this->assertSame(2, $results->pageCount());
         $this->assertTrue($results->hasPrevPage());
         $this->assertFalse($results->hasNextPage());
-        $this->assertSame($results->pagingParam('scope'), 'posts');
+        $this->assertSame('posts', $results->pagingParam('scope'));
 
         $results = $Controller->paginate(
             $this->getTableLocator()->get('Posts'),
@@ -758,7 +756,7 @@ class ControllerTest extends TestCase
         try {
             $Controller->getAction();
         } catch (MissingActionException $e) {
-            $this->assertEquals(
+            $this->assertSame(
                 'Action `TestController::missing()` could not be found, or is not accessible.',
                 $e->getMessage(),
             );

@@ -57,7 +57,6 @@ class CallbackStream implements StreamInterface, Stringable
      * Attach a new callback to the instance.
      *
      * @param callable(): mixed $callback The callback generating the stream contents.
-     * @return void
      */
     public function attach(callable $callback): void
     {

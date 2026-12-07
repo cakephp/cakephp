@@ -35,8 +35,6 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
      * Data provider for HTTP method tests.
      *
      * HEAD and GET do not populate $_POST or request->data.
-     *
-     * @return array
      */
     public static function safeHttpMethodProvider(): array
     {
@@ -48,8 +46,6 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
 
     /**
      * Data provider for HTTP methods that can contain request bodies.
-     *
-     * @return array
      */
     public static function httpMethodProvider(): array
     {
@@ -95,7 +91,7 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
         $this->assertMatchesRegularExpression('/^[A-Z0-9+\/]+=*$/i', $token, 'Should look like base64 data.');
         $requestAttr = $updatedRequest->getAttribute('csrfToken');
         $this->assertNotEquals($token, $requestAttr);
-        $this->assertEquals(strlen($token) * 2, strlen($requestAttr));
+        $this->assertSame(strlen($token) * 2, strlen($requestAttr));
         $this->assertMatchesRegularExpression('/^[A-Z0-9\/+]+=*$/i', $requestAttr);
     }
 

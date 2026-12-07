@@ -11,8 +11,6 @@ interface AttributeInterface
 {
     /**
      * Resolve the value this attribute represents.
-     *
-     * @return mixed
      */
     public function resolve(): mixed;
 }

@@ -662,7 +662,6 @@ class RedisEngine extends CacheEngine
      * as it creates problems incrementing/decrementing initially set integer value.
      *
      * @param mixed $value Value to serialize.
-     * @return string
      * @link https://github.com/phpredis/phpredis/issues/81
      */
     protected function serialize(mixed $value): string
@@ -678,7 +677,6 @@ class RedisEngine extends CacheEngine
      * Unserialize string value fetched from Redis.
      *
      * @param string $value Value to unserialize.
-     * @return mixed
      */
     protected function unserialize(string $value): mixed
     {
@@ -696,8 +694,6 @@ class RedisEngine extends CacheEngine
 
     /**
      * Create new Redis instance.
-     *
-     * @return \Redis
      */
     protected function createRedisInstance(): Redis
     {
@@ -749,7 +745,6 @@ class RedisEngine extends CacheEngine
      * Flushes DB
      *
      * @param bool $async Whether to use asynchronous mode
-     * @return void
      */
     private function flushDB(bool $async): void
     {

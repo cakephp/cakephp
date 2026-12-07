@@ -1342,11 +1342,11 @@ class RulesCheckerIntegrationTest extends TestCase
         $rules->add($rules->validCount('tags', 3));
 
         $this->assertFalse($table->save($entity));
-        $this->assertEquals($entity->getErrors(), [
+        $this->assertEquals([
             'tags' => [
                 'validCount' => 'The count does not match >3',
             ],
-        ]);
+        ], $entity->getErrors());
 
         // Testing that undesired types fail
         $entity->tags = null;
@@ -1668,7 +1668,6 @@ class RulesCheckerIntegrationTest extends TestCase
      */
     public function testIsLinkedToMessageWithI18n(): void
     {
-        /** @var \Cake\I18n\Translator $translator */
         $translator = I18n::getTranslator('cake');
 
         $messageId = 'Cannot modify row: a constraint for the `{0}` association fails.';
@@ -1711,7 +1710,6 @@ class RulesCheckerIntegrationTest extends TestCase
      */
     public function testIsNotLinkedToMessageWithI18n(): void
     {
-        /** @var \Cake\I18n\Translator $translator */
         $translator = I18n::getTranslator('cake');
 
         $messageId = 'Cannot modify row: a constraint for the `{0}` association fails.';
@@ -1749,7 +1747,6 @@ class RulesCheckerIntegrationTest extends TestCase
      */
     public function testIsLinkedToMessageWithoutI18n(): void
     {
-        /** @var \Cake\I18n\Translator $translator */
         $translator = I18n::getTranslator('cake');
 
         $messageId = 'Cannot modify row: a constraint for the `{0}` association fails.';
@@ -1800,7 +1797,6 @@ class RulesCheckerIntegrationTest extends TestCase
      */
     public function testIsNotLinkedToMessageWithoutI18n(): void
     {
-        /** @var \Cake\I18n\Translator $translator */
         $translator = I18n::getTranslator('cake');
 
         $messageId = 'Cannot modify row: a constraint for the `{0}` association fails.';

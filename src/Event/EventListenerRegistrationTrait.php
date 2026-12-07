@@ -35,7 +35,6 @@ trait EventListenerRegistrationTrait
      * @param list<class-string<\Cake\Event\EventListenerInterface>> $listeners FQCNs to register.
      * @param \Cake\Event\EventManagerInterface $eventManager Manager the listeners are attached to.
      * @param \Cake\Container\ContainerInterface $container Container used to resolve each listener.
-     * @return void
      * @throws \InvalidArgumentException When an entry is not a class string implementing
      *    `EventListenerInterface`.
      */

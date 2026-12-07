@@ -96,7 +96,6 @@ class Container implements ContainerInterface
      * ```
      *
      * @param array<int|string, array<class-string>|class-string> $definitions
-     * @return \Cake\Container\ContainerInterface
      */
     public function addDefinitions(array $definitions): ContainerInterface
     {
@@ -161,7 +160,7 @@ class Container implements ContainerInterface
      * @throws \Psr\Container\ContainerExceptionInterface
      * @throws \Psr\Container\NotFoundExceptionInterface
      */
-    public function get(string $id)
+    public function get(string $id): mixed
     {
         return $this->resolve($id);
     }

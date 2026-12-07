@@ -293,8 +293,6 @@ class Route
 
     /**
      * Check if a Route has been compiled into a regular expression.
-     *
-     * @return bool
      */
     public function compiled(): bool
     {
@@ -324,8 +322,6 @@ class Route
      *
      * Uses the template, defaults and options properties to compile a
      * regular expression that can be used to parse request strings.
-     *
-     * @return void
      */
     protected function writeRoute(): void
     {
@@ -391,8 +387,6 @@ class Route
 
     /**
      * Get the standardized plugin.controller:action name for a route.
-     *
-     * @return string
      */
     public function getName(): string
     {
@@ -783,7 +777,6 @@ class Route
      * Check whether the URL's HTTP method matches.
      *
      * @param array $url The array for the URL being generated.
-     * @return bool
      */
     protected function matchMethod(array $url): bool
     {
@@ -884,8 +877,6 @@ class Route
 
     /**
      * Get the static path portion for this route.
-     *
-     * @return string
      */
     public function staticPath(): string
     {

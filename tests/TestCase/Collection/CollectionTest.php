@@ -60,8 +60,6 @@ class CollectionTest extends TestCase
 
     /**
      * Provider for average tests
-     *
-     * @return array
      */
     public static function avgProvider(): array
     {
@@ -101,8 +99,6 @@ class CollectionTest extends TestCase
 
     /**
      * Provider for average tests with use of a matcher
-     *
-     * @return array
      */
     public static function avgWithMatcherProvider(): array
     {
@@ -126,8 +122,6 @@ class CollectionTest extends TestCase
 
     /**
      * Provider for some median tests
-     *
-     * @return array
      */
     public static function medianProvider(): array
     {
@@ -173,8 +167,6 @@ class CollectionTest extends TestCase
 
     /**
      * Provider for median tests with use of a matcher
-     *
-     * @return array
      */
     public static function medianWithMatcherProvider(): array
     {
@@ -450,8 +442,6 @@ class CollectionTest extends TestCase
 
     /**
      * Provider for some simple tests
-     *
-     * @return array
      */
     public static function simpleProvider(): array
     {
@@ -505,8 +495,6 @@ class CollectionTest extends TestCase
 
     /**
      * Provider for some extract tests
-     *
-     * @return array
      */
     public static function extractProvider(): array
     {
@@ -532,8 +520,6 @@ class CollectionTest extends TestCase
 
     /**
      * Provider for some sort tests
-     *
-     * @return array
      */
     public static function sortProvider(): array
     {
@@ -649,8 +635,6 @@ class CollectionTest extends TestCase
 
     /**
      * Provider for some groupBy tests
-     *
-     * @return array
      */
     public static function groupByProvider(): array
     {
@@ -825,8 +809,6 @@ class CollectionTest extends TestCase
 
     /**
      * Provider for some indexBy tests
-     *
-     * @return array
      */
     public static function indexByProvider(): array
     {
@@ -1108,7 +1090,7 @@ class CollectionTest extends TestCase
     {
         $list = new Collection($list)->buffered();
         $collection = new Collection($list);
-        $this->assertSame(8, $collection->append($list)->count());
+        $this->assertCount(8, $collection->append($list));
     }
 
     /**
@@ -1795,8 +1777,6 @@ class CollectionTest extends TestCase
 
     /**
      * Provider for testing each of the directions for listNested
-     *
-     * @return array
      */
     public static function nestedListProvider(): array
     {
@@ -1884,8 +1864,6 @@ class CollectionTest extends TestCase
 
     /**
      * Provider for sumOf tests
-     *
-     * @return array
      */
     public static function sumOfProvider(): array
     {
@@ -2474,8 +2452,6 @@ class CollectionTest extends TestCase
 
     /**
      * Provider for some chunk tests
-     *
-     * @return array
      */
     public static function chunkProvider(): array
     {

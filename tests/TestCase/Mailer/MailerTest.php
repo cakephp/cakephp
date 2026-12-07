@@ -413,7 +413,7 @@ class MailerTest extends TestCase
 
         $result = $this->mailer->deliver("Here is my body, with multi lines.\nThis is the second line.\r\n\r\nAnd the last.");
         $expected = ['headers', 'message'];
-        $this->assertEquals($expected, array_keys($result));
+        $this->assertSame($expected, array_keys($result));
         $expected = "Here is my body, with multi lines.\r\nThis is the second line.\r\n\r\nAnd the last.\r\n\r\n";
 
         $this->assertSame($expected, $result['message']);
@@ -694,7 +694,7 @@ class MailerTest extends TestCase
 
         // Extract the encoded filename and decode it.
         preg_match("/utf-8''(.*?)\s/", $result['message'], $matches);
-        $this->assertEquals(urldecode($matches[1]), $name);
+        $this->assertSame(urldecode($matches[1]), $name);
     }
 
     /**
@@ -1292,7 +1292,7 @@ class MailerTest extends TestCase
 
         $result = $this->mailer->deliver("Here is my body, with multi lines.\nThis is the second line.\r\n\r\nAnd the last.");
         $expected = ['headers', 'message'];
-        $this->assertEquals($expected, array_keys($result));
+        $this->assertSame($expected, array_keys($result));
         $expected = "Here is my body, with multi lines.\r\nThis is the second line.\r\n\r\nAnd the last.\r\n\r\n";
 
         $this->assertSame($expected, $result['message']);
@@ -1311,8 +1311,9 @@ class MailerTest extends TestCase
     {
         $lines = explode("\r\n", $message);
         foreach ($lines as $line) {
-            $this->assertTrue(
-                strlen($line) <= Message::LINE_LENGTH_MUST,
+            $this->assertLessThanOrEqual(
+                Message::LINE_LENGTH_MUST,
+                strlen($line),
                 'Line length exceeds the max. limit of Message::LINE_LENGTH_MUST',
             );
         }

@@ -128,7 +128,6 @@ class DateTimeType extends BaseType implements BatchCastingInterface
      *
      * @param mixed $value The value to convert.
      * @param \Cake\Database\Driver $driver The driver instance to convert with.
-     * @return string|null
      */
     public function toDatabase(mixed $value, Driver $driver): ?string
     {
@@ -204,7 +203,6 @@ class DateTimeType extends BaseType implements BatchCastingInterface
      *
      * @param mixed $value Value to be converted to PHP equivalent
      * @param \Cake\Database\Driver $driver Object from which database preferences and configuration will be extracted
-     * @return \Cake\I18n\DateTime|\DateTimeImmutable|null
      */
     public function toPHP(mixed $value, Driver $driver): DateTime|DateTimeImmutable|null
     {
@@ -293,7 +291,6 @@ class DateTimeType extends BaseType implements BatchCastingInterface
      * Convert request data into a datetime object.
      *
      * @param mixed $value Request data
-     * @return \DateTimeInterface|null
      */
     public function marshal(mixed $value): ?DateTimeInterface
     {
@@ -427,7 +424,6 @@ class DateTimeType extends BaseType implements BatchCastingInterface
      * aware parser with the format set by `setLocaleFormat()`.
      *
      * @param string $value The value to parse and convert to an object.
-     * @return \Cake\I18n\DateTime|null
      */
     protected function parseLocaleValue(string $value): ?DateTime
     {
@@ -442,7 +438,6 @@ class DateTimeType extends BaseType implements BatchCastingInterface
      * formats in `_marshalFormats`.
      *
      * @param string $value The value to parse and convert to an object.
-     * @return \Cake\I18n\DateTime|\DateTimeImmutable|null
      */
     protected function parseValue(string $value): DateTime|DateTimeImmutable|null
     {

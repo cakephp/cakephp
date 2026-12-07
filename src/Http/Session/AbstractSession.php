@@ -50,7 +50,6 @@ abstract class AbstractSession implements SessionHandlerInterface
      * Validate a session ID.
      *
      * @param string $id The session ID to validate.
-     * @return bool
      */
     public function validateId(string $id): bool
     {
@@ -59,8 +58,6 @@ abstract class AbstractSession implements SessionHandlerInterface
 
     /**
      * Create a new session ID.
-     *
-     * @return string
      */
     public function create_sid(): string // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     {
@@ -88,7 +85,6 @@ abstract class AbstractSession implements SessionHandlerInterface
      * Destroy a session.
      *
      * @param string $id ID that uniquely identifies session in cache.
-     * @return bool
      */
     abstract public function destroy(string $id): bool;
 

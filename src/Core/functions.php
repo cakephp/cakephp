@@ -41,7 +41,6 @@ if (!function_exists('Cake\Core\pathCombine')) {
      *  - If true, ensures a trailing forward-slash is added if one doesn't exist
      *  - If false, ensures any trailing slash is removed
      *  - if null, ignores trailing slashes
-     * @return string
      */
     function pathCombine(array $parts, ?bool $trailing = null): string
     {
@@ -308,7 +307,6 @@ if (!function_exists('Cake\Core\triggerWarning')) {
      *
      * @param string $message The warning message.
      * @param int $level The error level to trigger. Defaults to `E_USER_WARNING`.
-     * @return void
      */
     function triggerWarning(string $message, int $level = E_USER_WARNING): void
     {
@@ -324,7 +322,6 @@ if (!function_exists('Cake\Core\deprecationWarning')) {
      * @param string $message The message to output as a deprecation warning.
      * @param int $stackFrame The stack frame to include in the error. Defaults to 1
      *   as that should point to application/plugin code.
-     * @return void
      */
     function deprecationWarning(string $version, string $message, int $stackFrame = 1): void
     {

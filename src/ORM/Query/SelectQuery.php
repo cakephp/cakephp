@@ -292,8 +292,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
 
     /**
      * Returns the current configured query `_eagerLoaded` value
-     *
-     * @return bool
      */
     public function isEagerLoaded(): bool
     {
@@ -438,8 +436,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
 
     /**
      * Returns the list of previously registered map reduce routines.
-     *
-     * @return array
      */
     public function getMapReducers(): array
     {
@@ -626,7 +622,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
      *
      * @see \Cake\Datasource\QueryInterface::applyOptions() to read about the options that will
      * be processed by this class and not returned by this function
-     * @return array
      * @see \Cake\ORM\Query\SelectQuery::applyOptions()
      */
     public function getOptions(): array
@@ -893,8 +888,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
 
     /**
      * Returns the currently configured instance.
-     *
-     * @return \Cake\ORM\EagerLoader
      */
     public function getEagerLoader(): EagerLoader
     {
@@ -1041,9 +1034,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
         return $this;
     }
 
-    /**
-     * @return array
-     */
     public function getContain(): array
     {
         return $this->getEagerLoader()->getContain();
@@ -1070,7 +1060,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
      * @param \Cake\Database\TypeMap $typeMap The typemap to check for columns in.
      *   This typemap is indirectly mutated via {@link \Cake\ORM\Query\SelectQuery::addDefaultTypes()}
      * @param array<string, array> $associations The nested tree of associations to walk.
-     * @return void
      */
     protected function addAssociationsToTypeMap(Table $table, TypeMap $typeMap, array $associations): void
     {
@@ -1354,8 +1343,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
      * - containments
      *
      * This method creates query clones that are useful when working with subqueries.
-     *
-     * @return static
      */
     public function cleanCopy(): static
     {
@@ -1405,8 +1392,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
      * Returns the COUNT(*) for the query. If the query has not been
      * modified, and the count has already been performed the cached
      * value is returned
-     *
-     * @return int
      */
     public function count(): int
     {
@@ -1415,8 +1400,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
 
     /**
      * Performs and returns the COUNT(*) for the query.
-     *
-     * @return int
      */
     protected function performCount(): int
     {
@@ -1523,8 +1506,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
 
     /**
      * Returns the current hydration mode.
-     *
-     * @return bool
      */
     public function isHydrationEnabled(): bool
     {
@@ -1560,8 +1541,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
 
     /**
      * Check if DTO projection is enabled.
-     *
-     * @return bool
      */
     public function isDtoProjectionEnabled(): bool
     {
@@ -1572,8 +1551,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
      * Trigger the beforeFind event on the query's repository object.
      *
      * Will not trigger more than once, and only for select queries.
-     *
-     * @return void
      */
     public function triggerBeforeFind(): void
     {
@@ -1603,8 +1580,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
 
     /**
      * Executes this query and returns an iterable containing the results.
-     *
-     * @return iterable
      */
     protected function ormExecute(): iterable
     {
@@ -1643,7 +1618,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
      * It also sets the default types for the columns in the select clause
      *
      * @see \Cake\Database\Query::execute()
-     * @return void
      */
     protected function transformQuery(): void
     {
@@ -1664,8 +1638,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
     /**
      * Inspects if there are any set fields for selecting, otherwise adds all
      * the fields for the default table.
-     *
-     * @return void
      */
     protected function addDefaultFields(): void
     {
@@ -1688,8 +1660,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
 
     /**
      * Sets the default types for converting the fields in the select clause
-     *
-     * @return void
      */
     protected function addDefaultSelectTypes(): void
     {
@@ -1743,8 +1713,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
     /**
      * Marks a query as dirty, removing any preprocessed information
      * from in memory caching such as previous results
-     *
-     * @return void
      */
     protected function dirty(): void
     {

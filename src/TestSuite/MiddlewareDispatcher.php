@@ -43,7 +43,6 @@ class MiddlewareDispatcher
      * Create a PSR7 request from the request spec.
      *
      * @param array<string, mixed> $spec The request spec.
-     * @return \Cake\Http\ServerRequest
      */
     protected function createRequest(array $spec): ServerRequest
     {

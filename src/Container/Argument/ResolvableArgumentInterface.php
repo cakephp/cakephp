@@ -5,8 +5,5 @@ namespace Cake\Container\Argument;
 
 interface ResolvableArgumentInterface extends ArgumentInterface
 {
-    /**
-     * @return string
-     */
     public function getValue(): string;
 }

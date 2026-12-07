@@ -92,7 +92,6 @@ class QueryCompiler
      *
      * @param \Cake\Database\Query $query The query that is being compiled
      * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholders
-     * @return string
      */
     public function compile(Query $query, ValueBinder $binder): string
     {
@@ -126,7 +125,6 @@ class QueryCompiler
      * @param string $sql initial sql string to append to
      * @param \Cake\Database\Query $query The query that is being compiled
      * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholder
-     * @return \Closure
      */
     protected function sqlCompiler(string &$sql, Query $query, ValueBinder $binder): Closure
     {
@@ -160,7 +158,6 @@ class QueryCompiler
      * @param array<\Cake\Database\Expression\CommonTableExpression> $parts List of CTEs to be transformed to string
      * @param \Cake\Database\Query $query The query that is being compiled
      * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholder
-     * @return string
      */
     protected function buildWithPart(array $parts, Query $query, ValueBinder $binder): string
     {
@@ -185,7 +182,6 @@ class QueryCompiler
      * @param array $parts list of fields to be transformed to string
      * @param \Cake\Database\Query $query The query that is being compiled
      * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholder
-     * @return string
      */
     protected function buildSelectPart(array $parts, Query $query, ValueBinder $binder): string
     {
@@ -235,7 +231,6 @@ class QueryCompiler
      * @param array $parts list of tables to be transformed to string
      * @param \Cake\Database\Query $query The query that is being compiled
      * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholder
-     * @return string
      */
     protected function buildFromPart(array $parts, Query $query, ValueBinder $binder): string
     {
@@ -261,7 +256,6 @@ class QueryCompiler
      * @param array $parts list of joins to be transformed to string
      * @param \Cake\Database\Query $query The query that is being compiled
      * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholder
-     * @return string
      */
     protected function buildJoinPart(array $parts, Query $query, ValueBinder $binder): string
     {
@@ -300,7 +294,6 @@ class QueryCompiler
      * @param array $parts List of windows to be transformed to string
      * @param \Cake\Database\Query $query The query that is being compiled
      * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholder
-     * @return string
      */
     protected function buildWindowPart(array $parts, Query $query, ValueBinder $binder): string
     {
@@ -322,7 +315,6 @@ class QueryCompiler
      * @param array $parts List of keys and values to set.
      * @param \Cake\Database\Query $query The query that is being compiled
      * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholder
-     * @return string
      */
     protected function buildSetPart(array $parts, Query $query, ValueBinder $binder): string
     {
@@ -349,7 +341,6 @@ class QueryCompiler
      * @param array $parts
      * @param \Cake\Database\Query $query
      * @param \Cake\Database\ValueBinder $binder
-     * @return string
      */
     protected function buildSetOperationPart(
         string $operation,
@@ -390,7 +381,6 @@ class QueryCompiler
      * @param array $parts list of queries to be operated with INTERSECT
      * @param \Cake\Database\Query $query The query that is being compiled
      * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholder
-     * @return string
      */
     protected function buildIntersectPart(array $parts, Query $query, ValueBinder $binder): string
     {
@@ -405,7 +395,6 @@ class QueryCompiler
      * @param array $parts list of queries to be operated with EXCEPT
      * @param \Cake\Database\Query $query The query that is being compiled
      * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholder
-     * @return string
      */
     protected function buildExceptPart(array $parts, Query $query, ValueBinder $binder): string
     {
@@ -420,7 +409,6 @@ class QueryCompiler
      * @param array $parts list of queries to be operated with UNION
      * @param \Cake\Database\Query $query The query that is being compiled
      * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholder
-     * @return string
      */
     protected function buildUnionPart(array $parts, Query $query, ValueBinder $binder): string
     {
@@ -522,7 +510,6 @@ class QueryCompiler
      * @param array $expressions list of strings and ExpressionInterface objects
      * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholder
      * @param bool $wrap Whether to wrap each expression object with parenthesis
-     * @return array
      */
     protected function stringifyExpressions(array $expressions, ValueBinder $binder, bool $wrap = true): array
     {

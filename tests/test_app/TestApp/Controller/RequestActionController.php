@@ -16,6 +16,7 @@ declare(strict_types=1);
 namespace TestApp\Controller;
 
 use Cake\Http\Exception\NotFoundException;
+use Cake\Http\Response;
 use Cake\Utility\Hash;
 use Psr\Http\Message\UploadedFileInterface;
 
@@ -28,17 +29,13 @@ class RequestActionController extends AppController
 {
     /**
      * The default model to use.
-     *
-     * @var string|null
      */
     protected ?string $modelClass = 'Posts';
 
     /**
      * test_request_action method
-     *
-     * @return \Cake\Http\Response
      */
-    public function test_request_action()
+    public function test_request_action(): Response
     {
         return $this->response->withStringBody('This is a test');
     }
@@ -48,69 +45,56 @@ class RequestActionController extends AppController
      *
      * @param mixed $id
      * @param mixed $other
-     * @return \Cake\Http\Response
      */
-    public function another_ra_test($id, $other)
+    public function another_ra_test($id, $other): Response
     {
         return $this->response->withStringBody($id + $other);
     }
 
     /**
      * normal_request_action method
-     *
-     * @return \Cake\Http\Response
      */
-    public function normal_request_action()
+    public function normal_request_action(): Response
     {
         return $this->response->withStringBody('Hello World');
     }
 
     /**
      * returns $this->here as body
-     *
-     * @return \Cake\Http\Response
      */
-    public function return_here()
+    public function return_here(): Response
     {
         return $this->response->withStringBody($this->here);
     }
 
     /**
      * post pass, testing post passing
-     *
-     * @return \Cake\Http\Response
      */
-    public function post_pass()
+    public function post_pass(): Response
     {
         return $this->response->withStringBody(json_encode($this->request->getData()));
     }
 
     /**
      * query pass, testing query passing
-     *
-     * @return \Cake\Http\Response
      */
-    public function query_pass()
+    public function query_pass(): Response
     {
         return $this->response->withStringBody(json_encode($this->request->getQueryParams()));
     }
 
     /**
      * cookie pass, testing cookie passing
-     *
-     * @return \Cake\Http\Response
      */
-    public function cookie_pass()
+    public function cookie_pass(): Response
     {
         return $this->response->withStringBody(json_encode($this->request->getCookieParams()));
     }
 
     /**
      * test param passing and parsing.
-     *
-     * @return \Cake\Http\Response
      */
-    public function params_pass()
+    public function params_pass(): Response
     {
         return $this->response->withStringBody(json_encode([
             'params' => $this->request->getAttribute('params'),
@@ -125,10 +109,8 @@ class RequestActionController extends AppController
 
     /**
      * param check method.
-     *
-     * @return \Cake\Http\Response
      */
-    public function param_check()
+    public function param_check(): Response
     {
         $this->autoRender = false;
         $content = '';
@@ -141,20 +123,16 @@ class RequestActionController extends AppController
 
     /**
      * Tests session transmission
-     *
-     * @return \Cake\Http\Response
      */
-    public function session_test()
+    public function session_test(): Response
     {
         return $this->response->withStringBody($this->request->getSession()->read('foo'));
     }
 
     /**
      * Tests input data transmission
-     *
-     * @return \Cake\Http\Response
      */
-    public function input_test()
+    public function input_test(): Response
     {
         $text = json_decode((string)$this->request->getBody())->hello;
 
@@ -165,7 +143,6 @@ class RequestActionController extends AppController
      * Tests exception handling
      *
      * @throws \Cake\Http\Exception\NotFoundException
-     * @return void
      */
     public function error_method(): never
     {
@@ -174,10 +151,8 @@ class RequestActionController extends AppController
 
     /**
      * Tests uploaded files
-     *
-     * @return \Cake\Http\Response
      */
-    public function uploaded_files()
+    public function uploaded_files(): Response
     {
         $files = Hash::flatten($this->request->getUploadedFiles());
         $names = collection($files)->map(function (UploadedFileInterface $file) {

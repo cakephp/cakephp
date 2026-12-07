@@ -252,8 +252,6 @@ class ConsoleIntegrationTestTraitTest extends TestCase
 
     /**
      * data provider for assertion failure messages
-     *
-     * @return array
      */
     public static function assertionFailureMessagesProvider(): array
     {
@@ -272,8 +270,6 @@ class ConsoleIntegrationTestTraitTest extends TestCase
 
     /**
      * Test the debugOutput helper
-     *
-     * @return void
      */
     public function testDebugOutput(): void
     {
@@ -301,6 +297,6 @@ STDERR
 ###################################
 
 TEXT;
-        $this->assertEquals($expected, str_replace("\r\n", "\n", $result));
+        $this->assertSame($expected, str_replace("\r\n", "\n", $result));
     }
 }

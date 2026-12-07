@@ -1168,8 +1168,6 @@ class BelongsToManyTest extends TestCase
 
     /**
      * Provider for empty values
-     *
-     * @return array
      */
     public static function emptyProvider(): array
     {

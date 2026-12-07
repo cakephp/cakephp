@@ -25,12 +25,12 @@ class PhpErrorTest extends TestCase
     public function testBasicGetters(): void
     {
         $error = new PhpError(E_ERROR, 'something bad');
-        $this->assertEquals(E_ERROR, $error->getCode());
-        $this->assertEquals('something bad', $error->getMessage());
+        $this->assertSame(E_ERROR, $error->getCode());
+        $this->assertSame('something bad', $error->getMessage());
         $this->assertNull($error->getFile());
         $this->assertNull($error->getLine());
         $this->assertEquals([], $error->getTrace());
-        $this->assertEquals('', $error->getTraceAsString());
+        $this->assertSame('', $error->getTraceAsString());
     }
 
     public static function errorCodeProvider(): array
@@ -67,7 +67,7 @@ class PhpErrorTest extends TestCase
             'TestObject::a() a.php, line 10',
             '[main] b.php, line 5',
         ];
-        $this->assertEquals(implode("\n", $expected), $error->getTraceAsString());
-        $this->assertEquals('error', $error->getLabel());
+        $this->assertSame(implode("\n", $expected), $error->getTraceAsString());
+        $this->assertSame('error', $error->getLabel());
     }
 }

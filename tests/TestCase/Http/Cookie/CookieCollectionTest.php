@@ -99,7 +99,7 @@ class CookieCollectionTest extends TestCase
     {
         $remember = new Cookie('remember_me', 'yes');
         $rememberNo = new Cookie('remember_me', 'no', null, '/path2');
-        $this->assertNotEquals($remember->getId(), $rememberNo->getId(), 'Cookies should have different ids');
+        $this->assertNotSame($remember->getId(), $rememberNo->getId(), 'Cookies should have different ids');
 
         $collection = new CookieCollection([]);
         $new = $collection->add($remember)->add($rememberNo);

@@ -81,8 +81,6 @@ class Collection implements CollectionInterface
 
     /**
      * Setups the schema dialect to be used for this collection.
-     *
-     * @return \Cake\Database\Schema\SchemaDialect
      */
     protected function getDialect(): SchemaDialect
     {

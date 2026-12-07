@@ -25,9 +25,6 @@ use Cake\TestSuite\TestCase;
  */
 class NullLockEngineTest extends TestCase
 {
-    /**
-     * @var \Cake\Lock\Engine\NullLockEngine
-     */
     protected NullLockEngine $engine;
 
     /**

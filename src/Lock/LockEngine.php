@@ -85,7 +85,6 @@ abstract class LockEngine implements LockInterface
      * Ensure the resource identifier is valid.
      *
      * @param string $resource The resource to validate.
-     * @return void
      * @throws \Cake\Lock\Exception\InvalidArgumentException If resource is invalid.
      */
     protected function ensureValidResource(string $resource): void

@@ -96,7 +96,6 @@ class Security
      * using Security::hash().
      *
      * @param string $hash Method to use (sha1/sha256/md5 etc.)
-     * @return void
      * @see \Cake\Utility\Security::hash()
      */
     public static function setHash(string $hash): void
@@ -126,7 +125,6 @@ class Security
      * Creates a secure random string.
      *
      * @param int $length String length. Default 64.
-     * @return string
      */
     public static function randomString(int $length = 64): string
     {
@@ -225,7 +223,6 @@ class Security
      *
      * @param string $key Key to check.
      * @param string $method The method the key is being checked for.
-     * @return void
      * @throws \InvalidArgumentException When key length is not 256 bit/32 bytes
      */
     protected static function checkKey(#[SensitiveParameter] string $key, string $method): void
@@ -312,7 +309,6 @@ class Security
      *
      * @param mixed $original The original value.
      * @param mixed $compare The comparison value.
-     * @return bool
      * @since 3.6.2
      */
     public static function constantEquals(mixed $original, mixed $compare): bool
@@ -342,7 +338,6 @@ class Security
      * routines.
      *
      * @param string $salt The salt to use for encryption routines.
-     * @return void
      */
     public static function setSalt(#[SensitiveParameter] string $salt): void
     {

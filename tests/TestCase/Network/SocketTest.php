@@ -57,13 +57,13 @@ class SocketTest extends TestCase
     {
         $this->Socket = new Socket();
         $config = $this->Socket->getConfig();
-        $this->assertSame($config, [
+        $this->assertSame([
             'persistent' => false,
             'host' => 'localhost',
             'protocol' => 'tcp',
             'port' => 80,
             'timeout' => 30,
-        ]);
+        ], $config);
 
         $this->Socket->reset();
         $this->Socket->__construct(['host' => 'foo-bar']);
@@ -127,8 +127,6 @@ class SocketTest extends TestCase
 
     /**
      * data provider function for testInvalidConnection
-     *
-     * @return array
      */
     public static function invalidConnections(): array
     {
@@ -286,7 +284,7 @@ class SocketTest extends TestCase
         } catch (SocketException $e) {
         }
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(SocketException::class, $e);
     }
 
     /**
@@ -311,7 +309,7 @@ class SocketTest extends TestCase
         } catch (SocketException $e) {
         }
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(SocketException::class, $e);
     }
 
     /**

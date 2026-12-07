@@ -67,8 +67,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Initializes the attribute resolver with the default listener fixtures.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -85,8 +83,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Clears resolver state between tests.
-     *
-     * @return void
      */
     protected function tearDown(): void
     {
@@ -113,7 +109,6 @@ class AttributeEventListenerConnectorTest extends TestCase
      * @param \Cake\Event\EventManagerInterface $manager Event manager.
      * @param object $instance Pre-built listener instance to use.
      * @param string $className Listener class name the instance replaces.
-     * @return \Cake\Event\AttributeEventListenerConnector
      */
     private function connectorWithFixedInstance(
         EventManagerInterface $manager,
@@ -142,8 +137,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that a method-level EventListener attribute registers the method as a listener.
-     *
-     * @return void
      */
     public function testConnectMethodLevelAttribute(): void
     {
@@ -166,8 +159,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that a repeatable method-level attribute registers the method for multiple events.
-     *
-     * @return void
      */
     public function testConnectRepeatableMethodAttributeRegistersMultipleEvents(): void
     {
@@ -190,8 +181,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that a class-level EventListener attribute with an explicit method name registers correctly.
-     *
-     * @return void
      */
     public function testConnectClassLevelAttributeWithExplicitMethod(): void
     {
@@ -213,8 +202,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that a class-level EventListener attribute resolves __invoke when present.
-     *
-     * @return void
      */
     public function testConnectClassLevelAttributeWithInvoke(): void
     {
@@ -236,8 +223,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that a class-level EventListener attribute infers the method name from the event name.
-     *
-     * @return void
      */
     public function testConnectClassLevelAttributeInfersMethodName(): void
     {
@@ -259,8 +244,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that listener priority is respected when connecting attribute listeners.
-     *
-     * @return void
      */
     public function testPriorityIsRespected(): void
     {
@@ -283,8 +266,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that an omitted priority uses the receiving event manager's default priority.
-     *
-     * @return void
      */
     public function testDefaultPriorityUsesEventManagerImplementation(): void
     {
@@ -308,8 +289,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that listeners can be attached to the default and a named event manager.
-     *
-     * @return void
      */
     public function testConnectsListenersToMultipleEventManagers(): void
     {
@@ -351,8 +330,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that a named manager without a resolver throws an attribute exception.
-     *
-     * @return void
      */
     public function testNamedManagerWithoutResolverThrowsException(): void
     {
@@ -372,8 +349,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that an invalid named manager resolver result throws an attribute exception.
-     *
-     * @return void
      */
     public function testInvalidNamedManagerResolverResultThrowsException(): void
     {
@@ -396,8 +371,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that a failing named manager resolver throws an attribute exception.
-     *
-     * @return void
      */
     public function testFailingNamedManagerResolverThrowsException(): void
     {
@@ -422,8 +395,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that abstract classes with EventListener attributes are silently skipped.
-     *
-     * @return void
      */
     public function testAbstractClassIsSkipped(): void
     {
@@ -445,8 +416,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that dispatching an event invokes the registered listener method.
-     *
-     * @return void
      */
     public function testListenerIsInvokedOnDispatch(): void
     {
@@ -464,8 +433,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that listener priority determines the invocation order.
-     *
-     * @return void
      */
     public function testListenerPriorityDeterminesInvocationOrder(): void
     {
@@ -490,8 +457,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that class-level EventListener with __invoke is called on dispatch.
-     *
-     * @return void
      */
     public function testInvokableListenerIsCalledOnDispatch(): void
     {
@@ -516,8 +481,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that the inferred method listener is called on dispatch.
-     *
-     * @return void
      */
     public function testInferredMethodListenerIsCalledOnDispatch(): void
     {
@@ -542,8 +505,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that a class-level listener with an explicit method is called on dispatch.
-     *
-     * @return void
      */
     public function testClassLevelExplicitMethodListenerIsCalledOnDispatch(): void
     {
@@ -568,8 +529,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that a class-level EventListener referencing a non-existent method throws EventAttributeException.
-     *
-     * @return void
      */
     public function testMissingMethodThrowsException(): void
     {
@@ -591,8 +550,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that a non-public method decorated with EventListener throws EventAttributeException.
-     *
-     * @return void
      */
     public function testNonPublicMethodThrowsException(): void
     {
@@ -614,8 +571,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that a class-level EventListener referencing a non-public method throws EventAttributeException.
-     *
-     * @return void
      */
     public function testClassLevelNonPublicMethodThrowsException(): void
     {
@@ -640,8 +595,6 @@ class AttributeEventListenerConnectorTest extends TestCase
      *
      * Deduplication prevents double registration when the same attribute metadata
      * appears multiple times (e.g., from repeated scans or misconfigured resolver paths).
-     *
-     * @return void
      */
     public function testDeduplicationPreventsDuplicateRegistration(): void
     {
@@ -668,8 +621,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that EventManager::attachAttributes() delegates to the connector.
-     *
-     * @return void
      */
     public function testAttachAttributesOnEventManager(): void
     {
@@ -690,8 +641,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that EventManager registration resolves listeners through the provided resolver.
-     *
-     * @return void
      */
     public function testRegisterAttributeListenersUsesListenerResolver(): void
     {
@@ -727,8 +676,6 @@ class AttributeEventListenerConnectorTest extends TestCase
 
     /**
      * Tests that listener resolution supports Cake's dependency injection container.
-     *
-     * @return void
      */
     public function testRegisterAttributeListenersUsesCakeContainer(): void
     {

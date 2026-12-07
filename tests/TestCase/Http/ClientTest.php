@@ -149,8 +149,6 @@ class ClientTest extends TestCase
 
     /**
      * Data provider for buildUrl() tests
-     *
-     * @return array
      */
     public static function urlProvider(): array
     {
@@ -283,7 +281,7 @@ class ClientTest extends TestCase
         $http = new Client();
 
         $result = $http->buildUrl($url, $query, (array)$opts);
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**
@@ -529,8 +527,6 @@ class ClientTest extends TestCase
 
     /**
      * Return a list of HTTP methods.
-     *
-     * @return array
      */
     public static function methodProvider(): array
     {
@@ -558,7 +554,7 @@ class ClientTest extends TestCase
             ->once()
             ->withArgs(function ($request) use ($method) {
                 $this->assertInstanceOf(Request::class, $request);
-                $this->assertEquals($method, $request->getMethod());
+                $this->assertSame($method, $request->getMethod());
                 $this->assertSame('http://cakephp.org/projects/add', '' . $request->getUri());
 
                 return true;
@@ -575,8 +571,6 @@ class ClientTest extends TestCase
 
     /**
      * Provider for testing the type option.
-     *
-     * @return array
      */
     public static function typeProvider(): array
     {
@@ -633,7 +627,7 @@ class ClientTest extends TestCase
             ->withArgs(function ($request) use ($headers) {
                 $this->assertSame(Request::METHOD_POST, $request->getMethod());
                 $this->assertEquals($headers['Content-Type'], $request->getHeaderLine('Content-Type'));
-                $this->assertEquals('', (string)$request->getBody());
+                $this->assertSame('', (string)$request->getBody());
 
                 return true;
             })
@@ -998,7 +992,7 @@ class ClientTest extends TestCase
             ->withArgs(function (Request $request, $options) use ($url) {
                 $this->assertSame($url, (string)$request->getUri());
                 $this->assertArrayNotHasKey('redirect', $options);
-                $this->assertEquals('Bearer abc123', $request->getHeaderLine('Authorization'));
+                $this->assertSame('Bearer abc123', $request->getHeaderLine('Authorization'));
 
                 $cookie = $request->getHeaderLine('Cookie');
                 $this->assertStringContainsString('match-cake', $cookie, 'cookies added');
@@ -1074,7 +1068,7 @@ class ClientTest extends TestCase
             ->withArgs(function (Request $request, $options) use ($url) {
                 $this->assertSame($url, (string)$request->getUri());
                 $this->assertArrayNotHasKey('redirect', $options);
-                $this->assertEquals('Bearer abc123', $request->getHeaderLine('Authorization'));
+                $this->assertSame('Bearer abc123', $request->getHeaderLine('Authorization'));
 
                 $cookie = $request->getHeaderLine('Cookie');
                 $this->assertStringContainsString('match-cake', $cookie, 'cookies added');
@@ -1572,8 +1566,8 @@ class ClientTest extends TestCase
             'match' => function ($request) {
                 $this->assertInstanceOf(Request::class, $request);
                 $uri = $request->getUri();
-                $this->assertEquals('/path', $uri->getPath());
-                $this->assertEquals('example.com', $uri->getHost());
+                $this->assertSame('/path', $uri->getPath());
+                $this->assertSame('example.com', $uri->getHost());
 
                 return true;
             },

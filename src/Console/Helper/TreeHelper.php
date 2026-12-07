@@ -41,7 +41,6 @@ class TreeHelper extends Helper
      * Outputs an array in tree form.
      *
      * @param array $args Tree array
-     * @return void
      */
     public function output(array $args): void
     {
@@ -55,7 +54,6 @@ class TreeHelper extends Helper
      * @param array $array
      * @param string $prefix
      * @param bool $topLevel
-     * @return void
      */
     protected function outputArray(array $array, string $prefix, bool $topLevel): void
     {
@@ -78,7 +76,6 @@ class TreeHelper extends Helper
      * @param string $prefix
      * @param string $marker
      * @param string $indent
-     * @return void
      */
     protected function outputElement(
         string|int $key,
@@ -103,7 +100,6 @@ class TreeHelper extends Helper
      *
      * @param mixed $value
      * @param string $prefix
-     * @return void
      */
     protected function outputValue(mixed $value, string $prefix): void
     {

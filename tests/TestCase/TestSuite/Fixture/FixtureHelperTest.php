@@ -588,7 +588,6 @@ class FixtureHelperTest extends TestCase
 
     /**
      * @param \Cake\Database\Connection $connection Test connection
-     * @return void
      */
     protected function createNestedTables(Connection $connection): void
     {
@@ -600,9 +599,6 @@ class FixtureHelperTest extends TestCase
         $this->nestedTablesCreated = true;
     }
 
-    /**
-     * @return void
-     */
     protected function dropNestedTables(): void
     {
         if (!$this->nestedTablesCreated) {
@@ -658,7 +654,6 @@ class FixtureHelperTest extends TestCase
     /**
      * @param \Cake\Database\Connection $connection Test connection
      * @param string $table Table name
-     * @return array
      */
     protected function readTable(Connection $connection, string $table): array
     {

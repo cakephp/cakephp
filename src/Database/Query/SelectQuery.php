@@ -115,7 +115,6 @@ class SelectQuery extends Query implements IteratorAggregate
      *
      * The results are cached until the query is modified and marked dirty.
      *
-     * @return iterable
      * @throws \Cake\Core\Exception\CakeException When query is not a SELECT query.
      */
     public function all(): iterable
@@ -477,7 +476,6 @@ class SelectQuery extends Query implements IteratorAggregate
      * @param \Cake\Database\ExpressionInterface|\Closure|array|string $conditions The conditions
      * to use for joining.
      * @param string $type the join type to use
-     * @return array
      */
     protected function makeJoin(
         array|string $table,
@@ -882,7 +880,7 @@ class SelectQuery extends Query implements IteratorAggregate
      * iterated without having to call all() manually, thus making it look like
      * a result set instead of the query itself.
      *
-     * @return \Traversable
+     * @return \Traversable<mixed, mixed> A traversal over the query's result rows.
      */
     public function getIterator(): Traversable
     {
@@ -943,8 +941,6 @@ class SelectQuery extends Query implements IteratorAggregate
 
     /**
      * Get result decorators.
-     *
-     * @return array
      */
     public function getResultDecorators(): array
     {
@@ -996,8 +992,6 @@ class SelectQuery extends Query implements IteratorAggregate
      *
      * When disabled it will consume less memory as fetched results are not
      * remembered for future iterations.
-     *
-     * @return bool
      */
     public function isBufferedResultsEnabled(): bool
     {
@@ -1022,8 +1016,6 @@ class SelectQuery extends Query implements IteratorAggregate
     /**
      * Gets the TypeMap class where the types for each of the fields in the
      * select clause are stored.
-     *
-     * @return \Cake\Database\TypeMap
      */
     public function getSelectTypeMap(): TypeMap
     {
@@ -1070,8 +1062,6 @@ class SelectQuery extends Query implements IteratorAggregate
      * When disabled, the fields will be returned as received from the database
      * driver (which in most environments means they are being returned as
      * strings), which can improve performance with larger datasets.
-     *
-     * @return bool
      */
     public function isResultsCastingEnabled(): bool
     {

@@ -35,9 +35,9 @@ class ContentTypeNegotiationTest extends TestCase
                 'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
             ],
         ]);
-        $this->assertEquals('text/html', $content->preferredType($request));
-        $this->assertEquals('text/html', $content->preferredType($request, ['text/html', 'application/xml']));
-        $this->assertEquals('application/xml', $content->preferredType($request, ['application/xml']));
+        $this->assertSame('text/html', $content->preferredType($request));
+        $this->assertSame('text/html', $content->preferredType($request, ['text/html', 'application/xml']));
+        $this->assertSame('application/xml', $content->preferredType($request, ['application/xml']));
         $this->assertNull($content->preferredType($request, ['application/json']));
     }
 
@@ -50,7 +50,7 @@ class ContentTypeNegotiationTest extends TestCase
                 'HTTP_ACCEPT' => 'application/json',
             ],
         ]);
-        $this->assertEquals('application/json', $content->preferredType($request));
+        $this->assertSame('application/json', $content->preferredType($request));
 
         $request = new ServerRequest([
             'url' => '/dashboard',
@@ -58,7 +58,7 @@ class ContentTypeNegotiationTest extends TestCase
                 'HTTP_ACCEPT' => 'application/json,application/xml',
             ],
         ]);
-        $this->assertEquals('application/json', $content->preferredType($request));
+        $this->assertSame('application/json', $content->preferredType($request));
     }
 
     public function testPreferredTypeQualValue(): void
@@ -71,7 +71,7 @@ class ContentTypeNegotiationTest extends TestCase
                     . 'text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5',
             ],
         ]);
-        $this->assertEquals('text/xml', $content->preferredType($request));
+        $this->assertSame('text/xml', $content->preferredType($request));
 
         $request = new ServerRequest([
             'url' => '/dashboard',
@@ -79,7 +79,7 @@ class ContentTypeNegotiationTest extends TestCase
                 'HTTP_ACCEPT' => 'text/plain;q=0.8,application/json;q=0.9',
             ],
         ]);
-        $this->assertEquals('application/json', $content->preferredType($request));
+        $this->assertSame('application/json', $content->preferredType($request));
     }
 
     public function testPreferredTypeSimple(): void
@@ -94,7 +94,7 @@ class ContentTypeNegotiationTest extends TestCase
         $this->assertNull($content->preferredType($request, ['text/html']));
 
         $request = $request->withEnv('HTTP_ACCEPT', 'application/json');
-        $this->assertEquals(
+        $this->assertSame(
             'application/json',
             $content->preferredType($request, ['text/html', 'application/json']),
         );

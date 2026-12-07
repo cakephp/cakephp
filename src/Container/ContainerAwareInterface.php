@@ -5,9 +5,6 @@ namespace Cake\Container;
 
 interface ContainerAwareInterface
 {
-    /**
-     * @return \Cake\Container\ContainerInterface
-     */
     public function getContainer(): ContainerInterface;
 
     /**

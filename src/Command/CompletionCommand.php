@@ -46,7 +46,6 @@ class CompletionCommand extends Command implements CommandCollectionAwareInterfa
      * Set the command collection used to get completion data on.
      *
      * @param \Cake\Console\CommandCollection $commands The command collection
-     * @return void
      */
     public function setCommandCollection(CommandCollection $commands): void
     {
@@ -57,7 +56,6 @@ class CompletionCommand extends Command implements CommandCollectionAwareInterfa
      * Gets the option parser instance and configures it.
      *
      * @param \Cake\Console\ConsoleOptionParser $parser The parser to build
-     * @return \Cake\Console\ConsoleOptionParser
      */
     public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
@@ -98,8 +96,6 @@ class CompletionCommand extends Command implements CommandCollectionAwareInterfa
 
     /**
      * Main function Prints out the list of commands.
-     *
-     * @return int|null
      */
     public function execute(): ?int
     {
@@ -113,8 +109,6 @@ class CompletionCommand extends Command implements CommandCollectionAwareInterfa
 
     /**
      * Get the list of defined commands.
-     *
-     * @return int
      */
     protected function getCommands(): int
     {
@@ -164,8 +158,6 @@ class CompletionCommand extends Command implements CommandCollectionAwareInterfa
 
     /**
      * Get the list of defined sub-commands.
-     *
-     * @return int
      */
     protected function getSubcommands(): int
     {
@@ -198,8 +190,6 @@ class CompletionCommand extends Command implements CommandCollectionAwareInterfa
 
     /**
      * Get the options for a command or subcommand
-     *
-     * @return int|null
      */
     protected function getOptions(): ?int
     {

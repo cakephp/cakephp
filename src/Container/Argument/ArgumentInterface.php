@@ -5,8 +5,5 @@ namespace Cake\Container\Argument;
 
 interface ArgumentInterface
 {
-    /**
-     * @return mixed
-     */
     public function getValue(): mixed;
 }

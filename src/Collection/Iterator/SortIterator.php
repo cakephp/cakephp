@@ -101,9 +101,7 @@ class SortIterator extends Collection
     }
 
     /**
-     * {@inheritDoc}
-     *
-     * @return \Iterator
+     * @inheritDoc
      */
     public function unwrap(): Iterator
     {

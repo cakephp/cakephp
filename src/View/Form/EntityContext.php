@@ -120,7 +120,6 @@ class EntityContext implements ContextInterface
      * naming conventions. This inference will work with a number of common objects
      * like arrays, Collection objects and ResultSets.
      *
-     * @return void
      * @throws \Cake\Core\Exception\CakeException When a table object cannot be located/inferred.
      */
     protected function prepare(): void
@@ -195,8 +194,6 @@ class EntityContext implements ContextInterface
      *
      * If the context is for a collection or array the first object in the
      * collection will be used.
-     *
-     * @return bool
      */
     public function isCreate(): bool
     {
@@ -282,7 +279,6 @@ class EntityContext implements ContextInterface
      * Get default value from table schema for given entity field.
      *
      * @param array<string> $parts Each one of the parts in a path for a field name
-     * @return mixed
      */
     protected function schemaDefault(array $parts): mixed
     {
@@ -305,7 +301,6 @@ class EntityContext implements ContextInterface
      *
      * @param mixed $values The list from which to extract primary keys from
      * @param array<string> $path Each one of the parts in a path for a field name
-     * @return array|null
      */
     protected function extractMultiple(mixed $values, array $path): ?array
     {
@@ -328,7 +323,6 @@ class EntityContext implements ContextInterface
      *
      * @param array<string>|null $path Each one of the parts in a path for a field name
      *  or null to get the entity passed in constructor context.
-     * @return \Cake\Datasource\EntityInterface|iterable|null
      * @throws \Cake\Core\Exception\CakeException When properties cannot be read.
      */
     public function entity(?array $path = null): EntityInterface|iterable|null
@@ -449,7 +443,6 @@ class EntityContext implements ContextInterface
      *
      * @param mixed $target The entity/array/collection to fetch $field from.
      * @param string $field The next field to fetch.
-     * @return mixed
      */
     protected function getProp(mixed $target, string $field): mixed
     {
@@ -476,7 +469,6 @@ class EntityContext implements ContextInterface
      * Check if a field should be marked as required.
      *
      * @param string $field The dot separated path to the field you want to check.
-     * @return bool|null
      */
     public function isRequired(string $field): ?bool
     {
@@ -532,7 +524,6 @@ class EntityContext implements ContextInterface
      * Get field length from validation
      *
      * @param string $field The dot separated path to the field you want to check.
-     * @return int|null
      */
     public function getMaxLength(string $field): ?int
     {
@@ -578,7 +569,6 @@ class EntityContext implements ContextInterface
      * conventions.
      *
      * @param array<string> $parts Each one of the parts in a path for a field name
-     * @return \Cake\Validation\Validator
      * @throws \Cake\Core\Exception\CakeException If validator cannot be retrieved based on the parts.
      */
     protected function getValidator(array $parts): Validator

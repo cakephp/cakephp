@@ -453,8 +453,6 @@ class FormHelperTest extends TestCase
 
     /**
      * Provides context options for create().
-     *
-     * @return array
      */
     public static function contextSelectionProvider(): array
     {
@@ -494,8 +492,6 @@ class FormHelperTest extends TestCase
 
     /**
      * Data provider for type option.
-     *
-     * @return array
      */
     public static function requestTypeProvider(): array
     {
@@ -1856,8 +1852,8 @@ class FormHelperTest extends TestCase
         $this->Form->create();
         $result = $this->Form->getFormProtector()->__debugInfo()['unlockedFields'];
         $this->assertEquals(
-            $this->View->getRequest()->getAttribute('formTokenData'),
             ['unlockedFields' => $result],
+            $this->View->getRequest()->getAttribute('formTokenData'),
         );
 
         $this->Form->hidden('Addresses.id', ['value' => '123456']);
@@ -1930,8 +1926,8 @@ class FormHelperTest extends TestCase
         $this->Form->create();
         $result = $this->Form->getFormProtector()->__debugInfo()['unlockedFields'];
         $this->assertEquals(
-            $this->View->getRequest()->getAttribute('formTokenData'),
             ['unlockedFields' => $result],
+            $this->View->getRequest()->getAttribute('formTokenData'),
         );
 
         $this->Form->hidden('Addresses.id', ['value' => '123456']);
@@ -2003,8 +1999,8 @@ class FormHelperTest extends TestCase
         $this->Form->create();
         $result = $this->Form->getFormProtector()->__debugInfo()['unlockedFields'];
         $this->assertEquals(
-            $this->View->getRequest()->getAttribute('formTokenData'),
             ['unlockedFields' => $result],
+            $this->View->getRequest()->getAttribute('formTokenData'),
         );
 
         $this->Form->hidden('Addresses.id', ['value' => '123456']);
@@ -2057,8 +2053,8 @@ class FormHelperTest extends TestCase
         $this->Form->create();
         $result = $this->Form->getFormProtector()->__debugInfo()['unlockedFields'];
         $this->assertEquals(
-            $this->View->getRequest()->getAttribute('formTokenData'),
             ['unlockedFields' => $result],
+            $this->View->getRequest()->getAttribute('formTokenData'),
         );
 
         $this->Form->hidden('Addresses.id', ['value' => '123456']);
@@ -2540,6 +2536,46 @@ class FormHelperTest extends TestCase
     }
 
     /**
+     * Test unlockField removing from fields array but only leafs
+     */
+    public function testUnlockFieldRemovingFromFieldsLeafOnly(): void
+    {
+        $this->View->setRequest($this->View->getRequest()->withAttribute('formTokenData', [
+            'unlockedFields' => [],
+        ]));
+        $this->Form->create($this->article);
+        $this->Form->unlockField('x');
+
+        $this->Form->hidden('Article.id', ['value' => 1]);
+        $this->Form->text('Article.title');
+        $this->Form->text('Article.x');
+        $this->Form->text('Article.x.foo');
+
+        $result = $this->Form->getFormProtector()->__debugInfo()['fields'];
+        $this->assertEquals(['Article.title', 'Article.x.foo', 'Article.id' => '1'], $result);
+    }
+
+    /**
+     * Test unlockField removing from fields array but only leafs
+     */
+    public function testUnlockFieldRemoveLeafOnlyAfter(): void
+    {
+        $this->View->setRequest($this->View->getRequest()->withAttribute('formTokenData', [
+            'unlockedFields' => [],
+        ]));
+        $this->Form->create($this->article);
+        $this->Form->hidden('Article.id', ['value' => 1]);
+        $this->Form->text('Article.title');
+        $this->Form->text('Article.x');
+        $this->Form->text('Article.x.foo');
+
+        $this->Form->unlockField('x');
+
+        $result = $this->Form->getFormProtector()->__debugInfo()['fields'];
+        $this->assertEquals(['Article.title', 'Article.id' => '1', 2 => 'Article.x.foo'], $result);
+    }
+
+    /**
      * testResetUnlockFields method
      *
      * Test reset unlockFields, when create new form.
@@ -2569,8 +2605,6 @@ class FormHelperTest extends TestCase
      *
      * Test that unlockField() becomes a no-op and does not throw an exception
      * when called without `formTokenData` being present in the request.
-     *
-     * @return void
      */
     public function testUnlockFieldWithFormTokenData(): void
     {
@@ -8077,8 +8111,6 @@ class FormHelperTest extends TestCase
 
     /**
      * Provides fractional schema types
-     *
-     * @return array
      */
     public static function fractionalTypeProvider(): array
     {

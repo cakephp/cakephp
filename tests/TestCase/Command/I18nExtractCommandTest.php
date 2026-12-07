@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Command;
 
 use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
+use Cake\Console\TestSuite\StubConsoleOutput;
 use Cake\Core\Configure;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\Filesystem;
@@ -324,13 +325,13 @@ class I18nExtractCommandTest extends TestCase
             . '--paths=' . TEST_APP . 'TestApp/ '
             . '--output=' . $this->path . DS,
         );
-        $this->assertNotNull($this->err);
+        $this->assertInstanceOf(StubConsoleOutput::class, $this->err);
         $this->assertEmpty($this->err->messages(), 'Should not have output to stderr');
         $this->assertExitSuccess();
 
         $this->assertFileExists($this->path . DS . 'cake.pot');
         $result = file_get_contents($this->path . DS . 'cake.pot');
-        $this->assertTrue(is_string($result));
+        $this->assertIsString($result);
 
         $pattern = '/#: Console\/Templates\//';
         $this->assertDoesNotMatchRegularExpression($pattern, $result);

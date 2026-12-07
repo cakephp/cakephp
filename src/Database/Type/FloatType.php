@@ -48,7 +48,6 @@ class FloatType extends BaseType implements BatchCastingInterface
      *
      * @param mixed $value The value to convert.
      * @param \Cake\Database\Driver $driver The driver instance to convert with.
-     * @return float|null
      */
     public function toDatabase(mixed $value, Driver $driver): ?float
     {
@@ -64,7 +63,6 @@ class FloatType extends BaseType implements BatchCastingInterface
      *
      * @param mixed $value The value to convert.
      * @param \Cake\Database\Driver $driver The driver instance to convert with.
-     * @return float|null
      */
     public function toPHP(mixed $value, Driver $driver): ?float
     {
@@ -155,7 +153,6 @@ class FloatType extends BaseType implements BatchCastingInterface
      * aware parser.
      *
      * @param string $value The value to parse and convert to an float.
-     * @return float|null
      */
     protected function parseValue(string $value): ?float
     {

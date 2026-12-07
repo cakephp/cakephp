@@ -30,7 +30,6 @@ trait TranslateTrait
      * Checks whether a translation exists for the given language.
      *
      * @param string $language Language to check.
-     * @return bool
      */
     public function hasTranslation(string $language): bool
     {
@@ -44,7 +43,6 @@ trait TranslateTrait
      * the specified language, or null if the translation does not exist.
      *
      * @param string $language Language to return entity for.
-     * @return \Cake\Datasource\EntityInterface|null
      */
     public function translation(string $language): ?EntityInterface
     {
@@ -65,7 +63,6 @@ trait TranslateTrait
      * This method marks `_translations` as dirty to facilitate saving.
      *
      * @param string $language Language to return entity for.
-     * @return \Cake\Datasource\EntityInterface
      */
     public function getOrCreateTranslation(string $language): EntityInterface
     {

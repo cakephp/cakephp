@@ -148,8 +148,6 @@ class RouteBuilder
 
     /**
      * Get default route class.
-     *
-     * @return string
      */
     public function getRouteClass(): string
     {
@@ -226,8 +224,6 @@ class RouteBuilder
 
     /**
      * Get the path this scope is for.
-     *
-     * @return string
      */
     public function path(): string
     {
@@ -246,8 +242,6 @@ class RouteBuilder
 
     /**
      * Get the parameter names/values for this scope.
-     *
-     * @return array
      */
     public function params(): array
     {
@@ -258,7 +252,6 @@ class RouteBuilder
      * Checks if there is already a route with a given name.
      *
      * @param string $name Name.
-     * @return bool
      */
     public function nameExists(string $name): bool
     {
@@ -272,7 +265,6 @@ class RouteBuilder
      * used for routes connected after the prefix is changed.
      *
      * @param string|null $value Either the value to set or null.
-     * @return string
      */
     public function namePrefix(?string $value = null): string
     {
@@ -452,7 +444,6 @@ class RouteBuilder
      * @param array|string $target An array describing the target route parameters. These parameters
      *   should indicate the plugin, prefix, controller, and action that this route points to.
      * @param string|null $name The name of the route.
-     * @return \Cake\Routing\Route\Route
      */
     public function get(string $template, array|string $target, ?string $name = null): Route
     {
@@ -466,7 +457,6 @@ class RouteBuilder
      * @param array|string $target An array describing the target route parameters. These parameters
      *   should indicate the plugin, prefix, controller, and action that this route points to.
      * @param string|null $name The name of the route.
-     * @return \Cake\Routing\Route\Route
      */
     public function post(string $template, array|string $target, ?string $name = null): Route
     {
@@ -480,7 +470,6 @@ class RouteBuilder
      * @param array|string $target An array describing the target route parameters. These parameters
      *   should indicate the plugin, prefix, controller, and action that this route points to.
      * @param string|null $name The name of the route.
-     * @return \Cake\Routing\Route\Route
      */
     public function put(string $template, array|string $target, ?string $name = null): Route
     {
@@ -494,7 +483,6 @@ class RouteBuilder
      * @param array|string $target An array describing the target route parameters. These parameters
      *   should indicate the plugin, prefix, controller, and action that this route points to.
      * @param string|null $name The name of the route.
-     * @return \Cake\Routing\Route\Route
      */
     public function patch(string $template, array|string $target, ?string $name = null): Route
     {
@@ -508,7 +496,6 @@ class RouteBuilder
      * @param array|string $target An array describing the target route parameters. These parameters
      *   should indicate the plugin, prefix, controller, and action that this route points to.
      * @param string|null $name The name of the route.
-     * @return \Cake\Routing\Route\Route
      */
     public function delete(string $template, array|string $target, ?string $name = null): Route
     {
@@ -522,7 +509,6 @@ class RouteBuilder
      * @param array|string $target An array describing the target route parameters. These parameters
      *   should indicate the plugin, prefix, controller, and action that this route points to.
      * @param string|null $name The name of the route.
-     * @return \Cake\Routing\Route\Route
      */
     public function head(string $template, array|string $target, ?string $name = null): Route
     {
@@ -536,7 +522,6 @@ class RouteBuilder
      * @param array|string $target An array describing the target route parameters. These parameters
      *   should indicate the plugin, prefix, controller, and action that this route points to.
      * @param string|null $name The name of the route.
-     * @return \Cake\Routing\Route\Route
      */
     public function options(string $template, array|string $target, ?string $name = null): Route
     {
@@ -551,7 +536,6 @@ class RouteBuilder
      * @param array|string $target An array describing the target route parameters. These parameters
      *   should indicate the plugin, prefix, controller, and action that this route points to.
      * @param string|null $name The name of the route.
-     * @return \Cake\Routing\Route\Route
      */
     protected function methodRoute(string $method, string $template, array|string $target, ?string $name): Route
     {
@@ -627,7 +611,6 @@ class RouteBuilder
      *
      * @param \Cake\Routing\Route\Route $route The route object to add.
      * @param array<string, mixed> $options An array of additional options for the route.
-     * @return \Cake\Routing\Route\Route
      */
     public function add(Route $route, array $options = []): Route
     {
@@ -719,7 +702,6 @@ class RouteBuilder
      *   element should match. Also contains additional parameters such as which routed parameters should be
      *   shifted into the passed arguments, supplying patterns for routing parameters and supplying the name of a
      *   custom routing class.
-     * @return \Cake\Routing\Route\Route
      * @throws \InvalidArgumentException
      * @throws \BadMethodCallException
      */
@@ -751,7 +733,6 @@ class RouteBuilder
      * Parse the defaults if they're a string
      *
      * @param array|string $defaults Defaults array from the connect() method.
-     * @return array
      */
     protected function parseDefaults(array|string $defaults): array
     {
@@ -768,7 +749,6 @@ class RouteBuilder
      * @param string $template The route template.
      * @param array $defaults Default parameters.
      * @param array<string, mixed> $options Additional options parameters.
-     * @return \Cake\Routing\Route\Route
      * @throws \InvalidArgumentException when route class is invalid.
      * @throws \BadMethodCallException when the route to make conflicts with the current scope
      */
@@ -842,7 +822,6 @@ class RouteBuilder
      * @param array<string, mixed> $options An array matching the named elements in the route to regular expressions which that
      *   element should match. Also contains additional parameters such as which routed parameters should be
      *   shifted into the passed arguments. As well as supplying patterns for routing parameters.
-     * @return \Cake\Routing\Route\Route
      */
     public function redirect(string $template, array|string $url, array $options = []): Route
     {

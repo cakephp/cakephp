@@ -91,7 +91,6 @@ class Lock
      * Sets the Lock Registry instance.
      *
      * @param \Cake\Lock\LockRegistry<\Cake\Lock\LockEngine> $registry Injectable registry object.
-     * @return void
      */
     public static function setRegistry(LockRegistry $registry): void
     {
@@ -119,7 +118,6 @@ class Lock
      * @param string $name Name of the configuration.
      * @throws \Cake\Lock\Exception\InvalidArgumentException When configuration doesn't exist.
      * @throws \RuntimeException If engine loading fails.
-     * @return void
      */
     protected static function buildEngine(string $name): void
     {
@@ -145,7 +143,6 @@ class Lock
      * Get a lock engine instance.
      *
      * @param string $config The name of the configured lock backend.
-     * @return \Cake\Lock\LockInterface
      */
     public static function engine(string $config): LockInterface
     {
