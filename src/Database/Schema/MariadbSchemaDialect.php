@@ -24,6 +24,16 @@ namespace Cake\Database\Schema;
 class MariadbSchemaDialect extends MysqlSchemaDialect
 {
     /**
+     * @var string
+     */
+    protected const SRID_CLAUSE = ' REF_SYSTEM_ID=%d';
+
+    /**
+     * @var bool
+     */
+    protected const SRID_FOLLOWS_TYPE = true;
+
+    /**
      * Parse the default value if required.
      *
      * @param string $type The type of column
@@ -48,6 +58,21 @@ class MariadbSchemaDialect extends MysqlSchemaDialect
      */
     protected function describeGeometryColumns(string $table): array
     {
-        return [];
+        $sql = <<<SQL
+            SELECT
+                G_GEOMETRY_COLUMN AS name,
+                SRID AS srid
+            FROM information_schema.GEOMETRY_COLUMNS
+            WHERE G_TABLE_NAME = ? AND G_TABLE_SCHEMA = ?
+            SQL;
+
+        $schema = $this->_driver->config()['database'];
+        $columns = $this->_driver->execute($sql, [$table, $schema])->fetchAll('assoc');
+
+        // Unconstrained columns are reported with SRID 0 so there is no way to tell them
+        // apart from an explicit 0. Only report SRIDs that were actually set.
+        $columns = array_filter($columns, fn(array $column) => (int)$column['srid'] !== 0);
+
+        return array_combine(array_column($columns, 'name'), $columns);
     }
 }
