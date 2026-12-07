@@ -88,8 +88,6 @@ trait EntityTrait
      * Indicates whether this entity is yet to be persisted.
      * Entities default to assuming they are new. You can use Table::persisted()
      * to set the new flag on an entity based on records in the database.
-     *
-     * @var bool
      */
     protected bool $_new = true;
 
@@ -123,15 +121,11 @@ trait EntityTrait
 
     /**
      * The alias of the repository this entity came from
-     *
-     * @var string
      */
     protected string $_registryAlias = '';
 
     /**
      * Storing the current visitation status while recursing through entities getting errors.
-     *
-     * @var bool
      */
     protected bool $_hasBeenVisited = false;
 
@@ -139,8 +133,6 @@ trait EntityTrait
      * Whether the presence of a field is checked when accessing a property.
      *
      * If enabled an exception will be thrown when trying to access a non-existent property.
-     *
-     * @var bool
      */
     protected bool $requireFieldPresence = false;
 

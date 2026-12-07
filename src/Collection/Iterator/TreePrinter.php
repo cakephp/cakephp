@@ -51,15 +51,11 @@ class TreePrinter extends RecursiveIteratorIterator implements CollectionInterfa
 
     /**
      * Cached value for the current iteration element
-     *
-     * @var mixed
      */
     protected mixed $_current = null;
 
     /**
      * The string to use for prefixing the values according to their depth in the tree.
-     *
-     * @var string
      */
     protected string $_spacer;
 

@@ -54,8 +54,6 @@ class BreadcrumbsHelper extends Helper
 
     /**
      * The crumb list.
-     *
-     * @var array
      */
     protected array $crumbs = [];
 

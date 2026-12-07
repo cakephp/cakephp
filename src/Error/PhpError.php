@@ -21,24 +21,12 @@ namespace Cake\Error;
  */
 class PhpError
 {
-    /**
-     * @var int
-     */
     private int $code;
 
-    /**
-     * @var string
-     */
     private string $message;
 
-    /**
-     * @var string|null
-     */
     private ?string $file;
 
-    /**
-     * @var int|null
-     */
     private ?int $line;
 
     /**

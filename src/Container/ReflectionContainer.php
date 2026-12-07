@@ -17,14 +17,8 @@ class ReflectionContainer implements ArgumentResolverInterface, ContainerInterfa
     use ArgumentResolverTrait;
     use ContainerAwareTrait;
 
-    /**
-     * @var bool
-     */
     protected bool $cacheResolutions;
 
-    /**
-     * @var array
-     */
     protected array $cache = [];
 
     /**

@@ -80,15 +80,11 @@ class WebExceptionRenderer implements ExceptionRendererInterface
 
     /**
      * Template to render for {@link \Cake\Core\Exception\CakeException}
-     *
-     * @var string
      */
     protected string $template = '';
 
     /**
      * The method corresponding to the Exception this object is for.
-     *
-     * @var string
      */
     protected string $method = '';
 

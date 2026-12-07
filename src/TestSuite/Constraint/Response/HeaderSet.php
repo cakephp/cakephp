@@ -24,9 +24,6 @@ use Psr\Http\Message\ResponseInterface;
  */
 class HeaderSet extends ResponseBase
 {
-    /**
-     * @var string
-     */
     protected string $headerName;
 
     /**

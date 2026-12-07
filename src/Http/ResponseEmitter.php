@@ -33,8 +33,6 @@ class ResponseEmitter
 {
     /**
      * Maximum output buffering size for each iteration.
-     *
-     * @var int
      */
     protected int $maxBufferLength;
 

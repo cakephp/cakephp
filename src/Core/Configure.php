@@ -52,8 +52,6 @@ class Configure
 
     /**
      * Flag to track whether ini_set exists.
-     *
-     * @var bool|null
      */
     protected static ?bool $_hasIniSet = null;
 

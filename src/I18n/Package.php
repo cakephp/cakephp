@@ -32,15 +32,11 @@ class Package
     /**
      * The name of a fallback package to use when a message key does not
      * exist.
-     *
-     * @var string|null
      */
     protected ?string $fallback = null;
 
     /**
      * The name of the formatter to use when formatting translated messages.
-     *
-     * @var string
      */
     protected string $formatter;
 

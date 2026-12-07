@@ -25,9 +25,6 @@ use PHPUnit\Framework\Constraint\Constraint;
  */
 class SessionHasKey extends Constraint
 {
-    /**
-     * @var string
-     */
     protected string $path;
 
     /**

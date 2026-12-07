@@ -160,8 +160,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Whether to use I18n functions for translating default error messages
-     *
-     * @var bool
      */
     protected bool $_useI18n;
 
@@ -182,8 +180,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Whether to apply last flag to generated rule(s).
-     *
-     * @var bool
      */
     protected bool $_stopOnFailure = false;
 

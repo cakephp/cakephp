@@ -36,78 +36,56 @@ class BasePlugin implements PluginInterface
 
     /**
      * Do bootstrapping or not
-     *
-     * @var bool
      */
     protected bool $bootstrapEnabled = true;
 
     /**
      * Console middleware
-     *
-     * @var bool
      */
     protected bool $consoleEnabled = true;
 
     /**
      * Enable middleware
-     *
-     * @var bool
      */
     protected bool $middlewareEnabled = true;
 
     /**
      * Register container services
-     *
-     * @var bool
      */
     protected bool $servicesEnabled = true;
 
     /**
      * Load routes or not
-     *
-     * @var bool
      */
     protected bool $routesEnabled = true;
 
     /**
      * Load events or not
-     *
-     * @var bool
      */
     protected bool $eventsEnabled = true;
 
     /**
      * The path to this plugin.
-     *
-     * @var string|null
      */
     protected ?string $path = null;
 
     /**
      * The class path for this plugin.
-     *
-     * @var string|null
      */
     protected ?string $classPath = null;
 
     /**
      * The config path for this plugin.
-     *
-     * @var string|null
      */
     protected ?string $configPath = null;
 
     /**
      * The templates path for this plugin.
-     *
-     * @var string|null
      */
     protected ?string $templatePath = null;
 
     /**
      * The name of this plugin
-     *
-     * @var string|null
      */
     protected ?string $name = null;
 

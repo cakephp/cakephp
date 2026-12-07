@@ -44,8 +44,6 @@ class Translator
 
     /**
      * The locale being used for translations.
-     *
-     * @var string
      */
     protected string $locale;
 

@@ -52,57 +52,41 @@ class ViewBuilder implements JsonSerializable
 
     /**
      * The subdirectory to the template.
-     *
-     * @var string|null
      */
     protected ?string $_templatePath = null;
 
     /**
      * The template file to render.
-     *
-     * @var string|null
      */
     protected ?string $_template = null;
 
     /**
      * The plugin name to use.
-     *
-     * @var string|null
      */
     protected ?string $_plugin = null;
 
     /**
      * The theme name to use.
-     *
-     * @var string|null
      */
     protected ?string $_theme = null;
 
     /**
      * The layout name to render.
-     *
-     * @var string|null
      */
     protected ?string $_layout = null;
 
     /**
      * Whether autoLayout should be enabled.
-     *
-     * @var bool
      */
     protected bool $_autoLayout = true;
 
     /**
      * The layout path to build the view with.
-     *
-     * @var string|null
      */
     protected ?string $_layoutPath = null;
 
     /**
      * The view variables to use
-     *
-     * @var string|null
      */
     protected ?string $_name = null;
 
@@ -135,8 +119,6 @@ class ViewBuilder implements JsonSerializable
 
     /**
      * The helpers to use
-     *
-     * @var array
      */
     protected array $_helpers = [];
 

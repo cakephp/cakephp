@@ -36,8 +36,6 @@ class Route
     /**
      * An array of named segments in a Route.
      * `/{controller}/{action}/{id}` has 3 key elements
-     *
-     * @var array
      */
     public array $keys = [];
 
@@ -50,37 +48,27 @@ class Route
 
     /**
      * Default parameters for a Route
-     *
-     * @var array
      */
     public array $defaults = [];
 
     /**
      * The routes template string.
-     *
-     * @var string
      */
     public string $template;
 
     /**
      * Is this route a greedy route? Greedy routes have a `/*` in their
      * template
-     *
-     * @var bool
      */
     protected bool $_greedy = false;
 
     /**
      * The compiled route regular expression
-     *
-     * @var string|null
      */
     protected ?string $_compiledRoute = null;
 
     /**
      * The name for a route. Fetch with Route::getName();
-     *
-     * @var string|null
      */
     protected ?string $_name = null;
 
@@ -93,8 +81,6 @@ class Route
 
     /**
      * List of middleware that should be applied.
-     *
-     * @var array
      */
     protected array $middleware = [];
 

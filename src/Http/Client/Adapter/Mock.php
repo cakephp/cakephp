@@ -34,8 +34,6 @@ class Mock implements AdapterInterface
 {
     /**
      * List of mocked responses.
-     *
-     * @var array
      */
     protected array $responses = [];
 

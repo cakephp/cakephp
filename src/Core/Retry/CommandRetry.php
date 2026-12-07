@@ -34,14 +34,8 @@ class CommandRetry
      */
     protected RetryStrategyInterface $strategy;
 
-    /**
-     * @var int
-     */
     protected int $maxRetries;
 
-    /**
-     * @var int
-     */
     protected int $numRetries;
 
     /**

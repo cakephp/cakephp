@@ -44,8 +44,6 @@ class HelpCommand extends BaseCommand implements CommandCollectionAwareInterface
 
     /**
      * The header line rendered above command listings.
-     *
-     * @var string|null
      */
     protected ?string $headerLine = null;
 

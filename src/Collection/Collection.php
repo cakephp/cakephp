@@ -36,8 +36,6 @@ class Collection extends IteratorIterator implements CollectionInterface
 
     /**
      * Whether or not the items in this collection are an array.
-     *
-     * @var bool
      */
     protected bool $innerIsArray = false;
 

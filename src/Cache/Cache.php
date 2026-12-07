@@ -87,8 +87,6 @@ class Cache
 
     /**
      * Flag for tracking whether caching is enabled.
-     *
-     * @var bool
      */
     protected static bool $_enabled = true;
 

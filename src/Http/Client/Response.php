@@ -86,8 +86,6 @@ class Response extends Message implements ResponseInterface
 
     /**
      * The status code of the response.
-     *
-     * @var int
      */
     protected int $code = 0;
 
@@ -100,8 +98,6 @@ class Response extends Message implements ResponseInterface
 
     /**
      * The reason phrase for the status code
-     *
-     * @var string
      */
     protected string $reasonPhrase = '';
 
@@ -114,8 +110,6 @@ class Response extends Message implements ResponseInterface
 
     /**
      * Cached decoded JSON data.
-     *
-     * @var mixed
      */
     protected mixed $_json = null;
 

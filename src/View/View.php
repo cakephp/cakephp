@@ -97,15 +97,11 @@ class View implements EventDispatcherInterface
 
     /**
      * The name of the plugin.
-     *
-     * @var string|null
      */
     protected ?string $plugin = null;
 
     /**
      * Name of the controller that created the View if any.
-     *
-     * @var string
      */
     protected string $name = '';
 
@@ -118,16 +114,12 @@ class View implements EventDispatcherInterface
 
     /**
      * The name of the subfolder containing templates for this View.
-     *
-     * @var string
      */
     protected string $templatePath = '';
 
     /**
      * The name of the template file to render. The name specified
      * is the filename in `templates/<SubFolder>/` without the .php extension.
-     *
-     * @var string
      */
     protected string $template = '';
 
@@ -135,23 +127,17 @@ class View implements EventDispatcherInterface
      * The name of the layout file to render the template inside of. The name specified
      * is the filename of the layout in `templates/layout/` without the .php
      * extension.
-     *
-     * @var string
      */
     protected string $layout = 'default';
 
     /**
      * The name of the layouts subfolder containing layouts for this View.
-     *
-     * @var string
      */
     protected string $layoutPath = '';
 
     /**
      * Turns on or off CakePHP's conventional mode of applying layout files. On by default.
      * Setting to off means that layouts will not be automatically applied to rendered templates.
-     *
-     * @var bool
      */
     protected bool $autoLayout = true;
 
@@ -164,23 +150,17 @@ class View implements EventDispatcherInterface
 
     /**
      * File extension. Defaults to ".php".
-     *
-     * @var string
      */
     protected string $_ext = '.php';
 
     /**
      * Sub-directory for this template file. This is often used for extension based routing.
      * Eg. With an `xml` extension, $subDir would be `xml/`
-     *
-     * @var string
      */
     protected string $subDir = '';
 
     /**
      * The view theme to use.
-     *
-     * @var string|null
      */
     protected ?string $theme = null;
 
@@ -205,7 +185,6 @@ class View implements EventDispatcherInterface
      * the default configuration elements are stored under. You can also choose a cache config
      * per element.
      *
-     * @var string
      * @see \Cake\View\View::element()
      */
     protected string $elementCache = 'default';
@@ -213,8 +192,6 @@ class View implements EventDispatcherInterface
     /**
      * The merge strategy for config options.
      * Can be MERGE_DEEP (recursive merge, default for BC) or MERGE_SHALLOW (simple merge).
-     *
-     * @var string
      */
     protected string $configMergeStrategy = ViewBuilder::MERGE_DEEP;
 
@@ -258,16 +235,12 @@ class View implements EventDispatcherInterface
 
     /**
      * The currently rendering view file. Used for resolving parent files.
-     *
-     * @var string
      */
     protected string $_current = '';
 
     /**
      * Currently rendering an element. Used for finding parent fragments
      * for elements.
-     *
-     * @var string
      */
     protected string $_currentType = '';
 

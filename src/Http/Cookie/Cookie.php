@@ -53,22 +53,16 @@ class Cookie implements CookieInterface
 {
     /**
      * Cookie name
-     *
-     * @var string
      */
     protected string $name = '';
 
     /**
      * Raw Cookie value.
-     *
-     * @var array|string
      */
     protected array|string $value = '';
 
     /**
      * Whether a JSON value has been expanded into an array.
-     *
-     * @var bool
      */
     protected bool $isExpanded = false;
 
@@ -81,29 +75,21 @@ class Cookie implements CookieInterface
 
     /**
      * Path
-     *
-     * @var string
      */
     protected string $path = '/';
 
     /**
      * Domain
-     *
-     * @var string
      */
     protected string $domain = '';
 
     /**
      * Secure
-     *
-     * @var bool
      */
     protected bool $secure = false;
 
     /**
      * HTTP only
-     *
-     * @var bool
      */
     protected bool $httpOnly = false;
 

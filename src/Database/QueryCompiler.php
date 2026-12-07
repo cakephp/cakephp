@@ -80,8 +80,6 @@ class QueryCompiler
 
     /**
      * Indicate whether aliases in SELECT clause need to be always quoted.
-     *
-     * @var bool
      */
     protected bool $_quotedSelectAliases = false;
 

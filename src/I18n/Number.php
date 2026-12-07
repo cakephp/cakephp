@@ -58,22 +58,16 @@ class Number
 
     /**
      * Default currency used by Number::currency()
-     *
-     * @var string|null
      */
     protected static ?string $_defaultCurrency = null;
 
     /**
      * Default currency format used by Number::currency()
-     *
-     * @var string|null
      */
     protected static ?string $_defaultCurrencyFormat = null;
 
     /**
      * Default units used by Number::toReadableSize()
-     *
-     * @var bool
      */
     protected static bool $useIecUnits = false;
 

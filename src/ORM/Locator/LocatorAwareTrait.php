@@ -27,8 +27,6 @@ trait LocatorAwareTrait
 {
     /**
      * This object's default table alias.
-     *
-     * @var string|null
      */
     protected ?string $defaultTable = null;
 

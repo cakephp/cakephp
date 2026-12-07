@@ -24,9 +24,6 @@ use Psr\Http\Message\ResponseInterface;
  */
 class BodyContains extends ResponseBase
 {
-    /**
-     * @var bool
-     */
     protected bool $ignoreCase;
 
     /**

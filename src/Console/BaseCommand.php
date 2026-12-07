@@ -51,8 +51,6 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
 
     /**
      * The name of this command.
-     *
-     * @var string
      */
     protected string $name = 'cake unknown';
 

@@ -49,22 +49,16 @@ class Session
 
     /**
      * Indicates whether the sessions has already started
-     *
-     * @var bool
      */
     protected bool $_started = false;
 
     /**
      * The time in seconds the session will be valid for
-     *
-     * @var int
      */
     protected int $_lifetime = 0;
 
     /**
      * Whether this session is running under a CLI environment
-     *
-     * @var bool
      */
     protected bool $_isCLI = false;
 

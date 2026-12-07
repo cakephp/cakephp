@@ -41,8 +41,6 @@ class StringAggExpression extends AggregateExpression
 
     /**
      * SQL syntax variant to render.
-     *
-     * @var string
      */
     protected string $syntax = self::SYNTAX_STANDARD;
 

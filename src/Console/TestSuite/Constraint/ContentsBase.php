@@ -24,14 +24,8 @@ use PHPUnit\Framework\Constraint\Constraint;
  */
 abstract class ContentsBase extends Constraint
 {
-    /**
-     * @var string
-     */
     protected string $contents;
 
-    /**
-     * @var string
-     */
     protected string $output;
 
     /**

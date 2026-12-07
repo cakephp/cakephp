@@ -24,8 +24,6 @@ class MissingOptionException extends ConsoleException
 {
     /**
      * The requested thing that was not found.
-     *
-     * @var string
      */
     protected string $requested = '';
 

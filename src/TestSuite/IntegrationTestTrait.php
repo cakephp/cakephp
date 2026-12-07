@@ -89,8 +89,6 @@ trait IntegrationTestTrait
 
     /**
      * The data used to build the next request.
-     *
-     * @var array
      */
     protected array $_request = [];
 
@@ -110,15 +108,11 @@ trait IntegrationTestTrait
 
     /**
      * Session data to use in the next request.
-     *
-     * @var array
      */
     protected array $_session = [];
 
     /**
      * Cookie data to use in the next request.
-     *
-     * @var array
      */
     protected array $_cookie = [];
 
@@ -131,15 +125,11 @@ trait IntegrationTestTrait
 
     /**
      * The last rendered view
-     *
-     * @var string|null
      */
     protected ?string $_viewName = null;
 
     /**
      * The last rendered layout
-     *
-     * @var string|null
      */
     protected ?string $_layoutName = null;
 
@@ -153,37 +143,26 @@ trait IntegrationTestTrait
     /**
      * Boolean flag for whether the request should have
      * a FormProtectionComponent token added.
-     *
-     * @var bool
      */
     protected bool $_securityToken = false;
 
     /**
      * Boolean flag for whether the request should have
      * a CSRF token added.
-     *
-     * @var bool
      */
     protected bool $_csrfToken = false;
 
     /**
      * Boolean flag for whether the request should re-store
      * flash messages
-     *
-     * @var bool
      */
     protected bool $_retainFlashMessages = false;
 
     /**
      * Stored flash messages before render
-     *
-     * @var array
      */
     protected array $_flashMessages = [];
 
-    /**
-     * @var string|null
-     */
     protected ?string $_cookieEncryptionKey = null;
 
     /**
@@ -195,8 +174,6 @@ trait IntegrationTestTrait
 
     /**
      * The name that will be used when retrieving the csrf token.
-     *
-     * @var string
      */
     protected string $_csrfKeyName = 'csrfToken';
 

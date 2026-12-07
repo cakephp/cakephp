@@ -21,9 +21,6 @@ namespace Cake\Error\Debug;
  */
 class ScalarNode implements NodeInterface
 {
-    /**
-     * @var string
-     */
     private string $type;
 
     /**

@@ -73,23 +73,17 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
 
     /**
      * Contains how many nested transactions have been started.
-     *
-     * @var int
      */
     protected int $_transactionLevel = 0;
 
     /**
      * Whether a transaction is active in this connection.
-     *
-     * @var bool
      */
     protected bool $_transactionStarted = false;
 
     /**
      * Whether this connection can and should use savepoints for nested
      * transactions.
-     *
-     * @var bool
      */
     protected bool $_useSavePoints = false;
 

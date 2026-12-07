@@ -28,8 +28,6 @@ class Event implements EventInterface
 {
     /**
      * Name of the event
-     *
-     * @var string
      */
     protected string $_name;
 
@@ -42,8 +40,6 @@ class Event implements EventInterface
 
     /**
      * Custom data for the method that receives the event
-     *
-     * @var array
      */
     protected array $_data;
 
@@ -51,15 +47,11 @@ class Event implements EventInterface
      * Property used to retain the result value of the event listeners
      *
      * Use setResult() and getResult() to set and get the result.
-     *
-     * @var mixed
      */
     protected mixed $result = null;
 
     /**
      * Flags an event as stopped or not, default is false
-     *
-     * @var bool
      */
     protected bool $_stopped = false;
 

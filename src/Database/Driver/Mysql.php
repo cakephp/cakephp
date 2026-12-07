@@ -121,15 +121,11 @@ class Mysql extends Driver
 
     /**
      * String used to start a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $_startQuote = '`';
 
     /**
      * String used to end a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $_endQuote = '`';
 
@@ -138,8 +134,6 @@ class Mysql extends Driver
      *
      * If the underlying server is MariaDB, its value will get set to `'mariadb'`
      * after `version()` method is called.
-     *
-     * @var string
      */
     protected string $serverType = self::SERVER_TYPE_MYSQL;
 

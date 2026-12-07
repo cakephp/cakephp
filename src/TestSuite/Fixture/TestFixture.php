@@ -38,8 +38,6 @@ class TestFixture implements FixtureInterface
 
     /**
      * Fixture Datasource
-     *
-     * @var string
      */
     public string $connection = 'test';
 
@@ -48,8 +46,6 @@ class TestFixture implements FixtureInterface
      *
      * If set, tableAlias must initially be empty.
      * $tableAlias will then be inflected as Inflector::camelize($table).
-     *
-     * @var string
      */
     public string $table = '';
 
@@ -63,15 +59,11 @@ class TestFixture implements FixtureInterface
      * from the class name using tableize() then camelize() to respect
      * custom Inflector rules. For plugin fixtures, the plugin name is
      * automatically prepended (e.g., `MyPlugin.Articles`).
-     *
-     * @var string
      */
     public string $tableAlias = '';
 
     /**
      * Fixture records to be inserted.
-     *
-     * @var array
      */
     public array $records = [];
 

@@ -39,8 +39,6 @@ class InsertIterator extends Collection
 
     /**
      * Holds whether the values collection is still valid. (has more records)
-     *
-     * @var bool
      */
     protected bool $_validValues = true;
 
@@ -54,8 +52,6 @@ class InsertIterator extends Collection
 
     /**
      * The property name to which values will be assigned
-     *
-     * @var string
      */
     protected string $_target;
 

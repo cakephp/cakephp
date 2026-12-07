@@ -61,8 +61,6 @@ class Stream implements AdapterInterface
 
     /**
      * Connection error list.
-     *
-     * @var array
      */
     protected array $_connectionErrors = [];
 

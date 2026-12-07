@@ -30,22 +30,16 @@ class ConsoleInputArgument
 {
     /**
      * Name of the argument.
-     *
-     * @var string
      */
     protected string $_name;
 
     /**
      * Help string
-     *
-     * @var string
      */
     protected string $_help;
 
     /**
      * Is this option required?
-     *
-     * @var bool
      */
     protected bool $_required;
 
@@ -58,15 +52,11 @@ class ConsoleInputArgument
 
     /**
      * Default value for this argument.
-     *
-     * @var string|null
      */
     protected ?string $_default = null;
 
     /**
      * The multiple separator.
-     *
-     * @var string|null
      */
     protected ?string $_separator = null;
 

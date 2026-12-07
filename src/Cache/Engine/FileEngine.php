@@ -80,8 +80,6 @@ class FileEngine extends CacheEngine
 
     /**
      * True unless FileEngine::__active(); fails
-     *
-     * @var bool
      */
     protected bool $_init = true;
 

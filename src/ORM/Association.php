@@ -95,15 +95,11 @@ abstract class Association
     /**
      * Name given to the association, it usually represents the alias
      * assigned to the target associated table
-     *
-     * @var string
      */
     protected string $_name;
 
     /**
      * The class name of the target table object
-     *
-     * @var string
      */
     protected string $_className;
 
@@ -133,15 +129,11 @@ abstract class Association
      * Whether the records on the target table are dependent on the source table,
      * often used to indicate that records should be removed if the owning record in
      * the source table is deleted.
-     *
-     * @var bool
      */
     protected bool $_dependent = false;
 
     /**
      * Whether cascaded deletes should also fire callbacks.
-     *
-     * @var bool
      */
     protected bool $_cascadeCallbacks = false;
 
@@ -161,32 +153,24 @@ abstract class Association
 
     /**
      * The type of join to be used when adding the association to a query
-     *
-     * @var string
      */
     protected string $_joinType = SelectQuery::JOIN_TYPE_LEFT;
 
     /**
      * The property name that should be filled with data from the target table
      * in the source table record.
-     *
-     * @var string
      */
     protected string $_propertyName;
 
     /**
      * The strategy name to be used to fetch associated records. Some association
      * types might not implement but one strategy to fetch records.
-     *
-     * @var string
      */
     protected string $_strategy = self::STRATEGY_JOIN;
 
     /**
      * The default finder name to use for fetching rows from the target table
      * With array value, finder name and default options are allowed.
-     *
-     * @var array|string
      */
     protected array|string $_finder = 'all';
 

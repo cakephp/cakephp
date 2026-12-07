@@ -27,15 +27,11 @@ class ValueBinder
      * Array containing a list of bound values to the conditions on this
      * object. Each array entry is another array structure containing the actual
      * bound value, its type and the placeholder it is bound to.
-     *
-     * @var array
      */
     protected array $_bindings = [];
 
     /**
      * A counter of parameters bound in this expression object
-     *
-     * @var int
      */
     protected int $_bindingsCount = 0;
 

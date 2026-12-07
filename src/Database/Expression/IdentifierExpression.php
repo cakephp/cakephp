@@ -32,14 +32,9 @@ class IdentifierExpression implements ExpressionInterface
 {
     /**
      * Holds the identifier string
-     *
-     * @var string
      */
     protected string $_identifier;
 
-    /**
-     * @var string|null
-     */
     protected ?string $collation = null;
 
     /**
