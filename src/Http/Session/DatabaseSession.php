@@ -18,7 +18,7 @@ declare(strict_types=1);
  */
 namespace Cake\Http\Session;
 
-use Cake\Http\RateLimit\ClockTrait;
+use Cake\Http\ClockTrait;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Table;
 

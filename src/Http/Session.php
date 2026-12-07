@@ -19,7 +19,6 @@ namespace Cake\Http;
 use Cake\Core\App;
 use Cake\Core\Exception\CakeException;
 use Cake\Error\Debugger;
-use Cake\Http\RateLimit\ClockTrait;
 use Cake\Utility\Hash;
 use InvalidArgumentException;
 use SessionHandlerInterface;
@@ -654,7 +653,7 @@ class Session
         $this->start();
         $params = session_get_cookie_params();
         unset($params['lifetime']);
-        $params['expires'] = (int)$this->currentTime() - 42000;
+        $params['expires'] = time() - 42000;
         setcookie(
             (string)session_name(),
             '',
