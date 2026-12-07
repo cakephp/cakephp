@@ -3489,8 +3489,6 @@ class RouterTest extends TestCase
 
     /**
      * Test url() doesn't let override parts of string route path
-     *
-     * @param array $params
      */
     #[DataProvider('invalidRoutePathParametersArrayProvider')]
     public function testUrlGenerationOverridingShortString(array $params): void
@@ -3506,8 +3504,6 @@ class RouterTest extends TestCase
 
     /**
      * Test url() doesn't let override parts of string route path from `_path` key
-     *
-     * @param array $params
      */
     #[DataProvider('invalidRoutePathParametersArrayProvider')]
     public function testUrlGenerationOverridingPathKey(array $params): void

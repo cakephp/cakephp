@@ -15,7 +15,6 @@ class TestCollection extends IteratorIterator implements CollectionInterface
     use CollectionTrait;
 
     /**
-     * @param iterable $items
      * @throws \InvalidArgumentException
      */
     public function __construct(iterable $items)

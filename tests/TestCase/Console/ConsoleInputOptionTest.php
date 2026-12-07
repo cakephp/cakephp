@@ -62,10 +62,6 @@ class ConsoleInputOptionTest extends TestCase
 
     /**
      * Test properties setters and getters.
-     *
-     * @param array $args
-     * @param string $method
-     * @param mixed $expected
      */
     #[DataProvider('dataProperties')]
     public function testProperties(array $args, string $method, mixed $expected): void
@@ -257,11 +253,6 @@ class ConsoleInputOptionTest extends TestCase
 
     /**
      * Test valid choice with value contain multiple and separator.
-     *
-     * @param array $choices
-     * @param string|null $separator
-     * @param bool $isBoolean
-     * @param string $value
      */
     #[DataProvider('dataValidChoiceSeparatorSuccess')]
     public function testValidChoiceSeparatorSuccess(array $choices, ?string $separator, bool $isBoolean, string $value): void
@@ -294,11 +285,6 @@ class ConsoleInputOptionTest extends TestCase
 
     /**
      * Test valid choice with value contain multiple and separator.
-     *
-     * @param array $choices
-     * @param string|null $separator
-     * @param bool $isBoolean
-     * @param string $value
      */
     #[DataProvider('dataValidChoiceSeparatorFail')]
     public function testValidChoiceSeparatorFail(array $choices, ?string $separator, bool $isBoolean, string $value): void
