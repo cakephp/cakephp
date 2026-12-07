@@ -479,7 +479,6 @@ class RouterTest extends TestCase
             'id' => '1',
             null,
         ]);
-        $expected = '/CakePlugin/1';
 
         Router::reload();
         $routes = Router::createRouteBuilder('/');
