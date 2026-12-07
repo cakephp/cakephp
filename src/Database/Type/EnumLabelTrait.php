@@ -36,8 +36,6 @@ trait EnumLabelTrait
      *
      * If the enum case has a `Label` attribute, it will return the label defined in the attribute.
      * Otherwise, it will return a humanized version of the enum case name.
-     *
-     * @return string
      */
     public function label(): string
     {

@@ -59,7 +59,6 @@ class FlashParamEquals extends Constraint
      * Compare to flash message(s)
      *
      * @param mixed $other Value to compare with
-     * @return bool
      */
     public function matches(mixed $other): bool
     {
@@ -85,8 +84,6 @@ class FlashParamEquals extends Constraint
 
     /**
      * Assertion message string
-     *
-     * @return string
      */
     public function toString(): string
     {

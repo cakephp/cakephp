@@ -27,17 +27,11 @@ class DependenciesController extends Controller
         parent::__construct($request, $name, $eventManager);
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
     public function requiredString(string $str): Response
     {
         return $this->response->withStringBody(json_encode(compact('str')));
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
     public function optionalString(string $str = 'default val'): Response
     {
         return $this->response->withStringBody(json_encode(compact('str')));
@@ -68,7 +62,6 @@ class DependenciesController extends Controller
 
     /**
      * @param mixed $any
-     * @return \Cake\Http\Response
      */
     public function optionalDep($any = null, ?string $str = null, ?stdClass $dep = null): Response
     {
@@ -77,7 +70,6 @@ class DependenciesController extends Controller
 
     /**
      * @param \TestApp\ReflectionDependency $dep
-     * @return \Cake\Http\Response
      */
     public function reflectionDep(ReflectionDependency $dep): Response
     {
@@ -86,7 +78,6 @@ class DependenciesController extends Controller
 
     /**
      * @param mixed $any
-     * @return \Cake\Http\Response
      */
     public function requiredDep(stdClass $dep, $any = null, ?string $str = null): Response
     {
@@ -121,17 +112,11 @@ class DependenciesController extends Controller
         return $this->response->withStringBody(json_encode($dto->toArray()));
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
     public function variadic(): Response
     {
         return $this->response->withStringBody(json_encode(['args' => func_get_args()]));
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
     public function spread(string ...$args): Response
     {
         return $this->response->withStringBody(json_encode(['args' => $args]));
@@ -139,7 +124,6 @@ class DependenciesController extends Controller
 
     /**
      * @param mixed $one
-     * @return \Cake\Http\Response
      */
     public function requiredParam($one): Response
     {

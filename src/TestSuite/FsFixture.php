@@ -45,7 +45,6 @@ final class FsFixture
      * Build the absolute path for a subpath of a previously created root.
      *
      * @param string $name Root name and optional relative path, e.g. `root/src`.
-     * @return string
      */
     public static function path(string $name): string
     {
@@ -58,7 +57,6 @@ final class FsFixture
      * @param array $structure Nested arrays create directories; string values
      *   are written as file contents.
      * @param string $parent Absolute path of the directory to create in.
-     * @return void
      */
     public static function create(array $structure, string $parent): void
     {
@@ -77,17 +75,12 @@ final class FsFixture
 
     /**
      * Remove the per-process root and all its contents.
-     *
-     * @return void
      */
     public static function tearDown(): void
     {
         self::remove(self::baseDir());
     }
 
-    /**
-     * @return string
-     */
     private static function baseDir(): string
     {
         return sys_get_temp_dir() . DS . 'cakephp-fs-' . getmypid();
@@ -97,7 +90,6 @@ final class FsFixture
      * Recursively delete a path if it exists.
      *
      * @param string $path
-     * @return void
      */
     private static function remove(string $path): void
     {
@@ -129,7 +121,6 @@ final class FsFixture
      * Links are removed first, so that none of them are left dangling by the removal of their target.
      *
      * @param string $path
-     * @return void
      */
     private static function removeLinks(string $path): void
     {

@@ -36,9 +36,6 @@ class TestsAppsController extends AppController
         $this->set('var', $var);
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
     public function some_method(): Response
     {
         return $this->response->withStringBody('5');
@@ -66,9 +63,6 @@ class TestsAppsController extends AppController
         return $this->redirect('http://cakephp.org', 301);
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
     public function set_type(): Response
     {
         return $this->response->withType('json');

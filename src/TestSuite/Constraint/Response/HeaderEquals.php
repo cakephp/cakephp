@@ -39,7 +39,6 @@ class HeaderEquals extends ResponseBase
      * Checks assertion
      *
      * @param mixed $other Expected content
-     * @return bool
      */
     public function matches(mixed $other): bool
     {
@@ -48,8 +47,6 @@ class HeaderEquals extends ResponseBase
 
     /**
      * Assertion message
-     *
-     * @return string
      */
     public function toString(): string
     {

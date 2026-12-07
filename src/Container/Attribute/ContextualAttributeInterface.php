@@ -37,7 +37,6 @@ interface ContextualAttributeInterface
      *
      * @param \ReflectionParameter $parameter The parameter being resolved.
      * @param \Psr\Container\ContainerInterface $container The container (parent container when available).
-     * @return mixed
      */
     public function resolve(ReflectionParameter $parameter, ContainerInterface $container): mixed;
 }

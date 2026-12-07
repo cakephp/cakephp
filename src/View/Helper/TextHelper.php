@@ -208,7 +208,6 @@ class TextHelper extends Helper
      *
      * @param string $text The text to operate on
      * @param array<string, mixed> $options An array of options to use for the HTML.
-     * @return string
      * @see \Cake\View\Helper\TextHelper::autoLinkEmails()
      */
     protected function linkEmails(string $text, array $options): string

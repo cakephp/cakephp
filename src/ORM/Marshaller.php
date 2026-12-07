@@ -910,7 +910,6 @@ class Marshaller
      * @param \Cake\Datasource\EntityInterface $entity The entity that was marshaled.
      * @param array $data readOnly $data to use.
      * @param array<string, mixed> $options List of options that are readOnly.
-     * @return void
      */
     protected function dispatchAfterMarshal(EntityInterface $entity, array $data, array $options = []): void
     {
@@ -927,7 +926,6 @@ class Marshaller
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to extract the field from.
      * @param string $field The field to extract.
-     * @return mixed
      */
     protected function fieldValue(EntityInterface $entity, string $field): mixed
     {

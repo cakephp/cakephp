@@ -52,8 +52,6 @@ class DebugContext
 
     /**
      * Return a clone with increased depth.
-     *
-     * @return static
      */
     public function withAddedDepth(): static
     {
@@ -65,8 +63,6 @@ class DebugContext
 
     /**
      * Get the remaining depth levels
-     *
-     * @return int
      */
     public function remainingDepth(): int
     {
@@ -80,7 +76,6 @@ class DebugContext
      * it will be added and the id will be returned.
      *
      * @param object $object The object to get a reference for.
-     * @return int
      */
     public function getReferenceId(object $object): int
     {
@@ -97,7 +92,6 @@ class DebugContext
      * Check whether an object has been seen before.
      *
      * @param object $object The object to get a reference for.
-     * @return bool
      */
     public function hasReference(object $object): bool
     {

@@ -81,7 +81,6 @@ readonly class AttributeInfo implements JsonSerializable
      * Create from array data.
      *
      * @param array<string, mixed> $data Data array
-     * @return self
      */
     public static function fromArray(array $data): self
     {

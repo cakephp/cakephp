@@ -91,7 +91,6 @@ trait CellTrait
      * @param string $action The action name.
      * @param string|null $plugin The plugin name.
      * @param array<string, mixed> $options The constructor options for the cell.
-     * @return \Cake\View\Cell
      */
     protected function createCell(string $className, string $action, ?string $plugin, array $options): Cell
     {

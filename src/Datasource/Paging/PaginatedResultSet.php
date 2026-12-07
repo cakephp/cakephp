@@ -83,8 +83,6 @@ class PaginatedResultSet implements JsonSerializable, PaginatedInterface
 
     /**
      * Provide data which should be serialized to JSON.
-     *
-     * @return array
      */
     public function jsonSerialize(): array
     {

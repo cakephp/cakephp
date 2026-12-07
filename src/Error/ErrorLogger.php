@@ -206,7 +206,6 @@ class ErrorLogger implements ErrorLoggerInterface
      * Get the request context for an error/exception trace.
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request to read from.
-     * @return string
      */
     public function getRequestContext(ServerRequestInterface $request): string
     {

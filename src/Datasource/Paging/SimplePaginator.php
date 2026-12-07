@@ -84,7 +84,6 @@ class SimplePaginator extends NumericPaginator
      *
      * @param \Cake\Datasource\QueryInterface $query Query instance.
      * @param array $data Pagination data.
-     * @return int|null
      */
     protected function getCount(QueryInterface $query, array $data): ?int
     {

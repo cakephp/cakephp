@@ -125,7 +125,6 @@ class SelectLoader
      * iterator. The options accepted by this method are the same as `Association::eagerLoader()`
      *
      * @param array<string, mixed> $options Same options as `Association::eagerLoader()`
-     * @return \Closure
      */
     public function buildEagerLoader(array $options): Closure
     {
@@ -235,7 +234,6 @@ class SelectLoader
      *
      * @param array|string $finderData The finder name or an array having the name as key
      * and options as value.
-     * @return array
      */
     protected function extractFinder(array|string $finderData): array
     {
@@ -256,7 +254,6 @@ class SelectLoader
      *
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $fetchQuery The association fetching query
      * @param array<string> $key The foreign key fields to check
-     * @return void
      * @throws \InvalidArgumentException
      */
     protected function assertFieldsPresent(SelectQuery $fetchQuery, array $key): void
@@ -346,7 +343,6 @@ class SelectLoader
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query Target table's query
      * @param mixed $field The original selected field.
      * @param string $aliasedTable The alias assigned to the joined subquery.
-     * @return mixed
      */
     protected function rewriteJoinIdentifier(SelectQuery $query, mixed $field, string $aliasedTable): mixed
     {
@@ -401,7 +397,6 @@ class SelectLoader
      * @param array<string> $keys the fields that should be used for filtering
      * @param mixed $filter the value that should be used to match for $key
      * @param string $operator The operator for comparing the tuples
-     * @return \Cake\Database\Expression\TupleComparison
      */
     protected function createTupleCondition(
         SelectQuery $query,
@@ -643,7 +638,6 @@ class SelectLoader
      * Checks whether a column aggregates rows, in which case it must stay out of the GROUP BY.
      *
      * @param mixed $column The column to check.
-     * @return bool
      */
     protected function isAggregate(mixed $column): bool
     {
@@ -713,7 +707,6 @@ class SelectLoader
      * @param array<string, mixed> $resultMap an array with the foreignKey as keys and
      * the corresponding target table results as value.
      * @param array<string, mixed> $options The options passed to the eagerLoader method
-     * @return \Closure
      */
     protected function resultInjector(SelectQuery $fetchQuery, array $resultMap, array $options): Closure
     {
@@ -751,7 +744,6 @@ class SelectLoader
      * @param array<string, mixed> $resultMap A keyed arrays containing the target table
      * @param array<string> $sourceKeys An array with aliased keys to match
      * @param string $nestKey The key under which results should be nested
-     * @return \Closure
      */
     protected function multiKeysInjector(array $resultMap, array $sourceKeys, string $nestKey): Closure
     {

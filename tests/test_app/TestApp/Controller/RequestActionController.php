@@ -34,8 +34,6 @@ class RequestActionController extends AppController
 
     /**
      * test_request_action method
-     *
-     * @return \Cake\Http\Response
      */
     public function test_request_action(): Response
     {
@@ -47,7 +45,6 @@ class RequestActionController extends AppController
      *
      * @param mixed $id
      * @param mixed $other
-     * @return \Cake\Http\Response
      */
     public function another_ra_test($id, $other): Response
     {
@@ -56,8 +53,6 @@ class RequestActionController extends AppController
 
     /**
      * normal_request_action method
-     *
-     * @return \Cake\Http\Response
      */
     public function normal_request_action(): Response
     {
@@ -66,8 +61,6 @@ class RequestActionController extends AppController
 
     /**
      * returns $this->here as body
-     *
-     * @return \Cake\Http\Response
      */
     public function return_here(): Response
     {
@@ -76,8 +69,6 @@ class RequestActionController extends AppController
 
     /**
      * post pass, testing post passing
-     *
-     * @return \Cake\Http\Response
      */
     public function post_pass(): Response
     {
@@ -86,8 +77,6 @@ class RequestActionController extends AppController
 
     /**
      * query pass, testing query passing
-     *
-     * @return \Cake\Http\Response
      */
     public function query_pass(): Response
     {
@@ -96,8 +85,6 @@ class RequestActionController extends AppController
 
     /**
      * cookie pass, testing cookie passing
-     *
-     * @return \Cake\Http\Response
      */
     public function cookie_pass(): Response
     {
@@ -106,8 +93,6 @@ class RequestActionController extends AppController
 
     /**
      * test param passing and parsing.
-     *
-     * @return \Cake\Http\Response
      */
     public function params_pass(): Response
     {
@@ -124,8 +109,6 @@ class RequestActionController extends AppController
 
     /**
      * param check method.
-     *
-     * @return \Cake\Http\Response
      */
     public function param_check(): Response
     {
@@ -140,8 +123,6 @@ class RequestActionController extends AppController
 
     /**
      * Tests session transmission
-     *
-     * @return \Cake\Http\Response
      */
     public function session_test(): Response
     {
@@ -150,8 +131,6 @@ class RequestActionController extends AppController
 
     /**
      * Tests input data transmission
-     *
-     * @return \Cake\Http\Response
      */
     public function input_test(): Response
     {
@@ -172,8 +151,6 @@ class RequestActionController extends AppController
 
     /**
      * Tests uploaded files
-     *
-     * @return \Cake\Http\Response
      */
     public function uploaded_files(): Response
     {

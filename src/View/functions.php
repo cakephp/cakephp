@@ -22,7 +22,6 @@ namespace Cake\View;
  * This function marks markup as trusted; it does not sanitize it.
  *
  * @param string $html The trusted HTML.
- * @return \Cake\View\HtmlString
  */
 function html(string $html): HtmlString
 {

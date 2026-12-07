@@ -67,7 +67,6 @@ class Basic implements AuthenticationInterface, ProxyAuthenticationInterface
      *
      * @param string $user Username.
      * @param string $pass Password.
-     * @return string
      */
     protected function generateHeader(string $user, #[SensitiveParameter] string $pass): string
     {

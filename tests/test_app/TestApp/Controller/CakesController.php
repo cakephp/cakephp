@@ -19,8 +19,6 @@ class CakesController extends Controller
 
     /**
      * index method
-     *
-     * @return \Cake\Http\Response
      */
     public function index(): Response
     {

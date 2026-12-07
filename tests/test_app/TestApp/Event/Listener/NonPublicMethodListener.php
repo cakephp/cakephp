@@ -17,7 +17,6 @@ class NonPublicMethodListener
      * Protected handler that must not be registered by the connector.
      *
      * @param \Cake\Event\EventInterface $event Dispatched event.
-     * @return void
      */
     #[EventListener('Order.afterPlace')]
     protected function handle(EventInterface $event): void

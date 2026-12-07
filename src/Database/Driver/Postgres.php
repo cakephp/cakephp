@@ -161,7 +161,6 @@ class Postgres extends Driver
      * Sets connection encoding
      *
      * @param string $encoding The encoding to use.
-     * @return void
      */
     public function setEncoding(string $encoding): void
     {
@@ -174,7 +173,6 @@ class Postgres extends Driver
      * postgres will fallback to looking the relation into defined default schema
      *
      * @param string $schema The schema names to set `search_path` to.
-     * @return void
      */
     public function setSchema(string $schema): void
     {
@@ -184,8 +182,6 @@ class Postgres extends Driver
 
     /**
      * Get the SQL for disabling foreign keys.
-     *
-     * @return string
      */
     public function disableForeignKeySQL(): string
     {
@@ -264,7 +260,6 @@ class Postgres extends Driver
      * SQL dialect.
      *
      * @param \Cake\Database\Expression\StringAggExpression $expression The expression to convert.
-     * @return void
      */
     protected function transformStringAggExpression(StringAggExpression $expression): void
     {
@@ -277,7 +272,6 @@ class Postgres extends Driver
      * Changes identifier expression into postgresql format.
      *
      * @param \Cake\Database\Expression\IdentifierExpression $expression The expression to transform.
-     * @return void
      */
     protected function transformIdentifierExpression(IdentifierExpression $expression): void
     {
@@ -294,7 +288,6 @@ class Postgres extends Driver
      *
      * @param \Cake\Database\Expression\FunctionExpression $expression The function expression to convert
      *   to postgres SQL.
-     * @return void
      */
     protected function transformFunctionExpression(FunctionExpression $expression): void
     {
@@ -376,7 +369,6 @@ class Postgres extends Driver
      * Changes string expression into postgresql format.
      *
      * @param \Cake\Database\Expression\StringExpression $expression The string expression to transform.
-     * @return void
      */
     protected function transformStringExpression(StringExpression $expression): void
     {

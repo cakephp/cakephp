@@ -138,8 +138,6 @@ class PostsController extends AppController
 
     /**
      * Post endpoint for integration testing with security component.
-     *
-     * @return void
      */
     public function securePost(): Response
     {
@@ -170,9 +168,6 @@ class PostsController extends AppController
         return $this->getResponse()->withHeader('X-Cake', 'custom header');
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
     public function hostData(): Response
     {
         $data = [
@@ -183,17 +178,11 @@ class PostsController extends AppController
         return $this->getResponse()->withStringBody(json_encode($data));
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
     public function empty_response(): Response
     {
         return $this->getResponse()->withStringBody('');
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
     public function secretCookie(): Response
     {
         return $this->response
@@ -216,9 +205,6 @@ class PostsController extends AppController
         throw new RedirectException('/posts', 302, $headers);
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
     public function stacked_flash(): Response
     {
         $this->Flash->error('Error 1');

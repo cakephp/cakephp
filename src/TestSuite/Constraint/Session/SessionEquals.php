@@ -38,7 +38,6 @@ class SessionEquals extends Constraint
      * Compare session value
      *
      * @param mixed $other Value to compare with
-     * @return bool
      */
     public function matches(mixed $other): bool
     {
@@ -50,8 +49,6 @@ class SessionEquals extends Constraint
 
     /**
      * Assertion message
-     *
-     * @return string
      */
     public function toString(): string
     {

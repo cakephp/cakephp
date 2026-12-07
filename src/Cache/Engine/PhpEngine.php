@@ -402,7 +402,6 @@ class PhpEngine extends CacheEngine
      * Clear all cache files in a directory matching the prefix
      *
      * @param string $path Directory path
-     * @return void
      */
     protected function clearDirectory(string $path): void
     {
@@ -445,8 +444,6 @@ class PhpEngine extends CacheEngine
 
     /**
      * Determine if cache directory is writable
-     *
-     * @return bool
      */
     protected function active(): bool
     {

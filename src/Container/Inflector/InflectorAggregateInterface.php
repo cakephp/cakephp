@@ -14,13 +14,11 @@ interface InflectorAggregateInterface extends ContainerAwareInterface, IteratorA
     /**
      * @param string $type
      * @param callable|null $callback
-     * @return \Cake\Container\Inflector\Inflector
      */
     public function add(string $type, ?callable $callback = null): Inflector;
 
     /**
      * @param object $object
-     * @return mixed
      */
     public function inflect(object $object): mixed;
 }

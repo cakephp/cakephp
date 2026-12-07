@@ -52,7 +52,6 @@ class ClosureDecoratorMiddleware implements MiddlewareInterface
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request Request instance.
      * @param \Psr\Http\Server\RequestHandlerInterface $handler Request handler instance.
-     * @return \Psr\Http\Message\ResponseInterface
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
@@ -64,7 +63,6 @@ class ClosureDecoratorMiddleware implements MiddlewareInterface
 
     /**
      * @internal
-     * @return \Closure
      */
     public function getCallable(): Closure
     {

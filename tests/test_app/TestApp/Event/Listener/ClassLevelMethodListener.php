@@ -23,7 +23,6 @@ class ClassLevelMethodListener
      * Handles an order placement event.
      *
      * @param \Cake\Event\EventInterface $event Dispatched event.
-     * @return void
      */
     public function handleOrder(EventInterface $event): void
     {

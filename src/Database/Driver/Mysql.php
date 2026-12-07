@@ -51,7 +51,6 @@ class Mysql extends Driver
      * Translates IS [NOT] DISTINCT FROM into MySQL-specific syntax.
      *
      * @param \Cake\Database\Expression\DistinctComparisonExpression $expression The expression to translate.
-     * @return void
      */
     protected function transformDistinctComparisonExpression(DistinctComparisonExpression $expression): void
     {
@@ -68,7 +67,6 @@ class Mysql extends Driver
      * Translates portable string aggregation to MySQL specific syntax.
      *
      * @param \Cake\Database\Expression\StringAggExpression $expression The expression to translate.
-     * @return void
      */
     protected function transformStringAggExpression(StringAggExpression $expression): void
     {
@@ -90,7 +88,6 @@ class Mysql extends Driver
      * SQL dialect.
      *
      * @param \Cake\Database\Expression\FunctionExpression $expression The function expression to convert.
-     * @return void
      */
     protected function transformFunctionExpression(FunctionExpression $expression): void
     {
@@ -278,8 +275,6 @@ class Mysql extends Driver
 
     /**
      * Get the SQL for disabling foreign keys.
-     *
-     * @return string
      */
     public function disableForeignKeySQL(): string
     {
