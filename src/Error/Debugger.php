@@ -93,8 +93,6 @@ class Debugger
 
     /**
      * Holds current output data when outputFormat is false.
-     *
-     * @var array
      */
     protected array $_data = [];
 

@@ -42,8 +42,6 @@ class PluginLoadCommand extends Command
 
     /**
      * Config file
-     *
-     * @var string
      */
     protected string $configFile = CONFIG . 'plugins.php';
 

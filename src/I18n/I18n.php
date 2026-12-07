@@ -53,15 +53,11 @@ class I18n
 
     /**
      * The environment default locale
-     *
-     * @var string|null
      */
     protected static ?string $_defaultLocale = null;
 
     /**
      * The Cache configuration name used by the default translators registry.
-     *
-     * @var string
      */
     protected static string $cacheConfig = self::DEFAULT_CACHE_CONFIG;
 

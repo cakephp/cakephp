@@ -56,7 +56,6 @@ class Socket
     /**
      * This boolean contains the current state of the Socket class
      *
-     * @var bool
      * @deprecated 5.2.9 Use isConnected() instead.
      */
     protected bool $connected = false;
@@ -70,8 +69,6 @@ class Socket
 
     /**
      * True if the socket stream is encrypted after a {@link \Cake\Network\Socket::enableCrypto()} call
-     *
-     * @var bool
      */
     protected bool $encrypted = false;
 

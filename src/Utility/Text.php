@@ -54,8 +54,6 @@ class Text
 
     /**
      * Whether to use I18n functions for translating default error messages
-     *
-     * @var bool
      */
     protected static bool $useI18n;
 

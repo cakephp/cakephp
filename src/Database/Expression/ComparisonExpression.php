@@ -34,29 +34,21 @@ class ComparisonExpression implements ExpressionInterface, FieldInterface
 
     /**
      * The value to be used in the right hand side of the operation
-     *
-     * @var mixed
      */
     protected mixed $_value;
 
     /**
      * The type to be used for casting the value to a database representation
-     *
-     * @var string|null
      */
     protected ?string $_type = null;
 
     /**
      * The operator used for comparing field and value
-     *
-     * @var string
      */
     protected string $_operator = '=';
 
     /**
      * Whether the value in this expression is a traversable
-     *
-     * @var bool
      */
     protected bool $_isMultiple = false;
 

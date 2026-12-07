@@ -38,15 +38,11 @@ class ValuesExpression implements ExpressionInterface
 
     /**
      * Array of values to insert.
-     *
-     * @var array
      */
     protected array $_values = [];
 
     /**
      * List of columns to ensure are part of the insert.
-     *
-     * @var array
      */
     protected array $_columns = [];
 
@@ -60,8 +56,6 @@ class ValuesExpression implements ExpressionInterface
     /**
      * Whether values have been casted to expressions
      * already.
-     *
-     * @var bool
      */
     protected bool $_castedExpressions = false;
 

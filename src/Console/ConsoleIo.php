@@ -82,29 +82,20 @@ class ConsoleIo
 
     /**
      * The current output level.
-     *
-     * @var int
      */
     protected int $_level = self::NORMAL;
 
     /**
      * The number of bytes last written to the output stream
      * used when overwriting the previous message.
-     *
-     * @var int
      */
     protected int $_lastWritten = 0;
 
     /**
      * Whether files should be overwritten
-     *
-     * @var bool
      */
     protected bool $forceOverwrite = false;
 
-    /**
-     * @var bool
-     */
     protected bool $interactive = true;
 
     /**

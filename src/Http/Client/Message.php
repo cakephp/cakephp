@@ -154,7 +154,6 @@ class Message
     /**
      * The array of cookies in the response.
      *
-     * @var array
      * @deprecated 5.3.0 Use getCookies() instead.
      */
     protected array $_cookies = [];

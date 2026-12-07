@@ -25,14 +25,8 @@ use Closure;
  */
 class StringExpression implements ExpressionInterface
 {
-    /**
-     * @var string
-     */
     protected string $string;
 
-    /**
-     * @var string
-     */
     protected string $collation;
 
     /**

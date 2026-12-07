@@ -30,9 +30,6 @@ class CookieEquals extends ResponseBase
      */
     protected ResponseInterface $response;
 
-    /**
-     * @var string
-     */
     protected string $cookieName;
 
     /**

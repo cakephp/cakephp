@@ -64,16 +64,12 @@ class EntityContext implements ContextInterface
 
     /**
      * The name of the top level entity/table object.
-     *
-     * @var string
      */
     protected string $_rootName;
 
     /**
      * Boolean to track whether the entity is a
      * collection.
-     *
-     * @var bool
      */
     protected bool $_isCollection = false;
 

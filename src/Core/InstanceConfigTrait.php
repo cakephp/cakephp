@@ -36,8 +36,6 @@ trait InstanceConfigTrait
 
     /**
      * Whether the config property has already been configured with defaults
-     *
-     * @var bool
      */
     protected bool $_configInitialized = false;
 

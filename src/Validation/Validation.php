@@ -133,8 +133,6 @@ class Validation
     /**
      * Holds an array of errors messages set in this class.
      * These are used for debugging purposes
-     *
-     * @var array
      */
     public static array $errors = [];
 

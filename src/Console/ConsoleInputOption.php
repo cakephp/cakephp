@@ -29,43 +29,31 @@ class ConsoleInputOption
 {
     /**
      * Name of the option
-     *
-     * @var string
      */
     protected string $_name;
 
     /**
      * Short (1 character) alias for the option.
-     *
-     * @var string
      */
     protected string $_short;
 
     /**
      * Help text for the option.
-     *
-     * @var string
      */
     protected string $_help;
 
     /**
      * Is the option a boolean option. Boolean options do not consume a parameter.
-     *
-     * @var bool
      */
     protected bool $_boolean;
 
     /**
      * Default value for the option
-     *
-     * @var string|bool|null
      */
     protected string|bool|null $_default = null;
 
     /**
      * Can the option accept multiple value definition.
-     *
-     * @var bool
      */
     protected bool $_multiple;
 
@@ -78,22 +66,16 @@ class ConsoleInputOption
 
     /**
      * The prompt string
-     *
-     * @var string|null
      */
     protected ?string $prompt = null;
 
     /**
      * Is the option required.
-     *
-     * @var bool
      */
     protected bool $required;
 
     /**
      * The multiple separator.
-     *
-     * @var string|null
      */
     protected ?string $_separator = null;
 

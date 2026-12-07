@@ -35,8 +35,6 @@ class StubConsoleInput extends ConsoleInput
 
     /**
      * Current message index
-     *
-     * @var int
      */
     protected int $currentIndex = -1;
 

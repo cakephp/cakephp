@@ -27,8 +27,6 @@ class ValidCount
 {
     /**
      * The field to check
-     *
-     * @var string
      */
     protected string $_field;
 

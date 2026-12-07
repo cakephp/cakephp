@@ -96,8 +96,6 @@ class StringTemplate
 
     /**
      * A stack of template sets that have been stashed temporarily.
-     *
-     * @var array
      */
     protected array $_configStack = [];
 

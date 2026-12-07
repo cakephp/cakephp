@@ -61,8 +61,6 @@ class RouteBuilder
 
     /**
      * Default route class to use if none is provided in connect() options.
-     *
-     * @var string
      */
     protected string $_routeClass = Route::class;
 
@@ -75,22 +73,16 @@ class RouteBuilder
 
     /**
      * The path prefix scope that this collection uses.
-     *
-     * @var string
      */
     protected string $_path;
 
     /**
      * The scope parameters if there are any.
-     *
-     * @var array
      */
     protected array $_params;
 
     /**
      * Name prefix for connected routes.
-     *
-     * @var string
      */
     protected string $_namePrefix = '';
 

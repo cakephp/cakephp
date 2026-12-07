@@ -41,8 +41,6 @@ class ServerRequest implements ServerRequestInterface
 {
     /**
      * Array of parameters parsed from the URL.
-     *
-     * @var array
      */
     protected array $params = [
         'plugin' => null,
@@ -56,15 +54,11 @@ class ServerRequest implements ServerRequestInterface
      * Array of POST data. Will contain form data as well as uploaded files.
      * In PUT/PATCH/DELETE requests this property will contain the form-urlencoded
      * data.
-     *
-     * @var object|array|null
      */
     protected object|array|null $data = [];
 
     /**
      * Array of query string arguments
-     *
-     * @var array
      */
     protected array $query = [];
 
@@ -84,15 +78,11 @@ class ServerRequest implements ServerRequestInterface
 
     /**
      * Base URL path.
-     *
-     * @var string
      */
     protected string $base;
 
     /**
      * webroot path segment for the request.
-     *
-     * @var string
      */
     protected string $webroot = '/';
 
@@ -100,8 +90,6 @@ class ServerRequest implements ServerRequestInterface
      * Whether to trust HTTP_X headers set by most load balancers.
      * Only set to true if your application runs behind load balancers/proxies
      * that you control.
-     *
-     * @var bool
      */
     public bool $trustProxy = false;
 
@@ -190,22 +178,16 @@ class ServerRequest implements ServerRequestInterface
 
     /**
      * Array of Psr\Http\Message\UploadedFileInterface objects.
-     *
-     * @var array
      */
     protected array $uploadedFiles = [];
 
     /**
      * The HTTP protocol version used.
-     *
-     * @var string|null
      */
     protected ?string $protocol = null;
 
     /**
      * The request target if overridden
-     *
-     * @var string|null
      */
     protected ?string $requestTarget = null;
 

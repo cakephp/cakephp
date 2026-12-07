@@ -25,15 +25,11 @@ class EventFiredWith extends Constraint
 
     /**
      * Event data key
-     *
-     * @var string
      */
     protected string $_dataKey;
 
     /**
      * Event data value
-     *
-     * @var mixed
      */
     protected mixed $_dataValue;
 

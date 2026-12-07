@@ -31,8 +31,6 @@ trait EventDispatcherTrait
 
     /**
      * Default class name for new event objects.
-     *
-     * @var string
      */
     protected string $_eventClass = Event::class;
 

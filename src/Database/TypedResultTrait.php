@@ -23,8 +23,6 @@ trait TypedResultTrait
 {
     /**
      * The type name this expression will return when executed
-     *
-     * @var string
      */
     protected string $_returnType = 'string';
 

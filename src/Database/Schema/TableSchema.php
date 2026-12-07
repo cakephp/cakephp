@@ -34,8 +34,6 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
 {
     /**
      * The name of the table
-     *
-     * @var string
      */
     protected string $_table;
 
@@ -76,8 +74,6 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
 
     /**
      * Whether the table is temporary
-     *
-     * @var bool
      */
     protected bool $_temporary = false;
 

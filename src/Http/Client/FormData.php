@@ -31,22 +31,16 @@ class FormData implements Countable, Stringable
 {
     /**
      * Boundary marker.
-     *
-     * @var string
      */
     protected string $_boundary = '';
 
     /**
      * Whether this formdata object has attached files.
-     *
-     * @var bool
      */
     protected bool $_hasFile = false;
 
     /**
      * Whether this formdata object has a complex part.
-     *
-     * @var bool
      */
     protected bool $_hasComplexPart = false;
 

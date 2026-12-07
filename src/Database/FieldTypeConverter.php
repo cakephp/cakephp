@@ -34,8 +34,6 @@ class FieldTypeConverter
 
     /**
      * Maps type names to conversion settings.
-     *
-     * @var array
      */
     protected array $conversions = [];
 

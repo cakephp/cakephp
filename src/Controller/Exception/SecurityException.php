@@ -27,15 +27,11 @@ class SecurityException extends BadRequestException
 {
     /**
      * Security Exception type
-     *
-     * @var string
      */
     protected string $_type = 'secure';
 
     /**
      * Reason for request blackhole
-     *
-     * @var string|null
      */
     protected ?string $_reason = null;
 

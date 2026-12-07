@@ -172,8 +172,6 @@ class Inflector
 
     /**
      * The initial state of Inflector so reset() works.
-     *
-     * @var array
      */
     protected static array $_initialState = [];
 

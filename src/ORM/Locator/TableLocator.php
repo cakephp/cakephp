@@ -66,8 +66,6 @@ class TableLocator extends AbstractLocator implements LocatorInterface
 
     /**
      * Whether fallback class should be used if a table class could not be found.
-     *
-     * @var bool
      */
     protected bool $allowFallbackClass = true;
 

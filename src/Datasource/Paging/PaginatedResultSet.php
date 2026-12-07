@@ -40,8 +40,6 @@ class PaginatedResultSet implements IteratorAggregate, JsonSerializable, Paginat
 
     /**
      * Paging params.
-     *
-     * @var array
      */
     protected array $params = [];
 

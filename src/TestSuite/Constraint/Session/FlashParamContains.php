@@ -32,24 +32,12 @@ class FlashParamContains extends Constraint
      */
     protected Session $session;
 
-    /**
-     * @var string
-     */
     protected string $key;
 
-    /**
-     * @var string
-     */
     protected string $param;
 
-    /**
-     * @var int|null
-     */
     protected ?int $at = null;
 
-    /**
-     * @var bool
-     */
     protected bool $ignoreCase;
 
     /**

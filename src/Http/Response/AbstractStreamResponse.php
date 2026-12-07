@@ -55,15 +55,11 @@ abstract class AbstractStreamResponse extends Response
 
     /**
      * The iterable data to stream.
-     *
-     * @var iterable
      */
     protected iterable $data;
 
     /**
      * Number of streamed rows since the last flush.
-     *
-     * @var int
      */
     protected int $rowsSinceLastFlush = 0;
 

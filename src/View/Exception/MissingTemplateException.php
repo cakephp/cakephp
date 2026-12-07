@@ -22,14 +22,8 @@ use Throwable;
  */
 class MissingTemplateException extends CakeException
 {
-    /**
-     * @var string|null
-     */
     protected ?string $templateName = null;
 
-    /**
-     * @var string
-     */
     protected string $filename;
 
     /**
@@ -37,9 +31,6 @@ class MissingTemplateException extends CakeException
      */
     protected array $paths;
 
-    /**
-     * @var string
-     */
     protected string $type = 'Template';
 
     /**

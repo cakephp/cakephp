@@ -25,9 +25,6 @@ use PHPUnit\Framework\Constraint\Constraint;
  */
 class SessionEquals extends Constraint
 {
-    /**
-     * @var string
-     */
     protected string $path;
 
     /**

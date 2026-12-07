@@ -42,8 +42,6 @@ class WidgetLocator
 {
     /**
      * Array of widgets + widget configuration.
-     *
-     * @var array
      */
     protected array $_widgets = [];
 

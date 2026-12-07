@@ -30,8 +30,6 @@ class EagerLoadable
 {
     /**
      * The name of the association to load.
-     *
-     * @var string
      */
     protected string $_name;
 
@@ -60,8 +58,6 @@ class EagerLoadable
     /**
      * A dotted separated string representing the path of associations
      * that should be followed to fetch this level.
-     *
-     * @var string
      */
     protected string $_aliasPath;
 
@@ -76,23 +72,17 @@ class EagerLoadable
      * ```
      *
      * The property path of `country` will be `author.company`
-     *
-     * @var string|null
      */
     protected ?string $_propertyPath = null;
 
     /**
      * Whether this level can be fetched using a join.
-     *
-     * @var bool
      */
     protected bool $_canBeJoined = false;
 
     /**
      * Whether this level was meant for a "matching" fetch
      * operation
-     *
-     * @var bool|null
      */
     protected ?bool $_forMatching = null;
 
@@ -107,8 +97,6 @@ class EagerLoadable
      * ```
      *
      * The target property of `country` will be just `country`
-     *
-     * @var string|null
      */
     protected ?string $_targetProperty = null;
 

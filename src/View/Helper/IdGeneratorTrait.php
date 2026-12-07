@@ -26,8 +26,6 @@ trait IdGeneratorTrait
 {
     /**
      * Prefix for id attribute.
-     *
-     * @var string|null
      */
     protected ?string $_idPrefix = null;
 

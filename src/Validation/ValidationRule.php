@@ -46,30 +46,22 @@ class ValidationRule
 
     /**
      * The 'last' key
-     *
-     * @var bool
      */
     protected bool $_last = false;
 
     /**
      * The 'message' key
-     *
-     * @var string|null
      */
     protected ?string $_message = null;
 
     /**
      * Key under which the object or class where the method to be used for
      * validation will be found
-     *
-     * @var string
      */
     protected string $_provider = 'default';
 
     /**
      * Extra arguments to be passed to the validation method
-     *
-     * @var array
      */
     protected array $_pass = [];
 

@@ -93,15 +93,11 @@ class RulesChecker
 
     /**
      * List of options to pass to every callable rule
-     *
-     * @var array
      */
     protected array $_options = [];
 
     /**
      * Whether to use I18n functions for translating default error messages
-     *
-     * @var bool
      */
     protected bool $_useI18n = false;
 

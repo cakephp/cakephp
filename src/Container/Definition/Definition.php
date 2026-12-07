@@ -16,44 +16,20 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     use ArgumentResolverTrait;
     use ContainerAwareTrait;
 
-    /**
-     * @var string
-     */
     protected string $alias;
 
-    /**
-     * @var mixed
-     */
     protected mixed $concrete;
 
-    /**
-     * @var bool
-     */
     protected bool $shared = false;
 
-    /**
-     * @var array
-     */
     protected array $tags = [];
 
-    /**
-     * @var array
-     */
     protected array $arguments = [];
 
-    /**
-     * @var array
-     */
     protected array $methods = [];
 
-    /**
-     * @var mixed
-     */
     protected mixed $resolved = null;
 
-    /**
-     * @var array
-     */
     protected array $recursiveCheck = [];
 
     /**

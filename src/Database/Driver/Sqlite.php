@@ -61,22 +61,16 @@ class Sqlite extends Driver
 
     /**
      * Whether the connected server supports window functions.
-     *
-     * @var bool|null
      */
     protected ?bool $_supportsWindowFunctions = null;
 
     /**
      * String used to start a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $_startQuote = '"';
 
     /**
      * String used to end a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $_endQuote = '"';
 

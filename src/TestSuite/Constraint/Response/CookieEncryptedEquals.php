@@ -33,14 +33,8 @@ class CookieEncryptedEquals extends CookieEquals
      */
     protected ResponseInterface $response;
 
-    /**
-     * @var string
-     */
     protected string $key;
 
-    /**
-     * @var string
-     */
     protected string $mode;
 
     /**

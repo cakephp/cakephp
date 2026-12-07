@@ -65,7 +65,6 @@ class ViewBlock
      * Should the currently captured content be discarded on ViewBlock::end()
      *
      * @see \Cake\View\ViewBlock::end()
-     * @var bool
      */
     protected bool $_discardActiveBufferOnEnd = false;
 

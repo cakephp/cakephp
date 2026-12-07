@@ -30,8 +30,6 @@ abstract class AbstractDecorator
 
     /**
      * Decorator options
-     *
-     * @var array
      */
     protected array $_options = [];
 

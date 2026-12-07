@@ -46,8 +46,6 @@ trait ConsoleIntegrationTestTrait
 
     /**
      * Last exit code
-     *
-     * @var int|null
      */
     protected ?int $_exitCode = null;
 

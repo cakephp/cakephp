@@ -33,29 +33,21 @@ class MessagesFileLoader
 {
     /**
      * The package (domain) name.
-     *
-     * @var string
      */
     protected string $_name;
 
     /**
      * The package (domain) plugin
-     *
-     * @var string|null
      */
     protected ?string $_plugin = null;
 
     /**
      * The locale to load for the given package.
-     *
-     * @var string
      */
     protected string $_locale;
 
     /**
      * The extension name.
-     *
-     * @var string
      */
     protected string $_extension;
 

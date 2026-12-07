@@ -89,8 +89,6 @@ class ExceptionTrap
 
     /**
      * Track if this trap was removed from the global handler.
-     *
-     * @var bool
      */
     protected bool $disabled = false;
 

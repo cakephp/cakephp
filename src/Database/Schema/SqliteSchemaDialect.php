@@ -29,8 +29,6 @@ class SqliteSchemaDialect extends SchemaDialect
 {
     /**
      * Whether there is any table in this connection to SQLite containing sequences.
-     *
-     * @var bool
      */
     protected bool $_hasSequences;
 

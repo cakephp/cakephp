@@ -29,8 +29,6 @@ class InflectedRoute extends Route
      *
      * Default values need to be inflected so that they match the inflections that match()
      * will create.
-     *
-     * @var array|null
      */
     protected ?array $_inflectedDefaults = null;
 

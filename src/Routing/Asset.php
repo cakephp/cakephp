@@ -28,8 +28,6 @@ class Asset
 {
     /**
      * Inflection type.
-     *
-     * @var string
      */
     protected static string $inflectionType = 'underscore';
 

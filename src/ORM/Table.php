@@ -202,16 +202,12 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
 
     /**
      * Name of the table as it can be found in the database
-     *
-     * @var string|null
      */
     protected ?string $_table = null;
 
     /**
      * Human name giving to this particular instance. Multiple objects representing
      * the same database table can exist by using different aliases.
-     *
-     * @var string|null
      */
     protected ?string $_alias = null;
 
@@ -269,15 +265,11 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * match the table's configured entity class. Disable per table via
      * {@see Table::disableEntityClassAssertion()} when foreign entities are
      * passed intentionally.
-     *
-     * @var bool
      */
     protected bool $assertEntityClass = true;
 
     /**
      * Registry key used to create this table object
-     *
-     * @var string|null
      */
     protected ?string $_registryAlias = null;
 

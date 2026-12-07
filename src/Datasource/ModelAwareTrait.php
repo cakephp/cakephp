@@ -40,8 +40,6 @@ trait ModelAwareTrait
      *
      * Use empty string to not use auto-loading on this object. Null auto-detects based on
      * controller name.
-     *
-     * @var string|null
      */
     protected ?string $modelClass = null;
 
@@ -54,8 +52,6 @@ trait ModelAwareTrait
 
     /**
      * The model type to use.
-     *
-     * @var string
      */
     protected string $_modelType = 'Table';
 

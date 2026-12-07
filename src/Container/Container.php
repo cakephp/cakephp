@@ -18,9 +18,6 @@ use Psr\Container\ContainerInterface;
 
 class Container implements DefinitionContainerInterface
 {
-    /**
-     * @var bool
-     */
     protected bool $defaultToShared = false;
 
     /**

@@ -93,22 +93,16 @@ abstract class Driver implements LoggerAwareInterface
     /**
      * Indicates whether the driver is doing automatic identifier quoting
      * for all queries
-     *
-     * @var bool
      */
     protected bool $_autoQuoting = false;
 
     /**
      * String used to start a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $_startQuote = '';
 
     /**
      * String used to end a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $_endQuote = '';
 
@@ -121,22 +115,16 @@ abstract class Driver implements LoggerAwareInterface
 
     /**
      * The server version
-     *
-     * @var string|null
      */
     protected ?string $_version = null;
 
     /**
      * Whether to log queries generated during this connection.
-     *
-     * @var bool
      */
     protected bool $logQueries = false;
 
     /**
      * The last number of connection retry attempts.
-     *
-     * @var int
      */
     protected int $connectRetries = 0;
 

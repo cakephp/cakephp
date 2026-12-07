@@ -93,8 +93,6 @@ class NumericPaginator implements PaginatorInterface
 
     /**
      * Calculated paging params.
-     *
-     * @var array
      */
     protected array $pagingParams = [
         'limit' => null,

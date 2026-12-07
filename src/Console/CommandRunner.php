@@ -57,8 +57,6 @@ class CommandRunner implements EventDispatcherInterface
 
     /**
      * The root command name. Defaults to `cake`.
-     *
-     * @var string
      */
     protected string $root;
 

@@ -74,15 +74,11 @@ class SmtpTransport extends AbstractTransport
 
     /**
      * The response of the last sent SMTP command.
-     *
-     * @var array
      */
     protected array $_lastResponse = [];
 
     /**
      * Authentication type.
-     *
-     * @var string|null
      */
     protected ?string $authType = null;
 

@@ -31,8 +31,6 @@ class RuleInvoker
 {
     /**
      * The rule name
-     *
-     * @var string|null
      */
     protected ?string $name = null;
 
