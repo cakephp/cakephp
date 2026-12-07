@@ -1222,9 +1222,6 @@ class RouteBuilderTest extends TestCase
         $this->assertSame(['test', 'test2'], $route->getMiddleware());
     }
 
-    /**
-     * @return array
-     */
     public static function httpMethodProvider(): array
     {
         return [

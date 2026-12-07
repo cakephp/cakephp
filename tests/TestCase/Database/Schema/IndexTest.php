@@ -132,7 +132,6 @@ class IndexTest extends TestCase
      * "must not be accessed before initialization" when the property is read.
      *
      * @link https://github.com/cakephp/cakephp/issues/19562
-     * @return void
      */
     public function testUnserializeLegacyDataWithoutAccessMethod(): void
     {

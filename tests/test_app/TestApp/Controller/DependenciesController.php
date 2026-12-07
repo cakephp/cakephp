@@ -7,6 +7,7 @@ use Cake\Controller\Attribute\Enum\RequestToDtoSource;
 use Cake\Controller\Attribute\RequestToDto;
 use Cake\Controller\Controller;
 use Cake\Event\EventManagerInterface;
+use Cake\Http\Response;
 use Cake\Http\ServerRequest;
 use stdClass;
 use TestApp\Dto\RequestDataDto;
@@ -29,7 +30,7 @@ class DependenciesController extends Controller
     /**
      * @return \Cake\Http\Response
      */
-    public function requiredString(string $str)
+    public function requiredString(string $str): Response
     {
         return $this->response->withStringBody(json_encode(compact('str')));
     }
@@ -37,12 +38,12 @@ class DependenciesController extends Controller
     /**
      * @return \Cake\Http\Response
      */
-    public function optionalString(string $str = 'default val')
+    public function optionalString(string $str = 'default val'): Response
     {
         return $this->response->withStringBody(json_encode(compact('str')));
     }
 
-    public function requiredTyped(float $one, int $two, bool $three, array $four)
+    public function requiredTyped(float $one, int $two, bool $three, array $four): Response
     {
         return $this->response->withStringBody(json_encode(
             compact('one', 'two', 'three', 'four'),
@@ -50,17 +51,17 @@ class DependenciesController extends Controller
         ));
     }
 
-    public function optionalTyped(float $one = 1.0, int $two = 2, bool $three = true)
+    public function optionalTyped(float $one = 1.0, int $two = 2, bool $three = true): Response
     {
         return $this->response->withStringBody(json_encode(compact('one', 'two', 'three'), JSON_PRESERVE_ZERO_FRACTION));
     }
 
-    public function unsupportedTyped(iterable $one)
+    public function unsupportedTyped(iterable $one): Response
     {
         return $this->response->withStringBody(json_encode(compact('one')));
     }
 
-    public function typedUnion(string|int $one)
+    public function typedUnion(string|int $one): Response
     {
         return $this->response->withStringBody(json_encode(compact('one')));
     }
@@ -69,7 +70,7 @@ class DependenciesController extends Controller
      * @param mixed $any
      * @return \Cake\Http\Response
      */
-    public function optionalDep($any = null, ?string $str = null, ?stdClass $dep = null)
+    public function optionalDep($any = null, ?string $str = null, ?stdClass $dep = null): Response
     {
         return $this->response->withStringBody(json_encode(compact('dep', 'any', 'str')));
     }
@@ -78,7 +79,7 @@ class DependenciesController extends Controller
      * @param \TestApp\ReflectionDependency $dep
      * @return \Cake\Http\Response
      */
-    public function reflectionDep(ReflectionDependency $dep)
+    public function reflectionDep(ReflectionDependency $dep): Response
     {
         return $this->response->withStringBody(json_encode(compact('dep')));
     }
@@ -87,7 +88,7 @@ class DependenciesController extends Controller
      * @param mixed $any
      * @return \Cake\Http\Response
      */
-    public function requiredDep(stdClass $dep, $any = null, ?string $str = null)
+    public function requiredDep(stdClass $dep, $any = null, ?string $str = null): Response
     {
         return $this->response->withStringBody(json_encode(compact('dep', 'any', 'str')));
     }
@@ -95,35 +96,35 @@ class DependenciesController extends Controller
     public function requestDto(
         #[RequestToDto]
         RequestDataDto $dto,
-    ) {
+    ): Response {
         return $this->response->withStringBody(json_encode($dto->toArray()));
     }
 
     public function requestDtoBody(
         #[RequestToDto(source: RequestToDtoSource::Body)]
         RequestDataDto $dto,
-    ) {
+    ): Response {
         return $this->response->withStringBody(json_encode($dto->toArray()));
     }
 
     public function requestDtoQuery(
         #[RequestToDto(source: RequestToDtoSource::Query)]
         RequestDataDto $dto,
-    ) {
+    ): Response {
         return $this->response->withStringBody(json_encode($dto->toArray()));
     }
 
     public function requestDtoRequest(
         #[RequestToDto(source: RequestToDtoSource::Request)]
         RequestDataDto $dto,
-    ) {
+    ): Response {
         return $this->response->withStringBody(json_encode($dto->toArray()));
     }
 
     /**
      * @return \Cake\Http\Response
      */
-    public function variadic()
+    public function variadic(): Response
     {
         return $this->response->withStringBody(json_encode(['args' => func_get_args()]));
     }
@@ -131,7 +132,7 @@ class DependenciesController extends Controller
     /**
      * @return \Cake\Http\Response
      */
-    public function spread(string ...$args)
+    public function spread(string ...$args): Response
     {
         return $this->response->withStringBody(json_encode(['args' => $args]));
     }
@@ -140,7 +141,7 @@ class DependenciesController extends Controller
      * @param mixed $one
      * @return \Cake\Http\Response
      */
-    public function requiredParam($one)
+    public function requiredParam($one): Response
     {
         return $this->response->withStringBody(json_encode(compact('one')));
     }

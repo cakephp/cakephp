@@ -31,8 +31,6 @@ class CookieTest extends TestCase
 {
     /**
      * Generate invalid cookie names.
-     *
-     * @return array
      */
     public static function invalidNameProvider(): array
     {

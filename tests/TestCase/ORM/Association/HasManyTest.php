@@ -1251,8 +1251,6 @@ class HasManyTest extends TestCase
 
     /**
      * Data provider for empty values.
-     *
-     * @return array
      */
     public static function emptySetDataProvider(): array
     {

@@ -49,9 +49,6 @@ use TestPlugin\TestPluginPlugin as TestPlugin;
  */
 class BaseApplicationTest extends TestCase
 {
-    /**
-     * @var \Cake\Http\BaseApplication
-     */
     protected BaseApplication $app;
 
     /**
@@ -79,9 +76,6 @@ class BaseApplicationTest extends TestCase
         };
     }
 
-    /**
-     * @return void
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

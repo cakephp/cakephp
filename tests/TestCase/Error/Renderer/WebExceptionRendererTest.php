@@ -126,8 +126,6 @@ class WebExceptionRendererTest extends TestCase
     /**
      * Test that prefixed controllers in plugins use the plugin
      * error controller if it exists.
-     *
-     * @return void
      */
     public function testControllerInstanceForPluginPrefixedRequest(): void
     {
@@ -545,8 +543,6 @@ class WebExceptionRendererTest extends TestCase
 
     /**
      * Returns an array of tests to run for the various Cake Exception classes.
-     *
-     * @return array
      */
     public static function exceptionProvider(): array
     {
@@ -1065,8 +1061,6 @@ class WebExceptionRendererTest extends TestCase
 
     /**
      * Tests for customzing responses using methods of ErrorController.
-     *
-     * @return void
      */
     public function testExceptionWithMatchingControllerMethod(): void
     {

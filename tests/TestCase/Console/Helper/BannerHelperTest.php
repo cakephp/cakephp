@@ -28,19 +28,10 @@ use InvalidArgumentException;
  */
 class BannerHelperTest extends TestCase
 {
-    /**
-     * @var \Cake\Console\Helper\BannerHelper
-     */
     protected BannerHelper $helper;
 
-    /**
-     * @var \Cake\Console\TestSuite\StubConsoleOutput
-     */
     protected StubConsoleOutput $stub;
 
-    /**
-     * @var \Cake\Console\ConsoleIoInterface
-     */
     protected ConsoleIoInterface $io;
 
     /**

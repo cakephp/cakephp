@@ -35,8 +35,6 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
      * Data provider for HTTP method tests.
      *
      * HEAD and GET do not populate $_POST or request->data.
-     *
-     * @return array
      */
     public static function safeHttpMethodProvider(): array
     {
@@ -48,8 +46,6 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
 
     /**
      * Data provider for HTTP methods that can contain request bodies.
-     *
-     * @return array
      */
     public static function httpMethodProvider(): array
     {

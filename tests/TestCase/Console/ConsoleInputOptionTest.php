@@ -246,9 +246,6 @@ class ConsoleInputOptionTest extends TestCase
         $input->validateChoice(true);
     }
 
-    /**
-     * @return array
-     */
     public static function dataValidateChoiceSeparatorSuccess(): array
     {
         return [

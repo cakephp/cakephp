@@ -127,8 +127,6 @@ class SocketTest extends TestCase
 
     /**
      * data provider function for testInvalidConnection
-     *
-     * @return array
      */
     public static function invalidConnections(): array
     {

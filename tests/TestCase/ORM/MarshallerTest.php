@@ -808,8 +808,6 @@ class MarshallerTest extends TestCase
     /**
      * Same test as @see testOneBelongsToManyWithNestedAssociations
      * just without using dot notation in the marshalling process
-     *
-     * @return void
      */
     public function testOneBelongsToManyWithNestedAssociationsWithoutDotNotation(): void
     {
@@ -1526,8 +1524,6 @@ class MarshallerTest extends TestCase
 
     /**
      * Provides empty values.
-     *
-     * @return array
      */
     public static function emptyProvider(): array
     {

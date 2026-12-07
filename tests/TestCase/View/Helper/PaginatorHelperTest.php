@@ -324,8 +324,6 @@ class PaginatorHelperTest extends TestCase
 
     /**
      * testSortLinksWithLockOption method
-     *
-     * @return void
      */
     public function testSortLinksWithLockOption(): void
     {
@@ -986,8 +984,6 @@ class PaginatorHelperTest extends TestCase
      *  * the name of the field being sorted on
      *  * url parameters to pass to paginator sort
      *  * expected result as a string
-     *
-     * @return array
      */
     public static function urlGenerationResetsToPage1Provider(): array
     {
@@ -2908,8 +2904,6 @@ class PaginatorHelperTest extends TestCase
 
     /**
      * Test data for meta()
-     *
-     * @return array
      */
     public static function dataMetaProvider(): array
     {
@@ -3076,8 +3070,6 @@ class PaginatorHelperTest extends TestCase
 
     /**
      * test the limitControl() with a request url and query.
-     *
-     * @return void
      */
     public function testLimitControlUrlWithQuery(): void
     {
@@ -3117,8 +3109,6 @@ class PaginatorHelperTest extends TestCase
 
     /**
      * test the limitControl() escapes query parameters
-     *
-     * @return void
      */
     public function testLimitControlUrlWithQueryEscaping(): void
     {

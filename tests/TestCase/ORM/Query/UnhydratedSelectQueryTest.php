@@ -41,9 +41,6 @@ class UnhydratedSelectQueryTest extends TestCase
         'core.Authors',
     ];
 
-    /**
-     * @var \Cake\ORM\Table
-     */
     protected Table $articles;
 
     protected function setUp(): void

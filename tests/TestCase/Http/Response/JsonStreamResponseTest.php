@@ -26,6 +26,23 @@ use Throwable;
 
 class JsonStreamResponseTest extends TestCase
 {
+    protected bool|null $originalDebug = null;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // Save and disable debug mode for consistent test output
+        $this->originalDebug = Configure::read('debug');
+        Configure::write('debug', false);
+    }
+
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+        // Restore debug mode
+        Configure::write('debug', $this->originalDebug);
+    }
+
     /**
      * @param array<string, mixed> $options Invalid streaming options.
      */
@@ -55,26 +72,6 @@ class JsonStreamResponseTest extends TestCase
         $response = new JsonStreamResponse([1]);
         $this->expectException(InvalidArgumentException::class);
         $response->withStreamOptions(['transform' => false]);
-    }
-
-    /**
-     * @var bool|null
-     */
-    protected bool|null $originalDebug = null;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        // Save and disable debug mode for consistent test output
-        $this->originalDebug = Configure::read('debug');
-        Configure::write('debug', false);
-    }
-
-    protected function tearDown(): void
-    {
-        parent::tearDown();
-        // Restore debug mode
-        Configure::write('debug', $this->originalDebug);
     }
 
     /**

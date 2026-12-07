@@ -114,8 +114,6 @@ class ConnectionTest extends TestCase
     /**
      * Auxiliary method to build a mock for a driver so it can be injected into
      * the connection object
-     *
-     * @return \Cake\Database\Driver
      */
     protected function getDriver(): Driver
     {
@@ -1263,8 +1261,6 @@ class ConnectionTest extends TestCase
 
     /**
      * Tests that role-specific configs correctly inherit from the shared config.
-     *
-     * @return void
      */
     public function testRoleConfigInheritance(): void
     {

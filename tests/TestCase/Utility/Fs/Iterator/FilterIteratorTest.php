@@ -36,15 +36,11 @@ class FilterIteratorTest extends TestCase
 {
     /**
      * Test virtual filesystem
-     *
-     * @var string
      */
     protected string $root;
 
     /**
      * Setup test
-     *
-     * @return void
      */
     public function setUp(): void
     {
