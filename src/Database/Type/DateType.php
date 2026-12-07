@@ -246,7 +246,6 @@ class DateType extends BaseType implements BatchCastingInterface
     }
 
     /**
-     * @param string $value
      * @return \Cake\I18n\Date|null
      */
     protected function _parseLocaleValue(string $value): ?Date

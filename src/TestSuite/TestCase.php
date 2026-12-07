@@ -374,7 +374,6 @@ abstract class TestCase extends BaseTestCase
         $app = new class ('') extends BaseApplication
         {
             /**
-             * @param \Cake\Http\MiddlewareQueue $middlewareQueue
              * @return \Cake\Http\MiddlewareQueue
              */
             public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue

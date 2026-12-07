@@ -15,8 +15,6 @@ interface ArgumentResolverInterface extends ContainerAwareInterface
     public function resolveArguments(array $arguments): array;
 
     /**
-     * @param \ReflectionFunctionAbstract $method
-     * @param array $args
      * @return array
      */
     public function reflectArguments(ReflectionFunctionAbstract $method, array $args = []): array;

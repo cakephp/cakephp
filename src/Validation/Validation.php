@@ -885,7 +885,6 @@ class Validation
     }
 
     /**
-     * @param mixed $check
      * @param class-string $enumClassName
      * @param array<string, mixed> $options
      * @return bool
@@ -951,7 +950,6 @@ class Validation
     }
 
     /**
-     * @param \BackedEnum $enum
      * @param array<string, mixed> $options
      * @return bool
      */

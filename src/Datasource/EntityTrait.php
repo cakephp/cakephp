@@ -446,7 +446,6 @@ trait EntityTrait
     /**
      * Returns whether a field has an original value
      *
-     * @param string $field
      * @return bool
      */
     public function hasOriginal(string $field): bool
@@ -923,7 +922,6 @@ trait EntityTrait
      * Normally there is no need to call this method manually.
      *
      * @param array<string>|string $field the name of a field or a list of fields to set as original
-     * @param bool $merge
      * @return $this
      */
     protected function setOriginalField(string|array $field, bool $merge = true)

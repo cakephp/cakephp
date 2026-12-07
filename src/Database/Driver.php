@@ -371,9 +371,6 @@ abstract class Driver implements LoggerAwareInterface
     /**
      * Create a QueryException from a PDOException
      *
-     * @param \PDOException $exception
-     * @param \Cake\Database\StatementInterface $statement
-     * @param array|null $params
      * @return \Cake\Database\Exception\QueryException
      */
     protected function createQueryException(

@@ -853,7 +853,6 @@ class Response implements ResponseInterface, Stringable
      * Converts the time zone to GMT and returns a string in RFC7231 format.
      * This replaced the deprecated and broken ``DATE_RFC7231`` formatting constant.
      *
-     * @param \DateTimeInterface|string|int|null $time
      * @return string
      */
     protected function getRfc7231(DateTimeInterface|string|int|null $time = null): string

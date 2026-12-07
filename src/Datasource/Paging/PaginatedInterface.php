@@ -81,7 +81,6 @@ interface PaginatedInterface extends Countable, Traversable
     /**
      * Get paging param.
      *
-     * @param string $name
      * @return mixed
      */
     public function pagingParam(string $name): mixed;
