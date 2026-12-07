@@ -226,7 +226,7 @@ class FormHelperTest extends TestCase
         $this->Form->widget('test', ['val' => 1]);
 
         $widget->shouldHaveReceived('render')
-            ->withArgs(function (array $data) {
+            ->withArgs(function (array $data): bool {
                 return $data === ['val' => 1];
             })
             ->once();
@@ -249,7 +249,7 @@ class FormHelperTest extends TestCase
         $this->Form->widget('test', ['val' => 1, 'name' => 'test', 'secure' => true]);
 
         $widget->shouldHaveReceived('render')
-            ->withArgs(function (array $data) {
+            ->withArgs(function (array $data): bool {
                 return $data === ['val' => 1, 'name' => 'test'];
             })
             ->once();

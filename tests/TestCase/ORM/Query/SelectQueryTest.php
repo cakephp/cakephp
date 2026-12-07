@@ -3630,7 +3630,7 @@ class SelectQueryTest extends TestCase
         $table->belongsTo('authors');
         $result = $table
             ->find()
-            ->select(function ($q) {
+            ->select(function ($q): array {
                 return ['foo' => $q->expr('1 + 1')];
             })
             ->select($table)
@@ -3640,7 +3640,7 @@ class SelectQueryTest extends TestCase
 
         $expected = $table
             ->find()
-            ->select(function ($q) {
+            ->select(function ($q): array {
                 return ['foo' => $q->expr('1 + 1')];
             })
             ->enableAutoFields()

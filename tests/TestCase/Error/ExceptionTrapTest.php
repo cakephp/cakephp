@@ -72,7 +72,7 @@ class ExceptionTrapTest extends TestCase
 
     public function testConfigExceptionRendererFactory(): void
     {
-        $trap = new ExceptionTrap(['exceptionRenderer' => function ($err, $req) {
+        $trap = new ExceptionTrap(['exceptionRenderer' => function ($err, $req): WebExceptionRenderer {
             return new WebExceptionRenderer($err, $req);
         }]);
         $error = new InvalidArgumentException('nope');
