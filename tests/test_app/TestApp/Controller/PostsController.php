@@ -30,9 +30,6 @@ use RuntimeException;
  */
 class PostsController extends AppController
 {
-    /**
-     * @return void
-     */
     public function initialize(): void
     {
         $this->loadComponent('Flash');
@@ -87,9 +84,6 @@ class PostsController extends AppController
         $this->viewBuilder()->setLayout($layout);
     }
 
-    /**
-     * @return \Cake\Http\Response|null
-     */
     public function someRedirect(): ?Response
     {
         $this->Flash->success('A success message');
@@ -238,18 +232,12 @@ class PostsController extends AppController
         return $this->getResponse()->withStringBody('');
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
     public function throw_exception(): never
     {
         $this->Flash->error('Error 1');
         throw new OutOfBoundsException('oh no!');
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
     public function throw_chained(): never
     {
         $inner = new RuntimeException('inner badness');

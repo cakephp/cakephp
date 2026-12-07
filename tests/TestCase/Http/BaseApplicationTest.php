@@ -75,9 +75,6 @@ class BaseApplicationTest extends TestCase
         };
     }
 
-    /**
-     * @return void
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

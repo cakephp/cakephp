@@ -29,8 +29,6 @@ class InjectedServiceComponent extends Component
 
     /**
      * Get the injected service
-     *
-     * @return \TestApp\Service\TestService
      */
     public function getService(): TestService
     {

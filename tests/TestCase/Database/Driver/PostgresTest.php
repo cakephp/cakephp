@@ -306,8 +306,6 @@ class PostgresTest extends TestCase
 
     /**
      * test jsonValue expression tranformation and parameter binding
-     *
-     * @return void
      */
     public function testJsonValueParameterBinding(): void
     {

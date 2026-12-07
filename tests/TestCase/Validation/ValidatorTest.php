@@ -3093,8 +3093,6 @@ class ValidatorTest extends TestCase
     /**
      * Test ensuring that context array doesn't get passed for an optional validation method argument.
      * Validation::decimal() has 2 arguments and only 1 is being passed here.
-     *
-     * @return void
      */
     public function testWithoutPassingAllArguments(): void
     {
@@ -3216,7 +3214,6 @@ class ValidatorTest extends TestCase
      * @param string $rule The rule name.
      * @param string $expectedMessage The expected data validation message.
      * @param mixed $additional Additional configuration (optional).
-     * @return void
      */
     protected function assertValidationMessage(
         string $fieldName,

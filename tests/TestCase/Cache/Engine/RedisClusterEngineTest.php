@@ -22,8 +22,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * setUp method
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -68,8 +66,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * tearDown method
-     *
-     * @return void
      */
     public function tearDown(): void
     {
@@ -86,7 +82,6 @@ class RedisClusterEngineTest extends TestCase
      * Helper method for testing.
      *
      * @param array $config
-     * @return void
      */
     protected function configCache($config = []): void
     {
@@ -119,8 +114,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * testConfig method
-     *
-     * @return void
      */
     public function testConfig(): void
     {
@@ -151,8 +144,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * testConnect method
-     *
-     * @return void
      */
     public function testConnect(): void
     {
@@ -162,8 +153,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * testConnect method
-     *
-     * @return void
      */
     public function testConnectNamedClusterWithoutNodes(): void
     {
@@ -181,8 +170,6 @@ class RedisClusterEngineTest extends TestCase
      *
      * This test simulates a RedisCluster connection failure and
      * verifies that the expected error message is logged.
-     *
-     * @return void
      */
     public function testConnectRedisClusterFailureLogsError(): void
     {
@@ -207,8 +194,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * testConnectRedisClusterWithTlsConfig method
-     *
-     * @return void
      */
     public function testConnectRedisClusterWithTlsConfig(): void
     {
@@ -236,8 +221,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * testWriteNumbers method
-     *
-     * @return void
      */
     public function testWriteNumbers(): void
     {
@@ -253,8 +236,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * testReadAndWriteCache method
-     *
-     * @return void
      */
     public function testReadAndWriteCache(): void
     {
@@ -281,8 +262,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * testExpiry method
-     *
-     * @return void
      */
     public function testExpiry(): void
     {
@@ -327,8 +306,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * testDeleteCache method
-     *
-     * @return void
      */
     public function testDeleteCache(): void
     {
@@ -342,8 +319,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * testDecrement method
-     *
-     * @return void
      */
     public function testDecrement(): void
     {
@@ -366,8 +341,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * testIncrement method
-     *
-     * @return void
      */
     public function testIncrement(): void
     {
@@ -387,8 +360,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * Test that increment() and decrement() can live forever.
-     *
-     * @return void
      */
     public function testIncrementDecrementForever(): void
     {
@@ -408,8 +379,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * Test that increment and decrement set ttls.
-     *
-     * @return void
      */
     public function testIncrementDecrementExpiring(): void
     {
@@ -428,8 +397,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * test clearing redis.
-     *
-     * @return void
      */
     public function testClear(): void
     {
@@ -482,8 +449,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * test that a 0 duration can successfully write.
-     *
-     * @return void
      */
     public function testZeroDuration(): void
     {
@@ -499,8 +464,6 @@ class RedisClusterEngineTest extends TestCase
      * Tests that configuring groups for stored keys return the correct values when read/written
      * Shows that altering the group value is equivalent to deleting all keys under the same
      * group
-     *
-     * @return void
      */
     public function testGroupReadWrite(): void
     {
@@ -533,8 +496,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * Tests that deleting from a groups-enabled config is possible
-     *
-     * @return void
      */
     public function testGroupDelete(): void
     {
@@ -553,8 +514,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * Test clearing a cache group
-     *
-     * @return void
      */
     public function testGroupClear(): void
     {
@@ -576,8 +535,6 @@ class RedisClusterEngineTest extends TestCase
 
     /**
      * Test add
-     *
-     * @return void
      */
     public function testAdd(): void
     {

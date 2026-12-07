@@ -1493,8 +1493,6 @@ class ViewTest extends TestCase
 
     /**
      * Data provider for block related tests.
-     *
-     * @return array
      */
     public static function blockValueProvider(): array
     {

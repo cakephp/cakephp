@@ -35,8 +35,6 @@ class FinderTest extends TestCase
 
     /**
      * Setup test
-     *
-     * @return void
      */
     public function setUp(): void
     {

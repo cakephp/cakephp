@@ -148,8 +148,6 @@ class NumericPaginatorTest extends TestCase
 
     /**
      * https://github.com/cakephp/cakephp/issues/16909
-     *
-     * @return void
      */
     public function testPaginateOrderWithNumericKeyAndSortSpecified(): void
     {

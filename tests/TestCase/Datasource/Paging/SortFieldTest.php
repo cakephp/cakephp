@@ -26,8 +26,6 @@ class SortFieldTest extends TestCase
 {
     /**
      * Test constructor and getters
-     *
-     * @return void
      */
     public function testConstructorAndGetters(): void
     {
@@ -42,8 +40,6 @@ class SortFieldTest extends TestCase
 
     /**
      * Test asc() static factory method
-     *
-     * @return void
      */
     public function testAscFactory(): void
     {
@@ -60,8 +56,6 @@ class SortFieldTest extends TestCase
 
     /**
      * Test desc() static factory method
-     *
-     * @return void
      */
     public function testDescFactory(): void
     {
@@ -79,8 +73,6 @@ class SortFieldTest extends TestCase
 
     /**
      * Test asc() with locked parameter
-     *
-     * @return void
      */
     public function testAscFactoryLocked(): void
     {
@@ -95,8 +87,6 @@ class SortFieldTest extends TestCase
 
     /**
      * Test desc() with locked parameter
-     *
-     * @return void
      */
     public function testDescFactoryLocked(): void
     {
@@ -111,8 +101,6 @@ class SortFieldTest extends TestCase
 
     /**
      * Test getDirection() with no default direction
-     *
-     * @return void
      */
     public function testGetDirectionNoDefault(): void
     {
@@ -127,8 +115,6 @@ class SortFieldTest extends TestCase
 
     /**
      * Test getDirection() with default direction ASC
-     *
-     * @return void
      */
     public function testGetDirectionWithDefaultAsc(): void
     {
@@ -144,8 +130,6 @@ class SortFieldTest extends TestCase
 
     /**
      * Test getDirection() with default direction DESC
-     *
-     * @return void
      */
     public function testGetDirectionWithDefaultDesc(): void
     {
@@ -161,8 +145,6 @@ class SortFieldTest extends TestCase
 
     /**
      * Test locked field behavior
-     *
-     * @return void
      */
     public function testLockedFieldBehavior(): void
     {
@@ -177,8 +159,6 @@ class SortFieldTest extends TestCase
 
     /**
      * Test usage examples from the documentation
-     *
-     * @return void
      */
     public function testUsageExamples(): void
     {

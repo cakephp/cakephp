@@ -36,8 +36,6 @@ class TestMessage extends Message
 
     /**
      * Wrap to protected method
-     *
-     * @return array
      */
     public function doWrap(string $text, int $length = Message::LINE_LENGTH_MUST): array
     {

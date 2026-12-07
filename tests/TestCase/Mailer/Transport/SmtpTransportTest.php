@@ -259,8 +259,6 @@ class SmtpTransportTest extends TestCase
     /**
      * Test that when "authType" is specified that's that one used instead of the
      * 1st one supported by the server
-     *
-     * @return void
      */
     public function testAuthTypeSet(): void
     {

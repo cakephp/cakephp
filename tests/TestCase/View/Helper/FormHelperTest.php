@@ -330,8 +330,6 @@ class FormHelperTest extends TestCase
 
     /**
      * Provides context options for create().
-     *
-     * @return array
      */
     public static function contextSelectionProvider(): array
     {
@@ -371,8 +369,6 @@ class FormHelperTest extends TestCase
 
     /**
      * Data provider for type option.
-     *
-     * @return array
      */
     public static function requestTypeProvider(): array
     {
@@ -2464,8 +2460,6 @@ class FormHelperTest extends TestCase
      *
      * Test that unlockField() becomes a no-op and does not throw an exception
      * when called without `formTokenData` being present in the request.
-     *
-     * @return void
      */
     public function testUnlockFieldWithFormTokenData(): void
     {
@@ -7934,8 +7928,6 @@ class FormHelperTest extends TestCase
 
     /**
      * Provides fractional schema types
-     *
-     * @return array
      */
     public static function fractionalTypeProvider(): array
     {

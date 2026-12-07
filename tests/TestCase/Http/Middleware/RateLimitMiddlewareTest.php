@@ -45,8 +45,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * setUp method
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -64,8 +62,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * tearDown method
-     *
-     * @return void
      */
     public function tearDown(): void
     {
@@ -76,8 +72,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test basic rate limiting
-     *
-     * @return void
      */
     public function testBasicRateLimit(): void
     {
@@ -110,8 +104,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test IP-based identification
-     *
-     * @return void
      */
     public function testIpIdentification(): void
     {
@@ -140,8 +132,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test skip check callback
-     *
-     * @return void
      */
     public function testSkipCheck(): void
     {
@@ -170,8 +160,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test custom identifier callback
-     *
-     * @return void
      */
     public function testCustomIdentifier(): void
     {
@@ -198,8 +186,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test cost callback
-     *
-     * @return void
      */
     public function testCostCallback(): void
     {
@@ -230,8 +216,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test a window below one second is rejected
-     *
-     * @return void
      */
     public function testInvalidWindow(): void
     {
@@ -250,8 +234,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test a negative cost is rejected instead of refunding the counter
-     *
-     * @return void
      */
     public function testNegativeCost(): void
     {
@@ -270,8 +252,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test headers are not added when disabled
-     *
-     * @return void
      */
     public function testNoHeaders(): void
     {
@@ -294,8 +274,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test user-based identification
-     *
-     * @return void
      */
     public function testUserIdentification(): void
     {
@@ -323,8 +301,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test route-based identification
-     *
-     * @return void
      */
     public function testRouteIdentification(): void
     {
@@ -362,8 +338,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test proxy headers for IP detection
-     *
-     * @return void
      */
     public function testProxyHeadersWithTrustProxy(): void
     {
@@ -402,8 +376,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test proxy headers for IP detection
-     *
-     * @return void
      */
     public function testProxyHeadersNoTrustProxy(): void
     {
@@ -452,8 +424,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test that Retry-After is computed from the frozen clock
-     *
-     * @return void
      */
     public function testRetryAfterUsesTestNow(): void
     {

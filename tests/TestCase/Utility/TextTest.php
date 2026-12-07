@@ -389,8 +389,6 @@ class TextTest extends TestCase
 
     /**
      * data provider for testWordWrap method
-     *
-     * @return array
      */
     public static function wordWrapProvider(): array
     {
@@ -1626,8 +1624,6 @@ HTML;
 
     /**
      * filesizes dataprovider
-     *
-     * @return array
      */
     public static function filesizes(): array
     {
@@ -1689,8 +1685,6 @@ HTML;
 
     /**
      * Data provider for testTransliterate()
-     *
-     * @return array
      */
     public static function transliterateInputProvider(): array
     {
@@ -1763,9 +1757,6 @@ HTML;
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * @return array
-     */
     public static function slugInputProvider(): array
     {
         return [

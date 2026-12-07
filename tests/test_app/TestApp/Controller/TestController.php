@@ -38,7 +38,6 @@ class TestController extends ControllerTestAppController
      *
      * @param mixed $testId
      * @param mixed $testTwoId
-     * @return void
      */
     public function index($testId, $testTwoId): void
     {
@@ -53,7 +52,6 @@ class TestController extends ControllerTestAppController
      *
      * @param mixed $testId
      * @param mixed $testTwoId
-     * @return void
      */
     public function view($testId, $testTwoId): void
     {

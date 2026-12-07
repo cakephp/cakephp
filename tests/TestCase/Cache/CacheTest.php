@@ -371,8 +371,6 @@ class CacheTest extends TestCase
 
     /**
      * Data provider for valid config data sets.
-     *
-     * @return array
      */
     public static function configProvider(): array
     {

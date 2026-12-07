@@ -147,8 +147,6 @@ class SqliteTest extends TestCase
 
     /**
      * Data provider for schemaValue()
-     *
-     * @return array
      */
     public static function schemaValueProvider(): array
     {
@@ -254,10 +252,7 @@ class SqliteTest extends TestCase
 
     /**
      * Test of Inconsistency for JSON type field between mysql and sqlite
-     *
-     * @return void
      */
-
     public function testJSON(): void
     {
         Configure::write('ORM.mapJsonTypeForSqlite', true);

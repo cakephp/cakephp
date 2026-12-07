@@ -68,8 +68,6 @@ class DateTimeTypeTest extends TestCase
 
     /**
      * Reset timezone to its initial value
-     *
-     * @return void
      */
     protected function tearDown(): void
     {
@@ -211,8 +209,6 @@ class DateTimeTypeTest extends TestCase
 
     /**
      * Data provider for marshal()
-     *
-     * @return array
      */
     public static function marshalProvider(): array
     {

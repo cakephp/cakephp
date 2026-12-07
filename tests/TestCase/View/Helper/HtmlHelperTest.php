@@ -1891,9 +1891,6 @@ class HtmlHelperTest extends TestCase
         $this->Html->deleteConfig('defaultMetaBlock');
     }
 
-    /**
-     * @return array
-     */
     public static function dataMetaLinksProvider(): array
     {
         return [

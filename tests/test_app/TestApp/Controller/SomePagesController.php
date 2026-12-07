@@ -35,8 +35,6 @@ class SomePagesController extends Controller
 
     /**
      * index method
-     *
-     * @return void
      */
     public function index(): bool
     {

@@ -104,8 +104,6 @@ class CommandCollectionTest extends TestCase
 
     /**
      * Provider for invalid names.
-     *
-     * @return array
      */
     public static function invalidNameProvider(): array
     {
@@ -156,8 +154,6 @@ class CommandCollectionTest extends TestCase
 
     /**
      * Test replacing a command
-     *
-     * @return void
      */
     public function testReplace(): void
     {
@@ -173,8 +169,6 @@ class CommandCollectionTest extends TestCase
 
     /**
      * Test replacing with an instance of a command
-     *
-     * @return void
      */
     public function testReplaceInstance(): void
     {
@@ -204,8 +198,6 @@ class CommandCollectionTest extends TestCase
 
     /**
      * Test has
-     *
-     * @return void
      */
     public function testHas(): void
     {
@@ -216,8 +208,6 @@ class CommandCollectionTest extends TestCase
 
     /**
      * Test get
-     *
-     * @return void
      */
     public function testGet(): void
     {
@@ -228,8 +218,6 @@ class CommandCollectionTest extends TestCase
 
     /**
      * Test get invalid
-     *
-     * @return void
      */
     public function testGetInvalid(): void
     {
