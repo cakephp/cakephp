@@ -427,7 +427,7 @@ class Sqlserver extends Driver
 
         $order = new OrderByExpression($distinct);
         $query
-            ->select(function (Query $q) use ($distinct, $order) {
+            ->select(function (Query $q) use ($distinct, $order): array {
                 $over = $q->expr('ROW_NUMBER() OVER')
                     ->add('(PARTITION BY')
                     ->add($q->expr()->add($distinct)->setConjunction(','))

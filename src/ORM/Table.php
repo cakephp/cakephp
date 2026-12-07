@@ -2291,7 +2291,7 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
         $primary = array_combine($primary, $id);
         $primary = array_intersect_key($data, $primary) + $primary;
 
-        $filteredKeys = array_filter($primary, function ($v) {
+        $filteredKeys = array_filter($primary, function ($v): bool {
             return $v !== null;
         });
         $data += $filteredKeys;

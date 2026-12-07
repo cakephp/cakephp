@@ -500,7 +500,7 @@ class FileEngine extends CacheEngine
         /** @var iterable<\SplFileInfo> $filtered */
         $filtered = new CallbackFilterIterator(
             $contents,
-            function (SplFileInfo $current) use ($group, $prefix) {
+            function (SplFileInfo $current) use ($group, $prefix): bool {
                 if (!$current->isFile()) {
                     return false;
                 }

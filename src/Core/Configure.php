@@ -272,7 +272,7 @@ class Configure
     {
         $engines = array_keys(static::$_engines);
 
-        return array_map(function (int|string $key) {
+        return array_map(function (int|string $key): string {
             return (string)$key;
         }, $engines);
     }
