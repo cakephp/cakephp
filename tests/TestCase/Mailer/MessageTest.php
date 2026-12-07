@@ -495,8 +495,6 @@ HTML;
 
     /**
      * Data provider function for testBuildInvalidData
-     *
-     * @return array
      */
     public static function invalidEmails(): array
     {
@@ -1281,8 +1279,6 @@ HTML;
     /**
      * The body must actually be encoded, not merely labelled: a conforming
      * reader decodes what the header announces.
-     *
-     * @return void
      */
     public function testBodyIsBase64EncodedWhenDeclared(): void
     {
@@ -1305,9 +1301,6 @@ HTML;
         }
     }
 
-    /**
-     * @return void
-     */
     public function testBodyIsQuotedPrintableEncodedWhenDeclared(): void
     {
         $body = "Line one with a non-ascii character: \u{00e4}\nLine two\n" . str_repeat('x', 90);
@@ -1329,8 +1322,6 @@ HTML;
     /**
      * 7bit, 8bit and binary mean "no transformation" — the body must be
      * handed over untouched.
-     *
-     * @return void
      */
     public function testBodyIsNotEncodedForPassThroughEncodings(): void
     {
@@ -1350,8 +1341,6 @@ HTML;
     /**
      * getBody() must stay free of side effects — calling it twice may not
      * encode twice.
-     *
-     * @return void
      */
     public function testRepeatedGetBodyDoesNotEncodeTwice(): void
     {

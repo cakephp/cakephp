@@ -30,9 +30,6 @@ use TestPlugin\Console\Helper\ExampleHelper;
  */
 class HelperRegistryTest extends TestCase
 {
-    /**
-     * @var \Cake\Console\HelperRegistry
-     */
     protected HelperRegistry $helpers;
 
     /**

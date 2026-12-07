@@ -44,8 +44,6 @@ class QueryExpressionTest extends TestCase
 
     /**
      * Tests conditions with multi-word operators.
-     *
-     * @return void
      */
     public function testMultiWordOperators(): void
     {
@@ -58,8 +56,6 @@ class QueryExpressionTest extends TestCase
 
     /**
      * Tests conditions with symbol operators.
-     *
-     * @return void
      */
     public function testSymbolOperators(): void
     {
@@ -278,8 +274,6 @@ class QueryExpressionTest extends TestCase
 
     /**
      * Returns the list of specific comparison methods
-     *
-     * @return array
      */
     public static function methodsProvider(): array
     {

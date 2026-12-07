@@ -487,8 +487,6 @@ class ControllerTest extends TestCase
 
     /**
      * Generates status codes for redirect test.
-     *
-     * @return array
      */
     public static function statusCodeProvider(): array
     {

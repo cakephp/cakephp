@@ -1090,9 +1090,6 @@ trait PaginatorTestTrait
         $this->assertSame('created', $result['sort']);
     }
 
-    /**
-     * @return array
-     */
     public static function checkLimitProvider(): array
     {
         return [

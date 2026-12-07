@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace TestApp\Controller;
 
 use Cake\Event\EventInterface;
+use Cake\Http\Response;
 use Cake\ORM\Table;
 
 /**
@@ -20,8 +21,6 @@ class TestController extends ControllerTestAppController
 
     /**
      * modelClass property
-     *
-     * @var string
      */
     protected ?string $modelClass = 'Comments';
 
@@ -39,7 +38,6 @@ class TestController extends ControllerTestAppController
      *
      * @param mixed $testId
      * @param mixed $testTwoId
-     * @return void
      */
     public function index($testId, $testTwoId): void
     {
@@ -54,7 +52,6 @@ class TestController extends ControllerTestAppController
      *
      * @param mixed $testId
      * @param mixed $testTwoId
-     * @return void
      */
     public function view($testId, $testTwoId): void
     {
@@ -74,7 +71,7 @@ class TestController extends ControllerTestAppController
     /**
      * @return \Cake\Http\Response
      */
-    public function returner()
+    public function returner(): Response
     {
         return $this->response->withStringBody('I am from the controller.');
     }

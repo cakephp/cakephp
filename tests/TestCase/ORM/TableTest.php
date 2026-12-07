@@ -626,7 +626,6 @@ class TableTest extends TestCase
     /**
      * Undocumented function
      *
-     * @return void
      * @deprecated
      */
     public function testFindAllOldStyleOptionsArray(): void
@@ -1727,7 +1726,6 @@ class TableTest extends TestCase
     /**
      * Test find('list') called with option array instead of named args for backwards compatility
      *
-     * @return void
      * @deprecated
      */
     public function testFindListWithArray(): void
@@ -3698,8 +3696,6 @@ class TableTest extends TestCase
 
     /**
      * Checks that entity is passed into context.
-     *
-     * @return void
      */
     public function testValidatorWithEntityInContext(): void
     {
@@ -5641,8 +5637,6 @@ class TableTest extends TestCase
 
     /**
      * Test get() with options array.
-     *
-     * @return void
      */
     public function testGetBackwardsCompatibility(): void
     {

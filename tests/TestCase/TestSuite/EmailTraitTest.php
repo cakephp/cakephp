@@ -209,8 +209,6 @@ class EmailTraitTest extends TestCase
 
     /**
      * data provider for checking failure messages
-     *
-     * @return array
      */
     public static function failureMessageDataProvider(): array
     {

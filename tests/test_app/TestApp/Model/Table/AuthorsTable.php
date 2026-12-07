@@ -24,7 +24,6 @@ class AuthorsTable extends Table
 {
     /**
      * @param array<string, mixed> $config
-     * @return void
      */
     public function initialize(array $config): void
     {
@@ -34,7 +33,6 @@ class AuthorsTable extends Table
     /**
      * @param \Cake\ORM\Query\SelectQuery $query
      * @param int|null $authorId
-     * @return \Cake\ORM\Query\SelectQuery
      */
     public function findByAuthor(SelectQuery $query, ?int $authorId = null): SelectQuery
     {
@@ -50,7 +48,6 @@ class AuthorsTable extends Table
      *
      * @param \Cake\ORM\Query\SelectQuery $query The query
      * @param array<string, mixed> $options The options
-     * @return \Cake\ORM\Query\SelectQuery
      */
     public function findFormatted(SelectQuery $query, array $options = []): SelectQuery
     {
@@ -68,7 +65,6 @@ class AuthorsTable extends Table
      *
      * @param \Cake\ORM\Query\SelectQuery $query The query
      * @param int $id Author ID
-     * @return \Cake\ORM\Query\SelectQuery
      */
     public function findWithIdArgument(SelectQuery $query, int $id): SelectQuery
     {

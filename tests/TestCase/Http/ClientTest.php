@@ -77,8 +77,6 @@ class ClientTest extends TestCase
 
     /**
      * Data provider for buildUrl() tests
-     *
-     * @return array
      */
     public static function urlProvider(): array
     {
@@ -479,8 +477,6 @@ class ClientTest extends TestCase
 
     /**
      * Return a list of HTTP methods.
-     *
-     * @return array
      */
     public static function methodProvider(): array
     {
@@ -525,8 +521,6 @@ class ClientTest extends TestCase
 
     /**
      * Provider for testing the type option.
-     *
-     * @return array
      */
     public static function typeProvider(): array
     {

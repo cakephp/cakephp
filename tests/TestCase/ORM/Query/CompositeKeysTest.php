@@ -63,8 +63,6 @@ class CompositeKeysTest extends TestCase
 
     /**
      * Data provider for the two types of strategies HasOne implements
-     *
-     * @return array
      */
     public static function strategiesProviderHasOne(): array
     {
@@ -73,8 +71,6 @@ class CompositeKeysTest extends TestCase
 
     /**
      * Data provider for the two types of strategies HasMany implements
-     *
-     * @return array
      */
     public static function strategiesProviderHasMany(): array
     {
@@ -83,8 +79,6 @@ class CompositeKeysTest extends TestCase
 
     /**
      * Data provider for the two types of strategies BelongsTo implements
-     *
-     * @return array
      */
     public static function strategiesProviderBelongsTo(): array
     {
@@ -93,8 +87,6 @@ class CompositeKeysTest extends TestCase
 
     /**
      * Data provider for the two types of strategies BelongsToMany implements
-     *
-     * @return array
      */
     public static function strategiesProviderBelongsToMany(): array
     {

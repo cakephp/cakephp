@@ -30,19 +30,10 @@ use TestApp\Model\Enum\Priority;
  */
 class TreeHelperTest extends TestCase
 {
-    /**
-     * @var \Cake\Console\Helper\TreeHelper
-     */
     protected TreeHelper $helper;
 
-    /**
-     * @var \Cake\Console\TestSuite\StubConsoleOutput
-     */
     protected StubConsoleOutput $stub;
 
-    /**
-     * @var \Cake\Console\ConsoleIo
-     */
     protected ConsoleIo $io;
 
     /**

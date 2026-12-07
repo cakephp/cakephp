@@ -445,8 +445,6 @@ class RoutingMiddlewareTest extends TestCase
 
     /**
      * Provider for scope isolation test.
-     *
-     * @return array
      */
     public static function scopedMiddlewareUrlProvider(): array
     {

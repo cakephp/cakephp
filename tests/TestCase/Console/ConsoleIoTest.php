@@ -89,8 +89,6 @@ class ConsoleIoTest extends TestCase
 
     /**
      * Provider for testing choice types.
-     *
-     * @return array
      */
     public static function choiceProvider(): array
     {

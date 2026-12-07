@@ -70,8 +70,6 @@ class LinkConstraintTest extends TestCase
 
     /**
      * Data provider for invalid constructor argument.
-     *
-     * @return array
      */
     public static function invalidConstructorArgumentOneDataProvider(): array
     {
@@ -167,8 +165,6 @@ class LinkConstraintTest extends TestCase
 
     /**
      * Data provider for invalid `repository` option.
-     *
-     * @return array
      */
     public static function invalidRepositoryOptionsDataProvider(): array
     {

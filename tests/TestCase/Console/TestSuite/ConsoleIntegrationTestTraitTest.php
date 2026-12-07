@@ -252,8 +252,6 @@ class ConsoleIntegrationTestTraitTest extends TestCase
 
     /**
      * data provider for assertion failure messages
-     *
-     * @return array
      */
     public static function assertionFailureMessagesProvider(): array
     {
@@ -272,8 +270,6 @@ class ConsoleIntegrationTestTraitTest extends TestCase
 
     /**
      * Test the debugOutput helper
-     *
-     * @return void
      */
     public function testDebugOutput(): void
     {

@@ -21,7 +21,6 @@ class ColumnTest extends TestCase
      * must not throw "must not be accessed before initialization".
      *
      * @link https://github.com/cakephp/cakephp/issues/19562
-     * @return void
      */
     public function testUnserializeLegacyDataWithoutNewProperties(): void
     {

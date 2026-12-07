@@ -135,8 +135,6 @@ class SelectQueryTest extends TestCase
 
     /**
      * Data provider for the two types of strategies HasMany implements
-     *
-     * @return array
      */
     public static function strategiesProviderHasMany(): array
     {
@@ -145,8 +143,6 @@ class SelectQueryTest extends TestCase
 
     /**
      * Data provider for the two types of strategies BelongsTo implements
-     *
-     * @return array
      */
     public static function strategiesProviderBelongsTo(): array
     {
@@ -155,8 +151,6 @@ class SelectQueryTest extends TestCase
 
     /**
      * Data provider for the two types of strategies BelongsToMany implements
-     *
-     * @return array
      */
     public static function strategiesProviderBelongsToMany(): array
     {
@@ -1777,8 +1771,6 @@ class SelectQueryTest extends TestCase
 
     /**
      * Data provider for testCountUsesConnectionRole
-     *
-     * @return array
      */
     public static function countConnectionRoleProvider(): array
     {
