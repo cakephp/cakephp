@@ -76,7 +76,6 @@ class ClientEvent extends Event
     /**
      * Set request instance.
      *
-     * @param \Psr\Http\Message\RequestInterface $request
      * @return $this
      */
     public function setRequest(RequestInterface $request)

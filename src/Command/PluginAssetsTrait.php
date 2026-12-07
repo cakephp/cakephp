@@ -278,8 +278,6 @@ trait PluginAssetsTrait
     /**
      * Checks if symlink exist and points to the correct target.
      *
-     * @param string $target
-     * @param string $link
      * @return bool
      */
     protected function _isSymlinkValid(string $target, string $link): bool

@@ -699,7 +699,6 @@ class Session
     /**
      * Configure session lifetime
      *
-     * @param int $lifetime
      * @return void
      */
     protected function configureSessionLifetime(int $lifetime): void

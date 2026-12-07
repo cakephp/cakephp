@@ -161,7 +161,6 @@ class PluginLoadCommand extends Command
     }
 
     /**
-     * @param string $path
      * @return array<string, bool>
      */
     protected function recommendations(string $path): array

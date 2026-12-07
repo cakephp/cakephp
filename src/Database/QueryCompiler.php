@@ -342,10 +342,6 @@ class QueryCompiler
      * with query objects it will also transform them using their configured SQL
      * dialect.
      *
-     * @param string $operation
-     * @param array $parts
-     * @param \Cake\Database\Query $query
-     * @param \Cake\Database\ValueBinder $binder
      * @return string
      */
     protected function _buildSetOperationPart(

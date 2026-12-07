@@ -11,7 +11,6 @@ interface ContainerAwareInterface
     public function getContainer(): DefinitionContainerInterface;
 
     /**
-     * @param \Cake\Container\DefinitionContainerInterface $container
      * @return $this
      */
     public function setContainer(DefinitionContainerInterface $container): ContainerAwareInterface;

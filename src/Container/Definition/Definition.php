@@ -33,7 +33,6 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     protected array $recursiveCheck = [];
 
     /**
-     * @param string     $id
      * @param mixed|null $concrete
      */
     public function __construct(string $id, mixed $concrete = null)
@@ -266,7 +265,6 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     }
 
     /**
-     * @param callable $concrete
      * @return mixed
      */
     protected function resolveCallable(callable $concrete): mixed
@@ -290,7 +288,6 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     }
 
     /**
-     * @param object $instance
      * @return object
      */
     protected function invokeMethods(object $instance): object
@@ -306,7 +303,6 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     }
 
     /**
-     * @param string $alias
      * @return string
      */
     public static function normaliseAlias(string $alias): string
