@@ -101,7 +101,6 @@ class Arguments
      * Check if a positional argument exists by index
      *
      * @param int $index The argument index to check.
-     * @return bool
      */
     public function hasArgumentAt(int $index): bool
     {
@@ -112,7 +111,6 @@ class Arguments
      * Check if a positional argument exists by name
      *
      * @param string $name The argument name to check.
-     * @return bool
      */
     public function hasArgument(string $name): bool
     {
@@ -128,7 +126,6 @@ class Arguments
      * Returns positional argument value by name or null if doesn't exist
      *
      * @param string $name The argument name to check.
-     * @return string|null
      */
     public function getArgument(string $name): ?string
     {
@@ -192,7 +189,6 @@ class Arguments
      * Get a non-multiple option's value or null if not set.
      *
      * @param string $name The name of the option to check.
-     * @return string|bool|null
      */
     public function getOption(string $name): string|bool|null
     {
@@ -213,7 +209,6 @@ class Arguments
      * Get a boolean option's value or null if not set.
      *
      * @param string $name Option name.
-     * @return bool|null
      */
     public function getBooleanOption(string $name): ?bool
     {
@@ -250,7 +245,6 @@ class Arguments
      * Check if an option is defined and not null.
      *
      * @param string $name The name of the option to check.
-     * @return bool
      */
     public function hasOption(string $name): bool
     {

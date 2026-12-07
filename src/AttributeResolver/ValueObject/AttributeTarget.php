@@ -77,7 +77,6 @@ readonly class AttributeTarget implements JsonSerializable
      * Create from array data.
      *
      * @param array<string, mixed> $data Data array
-     * @return self
      */
     public static function fromArray(array $data): self
     {
@@ -116,8 +115,6 @@ readonly class AttributeTarget implements JsonSerializable
 
     /**
      * Check whether the declaring type can be instantiated as a concrete class.
-     *
-     * @return bool
      */
     public function isInstantiableDeclaringType(): bool
     {
@@ -127,8 +124,6 @@ readonly class AttributeTarget implements JsonSerializable
 
     /**
      * Check whether the target is a public method target.
-     *
-     * @return bool
      */
     public function isPublicMethodTarget(): bool
     {

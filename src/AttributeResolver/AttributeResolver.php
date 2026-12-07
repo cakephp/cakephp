@@ -45,7 +45,6 @@ class AttributeResolver
      * Get attribute collection for configured paths
      *
      * @param string $name Configuration name
-     * @return \Cake\AttributeResolver\AttributeCollection
      * @throws \InvalidArgumentException When configuration does not exist
      */
     public static function collection(string $name = 'default'): AttributeCollection
@@ -157,7 +156,6 @@ class AttributeResolver
      *
      * @param string $method Method name
      * @param array $arguments Method arguments
-     * @return mixed
      */
     public static function __callStatic(string $method, array $arguments): mixed
     {

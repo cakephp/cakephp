@@ -34,7 +34,6 @@ class MailContains extends MailConstraintBase
      * Checks constraint
      *
      * @param mixed $other Constraint check
-     * @return bool
      */
     public function matches(mixed $other): bool
     {
@@ -52,9 +51,6 @@ class MailContains extends MailConstraintBase
         return false;
     }
 
-    /**
-     * @return string
-     */
     protected function getTypeMethod(): string
     {
         return 'getBody' . ($this->type ? ucfirst($this->type) : 'String');
@@ -63,8 +59,6 @@ class MailContains extends MailConstraintBase
     /**
      * Returns the type-dependent strings of all messages
      * respects $this->at
-     *
-     * @return string
      */
     protected function getAssertedMessages(): string
     {
@@ -84,8 +78,6 @@ class MailContains extends MailConstraintBase
 
     /**
      * Assertion message string
-     *
-     * @return string
      */
     public function toString(): string
     {

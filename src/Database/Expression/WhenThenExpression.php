@@ -196,7 +196,6 @@ class WhenThenExpression implements ExpressionInterface
     /**
      * Returns the expression's result value type.
      *
-     * @return string|null
      * @see WhenThenExpression::then()
      */
     public function getResultType(): ?string

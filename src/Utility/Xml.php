@@ -143,7 +143,6 @@ class Xml
      *
      * @param string $input The input to load.
      * @param array<string, mixed> $options The options to use. See Xml::build()
-     * @return \SimpleXMLElement|\DOMDocument
      * @throws \Cake\Utility\Exception\XmlException
      */
     protected static function loadXml(string $input, array $options): SimpleXMLElement|DOMDocument
@@ -170,7 +169,6 @@ class Xml
      *
      * @param string $input The input html string to load.
      * @param array<string, mixed> $options The options to use. See Xml::build()
-     * @return \SimpleXMLElement|\DOMDocument
      * @throws \Cake\Utility\Exception\XmlException
      */
     public static function loadHtml(string $input, array $options = []): SimpleXMLElement|DOMDocument
@@ -203,7 +201,6 @@ class Xml
      * @param string $input The input to load.
      * @param array<string, mixed> $options The options to use. See Xml::build()
      * @param \Closure $callable Closure that should return SimpleXMLElement or DOMDocument instance.
-     * @return \SimpleXMLElement|\DOMDocument
      * @throws \Cake\Utility\Exception\XmlException
      */
     protected static function load(string $input, array $options, Closure $callable): SimpleXMLElement|DOMDocument
@@ -334,7 +331,6 @@ class Xml
      * @param \DOMDocument|\DOMElement $node Handler to DOMElement (child)
      * @param mixed $data Array of data to append to the $node.
      * @param string $format Either 'attributes' or 'tags'. This determines where nested keys go.
-     * @return void
      * @throws \Cake\Utility\Exception\XmlException
      */
     protected static function doFromArray(
@@ -424,7 +420,6 @@ class Xml
      * Helper to _fromArray(). It will create children of arrays
      *
      * @param array{dom: \DOMDocument, node: \DOMNode, key: string, format: string, value?: mixed} $data Array with information to create children
-     * @return void
      */
     protected static function createChild(array $data): void
     {
@@ -499,7 +494,6 @@ class Xml
      * @param array<string, mixed> $parentData Parent array with data
      * @param string $ns Namespace of current child
      * @param array<string> $namespaces List of namespaces in XML
-     * @return void
      */
     protected static function doToArray(SimpleXMLElement $xml, array &$parentData, string $ns, array $namespaces): void
     {

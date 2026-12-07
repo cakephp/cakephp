@@ -29,7 +29,6 @@ class RequestFactory implements RequestFactoryInterface
      *
      * @param string $method The HTTP method associated with the request.
      * @param \Psr\Http\Message\UriInterface|string $uri The URI associated with the request.
-     * @return \Cake\Http\Client\Request
      * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingNativeTypeHint
      */
     public function createRequest(string $method, $uri): Request

@@ -87,7 +87,6 @@ trait PluginAssetsTrait
      * @param bool $copy Force copy mode. Default false.
      * @param bool $overwrite Overwrite existing files.
      * @param bool $relative Relative. Default false.
-     * @return void
      */
     protected function process(
         array $plugins,
@@ -153,7 +152,6 @@ trait PluginAssetsTrait
      * Remove folder/symlink.
      *
      * @param array<string, mixed> $config Plugin config.
-     * @return bool
      */
     protected function remove(array $config): bool
     {
@@ -196,7 +194,6 @@ trait PluginAssetsTrait
      * Create directory
      *
      * @param string $dir Directory name
-     * @return bool
      */
     protected function createDirectory(string $dir): bool
     {
@@ -221,7 +218,6 @@ trait PluginAssetsTrait
      * @param string $target Target directory
      * @param string $link Link name
      * @param bool $relative Relative (true) or Absolute (false)
-     * @return bool
      */
     protected function createSymlink(string $target, string $link, bool $relative = false): bool
     {
@@ -281,7 +277,6 @@ trait PluginAssetsTrait
      *
      * @param string $target
      * @param string $link
-     * @return bool
      */
     protected function isSymlinkValid(string $target, string $link): bool
     {
@@ -302,7 +297,6 @@ trait PluginAssetsTrait
      *
      * @param string $source Source directory
      * @param string $destination Destination directory
-     * @return bool
      */
     protected function copyDirectory(string $source, string $destination): bool
     {

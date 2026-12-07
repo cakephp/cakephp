@@ -95,7 +95,6 @@ class AttributeEventListenerConnector
      * When listeners have the same priority, this determines their invocation order.
      *
      * @param string $config Attribute resolver config name.
-     * @return void
      */
     public function connect(string $config = 'default'): void
     {
@@ -124,7 +123,6 @@ class AttributeEventListenerConnector
      *
      * @param string $className Fully qualified class name to process.
      * @param list<\Cake\AttributeResolver\ValueObject\AttributeInfo> $infos Attribute metadata sorted by line number.
-     * @return void
      * @throws \Cake\Event\Exception\EventAttributeException When a listener method cannot be resolved.
      */
     protected function connectListenerClass(string $className, array $infos): void
@@ -219,7 +217,6 @@ class AttributeEventListenerConnector
      *     method: string,
      *     priority: int|null
      * } $registration Listener registration metadata.
-     * @return \Cake\Event\EventManagerInterface
      * @throws \Cake\Event\Exception\EventAttributeException When the named manager cannot be resolved.
      */
     protected function resolveEventManager(array $registration): EventManagerInterface

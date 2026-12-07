@@ -63,7 +63,6 @@ class FieldTypeConverter
      * using the corresponding Type class.
      *
      * @param mixed $row The array with the fields to be casted
-     * @return mixed
      */
     public function __invoke(mixed $row): mixed
     {

@@ -51,9 +51,6 @@ readonly class Configure implements AttributeInterface
     {
     }
 
-    /**
-     * @return mixed
-     */
     public function resolve(): mixed
     {
         return CakeConfigure::read($this->name);

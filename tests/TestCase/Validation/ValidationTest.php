@@ -1902,8 +1902,6 @@ class ValidationTest extends TestCase
 
     /**
      * [value, places, expected]
-     *
-     * @return array
      */
     public static function providerDecimal(): array
     {

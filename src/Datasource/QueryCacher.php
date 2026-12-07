@@ -78,7 +78,6 @@ class QueryCacher
      * Get/generate the cache key.
      *
      * @param object $query The query to generate a key for.
-     * @return string
      * @throws \Cake\Core\Exception\CakeException
      */
     protected function resolveKey(object $query): string
@@ -98,8 +97,6 @@ class QueryCacher
 
     /**
      * Get the cache engine.
-     *
-     * @return \Psr\SimpleCache\CacheInterface
      */
     protected function resolveCacher(): CacheInterface
     {

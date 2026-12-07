@@ -28,7 +28,6 @@ interface ProxyAuthenticationInterface
      *
      * @param \Cake\Http\Client\Request $request The request to authenticate.
      * @param array<string, mixed> $credentials Authentication credentials.
-     * @return \Cake\Http\Client\Request
      */
     public function proxyAuthentication(Request $request, #[SensitiveParameter] array $credentials): Request;
 }

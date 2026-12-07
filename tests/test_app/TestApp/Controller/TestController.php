@@ -63,9 +63,6 @@ class TestController extends ControllerTestAppController
     {
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
     public function returner(): Response
     {
         return $this->response->withStringBody('I am from the controller.');

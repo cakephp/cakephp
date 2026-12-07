@@ -44,7 +44,6 @@ class JsonType extends BaseType implements BatchCastingInterface
      *
      * @param mixed $value The value to convert.
      * @param \Cake\Database\Driver $driver The driver instance to convert with.
-     * @return string|null
      * @throws \InvalidArgumentException
      * @throws \JsonException
      */
@@ -66,7 +65,6 @@ class JsonType extends BaseType implements BatchCastingInterface
      *
      * @param mixed $value The value to convert.
      * @param \Cake\Database\Driver $driver The driver instance to convert with.
-     * @return mixed
      */
     public function toPHP(mixed $value, Driver $driver): mixed
     {

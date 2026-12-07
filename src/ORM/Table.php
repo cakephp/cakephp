@@ -350,7 +350,6 @@ class Table implements
      * This method is used to get the fallback connection name if an
      * instance is created through the TableLocator without a connection.
      *
-     * @return string
      * @see \Cake\ORM\Locator\TableLocator::get()
      */
     public static function defaultConnectionName(): string
@@ -374,7 +373,6 @@ class Table implements
      * ```
      *
      * @param array<string, mixed> $config Configuration options passed to the constructor
-     * @return void
      */
     public function initialize(array $config): void
     {
@@ -400,8 +398,6 @@ class Table implements
      * Returns the database table name.
      *
      * This can include the database schema name if set using `setTable()`.
-     *
-     * @return string
      */
     public function getTable(): string
     {
@@ -434,8 +430,6 @@ class Table implements
 
     /**
      * Returns the table alias.
-     *
-     * @return string
      */
     public function getAlias(): string
     {
@@ -485,8 +479,6 @@ class Table implements
 
     /**
      * Returns the table registry key used to create this table instance.
-     *
-     * @return string
      */
     public function getRegistryAlias(): string
     {
@@ -508,8 +500,6 @@ class Table implements
 
     /**
      * Returns the connection instance.
-     *
-     * @return \Cake\Database\Connection
      */
     public function getConnection(): Connection
     {
@@ -524,8 +514,6 @@ class Table implements
 
     /**
      * Returns the schema table object describing this table's properties.
-     *
-     * @return \Cake\Database\Schema\TableSchemaInterface
      */
     public function getSchema(): TableSchemaInterface
     {
@@ -580,7 +568,6 @@ class Table implements
      * Checks if all table name + column name combinations used for
      * queries fit into the max length allowed by database driver.
      *
-     * @return void
      * @throws \Cake\Database\Exception\DatabaseException When an alias combination is too long
      */
     protected function checkAliasLengths(): void
@@ -786,8 +773,6 @@ class Table implements
 
     /**
      * Returns whether the entity-class assertion is enabled for this table.
-     *
-     * @return bool
      */
     public function isEntityClassAssertionEnabled(): bool
     {
@@ -806,7 +791,6 @@ class Table implements
      * an entity from a different table is passed.
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to validate.
-     * @return void
      * @throws \InvalidArgumentException When the entity does not match the
      *   configured entity class.
      */
@@ -1002,7 +986,6 @@ class Table implements
      * ```
      *
      * @param string $name The alias used for the association.
-     * @return bool
      */
     public function hasAssociation(string $name): bool
     {
@@ -1380,7 +1363,6 @@ class Table implements
      *
      * @param string $type The type of finder to call.
      * @param mixed ...$args Arguments matching the finder's parameters.
-     * @return \Cake\ORM\Query\UnhydratedSelectQuery
      * @throws \Cake\Core\Exception\CakeException When the finder does not return the passed query.
      * @since 5.4.0
      */
@@ -1687,7 +1669,6 @@ class Table implements
      *
      * @param \Closure():mixed $worker The worker that will run inside the transaction.
      * @param bool $atomic Whether to execute the worker inside a database transaction.
-     * @return mixed
      */
     protected function executeTransaction(Closure $worker, bool $atomic = true): mixed
     {
@@ -1793,7 +1774,7 @@ class Table implements
 
         $data = $search;
         if (is_array($callback) && !is_callable($callback)) {
-            $data = $callback + $search;
+            $data = is_array($search) ? $callback + $search : $callback;
             $callback = null;
         }
 
@@ -1863,7 +1844,6 @@ class Table implements
     /**
      * Creates a new non-hydrating select query.
      *
-     * @return \Cake\ORM\Query\UnhydratedSelectQuery
      * @since 5.4.0
      */
     public function unhydratedSelectQuery(): UnhydratedSelectQuery
@@ -1873,8 +1853,6 @@ class Table implements
 
     /**
      * Creates a new insert query
-     *
-     * @return \Cake\ORM\Query\InsertQuery
      */
     public function insertQuery(): InsertQuery
     {
@@ -1883,8 +1861,6 @@ class Table implements
 
     /**
      * Creates a new update query
-     *
-     * @return \Cake\ORM\Query\UpdateQuery
      */
     public function updateQuery(): UpdateQuery
     {
@@ -1893,8 +1869,6 @@ class Table implements
 
     /**
      * Creates a new delete query
-     *
-     * @return \Cake\ORM\Query\DeleteQuery
      */
     public function deleteQuery(): DeleteQuery
     {
@@ -2610,7 +2584,6 @@ class Table implements
      *
      * @param iterable<\Cake\Datasource\EntityInterface> $entities Entities to delete.
      * @param array<string, mixed> $options Options used when calling Table::save() for each entity.
-     * @return void
      * @throws \Cake\ORM\Exception\PersistenceFailedException
      * @see \Cake\ORM\Table::delete() for options and events related to this method.
      */
@@ -2626,7 +2599,6 @@ class Table implements
     /**
      * @param iterable<\Cake\Datasource\EntityInterface> $entities Entities to delete.
      * @param array<string, mixed> $options Options used.
-     * @return \Cake\Datasource\EntityInterface|null
      */
     protected function doDeleteMany(iterable $entities, array $options = []): ?EntityInterface
     {
@@ -2664,7 +2636,6 @@ class Table implements
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to remove.
      * @param array<string, mixed> $options The options for the delete.
-     * @return void
      * @throws \Cake\ORM\Exception\PersistenceFailedException
      * @see \Cake\ORM\Table::delete()
      */
@@ -2743,7 +2714,6 @@ class Table implements
      * Returns true if the finder exists for the table
      *
      * @param string $type name of finder to check
-     * @return bool
      */
     public function hasFinder(string $type): bool
     {
@@ -2902,7 +2872,6 @@ class Table implements
      *
      * @param string $method name of the method to be invoked
      * @param array $args List of arguments passed to the function
-     * @return mixed
      * @throws \BadMethodCallException
      */
     public function __call(string $method, array $args): mixed
@@ -2924,7 +2893,6 @@ class Table implements
      * throws an exception.
      *
      * @param string $property the association name
-     * @return \Cake\ORM\Association
      * @throws \Cake\Database\Exception\DatabaseException if no association with such name exists
      */
     public function __get(string $property): Association
@@ -2948,7 +2916,6 @@ class Table implements
      * exists for this table.
      *
      * @param string $property the association name
-     * @return bool
      */
     public function __isset(string $property): bool
     {
@@ -3319,7 +3286,6 @@ class Table implements
      * {@inheritDoc}
      *
      * @param \Cake\ORM\RulesChecker $rules The rules object to be modified.
-     * @return \Cake\ORM\RulesChecker
      */
     public function buildRules(RulesChecker $rules): RulesChecker
     {

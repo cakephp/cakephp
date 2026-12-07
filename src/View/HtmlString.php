@@ -38,8 +38,6 @@ final readonly class HtmlString implements HtmlStringable, JsonSerializable
 
     /**
      * Return the original markup.
-     *
-     * @return string
      */
     public function __toString(): string
     {
@@ -50,7 +48,6 @@ final readonly class HtmlString implements HtmlStringable, JsonSerializable
      * Render content by escaping ordinary text and preserving explicitly trusted HTML.
      *
      * @param \Cake\View\HtmlStringable|string $text Text or trusted markup to render.
-     * @return string
      */
     public static function render(string|HtmlStringable $text): string
     {
@@ -59,8 +56,6 @@ final readonly class HtmlString implements HtmlStringable, JsonSerializable
 
     /**
      * Serialize the markup as a JSON string.
-     *
-     * @return string
      */
     public function jsonSerialize(): string
     {

@@ -33,8 +33,6 @@ class VersionCommand extends Command
 
     /**
      * Print out the version of CakePHP in use.
-     *
-     * @return int|null
      */
     public function execute(): ?int
     {
@@ -52,7 +50,6 @@ class VersionCommand extends Command
      * Output verbose version information.
      *
      * @param string $version The CakePHP version
-     * @return void
      */
     protected function outputVerbose(string $version): void
     {

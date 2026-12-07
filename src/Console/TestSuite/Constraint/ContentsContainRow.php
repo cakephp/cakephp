@@ -28,7 +28,6 @@ class ContentsContainRow extends ContentsRegExp
      * Checks if contents contain expected
      *
      * @param mixed $other Row
-     * @return bool
      */
     public function matches(mixed $other): bool
     {
@@ -43,8 +42,6 @@ class ContentsContainRow extends ContentsRegExp
 
     /**
      * Assertion message
-     *
-     * @return string
      */
     public function toString(): string
     {
@@ -53,7 +50,6 @@ class ContentsContainRow extends ContentsRegExp
 
     /**
      * @param mixed $other Expected content
-     * @return string
      */
     public function failureDescription(mixed $other): string
     {

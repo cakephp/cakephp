@@ -26,7 +26,6 @@ class ContentsRegExp extends ContentsBase
      * Checks if contents contain expected
      *
      * @param mixed $other Expected
-     * @return bool
      */
     public function matches(mixed $other): bool
     {
@@ -35,8 +34,6 @@ class ContentsRegExp extends ContentsBase
 
     /**
      * Assertion message
-     *
-     * @return string
      */
     public function toString(): string
     {
@@ -45,7 +42,6 @@ class ContentsRegExp extends ContentsBase
 
     /**
      * @param mixed $other Expected
-     * @return string
      */
     public function failureDescription(mixed $other): string
     {

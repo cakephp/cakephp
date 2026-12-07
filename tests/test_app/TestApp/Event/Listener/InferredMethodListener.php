@@ -25,7 +25,6 @@ class InferredMethodListener
      * Handles an order placement event.
      *
      * @param \Cake\Event\EventInterface $event Dispatched event.
-     * @return void
      */
     public function onOrderAfterPlace(EventInterface $event): void
     {
