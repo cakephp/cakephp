@@ -164,7 +164,6 @@ class ConsoleOptionParser
      *
      * @param string $command The command name this parser is for. The command name is used for generating help.
      * @param bool $defaultOptions Whether you want the verbose and quiet options set.
-     * @return static
      */
     public static function create(string $command, bool $defaultOptions = true): static
     {
@@ -189,7 +188,6 @@ class ConsoleOptionParser
      *
      * @param array<string, mixed> $spec The spec to build the OptionParser with.
      * @param bool $defaultOptions Whether you want the verbose and quiet options set.
-     * @return static
      */
     public static function buildFromArray(array $spec, bool $defaultOptions = true): static
     {
@@ -795,7 +793,6 @@ class ConsoleOptionParser
      * Check to see if $name has an option (short/long) defined for it.
      *
      * @param string $name The name of the option.
-     * @return bool
      */
     protected function _optionExists(string $name): bool
     {

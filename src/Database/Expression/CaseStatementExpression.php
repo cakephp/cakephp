@@ -426,7 +426,6 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
      * `then()` and `else() `calls. All types must be identical in order
      * for this to work, otherwise the type will default to `string`.
      *
-     * @return string
      * @see CaseStatementExpression::then()
      */
     public function getReturnType(): string

@@ -99,8 +99,6 @@ abstract class AbstractStreamResponse extends Response
 
     /**
      * Create the streaming callback installed on the response body.
-     *
-     * @return \Closure
      */
     protected function createStreamCallback(): Closure
     {
@@ -115,8 +113,6 @@ abstract class AbstractStreamResponse extends Response
      *
      * Called from the response body callback. Subclasses own the wire format,
      * including any wrapper bytes, item separators and end-of-stream handling.
-     *
-     * @return void
      */
     abstract protected function streamData(): void;
 
@@ -126,8 +122,6 @@ abstract class AbstractStreamResponse extends Response
      * Called when applying streaming headers so subclasses can return a
      * different value depending on the active stream options (e.g. JSON vs
      * NDJSON share one response class but emit different content types).
-     *
-     * @return string
      */
     abstract protected function contentType(): string;
 
@@ -155,8 +149,6 @@ abstract class AbstractStreamResponse extends Response
      *
      * Sets the Content-Type (with charset) returned by {@see self::contentType()}
      * and `X-Accel-Buffering: no` so reverse proxies do not buffer the body.
-     *
-     * @return void
      */
     protected function applyStreamingHeaders(): void
     {
@@ -174,7 +166,6 @@ abstract class AbstractStreamResponse extends Response
      * need an immediate flush.
      *
      * @param string $data The data to output.
-     * @return void
      */
     protected function output(string $data): void
     {
@@ -186,7 +177,6 @@ abstract class AbstractStreamResponse extends Response
      *
      * @param string $data The data to output and flush.
      * @param bool $force Whether to force an immediate flush regardless of threshold.
-     * @return void
      */
     protected function outputAndFlush(string $data, bool $force = false): void
     {
@@ -204,8 +194,6 @@ abstract class AbstractStreamResponse extends Response
      * Only flushes at the implicit output buffer level (1) or when no buffering
      * is active. Higher levels indicate explicit buffering (e.g. tests wrapping
      * the call in `ob_start()`) which should not be disturbed.
-     *
-     * @return void
      */
     protected function flushOutputBuffers(): void
     {
@@ -227,7 +215,6 @@ abstract class AbstractStreamResponse extends Response
      *
      * @param string $message Error message.
      * @param int $index Item index where the error occurred.
-     * @return void
      */
     protected function logStreamError(string $message, int $index): void
     {
@@ -258,7 +245,6 @@ abstract class AbstractStreamResponse extends Response
      * updated options.
      *
      * @param array<string, mixed> $options Options to merge with existing options.
-     * @return static
      */
     public function withStreamOptions(array $options): static
     {

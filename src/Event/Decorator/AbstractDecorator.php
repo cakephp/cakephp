@@ -50,7 +50,6 @@ abstract class AbstractDecorator
      *
      * @link https://secure.php.net/manual/en/language.oop5.magic.php#object.invoke
      * @param mixed ...$args Arguments for the callable.
-     * @return mixed
      */
     public function __invoke(mixed ...$args): mixed
     {
@@ -61,7 +60,6 @@ abstract class AbstractDecorator
      * Calls the decorated callable with the passed arguments.
      *
      * @param array $args Arguments for the callable.
-     * @return mixed
      */
     protected function _call(array $args): mixed
     {

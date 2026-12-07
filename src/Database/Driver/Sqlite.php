@@ -166,8 +166,6 @@ class Sqlite extends Driver
 
     /**
      * Get the SQL for disabling foreign keys.
-     *
-     * @return string
      */
     public function disableForeignKeySQL(): string
     {
@@ -237,7 +235,6 @@ class Sqlite extends Driver
      * SQL dialect.
      *
      * @param \Cake\Database\Expression\StringAggExpression $expression The expression to convert.
-     * @return void
      */
     protected function _transformStringAggExpression(StringAggExpression $expression): void
     {
@@ -251,7 +248,6 @@ class Sqlite extends Driver
      * SQL dialect.
      *
      * @param \Cake\Database\Expression\FunctionExpression $expression The function expression to convert to TSQL.
-     * @return void
      */
     protected function _transformFunctionExpression(FunctionExpression $expression): void
     {

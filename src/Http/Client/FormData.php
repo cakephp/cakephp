@@ -53,8 +53,6 @@ class FormData implements Countable, Stringable
 
     /**
      * Get the boundary marker
-     *
-     * @return string
      */
     public function boundary(): string
     {
@@ -71,7 +69,6 @@ class FormData implements Countable, Stringable
      *
      * @param string $name The name of the part.
      * @param string $value The value to add.
-     * @return \Cake\Http\Client\FormDataPart
      */
     public function newPart(string $name, string $value): FormDataPart
     {
@@ -134,7 +131,6 @@ class FormData implements Countable, Stringable
      * @param string $name The name to use.
      * @param \Psr\Http\Message\UploadedFileInterface|resource|string $value Either a string filename, or a filehandle,
      *  or a UploadedFileInterface instance.
-     * @return \Cake\Http\Client\FormDataPart
      */
     public function addFile(string $name, mixed $value): FormDataPart
     {
@@ -186,7 +182,6 @@ class FormData implements Countable, Stringable
      *
      * @param string $name The name to use.
      * @param mixed $value The value to add.
-     * @return void
      */
     public function addRecursive(string $name, mixed $value): void
     {
@@ -198,8 +193,6 @@ class FormData implements Countable, Stringable
 
     /**
      * Returns the count of parts inside this object.
-     *
-     * @return int
      */
     public function count(): int
     {
@@ -236,8 +229,6 @@ class FormData implements Countable, Stringable
      *
      * If this object contains files, `multipart/form-data` will be used,
      * otherwise `application/x-www-form-urlencoded` will be used.
-     *
-     * @return string
      */
     public function contentType(): string
     {
@@ -251,8 +242,6 @@ class FormData implements Countable, Stringable
     /**
      * Converts the FormData and its parts into a string suitable
      * for use in an HTTP request.
-     *
-     * @return string
      */
     public function __toString(): string
     {

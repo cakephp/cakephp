@@ -41,8 +41,6 @@ class QueryException extends PDOException
 
     /**
      * Get the connection name that caused this exception.
-     *
-     * @return string
      */
     public function getConnectionName(): string
     {
@@ -55,8 +53,6 @@ class QueryException extends PDOException
 
     /**
      * Get the query string that caused this exception.
-     *
-     * @return string
      */
     public function getQueryString(): string
     {

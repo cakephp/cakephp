@@ -55,7 +55,6 @@ class IdentifierExpression implements ExpressionInterface
      * Sets the identifier this expression represents
      *
      * @param string $identifier The identifier
-     * @return void
      */
     public function setIdentifier(string $identifier): void
     {
@@ -64,8 +63,6 @@ class IdentifierExpression implements ExpressionInterface
 
     /**
      * Returns the identifier this expression represents
-     *
-     * @return string
      */
     public function getIdentifier(): string
     {
@@ -76,7 +73,6 @@ class IdentifierExpression implements ExpressionInterface
      * Sets the collation.
      *
      * @param string $collation Identifier collation
-     * @return void
      */
     public function setCollation(string $collation): void
     {
@@ -86,8 +82,6 @@ class IdentifierExpression implements ExpressionInterface
 
     /**
      * Returns the collation.
-     *
-     * @return string|null
      */
     public function getCollation(): ?string
     {

@@ -161,7 +161,6 @@ class Message
     /**
      * Get all cookies
      *
-     * @return array
      * @deprecated 5.3.0 Use getCookies() instead.
      */
     public function cookies(): array

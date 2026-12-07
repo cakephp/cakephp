@@ -48,8 +48,6 @@ class ClientEvent extends Event
 
     /**
      * The result value of the event listeners
-     *
-     * @return \Cake\Http\Client\Response|null
      */
     public function getResult(): ?Response
     {
@@ -87,8 +85,6 @@ class ClientEvent extends Event
 
     /**
      * Get the request instance.
-     *
-     * @return \Psr\Http\Message\RequestInterface
      */
     public function getRequest(): RequestInterface
     {
@@ -109,8 +105,6 @@ class ClientEvent extends Event
 
     /**
      * Get the adapter options.
-     *
-     * @return array
      */
     public function getAdapterOptions(): array
     {

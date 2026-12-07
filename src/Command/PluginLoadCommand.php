@@ -132,7 +132,6 @@ class PluginLoadCommand extends Command
      *
      * @param string $plugin Plugin name.
      * @param array<string, mixed> $options Plugin options.
-     * @return int
      */
     protected function modifyConfigFile(string $plugin, array $options): int
     {
@@ -200,7 +199,6 @@ class PluginLoadCommand extends Command
      * Get the option parser.
      *
      * @param \Cake\Console\ConsoleOptionParser $parser The option parser to update
-     * @return \Cake\Console\ConsoleOptionParser
      */
     public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {

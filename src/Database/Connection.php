@@ -233,8 +233,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
 
     /**
      * Returns the connection role: read or write.
-     *
-     * @return string
      */
     public function role(): string
     {
@@ -256,7 +254,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      * Gets the role-specific driver instance.
      *
      * @param string $role Connection role ('read' or 'write')
-     * @return \Cake\Database\Driver
      */
     public function getDriver(string $role = self::ROLE_WRITE): Driver
     {
@@ -267,8 +264,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
 
     /**
      * Gets the read-role driver instance.
-     *
-     * @return \Cake\Database\Driver
      */
     public function getReadDriver(): Driver
     {
@@ -277,8 +272,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
 
     /**
      * Gets the write-role driver instance.
-     *
-     * @return \Cake\Database\Driver
      */
     public function getWriteDriver(): Driver
     {
@@ -313,8 +306,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
 
     /**
      * Get query factory instance.
-     *
-     * @return \Cake\Database\Query\QueryFactory
      */
     public function queryFactory(): QueryFactory
     {
@@ -343,7 +334,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      * @param string|null $table The table to insert rows into.
      * @param array $values Associative array of column => value to be inserted.
      * @param array<int|string, string> $types Associative array containing the types to be used for casting.
-     * @return \Cake\Database\Query\InsertQuery
      */
     public function insertQuery(?string $table = null, array $values = [], array $types = []): InsertQuery
     {
@@ -357,7 +347,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      * @param array $values Values to be updated.
      * @param array $conditions Conditions to be set for the update statement.
      * @param array<string, string> $types Associative array containing the types to be used for casting.
-     * @return \Cake\Database\Query\UpdateQuery
      */
     public function updateQuery(
         ExpressionInterface|string|null $table = null,
@@ -374,7 +363,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      * @param string|null $table The table to delete rows from.
      * @param array $conditions Conditions to be set for the delete statement.
      * @param array<string, string> $types Associative array containing the types to be used for casting.
-     * @return \Cake\Database\Query\DeleteQuery
      */
     public function deleteQuery(?string $table = null, array $conditions = [], array $types = []): DeleteQuery
     {
@@ -422,7 +410,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      * @param string $table the table to insert values in
      * @param array $values values to be inserted
      * @param array<string, string> $types Array containing the types to be used for casting
-     * @return \Cake\Database\StatementInterface
      */
     public function insert(string $table, array $values, array $types = []): StatementInterface
     {
@@ -436,7 +423,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      * @param array $values values to be updated
      * @param array $conditions conditions to be set for update statement
      * @param array<string, string> $types list of associative array containing the types to be used for casting
-     * @return \Cake\Database\StatementInterface
      */
     public function update(string $table, array $values, array $conditions = [], array $types = []): StatementInterface
     {
@@ -449,7 +435,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      * @param string $table the table to delete rows from
      * @param array $conditions conditions to be set for delete statement
      * @param array<string, string> $types list of associative array containing the types to be used for casting
-     * @return \Cake\Database\StatementInterface
      */
     public function delete(string $table, array $conditions = [], array $types = []): StatementInterface
     {
@@ -458,8 +443,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
 
     /**
      * Starts a new transaction.
-     *
-     * @return void
      */
     public function begin(): void
     {
@@ -488,7 +471,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      * Callbacks are discarded on rollback.
      *
      * @param \Closure $callback Callback to execute after commit.
-     * @return void
      */
     public function afterCommit(Closure $callback): void
     {
@@ -550,7 +532,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      *
      * @param bool|null $toBeginning Whether the transaction should be rolled back to the
      * beginning of it. Defaults to false if using savepoints, or true if not.
-     * @return bool
      */
     public function rollback(?bool $toBeginning = null): bool
     {
@@ -626,7 +607,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      * Creates a new save point for nested transactions.
      *
      * @param string|int $name Save point name or id
-     * @return void
      */
     public function createSavePoint(string|int $name): void
     {
@@ -637,7 +617,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      * Releases a save point by its name.
      *
      * @param string|int $name Save point name or id
-     * @return void
      */
     public function releaseSavePoint(string|int $name): void
     {
@@ -651,7 +630,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      * Rollback a save point by its name.
      *
      * @param string|int $name Save point name or id
-     * @return void
      */
     public function rollbackSavepoint(string|int $name): void
     {
@@ -660,8 +638,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
 
     /**
      * Run driver specific SQL to disable foreign key checks.
-     *
-     * @return void
      */
     public function disableForeignKeys(): void
     {
@@ -672,8 +648,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
 
     /**
      * Run driver specific SQL to enable foreign key checks.
-     *
-     * @return void
      */
     public function enableForeignKeys(): void
     {
@@ -733,8 +707,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
 
     /**
      * Returns whether some nested transaction has been already rolled back.
-     *
-     * @return bool
      */
     protected function wasNestedTransactionRolledback(): bool
     {
@@ -791,7 +763,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      *
      * @param string|bool $cache Either boolean false to disable metadata caching, or
      *   true to use `_cake_model_` or the name of the cache config to use.
-     * @return void
      */
     public function cacheMetadata(string|bool $cache): void
     {

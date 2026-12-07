@@ -154,7 +154,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
      * Set to null to use IntlDateFormatter default.
      *
      * @param string|null $locale The default locale string to be used.
-     * @return void
      */
     public static function setDefaultLocale(?string $locale = null): void
     {
@@ -163,8 +162,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
 
     /**
      * Gets whether locale format parsing is set to lenient.
-     *
-     * @return bool
      */
     public static function lenientParsingEnabled(): bool
     {
@@ -173,8 +170,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
 
     /**
      * Enables lenient parsing for locale formats.
-     *
-     * @return void
      */
     public static function enableLenientParsing(): void
     {
@@ -183,8 +178,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
 
     /**
      * Enables lenient parsing for locale formats.
-     *
-     * @return void
      */
     public static function disableLenientParsing(): void
     {
@@ -203,7 +196,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
      * will be used to format the time part.
      *
      * @param array<int>|string|int $format Format.
-     * @return void
      * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingNativeTypeHint
      */
     public static function setToStringFormat($format): void
@@ -214,8 +206,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
     /**
      * Resets the format used to the default when converting an instance of this type to
      * a string
-     *
-     * @return void
      */
     public static function resetToStringFormat(): void
     {
@@ -238,7 +228,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
      *
      * @see \Cake\I18n\DateTime::i18nFormat()
      * @param \Closure|array|string|int $format Format.
-     * @return void
      */
     public static function setJsonEncodeFormat(Closure|array|string|int $format): void
     {
@@ -270,7 +259,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
      * @param string $time The time string to parse.
      * @param array<int>|string|int|null $format Any format accepted by IntlDateFormatter.
      * @param \DateTimeZone|string|null $tz The timezone for the instance
-     * @return static|null
      */
     public static function parseDateTime(
         string $time,
@@ -303,7 +291,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
      *
      * @param string $date The date string to parse.
      * @param array|string|int|null $format Any format accepted by IntlDateFormatter.
-     * @return static|null
      */
     public static function parseDate(string $date, array|string|int|null $format = null): ?static
     {
@@ -333,7 +320,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
      *
      * @param string $time The time string to parse.
      * @param array|string|int|null $format Any format accepted by IntlDateFormatter.
-     * @return static|null
      */
     public static function parseTime(string $time, array|string|int|null $format = null): ?static
     {
@@ -349,7 +335,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
      * Get the difference formatter instance.
      *
      * @param \Cake\Chronos\DifferenceFormatterInterface|null $formatter Difference formatter
-     * @return \Cake\I18n\RelativeTimeFormatter
      */
     public static function diffFormatter(?DifferenceFormatterInterface $formatter = null): RelativeTimeFormatter
     {

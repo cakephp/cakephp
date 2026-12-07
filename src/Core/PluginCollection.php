@@ -92,7 +92,6 @@ class PluginCollection implements Iterator, Countable
      *       'Named' => ['routes' => false, 'bootstrap' => false],
      *   ]
      *   ```
-     * @return void
      */
     public function addFromConfig(array $config): void
     {
@@ -132,7 +131,6 @@ class PluginCollection implements Iterator, Countable
      * no plugin class are being phased out.
      *
      * @param string $name The plugin name to locate a path for.
-     * @return string
      * @throws \Cake\Core\Exception\MissingPluginException when a plugin path cannot be resolved.
      * @internal
      */
@@ -214,7 +212,6 @@ class PluginCollection implements Iterator, Countable
      * Check whether the named plugin exists in the collection.
      *
      * @param string $name The named plugin.
-     * @return bool
      */
     public function has(string $name): bool
     {
@@ -248,7 +245,6 @@ class PluginCollection implements Iterator, Countable
      *
      * @param class-string<\Cake\Core\PluginInterface>|string $name The plugin name or classname
      * @param array<string, mixed> $config Configuration options for the plugin.
-     * @return \Cake\Core\PluginInterface
      * @throws \Cake\Core\Exception\MissingPluginException When plugin instance could not be created.
      * @throws \InvalidArgumentException When class name cannot be found or an empty name is provided.
      */
@@ -310,8 +306,6 @@ class PluginCollection implements Iterator, Countable
      * Implementation of Countable.
      *
      * Get the number of plugins in the collection.
-     *
-     * @return int
      */
     public function count(): int
     {
@@ -320,8 +314,6 @@ class PluginCollection implements Iterator, Countable
 
     /**
      * Part of Iterator Interface
-     *
-     * @return void
      */
     public function next(): void
     {
@@ -330,8 +322,6 @@ class PluginCollection implements Iterator, Countable
 
     /**
      * Part of Iterator Interface
-     *
-     * @return string
      */
     public function key(): string
     {
@@ -340,8 +330,6 @@ class PluginCollection implements Iterator, Countable
 
     /**
      * Part of Iterator Interface
-     *
-     * @return \Cake\Core\PluginInterface
      */
     public function current(): PluginInterface
     {
@@ -353,8 +341,6 @@ class PluginCollection implements Iterator, Countable
 
     /**
      * Part of Iterator Interface
-     *
-     * @return void
      */
     public function rewind(): void
     {
@@ -364,8 +350,6 @@ class PluginCollection implements Iterator, Countable
 
     /**
      * Part of Iterator Interface
-     *
-     * @return bool
      */
     public function valid(): bool
     {

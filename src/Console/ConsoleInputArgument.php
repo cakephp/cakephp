@@ -118,7 +118,6 @@ class ConsoleInputArgument
      * Checks if this argument is equal to another argument.
      *
      * @param \Cake\Console\ConsoleInputArgument $argument ConsoleInputArgument to compare to.
-     * @return bool
      */
     public function isEqualTo(ConsoleInputArgument $argument): bool
     {
@@ -130,7 +129,6 @@ class ConsoleInputArgument
      * Generate the help for this argument.
      *
      * @param int $width The width to make the name of the option.
-     * @return string
      */
     public function help(int $width = 0): string
     {
@@ -157,8 +155,6 @@ class ConsoleInputArgument
 
     /**
      * Get the usage value for this argument
-     *
-     * @return string
      */
     public function usage(): string
     {
@@ -176,8 +172,6 @@ class ConsoleInputArgument
 
     /**
      * Get the default value for this argument
-     *
-     * @return string|null
      */
     public function defaultValue(): ?string
     {
@@ -186,8 +180,6 @@ class ConsoleInputArgument
 
     /**
      * Check if this argument is a required argument
-     *
-     * @return bool
      */
     public function isRequired(): bool
     {

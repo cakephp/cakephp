@@ -53,7 +53,6 @@ class ResponseEmitter
      * according to the environment.
      *
      * @param \Psr\Http\Message\ResponseInterface $response The response to emit.
-     * @return bool
      */
     public function emit(ResponseInterface $response): bool
     {
@@ -85,7 +84,6 @@ class ResponseEmitter
      * Emit the message body.
      *
      * @param \Psr\Http\Message\ResponseInterface $response The response to emit
-     * @return void
      */
     protected function emitBody(ResponseInterface $response): void
     {
@@ -111,7 +109,6 @@ class ResponseEmitter
      *
      * @param array $range The range data to emit
      * @param \Psr\Http\Message\ResponseInterface $response The response to emit
-     * @return void
      */
     protected function emitBodyRange(array $range, ResponseInterface $response): void
     {
@@ -149,7 +146,6 @@ class ResponseEmitter
      * the response; if a reason phrase is available, it, too, is emitted.
      *
      * @param \Psr\Http\Message\ResponseInterface $response The response to emit
-     * @return void
      */
     protected function emitStatusLine(ResponseInterface $response): void
     {
@@ -171,7 +167,6 @@ class ResponseEmitter
      * the previous).
      *
      * @param \Psr\Http\Message\ResponseInterface $response The response to emit
-     * @return void
      */
     protected function emitHeaders(ResponseInterface $response): void
     {
@@ -204,7 +199,6 @@ class ResponseEmitter
      * Emit PSR-13 links as HTTP Link headers.
      *
      * @param \Psr\Http\Message\ResponseInterface $response The response to emit.
-     * @return void
      */
     protected function emitLinks(ResponseInterface $response): void
     {
@@ -270,7 +264,6 @@ class ResponseEmitter
      * Emit cookies using setcookie()
      *
      * @param array<\Cake\Http\Cookie\CookieInterface|string> $cookies An array of cookies.
-     * @return void
      */
     protected function emitCookies(array $cookies): void
     {
@@ -283,7 +276,6 @@ class ResponseEmitter
      * Helper methods to set cookie.
      *
      * @param \Cake\Http\Cookie\CookieInterface|string $cookie Cookie.
-     * @return bool
      */
     protected function setCookie(CookieInterface|string $cookie): bool
     {

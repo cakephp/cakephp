@@ -52,8 +52,6 @@ trait LocatorAwareTrait
 
     /**
      * Gets the table locator.
-     *
-     * @return \Cake\ORM\Locator\LocatorInterface
      */
     public function getTableLocator(): LocatorInterface
     {

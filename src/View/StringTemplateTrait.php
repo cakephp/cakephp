@@ -57,7 +57,6 @@ trait StringTemplateTrait
      * Deprecated: Getting a specific template is deprecated. Use getTemplate() instead.
      *
      * @param string|null $template String for reading a specific template, null for all.
-     * @return array|string
      */
     public function getTemplates(?string $template = null): array|string
     {
@@ -75,7 +74,6 @@ trait StringTemplateTrait
      * Gets templates to use or a specific template.
      *
      * @param string $template String for reading a specific template.
-     * @return string
      */
     public function getTemplate(string $template): string
     {
@@ -87,7 +85,6 @@ trait StringTemplateTrait
      *
      * @param string $name The template name.
      * @param array<string, mixed> $data The data to insert.
-     * @return string
      */
     public function formatTemplate(string $name, array $data): string
     {
@@ -96,8 +93,6 @@ trait StringTemplateTrait
 
     /**
      * Returns the templater instance.
-     *
-     * @return \Cake\View\StringTemplate
      */
     public function templater(): StringTemplate
     {

@@ -80,7 +80,6 @@ class ReflectionContainer implements ArgumentResolverInterface, ContainerInterfa
      *
      * @param string $id
      * @param array<string, mixed> $args
-     * @return mixed
      */
     public function getNew(string $id, array $args = []): mixed
     {
@@ -108,7 +107,6 @@ class ReflectionContainer implements ArgumentResolverInterface, ContainerInterfa
     /**
      * @param callable|string $callable
      * @param array $args
-     * @return mixed
      * @throws \Psr\Container\ContainerExceptionInterface
      * @throws \Psr\Container\NotFoundExceptionInterface
      * @throws \ReflectionException

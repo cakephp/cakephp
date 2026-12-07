@@ -46,8 +46,6 @@ class TransportFactory
 
     /**
      * Returns the Transport Registry used for creating and using transport instances.
-     *
-     * @return \Cake\Mailer\TransportRegistry
      */
     public static function getRegistry(): TransportRegistry
     {
@@ -60,7 +58,6 @@ class TransportFactory
      * Also allows for injecting of a new registry instance.
      *
      * @param \Cake\Mailer\TransportRegistry $registry Injectable registry object.
-     * @return void
      */
     public static function setRegistry(TransportRegistry $registry): void
     {
@@ -71,7 +68,6 @@ class TransportFactory
      * Finds and builds the instance of the required transport class.
      *
      * @param string $name Name of the config array that needs a transport instance built
-     * @return \Cake\Mailer\AbstractTransport
      * @throws \InvalidArgumentException When a transport cannot be created.
      */
     protected static function _buildTransport(string $name): AbstractTransport
@@ -95,7 +91,6 @@ class TransportFactory
      * Get transport instance.
      *
      * @param string $name Config name.
-     * @return \Cake\Mailer\AbstractTransport
      */
     public static function get(string $name): AbstractTransport
     {

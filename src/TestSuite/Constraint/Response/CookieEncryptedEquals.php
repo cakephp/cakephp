@@ -57,7 +57,6 @@ class CookieEncryptedEquals extends CookieEquals
      * Checks assertion
      *
      * @param mixed $other Expected content
-     * @return bool
      */
     public function matches(mixed $other): bool
     {
@@ -68,8 +67,6 @@ class CookieEncryptedEquals extends CookieEquals
 
     /**
      * Assertion message
-     *
-     * @return string
      */
     public function toString(): string
     {
@@ -78,8 +75,6 @@ class CookieEncryptedEquals extends CookieEquals
 
     /**
      * Returns the encryption key
-     *
-     * @return string
      */
     protected function _getCookieEncryptionKey(): string
     {

@@ -100,7 +100,6 @@ abstract class CacheEngine implements CacheInterface, CacheEngineInterface, Even
      * Ensure the validity of the given cache key.
      *
      * @param mixed $key Key to check.
-     * @return void
      * @throws \Cake\Cache\Exception\InvalidArgumentException When the key is not valid.
      */
     protected function ensureValidKey(mixed $key): void
@@ -115,7 +114,6 @@ abstract class CacheEngine implements CacheInterface, CacheEngineInterface, Even
      *
      * @param iterable $iterable The iterable to check.
      * @param string $check Whether to check keys or values.
-     * @return void
      * @throws \Cake\Cache\Exception\InvalidArgumentException
      */
     protected function ensureValidType(iterable $iterable, string $check = self::CHECK_VALUE): void
@@ -221,7 +219,6 @@ abstract class CacheEngine implements CacheInterface, CacheEngineInterface, Even
      * another script can remove it making the state of your app out of date.
      *
      * @param string $key The cache item key.
-     * @return bool
      * @throws \Cake\Cache\Exception\InvalidArgumentException If the $key string is not a legal value.
      */
     public function has(string $key): bool
@@ -332,7 +329,6 @@ abstract class CacheEngine implements CacheInterface, CacheEngineInterface, Even
      * the same result.
      *
      * @param string $group name of the group to be cleared
-     * @return bool
      */
     abstract public function clearGroup(string $group): bool;
 
@@ -376,7 +372,6 @@ abstract class CacheEngine implements CacheInterface, CacheEngineInterface, Even
      * if option warnOnWriteFailures is set to true.
      *
      * @param string $message The warning message.
-     * @return void
      */
     protected function warning(string $message): void
     {
@@ -392,7 +387,6 @@ abstract class CacheEngine implements CacheInterface, CacheEngineInterface, Even
      *
      * @param \DateInterval|int|null $ttl The TTL value of this item. If null is sent, the
      *   driver's default duration will be used.
-     * @return int
      */
     protected function duration(DateInterval|int|null $ttl): int
     {

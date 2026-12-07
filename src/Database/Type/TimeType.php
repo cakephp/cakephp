@@ -75,7 +75,6 @@ class TimeType extends BaseType implements BatchCastingInterface
      * Convert request data into a datetime object.
      *
      * @param mixed $value Request data
-     * @return \Cake\Chronos\ChronosTime|null
      */
     public function marshal(mixed $value): ?ChronosTime
     {
@@ -147,7 +146,6 @@ class TimeType extends BaseType implements BatchCastingInterface
      *
      * @param mixed $value The value to convert.
      * @param \Cake\Database\Driver $driver The driver instance to convert with.
-     * @return mixed
      */
     public function toDatabase(mixed $value, Driver $driver): mixed
     {
@@ -165,7 +163,6 @@ class TimeType extends BaseType implements BatchCastingInterface
      *
      * @param mixed $value The value to convert.
      * @param \Cake\Database\Driver $driver The driver instance to convert with.
-     * @return \Cake\Chronos\ChronosTime|null
      */
     public function toPHP(mixed $value, Driver $driver): ?ChronosTime
     {
@@ -190,7 +187,6 @@ class TimeType extends BaseType implements BatchCastingInterface
      * Converts a string into a Time object
      *
      * @param string $value The value to parse and convert to an object.
-     * @return \Cake\Chronos\ChronosTime|null
      */
     protected function _parseTimeValue(string $value): ?ChronosTime
     {
@@ -206,7 +202,6 @@ class TimeType extends BaseType implements BatchCastingInterface
      * aware parser with the format set by `setLocaleFormat()`.
      *
      * @param string $value The value to parse and convert to an object.
-     * @return \Cake\Chronos\ChronosTime|null
      */
     protected function _parseLocalTimeValue(string $value): ?ChronosTime
     {

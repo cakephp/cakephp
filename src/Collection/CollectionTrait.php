@@ -145,7 +145,6 @@ trait CollectionTrait
      * ```
      *
      * @param callable $callback a callback function
-     * @return bool
      */
     public function any(callable $callback): bool
     {
@@ -1304,8 +1303,6 @@ trait CollectionTrait
     /**
      * Unwraps this iterator and returns the simplest
      * traversable that can be used for getting the data out
-     *
-     * @return \Iterator|array
      */
     protected function optimizeUnwrap(): Iterator|array
     {
