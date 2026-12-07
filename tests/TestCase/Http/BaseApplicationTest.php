@@ -48,9 +48,6 @@ use TestPlugin\TestPluginPlugin as TestPlugin;
  */
 class BaseApplicationTest extends TestCase
 {
-    /**
-     * @var \Cake\Http\BaseApplication
-     */
     protected BaseApplication $app;
 
     /**

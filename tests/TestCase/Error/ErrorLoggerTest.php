@@ -31,9 +31,6 @@ use TestApp\Log\Engine\TestAppLog;
  */
 class ErrorLoggerTest extends TestCase
 {
-    /**
-     * @var \Cake\Error\ErrorLogger
-     */
     protected ErrorLogger $logger;
 
     public function setUp(): void

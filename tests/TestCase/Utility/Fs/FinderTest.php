@@ -30,8 +30,6 @@ class FinderTest extends TestCase
 {
     /**
      * Test virtual filesystem
-     *
-     * @var string
      */
     protected string $root;
 

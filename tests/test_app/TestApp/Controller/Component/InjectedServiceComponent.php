@@ -12,9 +12,6 @@ use TestApp\Service\TestService;
  */
 class InjectedServiceComponent extends Component
 {
-    /**
-     * @var \TestApp\Service\TestService
-     */
     protected TestService $service;
 
     /**

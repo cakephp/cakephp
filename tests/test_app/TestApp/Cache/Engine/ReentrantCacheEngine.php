@@ -24,9 +24,6 @@ use Cake\Cache\Engine\ArrayEngine;
  */
 class ReentrantCacheEngine extends ArrayEngine
 {
-    /**
-     * @var int
-     */
     public static int $initCount = 0;
 
     /**

@@ -20,8 +20,6 @@ class TestController extends ControllerTestAppController
 
     /**
      * modelClass property
-     *
-     * @var string
      */
     protected ?string $modelClass = 'Comments';
 

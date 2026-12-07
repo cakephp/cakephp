@@ -14,9 +14,6 @@ use PHPStan\Reflection\ReflectionProvider;
 
 class AssociationTableMixinClassReflectionExtension implements PropertiesClassReflectionExtension, MethodsClassReflectionExtension
 {
-    /**
-     * @var \PHPStan\Reflection\ReflectionProvider
-     */
     private ReflectionProvider $reflectionProvider;
 
     public function __construct(
