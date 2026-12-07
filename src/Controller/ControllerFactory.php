@@ -134,7 +134,6 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
      *
      * @param \ReflectionParameter $parameter The constructor parameter.
      * @param \Cake\Http\ServerRequest $request Server request
-     * @return bool
      */
     private function acceptRequest(ReflectionParameter $parameter, ServerRequest $request): bool
     {
