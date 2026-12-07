@@ -80,6 +80,74 @@ class SessionTest extends TestCase
         $session->destroy();
     }
 
+    /**
+     * Test that renew() keeps the session ID and data when running on CLI.
+     */
+    public function testRenewOnCli(): void
+    {
+        $session = new Session();
+        $session->write('foo', 'bar');
+
+        $session->renew();
+
+        $this->assertSame('cli', $session->id());
+        $this->assertSame('bar', $session->read('foo'));
+    }
+
+    /**
+     * Test that renew() does not start a session when there is none.
+     */
+    #[PreserveGlobalState(false)]
+    #[RunInSeparateProcess]
+    public function testRenewWithoutSession(): void
+    {
+        $_COOKIE = [];
+        $_GET = [];
+
+        $session = new TestWebSession([
+            'ini' => [
+                'session.use_cookies' => 1,
+                'session.use_trans_sid' => 0,
+            ],
+        ]);
+        $session->useNativeSession();
+
+        $session->renew();
+
+        $this->assertFalse($session->started());
+    }
+
+    /**
+     * Test that renew() regenerates the session ID, keeps the data and
+     * deletes the old session.
+     */
+    #[PreserveGlobalState(false)]
+    #[RunInSeparateProcess]
+    public function testRenew(): void
+    {
+        $session = new TestWebSession([
+            'ini' => [
+                'session.use_cookies' => 0,
+                'session.use_trans_sid' => 0,
+                'session.save_path' => TMP,
+            ],
+        ]);
+        $session->useNativeSession();
+        $session->write('foo', 'bar');
+        $oldId = $session->id();
+        $session->close();
+        $this->assertFileExists(TMP . 'sess_' . $oldId);
+
+        $session->renew();
+
+        $this->assertTrue($session->started());
+        $this->assertNotSame($oldId, $session->id());
+        $this->assertSame('bar', $session->read('foo'));
+        $this->assertFileDoesNotExist(TMP . 'sess_' . $oldId);
+
+        $session->destroy();
+    }
+
     public function testInvalidDefaultsNameException(): void
     {
         $this->expectException(CakeException::class);
