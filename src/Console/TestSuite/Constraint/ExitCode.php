@@ -24,11 +24,11 @@ use PHPUnit\Framework\Constraint\Constraint;
  */
 class ExitCode extends Constraint
 {
-    private ?int $exitCode = null;
+    private ?int $exitCode;
 
-    private array $out = [];
+    private array $out;
 
-    private array $err = [];
+    private array $err;
 
     /**
      * Constructor
