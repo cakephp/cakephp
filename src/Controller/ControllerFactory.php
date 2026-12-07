@@ -67,7 +67,7 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
      * @throws \Cake\Http\Exception\MissingControllerException
      * @throws \ReflectionException
      */
-    public function create(ServerRequestInterface $request): object|string
+    public function create(ServerRequestInterface $request): Controller
     {
         assert($request instanceof ServerRequest);
         $className = $this->getControllerClass($request);

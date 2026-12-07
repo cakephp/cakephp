@@ -289,7 +289,7 @@ class ControllerFactoryTest extends TestCase
         $this->assertSame($request, $controller->getRequest());
     }
 
-    public function TestCreatePassesRequestToParameterInAnyPosition(): void
+    public function testCreatePassesRequestToParameterInAnyPosition(): void
     {
         $request = new ServerRequest([
             'params' => [
@@ -299,7 +299,7 @@ class ControllerFactoryTest extends TestCase
         $controller = $this->factory->create($request);
 
         $this->assertInstanceOf(RequestNotFirstController::class, $controller);
-        $this->assertInstanceOf(RequestNotFirstController::class, $controller->dependency);
+        $this->assertInstanceOf(ReflectionDependency::class, $controller->dependency);
         $this->assertSame($request, $controller->getRequest());
     }
 
