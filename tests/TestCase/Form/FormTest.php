@@ -165,7 +165,7 @@ class FormTest extends TestCase
      */
     public function testExecuteInvalid(): void
     {
-        $form = new class extends Form {
+        $form = new class () extends Form {
             protected function process(array $data): bool
             {
                 throw new Exception('Should not be called');
@@ -200,7 +200,7 @@ class FormTest extends TestCase
      */
     public function testExecuteWithProcess(): void
     {
-        $form = new class extends Form {
+        $form = new class () extends Form {
             public function process(array $data): bool
             {
                 return false;
@@ -215,7 +215,7 @@ class FormTest extends TestCase
      */
     public function testExecuteWithExecuteAndNoValidate(): void
     {
-        $form = new class extends Form {
+        $form = new class () extends Form {
             protected function process(array $data): bool
             {
                 return false;

@@ -49,8 +49,8 @@ class RedisClusterEngineTest extends TestCase
                 // phpcs:enable
 
                 if ($socket === false) {
-                    $this->skipTest = ($this->skipTest === false ? '' : "\n") .
-                        "Connection to Redis node {$node['host']}:{$node['port']} failed: {$errstr} ({$errno})";
+                    $this->skipTest = ($this->skipTest === false ? '' : "\n")
+                        . "Connection to Redis node {$node['host']}:{$node['port']} failed: {$errstr} ({$errno})";
                 } else {
                     fclose($socket);
                 }
@@ -176,7 +176,7 @@ class RedisClusterEngineTest extends TestCase
      */
     public function testConnectRedisClusterFailureLogsError(): void
     {
-        $mock = new class extends RedisEngine {
+        $mock = new class () extends RedisEngine {
             public function init(array $config = []): bool
             {
                 // Prevent init logic from running connectCluster, simulate failure instead

@@ -709,7 +709,7 @@ class LogTest extends TestCase
     {
         $this->captureErrorLog();
         $reentrant = new ReentrantLog();
-        $bystander = new class extends BaseLog {
+        $bystander = new class () extends BaseLog {
             public array $messages = [];
 
             public function log($level, Stringable|string $message, array $context = []): void
@@ -752,7 +752,7 @@ class LogTest extends TestCase
      */
     public function testMarkerIsClearedWhenTheLoggerThrows(): void
     {
-        $logger = new class extends BaseLog {
+        $logger = new class () extends BaseLog {
             public bool $explode = true;
 
             public array $messages = [];

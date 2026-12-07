@@ -572,9 +572,9 @@ class Client implements EventDispatcherInterface, ClientInterface
                 }
                 $locationUri = new Uri($locationUrl);
                 if (
-                    $locationUri->getScheme() !== $url->getScheme() ||
-                    strtolower($locationUri->getHost()) !== strtolower(new Url((string)$url)->getAsciiHost() ?? '') ||
-                    $locationUri->getPort() !== $url->getPort()
+                    $locationUri->getScheme() !== $url->getScheme()
+                    || strtolower($locationUri->getHost()) !== strtolower(new Url((string)$url)->getAsciiHost() ?? '')
+                    || $locationUri->getPort() !== $url->getPort()
                 ) {
                     $request = $request
                         ->withoutHeader('Authorization')

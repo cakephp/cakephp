@@ -22,7 +22,7 @@ class MailerSendFailsEmailIsReset extends TestCase
 {
     public function testSendAction(): void
     {
-        $mailer = new class extends Mailer {
+        $mailer = new class () extends Mailer {
             public bool $restoreIsCalled = false;
 
             public function welcome(): void

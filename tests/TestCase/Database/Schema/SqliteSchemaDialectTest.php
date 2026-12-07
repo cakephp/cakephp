@@ -78,8 +78,8 @@ class SqliteSchemaDialectTest extends TestCase
         $schema = new SchemaCollection($connection);
         $result = $schema->listTables();
         if (
-            in_array('schema_articles', $result) &&
-            in_array('schema_authors', $result)
+            in_array('schema_articles', $result)
+            && in_array('schema_authors', $result)
         ) {
             return;
         }
@@ -1340,32 +1340,32 @@ SQL;
             [
                 'author_id_idx',
                 ['type' => 'foreign', 'columns' => ['author_id'], 'references' => ['authors', 'id']],
-                'CONSTRAINT "author_id_idx" FOREIGN KEY ("author_id") ' .
-                'REFERENCES "authors" ("id") ON UPDATE RESTRICT ON DELETE RESTRICT',
+                'CONSTRAINT "author_id_idx" FOREIGN KEY ("author_id") '
+                . 'REFERENCES "authors" ("id") ON UPDATE RESTRICT ON DELETE RESTRICT',
             ],
             [
                 'author_id_idx',
                 ['type' => 'foreign', 'columns' => ['author_id'], 'references' => ['authors', 'id'], 'update' => 'cascade'],
-                'CONSTRAINT "author_id_idx" FOREIGN KEY ("author_id") ' .
-                'REFERENCES "authors" ("id") ON UPDATE CASCADE ON DELETE RESTRICT',
+                'CONSTRAINT "author_id_idx" FOREIGN KEY ("author_id") '
+                . 'REFERENCES "authors" ("id") ON UPDATE CASCADE ON DELETE RESTRICT',
             ],
             [
                 'author_id_idx',
                 ['type' => 'foreign', 'columns' => ['author_id'], 'references' => ['authors', 'id'], 'update' => 'restrict'],
-                'CONSTRAINT "author_id_idx" FOREIGN KEY ("author_id") ' .
-                'REFERENCES "authors" ("id") ON UPDATE RESTRICT ON DELETE RESTRICT',
+                'CONSTRAINT "author_id_idx" FOREIGN KEY ("author_id") '
+                . 'REFERENCES "authors" ("id") ON UPDATE RESTRICT ON DELETE RESTRICT',
             ],
             [
                 'author_id_idx',
                 ['type' => 'foreign', 'columns' => ['author_id'], 'references' => ['authors', 'id'], 'update' => 'setNull'],
-                'CONSTRAINT "author_id_idx" FOREIGN KEY ("author_id") ' .
-                'REFERENCES "authors" ("id") ON UPDATE SET NULL ON DELETE RESTRICT',
+                'CONSTRAINT "author_id_idx" FOREIGN KEY ("author_id") '
+                . 'REFERENCES "authors" ("id") ON UPDATE SET NULL ON DELETE RESTRICT',
             ],
             [
                 'author_id_idx',
                 ['type' => 'foreign', 'columns' => ['author_id'], 'references' => ['authors', 'id'], 'update' => 'noAction'],
-                'CONSTRAINT "author_id_idx" FOREIGN KEY ("author_id") ' .
-                'REFERENCES "authors" ("id") ON UPDATE NO ACTION ON DELETE RESTRICT',
+                'CONSTRAINT "author_id_idx" FOREIGN KEY ("author_id") '
+                . 'REFERENCES "authors" ("id") ON UPDATE NO ACTION ON DELETE RESTRICT',
             ],
             [
                 'author_id_idx',
@@ -1376,8 +1376,8 @@ SQL;
                     'update' => 'noAction',
                     'deferrable' => ForeignKey::DEFERRED,
                 ],
-                'CONSTRAINT "author_id_idx" FOREIGN KEY ("author_id") ' .
-                'REFERENCES "authors" ("id") ON UPDATE NO ACTION ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED',
+                'CONSTRAINT "author_id_idx" FOREIGN KEY ("author_id") '
+                . 'REFERENCES "authors" ("id") ON UPDATE NO ACTION ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED',
             ],
             [
                 'author_id_check',

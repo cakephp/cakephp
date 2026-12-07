@@ -25,7 +25,7 @@ class TypedArgumentTest extends TestCase
             },
             FloatArgument::class => 1.23,
             IntegerArgument::class => 1,
-            ObjectArgument::class => new class {
+            ObjectArgument::class => new class () {
             },
             StringArgument::class => 'string',
         ];

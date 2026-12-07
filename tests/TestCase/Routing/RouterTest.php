@@ -1120,8 +1120,8 @@ class RouterTest extends TestCase
     {
         $this->expectException(CakeException::class);
         $this->expectExceptionMessageMatches(
-            '/URL filter defined in .*RouterTest\.php on line \d+ could not be applied\.' .
-            ' The filter failed with: nope/',
+            '/URL filter defined in .*RouterTest\.php on line \d+ could not be applied\.'
+            . ' The filter failed with: nope/',
         );
         $routes = Router::createRouteBuilder('/');
         $routes->connect('/{lang}/{controller}/{action}/*');
@@ -1148,8 +1148,8 @@ class RouterTest extends TestCase
     {
         $this->expectException(CakeException::class);
         $this->expectExceptionMessageMatches(
-            '/URL filter defined in .*RouterTest\.php on line \d+ could not be applied\.' .
-            ' The filter failed with: /',
+            '/URL filter defined in .*RouterTest\.php on line \d+ could not be applied\.'
+            . ' The filter failed with: /',
         );
         $routes = Router::createRouteBuilder('/');
         $routes->connect('/{lang}/{controller}/{action}/*');
