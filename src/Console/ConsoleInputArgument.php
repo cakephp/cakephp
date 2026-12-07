@@ -222,7 +222,7 @@ class ConsoleInputArgument
             $values = [$value];
         }
 
-        $unwanted = array_filter($values, fn(string $value) => !in_array($value, $this->_choices, true));
+        $unwanted = array_filter($values, fn(string $value): bool => !in_array($value, $this->_choices, true));
         if ($unwanted) {
             throw new ConsoleException(
                 sprintf(

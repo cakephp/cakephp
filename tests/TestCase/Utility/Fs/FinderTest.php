@@ -1316,7 +1316,7 @@ class FinderTest extends TestCase
         $files = $finder
             ->in(FsFixture::path('root/src'))
             ->filter(fn(SplFileInfo $file) => str_contains($file->getFilename(), 'User'))
-            ->filter(fn(SplFileInfo $file) => !str_contains($file->getFilename(), 'Table'))
+            ->filter(fn(SplFileInfo $file): bool => !str_contains($file->getFilename(), 'Table'))
             ->files();
 
         $filenames = [];
@@ -1363,7 +1363,7 @@ class FinderTest extends TestCase
         $files = $finder
             ->in(FsFixture::path('root/src'))
             ->name('*Controller.php')
-            ->filter(fn(SplFileInfo $file) => strlen($file->getFilename()) > 18)
+            ->filter(fn(SplFileInfo $file): bool => strlen($file->getFilename()) > 18)
             ->files();
 
         $filenames = [];

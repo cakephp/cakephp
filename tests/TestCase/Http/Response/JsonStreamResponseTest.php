@@ -134,7 +134,7 @@ class JsonStreamResponseTest extends TestCase
         ];
 
         $response = new JsonStreamResponse($data, [
-            'transform' => fn($item) => ['id' => $item->id, 'name' => $item->name],
+            'transform' => fn($item): array => ['id' => $item->id, 'name' => $item->name],
         ]);
         $body = $this->getStreamedBody($response);
 
@@ -418,7 +418,7 @@ class JsonStreamResponseTest extends TestCase
         $response = new JsonStreamResponse($generator(), [
             'envelope' => ['meta' => ['total' => 3, 'page' => 1]],
             'dataKey' => 'articles',
-            'transform' => fn($item) => [
+            'transform' => fn($item): array => [
                 'id' => $item->id,
                 'title' => $item->title,
             ],

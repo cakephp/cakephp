@@ -1262,7 +1262,7 @@ class Text
             return $string;
         }
 
-        $needles = array_unique(array_filter($needles, fn($n) => $n !== ''));
+        $needles = array_unique(array_filter($needles, fn($n): bool => $n !== ''));
 
         if ($needles === []) {
             return $string;
@@ -1300,7 +1300,7 @@ class Text
             $patterns = [$patterns];
         }
 
-        $patterns = array_unique(array_filter($patterns, fn(string $n) => $n !== ''));
+        $patterns = array_unique(array_filter($patterns, fn(string $n): bool => $n !== ''));
 
         if ($string === '' || $patterns === []) {
             return $string;
@@ -1350,7 +1350,7 @@ class Text
             $patterns = [$patterns];
         }
 
-        $patterns = array_unique(array_filter($patterns, fn(string $n) => $n !== ''));
+        $patterns = array_unique(array_filter($patterns, fn(string $n): bool => $n !== ''));
 
         if ($string === '' || $patterns === []) {
             return $string;
