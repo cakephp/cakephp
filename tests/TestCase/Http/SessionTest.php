@@ -18,6 +18,7 @@ namespace Cake\Test\TestCase\Http;
 
 use Cake\Core\Exception\CakeException;
 use Cake\Http\Session;
+use Cake\I18n\DateTime;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
@@ -41,6 +42,42 @@ class SessionTest extends TestCase
         parent::tearDown();
         $this->clearPlugins();
         unset($_SESSION);
+    }
+
+    /**
+     * Test that the session timeout follows DateTime::setTestNow().
+     */
+    #[PreserveGlobalState(false)]
+    #[RunInSeparateProcess]
+    public function testTimeoutUsesTestClock(): void
+    {
+        $session = new TestWebSession([
+            'timeout' => 1,
+            'ini' => [
+                'session.use_cookies' => 0,
+                'session.use_trans_sid' => 0,
+                'session.save_path' => TMP,
+            ],
+        ]);
+        $session->useNativeSession();
+
+        DateTime::setTestNow('2026-01-01 12:00:00');
+        $session->start();
+        $session->write('foo', 'bar');
+        $this->assertSame(DateTime::now()->getTimestamp(), $session->read('Config.time'));
+        $session->close();
+
+        DateTime::setTestNow('2026-01-01 12:01:00');
+        $session->start();
+        $this->assertSame('bar', $session->read('foo'), 'Exactly at the timeout is still valid');
+        $session->close();
+
+        DateTime::setTestNow('2026-01-01 12:02:01');
+        $session->start();
+        $this->assertNull($session->read('foo'), 'Past the timeout the session is destroyed');
+        $this->assertSame(DateTime::now()->getTimestamp(), $session->read('Config.time'));
+
+        $session->destroy();
     }
 
     public function testInvalidDefaultsNameException(): void

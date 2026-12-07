@@ -19,6 +19,7 @@ namespace Cake\Http;
 use Cake\Core\App;
 use Cake\Core\Exception\CakeException;
 use Cake\Error\Debugger;
+use Cake\Http\RateLimit\ClockTrait;
 use Cake\Utility\Hash;
 use InvalidArgumentException;
 use SessionHandlerInterface;
@@ -40,6 +41,8 @@ use const PHP_SESSION_ACTIVE;
  */
 class Session
 {
+    use ClockTrait;
+
     /**
      * The Session handler instance used as an engine for persisting the session data.
      *
@@ -651,7 +654,7 @@ class Session
         $this->start();
         $params = session_get_cookie_params();
         unset($params['lifetime']);
-        $params['expires'] = time() - 42000;
+        $params['expires'] = (int)$this->currentTime() - 42000;
         setcookie(
             (string)session_name(),
             '',
@@ -675,11 +678,12 @@ class Session
         $result = false;
 
         $checkTime = $time !== null && $this->_lifetime > 0;
-        if ($checkTime && (time() - (int)$time > $this->_lifetime)) {
+        $now = (int)$this->currentTime();
+        if ($checkTime && ($now - (int)$time > $this->_lifetime)) {
             $result = true;
         }
 
-        $this->write('Config.time', time());
+        $this->write('Config.time', $now);
 
         return $result;
     }
