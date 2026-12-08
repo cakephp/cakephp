@@ -30,7 +30,6 @@ use ReflectionAttribute;
 use ReflectionClass;
 use Traversable;
 
-use function Cake\Core\deprecationWarning;
 use function Cake\I18n\__d;
 
 /**
@@ -733,12 +732,13 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * - `message` the individual field's error message
      *
      * Individual field settings take precedence over the shared condition and message.
+     * The `mode` argument and per-field option are aliases for `when`. When both are given, `when` takes precedence.
      *
      * @param array<string|int, mixed>|string $field the name of the field or list of fields.
      * @param \Cake\Validation\Enum\When|\Closure|string|bool|null $when When the field is required. Defaults to true.
      *   Also accepts the legacy 'create' and 'update' strings or a callback that returns true when required.
      * @param string|null $message The message to show if the field presence validation fails.
-     * @param \Closure|string|bool|null $mode Deprecated alias for $when.
+     * @param \Closure|string|bool|null $mode Alias for $when.
      * @return $this
      */
     public function requirePresence(
@@ -747,10 +747,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         ?string $message = null,
         Closure|string|bool|null $mode = null,
     ): static {
-        if ($mode !== null) {
-            deprecationWarning('6.0.0', 'The `mode` argument of requirePresence() is deprecated. Use `when` instead.');
-        }
-
         $defaults = [
             'when' => $when ?? $mode ?? true,
             'message' => $message,
@@ -762,10 +758,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
 
         foreach ($field as $fieldName => $setting) {
             if (is_array($setting) && array_key_exists('mode', $setting)) {
-                deprecationWarning(
-                    '6.0.0',
-                    'The `mode` per-field option of requirePresence() is deprecated. Use `when` instead.',
-                );
                 $setting += ['when' => $setting['mode']];
             }
             $settings = $this->convertValidatorToArray((string)$fieldName, $defaults, $setting);

@@ -90,8 +90,8 @@ a configured `Validator` object. To add your own attribute, implement
 `Cake\Validation\Attribute\ValidationAttributeInterface`.
 
 Use `When` with fluent validator methods too, for example
-`$validator->requirePresence('email', when: When::Create)`. The `requirePresence()`
-named argument and per-field option both use `when`. The old `mode` spelling is deprecated.
+`$validator->requirePresence('email', when: When::Create)`. The named argument and
+per-field option also accept `mode` as an alias for `when`.
 
 ## Documentation
 
