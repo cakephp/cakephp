@@ -69,17 +69,17 @@ return $validator->addFrom($this->getEntityClass(), fields: ['email']);
 ```
 
 Use the named attributes for built-in rules and `Rule` for custom rules.
-`Rule` takes the same options as `Validator::add()`. Its `rule` and `on` options can
-accept static closures or first-class callables:
+`Rule` accepts named arguments for `rule`, `on`, `message`, `provider`, `pass`,
+and `last`. The `rule` and `on` arguments also accept static closures and
+first-class callables.
 
 ```php
-#[Validate\Rule('available', [
-    'rule' => self::isAvailable(...),
-    'on' => static function (array $context): bool {
-        return $context['newRecord'];
-    },
-    'message' => 'This username is already in use.',
-])]
+#[Validate\Rule(
+    'available',
+    rule: self::isAvailable(...),
+    on: Validator::WHEN_CREATE,
+    message: 'This username is already in use.',
+)]
 public string $username;
 ```
 

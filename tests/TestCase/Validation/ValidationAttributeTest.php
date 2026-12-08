@@ -28,6 +28,7 @@ use Cake\Validation\Attribute\Nested;
 use Cake\Validation\Attribute\NestedMany;
 use Cake\Validation\Attribute\Rule;
 use Cake\Validation\Validation;
+use Cake\Validation\ValidationRule;
 use Cake\Validation\Validator;
 use Cake\View\Form\FormContext;
 use InvalidArgumentException;
@@ -210,21 +211,25 @@ class ValidationAttributeTest extends TestCase
     public function testRuleAttributesUseNativeOptions(): void
     {
         $source = new class {
-            #[Rule('available', [
-                'rule' => static function (string $value, array $context): bool {
+            #[Rule(
+                'available',
+                rule: static function (string $value, array $context): bool {
                     return $value === ($context['data']['reference'] ?? null);
                 },
-                'on' => static function (array $context): bool {
+                on: static function (array $context): bool {
                     return $context['newRecord'];
                 },
-                'last' => true,
-                'message' => 'The references differ',
-            ])]
-            #[Rule('prefix', [
-                'rule' => ['hasPrefix', 'id-'],
-                'provider' => 'references',
-                'message' => 'Enter an ID',
-            ])]
+                message: 'The references differ',
+                last: true,
+            )]
+            #[Rule(
+                'prefix',
+                rule: 'hasPrefix',
+                on: Validator::WHEN_UPDATE,
+                message: 'Enter an ID',
+                provider: 'references',
+                pass: ['id-'],
+            )]
             public string $code;
 
             #[MaxLength(2, message: 'Too long', when: self::isUpdate(...))]
@@ -261,12 +266,39 @@ class ValidationAttributeTest extends TestCase
     }
 
     /**
+     * Rules accept a configured rule or a method with arguments and inherit validator defaults.
+     */
+    public function testRuleReferencesAndDefaults(): void
+    {
+        $configured = new ValidationRule(static fn(): bool => true);
+        $validator = new Validator()->setStopOnFailure();
+
+        new Rule('configured', rule: $configured)->apply($validator, 'value');
+        new Rule('email')->apply($validator, 'email');
+        new Rule('length', rule: ['minLength', 3], last: false)->apply($validator, 'value');
+
+        $this->assertSame($configured, $validator->field('value')->rule('configured'));
+        $this->assertTrue($validator->field('email')->rule('email')?->last);
+        $this->assertFalse($validator->field('value')->rule('length')?->last);
+        $this->assertArrayHasKey('length', $validator->validate(['value' => 'ab'])['value']);
+    }
+
+    /**
+     * A prebuilt rule owns its configuration.
+     */
+    public function testRuleRejectsOptionsForConfiguredRule(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        new Rule('configured', rule: new ValidationRule(static fn(): bool => true), last: false);
+    }
+
+    /**
      * Lazy child validators support recursive arrays and use their parent's providers.
      */
     public function testNestedAttributesValidateClassAndValidatorSources(): void
     {
         $source = new class {
-            #[Rule('matches', ['provider' => 'custom', 'rule' => 'matches', 'message' => 'Invalid label'])]
+            #[Rule('matches', message: 'Invalid label', provider: 'custom')]
             public string $label;
 
             #[Nested(self::class)]
