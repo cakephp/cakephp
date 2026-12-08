@@ -31,15 +31,11 @@ class SelectWithPivotLoader extends SelectLoader
 {
     /**
      * The name of the junction association
-     *
-     * @var string
      */
     protected string $junctionAssociationName;
 
     /**
      * The property name for the junction association, where its results should be nested at.
-     *
-     * @var string
      */
     protected string $junctionProperty;
 
@@ -52,8 +48,6 @@ class SelectWithPivotLoader extends SelectLoader
 
     /**
      * Custom conditions for the junction association
-     *
-     * @var \Cake\Database\ExpressionInterface|\Closure|array|string|null
      */
     protected ExpressionInterface|Closure|array|string|null $junctionConditions = null;
 

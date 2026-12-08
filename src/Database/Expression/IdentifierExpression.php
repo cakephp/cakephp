@@ -30,9 +30,6 @@ use Closure;
  */
 class IdentifierExpression implements ExpressionInterface
 {
-    /**
-     * @var string|null
-     */
     protected ?string $collation = null;
 
     /**

@@ -36,22 +36,16 @@ class Request extends Message implements RequestInterface
 
     /**
      * The HTTP method.
-     *
-     * @var string
      */
     protected string $method = self::METHOD_GET;
 
     /**
      * The request target, if it has been explicitly set.
-     *
-     * @var string|null
      */
     protected ?string $requestTarget = null;
 
     /**
      * The request URI.
-     *
-     * @var \Psr\Http\Message\UriInterface
      */
     protected UriInterface $uri;
 

@@ -41,64 +41,46 @@ class Validation
 {
     /**
      * Default locale
-     *
-     * @var string
      */
     public const string DEFAULT_LOCALE = 'en_US';
 
     /**
      * Same as operator.
-     *
-     * @var string
      */
     public const string COMPARE_SAME = '===';
 
     /**
      * Not same as comparison operator.
-     *
-     * @var string
      */
     public const string COMPARE_NOT_SAME = '!==';
 
     /**
      * Equal to comparison operator.
-     *
-     * @var string
      */
     public const string COMPARE_EQUAL = '==';
 
     /**
      * Not equal to comparison operator.
-     *
-     * @var string
      */
     public const string COMPARE_NOT_EQUAL = '!=';
 
     /**
      * Greater than comparison operator.
-     *
-     * @var string
      */
     public const string COMPARE_GREATER = '>';
 
     /**
      * Greater than or equal to comparison operator.
-     *
-     * @var string
      */
     public const string COMPARE_GREATER_OR_EQUAL = '>=';
 
     /**
      * Less than comparison operator.
-     *
-     * @var string
      */
     public const string COMPARE_LESS = '<';
 
     /**
      * Less than or equal to comparison operator.
-     *
-     * @var string
      */
     public const string COMPARE_LESS_OR_EQUAL = '<=';
 
@@ -114,8 +96,6 @@ class Validation
 
     /**
      * Datetime ISO8601 format
-     *
-     * @var string
      */
     public const string DATETIME_ISO8601 = 'iso8601';
 
@@ -133,8 +113,6 @@ class Validation
     /**
      * Holds an array of errors messages set in this class.
      * These are used for debugging purposes
-     *
-     * @var array
      */
     public static array $errors = [];
 
@@ -921,7 +899,6 @@ class Validation
     }
 
     /**
-     * @param mixed $check
      * @param class-string $enumClassName
      * @param array<string, mixed> $options
      */
@@ -938,14 +915,9 @@ class Validation
         try {
             $reflectionEnum = new ReflectionEnum($enumClassName);
 
-            /** @var \ReflectionNamedType|null $reflectionBackingType */
             $reflectionBackingType = $reflectionEnum->getBackingType();
             if ($reflectionBackingType) {
-                if (method_exists($reflectionBackingType, 'getName')) {
-                    $backingType = $reflectionBackingType->getName();
-                } else {
-                    $backingType = (string)$reflectionBackingType;
-                }
+                $backingType = $reflectionBackingType->getName();
             }
         } catch (ReflectionException) {
             // @mago-expect lint:no-empty-catch-clause Nothing to do here as expection is thrown below.
@@ -987,7 +959,6 @@ class Validation
     }
 
     /**
-     * @param \BackedEnum $enum
      * @param array<string, mixed> $options
      */
     protected static function isValidEnum(BackedEnum $enum, array $options): bool
@@ -1219,7 +1190,7 @@ class Validation
         $defaults = ['in' => null, 'max' => null, 'min' => null];
         $options += $defaults;
 
-        $check = array_filter((array)$check, function ($value) {
+        $check = array_filter((array)$check, function ($value): bool {
             return $value || is_numeric($value);
         });
         if (!$check) {

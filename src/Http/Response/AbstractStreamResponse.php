@@ -57,8 +57,6 @@ abstract class AbstractStreamResponse extends Response
 
     /**
      * Number of streamed rows since the last flush.
-     *
-     * @var int
      */
     protected int $rowsSinceLastFlush = 0;
 

@@ -35,14 +35,8 @@ use TestApp\Http\Client\Adapter\UploadTargetStream;
  */
 class UploadedFileTest extends TestCase
 {
-    /**
-     * @var string|null
-     */
     protected ?string $orgFile = null;
 
-    /**
-     * @var string|null
-     */
     protected ?string $tmpFile = null;
 
     /**

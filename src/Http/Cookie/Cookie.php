@@ -55,64 +55,46 @@ class Cookie implements CookieInterface
 {
     /**
      * Cookie name
-     *
-     * @var string
      */
     protected string $name = '';
 
     /**
      * Raw Cookie value.
-     *
-     * @var array|string
      */
     protected array|string $value = '';
 
     /**
      * Whether a JSON value has been expanded into an array.
-     *
-     * @var bool
      */
     protected bool $isExpanded = false;
 
     /**
      * Expiration time
-     *
-     * @var \DateTimeInterface|null
      */
     protected ?DateTimeInterface $expiresAt = null;
 
     /**
      * Path
-     *
-     * @var string
      */
     protected string $path = '/';
 
     /**
      * Domain
-     *
-     * @var string
      */
     protected string $domain = '';
 
     /**
      * Secure
-     *
-     * @var bool
      */
     protected bool $secure = false;
 
     /**
      * HTTP only
-     *
-     * @var bool
      */
     protected bool $httpOnly = false;
 
     /**
      * Samesite
-     *
-     * @var \Cake\Http\Cookie\Enum\SameSite|null
      */
     protected ?SameSite $sameSite = null;
 
@@ -173,7 +155,6 @@ class Cookie implements CookieInterface
             if ($expiresAt instanceof DateTime) {
                 $expiresAt = clone $expiresAt;
             }
-            /** @var \DateTimeImmutable|\DateTime $expiresAt */
             $expiresAt = $expiresAt->setTimezone(new DateTimeZone('GMT'));
         } else {
             $expiresAt = static::$defaults['expires'];

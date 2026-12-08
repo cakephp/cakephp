@@ -30,8 +30,6 @@ class I18n
 {
     /**
      * Default locale
-     *
-     * @var string
      */
     public const string DEFAULT_LOCALE = 'en_US';
 
@@ -44,22 +42,16 @@ class I18n
 
     /**
      * The translators collection
-     *
-     * @var \Cake\I18n\TranslatorRegistry|null
      */
     protected static ?TranslatorRegistry $collection = null;
 
     /**
      * The environment default locale
-     *
-     * @var string|null
      */
     protected static ?string $defaultLocale = null;
 
     /**
      * The Cache configuration name used by the default translators registry.
-     *
-     * @var string
      */
     protected static string $cacheConfig = self::DEFAULT_CACHE_CONFIG;
 

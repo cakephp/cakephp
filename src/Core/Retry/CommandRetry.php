@@ -27,9 +27,6 @@ use Exception;
  */
 class CommandRetry
 {
-    /**
-     * @var int
-     */
     protected int $numRetries;
 
     /**

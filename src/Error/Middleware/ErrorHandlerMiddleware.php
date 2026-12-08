@@ -65,8 +65,6 @@ class ErrorHandlerMiddleware implements MiddlewareInterface
 
     /**
      * ExceptionTrap instance
-     *
-     * @var \Cake\Error\ExceptionTrap|null
      */
     protected ?ExceptionTrap $exceptionTrap = null;
 

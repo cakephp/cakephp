@@ -40,8 +40,6 @@ class ReplaceIterator extends Collection
 
     /**
      * A reference to the internal iterator this object is wrapping.
-     *
-     * @var \Traversable
      */
     protected Traversable $innerIterator;
 

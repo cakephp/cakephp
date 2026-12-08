@@ -28,22 +28,16 @@ class ViewBlock
 {
     /**
      * Override content
-     *
-     * @var string
      */
     public const string OVERRIDE = 'override';
 
     /**
      * Append content
-     *
-     * @var string
      */
     public const string APPEND = 'append';
 
     /**
      * Prepend content
-     *
-     * @var string
      */
     public const string PREPEND = 'prepend';
 
@@ -65,7 +59,6 @@ class ViewBlock
      * Should the currently captured content be discarded on ViewBlock::end()
      *
      * @see \Cake\View\ViewBlock::end()
-     * @var bool
      */
     protected bool $discardActiveBufferOnEnd = false;
 

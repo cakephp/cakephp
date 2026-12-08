@@ -36,14 +36,8 @@ abstract class CacheEngine implements CacheInterface, CacheEngineInterface, Even
     use EventDispatcherTrait;
     use InstanceConfigTrait;
 
-    /**
-     * @var string
-     */
     protected const string CHECK_KEY = 'key';
 
-    /**
-     * @var string
-     */
     protected const string CHECK_VALUE = 'value';
 
     /**
@@ -70,8 +64,6 @@ abstract class CacheEngine implements CacheInterface, CacheEngineInterface, Even
     /**
      * Contains the compiled string with all group
      * prefixes to be prepended to every key in this cache engine
-     *
-     * @var string
      */
     protected string $groupPrefix = '';
 

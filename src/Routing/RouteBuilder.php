@@ -37,15 +37,11 @@ class RouteBuilder
 {
     /**
      * Regular expression for auto increment IDs
-     *
-     * @var string
      */
     public const string ID = '[0-9]+';
 
     /**
      * Regular expression for UUIDs
-     *
-     * @var string
      */
     public const string UUID = '[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}';
 
@@ -64,8 +60,6 @@ class RouteBuilder
 
     /**
      * Default route class to use if none is provided in connect() options.
-     *
-     * @var string
      */
     protected string $routeClass = Route::class;
 
@@ -78,8 +72,6 @@ class RouteBuilder
 
     /**
      * Name prefix for connected routes.
-     *
-     * @var string
      */
     protected string $namePrefix = '';
 

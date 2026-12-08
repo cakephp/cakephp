@@ -52,9 +52,6 @@ class JsonPathExpression implements ExpressionInterface, TypedResultInterface
      */
     protected array $passing = [];
 
-    /**
-     * @var string|null
-     */
     protected ?string $returning = null;
 
     /**

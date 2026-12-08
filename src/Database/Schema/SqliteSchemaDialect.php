@@ -27,8 +27,6 @@ class SqliteSchemaDialect extends SchemaDialect
 {
     /**
      * Whether there is any table in this connection to SQLite containing sequences.
-     *
-     * @var bool
      */
     protected bool $hasSequences;
 
@@ -351,7 +349,7 @@ class SqliteSchemaDialect extends SchemaDialect
         $columnsPattern = implode(
             '\s*,\s*',
             array_map(
-                fn($column) => '(?:' . $this->possiblyQuotedIdentifierRegex($column) . ')',
+                fn($column): string => '(?:' . $this->possiblyQuotedIdentifierRegex($column) . ')',
                 $columns,
             ),
         );
@@ -376,7 +374,7 @@ class SqliteSchemaDialect extends SchemaDialect
         $columnsPattern = implode(
             '\s*,\s*',
             array_map(
-                fn($column) => '(?:' . $this->possiblyQuotedIdentifierRegex($column) . ')',
+                fn($column): string => '(?:' . $this->possiblyQuotedIdentifierRegex($column) . ')',
                 $columns,
             ),
         );

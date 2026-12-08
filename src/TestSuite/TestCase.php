@@ -62,22 +62,15 @@ abstract class TestCase extends BaseTestCase
      */
     protected array $fixtures = [];
 
-    /**
-     * @var \Cake\TestSuite\Fixture\FixtureStrategyInterface|null
-     */
     protected ?FixtureStrategyInterface $fixtureStrategy = null;
 
     /**
      * Configure values to restore at end of test.
-     *
-     * @var array
      */
     protected array $configure = [];
 
     /**
      * Plugins to be loaded after app instance is created ContainerStubTrait::creatApp()
-     *
-     * @var array
      */
     protected array $appPluginsToLoad = [];
 
@@ -88,9 +81,6 @@ abstract class TestCase extends BaseTestCase
      */
     private array $pluginsBeforeTest = [];
 
-    /**
-     * @var \Cake\Error\PhpError|null
-     */
     private ?PhpError $capturedError = null;
 
     /**
@@ -141,7 +131,7 @@ abstract class TestCase extends BaseTestCase
 
         $this->capturedError = null;
         set_error_handler(
-            function (int $code, string $description, string $file, int $line) {
+            function (int $code, string $description, string $file, int $line): bool {
                 $trace = Debugger::trace(['start' => 1, 'format' => 'points']);
                 assert(is_array($trace));
                 $this->capturedError = new PhpError($code, $description, $file, $line, $trace);
@@ -357,9 +347,6 @@ abstract class TestCase extends BaseTestCase
 
         $app = new class ('') extends BaseApplication
         {
-            /**
-             * @param \Cake\Http\MiddlewareQueue $middlewareQueue
-             */
             public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
             {
                 return $middlewareQueue;

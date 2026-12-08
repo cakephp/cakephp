@@ -32,22 +32,16 @@ class MapReduce implements IteratorAggregate
 {
     /**
      * Holds the shuffled results emitted from the map phase
-     *
-     * @var array
      */
     protected array $intermediate = [];
 
     /**
      * Holds the results as emitted during the reduce phase
-     *
-     * @var array
      */
     protected array $result = [];
 
     /**
      * Whether the Map-Reduce routine has been executed already on the data
-     *
-     * @var bool
      */
     protected bool $executed = false;
 
@@ -68,8 +62,6 @@ class MapReduce implements IteratorAggregate
 
     /**
      * Count of elements emitted during the Reduce phase
-     *
-     * @var int
      */
     protected int $counter = 0;
 

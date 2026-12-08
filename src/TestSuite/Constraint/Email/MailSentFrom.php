@@ -23,9 +23,6 @@ namespace Cake\TestSuite\Constraint\Email;
  */
 class MailSentFrom extends MailSentWith
 {
-    /**
-     * @var string
-     */
     protected string $method = 'from';
 
     /**

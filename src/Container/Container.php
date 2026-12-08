@@ -18,9 +18,6 @@ use Psr\Container\ContainerInterface as PsrContainerInterface;
 
 class Container implements ContainerInterface
 {
-    /**
-     * @var bool
-     */
     protected bool $defaultToShared = false;
 
     /**
@@ -28,11 +25,6 @@ class Container implements ContainerInterface
      */
     protected array $delegates = [];
 
-    /**
-     * @param \Cake\Container\Definition\DefinitionAggregateInterface $definitions
-     * @param \Cake\Container\ServiceProvider\ServiceProviderAggregateInterface $providers
-     * @param \Cake\Container\Inflector\InflectorAggregateInterface $inflectors
-     */
     public function __construct(
         protected DefinitionAggregateInterface $definitions = new DefinitionAggregate(),
         protected ServiceProviderAggregateInterface $providers = new ServiceProviderAggregate(),
@@ -48,7 +40,7 @@ class Container implements ContainerInterface
     /**
      * @inheritDoc
      */
-    public function add(string $id, $concrete = null): DefinitionInterface
+    public function add(string $id, mixed $concrete = null): DefinitionInterface
     {
         $concrete ??= $id;
 
@@ -62,7 +54,7 @@ class Container implements ContainerInterface
     /**
      * @inheritDoc
      */
-    public function addShared(string $id, $concrete = null): DefinitionInterface
+    public function addShared(string $id, mixed $concrete = null): DefinitionInterface
     {
         $concrete ??= $id;
 
@@ -104,7 +96,7 @@ class Container implements ContainerInterface
                 $this->add($definition);
             } elseif (is_string($id) && is_string($definition)) {
                 $this->add($id, $definition);
-            } elseif (is_string($id) && is_array($definition)) { // @phpstan-ignore-line
+            } elseif (is_string($id) && is_array($definition)) {
                 $this->add($id)
                     ->addArguments($definition);
             }
@@ -114,7 +106,6 @@ class Container implements ContainerInterface
     }
 
     /**
-     * @param bool $shared
      * @return $this
      */
     public function defaultToShared(bool $shared = true): static
@@ -251,7 +242,6 @@ class Container implements ContainerInterface
     }
 
     /**
-     * @param bool $cache
      * @return $this
      */
     public function enableAutoWiring(bool $cache = true): static
@@ -272,8 +262,6 @@ class Container implements ContainerInterface
     }
 
     /**
-     * @param mixed $id
-     * @param bool $new
      * @param array<string, mixed> $args
      * @return mixed|object|array|null|void
      * @throws \Psr\Container\ContainerExceptionInterface

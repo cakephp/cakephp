@@ -40,8 +40,6 @@ class DecimalType extends BaseType implements BatchCastingInterface
     /**
      * Whether numbers should be parsed using a locale aware parser
      * when marshaling string inputs.
-     *
-     * @var bool
      */
     protected bool $useLocaleParser = false;
 

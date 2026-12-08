@@ -39,9 +39,6 @@ class RateLimitMiddlewareTest extends TestCase
      */
     protected $handler;
 
-    /**
-     * @var \Cake\Chronos\Chronos|null
-     */
     protected ?Chronos $testNow;
 
     /**
@@ -140,7 +137,7 @@ class RateLimitMiddlewareTest extends TestCase
             'limit' => 1,
             'window' => 60,
             'cache' => 'rate_limit_test',
-            'skipCheck' => function ($request) {
+            'skipCheck' => function ($request): bool {
                 return $request->getParam('action') === 'health';
             },
         ]);

@@ -23,8 +23,5 @@ use Cake\Core\Exception\CakeException;
  */
 class MissingTableClassException extends CakeException
 {
-    /**
-     * @var string
-     */
     protected string $messageTemplate = 'Table class %s could not be found.';
 }

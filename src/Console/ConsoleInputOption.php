@@ -29,8 +29,6 @@ class ConsoleInputOption
 {
     /**
      * Default value for the option
-     *
-     * @var string|bool|null
      */
     protected string|bool|null $default = null;
 
@@ -215,7 +213,7 @@ class ConsoleInputOption
             $values = array_map('boolval', $values);
         }
 
-        $unwanted = array_filter($values, fn(bool|string $value) => !in_array($value, $this->choices, true));
+        $unwanted = array_filter($values, fn(bool|string $value): bool => !in_array($value, $this->choices, true));
         if ($unwanted) {
             throw new ConsoleException(
                 sprintf(

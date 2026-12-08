@@ -205,44 +205,32 @@ class FormHelper extends Helper
     /**
      * Constant used internally to skip the securing process,
      * and neither add the field to the hash or to the unlocked fields.
-     *
-     * @var string
      */
     public const string SECURE_SKIP = 'skip';
 
     /**
      * Defines the type of form being created. Set by FormHelper::create().
-     *
-     * @var string|null
      */
     protected ?string $requestType = null;
 
     /**
      * Locator for input widgets.
-     *
-     * @var \Cake\View\Widget\WidgetLocator
      */
     protected WidgetLocator $locator;
 
     /**
      * Context for the current form.
-     *
-     * @var \Cake\View\Form\ContextInterface|null
      */
     protected ?ContextInterface $context = null;
 
     /**
      * Context factory.
-     *
-     * @var \Cake\View\Form\ContextFactory|null
      */
     protected ?ContextFactory $contextFactory = null;
 
     /**
      * The action attribute value of the last created form.
      * Used to make form/request specific hashes for form tampering protection.
-     *
-     * @var string
      */
     protected string $lastAction = '';
 
@@ -274,8 +262,6 @@ class FormHelper extends Helper
 
     /**
      * Form protector
-     *
-     * @var \Cake\Form\FormProtector|null
      */
     protected ?FormProtector $formProtector = null;
 

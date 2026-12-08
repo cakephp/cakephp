@@ -572,17 +572,13 @@ class FunctionsTest extends TestCase
     #[DataProvider('toIntProviderWithWarning')]
     public function testToIntWithWarning(mixed $rawValue, null|int $expected): void
     {
-        if (version_compare(PHP_VERSION, '8.5', '>=')) {
-            $this->expectErrorHandlerMessageMatches(
-                '/is not representable as an int, cast occurred/',
-                function () use ($expected, $rawValue): void {
-                    $this->assertSame($expected, toInt($rawValue));
-                },
-                E_WARNING,
-            );
-        } else {
-            $this->assertSame($expected, toInt($rawValue));
-        }
+        $this->expectErrorHandlerMessageMatches(
+            '/is not representable as an int, cast occurred/',
+            function () use ($expected, $rawValue): void {
+                $this->assertSame($expected, toInt($rawValue));
+            },
+            E_WARNING,
+        );
     }
 
     public static function toIntProviderWithWarning(): array

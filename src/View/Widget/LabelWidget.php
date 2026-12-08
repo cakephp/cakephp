@@ -32,8 +32,6 @@ class LabelWidget implements WidgetInterface
 {
     /**
      * The template to use.
-     *
-     * @var string
      */
     protected string $labelTemplate = 'label';
 

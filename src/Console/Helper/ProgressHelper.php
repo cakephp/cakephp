@@ -48,22 +48,16 @@ class ProgressHelper extends Helper
 
     /**
      * The current progress.
-     *
-     * @var float|int
      */
     protected float|int $progress = 0;
 
     /**
      * The total number of 'items' to progress through.
-     *
-     * @var int
      */
     protected int $total = self::DEFAULT_TOTAL;
 
     /**
      * The width of the bar.
-     *
-     * @var int
      */
     protected int $width = self::DEFAULT_WIDTH;
 

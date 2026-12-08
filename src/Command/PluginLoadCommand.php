@@ -40,8 +40,6 @@ class PluginLoadCommand extends Command
 
     /**
      * Config file
-     *
-     * @var string
      */
     protected string $configFile = CONFIG . 'plugins.php';
 
@@ -158,7 +156,6 @@ class PluginLoadCommand extends Command
     }
 
     /**
-     * @param string $path
      * @return array<string, bool>
      */
     protected function recommendations(string $path): array

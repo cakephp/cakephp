@@ -50,15 +50,11 @@ class I18nExtractCommand extends Command
 
     /**
      * Merge all domain strings into the default.pot file
-     *
-     * @var bool
      */
     protected bool $merge = false;
 
     /**
      * Current file being processed
-     *
-     * @var string
      */
     protected string $file = '';
 
@@ -71,8 +67,6 @@ class I18nExtractCommand extends Command
 
     /**
      * Extracted tokens
-     *
-     * @var array
      */
     protected array $tokens = [];
 
@@ -85,8 +79,6 @@ class I18nExtractCommand extends Command
 
     /**
      * Destination path
-     *
-     * @var string
      */
     protected string $output = '';
 
@@ -99,22 +91,16 @@ class I18nExtractCommand extends Command
 
     /**
      * Holds whether this call should extract the CakePHP Lib messages
-     *
-     * @var bool
      */
     protected bool $extractCore = false;
 
     /**
      * Displays marker error(s) if true
-     *
-     * @var bool
      */
     protected bool $markerError = false;
 
     /**
      * Count number of marker errors found
-     *
-     * @var int
      */
     protected int $countMarkerError = 0;
 

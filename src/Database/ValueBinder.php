@@ -34,8 +34,6 @@ class ValueBinder
 
     /**
      * A counter of parameters bound in this expression object
-     *
-     * @var int
      */
     protected int $bindingsCount = 0;
 

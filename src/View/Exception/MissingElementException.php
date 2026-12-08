@@ -21,9 +21,6 @@ use Throwable;
  */
 class MissingElementException extends MissingTemplateException
 {
-    /**
-     * @var string
-     */
     protected string $type = 'Element';
 
     /**

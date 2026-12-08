@@ -49,8 +49,6 @@ trait ContainerStubTrait
 
     /**
      * The customized application constructor arguments.
-     *
-     * @var array|null
      */
     protected ?array $appArgs = null;
 

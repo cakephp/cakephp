@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\Config\RectorConfig;
-use Rector\Set\ValueObject\SetList;
 
 $cacheDir = getenv('RECTOR_CACHE_DIR') ?: sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'rector';
 
@@ -23,57 +22,42 @@ return RectorConfig::configure()
     ->withPhpSets()
     ->withAttributesSets()
 
-    ->withSets([
-        SetList::CODE_QUALITY,
-        SetList::CODING_STYLE,
-        SetList::DEAD_CODE,
-        SetList::EARLY_RETURN,
-        SetList::INSTANCEOF,
-        SetList::TYPE_DECLARATION,
-    ])
+    ->withPreparedSets(
+        deadCode: true,
+        codeQuality: true,
+        codingStyle: true,
+        typeDeclarations: true,
+    )
 
     ->withSkip([
         __DIR__ . '/tests/test_app/templates',
         __DIR__ . '/tests/test_app/Plugin/TestPlugin/templates',
-        \Rector\CodeQuality\Rector\Catch_\ThrowWithPreviousExceptionRector::class,
         \Rector\CodeQuality\Rector\ClassMethod\ExplicitReturnNullRector::class,
-        \Rector\CodeQuality\Rector\ClassMethod\OptionalParametersAfterRequiredRector::class,
-        \Rector\CodeQuality\Rector\Foreach_\ForeachToInArrayRector::class,
         \Rector\CodeQuality\Rector\FuncCall\CompactToVariablesRector::class,
         \Rector\CodeQuality\Rector\If_\ConsecutiveNullCompareReturnsToNullCoalesceQueueRector::class,
         \Rector\CodeQuality\Rector\If_\SimplifyIfReturnBoolRector::class,
         \Rector\CodeQuality\Rector\Include_\AbsolutizeRequireAndIncludePathRector::class,
         \Rector\CodeQuality\Rector\Isset_\IssetOnPropertyObjectToPropertyExistsRector::class,
         \Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector::class,
-        \Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector::class,
         \Rector\CodingStyle\Rector\ClassMethod\MakeInheritedMethodVisibilitySameAsParentRector::class,
         \Rector\CodingStyle\Rector\ClassMethod\NewlineBeforeNewAssignSetRector::class,
-        \Rector\CodingStyle\Rector\FuncCall\StrictArraySearchRector::class,
-        \Rector\CodingStyle\Rector\FuncCall\VersionCompareFuncCallToConstantRector::class,
         \Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector::class,
-        \Rector\CodingStyle\Rector\Stmt\NewlineAfterStatementRector::class,
         \Rector\CodingStyle\Rector\String_\UseClassKeywordForClassNameResolutionRector::class,
-        \Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector::class,
-        \Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector::class,
         \Rector\DeadCode\Rector\Cast\RecastingRemovalRector::class,
-        \Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector::class,
+        \Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector::class => [
+            __DIR__ . '/tests/test_app',
+        ],
         \Rector\DeadCode\Rector\ClassMethod\RemoveNullTagValueNodeRector::class,
         \Rector\DeadCode\Rector\ClassMethod\RemoveUnusedConstructorParamRector::class,
-        \Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector::class,
-        \Rector\DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector::class,
-        \Rector\DeadCode\Rector\ConstFetch\RemovePhpVersionIdCheckRector::class,
-        \Rector\DeadCode\Rector\Expression\RemoveDeadStmtRector::class,
-        \Rector\DeadCode\Rector\For_\RemoveDeadIfForeachForRector::class,
-        \Rector\DeadCode\Rector\For_\RemoveDeadLoopRector::class,
-        \Rector\DeadCode\Rector\If_\RemoveAlwaysTrueIfConditionRector::class,
-        \Rector\DeadCode\Rector\If_\RemoveDeadInstanceOfRector::class,
+        \Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector::class => [
+            __DIR__ . '/tests/test_app',
+        ],
         \Rector\DeadCode\Rector\If_\UnwrapFutureCompatibleIfPhpVersionRector::class,
         \Rector\DeadCode\Rector\MethodCall\RemoveNullArgOnNullDefaultParamRector::class => [
             __DIR__ . '/tests/TestCase/Database/Expression/QueryExpressionTest.php',
             __DIR__ . '/tests/TestCase/ORM/Query/QueryRegressionTest.php',
         ],
         \Rector\DeadCode\Rector\Node\RemoveNonExistingVarAnnotationRector::class,
-        \Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector::class,
         \Rector\Php56\Rector\FuncCall\PowToExpRector::class,
         \Rector\Php73\Rector\FuncCall\ArrayKeyFirstLastRector::class,
         \Rector\Php73\Rector\FuncCall\SetCookieRector::class,
@@ -89,7 +73,6 @@ return RectorConfig::configure()
         \Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictFluentReturnRector::class,
         \Rector\TypeDeclaration\Rector\ClassMethod\ReturnUnionTypeRector::class,
         \Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector::class,
-        \Rector\TypeDeclaration\Rector\Class_\TypedPropertyFromCreateMockAssignRector::class,
         \Rector\TypeDeclaration\Rector\Closure\AddClosureNeverReturnTypeRector::class,
         \Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeRector::class,
         \Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class,

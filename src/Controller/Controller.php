@@ -106,8 +106,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      * The name of this controller. Controller names are plural, named after the model they manipulate.
      *
      * Set automatically using conventions in Controller::__construct().
-     *
-     * @var string
      */
     protected string $name;
 
@@ -116,7 +114,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      * This object contains all the information about a request and several methods for reading
      * additional information about the request.
      *
-     * @var \Cake\Http\ServerRequest
      * @link https://book.cakephp.org/5/en/controllers/request-response.html#request
      */
     protected ServerRequest $request;
@@ -124,7 +121,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * An instance of a Response object that contains information about the impending response
      *
-     * @var \Cake\Http\Response
      * @link https://book.cakephp.org/5/en/controllers/request-response.html#response
      */
     protected Response $response;
@@ -151,22 +147,16 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * Set to true to automatically render the view
      * after action logic.
-     *
-     * @var bool
      */
     protected bool $autoRender = true;
 
     /**
      * Instance of ComponentRegistry used to create Components
-     *
-     * @var \Cake\Controller\ComponentRegistry|null
      */
     protected ?ComponentRegistry $components = null;
 
     /**
      * Automatically set to the name of a plugin.
-     *
-     * @var string|null
      */
     protected ?string $plugin = null;
 

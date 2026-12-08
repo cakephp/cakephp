@@ -27,15 +27,11 @@ trait LocatorAwareTrait
 {
     /**
      * This object's default table alias.
-     *
-     * @var string|null
      */
     protected ?string $defaultTable = null;
 
     /**
      * Table locator instance
-     *
-     * @var \Cake\ORM\Locator\LocatorInterface|null
      */
     protected ?LocatorInterface $tableLocator = null;
 

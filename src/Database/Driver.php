@@ -70,8 +70,6 @@ abstract class Driver implements LoggerAwareInterface
 
     /**
      * Instance of PDO.
-     *
-     * @var \PDO|null
      */
     protected ?PDO $pdo = null;
 
@@ -93,57 +91,41 @@ abstract class Driver implements LoggerAwareInterface
     /**
      * Indicates whether the driver is doing automatic identifier quoting
      * for all queries
-     *
-     * @var bool
      */
     protected bool $autoQuoting = false;
 
     /**
      * String used to start a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $startQuote = '';
 
     /**
      * String used to end a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $endQuote = '';
 
     /**
      * Identifier quoter
-     *
-     * @var \Cake\Database\IdentifierQuoter|null
      */
     protected ?IdentifierQuoter $quoter = null;
 
     /**
      * The server version
-     *
-     * @var string|null
      */
     protected ?string $version = null;
 
     /**
      * Whether to log queries generated during this connection.
-     *
-     * @var bool
      */
     protected bool $logQueries = false;
 
     /**
      * The last number of connection retry attempts.
-     *
-     * @var int
      */
     protected int $connectRetries = 0;
 
     /**
      * The schema dialect for this driver
-     *
-     * @var \Cake\Database\Schema\SchemaDialect
      */
     protected SchemaDialect $schemaDialect;
 
@@ -361,10 +343,6 @@ abstract class Driver implements LoggerAwareInterface
 
     /**
      * Create a QueryException from a PDOException
-     *
-     * @param \PDOException $exception
-     * @param \Cake\Database\StatementInterface $statement
-     * @param array|null $params
      */
     protected function createQueryException(
         PDOException $exception,

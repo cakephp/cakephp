@@ -25,22 +25,16 @@ class CakeException extends RuntimeException
     /**
      * Array of attributes that are passed in from the constructor, and
      * made available in the view when a development error is displayed.
-     *
-     * @var array
      */
     protected array $attributes = [];
 
     /**
      * Template string that has attributes sprintf()'ed into it.
-     *
-     * @var string
      */
     protected string $messageTemplate = '';
 
     /**
      * Default exception code
-     *
-     * @var int
      */
     protected int $defaultCode = 0;
 

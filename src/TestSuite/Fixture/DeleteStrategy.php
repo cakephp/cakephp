@@ -40,9 +40,6 @@ namespace Cake\TestSuite\Fixture;
  */
 class DeleteStrategy implements FixtureStrategyInterface
 {
-    /**
-     * @var \Cake\TestSuite\Fixture\FixtureHelper
-     */
     protected FixtureHelper $helper;
 
     /**

@@ -25,8 +25,6 @@ class DeleteQuery extends Query
 {
     /**
      * Type of this query.
-     *
-     * @var string
      */
     protected string $type = self::TYPE_DELETE;
 

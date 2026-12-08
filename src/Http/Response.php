@@ -50,14 +50,8 @@ class Response implements ResponseInterface, Stringable
 {
     use MessageTrait;
 
-    /**
-     * @var int
-     */
     public const int STATUS_CODE_MIN = 100;
 
-    /**
-     * @var int
-     */
     public const int STATUS_CODE_MAX = 599;
 
     /**
@@ -135,15 +129,11 @@ class Response implements ResponseInterface, Stringable
 
     /**
      * Status code to send to the client
-     *
-     * @var int
      */
     protected int $status = 200;
 
     /**
      * File object for file to be read out as response
-     *
-     * @var \SplFileInfo|null
      */
     protected ?SplFileInfo $file = null;
 
@@ -156,8 +146,6 @@ class Response implements ResponseInterface, Stringable
 
     /**
      * The charset the response body is encoded with
-     *
-     * @var string
      */
     protected string $charset = 'UTF-8';
 
@@ -171,29 +159,21 @@ class Response implements ResponseInterface, Stringable
 
     /**
      * Collection of cookies to send to the client
-     *
-     * @var \Cake\Http\Cookie\CookieCollection
      */
     protected CookieCollection $cookies;
 
     /**
      * Collection of hypermedia links (PSR-13).
-     *
-     * @var \Psr\Link\EvolvableLinkProviderInterface
      */
     protected EvolvableLinkProviderInterface $links;
 
     /**
      * Reason Phrase
-     *
-     * @var string
      */
     protected string $reasonPhrase = 'OK';
 
     /**
      * Stream mode options.
-     *
-     * @var string
      */
     protected string $streamMode = 'wb+';
 
@@ -836,8 +816,6 @@ class Response implements ResponseInterface, Stringable
     /**
      * Converts the time zone to GMT and returns a string in RFC7231 format.
      * This replaced the deprecated and broken ``DATE_RFC7231`` formatting constant.
-     *
-     * @param \DateTimeInterface|string|int|null $time
      */
     protected function getRfc7231(DateTimeInterface|string|int|null $time = null): string
     {

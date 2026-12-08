@@ -61,8 +61,6 @@ class SmtpTransport extends AbstractTransport
 
     /**
      * Socket to SMTP server
-     *
-     * @var \Cake\Network\Socket
      */
     protected Socket $socket;
 
@@ -75,15 +73,11 @@ class SmtpTransport extends AbstractTransport
 
     /**
      * The response of the last sent SMTP command.
-     *
-     * @var array
      */
     protected array $lastResponse = [];
 
     /**
      * Authentication type.
-     *
-     * @var string|null
      */
     protected ?string $authType = null;
 

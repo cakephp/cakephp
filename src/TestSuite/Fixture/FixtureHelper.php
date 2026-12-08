@@ -163,7 +163,7 @@ class FixtureHelper
                     $fixture->sourceName(),
                     $exception->getMessage(),
                 );
-                throw new CakeException($message);
+                throw new CakeException($message, previous: $exception);
             }
         }
     }
@@ -216,7 +216,7 @@ class FixtureHelper
                     $fixture->sourceName(),
                     $exception->getMessage(),
                 );
-                throw new CakeException($message);
+                throw new CakeException($message, previous: $exception);
             }
         }
     }
@@ -265,7 +265,7 @@ class FixtureHelper
                     $fixture->sourceName(),
                     $exception->getMessage(),
                 );
-                throw new CakeException($message);
+                throw new CakeException($message, previous: $exception);
             }
         }
     }

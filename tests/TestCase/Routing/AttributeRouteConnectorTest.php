@@ -59,9 +59,6 @@ use ReflectionProperty;
  */
 class AttributeRouteConnectorTest extends TestCase
 {
-    /**
-     * @var \Cake\Routing\RouteCollection
-     */
     protected RouteCollection $collection;
 
     /**

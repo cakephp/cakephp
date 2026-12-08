@@ -61,22 +61,16 @@ class Sqlite extends Driver
 
     /**
      * Whether the connected server supports window functions.
-     *
-     * @var bool|null
      */
     protected ?bool $supportsWindowFunctions = null;
 
     /**
      * String used to start a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $startQuote = '"';
 
     /**
      * String used to end a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $endQuote = '"';
 
@@ -268,7 +262,7 @@ class Sqlite extends Driver
                 $expression
                     ->setName('ROUND')
                     ->setConjunction('-')
-                    ->iterateParts(function ($p) {
+                    ->iterateParts(function ($p): FunctionExpression {
                         return new FunctionExpression('JULIANDAY', [$p['value']], [$p['type']]);
                     });
                 break;

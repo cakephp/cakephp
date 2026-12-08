@@ -33,57 +33,40 @@ class ConsoleIo implements ConsoleIoInterface
 {
     /**
      * The output stream
-     *
-     * @var \Cake\Console\ConsoleOutput
      */
     protected ConsoleOutput $out;
 
     /**
      * The error stream
-     *
-     * @var \Cake\Console\ConsoleOutput
      */
     protected ConsoleOutput $err;
 
     /**
      * The input stream
-     *
-     * @var \Cake\Console\ConsoleInput
      */
     protected ConsoleInput $in;
 
     /**
      * The helper registry.
-     *
-     * @var \Cake\Console\HelperRegistry
      */
     protected HelperRegistry $helpers;
 
     /**
      * The current output level.
-     *
-     * @var int
      */
     protected int $level = self::NORMAL;
 
     /**
      * The number of bytes last written to the output stream
      * used when overwriting the previous message.
-     *
-     * @var int
      */
     protected int $lastWritten = 0;
 
     /**
      * Whether files should be overwritten
-     *
-     * @var bool
      */
     protected bool $forceOverwrite = false;
 
-    /**
-     * @var bool
-     */
     protected bool $interactive = true;
 
     /**

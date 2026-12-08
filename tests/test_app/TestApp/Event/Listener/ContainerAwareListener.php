@@ -13,8 +13,6 @@ class ContainerAwareListener
 {
     /**
      * Whether the listener has handled an event.
-     *
-     * @var bool
      */
     public bool $wasCalled = false;
 

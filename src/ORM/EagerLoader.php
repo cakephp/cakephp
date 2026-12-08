@@ -97,8 +97,6 @@ class EagerLoader
     /**
      * Controls whether fields from associated tables will be eagerly loaded.
      * When set to false, no fields will be loaded from associations.
-     *
-     * @var bool
      */
     protected bool $autoFields = true;
 

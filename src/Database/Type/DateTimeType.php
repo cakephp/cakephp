@@ -37,8 +37,6 @@ class DateTimeType extends BaseType implements BatchCastingInterface
 {
     /**
      * The DateTime format used when converting to string.
-     *
-     * @var string
      */
     protected string $format = 'Y-m-d H:i:s';
 
@@ -61,8 +59,6 @@ class DateTimeType extends BaseType implements BatchCastingInterface
 
     /**
      * Whether `marshal()` should use locale-aware parser with `_localeMarshalFormat`.
-     *
-     * @var bool
      */
     protected bool $useLocaleMarshal = false;
 
@@ -70,8 +66,6 @@ class DateTimeType extends BaseType implements BatchCastingInterface
      * The locale-aware format `marshal()` uses when `_useLocaleParser` is true.
      *
      * See `Cake\I18n\Time::parseDateTime()` for accepted formats.
-     *
-     * @var array|string|int|null
      */
     protected array|string|int|null $localeMarshalFormat = null;
 
@@ -84,29 +78,21 @@ class DateTimeType extends BaseType implements BatchCastingInterface
 
     /**
      * Database time zone.
-     *
-     * @var \DateTimeZone|null
      */
     protected ?DateTimeZone $dbTimezone = null;
 
     /**
      * User time zone.
-     *
-     * @var \DateTimeZone|null
      */
     protected ?DateTimeZone $userTimezone = null;
 
     /**
      * Default time zone.
-     *
-     * @var \DateTimeZone
      */
     protected DateTimeZone $defaultTimezone;
 
     /**
      * Whether database time zone is kept when converting
-     *
-     * @var bool
      */
     protected bool $keepDatabaseTimezone = false;
 

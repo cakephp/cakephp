@@ -44,29 +44,21 @@ class Session
 {
     /**
      * The Session handler instance used as an engine for persisting the session data.
-     *
-     * @var \SessionHandlerInterface|null
      */
     protected ?SessionHandlerInterface $engine = null;
 
     /**
      * Indicates whether the sessions has already started
-     *
-     * @var bool
      */
     protected bool $started = false;
 
     /**
      * The time in seconds the session will be valid for
-     *
-     * @var int
      */
     protected int $lifetime = 0;
 
     /**
      * Whether this session is running under a CLI environment
-     *
-     * @var bool
      */
     protected bool $isCLI = false;
 
@@ -460,7 +452,6 @@ class Session
      *
      * @param string $name The name of the session variable (or a path as sent to Hash.extract)
      * @throws \Cake\Core\Exception\CakeException
-     * @return mixed|null
      */
     public function readOrFail(string $name): mixed
     {
@@ -686,8 +677,6 @@ class Session
 
     /**
      * Configure session lifetime
-     *
-     * @param int $lifetime
      */
     protected function configureSessionLifetime(int $lifetime): void
     {

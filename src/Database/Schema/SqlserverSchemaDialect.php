@@ -23,9 +23,6 @@ namespace Cake\Database\Schema;
  */
 class SqlserverSchemaDialect extends SchemaDialect
 {
-    /**
-     * @var string
-     */
     public const string DEFAULT_SCHEMA_NAME = 'dbo';
 
     /**

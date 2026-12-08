@@ -3177,7 +3177,7 @@ class TableTest extends TestCase
 
             public function buildRules(RulesChecker $rules): RulesChecker
             {
-                return $rules->add(function () {
+                return $rules->add(function (): string {
                     return 'Xyz';
                 });
             }
@@ -3254,7 +3254,7 @@ class TableTest extends TestCase
 
         $articles = $table->getAssociation('Articles')->getTarget();
         $articles->getEventManager()->on('Model.buildRules', function ($event, $rules): void {
-            $rules->addDelete(function ($entity) {
+            $rules->addDelete(function ($entity): bool {
                 if ($entity->author_id === 3) {
                     return false;
                 }
@@ -3385,7 +3385,7 @@ class TableTest extends TestCase
         $sections = $this->getTableLocator()->get('Sections');
         $sectionsMembers = $this->getTableLocator()->get('SectionsMembers');
         $sectionsMembers->getEventManager()->on('Model.buildRules', function ($event, $rules): void {
-            $rules->addDelete(function () {
+            $rules->addDelete(function (): bool {
                 return false;
             });
         });
@@ -3422,7 +3422,7 @@ class TableTest extends TestCase
             ->once();
 
         $mock->shouldReceive('dispatch')
-            ->withArgs(function (EventInterface $event) use ($entity, $options) {
+            ->withArgs(function (EventInterface $event) use ($entity, $options): bool {
                 $this->assertSame('Model.beforeDelete', $event->getName());
                 $this->assertEquals(['entity' => $entity, 'options' => $options], $event->getData());
 
@@ -3431,7 +3431,7 @@ class TableTest extends TestCase
             ->once();
 
         $mock->shouldReceive('dispatch')
-            ->withArgs(function (EventInterface $event) use ($entity, $options) {
+            ->withArgs(function (EventInterface $event) use ($entity, $options): bool {
                 $this->assertSame('Model.afterDelete', $event->getName());
                 $this->assertEquals(['entity' => $entity, 'options' => $options], $event->getData());
 
@@ -3440,7 +3440,7 @@ class TableTest extends TestCase
             ->once();
 
         $mock->shouldReceive('dispatch')
-            ->withArgs(function (EventInterface $event) use ($entity, $options) {
+            ->withArgs(function (EventInterface $event) use ($entity, $options): bool {
                 $this->assertSame('Model.afterDeleteCommit', $event->getName());
                 $this->assertEquals(['entity' => $entity, 'options' => $options], $event->getData());
 
@@ -4220,7 +4220,7 @@ class TableTest extends TestCase
             ],
         ];
         $entity = $articles->patchEntity($entity, $data, ['associated' => ['Tags._joinData']]);
-        $entity = $articles->save($entity);
+        $articles->save($entity);
 
         $expected = [
             [

@@ -89,101 +89,72 @@ trait IntegrationTestTrait
 
     /**
      * The data used to build the next request.
-     *
-     * @var array
      */
     protected array $request = [];
 
     /**
      * The response for the most recent request.
-     *
-     * @var \Psr\Http\Message\ResponseInterface|null
      */
     protected ?ResponseInterface $response = null;
 
     /**
      * The exception being thrown if the case.
-     *
-     * @var \Throwable|null
      */
     protected ?Throwable $exception = null;
 
     /**
      * Session data to use in the next request.
-     *
-     * @var array
      */
     protected array $session = [];
 
     /**
      * Cookie data to use in the next request.
-     *
-     * @var array
      */
     protected array $cookie = [];
 
     /**
      * The controller used in the last request.
-     *
-     * @var \Cake\Controller\Controller|null
      */
     protected ?Controller $controller = null;
 
     /**
      * The last rendered view
-     *
-     * @var string|null
      */
     protected ?string $viewName = null;
 
     /**
      * The last rendered layout
-     *
-     * @var string|null
      */
     protected ?string $layoutName = null;
 
     /**
      * The session instance from the last request
-     *
-     * @var \Cake\Http\Session|null
      */
     protected ?Session $requestSession = null;
 
     /**
      * Boolean flag for whether the request should have
      * a FormProtectionComponent token added.
-     *
-     * @var bool
      */
     protected bool $securityToken = false;
 
     /**
      * Boolean flag for whether the request should have
      * a CSRF token added.
-     *
-     * @var bool
      */
     protected bool $csrfToken = false;
 
     /**
      * Boolean flag for whether the request should re-store
      * flash messages
-     *
-     * @var bool
      */
     protected bool $retainFlashMessages = false;
 
     /**
      * Stored flash messages before render
-     *
-     * @var array
      */
     protected array $flashMessages = [];
 
-    /**
-     * @var string|null
-     */
     protected ?string $cookieEncryptionKey = null;
 
     /**
@@ -195,8 +166,6 @@ trait IntegrationTestTrait
 
     /**
      * The name that will be used when retrieving the csrf token.
-     *
-     * @var string
      */
     protected string $csrfKeyName = 'csrfToken';
 

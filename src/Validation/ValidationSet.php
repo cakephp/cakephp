@@ -42,15 +42,11 @@ class ValidationSet implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Denotes whether the field name key must be present in data array
-     *
-     * @var \Closure|string|bool
      */
     protected Closure|string|bool $validatePresent = false;
 
     /**
      * Denotes if a field is allowed to be empty
-     *
-     * @var \Closure|string|bool
      */
     protected Closure|string|bool $allowEmpty = false;
 

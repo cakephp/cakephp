@@ -28,8 +28,6 @@ class CommonTableExpression implements ExpressionInterface
 {
     /**
      * The CTE name.
-     *
-     * @var \Cake\Database\Expression\IdentifierExpression
      */
     protected IdentifierExpression $name;
 
@@ -42,22 +40,16 @@ class CommonTableExpression implements ExpressionInterface
 
     /**
      * The CTE query definition.
-     *
-     * @var \Cake\Database\ExpressionInterface|null
      */
     protected ?ExpressionInterface $query = null;
 
     /**
      * Whether the CTE is materialized or not materialized.
-     *
-     * @var string|null
      */
     protected ?string $materialized = null;
 
     /**
      * Whether the CTE is recursive.
-     *
-     * @var bool
      */
     protected bool $recursive = false;
 

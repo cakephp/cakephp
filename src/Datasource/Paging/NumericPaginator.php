@@ -122,8 +122,6 @@ class NumericPaginator implements PaginatorInterface
      * - `sortQuery` - The canonical comma separated sort string of a multi-key
      *   sort, e.g. `-created,title`. Used by `PaginatorHelper` to keep the sort
      *   in generated links. `null` unless the sort was a comma separated list.
-     *
-     * @var array
      */
     protected array $pagingParams = [
         'limit' => null,
@@ -298,7 +296,6 @@ class NumericPaginator implements PaginatorInterface
      * Build paginated result set.
      *
      * @param \Cake\Datasource\ResultSetInterface<int, mixed> $items
-     * @param array $pagingParams
      * @return \Cake\Datasource\Paging\PaginatedInterface<int, mixed>
      */
     protected function buildPaginated(ResultSetInterface $items, array $pagingParams): PaginatedInterface
