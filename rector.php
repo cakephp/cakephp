@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\Config\RectorConfig;
+use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
 
 $cacheDir = getenv('RECTOR_CACHE_DIR') ?: sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'rector';
 
@@ -28,6 +29,11 @@ return RectorConfig::configure()
         codingStyle: true,
         typeDeclarations: true,
     )
+
+    ->withConfiguredRule(ClassPropertyAssignToConstructorPromotionRector::class, [
+        // keep parameter names, they are public API for named arguments
+        ClassPropertyAssignToConstructorPromotionRector::RENAME_PROPERTY => false,
+    ])
 
     ->withSkip([
         __DIR__ . '/tests/test_app/templates',
@@ -74,7 +80,6 @@ return RectorConfig::configure()
         \Rector\Php73\Rector\FuncCall\StringifyStrNeedlesRector::class,
         \Rector\Php73\Rector\String_\SensitiveHereNowDocRector::class,
         \Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector::class,
-        \Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector::class,
         \Rector\Php81\Rector\Property\ReadOnlyPropertyRector::class,
         \Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector::class,
         \Rector\CodingStyle\Rector\ClassLike\NewlineBetweenClassLikeStmtsRector::class,
