@@ -23,7 +23,7 @@ class PropertyNode implements NodeInterface
 {
     private string $name;
 
-    private ?string $visibility = null;
+    private ?string $visibility;
 
     /**
      * @var \Cake\Error\Debug\NodeInterface
