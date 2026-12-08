@@ -372,36 +372,28 @@ class ValidatorTest extends TestCase
     }
 
     /**
-     * The deprecated named argument supplies the condition when no new argument is given.
+     * The mode argument supplies the condition when no when argument is given.
      */
-    public function testRequirePresenceAcceptsDeprecatedModeArgument(): void
+    public function testRequirePresenceAcceptsModeArgument(): void
     {
         $validator = new Validator();
-        $this->expectDeprecationMessageMatches('/mode.* argument .*deprecated/', function () use ($validator): void {
-            $validator->requirePresence('title', mode: Validator::WHEN_UPDATE);
-        });
+        $validator->requirePresence('title', mode: Validator::WHEN_UPDATE);
         $this->assertSame(Validator::WHEN_UPDATE, $validator->field('title')->isPresenceRequired());
 
-        $this->expectDeprecationMessageMatches('/mode.* argument .*deprecated/', function () use ($validator): void {
-            $validator->requirePresence('title', when: true, mode: false);
-        });
+        $validator->requirePresence('title', when: true, mode: false);
         $this->assertTrue($validator->field('title')->isPresenceRequired());
     }
 
     /**
      * Per-field mode values still work, with an explicit when value taking precedence.
      */
-    public function testRequirePresenceAcceptsDeprecatedPerFieldMode(): void
+    public function testRequirePresenceAcceptsPerFieldMode(): void
     {
         $validator = new Validator();
-        $this->expectDeprecationMessageMatches('/mode.* per-field option .*deprecated/', function () use ($validator): void {
-            $validator->requirePresence(['title' => ['mode' => false]]);
-        });
+        $validator->requirePresence(['title' => ['mode' => false]]);
         $this->assertFalse($validator->field('title')->isPresenceRequired());
 
-        $this->expectDeprecationMessageMatches('/mode.* per-field option .*deprecated/', function () use ($validator): void {
-            $validator->requirePresence(['title' => ['mode' => false, 'when' => Validator::WHEN_CREATE]]);
-        });
+        $validator->requirePresence(['title' => ['mode' => false, 'when' => Validator::WHEN_CREATE]]);
         $this->assertSame(Validator::WHEN_CREATE, $validator->field('title')->isPresenceRequired());
     }
 
