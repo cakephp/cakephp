@@ -25,8 +25,6 @@ final class NestedAttributeValidator extends Validator
 {
     /**
      * The validator built from the nested class's attributes.
-     *
-     * @var \Cake\Validation\Validator|null
      */
     private ?Validator $validator = null;
 
