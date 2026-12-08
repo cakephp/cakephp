@@ -19,11 +19,14 @@ namespace Cake\Validation;
 use ArrayAccess;
 use ArrayIterator;
 use BackedEnum;
+use Cake\Validation\Attribute\ValidationAttributeInterface;
 use Closure;
 use Countable;
 use InvalidArgumentException;
 use IteratorAggregate;
 use Psr\Http\Message\UploadedFileInterface;
+use ReflectionAttribute;
+use ReflectionClass;
 use Traversable;
 
 use function Cake\I18n\__d;
@@ -454,6 +457,54 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
     public function count(): int
     {
         return count($this->fields);
+    }
+
+    /**
+     * Add validation rules declared as attributes on a class's instance properties.
+     *
+     * The most-derived declaration supplies the attributes for a property name. Attributes
+     * are applied in declaration order on each property and use the existing rule names.
+     *
+     * @param class-string $class The class containing the attributes.
+     * @param list<string>|null $fields Property names to import, or null to import all.
+     * @throws \InvalidArgumentException If a selected instance property does not exist.
+     * @return $this
+     */
+    public function addFrom(string $class, ?array $fields = null): static
+    {
+        $properties = [];
+        $reflection = new ReflectionClass($class);
+        while ($reflection !== false) {
+            foreach ($reflection->getProperties() as $property) {
+                if (!$property->isStatic() && $property->getDeclaringClass()->name === $reflection->name) {
+                    $properties[$property->name] ??= $property;
+                }
+            }
+            $reflection = $reflection->getParentClass();
+        }
+
+        if ($fields !== null) {
+            foreach ($fields as $field) {
+                if (!isset($properties[$field])) {
+                    $message = sprintf('Instance property `%s::$%s` does not exist.', $class, $field);
+                    throw new InvalidArgumentException($message);
+                }
+            }
+
+            $properties = array_intersect_key($properties, array_flip($fields));
+        }
+
+        foreach ($properties as $field => $property) {
+            $attributes = $property->getAttributes(
+                ValidationAttributeInterface::class,
+                ReflectionAttribute::IS_INSTANCEOF,
+            );
+            foreach ($attributes as $attribute) {
+                $attribute->newInstance()->apply($this, $field);
+            }
+        }
+
+        return $this;
     }
 
     /**
