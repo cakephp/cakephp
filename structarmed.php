@@ -41,7 +41,7 @@ return Architecture::define()
         'Error' => ['Controller', 'Database', '+Log', '+Routing', 'View'],
         'Event' => ['Core'],
         'Form' => ['+Event', 'Utility', 'Validation'],
-        'Http' => ['+Cache', 'Console', 'Controller', 'Datasource', 'Error', 'I18n', 'ORM', 'Routing'],
+        'Http' => ['+Cache', 'Console', 'Controller', 'Datasource', 'Error', 'I18n', 'ORM', 'Routing', 'Validation'],
         'I18n' => ['Cache', 'Core', 'Utility'],
         'Lock' => ['+Event', 'Log', 'Utility'],
         'Log' => ['Console', '+Event', 'Utility'],

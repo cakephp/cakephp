@@ -30,6 +30,7 @@
         "cakephp/core": "5.5.*@dev",
         "cakephp/event": "5.5.*@dev",
         "cakephp/utility": "5.5.*@dev",
+        "cakephp/validation": "5.5.*@dev",
         "composer/ca-bundle": "^1.6",
         "psr/http-client": "^1.0.2",
         "psr/http-factory": "^1.1",

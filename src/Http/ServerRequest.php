@@ -21,7 +21,9 @@ use Cake\Core\Configure;
 use Cake\Core\Exception\CakeException;
 use Cake\Http\Cookie\CookieCollection;
 use Cake\Http\Exception\MethodNotAllowedException;
+use Cake\Http\Exception\ValidationException;
 use Cake\Utility\Hash;
+use Cake\Validation\Validator;
 use Closure;
 use InvalidArgumentException;
 use Laminas\Diactoros\Stream;
@@ -1253,6 +1255,88 @@ class ServerRequest implements ServerRequestInterface
         }
 
         return Hash::get($this->data, $name, $default);
+    }
+
+    /**
+     * Validate request data without needing an entity or form.
+     *
+     * Validates the request data (see `getData()`) or the provided `$data`
+     * array against the given validator. On success, only the fields that are
+     * defined on the validator are returned. On failure a `ValidationException`
+     * containing the validation errors is thrown, which results in a
+     * `422 Unprocessable Content` response that includes the errors when serialized.
+     *
+     * ### Usage
+     *
+     * ```
+     * // Using a closure
+     * $data = $this->request->validate(function (Validator $validator) {
+     *     return $validator
+     *         ->requirePresence('email')
+     *         ->email('email')
+     *         ->integer('age');
+     * });
+     *
+     * // Using a validator instance
+     * $data = $this->request->validate($validator);
+     *
+     * // Validating custom data, e.g. query params
+     * $data = $this->request->validate($validator, $this->request->getQueryParams());
+     * ```
+     *
+     * This method is intended for API style endpoints. For HTML forms prefer
+     * patching entities or using `Cake\Form\Form`. If you still want to use it
+     * for HTML forms, you can catch the exception and build a form context from it:
+     *
+     * ```
+     * try {
+     *     $data = $this->request->validate($validator);
+     * } catch (ValidationException $e) {
+     *     $form = (new Form())
+     *         ->setValidator(Form::DEFAULT_VALIDATOR, $e->getValidator())
+     *         ->setErrors($e->getErrors());
+     *     $this->set('form', $form);
+     * }
+     *
+     * // In the template
+     * echo $this->Form->create($form);
+     * ```
+     *
+     * @param \Cake\Validation\Validator|\Closure(\Cake\Validation\Validator): (\Cake\Validation\Validator|null) $validator
+     *   A validator instance or a closure that receives a new validator to configure.
+     *   The closure may return a validator, otherwise the passed in instance is used.
+     * @param array<string, mixed>|null $data The data to validate. Defaults to the request data.
+     * @param bool $newRecord Whether the data should be treated as a new record. This affects
+     *   rules using `'create'` / `'update'` modes, e.g. `requirePresence('field', 'create')`.
+     * @return array<string, mixed> The validated data, restricted to fields defined on the validator.
+     * @throws \Cake\Http\Exception\ValidationException When validation fails.
+     * @since 5.5.0
+     */
+    public function validate(Validator|Closure $validator, ?array $data = null, bool $newRecord = true): array
+    {
+        if ($validator instanceof Closure) {
+            $instance = new Validator();
+            $result = $validator($instance);
+            $validator = $result instanceof Validator ? $result : $instance;
+        }
+
+        if ($data === null) {
+            $data = is_array($this->data) ? $this->data : [];
+        }
+
+        $errors = $validator->validate($data, $newRecord);
+        if ($errors) {
+            throw new ValidationException($errors, $validator);
+        }
+
+        $validated = [];
+        foreach ($validator as $field => $rules) {
+            if (array_key_exists($field, $data)) {
+                $validated[$field] = $data[$field];
+            }
+        }
+
+        return $validated;
     }
 
     /**

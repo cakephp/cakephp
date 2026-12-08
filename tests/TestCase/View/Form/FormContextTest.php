@@ -17,6 +17,8 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\View\Form;
 
 use Cake\Form\Form;
+use Cake\Http\Exception\ValidationException;
+use Cake\Http\ServerRequest;
 use Cake\TestSuite\TestCase;
 use Cake\Validation\Validator;
 use Cake\View\Form\FormContext;
@@ -296,5 +298,32 @@ class FormContextTest extends TestCase
         $this->assertFalse($context->hasError('nope'));
         $this->assertFalse($context->hasError('nope.nope'));
         $this->assertTrue($context->hasError('pass.password'));
+    }
+
+    /**
+     * Test building a form context from a request validation exception.
+     */
+    public function testFromRequestValidationException(): void
+    {
+        $request = new ServerRequest(['post' => ['email' => 'nope']]);
+        $validator = (new Validator())
+            ->requirePresence('email')
+            ->email('email', false, 'Invalid email')
+            ->notEmptyString('name');
+
+        try {
+            $request->validate($validator);
+            $this->fail('No exception thrown');
+        } catch (ValidationException $e) {
+            $form = (new Form())
+                ->setValidator(Form::DEFAULT_VALIDATOR, $e->getValidator())
+                ->setErrors($e->getErrors());
+        }
+
+        $context = new FormContext(['entity' => $form]);
+        $this->assertTrue($context->hasError('email'));
+        $this->assertSame(['email' => 'Invalid email'], $context->error('email'));
+        $this->assertTrue($context->isRequired('name'));
+        $this->assertFalse($context->hasError('name'));
     }
 }

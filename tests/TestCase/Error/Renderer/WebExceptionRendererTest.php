@@ -37,6 +37,7 @@ use Cake\Http\Exception\InternalErrorException;
 use Cake\Http\Exception\MethodNotAllowedException;
 use Cake\Http\Exception\MissingControllerException;
 use Cake\Http\Exception\NotFoundException;
+use Cake\Http\Exception\ValidationException;
 use Cake\Http\Response;
 use Cake\Http\ServerRequest;
 use Cake\Log\Log;
@@ -421,6 +422,33 @@ class WebExceptionRendererTest extends TestCase
         ];
         $this->assertEquals($expected, json_decode($result, true));
         $this->assertSame(404, $response->getStatusCode());
+    }
+
+    /**
+     * Test that validation errors are serialized, also when debug is off.
+     */
+    public function testValidationExceptionAsJson(): void
+    {
+        Configure::write('debug', false);
+        Router::reload();
+
+        $request = new ServerRequest(['url' => 'users/add']);
+        $request = $request->withHeader('Accept', 'application/json');
+        Router::setRequest($request);
+
+        $errors = ['email' => ['email' => 'The provided value must be an e-mail address']];
+        $exception = new ValidationException($errors);
+        $ExceptionRenderer = new WebExceptionRenderer($exception);
+
+        $response = $ExceptionRenderer->render();
+        $expected = [
+            'message' => 'Validation failed',
+            'url' => '/users/add',
+            'code' => 422,
+            'errors' => $errors,
+        ];
+        $this->assertSame(422, $response->getStatusCode());
+        $this->assertEquals($expected, json_decode((string)$response->getBody(), true));
     }
 
     /**

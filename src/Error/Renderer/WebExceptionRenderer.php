@@ -27,6 +27,7 @@ use Cake\Core\Exception\MissingPluginException;
 use Cake\Error\Debugger;
 use Cake\Error\ExceptionRendererInterface;
 use Cake\Http\Exception\HttpException;
+use Cake\Http\Exception\ValidationException;
 use Cake\Http\Response;
 use Cake\Http\ResponseEmitter;
 use Cake\Http\ServerRequest;
@@ -242,6 +243,11 @@ class WebExceptionRenderer implements ExceptionRendererInterface
             'code' => $code,
         ];
         $serialize = ['message', 'url', 'code'];
+
+        if ($exception instanceof ValidationException) {
+            $viewVars['errors'] = $exception->getErrors();
+            $serialize[] = 'errors';
+        }
 
         $isDebug = Configure::read('debug');
         if ($isDebug) {

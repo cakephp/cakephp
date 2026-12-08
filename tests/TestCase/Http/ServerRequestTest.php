@@ -21,10 +21,12 @@ use Cake\Core\Configure;
 use Cake\Http\Cookie\Cookie;
 use Cake\Http\Cookie\CookieCollection;
 use Cake\Http\Exception\MethodNotAllowedException;
+use Cake\Http\Exception\ValidationException;
 use Cake\Http\FlashMessage;
 use Cake\Http\ServerRequest;
 use Cake\Http\Session;
 use Cake\TestSuite\TestCase;
+use Cake\Validation\Validator;
 use InvalidArgumentException;
 use Laminas\Diactoros\UploadedFile;
 use Laminas\Diactoros\Uri;
@@ -2070,5 +2072,108 @@ class ServerRequestTest extends TestCase
             ['webroot'],
             ['session'],
         ];
+    }
+
+    /**
+     * Test validate() with a validator instance returns only validated fields.
+     */
+    public function testValidateWithValidatorInstance(): void
+    {
+        $request = new ServerRequest(['post' => [
+            'email' => 'foo@example.com',
+            'age' => '21',
+            'is_admin' => '1',
+        ]]);
+        $validator = (new Validator())
+            ->requirePresence('email')
+            ->email('email')
+            ->integer('age')
+            ->allowEmptyString('nickname');
+
+        $result = $request->validate($validator);
+        $this->assertSame(['email' => 'foo@example.com', 'age' => '21'], $result);
+    }
+
+    /**
+     * Test validate() with a closure configuring the validator.
+     */
+    public function testValidateWithClosure(): void
+    {
+        $request = new ServerRequest(['post' => ['email' => 'foo@example.com']]);
+
+        $result = $request->validate(function (Validator $validator) {
+            return $validator->requirePresence('email')->email('email');
+        });
+        $this->assertSame(['email' => 'foo@example.com'], $result);
+
+        $result = $request->validate(function (Validator $validator): void {
+            $validator->requirePresence('email')->email('email');
+        });
+        $this->assertSame(['email' => 'foo@example.com'], $result);
+    }
+
+    /**
+     * Test validate() with explicit data instead of the request data.
+     */
+    public function testValidateWithCustomData(): void
+    {
+        $request = new ServerRequest([
+            'query' => ['page' => '2'],
+            'post' => ['page' => 'nope'],
+        ]);
+        $validator = (new Validator())->naturalNumber('page');
+
+        $result = $request->validate($validator, $request->getQueryParams());
+        $this->assertSame(['page' => '2'], $result);
+    }
+
+    /**
+     * Test validate() throws a ValidationException containing the errors.
+     */
+    public function testValidateFailureThrowsException(): void
+    {
+        $request = new ServerRequest(['post' => ['email' => 'not an email']]);
+        $validator = (new Validator())
+            ->requirePresence('email')
+            ->email('email')
+            ->requirePresence('name');
+
+        try {
+            $request->validate($validator);
+            $this->fail('No exception thrown');
+        } catch (ValidationException $e) {
+            $this->assertSame(422, $e->getCode());
+            $this->assertSame('Validation failed', $e->getMessage());
+            $this->assertSame($validator, $e->getValidator());
+            $errors = $e->getErrors();
+            $this->assertArrayHasKey('email', $errors['email']);
+            $this->assertArrayHasKey('_required', $errors['name']);
+        }
+    }
+
+    /**
+     * Test validate() honors the newRecord flag.
+     */
+    public function testValidateNewRecord(): void
+    {
+        $request = new ServerRequest(['post' => []]);
+        $validator = (new Validator())->requirePresence('id', 'update');
+
+        $this->assertSame([], $request->validate($validator));
+
+        $this->expectException(ValidationException::class);
+        $request->validate($validator, null, false);
+    }
+
+    /**
+     * Test validate() with non-array request data validates an empty array.
+     */
+    public function testValidateNonArrayData(): void
+    {
+        $request = (new ServerRequest())->withParsedBody(null);
+        $validator = (new Validator())->requirePresence('email');
+
+        $this->expectException(ValidationException::class);
+        $request->validate($validator);
     }
 }
