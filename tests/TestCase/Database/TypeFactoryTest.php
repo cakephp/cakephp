@@ -65,14 +65,12 @@ class TypeFactoryTest extends TestCase
     {
         $type = TypeFactory::build($name);
         $this->assertInstanceOf(TypeInterface::class, $type);
-        $this->assertEquals($name, $type->getName());
-        $this->assertEquals($name, $type->getBaseType());
+        $this->assertSame($name, $type->getName());
+        $this->assertSame($name, $type->getBaseType());
     }
 
     /**
      * provides a basics type list to be used as data provided for a test
-     *
-     * @return array
      */
     public static function basicTypesProvider(): array
     {
@@ -167,7 +165,7 @@ class TypeFactoryTest extends TestCase
     public function testSetAndGetMap(): void
     {
         $types = TypeFactory::buildAll();
-        $this->assertFalse(isset($types['foo']));
+        $this->assertArrayNotHasKey('foo', $types);
 
         TypeFactory::set('foo', new FooType());
         $this->assertNull(TypeFactory::getMapped('foo'));
@@ -182,11 +180,11 @@ class TypeFactoryTest extends TestCase
     public function testSetAndBuild(): void
     {
         $types = TypeFactory::buildAll();
-        $this->assertFalse(isset($types['foo']));
+        $this->assertArrayNotHasKey('foo', $types);
 
         TypeFactory::set('foo', new FooType());
         $types = TypeFactory::buildAll();
-        $this->assertTrue(isset($types['foo']));
+        $this->assertArrayHasKey('foo', $types);
     }
 
     /**

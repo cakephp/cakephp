@@ -514,13 +514,13 @@ class RouteBuilderTest extends TestCase
     {
         $routes = new RouteBuilder($this->collection, '/b', ['key' => 'value']);
         $routes->plugin('Contacts', ['_namePrefix' => 'contacts.'], function (RouteBuilder $r): void {
-            $this->assertEquals('contacts.', $r->namePrefix());
+            $this->assertSame('contacts.', $r->namePrefix());
         });
 
         $routes = new RouteBuilder($this->collection, '/b', ['key' => 'value']);
         $routes->namePrefix('default.');
         $routes->plugin('Blog', ['_namePrefix' => 'blog.'], function (RouteBuilder $r): void {
-            $this->assertEquals('default.blog.', $r->namePrefix(), 'Should combine nameprefix');
+            $this->assertSame('default.blog.', $r->namePrefix(), 'Should combine nameprefix');
         });
     }
 
@@ -981,7 +981,7 @@ class RouteBuilderTest extends TestCase
      */
     public function testScopeMiddlewarePathMatch(): void
     {
-        $gate = function () {
+        $gate = function (): Response {
             return new Response(['body' => 'no', 'status' => 403]);
         };
 
@@ -1007,6 +1007,59 @@ class RouteBuilderTest extends TestCase
         $this->assertEquals('/{controller}', $result['_route']->template);
         $this->assertEquals('Admin%2fsecret', $result['controller']);
         $this->assertEquals('index', $result['action']);
+    }
+
+    /**
+     * Test covering the behavior of static prefixes that define
+     * a controller scope, that also use fallback routes.
+     *
+     * When middleware are scoped to prefixes, the fallback routes can expose
+     * the same controllers without middleware.
+     *
+     * Using fallback routes is not-recommended for production applications.
+     */
+    public function testScopeMiddlewarePathMatchWithFallbackRoutes(): void
+    {
+        $gate = function (): Response {
+            return new Response(['body' => 'no', 'status' => 403]);
+        };
+
+        $routes = new RouteBuilder($this->collection, '/');
+        $routes->setRouteClass(DashedRoute::class);
+        $routes->registerMiddleware('gate', $gate);
+        $routes->scope('/admin', function (RouteBuilder $routes): void {
+            $routes->applyMiddleware('gate');
+            $routes->connect('/{action}', ['controller' => 'Admin']);
+        });
+        $routes->fallbacks();
+
+        // standard match request
+        $result = $this->collection->parseRequest(new ServerRequest([
+            'url' => '/admin/secret',
+        ]));
+        $this->assertEquals(['gate'], $result['_route']->getMiddleware());
+        $this->assertEquals('/admin/{action}', $result['_route']->template);
+        $this->assertEquals('Admin', $result['controller']);
+        $this->assertEquals('secret', $result['action']);
+
+        // Camelcase prefix (hits fallback routes)
+        // This is an application configuration issue, not a framework security issue.
+        $result = $this->collection->parseRequest(new ServerRequest([
+            'url' => '/Admin/secret',
+        ]));
+        $this->assertEquals([], $result['_route']->getMiddleware());
+        $this->assertEquals('/{controller}/{action}/*', $result['_route']->template);
+        $this->assertEquals('Admin', $result['controller']);
+        $this->assertEquals('secret', $result['action']);
+
+        // Hyphen suffix, hits fallback route with invalid controller name.
+        $result = $this->collection->parseRequest(new ServerRequest([
+            'url' => '/admin-/secret',
+        ]));
+        $this->assertEquals([], $result['_route']->getMiddleware());
+        $this->assertEquals('/{controller}/{action}/*', $result['_route']->template);
+        $this->assertEquals('Admin-', $result['controller']);
+        $this->assertEquals('secret', $result['action']);
     }
 
     /**
@@ -1130,9 +1183,6 @@ class RouteBuilderTest extends TestCase
         $this->assertSame(['test', 'test2'], $route->getMiddleware());
     }
 
-    /**
-     * @return array
-     */
     public static function httpMethodProvider(): array
     {
         return [

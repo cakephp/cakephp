@@ -60,15 +60,11 @@ class IniConfig implements ConfigEngineInterface
 
     /**
      * File extension.
-     *
-     * @var string
      */
     protected string $_extension = '.ini';
 
     /**
      * The section to read, if null all sections will be read.
-     *
-     * @var string|null
      */
     protected ?string $_section = null;
 

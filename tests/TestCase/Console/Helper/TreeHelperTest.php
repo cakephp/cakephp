@@ -30,19 +30,10 @@ use TestApp\Model\Enum\Priority;
  */
 class TreeHelperTest extends TestCase
 {
-    /**
-     * @var \Cake\Console\Helper\TreeHelper
-     */
     protected TreeHelper $helper;
 
-    /**
-     * @var \Cake\Console\TestSuite\StubConsoleOutput
-     */
     protected StubConsoleOutput $stub;
 
-    /**
-     * @var \Cake\Console\ConsoleIo
-     */
     protected ConsoleIo $io;
 
     /**
@@ -106,7 +97,7 @@ class TreeHelperTest extends TestCase
 
     public function testClosureValue(): void
     {
-        $this->helper->output([fn() => 'from closure']);
+        $this->helper->output([fn(): string => 'from closure']);
         $this->assertEquals([
             '└── from closure',
         ], $this->stub->messages());

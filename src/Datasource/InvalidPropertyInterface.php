@@ -24,8 +24,6 @@ interface InvalidPropertyInterface
 {
     /**
      * Get a list of invalid fields and their data for errors upon validation/patching
-     *
-     * @return array
      */
     public function getInvalid(): array;
 
@@ -46,7 +44,6 @@ interface InvalidPropertyInterface
      * Get a single value of an invalid field. Returns null if not set.
      *
      * @param string $field The name of the field.
-     * @return mixed|null
      */
     public function getInvalidField(string $field): mixed;
 

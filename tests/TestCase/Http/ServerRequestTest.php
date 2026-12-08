@@ -44,7 +44,7 @@ class ServerRequestTest extends TestCase
     public function testCustomArgsDetector(): void
     {
         $request = new ServerRequest();
-        $request->addDetector('controller', function ($request, $name) {
+        $request->addDetector('controller', function ($request, $name): bool {
             return $request->getParam('controller') === $name;
         });
 
@@ -835,12 +835,12 @@ class ServerRequestTest extends TestCase
     {
         $request = new ServerRequest();
 
-        ServerRequest::addDetector('closure', function ($request) {
+        ServerRequest::addDetector('closure', function ($request): bool {
             return true;
         });
         $this->assertTrue($request->is('closure'));
 
-        ServerRequest::addDetector('get', function ($request) {
+        ServerRequest::addDetector('get', function ($request): bool {
             return $request->getEnv('REQUEST_METHOD') === 'GET';
         });
         $request = $request->withEnv('REQUEST_METHOD', 'GET');
@@ -887,7 +887,7 @@ class ServerRequestTest extends TestCase
         $request->clearDetectorCache();
         $this->assertFalse($request->isIndex());
 
-        ServerRequest::addDetector('withParams', function ($request, array $params) {
+        ServerRequest::addDetector('withParams', function ($request, array $params): bool {
             foreach ($params as $name => $value) {
                 if ($request->getParam($name) != $value) {
                     return false;
@@ -1378,8 +1378,6 @@ class ServerRequestTest extends TestCase
 
     /**
      * Data provider for testing reading values with ServerRequest::getParam()
-     *
-     * @return array
      */
     public static function paramReadingDataProvider(): array
     {
@@ -2062,8 +2060,6 @@ class ServerRequestTest extends TestCase
 
     /**
      * Data provider for emulated property tests.
-     *
-     * @return array
      */
     public static function emulatedPropertyProvider(): array
     {

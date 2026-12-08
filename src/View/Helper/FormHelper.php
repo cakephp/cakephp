@@ -216,8 +216,6 @@ class FormHelper extends Helper
 
     /**
      * Defines the type of form being created. Set by FormHelper::create().
-     *
-     * @var string|null
      */
     protected ?string $requestType = null;
 
@@ -245,8 +243,6 @@ class FormHelper extends Helper
     /**
      * The action attribute value of the last created form.
      * Used to make form/request specific hashes for form tampering protection.
-     *
-     * @var string
      */
     protected string $_lastAction = '';
 
@@ -349,7 +345,6 @@ class FormHelper extends Helper
      *
      * @param \Cake\View\Form\ContextFactory|null $instance The context factory instance to set.
      * @param array $contexts An array of context providers.
-     * @return \Cake\View\Form\ContextFactory
      */
     public function contextFactory(?ContextFactory $instance = null, array $contexts = []): ContextFactory
     {
@@ -543,7 +538,6 @@ class FormHelper extends Helper
      * Correctly store the last created form action URL.
      *
      * @param array|string|null $url The URL of the last form.
-     * @return void
      */
     protected function _lastAction(array|string|null $url = null): void
     {
@@ -558,8 +552,6 @@ class FormHelper extends Helper
     /**
      * Return a CSRF input if the request data is present.
      * Used to secure forms in conjunction with CsrfMiddleware.
-     *
-     * @return string
      */
     protected function _csrfField(): string
     {
@@ -675,7 +667,6 @@ class FormHelper extends Helper
      * emits `class="…"` instead.
      *
      * @param string $content Content to wrap.
-     * @return string
      */
     protected function wrapInHiddenBlock(string $content): string
     {
@@ -693,8 +684,6 @@ class FormHelper extends Helper
     /**
      * Get Session id for FormProtector
      * Must be the same as in FormProtectionComponent
-     *
-     * @return string
      */
     protected function _getFormProtectorSessionId(): string
     {
@@ -721,7 +710,6 @@ class FormHelper extends Helper
      * Create FormProtector instance.
      *
      * @param array<string, mixed> $formTokenData Token data.
-     * @return \Cake\Form\FormProtector
      */
     protected function createFormProtector(array $formTokenData): FormProtector
     {
@@ -735,8 +723,6 @@ class FormHelper extends Helper
 
     /**
      * Get form protector instance.
-     *
-     * @return \Cake\Form\FormProtector|null
      */
     public function getFormProtector(): ?FormProtector
     {
@@ -1313,7 +1299,6 @@ class FormHelper extends Helper
      *
      * @param string $fieldName the name of the field to guess a type for
      * @param array<string, mixed> $options the options passed to the input method
-     * @return string
      */
     protected function _inputType(string $fieldName, array $options): string
     {
@@ -2343,7 +2328,6 @@ class FormHelper extends Helper
      *
      * @param string $fieldName The field name.
      * @param array<string, mixed> $options Array of options or HTML attributes.
-     * @return string
      */
     public function month(string $fieldName, array $options = []): string
     {
@@ -2367,7 +2351,6 @@ class FormHelper extends Helper
      *
      * @param string $fieldName The field name.
      * @param array<string, mixed> $options Array of options or HTML attributes.
-     * @return string
      */
     public function dateTime(string $fieldName, array $options = []): string
     {
@@ -2390,7 +2373,6 @@ class FormHelper extends Helper
      *
      * @param string $fieldName The field name.
      * @param array<string, mixed> $options Array of options or HTML attributes.
-     * @return string
      */
     public function time(string $fieldName, array $options = []): string
     {
@@ -2412,7 +2394,6 @@ class FormHelper extends Helper
      *
      * @param string $fieldName The field name.
      * @param array<string, mixed> $options Array of options or HTML attributes.
-     * @return string
      */
     public function date(string $fieldName, array $options = []): string
     {
@@ -2579,7 +2560,6 @@ class FormHelper extends Helper
      *   can be used to overwrite existing providers.
      * @param callable $check A callable that returns an object
      *   when the form context is the correct type.
-     * @return void
      */
     public function addContextProvider(string $type, callable $check): void
     {
@@ -2632,7 +2612,6 @@ class FormHelper extends Helper
      * @param string $name The name of the widget. e.g. 'text'.
      * @param \Cake\View\Widget\WidgetInterface|array|string $spec Either a string class
      *   name or an object implementing the WidgetInterface.
-     * @return void
      */
     public function addWidget(string $name, WidgetInterface|array|string $spec): void
     {
@@ -2649,7 +2628,6 @@ class FormHelper extends Helper
      *
      * @param string $name The name of the widget. e.g. 'text'.
      * @param array $data The data to render.
-     * @return string
      */
     public function widget(string $name, array $data = []): string
     {
@@ -2678,8 +2656,6 @@ class FormHelper extends Helper
      * Restores the default values built into FormHelper.
      *
      * This method will not reset any templates set in custom widgets.
-     *
-     * @return void
      */
     public function resetTemplates(): void
     {
@@ -2712,7 +2688,6 @@ class FormHelper extends Helper
      * Validate value sources.
      *
      * @param array<string> $sources A list of strings identifying a source.
-     * @return void
      * @throws \InvalidArgumentException If sources list contains invalid value.
      */
     protected function validateValueSources(array $sources): void

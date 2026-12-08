@@ -77,7 +77,6 @@ class ExistsIn
      * @param array<string, mixed> $options Options passed to the check,
      * where the `repository` key is required.
      * @throws \Cake\Database\Exception\DatabaseException When the rule refers to an undefined association.
-     * @return bool
      */
     public function __invoke(EntityInterface $entity, array $options): bool
     {
@@ -139,7 +138,7 @@ class ExistsIn
         }
 
         $primary = array_map(
-            fn(string $key) => $target->aliasField($key) . ' IS',
+            fn(string $key): string => $target->aliasField($key) . ' IS',
             $bindingKey,
         );
         $conditions = array_combine(
@@ -155,7 +154,6 @@ class ExistsIn
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to check.
      * @param \Cake\ORM\Table $source The table to use schema from.
-     * @return bool
      */
     protected function _fieldsAreNull(EntityInterface $entity, Table $source): bool
     {

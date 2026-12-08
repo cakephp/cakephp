@@ -31,6 +31,7 @@ use SimpleXMLElement;
 use TestApp\Model\Enum\ArticleStatus;
 use TestApp\Model\Enum\NonBacked;
 use TestApp\Model\Enum\Priority;
+use Throwable;
 use TypeError;
 
 /**
@@ -55,7 +56,7 @@ class XmlTest extends TestCase
             $this->fail('This line should not be executed because of exception above.');
         } catch (XmlException $exception) {
             $cause = $exception->getPrevious();
-            $this->assertNotNull($cause);
+            $this->assertInstanceOf(Throwable::class, $cause);
             $this->assertInstanceOf(Exception::class, $cause);
         }
     }
@@ -82,7 +83,7 @@ class XmlTest extends TestCase
         $xml = CORE_TESTS . 'Fixture/sample.xml';
         $obj = Xml::build($xml, ['readFile' => true]);
         $this->assertSame('tags', $obj->getName());
-        $this->assertSame(2, count($obj));
+        $this->assertCount(2, $obj);
 
         $this->assertEquals(
             Xml::build($xml, ['readFile' => true]),
@@ -170,8 +171,6 @@ class XmlTest extends TestCase
 
     /**
      * data provider function for testBuildInvalidData
-     *
-     * @return array
      */
     public static function invalidDataProvider(): array
     {
@@ -297,7 +296,7 @@ close to 5 million globally.
         $obj = Xml::fromArray($xml, ['format' => 'attributes']);
         $this->assertInstanceOf(SimpleXMLElement::class, $obj);
         $this->assertSame('tags', $obj->getName());
-        $this->assertSame(2, count($obj));
+        $this->assertCount(2, $obj);
         $xmlText = <<<XML
 <?xml version="1.0" encoding="UTF-8"?>
 <tags>
@@ -310,7 +309,7 @@ XML;
         $obj = Xml::fromArray($xml);
         $this->assertInstanceOf(SimpleXMLElement::class, $obj);
         $this->assertSame('tags', $obj->getName());
-        $this->assertSame(2, count($obj));
+        $this->assertCount(2, $obj);
         $xmlText = <<<XML
 <?xml version="1.0" encoding="UTF-8"?>
 <tags>
@@ -345,13 +344,13 @@ XML;
             ],
         ];
         $obj = Xml::fromArray($xml, ['format' => 'tags']);
-        $this->assertSame(6, count($obj));
-        $this->assertSame((string)$obj->bool, '1');
-        $this->assertSame((string)$obj->int, '1');
-        $this->assertSame((string)$obj->float, '10.2');
-        $this->assertSame((string)$obj->string, 'ok');
-        $this->assertSame((string)$obj->null, '');
-        $this->assertSame((string)$obj->array, '');
+        $this->assertCount(6, $obj);
+        $this->assertSame('1', (string)$obj->bool);
+        $this->assertSame('1', (string)$obj->int);
+        $this->assertSame('10.2', (string)$obj->float);
+        $this->assertSame('ok', (string)$obj->string);
+        $this->assertSame('', (string)$obj->null);
+        $this->assertSame('', (string)$obj->array);
 
         $xml = [
             'tags' => [
@@ -564,8 +563,6 @@ XML;
 
     /**
      * data provider for fromArray() failures
-     *
-     * @return array
      */
     public static function invalidArrayDataProvider(): array
     {
@@ -1236,7 +1233,6 @@ XML;
      * Needed function for testClassnameInValueRegressionTest.
      *
      * @ignore
-     * @return array
      */
     public function toArray(): array
     {

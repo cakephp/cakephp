@@ -20,6 +20,7 @@ use Cake\Cache\Engine\NullEngine;
 use Cake\Core\App;
 use Cake\Database\Connection;
 use Cake\Database\Driver;
+use Cake\Database\Driver\Sqlite;
 use Cake\Database\Driver\Sqlserver;
 use Cake\Database\Exception\MissingConnectionException;
 use Cake\Database\Exception\MissingDriverException;
@@ -41,6 +42,7 @@ use InvalidArgumentException;
 use Mockery;
 use PDO;
 use Psr\Log\AbstractLogger;
+use Psr\Log\LoggerInterface;
 use ReflectionMethod;
 use ReflectionProperty;
 use RuntimeException;
@@ -112,8 +114,6 @@ class ConnectionTest extends TestCase
     /**
      * Auxiliary method to build a mock for a driver so it can be injected into
      * the connection object
-     *
-     * @return \Cake\Database\Driver
      */
     protected function getDriver(): Driver
     {
@@ -260,7 +260,7 @@ class ConnectionTest extends TestCase
         $config = ConnectionManager::getConfig('test') + ['log' => true, 'write' => ['database' => 'read_test.db', 'log' => false]];
         $connection = new Connection($config);
         $this->assertNotSame($connection->getDriver(Connection::ROLE_READ), $connection->getDriver(Connection::ROLE_WRITE));
-        $this->assertNotNull($connection->getDriver(Connection::ROLE_READ)->getLogger());
+        $this->assertInstanceOf(LoggerInterface::class, $connection->getDriver(Connection::ROLE_READ)->getLogger());
         $this->assertNull($connection->getDriver(Connection::ROLE_WRITE)->getLogger());
     }
 
@@ -269,11 +269,11 @@ class ConnectionTest extends TestCase
         $this->skipIf(!extension_loaded('pdo_sqlite'), 'Skipping as SQLite extension is missing');
         $config = ConnectionManager::getConfig('test') + ['read' => [], 'write' => []];
         $connection = new Connection($config);
-        $this->assertEquals(Connection::ROLE_WRITE, $connection->role());
+        $this->assertSame(Connection::ROLE_WRITE, $connection->role());
 
         $config = ['name' => 'test:read'] + $config;
         $connection = new Connection($config);
-        $this->assertEquals(Connection::ROLE_READ, $connection->role());
+        $this->assertSame(Connection::ROLE_READ, $connection->role());
     }
 
     public function testDisabledReadWriteDriver(): void
@@ -300,7 +300,7 @@ class ConnectionTest extends TestCase
         } catch (MissingConnectionException $e) {
         }
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(MissingConnectionException::class, $e);
         $this->assertStringStartsWith(
             sprintf(
                 'Connection to %s could not be established:',
@@ -922,7 +922,7 @@ class ConnectionTest extends TestCase
                 return true;
             }
         };
-        $result = $connection->transactional(function ($conn) use ($connection) {
+        $result = $connection->transactional(function ($conn) use ($connection): string {
             $this->assertSame($connection, $conn);
 
             return 'thing';
@@ -960,7 +960,7 @@ class ConnectionTest extends TestCase
                 return true;
             }
         };
-        $result = $connection->transactional(function ($conn) use ($connection) {
+        $result = $connection->transactional(function ($conn) use ($connection): bool {
             $this->assertSame($connection, $conn);
 
             return false;
@@ -1068,8 +1068,8 @@ class ConnectionTest extends TestCase
      */
     public function testNestedTransactionRollbackExceptionNotThrown(): void
     {
-        $this->connection->transactional(function () {
-            $this->connection->transactional(function () {
+        $this->connection->transactional(function (): bool {
+            $this->connection->transactional(function (): bool {
                 return true;
             });
 
@@ -1077,8 +1077,8 @@ class ConnectionTest extends TestCase
         });
         $this->assertFalse($this->connection->inTransaction());
 
-        $this->connection->transactional(function () {
-            $this->connection->transactional(function () {
+        $this->connection->transactional(function (): bool {
+            $this->connection->transactional(function (): bool {
                 return true;
             });
 
@@ -1086,8 +1086,8 @@ class ConnectionTest extends TestCase
         });
         $this->assertFalse($this->connection->inTransaction());
 
-        $this->connection->transactional(function () {
-            $this->connection->transactional(function () {
+        $this->connection->transactional(function (): bool {
+            $this->connection->transactional(function (): bool {
                 return false;
             });
 
@@ -1106,8 +1106,8 @@ class ConnectionTest extends TestCase
 
         $e = null;
         try {
-            $this->connection->transactional(function () {
-                $this->connection->transactional(function () {
+            $this->connection->transactional(function (): bool {
+                $this->connection->transactional(function (): bool {
                     return false;
                 });
                 $this->rollbackSourceLine = __LINE__ - 1;
@@ -1138,17 +1138,17 @@ class ConnectionTest extends TestCase
 
         $e = null;
         try {
-            $this->connection->transactional(function () {
+            $this->connection->transactional(function (): bool {
                 $this->pushNestedTransactionState();
 
-                $this->connection->transactional(function () {
+                $this->connection->transactional(function (): bool {
                     return true;
                 });
 
-                $this->connection->transactional(function () {
+                $this->connection->transactional(function (): bool {
                     $this->pushNestedTransactionState();
 
-                    $this->connection->transactional(function () {
+                    $this->connection->transactional(function (): bool {
                         return false;
                     });
                     $this->rollbackSourceLine = __LINE__ - 1;
@@ -1161,7 +1161,7 @@ class ConnectionTest extends TestCase
                     return true;
                 });
 
-                $this->connection->transactional(function () {
+                $this->connection->transactional(function (): bool {
                     return false;
                 });
 
@@ -1204,7 +1204,7 @@ class ConnectionTest extends TestCase
         $statement->execute();
         $statement->closeCursor();
 
-            $newDriver = $this->getMockBuilder(Driver::class)->getMock();
+            $newDriver = $this->createMock(Driver::class);
             $prop = new ReflectionProperty($conn, 'readDriver');
             $prop->setValue($conn, $newDriver);
             $prop = new ReflectionProperty($conn, 'writeDriver');
@@ -1234,7 +1234,7 @@ class ConnectionTest extends TestCase
 
             $conn->begin();
 
-            $newDriver = $this->getMockBuilder(Driver::class)->getMock();
+            $newDriver = $this->createMock(Driver::class);
             $prop = new ReflectionProperty($conn, 'readDriver');
             $prop->setValue($conn, $newDriver);
             $prop = new ReflectionProperty($conn, 'writeDriver');
@@ -1243,7 +1243,7 @@ class ConnectionTest extends TestCase
 
         $newDriver->expects($this->once())
             ->method('execute')
-            ->will($this->throwException(new Exception('server gone away')));
+            ->willThrowException(new Exception('server gone away'));
 
         try {
             $conn->execute('SELECT 1');
@@ -1267,15 +1267,13 @@ class ConnectionTest extends TestCase
 
     /**
      * Tests that role-specific configs correctly inherit from the shared config.
-     *
-     * @return void
      */
     public function testRoleConfigInheritance(): void
     {
         $this->skipIf(!extension_loaded('pdo_sqlite'), 'Skipping as SQLite extension is missing');
 
         $config = [
-            'driver' => 'Cake\Database\Driver\Sqlite',
+            'driver' => Sqlite::class,
             'database' => ':memory:',
             'username' => 'default-user',
             'password' => 'default-pass',

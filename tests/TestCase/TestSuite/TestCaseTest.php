@@ -200,10 +200,10 @@ class TestCaseTest extends TestCase
         $error = $this->captureError(E_USER_WARNING, function (): void {
             trigger_error('Something bad', E_USER_WARNING);
         });
-        $this->assertEquals('Something bad', $error->getMessage());
+        $this->assertSame('Something bad', $error->getMessage());
         $this->assertEqualsWithDelta(__LINE__, $error->getLine(), 10);
-        $this->assertEquals(E_USER_WARNING, $error->getCode());
-        $this->assertEquals(__FILE__, $error->getFile());
+        $this->assertSame(E_USER_WARNING, $error->getCode());
+        $this->assertSame(__FILE__, $error->getFile());
     }
 
     /**
@@ -431,7 +431,7 @@ class TestCaseTest extends TestCase
         $Posts->expects($this->once())
             ->method('save')
             ->willReturn(false);
-        $this->assertSame(false, $Posts->save($entity));
+        $this->assertFalse($Posts->save($entity));
         $this->assertSame(Entity::class, $Posts->getEntityClass());
         $this->assertInstanceOf(Connection::class, $Posts->getConnection());
         $this->assertSame('test', $Posts->getConnection()->configName());

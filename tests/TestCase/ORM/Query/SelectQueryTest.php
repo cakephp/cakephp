@@ -19,6 +19,7 @@ namespace Cake\Test\TestCase\ORM\Query;
 use AssertionError;
 use Cake\Cache\CacheEngine;
 use Cake\Cache\Engine\FileEngine;
+use Cake\Collection\CollectionInterface;
 use Cake\Database\Connection;
 use Cake\Database\Driver\Mysql;
 use Cake\Database\Driver\Sqlite;
@@ -33,6 +34,7 @@ use Cake\Database\StatementInterface;
 use Cake\Database\TypeMap;
 use Cake\Database\ValueBinder;
 use Cake\Datasource\ConnectionManager;
+use Cake\Datasource\EntityInterface;
 use Cake\Datasource\ResultSetInterface;
 use Cake\Event\EventInterface;
 use Cake\I18n\DateTime;
@@ -132,8 +134,6 @@ class SelectQueryTest extends TestCase
 
     /**
      * Data provider for the two types of strategies HasMany implements
-     *
-     * @return array
      */
     public static function strategiesProviderHasMany(): array
     {
@@ -142,8 +142,6 @@ class SelectQueryTest extends TestCase
 
     /**
      * Data provider for the two types of strategies BelongsTo implements
-     *
-     * @return array
      */
     public static function strategiesProviderBelongsTo(): array
     {
@@ -152,8 +150,6 @@ class SelectQueryTest extends TestCase
 
     /**
      * Data provider for the two types of strategies BelongsToMany implements
-     *
-     * @return array
      */
     public static function strategiesProviderBelongsToMany(): array
     {
@@ -343,7 +339,7 @@ class SelectQueryTest extends TestCase
             ->toArray();
         $expected[0]['articles'] = [];
         $this->assertEquals($expected, $results);
-        $this->assertEquals($table->getAssociation('articles')->getStrategy(), $strategy);
+        $this->assertSame($table->getAssociation('articles')->getStrategy(), $strategy);
     }
 
     /**
@@ -717,7 +713,7 @@ class SelectQueryTest extends TestCase
             ],
         ];
         $this->assertEquals($expected, $results);
-        $this->assertEquals($table->getAssociation('Tags')->getStrategy(), $strategy);
+        $this->assertSame($table->getAssociation('Tags')->getStrategy(), $strategy);
     }
 
     /**
@@ -920,7 +916,7 @@ class SelectQueryTest extends TestCase
         $firstCount = $query->count();
         $firstResults = $query->toArray();
 
-        $this->assertEquals(3, $firstCount);
+        $this->assertSame(3, $firstCount);
         $this->assertCount(3, $firstResults);
 
         $article->delete(reset($firstResults));
@@ -931,7 +927,7 @@ class SelectQueryTest extends TestCase
         $secondCount = $query->count();
         $secondResults = $query->toArray();
 
-        $this->assertEquals(2, $secondCount);
+        $this->assertSame(2, $secondCount);
         $this->assertCount(2, $secondResults);
     }
 
@@ -1273,9 +1269,7 @@ class SelectQueryTest extends TestCase
         $results = $query->select()->toArray();
 
         $this->assertCount(3, $results);
-        foreach ($results as $r) {
-            $this->assertInstanceOf(Entity::class, $r);
-        }
+        $this->assertContainsOnlyInstancesOf(Entity::class, $results);
 
         $first = $results[0];
         $this->assertEquals(1, $first->id);
@@ -1301,9 +1295,7 @@ class SelectQueryTest extends TestCase
             ->toArray();
 
         $first = $results[0];
-        foreach ($first->articles as $r) {
-            $this->assertInstanceOf(Entity::class, $r);
-        }
+        $this->assertContainsOnlyInstancesOf(Entity::class, $first->articles);
 
         $this->assertCount(2, $first->articles);
         $expected = [
@@ -1343,9 +1335,7 @@ class SelectQueryTest extends TestCase
             ->toArray();
 
         $first = $results[0];
-        foreach ($first->tags as $r) {
-            $this->assertInstanceOf(Entity::class, $r);
-        }
+        $this->assertContainsOnlyInstancesOf(Entity::class, $first->tags);
 
         $this->assertCount(2, $first->tags);
         $expected = [
@@ -1401,9 +1391,7 @@ class SelectQueryTest extends TestCase
             ->toArray();
 
         $first = $results[0];
-        foreach ($first->tags as $r) {
-            $this->assertInstanceOf(Entity::class, $r);
-        }
+        $this->assertContainsOnlyInstancesOf(Entity::class, $first->tags);
 
         $this->assertCount(2, $first->tags);
         $expected = [
@@ -1517,9 +1505,7 @@ class SelectQueryTest extends TestCase
         $results = $query->select()->toArray();
 
         $this->assertCount(3, $results);
-        foreach ($results as $r) {
-            $this->assertInstanceOf($class, $r);
-        }
+        $this->assertContainsOnlyInstancesOf($class, $results);
 
         $first = $results[0];
         $this->assertEquals(1, $first->id);
@@ -1555,9 +1541,7 @@ class SelectQueryTest extends TestCase
 
         $first = $results[0];
         $this->assertInstanceOf($authorEntity, $first);
-        foreach ($first->articles as $r) {
-            $this->assertInstanceOf($articleEntity, $r);
-        }
+        $this->assertContainsOnlyInstancesOf($articleEntity, $first->articles);
 
         $this->assertCount(2, $first->articles);
         $expected = [
@@ -1699,7 +1683,7 @@ class SelectQueryTest extends TestCase
         ]);
         $query->where(['id' => 1]);
         $this->assertCount(1, $query->all());
-        $this->assertEquals(1, $query->count());
+        $this->assertSame(1, $query->count());
     }
 
     /**
@@ -1781,13 +1765,11 @@ class SelectQueryTest extends TestCase
         $query->select(['author_id', 's' => $query->func()->sum('id')])
             ->groupBy(['author_id']);
         $result = $query->count();
-        $this->assertEquals(2, $result);
+        $this->assertSame(2, $result);
     }
 
     /**
      * Data provider for testCountUsesConnectionRole
-     *
-     * @return array
      */
     public static function countConnectionRoleProvider(): array
     {
@@ -1894,7 +1876,7 @@ class SelectQueryTest extends TestCase
             });
 
         $result = $query->count();
-        $this->assertEquals(1, $result);
+        $this->assertSame(1, $result);
     }
 
     /**
@@ -1965,7 +1947,7 @@ class SelectQueryTest extends TestCase
         $result->closeCursor();
 
         $this->assertInstanceOf(StatementInterface::class, $result);
-        $this->assertEquals(2, $result->rowCount());
+        $this->assertSame(2, $result->rowCount());
     }
 
     /**
@@ -2740,7 +2722,7 @@ class SelectQueryTest extends TestCase
 
         // The author entity should be loaded
         $this->assertNotNull($result->author);
-        $this->assertInstanceOf('Cake\ORM\Entity', $result->author);
+        $this->assertInstanceOf(Entity::class, $result->author);
 
         // The primary key should have been automatically added even though we didn't select it
         $this->assertTrue($result->author->has('id'));
@@ -2749,6 +2731,178 @@ class SelectQueryTest extends TestCase
         // The name field we selected should also be present
         $this->assertTrue($result->author->has('name'));
         $this->assertEquals('mariano', $result->author->name);
+    }
+
+    /**
+     * A contain selecting only aliases that land on the source row must not
+     * get the target primary key added, or the target entity overwrites them.
+     */
+    public function testContainWithOnlySourceRowAliases(): void
+    {
+        $table = $this->getTableLocator()->get('Articles');
+        $table->belongsTo('Authors');
+
+        $result = $table->find()
+            ->contain(['Authors' => function (SelectQuery $q) {
+                return $q->select([
+                    'author' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
+                ]);
+            }])
+            ->where(['Articles.id' => 1])
+            ->first();
+
+        $this->assertSame('mariano!', $result->author);
+    }
+
+    /**
+     * Target fields selected on the parent query still get the primary key added.
+     */
+    public function testContainWithSourceRowAliasAndParentTargetField(): void
+    {
+        $table = $this->getTableLocator()->get('Articles');
+        $table->belongsTo('Authors');
+
+        $result = $table->find()
+            ->select(['Articles.id', 'Articles.author_id', 'Authors.name'])
+            ->contain(['Authors' => function (SelectQuery $q) {
+                return $q->select([
+                    'author_label' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
+                ]);
+            }])
+            ->where(['Articles.id' => 1])
+            ->first();
+
+        $this->assertSame('mariano!', $result->author_label);
+        $this->assertInstanceOf(Entity::class, $result->author);
+        $this->assertSame(1, $result->author->id);
+        $this->assertSame('mariano', $result->author->name);
+    }
+
+    /**
+     * A target row is still built when nested associations have to be attached to it.
+     */
+    public function testContainWithSourceRowAliasAndNestedAssociation(): void
+    {
+        $table = $this->getTableLocator()->get('Comments');
+        $table->belongsTo('Articles');
+        $table->Articles->belongsTo('Authors');
+
+        $result = $table->find()
+            ->contain([
+                'Articles' => function (SelectQuery $q) {
+                    return $q->select([
+                        'article_label' => $q->func()->concat(['Articles.title' => 'identifier', '!']),
+                    ]);
+                },
+                'Articles.Authors',
+            ])
+            ->where(['Comments.id' => 1])
+            ->first();
+
+        $this->assertSame('First Article!', $result->article_label);
+        $this->assertInstanceOf(Entity::class, $result->article);
+        $this->assertSame(1, $result->article->id);
+        $this->assertSame('mariano', $result->article->author->name);
+    }
+
+    /**
+     * Nested associations added inside the query builder also need the target row.
+     */
+    public function testContainWithSourceRowAliasAndBuilderNestedAssociation(): void
+    {
+        $table = $this->getTableLocator()->get('Comments');
+        $table->belongsTo('Articles');
+        $table->Articles->belongsTo('Authors');
+
+        $result = $table->find()
+            ->contain([
+                'Articles' => function (SelectQuery $q) {
+                    return $q
+                        ->select([
+                            'article_label' => $q->func()->concat(['Articles.title' => 'identifier', '!']),
+                        ])
+                        ->contain('Authors');
+                },
+            ])
+            ->where(['Comments.id' => 1])
+            ->first();
+
+        $this->assertSame('First Article!', $result->article_label);
+        $this->assertSame(1, $result->article->id);
+        $this->assertSame('mariano', $result->article->author->name);
+    }
+
+    /**
+     * Result formatters of the association still get the target entity.
+     */
+    public function testContainWithSourceRowAliasAndFormatter(): void
+    {
+        $table = $this->getTableLocator()->get('Articles');
+        $table->belongsTo('Authors');
+
+        $result = $table->find()
+            ->contain(['Authors' => function (SelectQuery $q) {
+                return $q
+                    ->select([
+                        'author_label' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
+                    ])
+                    ->formatResults(function (CollectionInterface $authors) {
+                        return $authors->map(function (EntityInterface $author) {
+                            $author->set('formatted', true);
+
+                            return $author;
+                        });
+                    });
+            }])
+            ->where(['Articles.id' => 1])
+            ->first();
+
+        $this->assertSame('mariano!', $result->author_label);
+        $this->assertSame(1, $result->author->id);
+        $this->assertTrue($result->author->formatted);
+    }
+
+    /**
+     * Matching data keeps the target primary key when only source row aliases are selected.
+     */
+    public function testMatchingWithSourceRowAlias(): void
+    {
+        $table = $this->getTableLocator()->get('Articles');
+        $table->belongsTo('Authors');
+
+        $result = $table->find()
+            ->matching('Authors', function (SelectQuery $q) {
+                return $q->select([
+                    'author_label' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
+                ]);
+            })
+            ->where(['Articles.id' => 1])
+            ->first();
+
+        $this->assertSame('mariano!', $result->author_label);
+        $this->assertSame(1, $result->_matchingData['Authors']->id);
+    }
+
+    /**
+     * Prefixed aliases are nested into the target entity, so the primary key is added.
+     */
+    public function testContainWithPrefixedExpressionAlias(): void
+    {
+        $table = $this->getTableLocator()->get('Articles');
+        $table->belongsTo('Authors');
+
+        $result = $table->find()
+            ->contain(['Authors' => function (SelectQuery $q) {
+                return $q->select([
+                    'Authors__full_name' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
+                ]);
+            }])
+            ->where(['Articles.id' => 1])
+            ->first();
+
+        $this->assertInstanceOf(Entity::class, $result->author);
+        $this->assertSame(1, $result->author->id);
+        $this->assertSame('mariano!', $result->author->full_name);
     }
 
     /**
@@ -3476,7 +3630,7 @@ class SelectQueryTest extends TestCase
         $table->belongsTo('authors');
         $result = $table
             ->find()
-            ->select(function ($q) {
+            ->select(function ($q): array {
                 return ['foo' => $q->expr('1 + 1')];
             })
             ->select($table)
@@ -3486,7 +3640,7 @@ class SelectQueryTest extends TestCase
 
         $expected = $table
             ->find()
-            ->select(function ($q) {
+            ->select(function ($q): array {
                 return ['foo' => $q->expr('1 + 1')];
             })
             ->enableAutoFields()

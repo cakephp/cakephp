@@ -136,8 +136,6 @@ class LogTest extends TestCase
 
     /**
      * Provider for config() tests.
-     *
-     * @return array
      */
     public static function configProvider(): array
     {

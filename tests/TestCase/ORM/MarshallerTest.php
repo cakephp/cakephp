@@ -806,8 +806,6 @@ class MarshallerTest extends TestCase
     /**
      * Same test as @see testOneBelongsToManyWithNestedAssociations
      * just without using dot notation in the marshalling process
-     *
-     * @return void
      */
     public function testOneBelongsToManyWithNestedAssociationsWithoutDotNotation(): void
     {
@@ -1386,9 +1384,103 @@ class MarshallerTest extends TestCase
     }
 
     /**
+     * Test merge() with belongsTo and accessibleFields options
+     */
+    public function testMergeAccessibleFieldsBelongsTo(): void
+    {
+        $entity = new Entity([
+            'id' => 1,
+            'title' => 'Haz tags',
+            'body' => 'Some content here',
+            'user' => new Entity(['id' => 1, 'username' => 'original', 'password' => 'N']),
+        ]);
+        $data = [
+            'title' => 'Updated',
+            'user' => ['id' => 1, 'username' => 'updated', 'password' => 'replaced'],
+        ];
+        $marshall = new Marshaller($this->articles);
+        $result = $marshall->merge(
+            $entity,
+            $data,
+            ['associated' => ['Users' => ['accessibleFields' => ['username' => true, 'password' => false]]]],
+        );
+
+        $this->assertSame($entity, $result);
+        $this->assertSame('Updated', $result->title);
+        $this->assertSame(1, $result->user->id);
+        $this->assertSame('updated', $result->user->username);
+        $this->assertSame('N', $result->user->password, 'should not be updated');
+    }
+
+    /**
+     * Test merge() with hasMany and accessibleFields options
+     */
+    public function testMergeAccessibleFieldsHasMany(): void
+    {
+        $entity = new Entity([
+            'id' => 1,
+            'title' => 'Haz tags',
+            'body' => 'Some content here',
+            'comments' => [
+                new Entity(['id' => 1, 'comment' => 'hi', 'published' => 'N']),
+            ],
+        ]);
+        $data = [
+            'title' => 'Updated',
+            'comments' => [
+                ['id' => 1, 'comment' => 'updated', 'published' => 'Y'],
+            ],
+        ];
+        $marshall = new Marshaller($this->articles);
+        $result = $marshall->merge(
+            $entity,
+            $data,
+            ['associated' => ['Comments' => ['accessibleFields' => ['comment' => true, 'published' => false]]]],
+        );
+
+        $this->assertSame($entity, $result);
+        $this->assertSame('Updated', $result->title);
+        $this->assertSame(1, $result->comments[0]->id);
+        $this->assertSame('updated', $result->comments[0]->comment);
+        $this->assertSame('N', $result->comments[0]->published, 'should not be updated');
+    }
+
+    /**
+     * Test merge() with belongsToMany and accessibleFields options
+     */
+    public function testMergeAccessibleFieldsBelongsToMany(): void
+    {
+        $entity = new Entity([
+            'id' => 1,
+            'title' => 'Haz tags',
+            'body' => 'Some content here',
+            'tags' => [
+                new Entity(['id' => 1, 'name' => 'Cake', 'description' => 'original']),
+                new Entity(['id' => 2, 'name' => 'PHP', 'description' => 'original']),
+            ],
+        ]);
+        $data = [
+            'title' => 'Updated',
+            'tags' => [
+                ['id' => 1, 'name' => 'updated', 'description' => 'not allowed'],
+            ],
+        ];
+        $marshall = new Marshaller($this->articles);
+        $result = $marshall->merge(
+            $entity,
+            $data,
+            ['associated' => ['Tags' => ['accessibleFields' => ['name' => true, 'description' => false]]]],
+        );
+
+        $this->assertSame($entity, $result);
+        $this->assertSame('Updated', $result->title);
+        $this->assertSame(1, $result->tags[0]->id);
+        $this->assertSame('updated', $result->tags[0]->name);
+        $this->assertSame('original', $result->tags[0]->description, 'should not be updated');
+    }
+
+    /**
      * Provides empty values.
-     *
-     * @return array
      */
     public static function emptyProvider(): array
     {

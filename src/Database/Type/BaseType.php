@@ -27,8 +27,6 @@ abstract class BaseType implements TypeInterface
 {
     /**
      * Identifier name for this type
-     *
-     * @var string|null
      */
     protected ?string $_name = null;
 

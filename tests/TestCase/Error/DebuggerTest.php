@@ -95,12 +95,12 @@ class DebuggerTest extends TestCase
     public function testDocRef(): void
     {
         ini_set('docref_root', '');
-        $this->assertEquals(ini_get('docref_root'), '');
+        $this->assertEquals('', ini_get('docref_root'));
         // Force a new instance.
         Debugger::getInstance(TestDebugger::class);
         Debugger::getInstance(Debugger::class);
 
-        $this->assertEquals(ini_get('docref_root'), 'https://secure.php.net/');
+        $this->assertEquals('https://secure.php.net/', ini_get('docref_root'));
     }
 
     /**
@@ -400,7 +400,7 @@ TEXT;
      */
     public function testExportVarMockObject(): void
     {
-        $result = Debugger::exportVar($this->getMockBuilder(Table::class)->getMock());
+        $result = Debugger::exportVar($this->createMock(Table::class));
         $this->assertStringStartsWith('object(Mock', $result);
         $this->assertStringContainsString('_Table_', $result);
     }
@@ -924,7 +924,7 @@ EXPECTED;
      */
     public function testEditorUrlClosure(): void
     {
-        Debugger::addEditor('open', function (string $file, int $line) {
+        Debugger::addEditor('open', function (string $file, int $line): string {
             return "{$file}/{$line}";
         });
         Debugger::setEditor('open');

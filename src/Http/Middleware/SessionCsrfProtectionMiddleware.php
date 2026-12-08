@@ -208,7 +208,6 @@ class SessionCsrfProtectionMiddleware implements MiddlewareInterface
      * form tampering protection.
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request object.
-     * @return \Psr\Http\Message\ServerRequestInterface
      */
     protected function unsetTokenField(ServerRequestInterface $request): ServerRequestInterface
     {
@@ -226,8 +225,6 @@ class SessionCsrfProtectionMiddleware implements MiddlewareInterface
      *
      * This token is a simple unique random value as the compare
      * value is stored in the session where it cannot be tampered with.
-     *
-     * @return string
      */
     public function createToken(): string
     {
@@ -239,14 +236,17 @@ class SessionCsrfProtectionMiddleware implements MiddlewareInterface
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request to validate against.
      * @param \Cake\Http\Session $session The session instance.
-     * @return void
      * @throws \Cake\Http\Exception\InvalidCsrfTokenException When the CSRF token is invalid or missing.
      */
     protected function validateToken(ServerRequestInterface $request, Session $session): void
     {
         $token = $session->read($this->_config['key']);
         if (!$token || !is_string($token)) {
-            throw new InvalidCsrfTokenException(__d('cake', 'Missing or incorrect CSRF session key'));
+            throw new InvalidCsrfTokenException(
+                function_exists('Cake\I18n\__d')
+                    ? __d('cake', 'Missing or incorrect CSRF session key')
+                    : 'Missing or incorrect CSRF session key',
+            );
         }
 
         $body = $request->getParsedBody();
@@ -264,10 +264,15 @@ class SessionCsrfProtectionMiddleware implements MiddlewareInterface
             return;
         }
 
-        throw new InvalidCsrfTokenException(__d(
-            'cake',
-            'CSRF token from either the request body or request headers did not match or is missing.',
-        ));
+        $message = 'CSRF token from either the request body or request headers did not match or is missing.';
+        if (function_exists('Cake\I18n\__d')) {
+            $message = __d(
+                'cake',
+                'CSRF token from either the request body or request headers did not match or is missing.',
+            );
+        }
+
+        throw new InvalidCsrfTokenException($message);
     }
 
     /**

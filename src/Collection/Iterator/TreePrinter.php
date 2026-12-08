@@ -51,15 +51,11 @@ class TreePrinter extends RecursiveIteratorIterator implements CollectionInterfa
 
     /**
      * Cached value for the current iteration element
-     *
-     * @var mixed
      */
     protected mixed $_current = null;
 
     /**
      * The string to use for prefixing the values according to their depth in the tree.
-     *
-     * @var string
      */
     protected string $_spacer;
 
@@ -90,8 +86,6 @@ class TreePrinter extends RecursiveIteratorIterator implements CollectionInterfa
 
     /**
      * Returns the current iteration key
-     *
-     * @return mixed
      */
     public function key(): mixed
     {
@@ -102,8 +96,6 @@ class TreePrinter extends RecursiveIteratorIterator implements CollectionInterfa
 
     /**
      * Returns the current iteration value
-     *
-     * @return string
      */
     public function current(): string
     {
@@ -116,8 +108,6 @@ class TreePrinter extends RecursiveIteratorIterator implements CollectionInterfa
 
     /**
      * Advances the cursor one position
-     *
-     * @return void
      */
     public function next(): void
     {
@@ -127,8 +117,6 @@ class TreePrinter extends RecursiveIteratorIterator implements CollectionInterfa
 
     /**
      * Returns the current iteration element and caches its value
-     *
-     * @return mixed
      */
     protected function _fetchCurrent(): mixed
     {

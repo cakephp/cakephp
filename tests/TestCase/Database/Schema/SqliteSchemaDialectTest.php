@@ -68,8 +68,6 @@ class SqliteSchemaDialectTest extends TestCase
 
     /**
      * Data provider for convert column testing
-     *
-     * @return array
      */
     public static function convertColumnProvider(): array
     {
@@ -847,7 +845,7 @@ SQL;
             $this->assertEquals($expectedForeignKey, $foreignKey);
 
             $key = $result->constraint($foreignKey['name']);
-            assert($key instanceof ForeignKey);
+            $this->assertInstanceOf(ForeignKey::class, $key);
             $this->assertSame($expectedForeignKey['name'], $key->getName());
             $this->assertSame($expectedForeignKey['columns'], $key->getColumns());
             $this->assertSame($expectedForeignKey['references'][0], $key->getReferencedTable());
@@ -996,15 +994,13 @@ SQL;
         $this->assertSame('author_id > 0', $constraint['expression']);
 
         $constraint = $result->constraint('author_value_chk');
-        assert($constraint instanceof CheckConstraint);
+        $this->assertInstanceOf(CheckConstraint::class, $constraint);
         $this->assertSame('author_value_chk', $constraint->getName());
         $this->assertSame('author_id > 0', $constraint->getExpression());
     }
 
     /**
      * Column provider for creating column sql
-     *
-     * @return array
      */
     public static function columnSqlProvider(): array
     {
@@ -1284,10 +1280,10 @@ SQL;
         $dialect = new SqliteSchemaDialect($driver);
 
         $table = (new TableSchema('articles'))->addColumn($name, $data);
-        $this->assertEquals($expected, $dialect->columnSql($table, $name));
+        $this->assertSame($expected, $dialect->columnSql($table, $name));
 
         $data['name'] = $name;
-        $this->assertEquals($expected, $dialect->columnDefinitionSql($data));
+        $this->assertSame($expected, $dialect->columnDefinitionSql($data));
     }
 
     /**
@@ -1334,7 +1330,7 @@ SQL;
                 'columns' => ['id'],
             ]);
         $result = $schema->columnSql($table, 'id');
-        $this->assertSame($result, '"id" BIGINT NOT NULL');
+        $this->assertSame('"id" BIGINT NOT NULL', $result);
 
         $result = $schema->constraintSql($table, 'primary');
         $this->assertSame('CONSTRAINT "primary" PRIMARY KEY ("id")', $result, 'Bigint primary keys are not special.');
@@ -1342,8 +1338,6 @@ SQL;
 
     /**
      * Provide data for testing constraintSql
-     *
-     * @return array
      */
     public static function constraintSqlProvider(): array
     {
@@ -1424,13 +1418,11 @@ SQL;
             'type' => 'integer',
         ])->addConstraint($name, $data);
 
-        $this->assertEquals($expected, $schema->constraintSql($table, $name));
+        $this->assertSame($expected, $schema->constraintSql($table, $name));
     }
 
     /**
      * Provide data for testing indexSql
-     *
-     * @return array
      */
     public static function indexSqlProvider(): array
     {
@@ -1459,7 +1451,7 @@ SQL;
             'type' => 'integer',
         ])->addIndex($name, $data);
 
-        $this->assertEquals($expected, $schema->indexSql($table, $name));
+        $this->assertSame($expected, $schema->indexSql($table, $name));
     }
 
     /**
@@ -1670,7 +1662,7 @@ SQL;
 
         $this->pdo = Mockery::mock(PDO::class);
         $this->pdo->shouldReceive('quote')
-            ->andReturnUsing(function ($value) {
+            ->andReturnUsing(function ($value): string {
                 return '"' . $value . '"';
             });
 

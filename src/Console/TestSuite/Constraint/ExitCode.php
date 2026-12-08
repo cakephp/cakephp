@@ -24,20 +24,11 @@ use PHPUnit\Framework\Constraint\Constraint;
  */
 class ExitCode extends Constraint
 {
-    /**
-     * @var int|null
-     */
-    private ?int $exitCode = null;
+    private ?int $exitCode;
 
-    /**
-     * @var array
-     */
-    private array $out = [];
+    private array $out;
 
-    /**
-     * @var array
-     */
-    private array $err = [];
+    private array $err;
 
     /**
      * Constructor
@@ -57,7 +48,6 @@ class ExitCode extends Constraint
      * Checks if event is in fired array
      *
      * @param mixed $other Constraint check
-     * @return bool
      */
     public function matches(mixed $other): bool
     {
@@ -66,8 +56,6 @@ class ExitCode extends Constraint
 
     /**
      * Assertion message string
-     *
-     * @return string
      */
     public function toString(): string
     {
@@ -78,7 +66,6 @@ class ExitCode extends Constraint
      * Returns the description of the failure.
      *
      * @param mixed $other Expected
-     * @return string
      */
     public function failureDescription(mixed $other): string
     {
@@ -100,7 +87,7 @@ class ExitCode extends Constraint
 
 // phpcs:disable
 class_alias(
-    'Cake\Console\TestSuite\Constraint\ExitCode',
+    \Cake\Console\TestSuite\Constraint\ExitCode::class,
     'Cake\TestSuite\Constraint\Console\ExitCode'
 );
 // phpcs:enable

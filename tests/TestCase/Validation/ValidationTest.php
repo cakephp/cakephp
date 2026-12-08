@@ -1832,7 +1832,7 @@ class ValidationTest extends TestCase
         $this->assertTrue(Validation::decimal('+1234'));
         $this->assertTrue(Validation::decimal((float)1234));
         $this->assertTrue(Validation::decimal((float)1234));
-        $this->assertTrue(Validation::decimal((int)1234));
+        $this->assertTrue(Validation::decimal(1234));
 
         $this->assertFalse(Validation::decimal(''));
         $this->assertFalse(Validation::decimal('string'));
@@ -1865,7 +1865,7 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::decimal('', true));
         $this->assertFalse(Validation::decimal('string', true));
         $this->assertFalse(Validation::decimal('1234.', true));
-        $this->assertFalse(Validation::decimal((int)1234, true));
+        $this->assertFalse(Validation::decimal(1234, true));
         $this->assertFalse(Validation::decimal('1234', true));
         $this->assertFalse(Validation::decimal('-1234', true));
         $this->assertFalse(Validation::decimal('+1234', true));
@@ -1897,7 +1897,7 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::decimal(.00, 2));
         $this->assertFalse(Validation::decimal((float)1234, 1));
         $this->assertFalse(Validation::decimal((float)1234, 1));
-        $this->assertFalse(Validation::decimal((int)1234, 1));
+        $this->assertFalse(Validation::decimal(1234, 1));
         $this->assertFalse(Validation::decimal(1234.5678, 3));
         $this->assertFalse(Validation::decimal(-1234.5678, 3));
         $this->assertFalse(Validation::decimal(1234.5678, 3));
@@ -2759,8 +2759,6 @@ class ValidationTest extends TestCase
 
     /**
      * Provider for uploaded file tests.
-     *
-     * @return array
      */
     public static function uploadedFileProvider(): array
     {
@@ -3024,7 +3022,7 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::numElements($array, Validation::COMPARE_GREATER, 3));
         $this->assertFalse(Validation::numElements($array, Validation::COMPARE_LESS, 1));
 
-        $callable = function () {
+        $callable = function (): string {
             return '';
         };
 

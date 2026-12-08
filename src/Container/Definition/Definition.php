@@ -16,48 +16,23 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     use ArgumentResolverTrait;
     use ContainerAwareTrait;
 
-    /**
-     * @var string
-     */
     protected string $alias;
 
-    /**
-     * @var mixed
-     */
     protected mixed $concrete;
 
-    /**
-     * @var bool
-     */
     protected bool $shared = false;
 
-    /**
-     * @var array
-     */
     protected array $tags = [];
 
-    /**
-     * @var array
-     */
     protected array $arguments = [];
 
-    /**
-     * @var array
-     */
     protected array $methods = [];
 
-    /**
-     * @var mixed
-     */
     protected mixed $resolved = null;
 
-    /**
-     * @var array
-     */
     protected array $recursiveCheck = [];
 
     /**
-     * @param string     $id
      * @param mixed|null $concrete
      */
     public function __construct(string $id, mixed $concrete = null)
@@ -290,7 +265,6 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     }
 
     /**
-     * @param callable $concrete
      * @return mixed
      */
     protected function resolveCallable(callable $concrete): mixed
@@ -314,7 +288,6 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     }
 
     /**
-     * @param object $instance
      * @return object
      */
     protected function invokeMethods(object $instance): object
@@ -330,7 +303,6 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     }
 
     /**
-     * @param string $alias
      * @return string
      */
     public static function normaliseAlias(string $alias): string

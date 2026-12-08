@@ -66,7 +66,6 @@ class Request extends Message implements RequestInterface
      * Add an array of headers to the request.
      *
      * @param array<non-empty-string, non-empty-string> $headers The headers to add.
-     * @return void
      */
     protected function addHeaders(array $headers): void
     {

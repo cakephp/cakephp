@@ -25,6 +25,8 @@ use Psr\SimpleCache\CacheInterface;
  */
 class TokenBucketRateLimiter implements RateLimiterInterface
 {
+    use ClockTrait;
+
     /**
      * Cache instance
      *
@@ -71,7 +73,7 @@ class TokenBucketRateLimiter implements RateLimiterInterface
      */
     protected function attemptLocked(string $identifier, int $limit, int $window, int $cost): array
     {
-        $now = microtime(true);
+        $now = $this->currentTime();
         $key = $identifier;
 
         $data = $this->cache->get($identifier, [

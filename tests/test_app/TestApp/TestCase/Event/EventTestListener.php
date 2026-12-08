@@ -14,8 +14,6 @@ class EventTestListener
 
     /**
      * Test function to be used in event dispatching
-     *
-     * @return bool|void
      */
     public function listenerFunction(EventInterface $event): void
     {
@@ -24,8 +22,6 @@ class EventTestListener
 
     /**
      * Test function to be used in event dispatching
-     *
-     * @return bool|void
      */
     public function secondListenerFunction(EventInterface $event): void
     {
@@ -34,8 +30,6 @@ class EventTestListener
 
     /**
      * Test function to be used in event dispatching
-     *
-     * @return bool|void
      */
     public function thirdListenerFunction(EventInterface $event): void
     {
@@ -44,8 +38,6 @@ class EventTestListener
 
     /**
      * Auxiliary function to help in stopPropagation testing
-     *
-     * @return bool|void
      */
     public function stopListener(EventInterface $event): void
     {

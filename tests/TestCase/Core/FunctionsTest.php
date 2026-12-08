@@ -123,13 +123,13 @@ class FunctionsTest extends TestCase
         $_ENV = [];
 
         $_SERVER['SCRIPT_NAME'] = '/a/test/test.php';
-        $this->assertSame(env('SCRIPT_NAME'), '/a/test/test.php');
+        $this->assertSame('/a/test/test.php', env('SCRIPT_NAME'));
         $_SERVER = [];
         $_ENV = [];
 
         $_ENV['CGI_MODE'] = 'BINARY';
         $_ENV['SCRIPT_URL'] = '/a/test/test.php';
-        $this->assertSame(env('SCRIPT_NAME'), '/a/test/test.php');
+        $this->assertSame('/a/test/test.php', env('SCRIPT_NAME'));
         $_SERVER = [];
         $_ENV = [];
 
@@ -169,13 +169,13 @@ class FunctionsTest extends TestCase
         $this->assertNull(env('TEST_ME'));
 
         $_ENV['TEST_ME'] = 'a';
-        $this->assertSame(env('TEST_ME'), 'a');
+        $this->assertSame('a', env('TEST_ME'));
 
         $_SERVER['TEST_ME'] = 'b';
-        $this->assertSame(env('TEST_ME'), 'b');
+        $this->assertSame('b', env('TEST_ME'));
 
         unset($_ENV['TEST_ME']);
-        $this->assertSame(env('TEST_ME'), 'b');
+        $this->assertSame('b', env('TEST_ME'));
 
         $_SERVER = $server;
         $_ENV = $env;

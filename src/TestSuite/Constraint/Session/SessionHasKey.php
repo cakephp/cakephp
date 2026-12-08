@@ -25,9 +25,6 @@ use PHPUnit\Framework\Constraint\Constraint;
  */
 class SessionHasKey extends Constraint
 {
-    /**
-     * @var string
-     */
     protected string $path;
 
     /**
@@ -44,7 +41,6 @@ class SessionHasKey extends Constraint
      * Compare session value
      *
      * @param mixed $other Value to compare with
-     * @return bool
      */
     public function matches(mixed $other): bool
     {
@@ -56,8 +52,6 @@ class SessionHasKey extends Constraint
 
     /**
      * Assertion message
-     *
-     * @return string
      */
     public function toString(): string
     {

@@ -122,7 +122,7 @@ SQL;
         $constraint = $table->constraint($name);
         foreach ($expected as $key => $value) {
             if ($key == 'references') {
-                assert($constraint instanceof ForeignKey);
+                $this->assertInstanceOf(ForeignKey::class, $constraint);
                 $this->assertEquals($value[0], $constraint->getReferencedTable());
                 $this->assertEquals((array)$value[1], $constraint->getReferencedColumns());
                 continue;
@@ -136,8 +136,6 @@ SQL;
 
     /**
      * Data provider for convert column testing
-     *
-     * @return array
      */
     public static function convertColumnProvider(): array
     {
@@ -893,7 +891,7 @@ SQL;
         $this->assertSame('author_id > 0', $constraint['expression']);
 
         $constraint = $result->constraint('author_id_value_check');
-        assert($constraint instanceof CheckConstraint);
+        $this->assertInstanceOf(CheckConstraint::class, $constraint);
         $this->assertSame('author_id_value_check', $constraint->getName());
         $this->assertSame('author_id > 0', $constraint->getExpression());
     }
@@ -1095,8 +1093,6 @@ SQL;
 
     /**
      * Column provider for creating column sql
-     *
-     * @return array
      */
     public static function columnSqlProvider(): array
     {
@@ -1449,10 +1445,10 @@ SQL;
         $schema = new PostgresSchemaDialect($driver);
 
         $table = (new TableSchema('schema_articles'))->addColumn($name, $data);
-        $this->assertEquals($expected, $schema->columnSql($table, $name));
+        $this->assertSame($expected, $schema->columnSql($table, $name));
 
         $data['name'] = $name;
-        $this->assertEquals($expected, $schema->columnDefinitionSql($data));
+        $this->assertSame($expected, $schema->columnDefinitionSql($data));
     }
 
     /**
@@ -1479,8 +1475,6 @@ SQL;
 
     /**
      * Provide data for testing constraintSql
-     *
-     * @return array
      */
     public static function constraintSqlProvider(): array
     {
@@ -1566,8 +1560,6 @@ SQL;
 
     /**
      * Provide data for testing constraintSql
-     *
-     * @return array
      */
     public static function indexSqlProvider(): array
     {
@@ -2093,7 +2085,7 @@ SQL;
 
         $mock = Mockery::mock(PDO::class);
         $mock->shouldReceive('quote')
-            ->andReturnUsing(function ($value) {
+            ->andReturnUsing(function ($value): string {
                 return "'{$value}'";
             });
         $mock->shouldReceive('exec')
@@ -2109,7 +2101,7 @@ SQL;
             ->andReturn($mock);
 
         $driver->shouldReceive('version')
-            ->andReturnUsing(function () {
+            ->andReturnUsing(function (): string {
                 return '10.0.0';
             });
 

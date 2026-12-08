@@ -31,8 +31,6 @@ class RulesProvider
 {
     /**
      * The class/object to proxy.
-     *
-     * @var object|string
      */
     protected object|string $_class;
 

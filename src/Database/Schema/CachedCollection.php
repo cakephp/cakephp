@@ -39,8 +39,6 @@ class CachedCollection implements CollectionInterface
 
     /**
      * The cache key prefix
-     *
-     * @var string
      */
     protected string $prefix;
 

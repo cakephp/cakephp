@@ -52,8 +52,6 @@ class SqlserverTest extends TestCase
 
     /**
      * data provider for testDnsString
-     *
-     * @return array
      */
     public static function dnsStringDataProvider(): array
     {
@@ -124,7 +122,7 @@ class SqlserverTest extends TestCase
         $driver->__construct($constructorArgs);
 
         $driver->shouldReceive('createPdo')
-            ->withArgs(function ($dns) use ($dnsString) {
+            ->withArgs(function ($dns) use ($dnsString): bool {
                 $this->assertSame($dns, $dnsString);
 
                 return true;
@@ -240,8 +238,6 @@ class SqlserverTest extends TestCase
     /**
      * Test setting/skipping of client side buffering options based on output of
      * SelectQuery::isBufferedResultsEnabled()
-     *
-     * @return void
      */
     public function testPrepare(): void
     {

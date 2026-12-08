@@ -41,22 +41,16 @@ class UnaryExpression implements ExpressionInterface
 
     /**
      * The operator this unary expression represents
-     *
-     * @var string
      */
     protected string $_operator;
 
     /**
      * Holds the value which the unary expression operates
-     *
-     * @var mixed
      */
     protected mixed $_value;
 
     /**
      * Where to place the operator
-     *
-     * @var int
      */
     protected int $position;
 

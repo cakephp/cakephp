@@ -1891,9 +1891,6 @@ class HtmlHelperTest extends TestCase
         $this->Html->deleteConfig('defaultMetaBlock');
     }
 
-    /**
-     * @return array
-     */
     public static function dataMetaLinksProvider(): array
     {
         return [
@@ -1909,7 +1906,6 @@ class HtmlHelperTest extends TestCase
      * test canonical and pagination meta links
      *
      * @param string $type
-     * @param array $url
      * @param string $expectedUrl
      */
     #[DataProvider('dataMetaLinksProvider')]

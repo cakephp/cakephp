@@ -69,15 +69,11 @@ abstract class TestCase extends BaseTestCase
 
     /**
      * Configure values to restore at end of test.
-     *
-     * @var array
      */
     protected array $_configure = [];
 
     /**
      * Plugins to be loaded after app instance is created ContainerStubTrait::creatApp()
-     *
-     * @var array
      */
     protected array $appPluginsToLoad = [];
 
@@ -143,7 +139,7 @@ abstract class TestCase extends BaseTestCase
 
         $this->_capturedError = null;
         set_error_handler(
-            function (int $code, string $description, string $file, int $line) {
+            function (int $code, string $description, string $file, int $line): bool {
                 $trace = Debugger::trace(['start' => 1, 'format' => 'points']);
                 assert(is_array($trace));
                 $this->_capturedError = new PhpError($code, $description, $file, $line, $trace);
@@ -374,7 +370,6 @@ abstract class TestCase extends BaseTestCase
         $app = new class ('') extends BaseApplication
         {
             /**
-             * @param \Cake\Http\MiddlewareQueue $middlewareQueue
              * @return \Cake\Http\MiddlewareQueue
              */
             public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue

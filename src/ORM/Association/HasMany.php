@@ -49,15 +49,11 @@ class HasMany extends Association
 
     /**
      * The type of join to be used when adding the association to a query
-     *
-     * @var string
      */
     protected string $_joinType = SelectQuery::JOIN_TYPE_INNER;
 
     /**
      * The strategy name to be used to fetch associated records.
-     *
-     * @var string
      */
     protected string $_strategy = self::STRATEGY_SUBQUERY;
 
@@ -87,8 +83,6 @@ class HasMany extends Association
 
     /**
      * Saving strategy to be used by this association
-     *
-     * @var string
      */
     protected string $_saveStrategy = self::SAVE_APPEND;
 
@@ -98,7 +92,6 @@ class HasMany extends Association
      * or required information if the row in 'source' did not exist.
      *
      * @param \Cake\ORM\Table $side The potential Table with ownership
-     * @return bool
      */
     public function isOwningSide(Table $side): bool
     {
@@ -297,7 +290,7 @@ class HasMany extends Association
             /** @var array<\Cake\Datasource\EntityInterface> $currentEntities */
             $targetEntities = (new Collection($targetEntities))
                 ->reject(
-                    function (EntityInterface $entity) use ($currentEntities, $pkFields) {
+                    function (EntityInterface $entity) use ($currentEntities, $pkFields): bool {
                         if ($entity->isNew()) {
                             return false;
                         }
@@ -369,7 +362,6 @@ class HasMany extends Association
      *   If boolean it will be used a value for "cleanProperty" option.
      * @throws \InvalidArgumentException if non persisted entities are passed or if
      * any of them is lacking a primary key value
-     * @return bool
      */
     public function unlink(EntityInterface $sourceEntity, array $targetEntities, array|bool $options = []): bool
     {
@@ -409,7 +401,7 @@ class HasMany extends Association
                 $property,
                 (new Collection($sourceEntity->get($property)))
                 ->reject(
-                    function ($assoc) use ($targetEntities) {
+                    function ($assoc) use ($targetEntities): bool {
                         return in_array($assoc, $targetEntities, true);
                     },
                 )
@@ -510,7 +502,7 @@ class HasMany extends Association
             },
         )
         ->filter(
-            function ($v) {
+            function ($v): bool {
                 return !in_array(null, $v, true);
             },
         )
@@ -584,7 +576,6 @@ class HasMany extends Association
      *
      * @param \Cake\ORM\Table $table the table containing the foreign key
      * @param array $properties the list of fields that compose the foreign key
-     * @return bool
      */
     protected function _foreignKeyAcceptsNull(Table $table, array $properties): bool
     {
@@ -600,8 +591,6 @@ class HasMany extends Association
 
     /**
      * Get the relationship type.
-     *
-     * @return string
      */
     public function type(): string
     {
@@ -668,7 +657,6 @@ class HasMany extends Association
      * Parse extra options passed in the constructor.
      *
      * @param array<string, mixed> $options original list of options passed in constructor
-     * @return void
      */
     protected function _options(array $options): void
     {

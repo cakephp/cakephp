@@ -38,7 +38,7 @@ class RequestTest extends TestCase
         $request = new Request('http://example.com', 'POST', $headers, json_encode($data));
 
         $this->assertSame('http://example.com', (string)$request->getUri());
-        $this->assertStringContainsString($request->getMethod(), 'POST');
+        $this->assertStringContainsString('POST', $request->getMethod());
         $this->assertSame('application/json', $request->getHeaderLine('Content-Type'));
         $this->assertSame(json_encode($data), $request->getBody()->__toString());
     }

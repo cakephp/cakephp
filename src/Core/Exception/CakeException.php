@@ -25,22 +25,16 @@ class CakeException extends RuntimeException
     /**
      * Array of attributes that are passed in from the constructor, and
      * made available in the view when a development error is displayed.
-     *
-     * @var array
      */
     protected array $_attributes = [];
 
     /**
      * Template string that has attributes sprintf()'ed into it.
-     *
-     * @var string
      */
     protected string $_messageTemplate = '';
 
     /**
      * Default exception code
-     *
-     * @var int
      */
     protected int $_defaultCode = 0;
 
@@ -67,7 +61,6 @@ class CakeException extends RuntimeException
     /**
      * Get the passed in attributes
      *
-     * @return array
      * @psalm-taint-escape html Exception attributes are developer-defined metadata (e.g. controller
      *   name, validation rule names) used only in debug output — log files and CLI console — never
      *   rendered unescaped into HTML responses.

@@ -36,8 +36,5 @@ namespace Cake\ORM\Query;
  */
 class UnhydratedSelectQuery extends SelectQuery
 {
-    /**
-     * @var bool
-     */
     protected bool $_hydrate = false;
 }

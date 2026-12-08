@@ -12,9 +12,6 @@ use TestApp\Service\TestService;
  */
 class InjectedServiceComponent extends Component
 {
-    /**
-     * @var \TestApp\Service\TestService
-     */
     protected TestService $service;
 
     /**
@@ -32,8 +29,6 @@ class InjectedServiceComponent extends Component
 
     /**
      * Get the injected service
-     *
-     * @return \TestApp\Service\TestService
      */
     public function getService(): TestService
     {

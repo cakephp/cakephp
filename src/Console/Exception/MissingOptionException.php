@@ -24,8 +24,6 @@ class MissingOptionException extends ConsoleException
 {
     /**
      * The requested thing that was not found.
-     *
-     * @var string
      */
     protected string $requested = '';
 
@@ -59,8 +57,6 @@ class MissingOptionException extends ConsoleException
 
     /**
      * Get the message with suggestions
-     *
-     * @return string
      */
     public function getFullMessage(): string
     {

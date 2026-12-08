@@ -32,24 +32,12 @@ class FlashParamContains extends Constraint
      */
     protected Session $session;
 
-    /**
-     * @var string
-     */
     protected string $key;
 
-    /**
-     * @var string
-     */
     protected string $param;
 
-    /**
-     * @var int|null
-     */
     protected ?int $at = null;
 
-    /**
-     * @var bool
-     */
     protected bool $ignoreCase;
 
     /**
@@ -85,7 +73,6 @@ class FlashParamContains extends Constraint
      * Compare to flash message(s) using contains logic
      *
      * @param mixed $other Value to compare with
-     * @return bool
      */
     public function matches(mixed $other): bool
     {
@@ -116,8 +103,6 @@ class FlashParamContains extends Constraint
 
     /**
      * Assertion message string
-     *
-     * @return string
      */
     public function toString(): string
     {

@@ -25,14 +25,8 @@ use Cake\TestSuite\TestCase;
  */
 class FileLockEngineTest extends TestCase
 {
-    /**
-     * @var \Cake\Lock\Engine\FileLockEngine
-     */
     protected FileLockEngine $engine;
 
-    /**
-     * @var string
-     */
     protected string $lockPath;
 
     /**

@@ -24,14 +24,8 @@ use PHPUnit\Framework\Constraint\Constraint;
  */
 abstract class ContentsBase extends Constraint
 {
-    /**
-     * @var string
-     */
     protected string $contents;
 
-    /**
-     * @var string
-     */
     protected string $output;
 
     /**
@@ -49,7 +43,7 @@ abstract class ContentsBase extends Constraint
 
 // phpcs:disable
 class_alias(
-    'Cake\Console\TestSuite\Constraint\ContentsBase',
+    \Cake\Console\TestSuite\Constraint\ContentsBase::class,
     'Cake\TestSuite\Constraint\Console\ContentsBase'
 );
 // phpcs:enable
