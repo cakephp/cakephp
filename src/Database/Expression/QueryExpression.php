@@ -83,7 +83,7 @@ class QueryExpression implements ExpressionInterface, Countable
      * @param string $conjunction Value to be used for joining conditions
      * @return $this
      */
-    public function setConjunction(string $conjunction)
+    public function setConjunction(string $conjunction): static
     {
         $this->_conjunction = strtoupper($conjunction);
 
@@ -737,7 +737,7 @@ class QueryExpression implements ExpressionInterface, Countable
      * @param \Closure $callback The callback to run for each part
      * @return $this
      */
-    public function iterateParts(Closure $callback)
+    public function iterateParts(Closure $callback): static
     {
         $parts = [];
         foreach ($this->_conditions as $k => $c) {

@@ -92,7 +92,7 @@ class JsonPathExpression implements ExpressionInterface, TypedResultInterface
      * @param string $type The sql data type to return
      * @return $this
      */
-    public function returning(string $type)
+    public function returning(string $type): static
     {
         $this->returning = $type;
 
@@ -110,7 +110,7 @@ class JsonPathExpression implements ExpressionInterface, TypedResultInterface
      * @param array<string, string|int> $types Optional mapping of variable name to binding type.
      * @return $this
      */
-    public function passing(array $passing, array $types = [])
+    public function passing(array $passing, array $types = []): static
     {
         foreach ($passing as $name => $value) {
             $type = $types[$name] ?? $this->inferType($value);
@@ -130,7 +130,7 @@ class JsonPathExpression implements ExpressionInterface, TypedResultInterface
      * @param mixed $value The value if behavior is DEFAULT.
      * @return $this
      */
-    public function onEmpty(string $behavior, mixed $value = null)
+    public function onEmpty(string $behavior, mixed $value = null): static
     {
         $this->onEmpty = $this->buildBehavior($behavior, $value);
 
@@ -146,7 +146,7 @@ class JsonPathExpression implements ExpressionInterface, TypedResultInterface
      * @param mixed $value The value if behavior is DEFAULT.
      * @return $this
      */
-    public function onError(string $behavior, mixed $value = null)
+    public function onError(string $behavior, mixed $value = null): static
     {
         $this->onError = $this->buildBehavior($behavior, $value);
 
@@ -252,7 +252,7 @@ class JsonPathExpression implements ExpressionInterface, TypedResultInterface
     /**
      * @inheritDoc
      */
-    public function traverse(Closure $callback)
+    public function traverse(Closure $callback): static
     {
         foreach ($this->passing as ['value' => $value]) {
             if ($value instanceof ExpressionInterface) {

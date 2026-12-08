@@ -100,7 +100,7 @@ class Index
      * @param array<string>|string $columns Columns
      * @return $this
      */
-    public function setColumns(string|array $columns)
+    public function setColumns(string|array $columns): static
     {
         $this->columns = (array)$columns;
 
@@ -123,7 +123,7 @@ class Index
      * @param string $type Type
      * @return $this
      */
-    public function setType(string $type)
+    public function setType(string $type): static
     {
         $this->type = $type;
 
@@ -144,7 +144,7 @@ class Index
      * @param string $name Name
      * @return $this
      */
-    public function setName(string $name)
+    public function setName(string $name): static
     {
         $this->name = $name;
 
@@ -168,7 +168,7 @@ class Index
      * @param array<string, int>|int $length length value or array of length value
      * @return $this
      */
-    public function setLength(int|array $length)
+    public function setLength(int|array $length): static
     {
         $this->length = $length;
 
@@ -193,7 +193,7 @@ class Index
      * @param array<string> $order column name sort order key value pair
      * @return $this
      */
-    public function setOrder(array $order)
+    public function setOrder(array $order): static
     {
         $this->order = $order;
 
@@ -221,7 +221,7 @@ class Index
      * @param array<string> $includedColumns Columns
      * @return $this
      */
-    public function setInclude(array $includedColumns)
+    public function setInclude(array $includedColumns): static
     {
         $this->include = $includedColumns;
 
@@ -244,7 +244,7 @@ class Index
      * @param ?string $where The where clause for partial indexes.
      * @return $this
      */
-    public function setWhere(?string $where)
+    public function setWhere(?string $where): static
     {
         $this->where = $where;
 
@@ -268,7 +268,7 @@ class Index
      * @param ?string $accessMethod The access method (gin, gist, spgist, brin, hash).
      * @return $this
      */
-    public function setAccessMethod(?string $accessMethod)
+    public function setAccessMethod(?string $accessMethod): static
     {
         $this->accessMethod = $accessMethod;
 
@@ -290,7 +290,7 @@ class Index
      * @throws \RuntimeException
      * @return $this
      */
-    public function setAttributes(array $attributes)
+    public function setAttributes(array $attributes): static
     {
         // Valid Options
         $validOptions = ['columns', 'type', 'name', 'length', 'order', 'include', 'where', 'accessMethod'];

@@ -579,7 +579,7 @@ class HasManyTest extends TestCase
                 ExpressionInterface|Closure|array|string|null $conditions = null,
                 array $types = [],
                 bool $overwrite = false,
-            ) {
+            ): self {
                 if ($conditions == $this->expectedTuple) {
                     $this->andWhereCalled = true;
                 }

@@ -68,7 +68,7 @@ class StringAggExpression extends AggregateExpression
      * @param \Cake\Database\ExpressionInterface|array|string $fields The sort columns.
      * @return $this
      */
-    public function setAggregateOrderBy(ExpressionInterface|array|string $fields)
+    public function setAggregateOrderBy(ExpressionInterface|array|string $fields): static
     {
         if (is_string($fields)) {
             QueryExpression::ensureSimpleString('fields', $fields);
@@ -91,7 +91,7 @@ class StringAggExpression extends AggregateExpression
      * @param string $syntax The syntax variant.
      * @return $this
      */
-    public function setSyntax(string $syntax)
+    public function setSyntax(string $syntax): static
     {
         $allowed = [
             static::SYNTAX_STANDARD,
@@ -153,7 +153,7 @@ class StringAggExpression extends AggregateExpression
     /**
      * @inheritDoc
      */
-    public function traverse(Closure $callback)
+    public function traverse(Closure $callback): static
     {
         parent::traverse($callback);
         if ($this->aggregateOrderBy !== null) {

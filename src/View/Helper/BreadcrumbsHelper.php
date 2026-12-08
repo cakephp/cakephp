@@ -298,7 +298,7 @@ class BreadcrumbsHelper extends Helper
      *
      * @return $this
      */
-    public function reset()
+    public function reset(): static
     {
         $this->crumbs = [];
 

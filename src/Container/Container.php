@@ -244,7 +244,7 @@ class Container implements DefinitionContainerInterface
      * @param \Psr\Container\ContainerInterface $container
      * @return $this
      */
-    public function delegate(ContainerInterface $container)
+    public function delegate(ContainerInterface $container): static
     {
         $this->delegates[] = $container;
 

@@ -313,7 +313,7 @@ abstract class ObjectRegistry implements Countable, IteratorAggregate
      *
      * @return $this
      */
-    public function reset()
+    public function reset(): static
     {
         foreach (array_keys($this->_loaded) as $name) {
             $this->unload((string)$name);

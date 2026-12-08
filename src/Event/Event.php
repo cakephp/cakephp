@@ -159,7 +159,7 @@ class Event implements EventInterface
     /**
      * @inheritDoc
      */
-    public function setData(array|string $key, $value = null)
+    public function setData(array|string $key, $value = null): static
     {
         if (is_array($key)) {
             $this->_data = $key;

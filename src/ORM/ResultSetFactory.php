@@ -331,7 +331,7 @@ class ResultSetFactory
      * @param class-string<\Cake\Datasource\ResultSetInterface<array-key, mixed>> $resultSetClass Class name.
      * @return $this
      */
-    public function setResultSetClass(string $resultSetClass)
+    public function setResultSetClass(string $resultSetClass): static
     {
         if (!is_subclass_of($resultSetClass, ResultSetInterface::class)) {
             throw new InvalidArgumentException(sprintf(

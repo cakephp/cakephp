@@ -131,7 +131,7 @@ class MiddlewareQueue implements Countable, SeekableIterator
      * @param \Psr\Http\Server\MiddlewareInterface|\Closure|array|string $middleware The middleware(s) to prepend.
      * @return $this
      */
-    public function prepend(MiddlewareInterface|Closure|array|string $middleware)
+    public function prepend(MiddlewareInterface|Closure|array|string $middleware): static
     {
         if (is_array($middleware)) {
             $this->queue = array_merge($middleware, $this->queue);

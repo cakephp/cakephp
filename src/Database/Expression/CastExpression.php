@@ -53,7 +53,7 @@ class CastExpression implements ExpressionInterface, TypedResultInterface
      * @param \Cake\Database\ExpressionInterface|string $value The value to cast
      * @return $this
      */
-    public function setValue(ExpressionInterface|string $value)
+    public function setValue(ExpressionInterface|string $value): static
     {
         $this->value = $value;
 
@@ -76,7 +76,7 @@ class CastExpression implements ExpressionInterface, TypedResultInterface
      * @param string $type The SQL data type
      * @return $this
      */
-    public function setType(string $type)
+    public function setType(string $type): static
     {
         $this->type = $type;
 

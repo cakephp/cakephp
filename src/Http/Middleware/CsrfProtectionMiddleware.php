@@ -178,7 +178,7 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      * @param callable(\Psr\Http\Message\ServerRequestInterface): bool $callback A callable.
      * @return $this
      */
-    public function skipCheckCallback(callable $callback)
+    public function skipCheckCallback(callable $callback): static
     {
         $this->skipCheckCallback = $callback;
 

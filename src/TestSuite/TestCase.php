@@ -421,7 +421,7 @@ abstract class TestCase extends BaseTestCase
      * @return $this For method chaining
      * @since 5.3.0
      */
-    public function loadAllPlugins(?string $configPath = null)
+    public function loadAllPlugins(?string $configPath = null): static
     {
         $plugins = [];
 
@@ -1217,7 +1217,7 @@ abstract class TestCase extends BaseTestCase
      * @param string $fixture Fixture
      * @return $this
      */
-    protected function addFixture(string $fixture)
+    protected function addFixture(string $fixture): static
     {
         $this->fixtures[] = $fixture;
 
