@@ -25,6 +25,7 @@ use Cake\Http\RateLimit\Lock\FileLock;
 use Cake\Http\RateLimit\RateLimiterInterface;
 use Cake\Http\RateLimit\SlidingWindowRateLimiter;
 use Cake\Http\RateLimit\TokenBucketRateLimiter;
+use Cake\I18n\DateTime;
 use Cake\TestSuite\TestCase;
 use Closure;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -62,6 +63,7 @@ class RateLimiterLockTest extends TestCase
     public function tearDown(): void
     {
         parent::tearDown();
+        DateTime::setTestNow();
         Cache::drop('rate_limiter_lock_test');
         Cache::drop('rate_limiter_lock_file_test');
     }
@@ -181,8 +183,9 @@ class RateLimiterLockTest extends TestCase
     #[DataProvider('limiterProvider')]
     public function testHeldLockDeniesAttempt(string $class): void
     {
+        DateTime::setTestNow('2026-01-01 12:00:30');
         $limiter = $this->limiter($class);
-        $window = (int)(time() / 60) * 60;
+        $window = (int)(DateTime::now()->getTimestamp() / 60) * 60;
         $key = $class === FixedWindowRateLimiter::class ? 'user_' . $window : 'user';
         $this->engine->set('rate_limit_lock_' . hash('xxh3', $key), (time() + 5) . ':other');
 
@@ -199,8 +202,9 @@ class RateLimiterLockTest extends TestCase
     #[DataProvider('limiterProvider')]
     public function testStaleLockIsBroken(string $class): void
     {
+        DateTime::setTestNow('2026-01-01 12:00:30');
         $limiter = $this->limiter($class);
-        $window = (int)(time() / 60) * 60;
+        $window = (int)(DateTime::now()->getTimestamp() / 60) * 60;
         $key = $class === FixedWindowRateLimiter::class ? 'user_' . $window : 'user';
         $this->engine->set('rate_limit_lock_' . hash('xxh3', $key), (time() - 1) . ':crashed');
 
