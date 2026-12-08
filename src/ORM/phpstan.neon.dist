@@ -21,3 +21,9 @@ parameters:
 			identifier: function.impossibleType
 			count: 1
 			path: EagerLoader.php
+
+		-
+			message: '#^Binary operation "\+" between array and array\|Cake\\ORM\\Query\\SelectQuery\<array\|TEntity of Cake\\Datasource\\EntityInterface \= Cake\\Datasource\\EntityInterface\>\|\(callable\(\)\: mixed\) results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: Table.php
