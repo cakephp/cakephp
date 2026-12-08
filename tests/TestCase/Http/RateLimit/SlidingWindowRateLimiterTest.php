@@ -38,9 +38,6 @@ class SlidingWindowRateLimiterTest extends TestCase
      */
     protected $cache;
 
-    /**
-     * @var \Cake\Chronos\Chronos|null
-     */
     protected ?Chronos $testNow;
 
     /**

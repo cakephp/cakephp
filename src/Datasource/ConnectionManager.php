@@ -51,8 +51,6 @@ class ConnectionManager
 
     /**
      * The ConnectionRegistry used by the manager.
-     *
-     * @var \Cake\Datasource\ConnectionRegistry
      */
     protected static ConnectionRegistry $registry;
 

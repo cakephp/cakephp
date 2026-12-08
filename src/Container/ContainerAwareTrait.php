@@ -8,9 +8,6 @@ use Cake\Container\Exception\ContainerException;
 
 trait ContainerAwareTrait
 {
-    /**
-     * @var \Cake\Container\ContainerInterface|null
-     */
     protected ?ContainerInterface $container = null;
 
     /**

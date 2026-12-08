@@ -50,14 +50,8 @@ class Response implements ResponseInterface, Stringable
 {
     use MessageTrait;
 
-    /**
-     * @var int
-     */
     public const int STATUS_CODE_MIN = 100;
 
-    /**
-     * @var int
-     */
     public const int STATUS_CODE_MAX = 599;
 
     /**
@@ -140,8 +134,6 @@ class Response implements ResponseInterface, Stringable
 
     /**
      * File object for file to be read out as response
-     *
-     * @var \SplFileInfo|null
      */
     protected ?SplFileInfo $file = null;
 
@@ -167,15 +159,11 @@ class Response implements ResponseInterface, Stringable
 
     /**
      * Collection of cookies to send to the client
-     *
-     * @var \Cake\Http\Cookie\CookieCollection
      */
     protected CookieCollection $cookies;
 
     /**
      * Collection of hypermedia links (PSR-13).
-     *
-     * @var \Psr\Link\EvolvableLinkProviderInterface
      */
     protected EvolvableLinkProviderInterface $links;
 

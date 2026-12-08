@@ -28,8 +28,6 @@ class CommonTableExpression implements ExpressionInterface
 {
     /**
      * The CTE name.
-     *
-     * @var \Cake\Database\Expression\IdentifierExpression
      */
     protected IdentifierExpression $name;
 
@@ -42,8 +40,6 @@ class CommonTableExpression implements ExpressionInterface
 
     /**
      * The CTE query definition.
-     *
-     * @var \Cake\Database\ExpressionInterface|null
      */
     protected ?ExpressionInterface $query = null;
 

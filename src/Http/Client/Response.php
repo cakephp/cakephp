@@ -95,8 +95,6 @@ class Response extends Message implements ResponseInterface
 
     /**
      * Cookie Collection instance
-     *
-     * @var \Cake\Http\Cookie\CookieCollection|null
      */
     protected ?CookieCollection $cookies = null;
 
@@ -107,8 +105,6 @@ class Response extends Message implements ResponseInterface
 
     /**
      * Cached decoded XML data.
-     *
-     * @var \SimpleXMLElement|null
      */
     protected ?SimpleXMLElement $xml = null;
 
@@ -119,15 +115,11 @@ class Response extends Message implements ResponseInterface
 
     /**
      * Whether the response JSON has been decoded, including null and empty arrays.
-     *
-     * @var bool
      */
     protected bool $jsonDecoded = false;
 
     /**
      * Cached JSON decoding error for strict access after permissive access.
-     *
-     * @var \JsonException|null
      */
     protected ?JsonException $jsonError = null;
 

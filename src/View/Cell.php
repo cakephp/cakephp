@@ -46,16 +46,12 @@ abstract class Cell implements EventDispatcherInterface, Stringable
 
     /**
      * Constant for folder name containing cell templates.
-     *
-     * @var string
      */
     public const string TEMPLATE_FOLDER = 'cell';
 
     /**
      * Instance of the View created during rendering. Won't be set until after
      * Cell::__toString()/render() is called.
-     *
-     * @var \Cake\View\View
      */
     protected View $View;
 

@@ -37,15 +37,11 @@ class RouteBuilder
 {
     /**
      * Regular expression for auto increment IDs
-     *
-     * @var string
      */
     public const string ID = '[0-9]+';
 
     /**
      * Regular expression for UUIDs
-     *
-     * @var string
      */
     public const string UUID = '[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}';
 

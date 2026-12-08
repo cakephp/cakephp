@@ -20,10 +20,6 @@ class LiteralArgument implements LiteralArgumentInterface
 
     protected mixed $value;
 
-    /**
-     * @param mixed $value
-     * @param string|null $type
-     */
     public function __construct(mixed $value, ?string $type = null)
     {
         if (

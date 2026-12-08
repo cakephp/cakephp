@@ -47,50 +47,36 @@ abstract class Association
 
     /**
      * Strategy name to use joins for fetching associated records
-     *
-     * @var string
      */
     public const string STRATEGY_JOIN = 'join';
 
     /**
      * Strategy name to use a subquery for fetching associated records
-     *
-     * @var string
      */
     public const string STRATEGY_SUBQUERY = 'subquery';
 
     /**
      * Strategy name to use a select for fetching associated records
-     *
-     * @var string
      */
     public const string STRATEGY_SELECT = 'select';
 
     /**
      * Association type for one to one associations.
-     *
-     * @var string
      */
     public const string ONE_TO_ONE = 'oneToOne';
 
     /**
      * Association type for one to many associations.
-     *
-     * @var string
      */
     public const string ONE_TO_MANY = 'oneToMany';
 
     /**
      * Association type for many to many associations.
-     *
-     * @var string
      */
     public const string MANY_TO_MANY = 'manyToMany';
 
     /**
      * Association type for many to one associations.
-     *
-     * @var string
      */
     public const string MANY_TO_ONE = 'manyToOne';
 
@@ -122,8 +108,6 @@ abstract class Association
     /**
      * A list of conditions to be always included when fetching records from
      * the target association
-     *
-     * @var \Closure|array
      */
     protected Closure|array $conditions = [];
 
@@ -141,8 +125,6 @@ abstract class Association
 
     /**
      * Target table instance
-     *
-     * @var \Cake\ORM\Table
      */
     protected Table $targetTable;
 

@@ -70,8 +70,6 @@ abstract class Driver implements LoggerAwareInterface
 
     /**
      * Instance of PDO.
-     *
-     * @var \PDO|null
      */
     protected ?PDO $pdo = null;
 
@@ -108,8 +106,6 @@ abstract class Driver implements LoggerAwareInterface
 
     /**
      * Identifier quoter
-     *
-     * @var \Cake\Database\IdentifierQuoter|null
      */
     protected ?IdentifierQuoter $quoter = null;
 
@@ -130,8 +126,6 @@ abstract class Driver implements LoggerAwareInterface
 
     /**
      * The schema dialect for this driver
-     *
-     * @var \Cake\Database\Schema\SchemaDialect
      */
     protected SchemaDialect $schemaDialect;
 

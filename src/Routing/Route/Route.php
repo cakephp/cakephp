@@ -95,8 +95,6 @@ class Route
 
     /**
      * Regex for matching braced placeholders in route template.
-     *
-     * @var string
      */
     protected const string PLACEHOLDER_REGEX = '#\{([a-z][a-z0-9-_]*)\}#i';
 
@@ -451,7 +449,7 @@ class Route
                 $method = $this->normalizeAndValidateMethods($method);
             }
         } catch (InvalidArgumentException $e) {
-            throw new BadRequestException($e->getMessage());
+            throw new BadRequestException($e->getMessage(), previous: $e);
         }
 
         $compiledRoute = $this->compile();

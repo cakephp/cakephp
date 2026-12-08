@@ -61,8 +61,6 @@ class SmtpTransport extends AbstractTransport
 
     /**
      * Socket to SMTP server
-     *
-     * @var \Cake\Network\Socket
      */
     protected Socket $socket;
 

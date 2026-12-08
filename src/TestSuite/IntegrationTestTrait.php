@@ -94,15 +94,11 @@ trait IntegrationTestTrait
 
     /**
      * The response for the most recent request.
-     *
-     * @var \Psr\Http\Message\ResponseInterface|null
      */
     protected ?ResponseInterface $response = null;
 
     /**
      * The exception being thrown if the case.
-     *
-     * @var \Throwable|null
      */
     protected ?Throwable $exception = null;
 
@@ -118,8 +114,6 @@ trait IntegrationTestTrait
 
     /**
      * The controller used in the last request.
-     *
-     * @var \Cake\Controller\Controller|null
      */
     protected ?Controller $controller = null;
 
@@ -135,8 +129,6 @@ trait IntegrationTestTrait
 
     /**
      * The session instance from the last request
-     *
-     * @var \Cake\Http\Session|null
      */
     protected ?Session $requestSession = null;
 

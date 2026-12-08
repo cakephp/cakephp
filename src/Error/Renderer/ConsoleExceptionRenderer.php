@@ -32,9 +32,6 @@ use Throwable;
  */
 class ConsoleExceptionRenderer implements ExceptionRendererInterface
 {
-    /**
-     * @var \Cake\Console\ConsoleOutput
-     */
     private ConsoleOutput $output;
 
     private bool $trace;

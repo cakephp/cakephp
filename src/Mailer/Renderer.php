@@ -30,8 +30,6 @@ class Renderer
 
     /**
      * Constant for folder name containing email templates.
-     *
-     * @var string
      */
     public const string TEMPLATE_FOLDER = 'email';
 

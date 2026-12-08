@@ -70,8 +70,6 @@ class TestFixture implements FixtureInterface
 
     /**
      * The schema for this fixture.
-     *
-     * @var \Cake\Database\Schema\TableSchemaInterface&\Cake\Database\Schema\SqlGeneratorInterface
      */
     protected TableSchemaInterface&SqlGeneratorInterface $schema;
 

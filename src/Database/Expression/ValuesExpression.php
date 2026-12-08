@@ -43,8 +43,6 @@ class ValuesExpression implements ExpressionInterface
 
     /**
      * The Query object to use as a values expression
-     *
-     * @var \Cake\Database\Query|null
      */
     protected ?Query $query = null;
 

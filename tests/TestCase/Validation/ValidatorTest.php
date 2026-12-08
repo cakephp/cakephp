@@ -3012,7 +3012,6 @@ class ValidatorTest extends TestCase
     protected function assertProxyMethod($validator, $method, $extra = null, $pass = [], $name = null): void
     {
         $validator->remove('username', $method);
-        $name = $name ?: $method;
         if ($extra !== null) {
             $this->assertSame($validator, $validator->{$method}('username', $extra));
         } else {

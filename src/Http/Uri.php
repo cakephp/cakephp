@@ -38,15 +38,11 @@ class Uri implements UriInterface, Stringable
 {
     /**
      * Unreserved characters as defined in RFC 3986 section 2.3.
-     *
-     * @var string
      */
     protected const string CHAR_UNRESERVED = 'a-zA-Z0-9_\-\.~';
 
     /**
      * Sub-delimiter characters as defined in RFC 3986 section 2.2.
-     *
-     * @var string
      */
     protected const string CHAR_SUB_DELIMS = '!\$&\'\(\)\*\+,;=';
 
@@ -71,8 +67,6 @@ class Uri implements UriInterface, Stringable
 
     /**
      * PSR-7 permits a relative path even when an authority is present.
-     *
-     * @var string
      */
     protected string $path = '';
 

@@ -33,8 +33,6 @@ trait RulesAwareTrait
 {
     /**
      * The domain rules to be applied to entities saved by this table
-     *
-     * @var \Cake\Datasource\RulesChecker|null
      */
     protected ?RulesChecker $rulesChecker = null;
 

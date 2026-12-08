@@ -69,7 +69,7 @@ class PagesController extends AppController
             if (Configure::read('debug')) {
                 throw $e;
             }
-            throw new NotFoundException();
+            throw new NotFoundException('Not Found', previous: $e);
         }
     }
 }

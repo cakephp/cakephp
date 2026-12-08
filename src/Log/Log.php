@@ -131,8 +131,6 @@ class Log
 
     /**
      * LogEngineRegistry class
-     *
-     * @var \Cake\Log\LogEngineRegistry
      */
     protected static LogEngineRegistry $registry;
 

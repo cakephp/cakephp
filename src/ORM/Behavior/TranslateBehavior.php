@@ -75,8 +75,6 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
 
     /**
      * Translation strategy instance.
-     *
-     * @var \Cake\ORM\Behavior\Translate\TranslateStrategyInterface|null
      */
     protected ?TranslateStrategyInterface $strategy = null;
 

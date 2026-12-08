@@ -114,7 +114,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      * This object contains all the information about a request and several methods for reading
      * additional information about the request.
      *
-     * @var \Cake\Http\ServerRequest
      * @link https://book.cakephp.org/5/en/controllers/request-response.html#request
      */
     protected ServerRequest $request;
@@ -122,7 +121,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * An instance of a Response object that contains information about the impending response
      *
-     * @var \Cake\Http\Response
      * @link https://book.cakephp.org/5/en/controllers/request-response.html#response
      */
     protected Response $response;
@@ -154,8 +152,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
 
     /**
      * Instance of ComponentRegistry used to create Components
-     *
-     * @var \Cake\Controller\ComponentRegistry|null
      */
     protected ?ComponentRegistry $components = null;
 

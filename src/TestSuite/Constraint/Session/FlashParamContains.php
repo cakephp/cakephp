@@ -27,9 +27,6 @@ use PHPUnit\Framework\Constraint\Constraint;
  */
 class FlashParamContains extends Constraint
 {
-    /**
-     * @var \Cake\Http\Session
-     */
     protected Session $session;
 
     /**

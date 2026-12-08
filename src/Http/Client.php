@@ -172,22 +172,16 @@ class Client implements EventDispatcherInterface, ClientInterface
      *
      * Cookies are indexed by the cookie's domain or
      * request host name.
-     *
-     * @var \Cake\Http\Cookie\CookieCollection
      */
     protected CookieCollection $cookies;
 
     /**
      * Mock adapter for stubbing requests in tests.
-     *
-     * @var \Cake\Http\Client\Adapter\Mock|null
      */
     protected static ?MockAdapter $mockAdapter = null;
 
     /**
      * Adapter for sending requests.
-     *
-     * @var \Cake\Http\Client\AdapterInterface
      */
     protected AdapterInterface $adapter;
 

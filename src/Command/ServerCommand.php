@@ -29,15 +29,11 @@ class ServerCommand extends Command
 {
     /**
      * Default ServerHost
-     *
-     * @var string
      */
     public const string DEFAULT_HOST = 'localhost';
 
     /**
      * Default ListenPort
-     *
-     * @var int
      */
     public const int DEFAULT_PORT = 8765;
 

@@ -32,8 +32,6 @@ class SchemaCache
 {
     /**
      * Schema
-     *
-     * @var \Cake\Database\Schema\CachedCollection
      */
     protected CachedCollection $schema;
 

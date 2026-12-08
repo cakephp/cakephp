@@ -34,8 +34,6 @@ trait TranslateStrategyTrait
 
     /**
      * Table instance
-     *
-     * @var \Cake\ORM\Table
      */
     protected Table $table;
 
@@ -47,8 +45,6 @@ trait TranslateStrategyTrait
 
     /**
      * Instance of Table responsible for translating
-     *
-     * @var \Cake\ORM\Table
      */
     protected Table $translationTable;
 

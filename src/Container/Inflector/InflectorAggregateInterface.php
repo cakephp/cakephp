@@ -11,14 +11,7 @@ use IteratorAggregate;
  */
 interface InflectorAggregateInterface extends ContainerAwareInterface, IteratorAggregate
 {
-    /**
-     * @param string $type
-     * @param callable|null $callback
-     */
     public function add(string $type, ?callable $callback = null): Inflector;
 
-    /**
-     * @param object $object
-     */
-    public function inflect(object $object): mixed;
+    public function inflect(mixed $object): mixed;
 }

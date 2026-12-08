@@ -62,9 +62,6 @@ abstract class TestCase extends BaseTestCase
      */
     protected array $fixtures = [];
 
-    /**
-     * @var \Cake\TestSuite\Fixture\FixtureStrategyInterface|null
-     */
     protected ?FixtureStrategyInterface $fixtureStrategy = null;
 
     /**
@@ -84,9 +81,6 @@ abstract class TestCase extends BaseTestCase
      */
     private array $pluginsBeforeTest = [];
 
-    /**
-     * @var \Cake\Error\PhpError|null
-     */
     private ?PhpError $capturedError = null;
 
     /**

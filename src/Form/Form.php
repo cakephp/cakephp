@@ -45,15 +45,11 @@ class Form implements EventListenerInterface, EventDispatcherInterface, Validato
 
     /**
      * The alias this object is assigned to validators as.
-     *
-     * @var string
      */
     public const string VALIDATOR_PROVIDER_NAME = 'form';
 
     /**
      * The name of the event dispatched when a validator has been built.
-     *
-     * @var string
      */
     public const string BUILD_VALIDATOR_EVENT = 'Form.buildValidator';
 
@@ -66,8 +62,6 @@ class Form implements EventListenerInterface, EventDispatcherInterface, Validato
 
     /**
      * The schema used by this form.
-     *
-     * @var \Cake\Form\Schema|null
      */
     protected ?Schema $schema = null;
 

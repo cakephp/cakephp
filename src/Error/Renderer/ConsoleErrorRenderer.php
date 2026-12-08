@@ -27,9 +27,6 @@ use Cake\Error\PhpError;
  */
 class ConsoleErrorRenderer implements ErrorRendererInterface
 {
-    /**
-     * @var \Cake\Console\ConsoleOutput
-     */
     protected ConsoleOutput $output;
 
     protected bool $trace = false;

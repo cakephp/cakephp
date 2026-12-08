@@ -53,22 +53,16 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
 
     /**
      * Indicates that the operation should append to the list
-     *
-     * @var int
      */
     public const int APPEND = 0;
 
     /**
      * Indicates that the operation should prepend to the list
-     *
-     * @var int
      */
     public const int PREPEND = 1;
 
     /**
      * Indicates that the operation should overwrite the list
-     *
-     * @var bool
      */
     public const bool OVERWRITE = true;
 
@@ -104,16 +98,12 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
     /**
      * A callback used to calculate the total amount of
      * records this query will match when not using `limit`
-     *
-     * @var \Closure|null
      */
     protected ?Closure $counter = null;
 
     /**
      * Instance of a class responsible for storing association containments and
      * for eager loading them when this query is executed
-     *
-     * @var \Cake\ORM\EagerLoader|null
      */
     protected ?EagerLoader $eagerLoader = null;
 
@@ -166,8 +156,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
 
     /**
      * A query cacher instance if this query has caching enabled.
-     *
-     * @var \Cake\Datasource\QueryCacher|null
      */
     protected ?QueryCacher $cache = null;
 

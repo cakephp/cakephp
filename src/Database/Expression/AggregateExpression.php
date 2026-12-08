@@ -28,14 +28,8 @@ use Closure;
  */
 class AggregateExpression extends FunctionExpression implements WindowInterface
 {
-    /**
-     * @var \Cake\Database\Expression\QueryExpression|null
-     */
     protected ?QueryExpression $filter = null;
 
-    /**
-     * @var \Cake\Database\Expression\WindowExpression|null
-     */
     protected ?WindowExpression $window = null;
 
     /**

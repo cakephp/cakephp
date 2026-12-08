@@ -78,22 +78,16 @@ class DateTimeType extends BaseType implements BatchCastingInterface
 
     /**
      * Database time zone.
-     *
-     * @var \DateTimeZone|null
      */
     protected ?DateTimeZone $dbTimezone = null;
 
     /**
      * User time zone.
-     *
-     * @var \DateTimeZone|null
      */
     protected ?DateTimeZone $userTimezone = null;
 
     /**
      * Default time zone.
-     *
-     * @var \DateTimeZone
      */
     protected DateTimeZone $defaultTimezone;
 

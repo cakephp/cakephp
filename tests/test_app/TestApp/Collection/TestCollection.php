@@ -6,9 +6,7 @@ namespace TestApp\Collection;
 use ArrayIterator;
 use Cake\Collection\CollectionInterface;
 use Cake\Collection\CollectionTrait;
-use InvalidArgumentException;
 use IteratorIterator;
-use Traversable;
 
 class TestCollection extends IteratorIterator implements CollectionInterface
 {
@@ -21,11 +19,6 @@ class TestCollection extends IteratorIterator implements CollectionInterface
     {
         if (is_array($items)) {
             $items = new ArrayIterator($items);
-        }
-
-        if (!($items instanceof Traversable)) {
-            $msg = 'Only an array or \Traversable is allowed for Collection';
-            throw new InvalidArgumentException($msg);
         }
 
         parent::__construct($items);

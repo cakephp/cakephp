@@ -45,8 +45,6 @@ class LoggedQuery implements JsonSerializable, Stringable
 
     /**
      * Driver executing the query
-     *
-     * @var \Cake\Database\Driver|null
      */
     protected ?Driver $driver = null;
 
@@ -72,8 +70,6 @@ class LoggedQuery implements JsonSerializable, Stringable
 
     /**
      * The exception that was thrown by the execution of this query
-     *
-     * @var \Exception|null
      */
     protected ?Exception $error = null;
 
@@ -88,8 +84,6 @@ class LoggedQuery implements JsonSerializable, Stringable
      * passwords, tokens) out of file logs, structured loggers, and
      * remote breadcrumb sinks. Set once during application bootstrap;
      * applies to every LoggedQuery instance from then on.
-     *
-     * @var \Closure|null
      */
     protected static ?Closure $redactor = null;
 

@@ -78,8 +78,6 @@ class PhpEngine extends CacheEngine
 
     /**
      * True unless PhpEngine::active() fails
-     *
-     * @var bool
      */
     protected bool $init = true;
 

@@ -29,8 +29,6 @@ class TranslatorRegistry
 {
     /**
      * Fallback loader name.
-     *
-     * @var string
      */
     public const string FALLBACK_LOADER = '_fallback';
 
@@ -64,8 +62,6 @@ class TranslatorRegistry
      * A string is applied as-is. A Closure is invoked on every get() call and
      * must return a string. An empty result disables prefixing and restores
      * the legacy cache key format.
-     *
-     * @var \Closure|string
      */
     protected Closure|string $cacheKeyPrefix = '';
 
@@ -98,8 +94,6 @@ class TranslatorRegistry
     /**
      * A CacheEngine object that is used to remember translator across
      * requests.
-     *
-     * @var \Psr\SimpleCache\CacheInterface&\Cake\Cache\CacheEngineInterface
      */
     protected CacheInterface&CacheEngineInterface $cacher;
 

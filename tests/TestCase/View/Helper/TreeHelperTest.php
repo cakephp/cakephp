@@ -39,14 +39,8 @@ class TreeHelperTest extends TestCase
         'core.NumberTrees',
     ];
 
-    /**
-     * @var \Cake\ORM\Table
-     */
     protected Table $table;
 
-    /**
-     * @var \Cake\View\Helper\TreeHelper
-     */
     protected TreeHelper $tree;
 
     /**
@@ -555,9 +549,6 @@ TEXT;
         $this->assertTextEquals($expected, $output);
     }
 
-    /**
-     * @param array $data
-     */
     protected function myCallback(array $data): ?string
     {
         /** @var \Cake\ORM\Entity $entity */
@@ -566,9 +557,6 @@ TEXT;
         return $entity['name'] . ($data['activePathElement'] ? ' (active)' : '');
     }
 
-    /**
-     * @param array $data
-     */
     protected function myCallbackSiblings(array $data): ?string
     {
         /** @var \Cake\ORM\Entity $entity */
@@ -1039,9 +1027,6 @@ TEXT;
         $this->assertSame('<ul><li>A</li><li>B<ul><li>B1</li></ul></li></ul>', $output);
     }
 
-    /**
-     * @param array $data
-     */
     protected function myCallbackEntity(array $data): string
     {
         /** @var \Cake\ORM\Entity $entity */

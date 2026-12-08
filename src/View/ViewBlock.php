@@ -28,22 +28,16 @@ class ViewBlock
 {
     /**
      * Override content
-     *
-     * @var string
      */
     public const string OVERRIDE = 'override';
 
     /**
      * Append content
-     *
-     * @var string
      */
     public const string APPEND = 'append';
 
     /**
      * Prepend content
-     *
-     * @var string
      */
     public const string PREPEND = 'prepend';
 

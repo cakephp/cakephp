@@ -85,15 +85,11 @@ class View implements EventDispatcherInterface
 
     /**
      * Helpers collection
-     *
-     * @var \Cake\View\HelperRegistry|null
      */
     protected ?HelperRegistry $helperRegistry = null;
 
     /**
      * ViewBlock instance.
-     *
-     * @var \Cake\View\ViewBlock
      */
     protected ViewBlock $Blocks;
 
@@ -170,15 +166,11 @@ class View implements EventDispatcherInterface
      * An instance of a \Cake\Http\ServerRequest object that contains information about the current request.
      * This object contains all the information about a request and several methods for reading
      * additional information about the request.
-     *
-     * @var \Cake\Http\ServerRequest
      */
     protected ServerRequest $request;
 
     /**
      * Reference to the Response object
-     *
-     * @var \Cake\Http\Response
      */
     protected Response $response;
 
@@ -262,44 +254,32 @@ class View implements EventDispatcherInterface
 
     /**
      * Constant for view file type 'template'.
-     *
-     * @var string
      */
     public const string TYPE_TEMPLATE = 'template';
 
     /**
      * Constant for view file type 'element'
-     *
-     * @var string
      */
     public const string TYPE_ELEMENT = 'element';
 
     /**
      * Constant for view file type 'layout'
-     *
-     * @var string
      */
     public const string TYPE_LAYOUT = 'layout';
 
     /**
      * Constant for type used for App::path().
-     *
-     * @var string
      */
     public const string NAME_TEMPLATE = 'templates';
 
     /**
      * Constant for folder name containing files for overriding plugin templates.
-     *
-     * @var string
      */
     public const string PLUGIN_TEMPLATE_FOLDER = 'plugin';
 
     /**
      * The magic 'match-all' content type that views can use to
      * behave as a fallback during content-type negotiation.
-     *
-     * @var string
      */
     public const string TYPE_MATCH_ALL = '_match_all_';
 

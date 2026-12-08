@@ -4220,7 +4220,7 @@ class TableTest extends TestCase
             ],
         ];
         $entity = $articles->patchEntity($entity, $data, ['associated' => ['Tags._joinData']]);
-        $entity = $articles->save($entity);
+        $articles->save($entity);
 
         $expected = [
             [
