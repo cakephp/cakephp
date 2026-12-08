@@ -80,8 +80,6 @@ class FileEngine extends CacheEngine
 
     /**
      * True unless FileEngine::__active(); fails
-     *
-     * @var bool
      */
     protected bool $_init = true;
 
@@ -325,7 +323,6 @@ class FileEngine extends CacheEngine
      * Used to clear a directory of matching files.
      *
      * @param string $path The path to search.
-     * @return void
      */
     protected function _clearDirectory(string $path): void
     {
@@ -371,7 +368,6 @@ class FileEngine extends CacheEngine
      *
      * @param string $key The key to decrement
      * @param int $offset The number to offset
-     * @return int|false
      * @throws \LogicException
      */
     public function decrement(string $key, int $offset = 1): int|false
@@ -384,7 +380,6 @@ class FileEngine extends CacheEngine
      *
      * @param string $key The key to increment
      * @param int $offset The number to offset
-     * @return int|false
      * @throws \LogicException
      */
     public function increment(string $key, int $offset = 1): int|false
@@ -446,8 +441,6 @@ class FileEngine extends CacheEngine
 
     /**
      * Determine if cache directory is writable
-     *
-     * @return bool
      */
     protected function _active(): bool
     {
@@ -502,7 +495,7 @@ class FileEngine extends CacheEngine
         /** @var iterable<\SplFileInfo> $filtered */
         $filtered = new CallbackFilterIterator(
             $contents,
-            function (SplFileInfo $current) use ($group, $prefix) {
+            function (SplFileInfo $current) use ($group, $prefix): bool {
                 if (!$current->isFile()) {
                     return false;
                 }

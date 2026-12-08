@@ -1069,7 +1069,7 @@ class QueryRegressionTest extends TestCase
     {
         $table = $this->getTableLocator()->get('Comments');
         $ratio = $table->find()
-            ->select(function ($query) use ($table) {
+            ->select(function ($query) use ($table): array {
                 $allCommentsCount = $table->find()->select($query->func()->count('*'));
                 $countToFloat = $query->expr([$query->func()->count('*'), '1.0'])->setConjunction('*');
 
@@ -1553,7 +1553,7 @@ class QueryRegressionTest extends TestCase
 
         $query = $table
             ->find()
-            ->select(function (SelectQuery $q) use ($table) {
+            ->select(function (SelectQuery $q) use ($table): array {
                 return [
                     'value' => $q
                         ->func()
@@ -1580,7 +1580,7 @@ class QueryRegressionTest extends TestCase
 
         $query = $table
             ->find()
-            ->select(function (SelectQuery $q) use ($table) {
+            ->select(function (SelectQuery $q) use ($table): array {
                 return [
                     'value' => $q->func()->UPPER([
                         $table
@@ -1607,7 +1607,7 @@ class QueryRegressionTest extends TestCase
 
         $query = $table
             ->find()
-            ->select(function (SelectQuery $q) use ($table) {
+            ->select(function (SelectQuery $q) use ($table): array {
                 return [
                     'value' => $q
                         ->func()
@@ -1643,7 +1643,7 @@ class QueryRegressionTest extends TestCase
 
         $query = $table
             ->find()
-            ->select(function (SelectQuery $q) use ($table) {
+            ->select(function (SelectQuery $q) use ($table): array {
                 return [
                     'value' => $q->func()->coalesce([
                         $table
@@ -1672,7 +1672,7 @@ class QueryRegressionTest extends TestCase
 
         $query = $table
             ->find()
-            ->select(function (SelectQuery $q) use ($table) {
+            ->select(function (SelectQuery $q) use ($table): array {
                 return [
                     'value' => $q->func()->concat([
                         $table
@@ -1699,7 +1699,7 @@ class QueryRegressionTest extends TestCase
 
         $query = $table
             ->find()
-            ->select(function (SelectQuery $q) use ($table) {
+            ->select(function (SelectQuery $q) use ($table): array {
                 return [
                     'value' => $q->func()->concat([
                         $table

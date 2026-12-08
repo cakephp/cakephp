@@ -29,9 +29,6 @@ use InvalidArgumentException;
  */
 class DateType extends BaseType implements BatchCastingInterface
 {
-    /**
-     * @var string
-     */
     protected string $_format = 'Y-m-d';
 
     /**
@@ -43,8 +40,6 @@ class DateType extends BaseType implements BatchCastingInterface
 
     /**
      * Whether `marshal()` should use locale-aware parser with `_localeMarshalFormat`.
-     *
-     * @var bool
      */
     protected bool $_useLocaleMarshal = false;
 
@@ -52,8 +47,6 @@ class DateType extends BaseType implements BatchCastingInterface
      * The locale-aware format `marshal()` uses when `_useLocaleParser` is true.
      *
      * See `Cake\I18n\Date::parseDate()` for accepted formats.
-     *
-     * @var string|int|null
      */
     protected string|int|null $_localeMarshalFormat = null;
 
@@ -246,7 +239,6 @@ class DateType extends BaseType implements BatchCastingInterface
     }
 
     /**
-     * @param string $value
      * @return \Cake\I18n\Date|null
      */
     protected function _parseLocaleValue(string $value): ?Date

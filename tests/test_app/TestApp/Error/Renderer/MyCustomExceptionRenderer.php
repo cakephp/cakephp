@@ -13,9 +13,6 @@ class MyCustomExceptionRenderer extends WebExceptionRenderer
         MissingWidgetThing::class => 404,
     ];
 
-    /**
-     * @param \Cake\Controller\Controller $controller
-     */
     public function setController(Controller $controller): void
     {
         $this->controller = $controller;

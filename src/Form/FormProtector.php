@@ -34,8 +34,6 @@ class FormProtector
 {
     /**
      * Fields list.
-     *
-     * @var array
      */
     protected array $fields = [];
 
@@ -48,8 +46,6 @@ class FormProtector
 
     /**
      * Error message providing detail for failed validation.
-     *
-     * @var string|null
      */
     protected ?string $debugMessage = null;
 
@@ -59,7 +55,6 @@ class FormProtector
      * @param mixed $formData Form data.
      * @param string $url URL form was POSTed to.
      * @param string $sessionId Session id for hash generation.
-     * @return bool
      */
     public function validate(mixed $formData, string $url, string $sessionId): bool
     {
@@ -211,8 +206,6 @@ class FormProtector
 
     /**
      * Get validation error message.
-     *
-     * @return string|null
      */
     public function getError(): ?string
     {
@@ -294,7 +287,6 @@ class FormProtector
      * Return the fields list for the hash calculation
      *
      * @param array $formData Data array
-     * @return array
      */
     protected function extractFields(array $formData): array
     {
@@ -441,7 +433,6 @@ class FormProtector
      * @param array<string> $unlockedFields Unlocked fields.
      * @param string $url Form URL.
      * @param string $sessionId Session Id.
-     * @return string
      */
     protected function generateHash(array $fields, array $unlockedFields, string $url, string $sessionId): string
     {

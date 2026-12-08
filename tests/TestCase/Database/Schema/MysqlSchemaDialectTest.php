@@ -2109,7 +2109,7 @@ SQL;
 
         $this->pdo = Mockery::mock(PDOMocked::class);
         $this->pdo->shouldReceive('quote')
-            ->andReturnUsing(function ($value) {
+            ->andReturnUsing(function ($value): string {
                 return "'{$value}'";
             });
 

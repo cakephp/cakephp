@@ -163,7 +163,7 @@ class ValidatorTest extends TestCase
         $validator->setProvider('test', $this);
 
         $inner = new Validator();
-        $inner->add('username', 'not-blank', ['rule' => function () use ($inner, $validator) {
+        $inner->add('username', 'not-blank', ['rule' => function () use ($inner, $validator): bool {
             $this->assertSame($validator->providers(), $inner->providers(), 'Providers should match');
 
             return false;
@@ -224,7 +224,7 @@ class ValidatorTest extends TestCase
         $validator->setProvider('test', $this);
 
         $inner = new Validator();
-        $inner->add('comment', 'not-blank', ['rule' => function () use ($inner, $validator) {
+        $inner->add('comment', 'not-blank', ['rule' => function () use ($inner, $validator): bool {
             $this->assertSame($validator->providers(), $inner->providers(), 'Providers should match');
 
             return false;
@@ -772,7 +772,7 @@ class ValidatorTest extends TestCase
         $validator->allowEmptyString(
             'title',
             'very required',
-            function ($context) {
+            function ($context): bool {
                 return $context['data']['otherField'] === true;
             },
         )
@@ -1649,7 +1649,7 @@ class ValidatorTest extends TestCase
     {
         $validator = new Validator();
         $validator->add('name', 'myRule', [
-            'rule' => function ($data) {
+            'rule' => function ($data): string {
                 $this->assertSame('foo', $data);
 
                 return 'You fail';
@@ -3143,7 +3143,7 @@ class ValidatorTest extends TestCase
 
         $nestedValidator = new Validator();
         $nestedValidator->add('nested_field', 'custom', [
-            'rule' => function ($value, $context) use (&$contextCapture) {
+            'rule' => function ($value, $context) use (&$contextCapture): bool {
                 $contextCapture = $context;
                 // Access parent data through context
                 if (isset($context['parentContext'])) {
@@ -3193,7 +3193,7 @@ class ValidatorTest extends TestCase
 
         $nestedValidator = new Validator();
         $nestedValidator->add('item_name', 'custom', [
-            'rule' => function ($value, $context) use (&$contextCaptures) {
+            'rule' => function ($value, $context) use (&$contextCaptures): bool {
                 $contextCaptures[] = $context;
                 // Validate based on index
                 if (isset($context['nestedManyIndex']) && $context['nestedManyIndex'] === 0) {

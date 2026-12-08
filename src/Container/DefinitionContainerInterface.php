@@ -13,7 +13,6 @@ interface DefinitionContainerInterface extends ContainerInterface
     /**
      * @param string $id
      * @param mixed $concrete
-     * @return \Cake\Container\Definition\DefinitionInterface
      */
     public function add(string $id, mixed $concrete = null): DefinitionInterface;
 
@@ -26,32 +25,27 @@ interface DefinitionContainerInterface extends ContainerInterface
      * - `[Foo::class => [Bar::class]]` - class with constructor arguments
      *
      * @param array<int|string, array<class-string>|class-string> $definitions
-     * @return self
      */
     public function addDefinitions(array $definitions): self;
 
     /**
      * @param \Cake\Container\ServiceProvider\ServiceProviderInterface $provider
-     * @return self
      */
     public function addServiceProvider(ServiceProviderInterface $provider): self;
 
     /**
      * @param string $id
      * @param mixed $concrete
-     * @return \Cake\Container\Definition\DefinitionInterface
      */
     public function addShared(string $id, mixed $concrete = null): DefinitionInterface;
 
     /**
      * @param string $id
-     * @return \Cake\Container\Definition\DefinitionInterface
      */
     public function extend(string $id): DefinitionInterface;
 
     /**
      * @param mixed $id
-     * @return mixed
      */
     public function getNew(mixed $id): mixed;
 
@@ -62,14 +56,12 @@ interface DefinitionContainerInterface extends ContainerInterface
      * or delegate containers.
      *
      * @param string $id
-     * @return bool
      */
     public function hasDefinition(string $id): bool;
 
     /**
      * @param string $type
      * @param callable|null $callback
-     * @return \Cake\Container\Inflector\InflectorInterface
      */
     public function inflector(string $type, ?callable $callback = null): InflectorInterface;
 }

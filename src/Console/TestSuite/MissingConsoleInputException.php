@@ -26,7 +26,6 @@ class MissingConsoleInputException extends RuntimeException
      * Update the exception message with the question text
      *
      * @param string $question The question text.
-     * @return void
      */
     public function setQuestion(string $question): void
     {

@@ -21,9 +21,6 @@ namespace Cake\Error\Debug;
  */
 class ScalarNode implements NodeInterface
 {
-    /**
-     * @var string
-     */
     private string $type;
 
     /**
@@ -45,8 +42,6 @@ class ScalarNode implements NodeInterface
 
     /**
      * Get the type of value
-     *
-     * @return string
      */
     public function getType(): string
     {

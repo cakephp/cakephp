@@ -82,15 +82,11 @@ class Form implements EventListenerInterface, EventDispatcherInterface, Validato
 
     /**
      * The errors if any
-     *
-     * @var array
      */
     protected array $_errors = [];
 
     /**
      * Form's data.
-     *
-     * @var array
      */
     protected array $_data = [];
 
@@ -309,7 +305,6 @@ class Form implements EventListenerInterface, EventDispatcherInterface, Validato
      * Used by `execute()` to execute the form's action.
      *
      * @param array $data Form data.
-     * @return bool
      * @deprecated 5.3.0 Override process() instead.
      */
     protected function _execute(array $data): bool
@@ -323,7 +318,6 @@ class Form implements EventListenerInterface, EventDispatcherInterface, Validato
      * Used by `execute()` to execute the form's action.
      *
      * @param array $data Form data.
-     * @return bool
      */
     protected function process(array $data): bool
     {

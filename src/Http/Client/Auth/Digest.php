@@ -66,22 +66,16 @@ class Digest
 
     /**
      * Algorithm
-     *
-     * @var string
      */
     protected string $algorithm;
 
     /**
      * Hash type
-     *
-     * @var string
      */
     protected string $hashType;
 
     /**
      * Is Sess algorithm
-     *
-     * @var bool
      */
     protected bool $isSessAlgorithm = false;
 

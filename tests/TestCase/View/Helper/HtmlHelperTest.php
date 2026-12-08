@@ -1906,7 +1906,6 @@ class HtmlHelperTest extends TestCase
      * test canonical and pagination meta links
      *
      * @param string $type
-     * @param array $url
      * @param string $expectedUrl
      */
     #[DataProvider('dataMetaLinksProvider')]

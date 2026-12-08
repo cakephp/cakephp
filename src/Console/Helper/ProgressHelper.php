@@ -48,22 +48,16 @@ class ProgressHelper extends Helper
 
     /**
      * The current progress.
-     *
-     * @var float|int
      */
     protected float|int $_progress = 0;
 
     /**
      * The total number of 'items' to progress through.
-     *
-     * @var int
      */
     protected int $_total = self::DEFAULT_TOTAL;
 
     /**
      * The width of the bar.
-     *
-     * @var int
      */
     protected int $_width = self::DEFAULT_WIDTH;
 
@@ -78,7 +72,6 @@ class ProgressHelper extends Helper
      * - `callback` The callback that will be called in a loop to advance the progress bar.
      *
      * @param array $args The arguments/options to use when outputting the progress bar.
-     * @return void
      */
     public function output(array $args): void
     {

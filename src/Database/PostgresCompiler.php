@@ -30,8 +30,6 @@ class PostgresCompiler extends QueryCompiler
      * Always quote aliases in SELECT clause.
      *
      * Postgres auto converts unquoted identifiers to lower case.
-     *
-     * @var bool
      */
     protected bool $_quotedSelectAliases = true;
 
@@ -59,7 +57,6 @@ class PostgresCompiler extends QueryCompiler
      * @param array $parts list of fields to be transformed to string
      * @param \Cake\Database\Query $query The query that is being compiled
      * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholder
-     * @return string
      */
     protected function _buildHavingPart(array $parts, Query $query, ValueBinder $binder): string
     {

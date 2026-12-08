@@ -79,7 +79,6 @@ class ConsoleOptionParser
      * Description text - displays before options when help is generated
      *
      * @see \Cake\Console\ConsoleOptionParser::setDescription()
-     * @var string
      */
     protected string $_description = '';
 
@@ -87,7 +86,6 @@ class ConsoleOptionParser
      * Epilog text - displays after options when help is generated
      *
      * @see \Cake\Console\ConsoleOptionParser::setEpilog()
-     * @var string
      */
     protected string $_epilog = '';
 
@@ -116,15 +114,11 @@ class ConsoleOptionParser
 
     /**
      * Command name.
-     *
-     * @var string
      */
     protected string $_command = '';
 
     /**
      * Array of args (argv).
-     *
-     * @var array
      */
     protected array $_tokens = [];
 
@@ -132,7 +126,6 @@ class ConsoleOptionParser
      * Root alias used in help output
      *
      * @see \Cake\Console\HelpFormatter::setAlias()
-     * @var string
      */
     protected string $rootName = 'cake';
 
@@ -198,7 +191,6 @@ class ConsoleOptionParser
      *
      * @param array<string, mixed> $spec The spec to build the OptionParser with.
      * @param bool $defaultOptions Whether to add `--verbose`, `--quiet`, and `--no-interaction`.
-     * @return static
      */
     public static function buildFromArray(array $spec, bool $defaultOptions = true): static
     {
@@ -808,7 +800,6 @@ class ConsoleOptionParser
      * Check to see if $name has an option (short/long) defined for it.
      *
      * @param string $name The name of the option.
-     * @return bool
      */
     protected function _optionExists(string $name): bool
     {

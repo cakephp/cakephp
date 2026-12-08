@@ -1297,7 +1297,7 @@ class FinderTest extends TestCase
         $finder = new Finder();
         $files = $finder
             ->in(FsFixture::path('root/src'))
-            ->filter(function (SplFileInfo $file) {
+            ->filter(function (SplFileInfo $file): bool {
                 // Only files with "Controller" in name
                 return str_contains($file->getFilename(), 'Controller');
             })
@@ -1322,7 +1322,7 @@ class FinderTest extends TestCase
         $files = $finder
             ->in(FsFixture::path('root/src'))
             ->filter(fn(SplFileInfo $file) => str_contains($file->getFilename(), 'User'))
-            ->filter(fn(SplFileInfo $file) => !str_contains($file->getFilename(), 'Table'))
+            ->filter(fn(SplFileInfo $file): bool => !str_contains($file->getFilename(), 'Table'))
             ->files();
 
         $filenames = [];
@@ -1345,7 +1345,7 @@ class FinderTest extends TestCase
         $finder = new Finder();
         $files = $finder
             ->in(FsFixture::path('root'))
-            ->filter(function (SplFileInfo $file, string $relativePath) {
+            ->filter(function (SplFileInfo $file, string $relativePath): bool {
                 // Only files in src directory
                 return str_starts_with($relativePath, 'src');
             })
@@ -1369,7 +1369,7 @@ class FinderTest extends TestCase
         $files = $finder
             ->in(FsFixture::path('root/src'))
             ->name('*Controller.php')
-            ->filter(fn(SplFileInfo $file) => strlen($file->getFilename()) > 18)
+            ->filter(fn(SplFileInfo $file): bool => strlen($file->getFilename()) > 18)
             ->files();
 
         $filenames = [];

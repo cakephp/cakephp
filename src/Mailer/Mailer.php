@@ -141,7 +141,6 @@ class Mailer implements EventListenerInterface
     /**
      * Mailer's name.
      *
-     * @var string
      * @deprecated 5.4.0 This property is unused.
      */
     public static string $name;
@@ -193,9 +192,6 @@ class Mailer implements EventListenerInterface
      */
     protected static array $_dsnClassMap = [];
 
-    /**
-     * @var array|null
-     */
     protected ?array $logConfig = null;
 
     /**
@@ -216,8 +212,6 @@ class Mailer implements EventListenerInterface
 
     /**
      * Get the view builder.
-     *
-     * @return \Cake\View\ViewBuilder
      */
     public function viewBuilder(): ViewBuilder
     {
@@ -226,8 +220,6 @@ class Mailer implements EventListenerInterface
 
     /**
      * Get email renderer.
-     *
-     * @return \Cake\Mailer\Renderer
      */
     public function getRenderer(): Renderer
     {
@@ -249,8 +241,6 @@ class Mailer implements EventListenerInterface
 
     /**
      * Get message instance.
-     *
-     * @return \Cake\Mailer\Message
      */
     public function getMessage(): Message
     {
@@ -475,8 +465,6 @@ class Mailer implements EventListenerInterface
 
     /**
      * Gets the transport.
-     *
-     * @return \Cake\Mailer\AbstractTransport
      */
     public function getTransport(): AbstractTransport
     {
@@ -492,8 +480,6 @@ class Mailer implements EventListenerInterface
 
     /**
      * Backup message, renderer, transport instances before an action is run.
-     *
-     * @return void
      */
     protected function backup(): void
     {
@@ -552,7 +538,6 @@ class Mailer implements EventListenerInterface
      * Log the email message delivery.
      *
      * @param array{headers: string, message: string, ...} $contents The content with 'headers' and 'message' keys.
-     * @return void
      */
     protected function logDelivery(array $contents): void
     {
@@ -571,7 +556,6 @@ class Mailer implements EventListenerInterface
      * Set logging config.
      *
      * @param array<string, mixed>|string|true $log Log config.
-     * @return void
      */
     protected function setLogConfig(array|string|bool $log): void
     {
@@ -593,7 +577,6 @@ class Mailer implements EventListenerInterface
      * Converts given value to string
      *
      * @param array<string>|string $value The value to convert
-     * @return string
      */
     protected function flatten(array|string $value): string
     {

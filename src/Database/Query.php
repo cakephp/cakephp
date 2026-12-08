@@ -83,15 +83,11 @@ abstract class Query implements ExpressionInterface, Stringable
 
     /**
      * Connection role ('read' or 'write')
-     *
-     * @var string
      */
     protected string $connectionRole = Connection::ROLE_WRITE;
 
     /**
      * Type of this query (select, insert, update, delete).
-     *
-     * @var string
      */
     protected string $_type;
 
@@ -131,8 +127,6 @@ abstract class Query implements ExpressionInterface, Stringable
      * Indicates whether internal state of this query was changed, this is used to
      * discard internal cached objects such as the transformed query or the reference
      * to the executed statement.
-     *
-     * @var bool
      */
     protected bool $_dirty = false;
 
@@ -188,8 +182,6 @@ abstract class Query implements ExpressionInterface, Stringable
 
     /**
      * Gets the connection instance to be used for executing and transforming this query.
-     *
-     * @return \Cake\Database\Connection
      */
     public function getConnection(): Connection
     {
@@ -198,8 +190,6 @@ abstract class Query implements ExpressionInterface, Stringable
 
     /**
      * Returns the connection role ('read' or 'write')
-     *
-     * @return string
      */
     public function getConnectionRole(): string
     {
@@ -212,7 +202,6 @@ abstract class Query implements ExpressionInterface, Stringable
      * See `Query::getConnectionRole()` for role options.
      *
      * @param string|null $role Connection role
-     * @return \Cake\Database\Driver
      */
     public function getDriver(?string $role = null): Driver
     {
@@ -236,8 +225,6 @@ abstract class Query implements ExpressionInterface, Stringable
      *
      * This method can be overridden in query subclasses to decorate behavior
      * around query execution.
-     *
-     * @return \Cake\Database\StatementInterface
      */
     public function execute(): StatementInterface
     {
@@ -266,8 +253,6 @@ abstract class Query implements ExpressionInterface, Stringable
      *
      * The above example will change the published column to true for all false records, and return the number of
      * records that were updated.
-     *
-     * @return int
      */
     public function rowCountAndClose(): int
     {
@@ -295,7 +280,6 @@ abstract class Query implements ExpressionInterface, Stringable
      * values, `(string)$query` should be used, instead.
      *
      * @param \Cake\Database\ValueBinder|null $binder Value binder that generates parameter placeholders
-     * @return string
      */
     public function sql(?ValueBinder $binder = null): string
     {
@@ -1506,7 +1490,6 @@ abstract class Query implements ExpressionInterface, Stringable
      * ```
      *
      * @param string $identifier The identifier for an expression
-     * @return \Cake\Database\ExpressionInterface
      */
     public function identifier(string $identifier): ExpressionInterface
     {
@@ -1561,8 +1544,6 @@ abstract class Query implements ExpressionInterface, Stringable
 
     /**
      * Returns the type of this query (select, insert, update, delete)
-     *
-     * @return string
      */
     public function type(): string
     {
@@ -1584,7 +1565,6 @@ abstract class Query implements ExpressionInterface, Stringable
      * ```
      *
      * @param \Cake\Database\ExpressionInterface|array|string|null $rawExpression A string, array or anything you want wrapped in an expression object
-     * @return \Cake\Database\Expression\QueryExpression
      * @deprecated 5.3.0 Use `expr()` instead of `newExpr()`.
      */
     public function newExpr(ExpressionInterface|array|string|null $rawExpression = null): QueryExpression
@@ -1609,7 +1589,6 @@ abstract class Query implements ExpressionInterface, Stringable
      * ```
      *
      * @param \Cake\Database\ExpressionInterface|array|string|null $rawExpression A string, array or anything you want wrapped in an expression object
-     * @return \Cake\Database\Expression\QueryExpression
      */
     public function expr(ExpressionInterface|array|string|null $rawExpression = null): QueryExpression
     {
@@ -1632,8 +1611,6 @@ abstract class Query implements ExpressionInterface, Stringable
      * $query->func()->count('*');
      * $query->func()->dateDiff(['2012-01-05', '2012-01-02'])
      * ```
-     *
-     * @return \Cake\Database\FunctionsBuilder
      */
     public function func(): FunctionsBuilder
     {
@@ -1670,7 +1647,6 @@ abstract class Query implements ExpressionInterface, Stringable
      * - intersect: array
      *
      * @param string $name name of the clause to be returned
-     * @return mixed
      * @throws \InvalidArgumentException When the named clause does not exist.
      */
     public function clause(string $name): mixed
@@ -1727,7 +1703,6 @@ abstract class Query implements ExpressionInterface, Stringable
      *   array of expressions.
      * @param \Closure $callback The callback to be executed for each ExpressionInterface
      *   found inside this query.
-     * @return void
      * @throws \Cake\Core\Exception\CakeException When called outside of `traverseExpressions()`.
      */
     protected function _expressionsVisitor(mixed $expression, Closure $callback): void
@@ -1788,8 +1763,6 @@ abstract class Query implements ExpressionInterface, Stringable
      * A ValueBinder is responsible for generating query placeholders and temporarily
      * associate values to those placeholders so that they can be passed correctly
      * to the statement object.
-     *
-     * @return \Cake\Database\ValueBinder
      */
     public function getValueBinder(): ValueBinder
     {
@@ -1821,7 +1794,6 @@ abstract class Query implements ExpressionInterface, Stringable
      *   to append.
      * @param string $conjunction type of conjunction to be used to operate part
      * @param array<string, string> $types Associative array of type names used to bind values to query
-     * @return void
      */
     protected function _conjugate(
         string $part,
@@ -1856,8 +1828,6 @@ abstract class Query implements ExpressionInterface, Stringable
     /**
      * Marks a query as dirty, removing any preprocessed information
      * from in memory caching.
-     *
-     * @return void
      */
     protected function _dirty(): void
     {
@@ -1902,8 +1872,6 @@ abstract class Query implements ExpressionInterface, Stringable
 
     /**
      * Returns string representation of this query (complete SQL statement).
-     *
-     * @return string
      */
     public function __toString(): string
     {

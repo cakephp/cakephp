@@ -193,7 +193,6 @@ class Helper implements EventListenerInterface
      * Implement this method to avoid having to overwrite the constructor and call parent.
      *
      * @param array<string, mixed> $config The configuration settings provided to this helper.
-     * @return void
      */
     public function initialize(array $config): void
     {

@@ -75,22 +75,16 @@ abstract class Cell implements EventDispatcherInterface, Stringable
 
     /**
      * The cell's action to invoke.
-     *
-     * @var string
      */
     protected string $action;
 
     /**
      * Arguments to pass to cell's action.
-     *
-     * @var array
      */
     protected array $args = [];
 
     /**
      * The plugin name this cell belongs to.
-     *
-     * @var string|null
      */
     protected ?string $plugin = null;
 
@@ -105,8 +99,6 @@ abstract class Cell implements EventDispatcherInterface, Stringable
 
     /**
      * Caching setup.
-     *
-     * @var array|bool
      */
     protected array|bool $_cache = false;
 
@@ -148,8 +140,6 @@ abstract class Cell implements EventDispatcherInterface, Stringable
      *
      * Implement this method to avoid having to overwrite
      * the constructor and calling parent::__construct().
-     *
-     * @return void
      */
     public function initialize(): void
     {
@@ -157,8 +147,6 @@ abstract class Cell implements EventDispatcherInterface, Stringable
 
     /**
      * Get the view builder being used.
-     *
-     * @return \Cake\View\ViewBuilder
      */
     public function viewBuilder(): ViewBuilder
     {

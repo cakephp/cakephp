@@ -53,22 +53,16 @@ class Cookie implements CookieInterface
 {
     /**
      * Cookie name
-     *
-     * @var string
      */
     protected string $name = '';
 
     /**
      * Raw Cookie value.
-     *
-     * @var array|string
      */
     protected array|string $value = '';
 
     /**
      * Whether a JSON value has been expanded into an array.
-     *
-     * @var bool
      */
     protected bool $isExpanded = false;
 
@@ -81,29 +75,21 @@ class Cookie implements CookieInterface
 
     /**
      * Path
-     *
-     * @var string
      */
     protected string $path = '/';
 
     /**
      * Domain
-     *
-     * @var string
      */
     protected string $domain = '';
 
     /**
      * Secure
-     *
-     * @var bool
      */
     protected bool $secure = false;
 
     /**
      * HTTP only
-     *
-     * @var bool
      */
     protected bool $httpOnly = false;
 
@@ -193,7 +179,6 @@ class Cookie implements CookieInterface
      *    `CookieInterface::SAMESITE_NONE` or `null`. Defaults to `null`.
      *
      * @param array<string, mixed> $options Default options.
-     * @return void
      */
     public static function setDefaults(array $options): void
     {
@@ -213,7 +198,6 @@ class Cookie implements CookieInterface
      * @param string $name Cookie name
      * @param array|string|float|int|bool $value Value of the cookie
      * @param array<string, mixed> $options Cookies options.
-     * @return static
      * @see \Cake\Http\Cookie\Cookie::setDefaults()
      */
     public static function create(string $name, array|string|float|int|bool $value, array $options = []): static
@@ -237,7 +221,6 @@ class Cookie implements CookieInterface
      * Converts non null expiry value into DateTimeInterface instance.
      *
      * @param \DateTimeInterface|string|int|null $expires Expiry value.
-     * @return \DateTimeInterface|null
      */
     protected static function dateTimeInstance(DateTimeInterface|string|int|null $expires): ?DateTimeInterface
     {
@@ -268,7 +251,6 @@ class Cookie implements CookieInterface
      *
      * @param string $cookie Cookie header string.
      * @param array<string, mixed> $defaults Default attributes.
-     * @return static
      * @see \Cake\Http\Cookie\Cookie::setDefaults()
      */
     public static function createFromHeaderString(string $cookie, array $defaults = []): static
@@ -330,8 +312,6 @@ class Cookie implements CookieInterface
 
     /**
      * Returns a header value as string
-     *
-     * @return string
      */
     public function toHeaderValue(): string
     {
@@ -400,7 +380,6 @@ class Cookie implements CookieInterface
      * Validates the cookie name
      *
      * @param string $name Name of the cookie
-     * @return void
      * @throws \InvalidArgumentException
      * @link https://tools.ietf.org/html/rfc2616#section-2.2 Rules for naming cookies.
      */
@@ -456,7 +435,6 @@ class Cookie implements CookieInterface
      * Setter for the value attribute.
      *
      * @param array|string|float|int|bool $value The value to store.
-     * @return void
      */
     protected function _setValue(array|string|float|int|bool $value): void
     {
@@ -649,7 +627,6 @@ class Cookie implements CookieInterface
      * Create SameSiteEnum instance.
      *
      * @param \Cake\Http\Cookie\SameSiteEnum|string|null $sameSite SameSite value
-     * @return \Cake\Http\Cookie\SameSiteEnum|null
      */
     protected static function resolveSameSiteEnum(SameSiteEnum|string|null $sameSite): ?SameSiteEnum
     {
@@ -667,7 +644,6 @@ class Cookie implements CookieInterface
      * on first use.
      *
      * @param string $path Path to check
-     * @return bool
      */
     public function check(string $path): bool
     {
@@ -686,7 +662,6 @@ class Cookie implements CookieInterface
      *
      * @param string $path Path to write to
      * @param mixed $value Value to write
-     * @return static
      */
     public function withAddedValue(string $path, mixed $value): static
     {
@@ -706,7 +681,6 @@ class Cookie implements CookieInterface
      * Create a new cookie without a specific path
      *
      * @param string $path Path to remove
-     * @return static
      */
     public function withoutAddedValue(string $path): static
     {
@@ -730,7 +704,6 @@ class Cookie implements CookieInterface
      * on first use.
      *
      * @param string|null $path Path to read the data from
-     * @return mixed
      */
     public function read(?string $path = null): mixed
     {
@@ -751,8 +724,6 @@ class Cookie implements CookieInterface
 
     /**
      * Checks if the cookie value was expanded
-     *
-     * @return bool
      */
     public function isExpanded(): bool
     {

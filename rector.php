@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\Config\RectorConfig;
-use Rector\Set\ValueObject\SetList;
 
 $cacheDir = getenv('RECTOR_CACHE_DIR') ?: sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'rector';
 
@@ -23,14 +22,12 @@ return RectorConfig::configure()
     ->withPhpSets()
     ->withAttributesSets()
 
-    ->withSets([
-        SetList::CODE_QUALITY,
-        SetList::CODING_STYLE,
-        SetList::DEAD_CODE,
-        SetList::EARLY_RETURN,
-        SetList::INSTANCEOF,
-        SetList::TYPE_DECLARATION,
-    ])
+    ->withPreparedSets(
+        deadCode: true,
+        codeQuality: true,
+        codingStyle: true,
+        typeDeclarations: true,
+    )
 
     ->withSkip([
         __DIR__ . '/tests/test_app/templates',
@@ -52,7 +49,6 @@ return RectorConfig::configure()
         \Rector\CodingStyle\Rector\FuncCall\StrictArraySearchRector::class,
         \Rector\CodingStyle\Rector\FuncCall\VersionCompareFuncCallToConstantRector::class,
         \Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector::class,
-        \Rector\CodingStyle\Rector\Stmt\NewlineAfterStatementRector::class,
         \Rector\CodingStyle\Rector\String_\UseClassKeywordForClassNameResolutionRector::class,
         \Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector::class,
         \Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector::class,
@@ -70,9 +66,6 @@ return RectorConfig::configure()
         \Rector\DeadCode\Rector\If_\RemoveAlwaysTrueIfConditionRector::class,
         \Rector\DeadCode\Rector\If_\RemoveDeadInstanceOfRector::class,
         \Rector\DeadCode\Rector\If_\UnwrapFutureCompatibleIfPhpVersionRector::class,
-        \Rector\DeadCode\Rector\MethodCall\RemoveNullArgOnNullDefaultParamRector::class => [
-            __DIR__ . '/tests/TestCase/Database/Expression/QueryExpressionTest.php',
-        ],
         \Rector\DeadCode\Rector\Node\RemoveNonExistingVarAnnotationRector::class,
         \Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector::class,
         \Rector\Php56\Rector\FuncCall\PowToExpRector::class,

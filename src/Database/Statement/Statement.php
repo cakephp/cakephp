@@ -125,9 +125,6 @@ class Statement implements StatementInterface
     }
 
     /**
-     * @param string|int $column
-     * @param mixed $value
-     * @param int $type
      * @return void
      */
     protected function performBind(string|int $column, mixed $value, int $type): void

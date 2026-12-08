@@ -85,8 +85,6 @@ class ApcuEngineTest extends TestCase
 
     /**
      * Helper method for testing.
-     *
-     * @param array $config
      */
     protected function _configCache(array $config = []): void
     {

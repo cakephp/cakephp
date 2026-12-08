@@ -38,16 +38,12 @@ class QueryExpression implements ExpressionInterface, Countable
     /**
      * String to be used for joining each of the internal expressions
      * this object internally stores for example "AND", "OR", etc.
-     *
-     * @var string
      */
     protected string $_conjunction;
 
     /**
      * A list of strings or other expression objects that represent the "branches" of
      * the expression tree. For example one key of the array might look like "sum > :value"
-     *
-     * @var array
      */
     protected array $_conditions = [];
 
@@ -96,8 +92,6 @@ class QueryExpression implements ExpressionInterface, Countable
 
     /**
      * Gets the currently configured conjunction for the conditions at this level of the expression tree.
-     *
-     * @return string
      */
     public function getConjunction(): string
     {
@@ -473,7 +467,6 @@ class QueryExpression implements ExpressionInterface, Countable
      * @param \Cake\Database\ExpressionInterface|object|scalar|null $value The case value.
      * @param string|null $type The case value type. If no type is provided, the type will be tried to be inferred
      *  from the value.
-     * @return \Cake\Database\Expression\CaseStatementExpression
      */
     public function case(mixed $value = null, ?string $type = null): CaseStatementExpression
     {
@@ -615,7 +608,6 @@ class QueryExpression implements ExpressionInterface, Countable
      * @param \Cake\Database\ExpressionInterface|(\Closure(static): static)|array<mixed>|string $conditions to be joined with AND
      * @param array<string, string> $types Associative array of fields pointing to the type of the
      * values that are being passed. Used for correctly binding values to statements.
-     * @return static
      */
     public function and(ExpressionInterface|Closure|array|string $conditions, array $types = []): static
     {
@@ -633,7 +625,6 @@ class QueryExpression implements ExpressionInterface, Countable
      * @param \Cake\Database\ExpressionInterface|(\Closure(static): static)|array<mixed>|string $conditions to be joined with OR
      * @param array<string, string> $types Associative array of fields pointing to the type of the
      * values that are being passed. Used for correctly binding values to statements.
-     * @return static
      */
     public function or(ExpressionInterface|Closure|array|string $conditions, array $types = []): static
     {
@@ -664,8 +655,6 @@ class QueryExpression implements ExpressionInterface, Countable
      * Returns the number of internal conditions that are stored in this expression.
      * Useful to determine if this expression object is void or it will generate
      * a non-empty string when compiled
-     *
-     * @return int
      */
     public function count(): int
     {
@@ -766,8 +755,6 @@ class QueryExpression implements ExpressionInterface, Countable
     /**
      * Returns true if this expression contains any other nested
      * ExpressionInterface objects
-     *
-     * @return bool
      */
     public function hasNestedExpression(): bool
     {
@@ -788,7 +775,6 @@ class QueryExpression implements ExpressionInterface, Countable
      *
      * @param array $conditions list of conditions to be stored in this object
      * @param array<int|string, string> $types list of types associated on fields referenced in $conditions
-     * @return void
      */
     protected function _addConditions(array $conditions, array $types): void
     {
@@ -857,7 +843,6 @@ class QueryExpression implements ExpressionInterface, Countable
      * @param string $condition The value from which the actual field and operator will
      * be extracted.
      * @param mixed $value The value to be bound to a placeholder for the field
-     * @return \Cake\Database\ExpressionInterface|string
      * @throws \InvalidArgumentException If operator is invalid or missing on NULL usage.
      */
     protected function _parseCondition(string $condition, mixed $value): ExpressionInterface|string
@@ -983,7 +968,6 @@ class QueryExpression implements ExpressionInterface, Countable
      *
      * @param string $parameterName The name of the parameter being checked.
      * @param string $value The value to check
-     * @return void
      * @internal
      */
     public static function ensureSimpleString(string $parameterName, string $value): void

@@ -53,15 +53,11 @@ class I18n
 
     /**
      * The environment default locale
-     *
-     * @var string|null
      */
     protected static ?string $_defaultLocale = null;
 
     /**
      * The Cache configuration name used by the default translators registry.
-     *
-     * @var string
      */
     protected static string $cacheConfig = self::DEFAULT_CACHE_CONFIG;
 
@@ -114,7 +110,6 @@ class I18n
      * {@see \Cake\I18n\TranslatorRegistry::setCacher()} directly.
      *
      * @param string $name The Cache config name to use for translator persistence.
-     * @return void
      * @throws \RuntimeException When the translators registry has already been built.
      */
     public static function setCacheConfig(string $name): void
@@ -166,7 +161,6 @@ class I18n
      * @param callable $loader A callback function or callable class responsible for
      *   constructing a translations package instance.
      * @param string|null $locale The locale for the translator.
-     * @return void
      */
     public static function setTranslator(string $name, callable $loader, ?string $locale = null): void
     {
@@ -254,7 +248,6 @@ class I18n
      * @param string $name The name of the translator to create a loader for
      * @param callable $loader A callable object that should return a Package
      * instance to be used for assembling a new translator.
-     * @return void
      */
     public static function config(string $name, callable $loader): void
     {
@@ -266,7 +259,6 @@ class I18n
      * This also affects the `intl.default_locale` PHP setting.
      *
      * @param string $locale The name of the locale to set as default.
-     * @return void
      */
     public static function setLocale(string $locale): void
     {
@@ -301,8 +293,6 @@ class I18n
      * This returns the default locale before any modifications, i.e.
      * the value as stored in the `intl.default_locale` PHP setting before
      * any manipulation by this class.
-     *
-     * @return string
      */
     public static function getDefaultLocale(): string
     {
@@ -325,7 +315,6 @@ class I18n
      * are available.
      *
      * @param string $name The name of the formatter to use.
-     * @return void
      */
     public static function setDefaultFormatter(string $name): void
     {
@@ -336,7 +325,6 @@ class I18n
      * Set if the domain fallback is used.
      *
      * @param bool $enable flag to enable or disable fallback
-     * @return void
      */
     public static function useFallback(bool $enable = true): void
     {
@@ -346,8 +334,6 @@ class I18n
     /**
      * Destroys all translator instances and creates a new empty translations
      * collection.
-     *
-     * @return void
      */
     public static function clear(): void
     {

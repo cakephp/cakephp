@@ -288,7 +288,6 @@ class Arguments
     }
 
     /**
-     * @param string $name
      * @return void
      */
     protected function assertArgumentExists(string $name): void

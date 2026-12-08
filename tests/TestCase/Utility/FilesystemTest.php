@@ -176,7 +176,7 @@ class FilesystemTest extends TestCase
         ];
         FsFixture::create($structure, $this->vfsPath);
 
-        $filter = fn($file) => $file->isFile() && $file->getExtension() === 'php';
+        $filter = fn($file): bool => $file->isFile() && $file->getExtension() === 'php';
         $iterator = $this->fs->find($this->vfsPath, $filter);
 
         $files = [];

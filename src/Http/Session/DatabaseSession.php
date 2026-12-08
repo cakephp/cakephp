@@ -37,8 +37,6 @@ class DatabaseSession extends AbstractSession
 
     /**
      * Number of seconds to mark the session as expired
-     *
-     * @var int
      */
     protected int $_timeout;
 

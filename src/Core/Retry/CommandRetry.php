@@ -34,14 +34,8 @@ class CommandRetry
      */
     protected RetryStrategyInterface $strategy;
 
-    /**
-     * @var int
-     */
     protected int $maxRetries;
 
-    /**
-     * @var int
-     */
     protected int $numRetries;
 
     /**
@@ -86,8 +80,6 @@ class CommandRetry
 
     /**
      * Returns the last number of retry attempts.
-     *
-     * @return int
      */
     public function getRetries(): int
     {
