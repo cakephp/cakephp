@@ -73,9 +73,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
      */
     protected function _getRequestHandler(): RequestHandlerInterface
     {
-        return new TestRequestHandler(function (): Response {
-            return new Response();
-        });
+        return new TestRequestHandler(fn(): Response => new Response());
     }
 
     /**
@@ -217,9 +215,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
         $request = new ServerRequest([
             'environment' => ['REQUEST_METHOD' => 'GET'],
         ]);
-        $handler = new TestRequestHandler(function (): RedirectResponse {
-            return new RedirectResponse('/');
-        });
+        $handler = new TestRequestHandler(fn(): RedirectResponse => new RedirectResponse('/'));
 
         $middleware = new CsrfProtectionMiddleware();
         $response = $middleware->process($request, $handler);
@@ -235,9 +231,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
             'environment' => ['REQUEST_METHOD' => 'GET'],
         ]);
         $request = $request->withAttribute('csrfToken', 'not-good');
-        $handler = new TestRequestHandler(function (): RedirectResponse {
-            return new RedirectResponse('/');
-        });
+        $handler = new TestRequestHandler(fn(): RedirectResponse => new RedirectResponse('/'));
 
         $middleware = new CsrfProtectionMiddleware();
         $this->expectException(CakeException::class);
@@ -252,9 +246,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
         $request = new ServerRequest([
             'environment' => ['REQUEST_METHOD' => 'GET'],
         ]);
-        $handler = new TestRequestHandler(function (): DiactorosResponse {
-            return new DiactorosResponse();
-        });
+        $handler = new TestRequestHandler(fn(): DiactorosResponse => new DiactorosResponse());
 
         $middleware = new CsrfProtectionMiddleware();
         $response = $middleware->process($request, $handler);

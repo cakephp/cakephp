@@ -32,9 +32,7 @@ class SubjectFilterDecoratorTest extends TestCase
     public function testCanTrigger(): void
     {
         $event = new Event('decorator.test', $this);
-        $callable = function (EventInterface $event): string {
-            return 'success';
-        };
+        $callable = (fn(EventInterface $event): string => 'success');
 
         $decorator = new SubjectFilterDecorator($callable, [
             'allowedSubject' => self::class,

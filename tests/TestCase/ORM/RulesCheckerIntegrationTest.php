@@ -101,9 +101,7 @@ class RulesCheckerIntegrationTest extends TestCase
             ->getTarget()
             ->rulesChecker()
             ->add(
-                function (EntityInterface $entity): bool {
-                    return false;
-                },
+                fn(EntityInterface $entity): bool => false,
                 ['errorField' => 'title', 'message' => 'This is an error'],
             );
 
@@ -191,9 +189,7 @@ class RulesCheckerIntegrationTest extends TestCase
             ->getTarget()
             ->rulesChecker()
             ->add(
-                function (Entity $article): bool {
-                    return is_numeric($article->title);
-                },
+                fn(Entity $article): bool => is_numeric($article->title),
                 ['errorField' => 'title', 'message' => 'This is an error'],
             );
 
@@ -229,9 +225,7 @@ class RulesCheckerIntegrationTest extends TestCase
         $table->getAssociation('tags')
             ->junction()
             ->rulesChecker()
-            ->add(function (Entity $entity): bool {
-                return $entity->article_id > 4;
-            });
+            ->add(fn(Entity $entity): bool => $entity->article_id > 4);
 
         $this->assertFalse($table->save($entity));
         $this->assertTrue($entity->isNew());
@@ -266,9 +260,7 @@ class RulesCheckerIntegrationTest extends TestCase
         $table->getAssociation('tags')
             ->junction()
             ->rulesChecker()
-            ->add(function (Entity $entity): bool {
-                return $entity->tag_id > 4;
-            });
+            ->add(fn(Entity $entity): bool => $entity->tag_id > 4);
 
         $this->assertSame($entity, $table->save($entity, ['atomic' => false]));
         $this->assertFalse($entity->isNew());
@@ -293,9 +285,7 @@ class RulesCheckerIntegrationTest extends TestCase
         $table = $this->getTableLocator()->get('Authors');
         $rules = $table->rulesChecker();
         $rules->add(
-            function (): bool {
-                return false;
-            },
+            fn(): bool => false,
             'ruleName',
             ['errorField' => 'name'],
         );
@@ -1168,9 +1158,7 @@ class RulesCheckerIntegrationTest extends TestCase
     {
         $table = $this->getTableLocator()->get('Articles');
         $rules = $table->rulesChecker();
-        $rules->addDelete(function ($entity): bool {
-            return false;
-        });
+        $rules->addDelete(fn($entity): bool => false);
 
         $entity = $table->get(1);
         $this->assertFalse($table->delete($entity));
@@ -1226,9 +1214,7 @@ class RulesCheckerIntegrationTest extends TestCase
 
         $table = $this->getTableLocator()->get('Authors');
         $rules = $table->rulesChecker();
-        $rules->add(function (): string {
-            return 'So much nope';
-        }, ['errorField' => 'name']);
+        $rules->add(fn(): string => 'So much nope', ['errorField' => 'name']);
 
         $this->assertFalse($table->save($entity));
         $this->assertEquals(['So much nope'], $entity->getError('name'));
@@ -1245,9 +1231,7 @@ class RulesCheckerIntegrationTest extends TestCase
 
         $table = $this->getTableLocator()->get('Authors');
         $rules = $table->rulesChecker();
-        $rules->add(function (): string {
-            return 'So much nope';
-        });
+        $rules->add(fn(): string => 'So much nope');
 
         $this->assertFalse($table->save($entity));
         $this->assertNotEmpty($entity->getErrors());

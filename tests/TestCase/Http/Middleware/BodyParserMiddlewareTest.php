@@ -128,9 +128,7 @@ class BodyParserMiddlewareTest extends TestCase
     public function testAddParserReturn(): void
     {
         $parser = new BodyParserMiddleware(['json' => false]);
-        $f1 = function (string $body) {
-            return json_decode($body, true);
-        };
+        $f1 = (fn(string $body) => json_decode($body, true));
         $this->assertSame($parser, $parser->addParser(['application/json'], $f1));
     }
 
@@ -141,12 +139,8 @@ class BodyParserMiddlewareTest extends TestCase
     {
         $parser = new BodyParserMiddleware(['json' => false]);
 
-        $f1 = function (string $body) {
-            return json_decode($body, true);
-        };
-        $f2 = function (string $body): array {
-            return ['overridden'];
-        };
+        $f1 = (fn(string $body) => json_decode($body, true));
+        $f2 = (fn(string $body): array => ['overridden']);
         $parser->addParser(['application/json'], $f1);
         $parser->addParser(['application/json'], $f2);
 
@@ -407,9 +401,7 @@ XML;
             ],
             'input' => 'lol',
         ]);
-        $handler = new TestRequestHandler(function ($req): Response {
-            return new Response();
-        });
+        $handler = new TestRequestHandler(fn($req): Response => new Response());
         $this->expectException(BadRequestException::class);
         $parser = new BodyParserMiddleware();
         $parser->process($request, $handler);

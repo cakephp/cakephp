@@ -1291,10 +1291,10 @@ class FinderTest extends TestCase
         $finder = new Finder();
         $files = $finder
             ->in(FsFixture::path('root/src'))
-            ->filter(function (SplFileInfo $file): bool {
+            ->filter(
                 // Only files with "Controller" in name
-                return str_contains($file->getFilename(), 'Controller');
-            })
+                fn(SplFileInfo $file): bool => str_contains($file->getFilename(), 'Controller'),
+            )
             ->files();
 
         $filenames = [];
@@ -1339,10 +1339,10 @@ class FinderTest extends TestCase
         $finder = new Finder();
         $files = $finder
             ->in(FsFixture::path('root'))
-            ->filter(function (SplFileInfo $file, string $relativePath): bool {
+            ->filter(
                 // Only files in src directory
-                return str_starts_with($relativePath, 'src');
-            })
+                fn(SplFileInfo $file, string $relativePath): bool => str_starts_with($relativePath, 'src'),
+            )
             ->files();
 
         $count = 0;

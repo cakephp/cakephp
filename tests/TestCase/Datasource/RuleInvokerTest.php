@@ -36,9 +36,7 @@ class RuleInvokerTest extends TestCase
             [
                 'count' => 2,
                 'errorField' => 'player_id',
-                'message' => function ($entity, $options): string {
-                    return 'Player count should be ' . $options['count'] . ' not ' . $entity->get('players');
-                },
+                'message' => fn($entity, $options): string => 'Player count should be ' . $options['count'] . ' not ' . $entity->get('players'),
             ],
         );
         $rulesInvoker->__invoke($entity, []);

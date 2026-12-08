@@ -346,9 +346,7 @@ class ResponseEmitterTest extends TestCase
      */
     public function testEmitResponseBodyRangeCallbackStream(): void
     {
-        $stream = new CallbackStream(function (): string {
-            return 'It worked';
-        });
+        $stream = new CallbackStream(fn(): string => 'It worked');
         $response = (new Response())
             ->withStatus(201)
             ->withBody($stream)

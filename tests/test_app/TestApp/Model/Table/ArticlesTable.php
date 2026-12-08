@@ -72,11 +72,7 @@ class ArticlesTable extends Table
 
     public function findSlugged(SelectQuery $query): SelectQuery
     {
-        return $query->formatResults(function ($results) {
-            return $results->indexBy(function ($row): string {
-                return Text::slug($row['title']);
-            });
-        });
+        return $query->formatResults(fn($results) => $results->indexBy(fn($row): string => Text::slug($row['title'])));
     }
 
     /**

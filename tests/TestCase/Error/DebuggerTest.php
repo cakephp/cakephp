@@ -924,9 +924,7 @@ EXPECTED;
      */
     public function testEditorUrlClosure(): void
     {
-        Debugger::addEditor('open', function (string $file, int $line): string {
-            return "{$file}/{$line}";
-        });
+        Debugger::addEditor('open', fn(string $file, int $line): string => "{$file}/{$line}");
         Debugger::setEditor('open');
         $this->assertSame('test.php/123', Debugger::editorUrl('test.php', 123));
     }

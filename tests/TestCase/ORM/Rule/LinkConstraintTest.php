@@ -613,12 +613,10 @@ class LinkConstraintTest extends TestCase
                 $subQuery = $connection
                     ->selectQuery(['RecentComments.id'])
                     ->from(['RecentComments' => 'comments'])
-                    ->where(function (QueryExpression $exp) {
-                        return $exp->eq(
-                            new IdentifierExpression('Articles.id'),
-                            new IdentifierExpression('RecentComments.article_id'),
-                        );
-                    })
+                    ->where(fn(QueryExpression $exp) => $exp->eq(
+                        new IdentifierExpression('Articles.id'),
+                        new IdentifierExpression('RecentComments.article_id'),
+                    ))
                     ->orderBy(['RecentComments.created' => 'DESC'])
                     ->limit(1);
 
@@ -649,12 +647,10 @@ class LinkConstraintTest extends TestCase
                 $subQuery = $connection
                     ->selectQuery(['RecentComments.id'])
                     ->from(['RecentComments' => 'comments'])
-                    ->where(function (QueryExpression $exp) {
-                        return $exp->eq(
-                            new IdentifierExpression('Articles.id'),
-                            new IdentifierExpression('RecentComments.article_id'),
-                        );
-                    })
+                    ->where(fn(QueryExpression $exp) => $exp->eq(
+                        new IdentifierExpression('Articles.id'),
+                        new IdentifierExpression('RecentComments.article_id'),
+                    ))
                     ->orderBy(['RecentComments.created' => 'DESC'])
                     ->limit(1);
 
@@ -743,12 +739,10 @@ class LinkConstraintTest extends TestCase
     {
         $Articles = $this->getTableLocator()->get('Articles');
         $Articles->hasOne('Comments', [
-            'conditions' => function (QueryExpression $exp) {
-                return $exp->notEq(
-                    new IdentifierExpression('Comments.published'),
-                    new IdentifierExpression('Articles.published'),
-                );
-            },
+            'conditions' => fn(QueryExpression $exp) => $exp->notEq(
+                new IdentifierExpression('Comments.published'),
+                new IdentifierExpression('Articles.published'),
+            ),
         ]);
 
         $article = $Articles->save($Articles->newEntity([
@@ -779,12 +773,10 @@ class LinkConstraintTest extends TestCase
     {
         $Articles = $this->getTableLocator()->get('Articles');
         $Articles->hasOne('Comments', [
-            'conditions' => function (QueryExpression $exp) {
-                return $exp->eq(
-                    new IdentifierExpression('Comments.published'),
-                    new IdentifierExpression('Articles.published'),
-                );
-            },
+            'conditions' => fn(QueryExpression $exp) => $exp->eq(
+                new IdentifierExpression('Comments.published'),
+                new IdentifierExpression('Articles.published'),
+            ),
         ]);
 
         $rulesChecker = $Articles->rulesChecker();

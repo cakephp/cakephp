@@ -2082,9 +2082,7 @@ SQL;
 
         $this->pdo = Mockery::mock(PDOMocked::class);
         $this->pdo->shouldReceive('quote')
-            ->andReturnUsing(function ($value): string {
-                return "'{$value}'";
-            });
+            ->andReturnUsing(fn($value): string => "'{$value}'");
 
         $driver = Mockery::mock(Mysql::class)
             ->makePartial()

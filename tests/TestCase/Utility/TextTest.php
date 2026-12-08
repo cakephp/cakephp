@@ -102,9 +102,7 @@ class TextTest extends TestCase
     public function testUuidGenerationWithClosure(): void
     {
         $customUuid = 'custom-uuid-12345678-1234-1234-1234-123456789012';
-        Configure::write('Text.uuidGenerator', function () use ($customUuid) {
-            return $customUuid;
-        });
+        Configure::write('Text.uuidGenerator', fn() => $customUuid);
 
         $result = Text::uuid();
         $this->assertSame($customUuid, $result);
@@ -1888,9 +1886,7 @@ HTML;
     public function testStrlen(): void
     {
         $method = new ReflectionMethod(Text::class, '_strlen');
-        $strlen = function () use ($method) {
-            return $method->invokeArgs(null, func_get_args());
-        };
+        $strlen = (fn() => $method->invokeArgs(null, func_get_args()));
 
         $text = 'データベースアクセス &amp; ORM';
         $this->assertSame(20, $strlen($text, []));
@@ -1911,9 +1907,7 @@ HTML;
     public function testSubstr(): void
     {
         $method = new ReflectionMethod(Text::class, '_substr');
-        $substr = function () use ($method) {
-            return $method->invokeArgs(null, func_get_args());
-        };
+        $substr = (fn() => $method->invokeArgs(null, func_get_args()));
 
         $text = 'データベースアクセス &amp; ORM';
         $this->assertSame('アクセス', $substr($text, 6, 4, []));

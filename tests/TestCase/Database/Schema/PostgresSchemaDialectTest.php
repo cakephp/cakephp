@@ -2085,9 +2085,7 @@ SQL;
 
         $mock = Mockery::mock(PDO::class);
         $mock->shouldReceive('quote')
-            ->andReturnUsing(function ($value): string {
-                return "'{$value}'";
-            });
+            ->andReturnUsing(fn($value): string => "'{$value}'");
         $mock->shouldReceive('exec')
             ->zeroOrMoreTimes()
             ->andReturn(0);
@@ -2101,9 +2099,7 @@ SQL;
             ->andReturn($mock);
 
         $driver->shouldReceive('version')
-            ->andReturnUsing(function (): string {
-                return '10.0.0';
-            });
+            ->andReturnUsing(fn(): string => '10.0.0');
 
         $driver->connect();
 

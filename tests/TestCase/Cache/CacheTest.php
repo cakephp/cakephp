@@ -858,9 +858,7 @@ class CacheTest extends TestCase
     {
         $this->_configCache();
         $counter = 0;
-        $cacher = function () use ($counter): string {
-            return 'This is some data ' . $counter;
-        };
+        $cacher = fn(): string => 'This is some data ' . $counter;
 
         $expected = 'This is some data 0';
         $result = Cache::remember('test_key', $cacher, 'tests');

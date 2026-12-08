@@ -771,9 +771,7 @@ class ValidatorTest extends TestCase
         $validator->allowEmptyString(
             'title',
             'very required',
-            function ($context): bool {
-                return $context['data']['otherField'] === true;
-            },
+            fn($context): bool => $context['data']['otherField'] === true,
         )
             ->scalar('title');
 

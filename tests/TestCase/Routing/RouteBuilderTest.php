@@ -981,9 +981,7 @@ class RouteBuilderTest extends TestCase
      */
     public function testScopeMiddlewarePathMatch(): void
     {
-        $gate = function (): Response {
-            return new Response(['body' => 'no', 'status' => 403]);
-        };
+        $gate = (fn(): Response => new Response(['body' => 'no', 'status' => 403]));
 
         $routes = new RouteBuilder($this->collection, '/');
         $routes->registerMiddleware('gate', $gate);
@@ -1020,9 +1018,7 @@ class RouteBuilderTest extends TestCase
      */
     public function testScopeMiddlewarePathMatchWithFallbackRoutes(): void
     {
-        $gate = function (): Response {
-            return new Response(['body' => 'no', 'status' => 403]);
-        };
+        $gate = (fn(): Response => new Response(['body' => 'no', 'status' => 403]));
 
         $routes = new RouteBuilder($this->collection, '/');
         $routes->setRouteClass(DashedRoute::class);
