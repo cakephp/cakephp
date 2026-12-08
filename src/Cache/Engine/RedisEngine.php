@@ -48,8 +48,6 @@ class RedisEngine extends CacheEngine
 {
     /**
      * Redis wrapper.
-     *
-     * @var \Redis|\RedisCluster
      */
     protected Redis|RedisCluster $Redis;
 

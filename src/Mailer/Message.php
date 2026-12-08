@@ -40,43 +40,31 @@ class Message implements JsonSerializable
 {
     /**
      * Line length - should not exceed - RFC 2822 - 2.1.1
-     *
-     * @var int
      */
     public const int LINE_LENGTH_SHOULD = 78;
 
     /**
      * Line length - must not exceed - RFC 2822 - 2.1.1
-     *
-     * @var int
      */
     public const int LINE_LENGTH_MUST = 998;
 
     /**
      * Type of message - HTML
-     *
-     * @var string
      */
     public const string MESSAGE_HTML = 'html';
 
     /**
      * Type of message - TEXT
-     *
-     * @var string
      */
     public const string MESSAGE_TEXT = 'text';
 
     /**
      * Type of message - BOTH
-     *
-     * @var string
      */
     public const string MESSAGE_BOTH = 'both';
 
     /**
      * Holds the regex pattern for email validation
-     *
-     * @var string
      */
     public const string EMAIL_PATTERN = '/^((?:[\p{L}0-9.!#$%&\'*+\/=?^_`{|}~-]+)*@[\p{L}0-9-._]+)$/ui';
 

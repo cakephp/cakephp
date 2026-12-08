@@ -133,8 +133,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
 
     /**
      * serialise the value as a Unix Timestamp
-     *
-     * @var string
      */
     public const string UNIX_TIMESTAMP_FORMAT = 'unixTimestampFormat';
 

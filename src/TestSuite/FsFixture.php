@@ -117,8 +117,6 @@ final class FsFixture
      * Recursively delete the symbolic links found under a path, without following them.
      *
      * Links are removed first, so that none of them are left dangling by the removal of their target.
-     *
-     * @param string $path
      */
     private static function removeLinks(string $path): void
     {

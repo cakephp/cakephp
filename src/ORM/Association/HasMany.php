@@ -70,15 +70,11 @@ class HasMany extends Association
 
     /**
      * Saving strategy that will only append to the links set
-     *
-     * @var string
      */
     public const string SAVE_APPEND = 'append';
 
     /**
      * Saving strategy that will replace the links with the provided set
-     *
-     * @var string
      */
     public const string SAVE_REPLACE = 'replace';
 

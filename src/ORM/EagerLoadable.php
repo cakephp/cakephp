@@ -37,8 +37,6 @@ class EagerLoadable
 
     /**
      * The Association class instance to use for loading the records.
-     *
-     * @var \Cake\ORM\Association|null
      */
     protected ?Association $instance = null;
 

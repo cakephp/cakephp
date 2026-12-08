@@ -23,8 +23,6 @@ interface ValidatorAwareInterface
 {
     /**
      * Name of default validation set.
-     *
-     * @var string
      */
     public const string DEFAULT_VALIDATOR = 'default';
 

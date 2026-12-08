@@ -63,8 +63,6 @@ abstract class SchemaDialect
 
     /**
      * The driver instance being used.
-     *
-     * @var \Cake\Database\Driver
      */
     protected Driver $driver;
 

@@ -40,45 +40,22 @@ abstract class Query implements ExpressionInterface, Stringable
 {
     use TypeMapTrait;
 
-    /**
-     * @var string
-     */
     public const string JOIN_TYPE_INNER = 'INNER';
 
-    /**
-     * @var string
-     */
     public const string JOIN_TYPE_LEFT = 'LEFT';
 
-    /**
-     * @var string
-     */
     public const string JOIN_TYPE_RIGHT = 'RIGHT';
 
-    /**
-     * @var string
-     */
     public const string TYPE_SELECT = 'select';
 
-    /**
-     * @var string
-     */
     public const string TYPE_INSERT = 'insert';
 
-    /**
-     * @var string
-     */
     public const string TYPE_UPDATE = 'update';
 
-    /**
-     * @var string
-     */
     public const string TYPE_DELETE = 'delete';
 
     /**
      * Connection instance to be used to execute this query.
-     *
-     * @var \Cake\Database\Connection
      */
     protected Connection $connection;
 
@@ -131,23 +108,16 @@ abstract class Query implements ExpressionInterface, Stringable
      */
     protected bool $dirty = false;
 
-    /**
-     * @var \Cake\Database\StatementInterface|null
-     */
     protected ?StatementInterface $statement = null;
 
     /**
      * The object responsible for generating query placeholders and temporarily store values
      * associated to each of those.
-     *
-     * @var \Cake\Database\ValueBinder|null
      */
     protected ?ValueBinder $valueBinder = null;
 
     /**
      * Instance of functions builder object used for generating arbitrary SQL functions.
-     *
-     * @var \Cake\Database\FunctionsBuilder|null
      */
     protected ?FunctionsBuilder $functionsBuilder = null;
 

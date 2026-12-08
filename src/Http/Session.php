@@ -44,8 +44,6 @@ class Session
 {
     /**
      * The Session handler instance used as an engine for persisting the session data.
-     *
-     * @var \SessionHandlerInterface|null
      */
     protected ?SessionHandlerInterface $engine = null;
 
@@ -679,8 +677,6 @@ class Session
 
     /**
      * Configure session lifetime
-     *
-     * @param int $lifetime
      */
     protected function configureSessionLifetime(int $lifetime): void
     {

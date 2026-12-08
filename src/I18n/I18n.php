@@ -30,8 +30,6 @@ class I18n
 {
     /**
      * Default locale
-     *
-     * @var string
      */
     public const string DEFAULT_LOCALE = 'en_US';
 
@@ -44,8 +42,6 @@ class I18n
 
     /**
      * The translators collection
-     *
-     * @var \Cake\I18n\TranslatorRegistry|null
      */
     protected static ?TranslatorRegistry $collection = null;
 

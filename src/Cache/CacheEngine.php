@@ -36,14 +36,8 @@ abstract class CacheEngine implements CacheInterface, CacheEngineInterface, Even
     use EventDispatcherTrait;
     use InstanceConfigTrait;
 
-    /**
-     * @var string
-     */
     protected const string CHECK_KEY = 'key';
 
-    /**
-     * @var string
-     */
     protected const string CHECK_VALUE = 'value';
 
     /**

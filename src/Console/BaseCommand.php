@@ -56,15 +56,11 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
 
     /**
      * The IO instance to interact with IO
-     *
-     * @var \Cake\Console\ConsoleIoInterface
      */
     protected ConsoleIoInterface $io;
 
     /**
      * The arguments instance which holds the parsed arguments and options
-     *
-     * @var \Cake\Console\Arguments
      */
     protected Arguments $args;
 
@@ -119,9 +115,6 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
         return $root;
     }
 
-    /**
-     * @param \Cake\Console\ConsoleIoInterface $io
-     */
     public function setIo(ConsoleIoInterface $io): void
     {
         $this->io = $io;
@@ -290,9 +283,6 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
     /**
      * Parses the command-line arguments using the provided option parser and assigns
      * the parsed options and arguments to the command's arguments property.
-     *
-     * @param \Cake\Console\ConsoleOptionParser $parser
-     * @param array $argv
      */
     protected function parseArguments(ConsoleOptionParser $parser, array $argv): void
     {

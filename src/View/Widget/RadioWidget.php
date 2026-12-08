@@ -54,8 +54,6 @@ class RadioWidget extends BasicWidget
 
     /**
      * Label instance.
-     *
-     * @var \Cake\View\Widget\LabelWidget
      */
     protected LabelWidget $label;
 

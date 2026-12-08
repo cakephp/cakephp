@@ -69,14 +69,9 @@ class SessionCsrfProtectionMiddleware implements MiddlewareInterface
      * Callback for deciding whether to skip the token check for particular request.
      *
      * CSRF protection token check will be skipped if the callback returns `true`.
-     *
-     * @var \Closure|null
      */
     protected ?Closure $skipCheckCallback = null;
 
-    /**
-     * @var int
-     */
     public const int TOKEN_VALUE_LENGTH = 32;
 
     /**

@@ -29,15 +29,11 @@ class LinkConstraint
 {
     /**
      * Status that requires a link to be present.
-     *
-     * @var string
      */
     public const string STATUS_LINKED = 'linked';
 
     /**
      * Status that requires a link to not be present.
-     *
-     * @var string
      */
     public const string STATUS_NOT_LINKED = 'notLinked';
 

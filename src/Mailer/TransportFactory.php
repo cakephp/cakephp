@@ -31,8 +31,6 @@ class TransportFactory
 
     /**
      * Transport Registry used for creating and using transport instances.
-     *
-     * @var \Cake\Mailer\TransportRegistry
      */
     protected static TransportRegistry $registry;
 

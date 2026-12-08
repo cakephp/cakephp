@@ -124,9 +124,7 @@ class TreeHelper extends Helper
     }
 
     /**
-     * @param iterable $data
      * @param array<string, mixed> $config
-     * @param \Cake\Datasource\EntityInterface|iterable|array|null $parent
      * @param array<int, array<string, mixed>> $visibility Visibility of the nodes in `$data`, see `calculateVisibility()`
      * @throws \Exception
      */

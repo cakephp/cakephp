@@ -32,14 +32,8 @@ class FixedWindowRateLimiterTest extends TestCase
      */
     protected const BOUNDARY = 1800000000;
 
-    /**
-     * @var \Cake\Http\RateLimit\FixedWindowRateLimiter
-     */
     protected FixedWindowRateLimiter $limiter;
 
-    /**
-     * @var \Cake\Chronos\Chronos|null
-     */
     protected ?Chronos $testNow;
 
     /**

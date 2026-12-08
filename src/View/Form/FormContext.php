@@ -29,8 +29,6 @@ class FormContext implements ContextInterface
 {
     /**
      * The form object.
-     *
-     * @var \Cake\Form\Form
      */
     protected Form $form;
 

@@ -33,29 +33,21 @@ class ConsoleIo implements ConsoleIoInterface
 {
     /**
      * The output stream
-     *
-     * @var \Cake\Console\ConsoleOutput
      */
     protected ConsoleOutput $out;
 
     /**
      * The error stream
-     *
-     * @var \Cake\Console\ConsoleOutput
      */
     protected ConsoleOutput $err;
 
     /**
      * The input stream
-     *
-     * @var \Cake\Console\ConsoleInput
      */
     protected ConsoleInput $in;
 
     /**
      * The helper registry.
-     *
-     * @var \Cake\Console\HelperRegistry
      */
     protected HelperRegistry $helpers;
 

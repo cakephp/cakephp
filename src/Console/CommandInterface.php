@@ -24,15 +24,11 @@ interface CommandInterface
 {
     /**
      * Default error code
-     *
-     * @var int
      */
     public const int CODE_ERROR = 1;
 
     /**
      * Default success code
-     *
-     * @var int
      */
     public const int CODE_SUCCESS = 0;
 

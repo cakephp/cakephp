@@ -32,8 +32,6 @@ trait LocatorAwareTrait
 
     /**
      * Table locator instance
-     *
-     * @var \Cake\ORM\Locator\LocatorInterface|null
      */
     protected ?LocatorInterface $tableLocator = null;
 

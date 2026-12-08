@@ -57,29 +57,21 @@ class ConsoleOutput
 {
     /**
      * Raw output constant - no modification of output text.
-     *
-     * @var int
      */
     public const int RAW = 0;
 
     /**
      * Plain output - tags will be stripped.
-     *
-     * @var int
      */
     public const int PLAIN = 1;
 
     /**
      * Color output - Convert known tags in to ANSI color escape codes.
-     *
-     * @var int
      */
     public const int COLOR = 2;
 
     /**
      * Constant for a newline.
-     *
-     * @var string
      */
     public const string LF = PHP_EOL;
 

@@ -54,7 +54,6 @@ class Date extends ChronosDate implements JsonSerializable, Stringable
      * described in (https://secure.php.net/manual/en/class.intldateformatter.php) or a pattern
      * as specified in (https://unicode-org.github.io/icu-docs/apidoc/released/icu4c/classSimpleDateFormat.html#details)
      *
-     * @var \Closure|string|int
      * @see \Cake\I18n\Date::i18nFormat()
      */
     protected static Closure|string|int $jsonEncodeFormat = 'yyyy-MM-dd';

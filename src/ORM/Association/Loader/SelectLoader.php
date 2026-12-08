@@ -82,8 +82,6 @@ class SelectLoader
 
     /**
      * The sorting options for loading the association
-     *
-     * @var \Cake\Database\ExpressionInterface|\Closure|array|string|null
      */
     protected ExpressionInterface|Closure|array|string|null $sort = null;
 

@@ -23,9 +23,6 @@ namespace Cake\I18n;
  */
 class Translator
 {
-    /**
-     * @var string
-     */
     public const string PLURAL_PREFIX = 'p:';
 
     /**

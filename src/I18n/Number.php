@@ -30,15 +30,11 @@ class Number
 {
     /**
      * Format type to format as currency
-     *
-     * @var string
      */
     public const string FORMAT_CURRENCY = 'currency';
 
     /**
      * Format type to format as currency, accounting style (negative numbers in parentheses)
-     *
-     * @var string
      */
     public const string FORMAT_CURRENCY_ACCOUNTING = 'currency_accounting';
 

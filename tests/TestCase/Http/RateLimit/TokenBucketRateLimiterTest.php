@@ -27,14 +27,8 @@ use Cake\TestSuite\TestCase;
  */
 class TokenBucketRateLimiterTest extends TestCase
 {
-    /**
-     * @var \Cake\Http\RateLimit\TokenBucketRateLimiter
-     */
     protected TokenBucketRateLimiter $limiter;
 
-    /**
-     * @var \Cake\Chronos\Chronos|null
-     */
     protected ?Chronos $testNow;
 
     /**

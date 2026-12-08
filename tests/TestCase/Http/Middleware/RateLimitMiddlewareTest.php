@@ -39,9 +39,6 @@ class RateLimitMiddlewareTest extends TestCase
      */
     protected $handler;
 
-    /**
-     * @var \Cake\Chronos\Chronos|null
-     */
     protected ?Chronos $testNow;
 
     /**

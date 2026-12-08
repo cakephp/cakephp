@@ -173,15 +173,11 @@ class Table implements
 
     /**
      * The alias this object is assigned to validators as.
-     *
-     * @var string
      */
     public const string VALIDATOR_PROVIDER_NAME = 'table';
 
     /**
      * The name of the event dispatched when a validator has been built.
-     *
-     * @var string
      */
     public const string BUILD_VALIDATOR_EVENT = 'Model.buildValidator';
 
@@ -212,15 +208,11 @@ class Table implements
 
     /**
      * Connection instance
-     *
-     * @var \Cake\Database\Connection|null
      */
     protected ?Connection $connection = null;
 
     /**
      * The schema object containing a description of this table fields
-     *
-     * @var \Cake\Database\Schema\TableSchemaInterface|null
      */
     protected ?TableSchemaInterface $schema = null;
 
@@ -240,15 +232,11 @@ class Table implements
 
     /**
      * The associations container for this Table.
-     *
-     * @var \Cake\ORM\AssociationCollection
      */
     protected AssociationCollection $associations;
 
     /**
      * BehaviorRegistry for this table
-     *
-     * @var \Cake\ORM\BehaviorRegistry
      */
     protected BehaviorRegistry $behaviors;
 

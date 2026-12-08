@@ -48,8 +48,6 @@ class FileEngine extends CacheEngine
 {
     /**
      * Instance of SplFileObject class
-     *
-     * @var \SplFileObject
      */
     protected SplFileObject $File;
 

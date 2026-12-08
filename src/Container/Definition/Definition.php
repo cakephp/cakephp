@@ -119,7 +119,7 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     /**
      * @inheritDoc
      */
-    public function setConcrete($concrete): DefinitionInterface
+    public function setConcrete(mixed $concrete): DefinitionInterface
     {
         $this->concrete = $concrete;
         $this->resolved = null;
@@ -130,7 +130,7 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     /**
      * @inheritDoc
      */
-    public function addArgument($arg, ?string $name = null): DefinitionInterface
+    public function addArgument(mixed $arg, ?string $name = null): DefinitionInterface
     {
         if ($name) {
             $this->arguments[$name] = $arg;

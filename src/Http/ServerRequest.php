@@ -137,29 +137,21 @@ class ServerRequest implements ServerRequestInterface
 
     /**
      * Request body stream. Contains php://input unless `input` constructor option is used.
-     *
-     * @var \Psr\Http\Message\StreamInterface
      */
     protected StreamInterface $stream;
 
     /**
      * Uri instance
-     *
-     * @var \Psr\Http\Message\UriInterface
      */
     protected UriInterface $uri;
 
     /**
      * Instance of a Session object relative to this request
-     *
-     * @var \Cake\Http\Session
      */
     protected Session $session;
 
     /**
      * Instance of a FlashMessage object relative to this request
-     *
-     * @var \Cake\Http\FlashMessage
      */
     protected FlashMessage $flash;
 

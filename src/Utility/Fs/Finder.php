@@ -133,15 +133,11 @@ class Finder
 
     /**
      * Whether to follow symbolic links to directories
-     *
-     * @var bool
      */
     protected bool $followLinks = false;
 
     /**
      * The iteration mode (files, directories, or all)
-     *
-     * @var \Cake\Utility\Fs\Enum\FinderMode|null
      */
     protected ?FinderMode $mode = null;
 

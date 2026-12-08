@@ -92,8 +92,6 @@ class SelectQuery extends Query implements IteratorAggregate
 
     /**
      * The Type map for fields in the select clause
-     *
-     * @var \Cake\Database\TypeMap|null
      */
     protected ?TypeMap $selectTypeMap = null;
 

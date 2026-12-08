@@ -109,10 +109,6 @@ class AssociationsNormalizerTraitTest extends TestCase
         ];
     }
 
-    /**
-     * @param array|string $associations
-     * @param array $expected
-     */
     #[DataProvider('normalizeAssociationsProvider')]
     public function testNormalizeAssociations(array|string $associations, array $expected): void
     {

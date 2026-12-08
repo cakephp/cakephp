@@ -48,15 +48,11 @@ class BelongsToMany extends Association
 {
     /**
      * Saving strategy that will only append to the links set
-     *
-     * @var string
      */
     public const string SAVE_APPEND = 'append';
 
     /**
      * Saving strategy that will replace the links with the provided set
-     *
-     * @var string
      */
     public const string SAVE_REPLACE = 'replace';
 
@@ -72,8 +68,6 @@ class BelongsToMany extends Association
 
     /**
      * Junction table instance
-     *
-     * @var \Cake\ORM\Table
      */
     protected Table $junctionTable;
 
@@ -108,8 +102,6 @@ class BelongsToMany extends Association
 
     /**
      * The table instance for the junction relation.
-     *
-     * @var \Cake\ORM\Table|string|null
      */
     protected Table|string|null $through = null;
 

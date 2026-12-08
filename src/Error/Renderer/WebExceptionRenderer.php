@@ -66,8 +66,6 @@ class WebExceptionRenderer implements ExceptionRendererInterface
 {
     /**
      * Controller instance.
-     *
-     * @var \Cake\Controller\Controller
      */
     protected Controller $controller;
 

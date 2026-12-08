@@ -48,8 +48,6 @@ class SelectWithPivotLoader extends SelectLoader
 
     /**
      * Custom conditions for the junction association
-     *
-     * @var \Cake\Database\ExpressionInterface|\Closure|array|string|null
      */
     protected ExpressionInterface|Closure|array|string|null $junctionConditions = null;
 

@@ -21,10 +21,6 @@ class Inflector implements ArgumentResolverInterface, InflectorInterface
 
     protected array $properties = [];
 
-    /**
-     * @param string $type
-     * @param callable|null $callback
-     */
     public function __construct(protected string $type, ?callable $callback = null)
     {
         $this->callback = $callback;
@@ -63,7 +59,7 @@ class Inflector implements ArgumentResolverInterface, InflectorInterface
     /**
      * @inheritDoc
      */
-    public function setProperty(string $property, $value): InflectorInterface
+    public function setProperty(string $property, mixed $value): InflectorInterface
     {
         $this->properties[$property] = $this->resolveArguments([$value])[0];
 

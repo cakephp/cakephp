@@ -70,8 +70,6 @@ class Cookie implements CookieInterface
 
     /**
      * Expiration time
-     *
-     * @var \DateTimeInterface|null
      */
     protected ?DateTimeInterface $expiresAt = null;
 
@@ -97,8 +95,6 @@ class Cookie implements CookieInterface
 
     /**
      * Samesite
-     *
-     * @var \Cake\Http\Cookie\Enum\SameSite|null
      */
     protected ?SameSite $sameSite = null;
 
@@ -159,7 +155,6 @@ class Cookie implements CookieInterface
             if ($expiresAt instanceof DateTime) {
                 $expiresAt = clone $expiresAt;
             }
-            /** @var \DateTimeImmutable|\DateTime $expiresAt */
             $expiresAt = $expiresAt->setTimezone(new DateTimeZone('GMT'));
         } else {
             $expiresAt = static::$defaults['expires'];
