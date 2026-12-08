@@ -162,7 +162,7 @@ class LockTest extends TestCase
     {
         $this->_configLock();
 
-        $result = Lock::synchronized('test-resource', function () {
+        $result = Lock::synchronized('test-resource', function (): string {
             return 'callback-result';
         }, config: 'tests');
 
@@ -183,7 +183,7 @@ class LockTest extends TestCase
 
         Lock::setConfig('mock', ['className' => NullLockEngine::class]);
 
-        $result = Lock::synchronized('test-resource', function () {
+        $result = Lock::synchronized('test-resource', function (): string {
             return 'should-not-execute';
         }, timeout: 0, config: 'mock');
 

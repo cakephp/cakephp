@@ -30,15 +30,11 @@ class FinderTest extends TestCase
 {
     /**
      * Test virtual filesystem
-     *
-     * @var string
      */
     protected string $root;
 
     /**
      * Setup test
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -80,6 +76,12 @@ class FinderTest extends TestCase
                 ],
             ],
         ]);
+
+        // Link to a directory
+        symlink(FsFixture::path('root/src/Model'), FsFixture::path('root/webroot/model'));
+
+        // Link to a parent directory
+        symlink($this->root, FsFixture::path('root/tests/up'));
     }
 
     protected function tearDown(): void
@@ -119,7 +121,7 @@ class FinderTest extends TestCase
             $count++;
         }
 
-        $this->assertEquals(6, $count);
+        $this->assertSame(6, $count);
     }
 
     public function testNamePattern(): void
@@ -173,7 +175,7 @@ class FinderTest extends TestCase
         }
 
         // Should find files at depth 0, 1, and 2
-        $this->assertEquals(5, $count);
+        $this->assertSame(5, $count);
 
         $finder = new Finder();
         $files = $finder
@@ -301,7 +303,7 @@ class FinderTest extends TestCase
             $count++;
         }
 
-        $this->assertEquals(5, $count);
+        $this->assertSame(5, $count);
     }
 
     public function testGlobPatternWithPath(): void
@@ -338,7 +340,7 @@ class FinderTest extends TestCase
             $this->assertEquals('js', $file->getExtension());
             $count++;
         }
-        $this->assertEquals(1, $count);
+        $this->assertSame(1, $count);
 
         // Test .css files
         $finder2 = new Finder();
@@ -352,7 +354,7 @@ class FinderTest extends TestCase
             $this->assertEquals('css', $file->getExtension());
             $count++;
         }
-        $this->assertEquals(1, $count);
+        $this->assertSame(1, $count);
     }
 
     public function testGlobPatternWithExclude(): void
@@ -407,7 +409,7 @@ class FinderTest extends TestCase
         }
 
         // Should find all PHP files under src/
-        $this->assertEquals(5, $count);
+        $this->assertSame(5, $count);
     }
 
     public function testPatternMethodControllers(): void
@@ -460,7 +462,7 @@ class FinderTest extends TestCase
             $count++;
         }
 
-        $this->assertEquals(1, $count);
+        $this->assertSame(1, $count);
     }
 
     public function testPatternWithExclude(): void
@@ -557,7 +559,7 @@ class FinderTest extends TestCase
         }
 
         // 2 controllers + 1 view file
-        $this->assertEquals(3, $count);
+        $this->assertSame(3, $count);
     }
 
     public function testPatternWithMultipleInPaths(): void
@@ -592,7 +594,7 @@ class FinderTest extends TestCase
             $count++;
         }
 
-        $this->assertEquals(0, $count);
+        $this->assertSame(0, $count);
     }
 
     public function testNameAndPathCombination(): void
@@ -1295,7 +1297,7 @@ class FinderTest extends TestCase
         $finder = new Finder();
         $files = $finder
             ->in(FsFixture::path('root/src'))
-            ->filter(function (SplFileInfo $file) {
+            ->filter(function (SplFileInfo $file): bool {
                 // Only files with "Controller" in name
                 return str_contains($file->getFilename(), 'Controller');
             })
@@ -1320,7 +1322,7 @@ class FinderTest extends TestCase
         $files = $finder
             ->in(FsFixture::path('root/src'))
             ->filter(fn(SplFileInfo $file) => str_contains($file->getFilename(), 'User'))
-            ->filter(fn(SplFileInfo $file) => !str_contains($file->getFilename(), 'Table'))
+            ->filter(fn(SplFileInfo $file): bool => !str_contains($file->getFilename(), 'Table'))
             ->files();
 
         $filenames = [];
@@ -1343,7 +1345,7 @@ class FinderTest extends TestCase
         $finder = new Finder();
         $files = $finder
             ->in(FsFixture::path('root'))
-            ->filter(function (SplFileInfo $file, string $relativePath) {
+            ->filter(function (SplFileInfo $file, string $relativePath): bool {
                 // Only files in src directory
                 return str_starts_with($relativePath, 'src');
             })
@@ -1367,7 +1369,7 @@ class FinderTest extends TestCase
         $files = $finder
             ->in(FsFixture::path('root/src'))
             ->name('*Controller.php')
-            ->filter(fn(SplFileInfo $file) => strlen($file->getFilename()) > 18)
+            ->filter(fn(SplFileInfo $file): bool => strlen($file->getFilename()) > 18)
             ->files();
 
         $filenames = [];
@@ -1398,5 +1400,116 @@ class FinderTest extends TestCase
         }
 
         $this->assertSame(0, $count);
+    }
+
+    /**
+     * Test that links are not followed by default, nor when they have been enabled and then disabled again
+     */
+    public function testLinksAreNotFollowedByDefault(): void
+    {
+        $finder = new Finder();
+        $files = $finder
+            ->in(FsFixture::path('root/webroot'))
+            ->all();
+
+        $filenames = [];
+        foreach ($files as $file) {
+            $filenames[] = $file->getFilename();
+        }
+
+        // The link is returned, but its contents are not
+        $this->assertContains('model', $filenames);
+        $this->assertNotContains('Entity', $filenames);
+        $this->assertNotContains('User.php', $filenames);
+
+        $finder = new Finder();
+        $files = $finder
+            ->in(FsFixture::path('root/webroot'))
+            ->followLinks()
+            ->followLinks(false)
+            ->all();
+
+        $filenames = [];
+        foreach ($files as $file) {
+            $filenames[] = $file->getFilename();
+        }
+
+        $this->assertContains('model', $filenames);
+        $this->assertNotContains('Entity', $filenames);
+        $this->assertNotContains('User.php', $filenames);
+    }
+
+    public function testFollowLinks(): void
+    {
+        $finder = new Finder();
+        $files = $finder
+            ->in(FsFixture::path('root/webroot'))
+            ->followLinks()
+            ->all();
+
+        $filenames = [];
+        foreach ($files as $file) {
+            $filenames[] = $file->getFilename();
+        }
+
+        // The link is returned, together with everything it contains
+        $this->assertContains('model', $filenames);
+        $this->assertContains('Entity', $filenames);
+        $this->assertContains('Table', $filenames);
+        $this->assertContains('User.php', $filenames);
+        $this->assertContains('UsersTable.php', $filenames);
+    }
+
+    public function testFollowLinksWithDepth(): void
+    {
+        $finder = new Finder();
+        $files = $finder
+            ->in(FsFixture::path('root/webroot'))
+            ->followLinks()
+            ->depth(1)
+            ->all();
+
+        $filenames = [];
+        foreach ($files as $file) {
+            $filenames[] = $file->getFilename();
+        }
+
+        // Inside the link, Entity and Table are at depth 1 and their files at depth 2
+        $this->assertContains('Entity', $filenames);
+        $this->assertContains('Table', $filenames);
+        $this->assertNotContains('User.php', $filenames);
+        $this->assertNotContains('UsersTable.php', $filenames);
+        $this->assertNotContains('model', $filenames);
+    }
+
+    public function testFollowLinksDoesNotLoop(): void
+    {
+        $finder = new Finder();
+        $files = $finder
+            ->in(FsFixture::path('root'))
+            ->followLinks()
+            ->all();
+
+        $filenames = [];
+        foreach ($files as $file) {
+            $filenames[] = $file->getFilename();
+        }
+
+        // The link to the directory being searched is returned, but it is not descended into
+        $this->assertContains('up', $filenames);
+        $this->assertCount(1, array_keys($filenames, 'webroot'));
+
+        $finder = new Finder();
+        $files = $finder
+            ->in(FsFixture::path('root'))
+            ->followLinks()
+            ->files();
+
+        $filenames = [];
+        foreach ($files as $file) {
+            $filenames[] = $file->getFilename();
+        }
+
+        $this->assertCount(1, array_keys($filenames, 'index.php'));
     }
 }

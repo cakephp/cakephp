@@ -34,8 +34,6 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
 {
     /**
      * The name of the table
-     *
-     * @var string
      */
     protected string $_table;
 
@@ -76,8 +74,6 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
 
     /**
      * Whether the table is temporary
-     *
-     * @var bool
      */
     protected bool $_temporary = false;
 
@@ -464,7 +460,6 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
      * Will raise an exception if the column does not exist.
      *
      * @param string $name The name of the column to get.
-     * @return \Cake\Database\Schema\Column
      */
     public function column(string $name): Column
     {
@@ -565,11 +560,12 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
     {
         $defaults = [];
         foreach ($this->_columns as $column) {
+            $name = $column->getName() ?? '';
             $default = $column->getDefault();
-            if ($default === null && $column->getNull() !== true && $column->getName()) {
+            if ($default === null && $column->getNull() !== true && $name) {
                 continue;
             }
-            $defaults[$column->getName()] = $default;
+            $defaults[$name] = $default;
         }
 
         return $defaults;
@@ -658,7 +654,6 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
      * Will raise an exception if no index can be found.
      *
      * @param string $name The name of the index to get.
-     * @return \Cake\Database\Schema\Index
      */
     public function index(string $name): Index
     {
@@ -802,8 +797,6 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
 
     /**
      * Check whether a table has an autoIncrement column defined.
-     *
-     * @return bool
      */
     public function hasAutoincrement(): bool
     {
@@ -828,13 +821,13 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
         if (count($attrs['references']) < 2) {
             throw new DatabaseException('References must contain a table and column.');
         }
-        if (!in_array($attrs['update'], static::$_validForeignKeyActions)) {
+        if (!in_array($attrs['update'], static::$_validForeignKeyActions, true)) {
             throw new DatabaseException(sprintf(
                 'Update action is invalid. Must be one of %s',
                 implode(',', static::$_validForeignKeyActions),
             ));
         }
-        if (!in_array($attrs['delete'], static::$_validForeignKeyActions)) {
+        if (!in_array($attrs['delete'], static::$_validForeignKeyActions, true)) {
             throw new DatabaseException(sprintf(
                 'Delete action is invalid. Must be one of %s',
                 implode(',', static::$_validForeignKeyActions),
@@ -1021,7 +1014,6 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
      * contain arrays of objects.
      *
      * @param array<string, mixed> $data The serialized data.
-     * @return void
      */
     public function __unserialize(array $data): void
     {

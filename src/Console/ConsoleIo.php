@@ -21,6 +21,7 @@ use Cake\Log\Engine\ConsoleLog;
 use Cake\Log\Log;
 use RuntimeException;
 use SplFileObject;
+use function Cake\Core\deprecationWarning;
 
 /**
  * A wrapper around the various IO operations shell tasks need to do.
@@ -29,7 +30,7 @@ use SplFileObject;
  * consistent interface for shells to use. This class also makes mocking streams
  * easy to do in unit tests.
  */
-class ConsoleIo
+class ConsoleIo implements ConsoleIoInterface
 {
     /**
      * Output constant making verbose shells.
@@ -82,29 +83,20 @@ class ConsoleIo
 
     /**
      * The current output level.
-     *
-     * @var int
      */
     protected int $_level = self::NORMAL;
 
     /**
      * The number of bytes last written to the output stream
      * used when overwriting the previous message.
-     *
-     * @var int
      */
     protected int $_lastWritten = 0;
 
     /**
      * Whether files should be overwritten
-     *
-     * @var bool
      */
     protected bool $forceOverwrite = false;
 
-    /**
-     * @var bool
-     */
     protected bool $interactive = true;
 
     /**
@@ -130,11 +122,20 @@ class ConsoleIo
 
     /**
      * @param bool $value Value
-     * @return void
      */
     public function setInteractive(bool $value): void
     {
         $this->interactive = $value;
+    }
+
+    /**
+     * Return whether prompts are interactive.
+     *
+     * @since 5.5.0
+     */
+    public function isInteractive(): bool
+    {
+        return $this->interactive;
     }
 
     /**
@@ -244,7 +245,7 @@ class ConsoleIo
     }
 
     /**
-     * Convenience method for err() that wraps message between <warning> tag
+     * Writes messages to stderr wrapped in <warning> tags.
      *
      * @param array<string>|string $message A string or an array of strings to output
      * @param int $newlines Number of newlines to append
@@ -256,11 +257,11 @@ class ConsoleIo
         $messageType = 'warning';
         $message = $this->wrapMessageWithType($messageType, $message);
 
-        return $this->err($message, $newlines);
+        return $this->_err->write($message, $newlines);
     }
 
     /**
-     * Convenience method for err() that wraps message between <error> tag
+     * Writes messages to stderr wrapped in <error> tags.
      *
      * @param array<string>|string $message A string or an array of strings to output
      * @param int $newlines Number of newlines to append
@@ -272,7 +273,7 @@ class ConsoleIo
         $messageType = 'error';
         $message = $this->wrapMessageWithType($messageType, $message);
 
-        return $this->err($message, $newlines);
+        return $this->_err->write($message, $newlines);
     }
 
     /**
@@ -298,7 +299,6 @@ class ConsoleIo
      *
      * @param string $message Error message.
      * @param int $code Error code.
-     * @return never
      * @throws \Cake\Console\Exception\StopException
      */
     public function abort(string $message, int $code = CommandInterface::CODE_ERROR): never
@@ -340,7 +340,6 @@ class ConsoleIo
      * @param int $newlines Number of newlines to append.
      * @param int|null $size The number of bytes to overwrite. Defaults to the
      *    length of the last message output.
-     * @return void
      */
     public function overwrite(array|string $message, int $newlines = 1, ?int $size = null): void
     {
@@ -374,11 +373,14 @@ class ConsoleIo
      *
      * @param array<string>|string $message A string or an array of strings to output
      * @param int $newlines Number of newlines to append
+     * @deprecated 5.5.0 Use error() instead.
      * @return int The number of bytes returned from writing to stderr.
      * @link https://book.cakephp.org/5/en/console-commands/input-output.html#creating-output
      */
     public function err(array|string $message = '', int $newlines = 1): int
     {
+        deprecationWarning('5.5.0', 'ConsoleIo::err() is deprecated. Use error() instead.');
+
         return $this->_err->write($message, $newlines);
     }
 
@@ -386,7 +388,6 @@ class ConsoleIo
      * Returns a single or multiple linefeeds sequences.
      *
      * @param int $multiplier Number of times the linefeed sequence should be repeated
-     * @return string
      */
     public function nl(int $multiplier = 1): string
     {
@@ -398,7 +399,6 @@ class ConsoleIo
      *
      * @param int $newlines Number of newlines to pre- and append
      * @param int $width Width of the line, defaults to 79
-     * @return void
      */
     public function hr(int $newlines = 0, int $width = 79): void
     {
@@ -423,7 +423,6 @@ class ConsoleIo
      * Change the output mode of the stdout stream
      *
      * @param int $mode The output mode.
-     * @return void
      * @see \Cake\Console\ConsoleOutput::setOutputAs()
      */
     public function setOutputAs(int $mode): void
@@ -434,7 +433,6 @@ class ConsoleIo
     /**
      * Gets defined styles.
      *
-     * @return array
      * @see \Cake\Console\ConsoleOutput::styles()
      */
     public function styles(): array
@@ -446,7 +444,6 @@ class ConsoleIo
      * Get defined style.
      *
      * @param string $style The style to get.
-     * @return array
      * @see \Cake\Console\ConsoleOutput::getStyle()
      */
     public function getStyle(string $style): array
@@ -459,7 +456,6 @@ class ConsoleIo
      *
      * @param string $style The style to set.
      * @param array $definition The array definition of the style to change or create.
-     * @return void
      * @see \Cake\Console\ConsoleOutput::setStyle()
      */
     public function setStyle(string $style, array $definition): void
@@ -550,7 +546,6 @@ class ConsoleIo
      *   one of the verbosity constants (self::VERBOSE, self::QUIET, self::NORMAL)
      *   to control logging levels. VERBOSE enables debug logs, NORMAL does not include debug logs,
      *   QUIET disables notice, info and debug logs.
-     * @return void
      */
     public function setLoggers(int|bool $enable): void
     {

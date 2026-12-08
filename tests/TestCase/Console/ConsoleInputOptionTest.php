@@ -62,10 +62,6 @@ class ConsoleInputOptionTest extends TestCase
 
     /**
      * Test properties setters and getters.
-     *
-     * @param array $args
-     * @param string $method
-     * @param mixed $expected
      */
     #[DataProvider('dataProperties')]
     public function testProperties(array $args, string $method, mixed $expected): void
@@ -155,7 +151,7 @@ class ConsoleInputOptionTest extends TestCase
             ['red', 'blue'],
         );
         $output = $input->usage();
-        $this->assertEquals('[--color red|blue]', $output);
+        $this->assertSame('[--color red|blue]', $output);
     }
 
     /**
@@ -174,7 +170,7 @@ class ConsoleInputOptionTest extends TestCase
             true,
         );
         $output = $input->usage();
-        $this->assertEquals('--color', $output);
+        $this->assertSame('--color', $output);
     }
 
     /**
@@ -244,9 +240,6 @@ class ConsoleInputOptionTest extends TestCase
         $input->validChoice(true);
     }
 
-    /**
-     * @return array
-     */
     public static function dataValidChoiceSeparatorSuccess(): array
     {
         return [
@@ -260,11 +253,6 @@ class ConsoleInputOptionTest extends TestCase
 
     /**
      * Test valid choice with value contain multiple and separator.
-     *
-     * @param array $choices
-     * @param string|null $separator
-     * @param bool $isBoolean
-     * @param string $value
      */
     #[DataProvider('dataValidChoiceSeparatorSuccess')]
     public function testValidChoiceSeparatorSuccess(array $choices, ?string $separator, bool $isBoolean, string $value): void
@@ -297,11 +285,6 @@ class ConsoleInputOptionTest extends TestCase
 
     /**
      * Test valid choice with value contain multiple and separator.
-     *
-     * @param array $choices
-     * @param string|null $separator
-     * @param bool $isBoolean
-     * @param string $value
      */
     #[DataProvider('dataValidChoiceSeparatorFail')]
     public function testValidChoiceSeparatorFail(array $choices, ?string $separator, bool $isBoolean, string $value): void
@@ -347,7 +330,7 @@ class ConsoleInputOptionTest extends TestCase
 
 XML;
 
-        $this->assertEquals($expected, (string)$xml->asXML());
+        $this->assertSame($expected, (string)$xml->asXML());
     }
 
     /**
@@ -371,7 +354,7 @@ XML;
 
 XML;
 
-        $this->assertEquals($expected, (string)$xml->asXML());
+        $this->assertSame($expected, (string)$xml->asXML());
     }
 
     /**
@@ -395,6 +378,6 @@ XML;
 
 XML;
 
-        $this->assertEquals($expected, (string)$xml->asXML());
+        $this->assertSame($expected, (string)$xml->asXML());
     }
 }

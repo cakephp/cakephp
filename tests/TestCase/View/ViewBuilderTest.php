@@ -82,8 +82,6 @@ class ViewBuilderTest extends TestCase
 
     /**
      * data provider for string properties.
-     *
-     * @return array
      */
     public static function stringPropertyProvider(): array
     {
@@ -102,8 +100,6 @@ class ViewBuilderTest extends TestCase
     /**
      * data provider for boolean properties.
      * Format: [key, expectedDefault, newValue]
-     *
-     * @return array
      */
     public static function boolPropertyProvider(): array
     {
@@ -114,8 +110,6 @@ class ViewBuilderTest extends TestCase
 
     /**
      * data provider for array properties.
-     *
-     * @return array
      */
     public static function arrayPropertyProvider(): array
     {
@@ -190,8 +184,6 @@ class ViewBuilderTest extends TestCase
 
     /**
      * Tests that adding non-assoc and assoc merge properly.
-     *
-     * @return void
      */
     public function testAddHelpers(): void
     {

@@ -21,12 +21,19 @@ use Cake\I18n\DateTime;
 use Cake\I18n\I18n;
 use Cake\I18n\Time;
 use Cake\TestSuite\TestCase;
+use Closure;
 use DateTimeImmutable;
 use IntlDateFormatter;
 use InvalidArgumentException;
+use ReflectionProperty;
 
 class TimeTest extends TestCase
 {
+    /**
+     * The JSON encode format before the test, restored after it.
+     */
+    protected Closure|string|int $jsonEncodeFormat;
+
     /**
      * @var \Cake\Chronos\Chronos|null
      */
@@ -38,6 +45,7 @@ class TimeTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->jsonEncodeFormat = (new ReflectionProperty(Time::class, '_jsonEncodeFormat'))->getValue();
         $this->now = DateTime::getTestNow();
     }
 
@@ -47,6 +55,7 @@ class TimeTest extends TestCase
     protected function tearDown(): void
     {
         parent::tearDown();
+        (new ReflectionProperty(Time::class, '_jsonEncodeFormat'))->setValue(null, $this->jsonEncodeFormat);
         DateTime::setTestNow($this->now);
         DateTime::setDefaultLocale();
         Time::resetToStringFormat();
@@ -132,7 +141,7 @@ class TimeTest extends TestCase
         Time::setJsonEncodeFormat('HH:mm:ss');
         $this->assertTimeFormat('"10:10:10"', json_encode($time));
 
-        Time::setJsonEncodeFormat(fn(Time $time) => 'custom format');
+        Time::setJsonEncodeFormat(fn(Time $time): string => 'custom format');
         $this->assertTimeFormat('"custom format"', json_encode($time));
     }
 
@@ -149,20 +158,20 @@ class TimeTest extends TestCase
     public function testParseTime(): void
     {
         $time = Time::parseTime('12:54am');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(Time::class, $time);
         $this->assertSame('00:54:00', $time->format('H:i:s'));
 
         $time = Time::parseTime('12:54am', IntlDateFormatter::SHORT);
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(Time::class, $time);
         $this->assertSame('00:54:00', $time->format('H:i:s'));
 
         $time = Time::parseTime('12:54', "HH':'ss");
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(Time::class, $time);
         $this->assertSame('12:00:54', $time->format('H:i:s'));
 
         DateTime::setDefaultLocale('fr-FR');
         $time = Time::parseTime('23:54');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(Time::class, $time);
         $this->assertSame('23:54:00', $time->format('H:i:s'));
 
         $time = Time::parseTime('31c2:54');

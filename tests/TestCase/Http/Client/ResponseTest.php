@@ -236,8 +236,6 @@ XML;
 
     /**
      * provider for isSuccess.
-     *
-     * @return array
      */
     public static function isSuccessProvider(): array
     {
@@ -300,7 +298,7 @@ XML;
     #[DataProvider('isSuccessProvider')]
     public function testIsSuccess(bool $expected, Response $response): void
     {
-        $this->assertEquals($expected, $response->isSuccess());
+        $this->assertSame($expected, $response->isSuccess());
     }
 
     /**

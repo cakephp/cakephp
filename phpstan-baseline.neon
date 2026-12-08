@@ -199,8 +199,8 @@ parameters:
 			path: src/ORM/Query/SelectQuery.php
 
 		-
-			message: '#^PHPDoc tag @var with type class\-string\<Cake\\Datasource\\RulesChecker\> is not subtype of native type ''Cake\\\\Datasource\\\\RulesChecker''\|class\-string\<Cake\\ORM\\RulesChecker\>\.$#'
-			identifier: varTag.nativeType
+			message: '#^Binary operation "\+" between array and array\|Cake\\ORM\\Query\\SelectQuery\<array\|TEntity of Cake\\Datasource\\EntityInterface \= Cake\\Datasource\\EntityInterface\>\|\(callable\(\)\: mixed\) results in an error\.$#'
+			identifier: binaryOp.invalid
 			count: 1
 			path: src/ORM/Table.php
 
@@ -235,13 +235,7 @@ parameters:
 			path: src/TestSuite/TestCase.php
 
 		-
-			message: '#^PHPDoc tag @var with type array\<int, mixed\> is not subtype of native type array\{explains\?\: list\<string\>, 0\?\: string, 1\?\: string, 2\?\: int\<1, max\>\}\.$#'
-			identifier: varTag.nativeType
-			count: 1
-			path: src/TestSuite/TestCase.php
-
-		-
-			message: '#^PHPDoc tag @var with type array\<string, mixed\> is not subtype of native type array\{explains\?\: list\<string\>, attrs\: non\-empty\-list\<non\-empty\-string\>, 0\?\: string, 1\?\: string, 2\?\: int\<1, max\>\}\.$#'
+			message: '#^PHPDoc tag @var with type array\<int, mixed\> is not subtype of native type array\{string, string, int\<1, max\>\}\.$#'
 			identifier: varTag.nativeType
 			count: 1
 			path: src/TestSuite/TestCase.php
@@ -252,6 +246,12 @@ parameters:
 			count: 1
 			path: src/TestSuite/TestCase.php
 			reportUnmatched: false
+
+		-
+			message: '#^PHPDoc tag @var with type array\<string, mixed\> is not subtype of native type array\{explains\: list\<string\>, attrs\: non\-empty\-list\<non\-empty\-string\>\}\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: src/TestSuite/TestCase.php
 
 		-
 			message: '#^Parameter \#1 \$methods of method PHPUnit\\Framework\\MockObject\\TestDoubleBuilder\<Cake\\ORM\\Table\>\:\:onlyMethods\(\) expects list\<non\-empty\-string\>, array\<int\<0, max\>, non\-falsy\-string\> given\.$#'
@@ -271,6 +271,12 @@ parameters:
 			identifier: deadCode.unreachable
 			count: 1
 			path: src/TestSuite/TestCase.php
+
+		-
+			message: '#^Offset 1 might not exist on list\{0\: int\<128, 255\>, 1\?\: int\<128, 255\>, 2\?\: int\<128, 255\>\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: src/Utility/Text.php
 
 		-
 			message: '#^Parameter \#1 \$objectOrClass of class ReflectionEnum constructor expects class\-string\<UnitEnum\>\|UnitEnum, class\-string given\.$#'

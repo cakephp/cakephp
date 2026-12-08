@@ -27,15 +27,11 @@ class SecurityException extends BadRequestException
 {
     /**
      * Security Exception type
-     *
-     * @var string
      */
     protected string $_type = 'secure';
 
     /**
      * Reason for request blackhole
-     *
-     * @var string|null
      */
     protected ?string $_reason = null;
 
@@ -58,8 +54,6 @@ class SecurityException extends BadRequestException
 
     /**
      * Getter for type
-     *
-     * @return string
      */
     public function getType(): string
     {
@@ -70,7 +64,6 @@ class SecurityException extends BadRequestException
      * Set Message
      *
      * @param string $message Exception message
-     * @return void
      */
     public function setMessage(string $message): void
     {
@@ -92,8 +85,6 @@ class SecurityException extends BadRequestException
 
     /**
      * Get Reason
-     *
-     * @return string|null
      */
     public function getReason(): ?string
     {

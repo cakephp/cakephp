@@ -24,9 +24,6 @@ use Psr\Http\Message\ResponseInterface;
  */
 class HeaderSet extends ResponseBase
 {
-    /**
-     * @var string
-     */
     protected string $headerName;
 
     /**
@@ -46,7 +43,6 @@ class HeaderSet extends ResponseBase
      * Checks assertion
      *
      * @param mixed $other Expected content
-     * @return bool
      */
     public function matches(mixed $other): bool
     {
@@ -55,8 +51,6 @@ class HeaderSet extends ResponseBase
 
     /**
      * Assertion message
-     *
-     * @return string
      */
     public function toString(): string
     {
@@ -67,7 +61,6 @@ class HeaderSet extends ResponseBase
      * Overwrites the descriptions so we can remove the automatic "expected" message
      *
      * @param mixed $other Value
-     * @return string
      */
     protected function failureDescription(mixed $other): string
     {

@@ -75,7 +75,6 @@ class BehaviorRegistry extends ObjectRegistry implements EventDispatcherInterfac
      * Attaches a table instance to this registry.
      *
      * @param \Cake\ORM\Table $table The table this registry is attached to.
-     * @return void
      */
     public function setTable(Table $table): void
     {
@@ -117,7 +116,6 @@ class BehaviorRegistry extends ObjectRegistry implements EventDispatcherInterfac
      *
      * @param string $class The classname that is missing.
      * @param string|null $plugin The plugin the behavior is missing in.
-     * @return void
      * @throws \Cake\ORM\Exception\MissingBehaviorException
      */
     protected function _throwMissingClassError(string $class, ?string $plugin): void
@@ -257,7 +255,6 @@ class BehaviorRegistry extends ObjectRegistry implements EventDispatcherInterfac
      * with the chosen name.
      *
      * @param string $method The method to check for.
-     * @return bool
      * @deprecated 5.3.0 Calling behavior methods on the table instance is deprecated.
      */
     public function hasMethod(string $method): bool
@@ -274,7 +271,6 @@ class BehaviorRegistry extends ObjectRegistry implements EventDispatcherInterfac
      * the chosen name.
      *
      * @param string $method The method to check for.
-     * @return bool
      */
     public function hasFinder(string $method): bool
     {

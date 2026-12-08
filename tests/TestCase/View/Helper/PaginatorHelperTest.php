@@ -95,7 +95,7 @@ class PaginatorHelperTest extends TestCase
         I18n::setLocale(I18n::getDefaultLocale());
     }
 
-    protected function setPaginatedResult(array $params, bool $merge = true)
+    protected function setPaginatedResult(array $params, bool $merge = true): void
     {
         if ($merge) {
             $params += [
@@ -324,8 +324,6 @@ class PaginatorHelperTest extends TestCase
 
     /**
      * testSortLinksWithLockOption method
-     *
-     * @return void
      */
     public function testSortLinksWithLockOption(): void
     {
@@ -986,8 +984,6 @@ class PaginatorHelperTest extends TestCase
      *  * the name of the field being sorted on
      *  * url parameters to pass to paginator sort
      *  * expected result as a string
-     *
-     * @return array
      */
     public static function urlGenerationResetsToPage1Provider(): array
     {
@@ -2908,8 +2904,6 @@ class PaginatorHelperTest extends TestCase
 
     /**
      * Test data for meta()
-     *
-     * @return array
      */
     public static function dataMetaProvider(): array
     {
@@ -3076,8 +3070,6 @@ class PaginatorHelperTest extends TestCase
 
     /**
      * test the limitControl() with a request url and query.
-     *
-     * @return void
      */
     public function testLimitControlUrlWithQuery(): void
     {
@@ -3117,8 +3109,6 @@ class PaginatorHelperTest extends TestCase
 
     /**
      * test the limitControl() escapes query parameters
-     *
-     * @return void
      */
     public function testLimitControlUrlWithQueryEscaping(): void
     {
@@ -3707,5 +3697,27 @@ class PaginatorHelperTest extends TestCase
         $result = $this->Paginator->generateUrl(['page' => 2]);
         $expected = '/Articles/index/whatever/3?article%5Bpage%5D=2';
         $this->assertSame($expected, $result);
+    }
+
+    /**
+     * Test that pagination links keep a multi-key sort and sort links replace it.
+     */
+    public function testMultiSortUrls(): void
+    {
+        $this->setPaginatedResult([
+            'sort' => 'author_id',
+            'direction' => 'asc',
+            'sorts' => ['author_id' => 'asc', 'title' => 'desc'],
+            'sortQuery' => 'author_id,-title',
+        ]);
+
+        $result = $this->Paginator->generateUrl(['page' => 2]);
+        $this->assertSame('/?page=2&amp;sort=author_id%2C-title', $result);
+
+        $result = $this->Paginator->next('Next');
+        $this->assertStringContainsString('href="/?page=2&amp;sort=author_id%2C-title"', $result);
+
+        $result = $this->Paginator->sort('title');
+        $this->assertStringContainsString('href="/?sort=title&amp;direction=asc"', $result);
     }
 }

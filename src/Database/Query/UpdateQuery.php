@@ -29,8 +29,6 @@ class UpdateQuery extends Query
 {
     /**
      * Type of this query.
-     *
-     * @var string
      */
     protected string $_type = self::TYPE_UPDATE;
 
@@ -92,7 +90,7 @@ class UpdateQuery extends Query
      *
      * ```
      * $query->update('articles')->set(function (ExpressionInterface $exp) {
-     *   return $exp->eq('title', 'The title', 'string');
+     *   return $exp->equals('title', 'The title', 'string');
      * });
      * ```
      *
@@ -145,7 +143,7 @@ class UpdateQuery extends Query
         }
         /** @var \Cake\Database\Expression\QueryExpression $setExpr */
         $setExpr = $this->_parts['set'];
-        $setExpr->eq($key, $value, $types);
+        $setExpr->equals($key, $value, $types);
 
         return $this;
     }

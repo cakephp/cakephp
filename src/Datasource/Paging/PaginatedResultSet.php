@@ -40,8 +40,6 @@ class PaginatedResultSet implements IteratorAggregate, JsonSerializable, Paginat
 
     /**
      * Paging params.
-     *
-     * @var array
      */
     protected array $params = [];
 
@@ -89,8 +87,6 @@ class PaginatedResultSet implements IteratorAggregate, JsonSerializable, Paginat
 
     /**
      * Provide data which should be serialized to JSON.
-     *
-     * @return array
      */
     public function jsonSerialize(): array
     {
@@ -174,7 +170,6 @@ class PaginatedResultSet implements IteratorAggregate, JsonSerializable, Paginat
      *
      * @param string $name Method name
      * @param array $arguments Arguments
-     * @return mixed
      */
     public function __call(string $name, array $arguments): mixed
     {

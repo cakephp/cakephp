@@ -39,11 +39,19 @@ use TestPlugin\Cache\Engine\TestPluginCacheEngine;
 class CacheTest extends TestCase
 {
     /**
+     * Cache configs that existed before the test, so the ones a test adds can be dropped.
+     *
+     * @var array<string>
+     */
+    protected array $configured = [];
+
+    /**
      * setUp method
      */
     protected function setUp(): void
     {
         parent::setUp();
+        $this->configured = Cache::configured();
         Cache::enable();
     }
 
@@ -53,10 +61,10 @@ class CacheTest extends TestCase
     protected function tearDown(): void
     {
         parent::tearDown();
-        Cache::drop('tests');
-        Cache::drop('test_trigger');
-        Cache::drop('tests_fallback');
-        Cache::drop('tests_fallback_final');
+        foreach (array_diff(Cache::configured(), $this->configured) as $config) {
+            Cache::drop($config);
+        }
+        Cache::enable();
     }
 
     /**
@@ -146,7 +154,7 @@ class CacheTest extends TestCase
         Cache::drop('tests');
         unlink($filename);
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(InvalidArgumentException::class, $e);
         $this->assertStringEndsWith('cannot fallback to itself.', $e->getMessage());
         $this->assertInstanceOf('RunTimeException', $e->getPrevious());
     }
@@ -363,8 +371,6 @@ class CacheTest extends TestCase
 
     /**
      * Data provider for valid config data sets.
-     *
-     * @return array
      */
     public static function configProvider(): array
     {
@@ -417,12 +423,14 @@ class CacheTest extends TestCase
      */
     public function testConfigInvalidObject(): void
     {
-        $object = new stdClass();
-        $this->expectException(BadMethodCallException::class);
-
-        Cache::setConfig('test', [
-            'engine' => $object,
+        Cache::setConfig('tests', [
+            'engine' => new stdClass(),
         ]);
+
+        $this->expectException(AssertionError::class);
+        $this->expectExceptionMessage('Cache engines must extend `' . CacheEngine::class . '`');
+
+        Cache::pool('tests');
     }
 
     /**
@@ -594,6 +602,24 @@ class CacheTest extends TestCase
     }
 
     /**
+     * Test that dropping a config removes it from the group mappings.
+     */
+    public function testDropRemovesGroupConfig(): void
+    {
+        Cache::setConfig('grouped', [
+            'engine' => 'File',
+            'path' => CACHE,
+            'groups' => ['posts'],
+        ]);
+        Cache::pool('grouped');
+        $this->assertSame(['posts' => ['grouped']], Cache::groupConfigs('posts'));
+
+        Cache::drop('grouped');
+
+        $this->assertArrayNotHasKey('posts', Cache::groupConfigs());
+    }
+
+    /**
      * test that drop removes cache configs, and that further attempts to use that config
      * do not work.
      */
@@ -630,10 +656,10 @@ class CacheTest extends TestCase
         $this->assertNull(Cache::read('App.nullTest', 'tests'));
 
         Cache::write('App.zeroTest', 0, 'tests');
-        $this->assertSame(Cache::read('App.zeroTest', 'tests'), 0);
+        $this->assertSame(0, Cache::read('App.zeroTest', 'tests'));
 
         Cache::write('App.zeroTest2', '0', 'tests');
-        $this->assertSame(Cache::read('App.zeroTest2', 'tests'), '0');
+        $this->assertSame('0', Cache::read('App.zeroTest2', 'tests'));
     }
 
     /**
@@ -669,8 +695,8 @@ class CacheTest extends TestCase
         $this->assertFalse($read['App.falseTest']);
         $this->assertTrue($read['App.trueTest']);
         $this->assertNull($read['App.nullTest']);
-        $this->assertSame($read['App.zeroTest'], 0);
-        $this->assertSame($read['App.zeroTest2'], '0');
+        $this->assertSame(0, $read['App.zeroTest']);
+        $this->assertSame('0', $read['App.zeroTest2']);
     }
 
     /**
@@ -696,7 +722,7 @@ class CacheTest extends TestCase
         $this->assertNull($read['App.nullTest']);
         $this->assertNull($read['App.zeroTest']);
         $this->assertNull($read['App.zeroTest2']);
-        $this->assertSame($read['App.keepTest'], 'keepMe');
+        $this->assertSame('keepMe', $read['App.keepTest']);
     }
 
     /**
@@ -750,7 +776,7 @@ class CacheTest extends TestCase
         ]);
 
         $this->assertTrue(Cache::write('key_1', 'hello', 'test_cache_disable_1'));
-        $this->assertSame(Cache::read('key_1', 'test_cache_disable_1'), 'hello');
+        $this->assertSame('hello', Cache::read('key_1', 'test_cache_disable_1'));
 
         Cache::disable();
 
@@ -775,7 +801,7 @@ class CacheTest extends TestCase
         Cache::enable();
 
         $this->assertTrue(Cache::write('key_5', 'hello', 'test_cache_disable_2'));
-        $this->assertSame(Cache::read('key_5', 'test_cache_disable_2'), 'hello');
+        $this->assertSame('hello', Cache::read('key_5', 'test_cache_disable_2'));
 
         Cache::disable();
         $this->assertTrue(Cache::write('key_6', 'hello', 'test_cache_disable_2'));
@@ -802,8 +828,8 @@ class CacheTest extends TestCase
         Cache::write('key_1', 'hello', 'configTest');
         Cache::write('key_2', 'hello again', 'anotherConfigTest');
 
-        $this->assertSame(Cache::read('key_1', 'configTest'), 'hello');
-        $this->assertSame(Cache::read('key_2', 'anotherConfigTest'), 'hello again');
+        $this->assertSame('hello', Cache::read('key_1', 'configTest'));
+        $this->assertSame('hello again', Cache::read('key_2', 'anotherConfigTest'));
 
         $result = Cache::clearAll();
         $this->assertTrue($result['configTest']);
@@ -832,7 +858,7 @@ class CacheTest extends TestCase
     {
         $this->_configCache();
         $counter = 0;
-        $cacher = function () use ($counter) {
+        $cacher = function () use ($counter): string {
             return 'This is some data ' . $counter;
         };
 

@@ -41,8 +41,6 @@ class ServerRequest implements ServerRequestInterface
 {
     /**
      * Array of parameters parsed from the URL.
-     *
-     * @var array
      */
     protected array $params = [
         'plugin' => null,
@@ -56,15 +54,11 @@ class ServerRequest implements ServerRequestInterface
      * Array of POST data. Will contain form data as well as uploaded files.
      * In PUT/PATCH/DELETE requests this property will contain the form-urlencoded
      * data.
-     *
-     * @var object|array|null
      */
     protected object|array|null $data = [];
 
     /**
      * Array of query string arguments
-     *
-     * @var array
      */
     protected array $query = [];
 
@@ -84,15 +78,11 @@ class ServerRequest implements ServerRequestInterface
 
     /**
      * Base URL path.
-     *
-     * @var string
      */
     protected string $base;
 
     /**
      * webroot path segment for the request.
-     *
-     * @var string
      */
     protected string $webroot = '/';
 
@@ -100,8 +90,6 @@ class ServerRequest implements ServerRequestInterface
      * Whether to trust HTTP_X headers set by most load balancers.
      * Only set to true if your application runs behind load balancers/proxies
      * that you control.
-     *
-     * @var bool
      */
     public bool $trustProxy = false;
 
@@ -190,22 +178,16 @@ class ServerRequest implements ServerRequestInterface
 
     /**
      * Array of Psr\Http\Message\UploadedFileInterface objects.
-     *
-     * @var array
      */
     protected array $uploadedFiles = [];
 
     /**
      * The HTTP protocol version used.
-     *
-     * @var string|null
      */
     protected ?string $protocol = null;
 
     /**
      * The request target if overridden
-     *
-     * @var string|null
      */
     protected ?string $requestTarget = null;
 
@@ -254,7 +236,6 @@ class ServerRequest implements ServerRequestInterface
      * Process the config/settings data into properties.
      *
      * @param array<string, mixed> $config The config data to use.
-     * @return void
      */
     protected function _setConfig(array $config): void
     {
@@ -341,8 +322,6 @@ class ServerRequest implements ServerRequestInterface
 
     /**
      * Get the content type used in this request.
-     *
-     * @return string|null
      */
     public function contentType(): ?string
     {
@@ -351,8 +330,6 @@ class ServerRequest implements ServerRequestInterface
 
     /**
      * Returns the instance of the Session object for this request
-     *
-     * @return \Cake\Http\Session
      */
     public function getSession(): Session
     {
@@ -361,8 +338,6 @@ class ServerRequest implements ServerRequestInterface
 
     /**
      * Returns the instance of the FlashMessage object for this request
-     *
-     * @return \Cake\Http\FlashMessage
      */
     public function getFlash(): FlashMessage
     {
@@ -409,7 +384,6 @@ class ServerRequest implements ServerRequestInterface
      * then `trustProxy` will be set to true as well.
      *
      * @param array<string> $proxies List of trusted proxy IPs
-     * @return void
      */
     public function setTrustedProxies(array $proxies): void
     {
@@ -473,7 +447,6 @@ class ServerRequest implements ServerRequestInterface
      *
      * @param string $name The method called
      * @param array $params Array of parameters for the method call
-     * @return bool
      * @throws \BadMethodCallException when an invalid method is called.
      */
     public function __call(string $name, array $params): bool
@@ -526,8 +499,6 @@ class ServerRequest implements ServerRequestInterface
 
     /**
      * Clears the instance detector cache, used by the is() function
-     *
-     * @return void
      */
     public function clearDetectorCache(): void
     {
@@ -632,7 +603,7 @@ class ServerRequest implements ServerRequestInterface
             return isset($this->params[$key]) && $this->params[$key] === $value;
         }
         if (isset($detect['options'])) {
-            return isset($this->params[$key]) && in_array($this->params[$key], $detect['options']);
+            return isset($this->params[$key]) && in_array($this->params[$key], $detect['options'], true);
         }
 
         return false;
@@ -759,7 +730,6 @@ class ServerRequest implements ServerRequestInterface
      *
      * @param string $name The name of the detector.
      * @param \Closure|array $detector A Closure or options array for the detector definition.
-     * @return void
      */
     public static function addDetector(string $name, Closure|array $detector): void
     {
@@ -881,7 +851,6 @@ class ServerRequest implements ServerRequestInterface
      *
      * @param string $name The header name.
      * @param array|string $value The header value
-     * @return static
      * @link https://www.php-fig.org/psr/psr-7/ This method is part of the PSR-7 server request interface.
      * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingNativeTypeHint
      */
@@ -902,7 +871,6 @@ class ServerRequest implements ServerRequestInterface
      *
      * @param string $name The header name.
      * @param array|string $value The header value
-     * @return static
      * @link https://www.php-fig.org/psr/psr-7/ This method is part of the PSR-7 server request interface.
      * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingNativeTypeHint
      */
@@ -924,7 +892,6 @@ class ServerRequest implements ServerRequestInterface
      * Get a modified request without a provided header.
      *
      * @param string $name The header name to remove.
-     * @return static
      * @link https://www.php-fig.org/psr/psr-7/ This method is part of the PSR-7 server request interface.
      */
     public function withoutHeader(string $name): static
@@ -983,7 +950,6 @@ class ServerRequest implements ServerRequestInterface
      * Read all of the 'environment' or 'server' data that was
      * used to create this request.
      *
-     * @return array
      * @link https://www.php-fig.org/psr/psr-7/ This method is part of the PSR-7 server request interface.
      */
     public function getServerParams(): array
@@ -995,7 +961,6 @@ class ServerRequest implements ServerRequestInterface
      * Get all the query parameters in accordance to the PSR-7 specifications. To read specific query values
      * use the alternative getQuery() method.
      *
-     * @return array
      * @link https://www.php-fig.org/psr/psr-7/ This method is part of the PSR-7 server request interface.
      */
     public function getQueryParams(): array
@@ -1046,8 +1011,6 @@ class ServerRequest implements ServerRequestInterface
 
     /**
      * Get the host that the request was handled on.
-     *
-     * @return string|null
      */
     public function host(): ?string
     {
@@ -1060,8 +1023,6 @@ class ServerRequest implements ServerRequestInterface
 
     /**
      * Get the port the request was handled on.
-     *
-     * @return string|null
      */
     public function port(): ?string
     {
@@ -1132,8 +1093,6 @@ class ServerRequest implements ServerRequestInterface
 
     /**
      * Get the host without its port, for domain() and subdomains().
-     *
-     * @return string|null
      */
     protected function hostName(): ?string
     {
@@ -1157,7 +1116,6 @@ class ServerRequest implements ServerRequestInterface
      * Check whether a host name is an IP address, which has no domain or subdomains.
      *
      * @param string $host The host name, without a port.
-     * @return bool
      */
     protected function isIpHost(string $host): bool
     {
@@ -1321,8 +1279,6 @@ class ServerRequest implements ServerRequestInterface
      * the more complex CookieCollection is needed. In general you should prefer
      * `getCookie()` and `getCookieParams()` over this method. Using a CookieCollection
      * is ideal if your cookies contain complex JSON encoded data.
-     *
-     * @return \Cake\Http\Cookie\CookieCollection
      */
     public function getCookieCollection(): CookieCollection
     {
@@ -1334,7 +1290,6 @@ class ServerRequest implements ServerRequestInterface
      * the provided CookieCollection.
      *
      * @param \Cake\Http\Cookie\CookieCollection $cookies The cookie collection
-     * @return static
      */
     public function withCookieCollection(CookieCollection $cookies): static
     {
@@ -1362,7 +1317,6 @@ class ServerRequest implements ServerRequestInterface
      * Replace the cookies and get a new request instance.
      *
      * @param array $cookies The new cookie data to use.
-     * @return static
      */
     public function withCookieParams(array $cookies): static
     {
@@ -1393,7 +1347,6 @@ class ServerRequest implements ServerRequestInterface
      *
      * @param object|array|null $data The deserialized body data. This will
      *     typically be in an array or object.
-     * @return static
      * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingNativeTypeHint
      */
     public function withParsedBody($data): static
@@ -1433,7 +1386,6 @@ class ServerRequest implements ServerRequestInterface
      * "1.1", "1.0").
      *
      * @param string $version HTTP protocol version
-     * @return static
      */
     public function withProtocolVersion(string $version): static
     {
@@ -1481,7 +1433,6 @@ class ServerRequest implements ServerRequestInterface
      *
      * @param string $key The key you want to write to.
      * @param string $value Value to set
-     * @return static
      */
     public function withEnv(string $key, string $value): static
     {
@@ -1533,7 +1484,6 @@ class ServerRequest implements ServerRequestInterface
      *
      * @param string $name The dot separated path to insert $value at.
      * @param mixed $value The value to insert into the request data.
-     * @return static
      */
     public function withData(string $name, mixed $value): static
     {
@@ -1553,7 +1503,6 @@ class ServerRequest implements ServerRequestInterface
      * a *new* request object and does not mutate the request in-place.
      *
      * @param string $name The dot separated path to remove.
-     * @return static
      */
     public function withoutData(string $name): static
     {
@@ -1574,7 +1523,6 @@ class ServerRequest implements ServerRequestInterface
      *
      * @param string $name The dot separated path to insert $value at.
      * @param mixed $value The value to insert into the the request parameters.
-     * @return static
      */
     public function withParam(string $name, mixed $value): static
     {
@@ -1589,7 +1537,6 @@ class ServerRequest implements ServerRequestInterface
      *
      * @param string $name The name or dotted path to parameter.
      * @param mixed $default The default value if `$name` is not set. Default `null`.
-     * @return mixed
      */
     public function getParam(string $name, mixed $default = null): mixed
     {
@@ -1608,7 +1555,6 @@ class ServerRequest implements ServerRequestInterface
      *
      * @param string $name The attribute name.
      * @param mixed $value The value of the attribute.
-     * @return static
      */
     public function withAttribute(string $name, mixed $value): static
     {
@@ -1626,7 +1572,6 @@ class ServerRequest implements ServerRequestInterface
      * Return an instance without the specified request attribute.
      *
      * @param string $name The attribute name.
-     * @return static
      * @throws \InvalidArgumentException
      */
     public function withoutAttribute(string $name): static
@@ -1689,7 +1634,6 @@ class ServerRequest implements ServerRequestInterface
      * Get the uploaded file from a dotted path.
      *
      * @param string $path The dot separated path to the file you want.
-     * @return \Psr\Http\Message\UploadedFileInterface|null
      */
     public function getUploadedFile(string $path): ?UploadedFileInterface
     {
@@ -1703,8 +1647,6 @@ class ServerRequest implements ServerRequestInterface
 
     /**
      * Get the array of uploaded files from the request.
-     *
-     * @return array
      */
     public function getUploadedFiles(): array
     {
@@ -1715,7 +1657,6 @@ class ServerRequest implements ServerRequestInterface
      * Update the request replacing the files, and creating a new instance.
      *
      * @param array $uploadedFiles An array of uploaded file objects.
-     * @return static
      * @throws \InvalidArgumentException when $files contains an invalid object.
      */
     public function withUploadedFiles(array $uploadedFiles): static
@@ -1732,7 +1673,6 @@ class ServerRequest implements ServerRequestInterface
      *
      * @param array $uploadedFiles The new files array to validate.
      * @param string $path The path thus far.
-     * @return void
      * @throws \InvalidArgumentException If any leaf elements are not valid files.
      */
     protected function validateUploadedFiles(array $uploadedFiles, string $path): void
@@ -1763,7 +1703,6 @@ class ServerRequest implements ServerRequestInterface
      * Return an instance with the specified message body.
      *
      * @param \Psr\Http\Message\StreamInterface $body The new request body
-     * @return static
      */
     public function withBody(StreamInterface $body): static
     {
@@ -1792,7 +1731,6 @@ class ServerRequest implements ServerRequestInterface
      *
      * @param \Psr\Http\Message\UriInterface $uri The new request uri
      * @param bool $preserveHost Whether the host should be retained.
-     * @return static
      */
     public function withUri(UriInterface $uri, bool $preserveHost = false): static
     {
@@ -1826,7 +1764,6 @@ class ServerRequest implements ServerRequestInterface
      * @link https://tools.ietf.org/html/rfc7230#section-2.7 (for the various
      *   request-target forms allowed in request messages)
      * @param string $requestTarget The request target.
-     * @return static
      */
     public function withRequestTarget(string $requestTarget): static
     {
@@ -1843,8 +1780,6 @@ class ServerRequest implements ServerRequestInterface
      * or as set with `withRequestTarget()`. By default this will return the
      * application relative path without base directory, and the query string
      * defined in the SERVER environment.
-     *
-     * @return string
      */
     public function getRequestTarget(): string
     {
@@ -1867,7 +1802,6 @@ class ServerRequest implements ServerRequestInterface
     /**
      * Get the path of current request.
      *
-     * @return string
      * @since 3.6.1
      */
     public function getPath(): string

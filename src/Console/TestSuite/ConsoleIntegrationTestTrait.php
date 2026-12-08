@@ -46,8 +46,6 @@ trait ConsoleIntegrationTestTrait
 
     /**
      * Last exit code
-     *
-     * @var int|null
      */
     protected ?int $_exitCode = null;
 
@@ -79,7 +77,6 @@ trait ConsoleIntegrationTestTrait
      * @param array $input Input values to pass to an interactive shell
      * @throws \Cake\Console\TestSuite\MissingConsoleInputException
      * @throws \InvalidArgumentException
-     * @return void
      */
     public function exec(string $command, array $input = []): void
     {
@@ -128,7 +125,6 @@ trait ConsoleIntegrationTestTrait
      *
      * @param int $expected Expected exit code
      * @param string $message Failure message
-     * @return void
      */
     public function assertExitCode(int $expected, string $message = ''): void
     {
@@ -143,7 +139,6 @@ trait ConsoleIntegrationTestTrait
      * Asserts shell exited with the CommandInterface::CODE_SUCCESS
      *
      * @param string $message Failure message
-     * @return void
      */
     public function assertExitSuccess(string $message = ''): void
     {
@@ -158,7 +153,6 @@ trait ConsoleIntegrationTestTrait
      * Asserts shell exited with CommandInterface::CODE_ERROR
      *
      * @param string $message Failure message
-     * @return void
      */
     public function assertExitError(string $message = ''): void
     {
@@ -173,7 +167,6 @@ trait ConsoleIntegrationTestTrait
      * Asserts that `stdout` is empty
      *
      * @param string $message The message to output when the assertion fails.
-     * @return void
      */
     public function assertOutputEmpty(string $message = ''): void
     {
@@ -185,7 +178,6 @@ trait ConsoleIntegrationTestTrait
      *
      * @param string $expected Expected output
      * @param string $message Failure message
-     * @return void
      */
     public function assertOutputContains(string $expected, string $message = ''): void
     {
@@ -197,7 +189,6 @@ trait ConsoleIntegrationTestTrait
      *
      * @param string $expected Expected output
      * @param string $message Failure message
-     * @return void
      */
     public function assertOutputNotContains(string $expected, string $message = ''): void
     {
@@ -209,7 +200,6 @@ trait ConsoleIntegrationTestTrait
      *
      * @param string $pattern Expected pattern
      * @param string $message Failure message
-     * @return void
      */
     public function assertOutputRegExp(string $pattern, string $message = ''): void
     {
@@ -221,7 +211,6 @@ trait ConsoleIntegrationTestTrait
      *
      * @param array $row Row of cells to ensure exist in the output.
      * @param string $message Failure message.
-     * @return void
      */
     protected function assertOutputContainsRow(array $row, string $message = ''): void
     {
@@ -233,7 +222,6 @@ trait ConsoleIntegrationTestTrait
      *
      * @param string $expected Expected output
      * @param string $message Failure message
-     * @return void
      */
     public function assertErrorContains(string $expected, string $message = ''): void
     {
@@ -245,7 +233,6 @@ trait ConsoleIntegrationTestTrait
      *
      * @param string $pattern Expected pattern
      * @param string $message Failure message
-     * @return void
      */
     public function assertErrorRegExp(string $pattern, string $message = ''): void
     {
@@ -256,7 +243,6 @@ trait ConsoleIntegrationTestTrait
      * Asserts that `stderr` is empty
      *
      * @param string $message The message to output when the assertion fails.
-     * @return void
      */
     public function assertErrorEmpty(string $message = ''): void
     {
@@ -267,7 +253,6 @@ trait ConsoleIntegrationTestTrait
      * Dump the exit code, stdout and stderr from the most recently run command
      *
      * @param resource|null $stream The stream to write to. Defaults to STDOUT
-     * @return void
      */
     public function debugOutput($stream = null): void
     {
@@ -294,8 +279,6 @@ trait ConsoleIntegrationTestTrait
 
     /**
      * Builds the appropriate command dispatcher
-     *
-     * @return \Cake\Console\CommandRunner
      */
     protected function makeRunner(): CommandRunner
     {

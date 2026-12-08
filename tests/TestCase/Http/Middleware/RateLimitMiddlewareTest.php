@@ -21,7 +21,9 @@ use Cake\Http\Exception\TooManyRequestsException;
 use Cake\Http\Middleware\RateLimitMiddleware;
 use Cake\Http\Response;
 use Cake\Http\ServerRequest;
+use Cake\I18n\DateTime;
 use Cake\TestSuite\TestCase;
+use InvalidArgumentException;
 use Mockery;
 use Psr\Http\Server\RequestHandlerInterface;
 use stdClass;
@@ -37,14 +39,18 @@ class RateLimitMiddlewareTest extends TestCase
     protected $handler;
 
     /**
+     * @var \Cake\Chronos\Chronos|null
+     */
+    protected $testNow;
+
+    /**
      * setUp method
-     *
-     * @return void
      */
     public function setUp(): void
     {
         parent::setUp();
 
+        $this->testNow = DateTime::getTestNow();
         Cache::setConfig('rate_limit_test', [
             'className' => 'Array',
         ]);
@@ -56,19 +62,16 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * tearDown method
-     *
-     * @return void
      */
     public function tearDown(): void
     {
         parent::tearDown();
+        DateTime::setTestNow($this->testNow);
         Cache::drop('rate_limit_test');
     }
 
     /**
      * Test basic rate limiting
-     *
-     * @return void
      */
     public function testBasicRateLimit(): void
     {
@@ -101,8 +104,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test IP-based identification
-     *
-     * @return void
      */
     public function testIpIdentification(): void
     {
@@ -131,8 +132,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test skip check callback
-     *
-     * @return void
      */
     public function testSkipCheck(): void
     {
@@ -140,7 +139,7 @@ class RateLimitMiddlewareTest extends TestCase
             'limit' => 1,
             'window' => 60,
             'cache' => 'rate_limit_test',
-            'skipCheck' => function ($request) {
+            'skipCheck' => function ($request): bool {
                 return $request->getParam('action') === 'health';
             },
         ]);
@@ -161,8 +160,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test custom identifier callback
-     *
-     * @return void
      */
     public function testCustomIdentifier(): void
     {
@@ -189,8 +186,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test cost callback
-     *
-     * @return void
      */
     public function testCostCallback(): void
     {
@@ -220,9 +215,43 @@ class RateLimitMiddlewareTest extends TestCase
     }
 
     /**
+     * Test a window below one second is rejected
+     */
+    public function testInvalidWindow(): void
+    {
+        $middleware = new RateLimitMiddleware([
+            'window' => 0,
+            'cache' => 'rate_limit_test',
+        ]);
+        $request = new ServerRequest([
+            'environment' => ['REMOTE_ADDR' => '127.0.0.1'],
+        ]);
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Rate limit window must be at least 1 second, `0` given.');
+        $middleware->process($request, $this->handler);
+    }
+
+    /**
+     * Test a negative cost is rejected instead of refunding the counter
+     */
+    public function testNegativeCost(): void
+    {
+        $middleware = new RateLimitMiddleware([
+            'cache' => 'rate_limit_test',
+            'costCallback' => fn($request) => -1,
+        ]);
+        $request = new ServerRequest([
+            'environment' => ['REMOTE_ADDR' => '127.0.0.1'],
+        ]);
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Rate limit cost must not be negative, `-1` given.');
+        $middleware->process($request, $this->handler);
+    }
+
+    /**
      * Test headers are not added when disabled
-     *
-     * @return void
      */
     public function testNoHeaders(): void
     {
@@ -245,8 +274,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test user-based identification
-     *
-     * @return void
      */
     public function testUserIdentification(): void
     {
@@ -274,8 +301,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test route-based identification
-     *
-     * @return void
      */
     public function testRouteIdentification(): void
     {
@@ -313,8 +338,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test proxy headers for IP detection
-     *
-     * @return void
      */
     public function testProxyHeadersWithTrustProxy(): void
     {
@@ -353,8 +376,6 @@ class RateLimitMiddlewareTest extends TestCase
 
     /**
      * Test proxy headers for IP detection
-     *
-     * @return void
      */
     public function testProxyHeadersNoTrustProxy(): void
     {
@@ -398,6 +419,33 @@ class RateLimitMiddlewareTest extends TestCase
             $this->fail('should raise');
         } catch (TooManyRequestsException $e) {
             $this->assertStringContainsString('limit exceeded', $e->getMessage());
+        }
+    }
+
+    /**
+     * Test that Retry-After is computed from the frozen clock
+     */
+    public function testRetryAfterUsesTestNow(): void
+    {
+        // A multiple of the window, so the fixed window starts here.
+        DateTime::setTestNow(DateTime::createFromTimestamp(1800000000 + 10));
+
+        $middleware = new RateLimitMiddleware([
+            'limit' => 1,
+            'window' => 120,
+            'strategy' => RateLimitMiddleware::STRATEGY_FIXED_WINDOW,
+            'cache' => 'rate_limit_test',
+        ]);
+        $request = new ServerRequest([
+            'environment' => ['REMOTE_ADDR' => '127.0.0.1'],
+        ]);
+
+        $middleware->process($request, $this->handler);
+        try {
+            $middleware->process($request, $this->handler);
+            $this->fail('should raise');
+        } catch (TooManyRequestsException $e) {
+            $this->assertSame('110', $e->getHeaders()['Retry-After']);
         }
     }
 }

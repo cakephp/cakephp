@@ -37,8 +37,6 @@ class LabelWidget implements WidgetInterface
 
     /**
      * The template to use.
-     *
-     * @var string
      */
     protected string $_labelTemplate = 'label';
 
@@ -70,7 +68,6 @@ class LabelWidget implements WidgetInterface
      *
      * @param array<string, mixed> $data Data array.
      * @param \Cake\View\Form\ContextInterface $context The current form context.
-     * @return string
      */
     public function render(array $data, ContextInterface $context): string
     {

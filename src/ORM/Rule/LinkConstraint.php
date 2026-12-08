@@ -50,8 +50,6 @@ class LinkConstraint
 
     /**
      * The link status that is required to be present in order for the check to succeed.
-     *
-     * @var string
      */
     protected string $_requiredLinkState;
 

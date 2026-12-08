@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\Controller;
 
+use Cake\Controller\Component;
 use Cake\Controller\Component\FlashComponent;
 use Cake\Controller\Component\FormProtectionComponent;
 use Cake\Controller\ComponentRegistry;
@@ -92,7 +93,7 @@ class ComponentRegistryTest extends TestCase
         $this->assertEquals([], $components->loaded());
 
         $container->add(ComponentRegistry::class, $components);
-        $container->add(FlashComponent::class, function (ComponentRegistry $registry, array $config) {
+        $container->add(FlashComponent::class, function (ComponentRegistry $registry, array $config): FlashComponent {
             $this->created = true;
 
             return new FlashComponent($registry, $config);
@@ -381,6 +382,6 @@ class ComponentRegistryTest extends TestCase
         foreach ($this->Components as $component) {
             $result = $component;
         }
-        $this->assertNotNull($result);
+        $this->assertInstanceOf(Component::class, $result);
     }
 }

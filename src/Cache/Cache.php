@@ -66,7 +66,9 @@ use RuntimeException;
  */
 class Cache
 {
-    use StaticConfigTrait;
+    use StaticConfigTrait {
+        drop as protected dropConfig;
+    }
 
     /**
      * An array mapping URL schemes to fully qualified caching engine
@@ -85,8 +87,6 @@ class Cache
 
     /**
      * Flag for tracking whether caching is enabled.
-     *
-     * @var bool
      */
     protected static bool $_enabled = true;
 
@@ -128,7 +128,6 @@ class Cache
      * Also allows for injecting of a new registry instance.
      *
      * @param \Cake\Cache\CacheRegistry<\Cake\Cache\CacheEngine> $registry Injectable registry object.
-     * @return void
      */
     public static function setRegistry(CacheRegistry $registry): void
     {
@@ -141,7 +140,6 @@ class Cache
      * @param string $name Name of the config array that needs an engine instance built
      * @throws \Cake\Cache\Exception\InvalidArgumentException When a cache engine cannot be created.
      * @throws \RuntimeException If loading of the engine failed.
-     * @return void
      */
     protected static function _buildEngine(string $name): void
     {
@@ -199,6 +197,24 @@ class Cache
                 sort(static::$_groups[$group]);
             }
         }
+    }
+
+    /**
+     * Drops a constructed cache engine and removes it from the group mappings.
+     *
+     * @param string $config An existing configuration you wish to remove.
+     * @return bool Success of the removal, returns false when the config does not exist.
+     */
+    public static function drop(string $config): bool
+    {
+        foreach (static::$_groups as $group => $configs) {
+            static::$_groups[$group] = array_values(array_diff($configs, [$config]));
+            if (static::$_groups[$group] === []) {
+                unset(static::$_groups[$group]);
+            }
+        }
+
+        return static::dropConfig($config);
     }
 
     /**
@@ -528,8 +544,6 @@ class Cache
      * Re-enable caching.
      *
      * If caching has been disabled with Cache::disable() this method will reverse that effect.
-     *
-     * @return void
      */
     public static function enable(): void
     {
@@ -540,8 +554,6 @@ class Cache
      * Disable caching.
      *
      * When disabled all cache operations will return null.
-     *
-     * @return void
      */
     public static function disable(): void
     {
@@ -550,8 +562,6 @@ class Cache
 
     /**
      * Check whether caching is enabled.
-     *
-     * @return bool
      */
     public static function enabled(): bool
     {
@@ -575,12 +585,13 @@ class Cache
      * });
      * ```
      *
+     * @template T
      * @param string $key The cache key to read/store data at.
-     * @param \Closure $default The callback that provides data in the case when
+     * @param \Closure(): T $default The callback that provides data in the case when
      *   the cache key is empty.
      * @param string $config The cache configuration to use for this operation.
      *   Defaults to default.
-     * @return mixed If the key is found: the cached data.
+     * @return T If the key is found: the cached data.
      *   If the key is not found the value returned by the default callback.
      */
     public static function remember(string $key, Closure $default, string $config = 'default'): mixed

@@ -49,7 +49,6 @@ class LogEngineRegistry extends ObjectRegistry
      *
      * @param string $class The classname that is missing.
      * @param string|null $plugin The plugin the logger is missing in.
-     * @return void
      * @throws \Cake\Core\Exception\CakeException
      */
     protected function _throwMissingClassError(string $class, ?string $plugin): void
@@ -75,8 +74,10 @@ class LogEngineRegistry extends ObjectRegistry
         }
 
         if (is_callable($class)) {
-            return $class($alias);
+            $class = $class($alias);
         }
+
+        assert($class instanceof LoggerInterface, 'Logger must implement Psr\Log\LoggerInterface');
 
         return $class;
     }

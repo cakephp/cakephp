@@ -67,6 +67,13 @@ class ConsoleIoTest extends TestCase
         $this->io = new ConsoleIo($this->out, $this->err, $this->in);
     }
 
+    public function testIsInteractive(): void
+    {
+        $this->assertTrue($this->io->isInteractive());
+        $this->io->setInteractive(false);
+        $this->assertFalse($this->io->isInteractive());
+    }
+
     /**
      * teardown method
      */
@@ -82,8 +89,6 @@ class ConsoleIoTest extends TestCase
 
     /**
      * Provider for testing choice types.
-     *
-     * @return array
      */
     public static function choiceProvider(): array
     {
@@ -232,7 +237,19 @@ class ConsoleIoTest extends TestCase
             ->with($message, $newLines)
             ->once();
 
-        $this->io->err($message, $newLines);
+        $this->deprecated(function () use ($message, $newLines): void {
+            $this->io->err($message, $newLines);
+        });
+    }
+
+    /**
+     * The legacy stderr method names its supported replacement.
+     */
+    public function testErrDeprecationNamesReplacement(): void
+    {
+        $this->expectDeprecationMessageMatches('/ConsoleIo::err\(\).*deprecated.*error\(\)/', function (): void {
+            $this->io->err('Legacy error');
+        });
     }
 
     /**

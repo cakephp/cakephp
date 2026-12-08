@@ -160,8 +160,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Whether to use I18n functions for translating default error messages
-     *
-     * @var bool
      */
     protected bool $_useI18n;
 
@@ -182,8 +180,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Whether to apply last flag to generated rule(s).
-     *
-     * @var bool
      */
     protected bool $_stopOnFailure = false;
 
@@ -282,7 +278,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $name [optional] The field name to fetch.
      * @param \Cake\Validation\ValidationSet|null $set The set of rules for field
-     * @return \Cake\Validation\ValidationSet
      */
     public function field(string $name, ?ValidationSet $set = null): ValidationSet
     {
@@ -298,7 +293,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * Check whether a validator contains any rules for the given field.
      *
      * @param string $name The field name to check.
-     * @return bool
      */
     public function hasField(string $name): bool
     {
@@ -349,11 +343,23 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $name The name under which the provider should be set.
      * @param object|class-string $object Provider object or class name.
-     * @return void
      */
     public static function addDefaultProvider(string $name, object|string $object): void
     {
         self::$_defaultProviders[$name] = $object;
+    }
+
+    /**
+     * Removes the default provider stored under that name.
+     *
+     * Validators that were already created keep the provider.
+     *
+     * @since 5.4.5
+     * @param string $name The name of the provider to remove.
+     */
+    public static function removeDefaultProvider(string $name): void
+    {
+        unset(self::$_defaultProviders[$name]);
     }
 
     /**
@@ -380,7 +386,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * Returns whether a rule set is defined for a field or not
      *
      * @param string $field name of the field to check
-     * @return bool
      */
     public function offsetExists(mixed $field): bool
     {
@@ -391,7 +396,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * Returns the rule set for a field
      *
      * @param string|int $field name of the field to check
-     * @return \Cake\Validation\ValidationSet
      */
     public function offsetGet(mixed $field): ValidationSet
     {
@@ -403,7 +407,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $offset name of the field to set
      * @param \Cake\Validation\ValidationSet|array $value set of rules to apply to field
-     * @return void
      */
     public function offsetSet(mixed $offset, mixed $value): void
     {
@@ -421,7 +424,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * Unsets the rule set for a field
      *
      * @param string $field name of the field to unset
-     * @return void
      */
     public function offsetUnset(mixed $field): void
     {
@@ -440,8 +442,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Returns the number of fields having validation rules
-     *
-     * @return int
      */
     public function count(): int
     {
@@ -1047,7 +1047,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *   to be empty. Valid values are true (always), 'create', 'update'. If a
      *   Closure is passed then the field will allowed to be empty only when
      *   the callback returns false.
-     * @return \Closure|string|bool
      */
     protected function invertWhenClause(Closure|string|bool $when): Closure|string|bool
     {
@@ -1055,7 +1054,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
             return $when === static::WHEN_CREATE ? static::WHEN_UPDATE : static::WHEN_CREATE;
         }
         if ($when instanceof Closure) {
-            return fn($context) => !$when($context);
+            return fn($context): bool => !$when($context);
         }
 
         return $when;
@@ -1992,6 +1991,8 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
     /**
      * Add a decimal validation rule to a field.
      *
+     * Locale-sensitive input is deprecated since 5.5.0. Use localizedDecimal() for localized values.
+     *
      * @param string $field The field you want to apply the rule to.
      * @param int|null $places The number of decimal places to require.
      * @param string|null $message The error message when the rule fails.
@@ -2909,7 +2910,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         $extra = array_filter(['on' => $when, 'message' => $message]);
 
         return $this->add($field, 'hasAtLeast', $extra + [
-            'rule' => function ($value) use ($count) {
+            'rule' => function ($value) use ($count): bool {
                 if (is_array($value) && isset($value['_ids'])) {
                     $value = $value['_ids'];
                 }
@@ -2944,7 +2945,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         $extra = array_filter(['on' => $when, 'message' => $message]);
 
         return $this->add($field, 'hasAtMost', $extra + [
-            'rule' => function ($value) use ($count) {
+            'rule' => function ($value) use ($count): bool {
                 if (is_array($value) && isset($value['_ids'])) {
                     $value = $value['_ids'];
                 }
@@ -2960,7 +2961,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field Field name.
      * @param bool $newRecord whether the data to be validated is new or to be updated.
-     * @return bool
      */
     public function isEmptyAllowed(string $field, bool $newRecord): bool
     {
@@ -2977,7 +2977,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field Field name.
      * @param bool $newRecord Whether the data to be validated is new or to be updated.
-     * @return bool
      */
     public function isPresenceRequired(string $field, bool $newRecord): bool
     {
@@ -3019,7 +3018,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * Gets the required message for a field
      *
      * @param string $field Field name
-     * @return string|null
      */
     public function getRequiredMessage(string $field): ?string
     {
@@ -3042,7 +3040,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * Gets the notEmpty message for a field
      *
      * @param string $field Field name
-     * @return string|null
      */
     public function getNotEmptyMessage(string $field): ?string
     {
@@ -3073,7 +3070,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param \Cake\Validation\ValidationSet $field The set of rules for a field.
      * @param array<string, mixed> $context A key value list of data containing the validation context.
-     * @return bool
      */
     protected function _checkPresence(ValidationSet $field, array $context): bool
     {
@@ -3097,7 +3093,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param \Cake\Validation\ValidationSet $field the set of rules for a field
      * @param array<string, mixed> $context a key value list of data containing the validation context.
-     * @return bool
      */
     protected function _canBeEmpty(ValidationSet $field, array $context): bool
     {
@@ -3121,7 +3116,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param mixed $data Value to check against.
      * @param int $flags A bitmask of EMPTY_* flags which specify what is empty
-     * @return bool
      */
     protected function isEmpty(mixed $data, int $flags): bool
     {
@@ -3243,5 +3237,60 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
             '_providers' => array_keys($this->_providers),
             '_fields' => $fields,
         ];
+    }
+
+    /**
+     * Add a localized decimal validation rule to a field.
+     *
+     * @param string $field The field you want to apply the rule to.
+     * @param int|null $places The number of decimal places to require.
+     * @param string|null $message The error message when the rule fails.
+     * @param \Closure|string|null $when Either 'create' or 'update' or a Closure that returns
+     *   true when the validation rule should be applied.
+     * @see \Cake\Validation\Validation::localizedDecimal()
+     * @return $this
+     */
+    public function localizedDecimal(
+        string $field,
+        ?int $places = null,
+        ?string $message = null,
+        Closure|string|null $when = null,
+    ) {
+        $message ??= $this->defaultMessageForDecimal($places);
+        $extra = array_filter(['on' => $when, 'message' => $message]);
+
+        return $this->add($field, 'localizedDecimal', $extra + [
+            'rule' => ['localizedDecimal', $places],
+        ]);
+    }
+
+    /**
+     * Get default validation message for decimal validation methods.
+     *
+     * @param int|null $places The number of decimal places to require.
+     * @return string
+     */
+    protected function defaultMessageForDecimal(?int $places = null): string
+    {
+        if (!$this->_useI18n) {
+            if ($places === null) {
+                return 'The provided value must be decimal with any number of decimal places, including none';
+            }
+
+            return sprintf('The provided value must be decimal with `%s` decimal places', $places);
+        }
+
+        if ($places === null) {
+            return __d(
+                'cake',
+                'The provided value must be decimal with any number of decimal places, including none',
+            );
+        }
+
+        return __d(
+            'cake',
+            'The provided value must be decimal with `{0}` decimal places',
+            $places,
+        );
     }
 }

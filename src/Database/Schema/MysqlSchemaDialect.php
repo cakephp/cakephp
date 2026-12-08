@@ -117,7 +117,6 @@ class MysqlSchemaDialect extends SchemaDialect
      * - onUpdate : set for datetime/timestamp columns with `ON UPDATE` clauses.
      *
      * @param string $tableName The name of the table to describe columns on.
-     * @return array
      */
     public function describeColumns(string $tableName): array
     {
@@ -761,21 +760,21 @@ SQL;
                     }
                     break;
                 case TableSchemaInterface::TYPE_TEXT:
-                    $isKnownLength = in_array($column['length'], TableSchema::$columnLengths);
+                    $isKnownLength = in_array($column['length'], TableSchema::$columnLengths, true);
                     if (empty($column['length']) || !$isKnownLength) {
                         $out .= ' TEXT';
                         break;
                     }
 
-                    $length = array_search($column['length'], TableSchema::$columnLengths);
+                    $length = array_search($column['length'], TableSchema::$columnLengths, true);
                     assert(is_string($length));
                     $out .= ' ' . strtoupper($length) . 'TEXT';
 
                     break;
                 case TableSchemaInterface::TYPE_BINARY:
-                    $isKnownLength = in_array($column['length'], TableSchema::$columnLengths);
+                    $isKnownLength = in_array($column['length'], TableSchema::$columnLengths, true);
                     if ($isKnownLength) {
-                        $length = array_search($column['length'], TableSchema::$columnLengths);
+                        $length = array_search($column['length'], TableSchema::$columnLengths, true);
                         assert(is_string($length));
                         unset($column['length']);
                         $out .= ' ' . strtoupper($length) . 'BLOB';
@@ -882,7 +881,7 @@ SQL;
             $out .= ' NULL';
             unset($column['default']);
         }
-        if (isset($column['srid']) && in_array($column['type'], TableSchemaInterface::GEOSPATIAL_TYPES)) {
+        if (isset($column['srid']) && in_array($column['type'], TableSchemaInterface::GEOSPATIAL_TYPES, true)) {
             $out .= " SRID {$column['srid']}";
         }
 
@@ -890,7 +889,7 @@ SQL;
             TableSchemaInterface::GEOSPATIAL_TYPES,
             [TableSchemaInterface::TYPE_BINARY, TableSchemaInterface::TYPE_TEXT, TableSchemaInterface::TYPE_JSON],
         );
-        if (in_array($column['type'], $defaultExpressionTypes) && isset($column['default'])) {
+        if (in_array($column['type'], $defaultExpressionTypes, true) && isset($column['default'])) {
             // Geospatial, blob and text types need to be wrapped in () to create an expression.
             $out .= ' DEFAULT (' . $this->_driver->schemaValue($column['default']) . ')';
             unset($column['default']);
@@ -914,7 +913,7 @@ SQL;
         ];
         if (
             isset($column['default']) &&
-            in_array($column['type'], $dateTimeTypes) &&
+            in_array($column['type'], $dateTimeTypes, true) &&
             is_string($column['default']) &&
             str_contains(strtolower($column['default']), 'current_timestamp')
         ) {
@@ -1080,7 +1079,6 @@ SQL;
      *
      * @param string $prefix The key prefix
      * @param array $data Key data.
-     * @return string
      */
     protected function _keySql(string $prefix, array $data): string
     {

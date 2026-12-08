@@ -27,9 +27,9 @@ use InvalidArgumentException;
  * the implementing class wants to build and customize a variety
  * of validator instances.
  *
- * This trait expects that classes including it define three constants:
+ * Classes using this trait can declare these constants:
  *
- * - `DEFAULT_VALIDATOR` - The default validator name.
+ * - `DEFAULT_VALIDATOR` - Override the interface default validator name if required.
  * - `VALIDATOR_PROVIDER_NAME ` - The provider name the including class is assigned
  *   in validators.
  * - `BUILD_VALIDATOR_EVENT` - The name of the event to be triggered when validators
@@ -88,7 +88,6 @@ trait ValidatorAwareTrait
      * class constant.
      *
      * @param string|null $name The name of the validation set to return.
-     * @return \Cake\Validation\Validator
      */
     public function getValidator(?string $name = null): Validator
     {
@@ -108,7 +107,6 @@ trait ValidatorAwareTrait
      * use getValidator() method instead.
      *
      * @param string $name The name of the validation set to create.
-     * @return \Cake\Validation\Validator
      * @throws \InvalidArgumentException
      */
     protected function createValidator(string $name): Validator
@@ -161,7 +159,9 @@ trait ValidatorAwareTrait
      */
     public function setValidator(string $name, Validator $validator)
     {
-        $validator->setProvider(static::VALIDATOR_PROVIDER_NAME, $this);
+        if (defined(static::class . '::VALIDATOR_PROVIDER_NAME')) {
+            $validator->setProvider(static::VALIDATOR_PROVIDER_NAME, $this);
+        }
         $this->_validators[$name] = $validator;
 
         return $this;
@@ -171,7 +171,6 @@ trait ValidatorAwareTrait
      * Checks whether a validator has been set.
      *
      * @param string $name The name of a validator.
-     * @return bool
      */
     public function hasValidator(string $name): bool
     {
@@ -187,7 +186,6 @@ trait ValidatorAwareTrait
      * Checks if validation method exists.
      *
      * @param string $name Validation method name.
-     * @return bool
      */
     protected function validationMethodExists(string $name): bool
     {
@@ -200,7 +198,6 @@ trait ValidatorAwareTrait
      *
      * @param \Cake\Validation\Validator $validator The validator that can be modified to
      * add some rules to it.
-     * @return \Cake\Validation\Validator
      */
     public function validationDefault(Validator $validator): Validator
     {

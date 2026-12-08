@@ -31,6 +31,8 @@ use PDO;
  */
 class PostgresTest extends TestCase
 {
+    protected array $fixtures = ['core.Comments'];
+
     /**
      * Test connecting to Postgres with default configuration
      */
@@ -186,7 +188,7 @@ class PostgresTest extends TestCase
                 'post_count' => $query->func()->count('posts.id'),
             ])
             ->groupBy(['posts.author_id'])
-            ->having([$query->expr()->gte('post_count', 2, 'integer')]);
+            ->having([$query->expr()->greaterThanOrEquals('post_count', 2, 'integer')]);
 
         $expected = 'SELECT posts.author_id, (COUNT(posts.id)) AS "post_count" ' .
             'GROUP BY posts.author_id HAVING COUNT(posts.id) >= :c0';
@@ -216,7 +218,7 @@ class PostgresTest extends TestCase
                 'post_count' => $query->func()->count('posts.id'),
             ])
             ->groupBy(['posts.author_id'])
-            ->having([$query->expr()->gte('posts.author_id', 2, 'integer')]);
+            ->having([$query->expr()->greaterThanOrEquals('posts.author_id', 2, 'integer')]);
 
         $expected = 'SELECT posts.author_id, (COUNT(posts.id)) AS "post_count" ' .
             'GROUP BY posts.author_id HAVING posts.author_id >= :c0';
@@ -352,8 +354,6 @@ class PostgresTest extends TestCase
 
     /**
      * test jsonValue expression tranformation and parameter binding
-     *
-     * @return void
      */
     public function testJsonValueParameterBinding(): void
     {
@@ -366,12 +366,13 @@ class PostgresTest extends TestCase
             ['comment' => 'json'],
         );
         $this->assertEquals(1, $stmt->rowCount());
+        $id = $stmt->fetch('assoc')['id'];
 
         $query = new SelectQuery($connection);
         $query
             ->select(['score' => $query->func()->jsonValue('comment', '$.scores[1]')])
             ->from('comments')
-            ->where(['id' => 1]);
+            ->where(['id' => $id]);
 
         $result = $query->execute();
         $comment = $result->fetchAll('assoc');
@@ -382,7 +383,7 @@ class PostgresTest extends TestCase
         $query
             ->select(['score' => $query->func()->jsonValue('comment', "x')) > '0' OR (SELECT 1) --")])
             ->from('comments')
-            ->where(['id' => 1]);
+            ->where(['id' => $id]);
 
         $this->expectException(QueryException::class);
         $this->expectExceptionMessage('syntax error at end of jsonpath input');

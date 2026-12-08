@@ -76,7 +76,6 @@ class ConnectionManager
      *
      * @param array<string, mixed>|string $key The name of the connection config, or an array of multiple configs.
      * @param \Cake\Datasource\ConnectionInterface|\Closure|array<string, mixed>|null $config An array of name => config data for adapter.
-     * @return void
      * @throws \Cake\Core\Exception\CakeException When trying to modify an existing config.
      * @see \Cake\Core\StaticConfigTrait::setConfig()
      */
@@ -154,7 +153,6 @@ class ConnectionManager
      *
      * @param string $source The existing connection to alias.
      * @param string $alias The alias name that resolves to `$source`.
-     * @return void
      */
     public static function alias(string $source, string $alias): void
     {
@@ -168,7 +166,6 @@ class ConnectionManager
      * connection may fail if there is no other connection with that name.
      *
      * @param string $alias The connection alias to drop
-     * @return void
      */
     public static function dropAlias(string $alias): void
     {
@@ -195,7 +192,6 @@ class ConnectionManager
      *
      * @param string $name The connection name.
      * @param bool $useAliases Whether connection aliases are used
-     * @return \Cake\Datasource\ConnectionInterface
      * @throws \Cake\Datasource\Exception\MissingDatasourceConfigException When config
      * data is missing.
      */

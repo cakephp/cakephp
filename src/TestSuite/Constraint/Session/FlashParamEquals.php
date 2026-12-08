@@ -32,19 +32,10 @@ class FlashParamEquals extends Constraint
      */
     protected Session $session;
 
-    /**
-     * @var string
-     */
     protected string $key;
 
-    /**
-     * @var string
-     */
     protected string $param;
 
-    /**
-     * @var int|null
-     */
     protected ?int $at = null;
 
     /**
@@ -73,7 +64,6 @@ class FlashParamEquals extends Constraint
      * Compare to flash message(s)
      *
      * @param mixed $other Value to compare with
-     * @return bool
      */
     public function matches(mixed $other): bool
     {
@@ -99,8 +89,6 @@ class FlashParamEquals extends Constraint
 
     /**
      * Assertion message string
-     *
-     * @return string
      */
     public function toString(): string
     {

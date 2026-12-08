@@ -201,8 +201,6 @@ class ErrorHandlerMiddleware implements MiddlewareInterface
 
     /**
      * Ensure that the application's routes are loaded.
-     *
-     * @return void
      */
     protected function loadRoutes(): void
     {

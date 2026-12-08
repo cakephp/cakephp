@@ -19,6 +19,7 @@ namespace Cake\Database\Expression;
 use Cake\Database\ExpressionInterface;
 use Cake\Database\ValueBinder;
 use Closure;
+use InvalidArgumentException;
 use function Cake\Core\deprecationWarning;
 
 /**
@@ -41,14 +42,8 @@ class WindowExpression implements ExpressionInterface, WindowInterface
      */
     protected ?OrderByExpression $order = null;
 
-    /**
-     * @var array|null
-     */
     protected ?array $frame = null;
 
-    /**
-     * @var string|null
-     */
     protected ?string $exclusion = null;
 
     /**
@@ -64,8 +59,6 @@ class WindowExpression implements ExpressionInterface, WindowInterface
      *
      * These window expressions only specify a named window and do not
      * specify their own partitions, frame or order.
-     *
-     * @return bool
      */
     public function isNamedOnly(): bool
     {
@@ -96,16 +89,14 @@ class WindowExpression implements ExpressionInterface, WindowInterface
 
         if ($partitions instanceof Closure) {
             $partitions = $partitions(new QueryExpression([], [], ''));
-        } elseif (is_string($partitions)) {
-            QueryExpression::ensureSimpleString('partitions', $partitions);
         }
-
         if (!is_array($partitions)) {
             $partitions = [$partitions];
         }
 
         foreach ($partitions as &$partition) {
             if (is_string($partition)) {
+                QueryExpression::ensureSimpleString('partitions', $partition);
                 $partition = new IdentifierExpression($partition);
             }
         }
@@ -136,11 +127,16 @@ class WindowExpression implements ExpressionInterface, WindowInterface
         if (!$fields) {
             return $this;
         }
-
         $this->order ??= new OrderByExpression();
 
         if (is_string($fields)) {
             QueryExpression::ensureSimpleString('fields', $fields);
+        } elseif (is_array($fields)) {
+            foreach ($fields as $field) {
+                if (is_string($field)) {
+                    QueryExpression::ensureSimpleString('fields', $field);
+                }
+            }
         } elseif ($fields instanceof Closure) {
             $fields = $fields(new QueryExpression([], [], ''));
         }
@@ -191,6 +187,10 @@ class WindowExpression implements ExpressionInterface, WindowInterface
         ExpressionInterface|string|int|null $endOffset,
         string $endDirection,
     ) {
+        $validTypes = [self::ROWS, self::RANGE, self::GROUPS];
+        if (!in_array($type, $validTypes, true)) {
+            throw new InvalidArgumentException('Invalid type, must be one of ' . implode(', ', $validTypes));
+        }
         if (is_string($startOffset)) {
             QueryExpression::ensureSimpleString('startOffset', $startOffset);
         }
@@ -330,7 +330,6 @@ class WindowExpression implements ExpressionInterface, WindowInterface
      * @param \Cake\Database\ValueBinder $binder Value binder
      * @param \Cake\Database\ExpressionInterface|string|int|null $offset Frame offset
      * @param string $direction Frame offset direction
-     * @return string
      */
     protected function buildOffsetSql(
         ValueBinder $binder,

@@ -82,6 +82,7 @@ class WebExceptionRendererTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        Log::drop('test_error');
         Configure::write('Config.language', 'eng');
         Router::reload();
 
@@ -124,8 +125,6 @@ class WebExceptionRendererTest extends TestCase
     /**
      * Test that prefixed controllers in plugins use the plugin
      * error controller if it exists.
-     *
-     * @return void
      */
     public function testControllerInstanceForPluginPrefixedRequest(): void
     {
@@ -543,8 +542,6 @@ class WebExceptionRendererTest extends TestCase
 
     /**
      * Returns an array of tests to run for the various Cake Exception classes.
-     *
-     * @return array
      */
     public static function exceptionProvider(): array
     {
@@ -697,7 +694,7 @@ class WebExceptionRendererTest extends TestCase
         $exceptionRenderer = new WebExceptionRenderer($exception);
         $response = $exceptionRenderer->render();
 
-        $this->assertEquals($code, $response->getStatusCode());
+        $this->assertSame($code, $response->getStatusCode());
         $body = (string)$response->getBody();
         foreach ($patterns as $pattern) {
             $this->assertMatchesRegularExpression($pattern, $body);
@@ -1083,8 +1080,6 @@ class WebExceptionRendererTest extends TestCase
 
     /**
      * Tests for customzing responses using methods of ErrorController.
-     *
-     * @return void
      */
     public function testExceptionWithMatchingControllerMethod(): void
     {

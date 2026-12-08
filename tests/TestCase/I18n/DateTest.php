@@ -22,8 +22,10 @@ use Cake\I18n\DateTime;
 use Cake\I18n\I18n;
 use Cake\I18n\Package;
 use Cake\TestSuite\TestCase;
+use Closure;
 use IntlDateFormatter;
 use PHPUnit\Framework\Attributes\DataProvider;
+use ReflectionProperty;
 
 /**
  * DateTest class
@@ -31,12 +33,19 @@ use PHPUnit\Framework\Attributes\DataProvider;
 class DateTest extends TestCase
 {
     /**
+     * The JSON encode format before the test, restored after it.
+     */
+    protected Closure|string|int $jsonEncodeFormat;
+
+    /**
      * setup
      */
     protected function setUp(): void
     {
         parent::setUp();
+        $this->jsonEncodeFormat = (new ReflectionProperty(Date::class, '_jsonEncodeFormat'))->getValue();
 
+        I18n::clear();
         Cache::clear('_cake_translations_');
         I18n::setTranslator('cake', function () {
             $package = new Package();
@@ -54,6 +63,8 @@ class DateTest extends TestCase
     protected function tearDown(): void
     {
         parent::tearDown();
+        I18n::setLocale(I18n::getDefaultLocale());
+        (new ReflectionProperty(Date::class, '_jsonEncodeFormat'))->setValue(null, $this->jsonEncodeFormat);
         DateTime::setDefaultLocale();
         date_default_timezone_set('UTC');
     }
@@ -177,7 +188,7 @@ class DateTest extends TestCase
 
         DateTime::disableLenientParsing();
         $date = Date::parseDate('04/21/2013');
-        $this->assertSame(null, $date);
+        $this->assertNull($date);
 
         DateTime::enableLenientParsing();
         $date = Date::parseDate('04/21/2013');
@@ -186,8 +197,6 @@ class DateTest extends TestCase
 
     /**
      * provider for timeAgoInWords() tests
-     *
-     * @return array
      */
     public static function timeAgoProvider(): array
     {
@@ -214,7 +223,7 @@ class DateTest extends TestCase
     {
         $date = new Date($input);
         $result = $date->timeAgoInWords();
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**
@@ -235,8 +244,6 @@ class DateTest extends TestCase
 
     /**
      * provider for timeAgo with an end date.
-     *
-     * @return array
      */
     public static function timeAgoEndProvider(): array
     {
@@ -287,7 +294,7 @@ class DateTest extends TestCase
     {
         $time = new Date($input);
         $result = $time->timeAgoInWords(['end' => $end]);
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**

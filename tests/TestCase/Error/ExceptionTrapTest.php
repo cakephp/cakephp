@@ -72,7 +72,7 @@ class ExceptionTrapTest extends TestCase
 
     public function testConfigExceptionRendererFactory(): void
     {
-        $trap = new ExceptionTrap(['exceptionRenderer' => function ($err, $req) {
+        $trap = new ExceptionTrap(['exceptionRenderer' => function ($err, $req): WebExceptionRenderer {
             return new WebExceptionRenderer($err, $req);
         }]);
         $error = new InvalidArgumentException('nope');
@@ -166,7 +166,7 @@ class ExceptionTrapTest extends TestCase
 
         $this->assertStringContainsString('nope', $out[0]);
         $this->assertStringContainsString('Caused by [RuntimeException] underlying error', $out[0]);
-        $this->assertEquals(2, substr_count($out[0], 'Stack Trace'));
+        $this->assertSame(2, substr_count($out[0], 'Stack Trace'));
     }
 
     public function testHandleExceptionConsoleWithAttributes(): void
@@ -455,7 +455,10 @@ class ExceptionTrapTest extends TestCase
     #[DataProvider('initialMemoryProvider')]
     public function testIncreaseMemoryLimit($initial): void
     {
-        ini_set('memory_limit', $initial);
+        $this->skipIf(
+            ini_set('memory_limit', $initial) === false,
+            'memory_limit cannot be set below the memory this process already uses.',
+        );
         $this->assertEquals($initial, ini_get('memory_limit'));
 
         $trap = new ExceptionTrap([

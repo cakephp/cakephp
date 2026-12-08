@@ -16,6 +16,7 @@ declare(strict_types=1);
 namespace Cake\Http\Client;
 
 use Cake\Utility\Xml;
+use InvalidArgumentException;
 use Laminas\Diactoros\RequestTrait;
 use Laminas\Diactoros\Stream;
 use Psr\Http\Message\RequestInterface;
@@ -65,13 +66,18 @@ class Request extends Message implements RequestInterface
      * Add an array of headers to the request.
      *
      * @param array<non-empty-string, non-empty-string> $headers The headers to add.
-     * @return void
      */
     protected function addHeaders(array $headers): void
     {
         foreach ($headers as $key => $val) {
             $normalized = strtolower($key);
-            $this->headers[$key] = (array)$val;
+            if (!preg_match('/^[A-Za-z][A-Za-z0-9-_:]+$/', $key)) {
+                throw new InvalidArgumentException("The key `{$key}` is not a valid header key.");
+            }
+            $this->headers[$key] = array_map(
+                fn(string $item): string => str_replace(["\r", "\n"], '', $item),
+                (array)$val,
+            );
             $this->headerNames[$normalized] = $key;
         }
     }

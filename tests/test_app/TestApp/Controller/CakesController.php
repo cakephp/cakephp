@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace TestApp\Controller;
 
 use Cake\Controller\Controller;
+use Cake\Http\Response;
 use Psr\Http\Message\ResponseInterface;
 
 /**
@@ -13,8 +14,6 @@ class CakesController extends Controller
 {
     /**
      * The default model to use.
-     *
-     * @var string
      */
     protected ?string $modelClass = 'Posts';
 
@@ -23,7 +22,7 @@ class CakesController extends Controller
      *
      * @return \Cake\Http\Response
      */
-    public function index()
+    public function index(): Response
     {
         return $this->response->withStringBody('Hello Jane');
     }
@@ -41,8 +40,6 @@ class CakesController extends Controller
 
     /**
      * invalid method
-     *
-     * @return string
      */
     public function invalid(): string
     {

@@ -28,5 +28,6 @@
         <MissingFile errorLevel="suppress"/>
         <UndefinedConstant errorLevel="suppress" />
         <UndefinedClass errorLevel="suppress" />
+        <CliOnlyCall errorLevel="suppress" />
     </issueHandlers>
 </psalm>

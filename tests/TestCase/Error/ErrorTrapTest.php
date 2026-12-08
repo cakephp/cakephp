@@ -40,6 +40,12 @@ class ErrorTrapTest extends TestCase
         Router::reload();
     }
 
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+        Log::drop('test_error');
+    }
+
     public function testConfigErrorRendererFallback(): void
     {
         $trap = new ErrorTrap(['errorRenderer' => null]);
@@ -93,7 +99,7 @@ class ErrorTrapTest extends TestCase
                 trigger_error('Oh no it was bad', E_USER_ERROR);
                 $this->fail('Should raise a fatal error');
             } catch (FatalErrorException $e) {
-                $this->assertEquals('Oh no it was bad', $e->getMessage());
+                $this->assertSame('Oh no it was bad', $e->getMessage());
                 $this->assertEquals(E_USER_ERROR, $e->getCode());
             } finally {
                 restore_error_handler();
@@ -261,7 +267,7 @@ class ErrorTrapTest extends TestCase
         $trap = new ErrorTrap(['errorRenderer' => TextErrorRenderer::class]);
         $trap->register();
         $trap->getEventManager()->on('Error.beforeRender', function ($event, PhpError $error): void {
-            $this->assertEquals(E_USER_NOTICE, $error->getCode());
+            $this->assertSame(E_USER_NOTICE, $error->getCode());
             $this->assertStringContainsString('Oh no it was bad', $error->getMessage());
         });
 
@@ -277,7 +283,7 @@ class ErrorTrapTest extends TestCase
         $trap = new ErrorTrap(['errorRenderer' => TextErrorRenderer::class]);
         $trap->register();
         $trap->getEventManager()->on('Error.beforeRender', function ($event, PhpError $error): void {
-            $this->assertEquals(E_USER_NOTICE, $error->getCode());
+            $this->assertSame(E_USER_NOTICE, $error->getCode());
             $this->assertStringContainsString('Oh no it was bad', $error->getMessage());
             $event->stopPropagation();
         });

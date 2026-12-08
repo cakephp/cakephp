@@ -25,9 +25,6 @@ use Cake\Utility\Hash;
  */
 class TestSession
 {
-    /**
-     * @var array|null
-     */
     protected ?array $session = null;
 
     /**

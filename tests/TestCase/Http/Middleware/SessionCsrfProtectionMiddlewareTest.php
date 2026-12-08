@@ -35,8 +35,6 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
      * Data provider for HTTP method tests.
      *
      * HEAD and GET do not populate $_POST or request->data.
-     *
-     * @return array
      */
     public static function safeHttpMethodProvider(): array
     {
@@ -48,8 +46,6 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
 
     /**
      * Data provider for HTTP methods that can contain request bodies.
-     *
-     * @return array
      */
     public static function httpMethodProvider(): array
     {
@@ -63,7 +59,7 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
      */
     protected function _getRequestHandler(): RequestHandlerInterface
     {
-        return new TestRequestHandler(function () {
+        return new TestRequestHandler(function (): Response {
             return new Response();
         });
     }
@@ -80,7 +76,7 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
 
         /** @var \Cake\Http\ServerRequest|null $updatedRequest */
         $updatedRequest = null;
-        $handler = new TestRequestHandler(function ($request) use (&$updatedRequest) {
+        $handler = new TestRequestHandler(function ($request) use (&$updatedRequest): Response {
             $updatedRequest = $request;
 
             return new Response();
@@ -95,7 +91,7 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
         $this->assertMatchesRegularExpression('/^[A-Z0-9+\/]+=*$/i', $token, 'Should look like base64 data.');
         $requestAttr = $updatedRequest->getAttribute('csrfToken');
         $this->assertNotEquals($token, $requestAttr);
-        $this->assertEquals(strlen($token) * 2, strlen($requestAttr));
+        $this->assertSame(strlen($token) * 2, strlen($requestAttr));
         $this->assertMatchesRegularExpression('/^[A-Z0-9\/+]+=*$/i', $requestAttr);
     }
 
@@ -214,7 +210,7 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
         ]);
         $request->getSession()->write('csrfToken', $token);
 
-        $handler = new TestRequestHandler(function ($request) {
+        $handler = new TestRequestHandler(function ($request): Response {
             $this->assertNull($request->getData('_csrfToken'));
 
             return new Response();
@@ -244,7 +240,7 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
         ]);
         $request->getSession()->write('csrfToken', $token);
 
-        $handler = new TestRequestHandler(function ($request) {
+        $handler = new TestRequestHandler(function ($request): Response {
             $this->assertNull($request->getData('_csrfToken'));
 
             return new Response();
@@ -377,13 +373,13 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
         $request->getSession()->write('csrfToken', 'foo');
 
         $middleware = new SessionCsrfProtectionMiddleware();
-        $middleware->skipCheckCallback(function (ServerRequestInterface $request) {
+        $middleware->skipCheckCallback(function (ServerRequestInterface $request): bool {
             $this->assertSame('POST', $request->getServerParams()['REQUEST_METHOD']);
 
             return true;
         });
 
-        $handler = new TestRequestHandler(function ($request) {
+        $handler = new TestRequestHandler(function ($request): Response {
             $this->assertEmpty($request->getParsedBody());
 
             return new Response();

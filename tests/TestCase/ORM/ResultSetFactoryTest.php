@@ -503,9 +503,7 @@ class ResultSetFactoryTest extends TestCase
             ->toArray();
 
         $this->assertCount(3, $results);
-        foreach ($results as $result) {
-            $this->assertInstanceOf(SimpleArticleDto::class, $result);
-        }
+        $this->assertContainsOnlyInstancesOf(SimpleArticleDto::class, $results);
     }
 
     /**
@@ -551,9 +549,7 @@ class ResultSetFactoryTest extends TestCase
         $this->assertSame(1, $result->id);
         $this->assertIsArray($result->comments);
         $this->assertGreaterThan(0, count($result->comments));
-        foreach ($result->comments as $comment) {
-            $this->assertInstanceOf(CommentDto::class, $comment);
-        }
+        $this->assertContainsOnlyInstancesOf(CommentDto::class, $result->comments);
     }
 
     /**

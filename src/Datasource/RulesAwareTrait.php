@@ -45,7 +45,6 @@ trait RulesAwareTrait
      * @param \Cake\Datasource\EntityInterface $entity The entity to check for validity.
      * @param string $operation The operation being run. Either 'create', 'update' or 'delete'.
      * @param \ArrayObject<string, mixed>|array|null $options The options To be passed to the rules.
-     * @return bool
      */
     public function checkRules(
         EntityInterface $entity,
@@ -91,7 +90,6 @@ trait RulesAwareTrait
      * needs to be fetched from relevant datasources.
      *
      * @see \Cake\Datasource\RulesChecker
-     * @return \Cake\Datasource\RulesChecker
      */
     public function rulesChecker(): RulesChecker
     {
@@ -104,7 +102,9 @@ trait RulesAwareTrait
          * @phpstan-ignore-next-line
          */
         $this->_rulesChecker = $this->buildRules(new $class(['repository' => $this]));
-        $this->dispatchEvent('Model.buildRules', ['rules' => $this->_rulesChecker]);
+        if ($this instanceof EventDispatcherInterface) {
+            $this->dispatchEvent('Model.buildRules', ['rules' => $this->_rulesChecker]);
+        }
 
         return $this->_rulesChecker;
     }
@@ -116,7 +116,6 @@ trait RulesAwareTrait
      * entities saved by this instance.
      *
      * @param \Cake\Datasource\RulesChecker $rules The rules object to be modified.
-     * @return \Cake\Datasource\RulesChecker
      */
     public function buildRules(RulesChecker $rules): RulesChecker
     {

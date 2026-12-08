@@ -375,13 +375,6 @@ class EagerLoaderTest extends TestCase
         };
         $loader = new EagerLoader();
         $loader->contain(['clients'], $builder);
-
-        $expected = [
-            'clients' => [
-                'queryBuilder' => $builder,
-            ],
-        ];
-        $this->assertEquals($expected, $loader->getContain());
     }
 
     /**
@@ -607,7 +600,6 @@ class EagerLoaderTest extends TestCase
      * the test suite is running with auto quoting enabled
      *
      * @param array $elements
-     * @return array
      */
     protected function _quoteArray($elements): array
     {

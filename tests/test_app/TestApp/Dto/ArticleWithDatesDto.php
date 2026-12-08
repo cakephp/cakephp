@@ -10,12 +10,6 @@ use Cake\I18n\DateTime;
  */
 readonly class ArticleWithDatesDto
 {
-    /**
-     * @param int $id
-     * @param string $title
-     * @param \Cake\I18n\DateTime|null $created
-     * @param \Cake\I18n\DateTime|null $modified
-     */
     public function __construct(
         public int $id,
         public string $title,

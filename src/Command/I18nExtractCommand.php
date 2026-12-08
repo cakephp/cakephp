@@ -52,15 +52,11 @@ class I18nExtractCommand extends Command
 
     /**
      * Merge all domain strings into the default.pot file
-     *
-     * @var bool
      */
     protected bool $_merge = false;
 
     /**
      * Current file being processed
-     *
-     * @var string
      */
     protected string $_file = '';
 
@@ -73,8 +69,6 @@ class I18nExtractCommand extends Command
 
     /**
      * Extracted tokens
-     *
-     * @var array
      */
     protected array $_tokens = [];
 
@@ -87,8 +81,6 @@ class I18nExtractCommand extends Command
 
     /**
      * Destination path
-     *
-     * @var string
      */
     protected string $_output = '';
 
@@ -101,22 +93,16 @@ class I18nExtractCommand extends Command
 
     /**
      * Holds whether this call should extract the CakePHP Lib messages
-     *
-     * @var bool
      */
     protected bool $_extractCore = false;
 
     /**
      * Displays marker error(s) if true
-     *
-     * @var bool
      */
     protected bool $_markerError = false;
 
     /**
      * Count number of marker errors found
-     *
-     * @var int
      */
     protected int $_countMarkerError = 0;
 
@@ -140,7 +126,6 @@ class I18nExtractCommand extends Command
      * Method to interact with the user and get path selections.
      *
      * @param \Cake\Console\ConsoleIo $io The io instance.
-     * @return void
      */
     protected function _getPaths(ConsoleIo $io): void
     {
@@ -254,12 +239,12 @@ class I18nExtractCommand extends Command
                     break;
                 }
 
-                $io->err('');
+                $io->error('');
                 $io->error(
                     'The directory path you supplied was ' .
                     'not found. Please try again.',
                 );
-                $io->err('');
+                $io->error('');
             }
         }
 
@@ -301,7 +286,6 @@ class I18nExtractCommand extends Command
      * @param string $domain The domain
      * @param string $msgid The message string
      * @param array<string, mixed> $details Context and plural form if any, file and line references
-     * @return void
      */
     protected function _addTranslation(string $domain, string $msgid, array $details = []): void
     {
@@ -328,7 +312,6 @@ class I18nExtractCommand extends Command
      *
      * @param \Cake\Console\Arguments $args The Arguments instance
      * @param \Cake\Console\ConsoleIo $io The io instance
-     * @return void
      */
     protected function _extract(Arguments $args, ConsoleIo $io): void
     {
@@ -353,7 +336,7 @@ class I18nExtractCommand extends Command
         $io->out();
         if ($this->_countMarkerError) {
             $io->error("{$this->_countMarkerError} marker error(s) detected.");
-            $io->err(' => Use the --marker-error option to display errors.');
+            $io->error(' => Use the --marker-error option to display errors.');
         }
 
         $io->out('Done.');
@@ -363,7 +346,6 @@ class I18nExtractCommand extends Command
      * Gets the option parser instance and configures it.
      *
      * @param \Cake\Console\ConsoleOptionParser $parser The parser to configure
-     * @return \Cake\Console\ConsoleOptionParser
      */
     public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
@@ -419,7 +401,6 @@ class I18nExtractCommand extends Command
      *
      * @param \Cake\Console\Arguments $args The io instance
      * @param \Cake\Console\ConsoleIo $io The io instance
-     * @return void
      */
     protected function _extractTokens(Arguments $args, ConsoleIo $io): void
     {
@@ -479,7 +460,6 @@ class I18nExtractCommand extends Command
      * @param \Cake\Console\ConsoleIo $io The io instance
      * @param string $functionName Function name that indicates translatable string (e.g: '__')
      * @param array $map Array containing what variables it will find (e.g: domain, singular, plural)
-     * @return void
      */
     protected function _parse(ConsoleIo $io, string $functionName, array $map): void
     {
@@ -540,7 +520,6 @@ class I18nExtractCommand extends Command
      * Build the translate template file contents out of obtained strings
      *
      * @param \Cake\Console\Arguments $args Console arguments
-     * @return void
      */
     protected function _buildFiles(Arguments $args): void
     {
@@ -603,7 +582,6 @@ class I18nExtractCommand extends Command
      * @param string $domain The domain
      * @param string $header The header content.
      * @param string $sentence The sentence to store.
-     * @return void
      */
     protected function _store(string $domain, string $header, string $sentence): void
     {
@@ -621,7 +599,6 @@ class I18nExtractCommand extends Command
      *
      * @param \Cake\Console\Arguments $args The command arguments.
      * @param \Cake\Console\ConsoleIo $io The console io
-     * @return void
      */
     protected function _writeFiles(Arguments $args, ConsoleIo $io): void
     {
@@ -793,7 +770,6 @@ class I18nExtractCommand extends Command
      * @param int $line Line number
      * @param string $marker Marker found
      * @param int $count Count
-     * @return void
      */
     protected function _markerError(ConsoleIo $io, string $file, int $line, string $marker, int $count): void
     {
@@ -812,9 +788,9 @@ class I18nExtractCommand extends Command
 
         while (($tokenCount - $count > 0) && $parenthesis) {
             if (is_array($this->_tokens[$count])) {
-                $io->err($this->_tokens[$count][1], 0);
+                $io->error($this->_tokens[$count][1], 0);
             } else {
-                $io->err($this->_tokens[$count], 0);
+                $io->error($this->_tokens[$count], 0);
                 if ($this->_tokens[$count] === '(') {
                     $parenthesis++;
                 }
@@ -825,7 +801,7 @@ class I18nExtractCommand extends Command
             }
             $count++;
         }
-        $io->err("\n");
+        $io->error("\n");
     }
 
     /**
@@ -833,7 +809,6 @@ class I18nExtractCommand extends Command
      *
      * @param string $file Absolute path to the file being processed.
      * @param string $code File contents.
-     * @return void
      */
     protected function extractFileReflection(string $file, string $code): void
     {
@@ -943,8 +918,6 @@ class I18nExtractCommand extends Command
 
     /**
      * Search files that may contain translatable strings
-     *
-     * @return void
      */
     protected function _searchFiles(): void
     {
@@ -986,8 +959,6 @@ class I18nExtractCommand extends Command
     /**
      * Returns whether this execution is meant to extract string only from directories in folder represented by the
      * APP constant, i.e. this task is extracting strings from same application.
-     *
-     * @return bool
      */
     protected function _isExtractingApp(): bool
     {

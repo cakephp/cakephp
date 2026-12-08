@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.0.0-beta17@a7f96f911fc869c40c48ec977e21f01a8ca534bd">
+<files psalm-version="7.27.0@9f975e58b1bce903057056221368dbe6dcf63e19">
   <file src="src/Controller/ComponentRegistry.php">
     <OverriddenMethodAccess>
       <code><![CDATA[protected function getContainer(): ContainerInterface
@@ -24,20 +24,9 @@
     }]]></code>
     </OverriddenMethodAccess>
   </file>
-  <file src="src/Core/InstanceConfigTrait.php">
-    <UnsupportedPropertyReferenceUsage>
-      <code><![CDATA[$update = &$this->_config]]></code>
-      <code><![CDATA[$update = &$this->_config]]></code>
-    </UnsupportedPropertyReferenceUsage>
-  </file>
-  <file src="src/Datasource/EntityTrait.php">
-    <UnsupportedPropertyReferenceUsage>
-      <code><![CDATA[$value = &$this->_fields[$field]]]></code>
-    </UnsupportedPropertyReferenceUsage>
-  </file>
-  <file src="src/TestSuite/TestCase.php">
-    <UndefinedVariable>
-      <code><![CDATA[$previousHandler]]></code>
-    </UndefinedVariable>
+  <file src="src/Http/MiddlewareQueue.php">
+    <ParamNameMismatch>
+      <code><![CDATA[$position]]></code>
+    </ParamNameMismatch>
   </file>
 </files>

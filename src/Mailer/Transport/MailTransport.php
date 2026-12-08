@@ -78,7 +78,6 @@ class MailTransport extends AbstractTransport
      * @param string $headers email's custom headers
      * @param string $params additional params for sending email
      * @throws \Cake\Network\Exception\SocketException if mail could not be sent
-     * @return void
      */
     protected function _mail(
         string $to,

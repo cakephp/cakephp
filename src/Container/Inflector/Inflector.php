@@ -12,9 +12,6 @@ class Inflector implements ArgumentResolverInterface, InflectorInterface
     use ArgumentResolverTrait;
     use ContainerAwareTrait;
 
-    /**
-     * @var string
-     */
     protected string $type;
 
     /**
@@ -22,14 +19,8 @@ class Inflector implements ArgumentResolverInterface, InflectorInterface
      */
     protected $callback;
 
-    /**
-     * @var array
-     */
     protected array $methods = [];
 
-    /**
-     * @var array
-     */
     protected array $properties = [];
 
     /**

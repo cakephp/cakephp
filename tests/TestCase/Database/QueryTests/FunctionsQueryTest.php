@@ -162,10 +162,16 @@ class FunctionsQueryTest extends TestCase
         ]);
 
         $query = new SelectQuery($this->connection);
+        $json = $this->quoteString(json_encode(['a' => 1]));
+        if ($this->connection->getDriver() instanceof Sqlserver) {
+            // SQL Server only supports RETURNING when the input has the json type.
+            $json = $query->func()->cast($json, 'json');
+        }
+
         $result = $query
             ->select([
                 'value' => $query->func()->jsonValue(
-                    $this->quoteString(json_encode(['a' => 1])),
+                    $json,
                     (new JsonPathExpression('$.a'))->returning('float'),
                 ),
             ])
@@ -238,7 +244,7 @@ class FunctionsQueryTest extends TestCase
             ])
             ->setSelectTypeMap(['value' => 'boolean'])
             ->execute()->fetchAll('assoc');
-        $this->assertSame(true, $result[0]['value']);
+        $this->assertTrue($result[0]['value']);
 
         $query = new SelectQuery($this->connection);
         $result = $query
@@ -250,7 +256,7 @@ class FunctionsQueryTest extends TestCase
             ])
             ->setSelectTypeMap(['value' => 'boolean'])
             ->execute()->fetchAll('assoc');
-        $this->assertSame(false, $result[0]['value']);
+        $this->assertFalse($result[0]['value']);
     }
 
     public function testJsonExistsOnError(): void
@@ -269,7 +275,7 @@ class FunctionsQueryTest extends TestCase
             ])
             ->setSelectTypeMap(['value' => 'boolean'])
             ->execute()->fetchAll('assoc');
-        $this->assertSame(true, $result[0]['value']);
+        $this->assertTrue($result[0]['value']);
     }
 
     private function quoteString(string $value): string

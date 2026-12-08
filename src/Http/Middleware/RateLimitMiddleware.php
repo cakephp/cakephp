@@ -19,11 +19,13 @@ namespace Cake\Http\Middleware;
 use Authentication\IdentityInterface;
 use Cake\Cache\Cache;
 use Cake\Http\Exception\TooManyRequestsException;
+use Cake\Http\RateLimit\ClockTrait;
 use Cake\Http\RateLimit\FixedWindowRateLimiter;
 use Cake\Http\RateLimit\RateLimiterInterface;
 use Cake\Http\RateLimit\SlidingWindowRateLimiter;
 use Cake\Http\RateLimit\TokenBucketRateLimiter;
 use Closure;
+use InvalidArgumentException;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -37,6 +39,8 @@ use Psr\Http\Server\RequestHandlerInterface;
  */
 class RateLimitMiddleware implements MiddlewareInterface
 {
+    use ClockTrait;
+
     /**
      * Identifier type: client IP address
      */
@@ -148,7 +152,6 @@ class RateLimitMiddleware implements MiddlewareInterface
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request
      * @param \Psr\Http\Server\RequestHandlerInterface $handler The handler
-     * @return \Psr\Http\Message\ResponseInterface
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
@@ -161,6 +164,14 @@ class RateLimitMiddleware implements MiddlewareInterface
         $limit = $limiterConfig['limit'] ?? $this->getLimit($request, $identifier);
         $window = $limiterConfig['window'] ?? $this->config['window'];
         $cost = $this->getCost($request);
+        if ($window < 1) {
+            throw new InvalidArgumentException(
+                sprintf('Rate limit window must be at least 1 second, `%s` given.', $window),
+            );
+        }
+        if ($cost < 0) {
+            throw new InvalidArgumentException(sprintf('Rate limit cost must not be negative, `%s` given.', $cost));
+        }
         $key = $this->generateKey($identifier, $request);
 
         $rateLimiter = $this->getRateLimiter($limiterConfig);
@@ -170,7 +181,7 @@ class RateLimitMiddleware implements MiddlewareInterface
             $message = $limiterConfig['message'] ?? $this->config['message'];
             $exception = new TooManyRequestsException($message);
             if ($this->config['includeRetryAfter'] && isset($result['reset'])) {
-                $retryAfter = max(1, $result['reset'] - time());
+                $retryAfter = max(1, $result['reset'] - (int)$this->currentTime());
                 $exception->setHeader('Retry-After', (string)$retryAfter);
             }
             throw $exception;
@@ -213,7 +224,6 @@ class RateLimitMiddleware implements MiddlewareInterface
      * Check if rate limiting should be skipped for this request
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request
-     * @return bool
      */
     protected function shouldSkip(ServerRequestInterface $request): bool
     {
@@ -229,7 +239,6 @@ class RateLimitMiddleware implements MiddlewareInterface
      * Get the identifier for rate limiting
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request
-     * @return string
      */
     protected function getIdentifier(ServerRequestInterface $request): string
     {
@@ -257,7 +266,6 @@ class RateLimitMiddleware implements MiddlewareInterface
      *
      * @param string $type The identifier type
      * @param \Psr\Http\Message\ServerRequestInterface $request The request
-     * @return string
      */
     protected function getIdentifierByType(string $type, ServerRequestInterface $request): string
     {
@@ -274,7 +282,6 @@ class RateLimitMiddleware implements MiddlewareInterface
      * Get client IP address
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request
-     * @return string
      */
     protected function getClientIp(ServerRequestInterface $request): string
     {
@@ -307,7 +314,6 @@ class RateLimitMiddleware implements MiddlewareInterface
      * Get user identifier
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request
-     * @return string
      */
     protected function getUserIdentifier(ServerRequestInterface $request): string
     {
@@ -328,7 +334,6 @@ class RateLimitMiddleware implements MiddlewareInterface
      * Get route identifier
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request
-     * @return string
      */
     protected function getRouteIdentifier(ServerRequestInterface $request): string
     {
@@ -348,7 +353,6 @@ class RateLimitMiddleware implements MiddlewareInterface
      *
      * @param string $identifier The identifier
      * @param \Psr\Http\Message\ServerRequestInterface $request The request
-     * @return string
      */
     protected function generateKey(string $identifier, ServerRequestInterface $request): string
     {
@@ -364,7 +368,6 @@ class RateLimitMiddleware implements MiddlewareInterface
      * Get API key/token identifier
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request
-     * @return string
      */
     protected function getApiKeyIdentifier(ServerRequestInterface $request): string
     {
@@ -393,7 +396,6 @@ class RateLimitMiddleware implements MiddlewareInterface
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request
      * @param string $identifier The identifier
-     * @return int
      */
     protected function getLimit(ServerRequestInterface $request, string $identifier): int
     {
@@ -409,7 +411,6 @@ class RateLimitMiddleware implements MiddlewareInterface
      * Get the cost of the request
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request
-     * @return int
      */
     protected function getCost(ServerRequestInterface $request): int
     {
@@ -425,7 +426,6 @@ class RateLimitMiddleware implements MiddlewareInterface
      * Get rate limiter instance based on strategy
      *
      * @param array<string, mixed> $limiterConfig Optional limiter configuration override
-     * @return \Cake\Http\RateLimit\RateLimiterInterface
      */
     protected function getRateLimiter(array $limiterConfig = []): RateLimiterInterface
     {
@@ -454,7 +454,6 @@ class RateLimitMiddleware implements MiddlewareInterface
      *
      * @param \Psr\Http\Message\ResponseInterface $response The response
      * @param array<string, mixed> $result Rate limit result
-     * @return \Psr\Http\Message\ResponseInterface
      */
     protected function addRateLimitHeaders(ResponseInterface $response, array $result): ResponseInterface
     {

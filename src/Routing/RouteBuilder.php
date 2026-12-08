@@ -18,6 +18,7 @@ namespace Cake\Routing;
 
 use BadMethodCallException;
 use Cake\Core\App;
+use Cake\Core\Configure;
 use Cake\Core\Exception\MissingPluginException;
 use Cake\Core\Plugin;
 use Cake\Routing\Route\RedirectRoute;
@@ -26,6 +27,8 @@ use Cake\Utility\Inflector;
 use Closure;
 use InvalidArgumentException;
 use Psr\Http\Server\MiddlewareInterface;
+use function Cake\Core\deprecationWarning;
+use function Cake\Core\triggerWarning;
 
 /**
  * Provides features for building routes and parsing/matching URLs to routes.
@@ -61,8 +64,6 @@ class RouteBuilder
 
     /**
      * Default route class to use if none is provided in connect() options.
-     *
-     * @var string
      */
     protected string $_routeClass = Route::class;
 
@@ -75,22 +76,16 @@ class RouteBuilder
 
     /**
      * The path prefix scope that this collection uses.
-     *
-     * @var string
      */
     protected string $_path;
 
     /**
      * The scope parameters if there are any.
-     *
-     * @var array
      */
     protected array $_params;
 
     /**
      * Name prefix for connected routes.
-     *
-     * @var string
      */
     protected string $_namePrefix = '';
 
@@ -165,8 +160,6 @@ class RouteBuilder
 
     /**
      * Get default route class.
-     *
-     * @return string
      */
     public function getRouteClass(): string
     {
@@ -243,8 +236,6 @@ class RouteBuilder
 
     /**
      * Get the path this scope is for.
-     *
-     * @return string
      */
     public function path(): string
     {
@@ -263,8 +254,6 @@ class RouteBuilder
 
     /**
      * Get the parameter names/values for this scope.
-     *
-     * @return array
      */
     public function params(): array
     {
@@ -275,7 +264,6 @@ class RouteBuilder
      * Checks if there is already a route with a given name.
      *
      * @param string $name Name.
-     * @return bool
      */
     public function nameExists(string $name): bool
     {
@@ -289,7 +277,6 @@ class RouteBuilder
      * used for routes connected after the prefix is changed.
      *
      * @param string|null $value Either the value to set or null.
-     * @return string
      */
     public function namePrefix(?string $value = null): string
     {
@@ -473,7 +460,6 @@ class RouteBuilder
      * @param array|string $target An array describing the target route parameters. These parameters
      *   should indicate the plugin, prefix, controller, and action that this route points to.
      * @param string|null $name The name of the route.
-     * @return \Cake\Routing\Route\Route
      */
     public function get(string $template, array|string $target, ?string $name = null): Route
     {
@@ -487,7 +473,6 @@ class RouteBuilder
      * @param array|string $target An array describing the target route parameters. These parameters
      *   should indicate the plugin, prefix, controller, and action that this route points to.
      * @param string|null $name The name of the route.
-     * @return \Cake\Routing\Route\Route
      */
     public function post(string $template, array|string $target, ?string $name = null): Route
     {
@@ -501,7 +486,6 @@ class RouteBuilder
      * @param array|string $target An array describing the target route parameters. These parameters
      *   should indicate the plugin, prefix, controller, and action that this route points to.
      * @param string|null $name The name of the route.
-     * @return \Cake\Routing\Route\Route
      */
     public function put(string $template, array|string $target, ?string $name = null): Route
     {
@@ -515,7 +499,6 @@ class RouteBuilder
      * @param array|string $target An array describing the target route parameters. These parameters
      *   should indicate the plugin, prefix, controller, and action that this route points to.
      * @param string|null $name The name of the route.
-     * @return \Cake\Routing\Route\Route
      */
     public function patch(string $template, array|string $target, ?string $name = null): Route
     {
@@ -529,7 +512,6 @@ class RouteBuilder
      * @param array|string $target An array describing the target route parameters. These parameters
      *   should indicate the plugin, prefix, controller, and action that this route points to.
      * @param string|null $name The name of the route.
-     * @return \Cake\Routing\Route\Route
      */
     public function delete(string $template, array|string $target, ?string $name = null): Route
     {
@@ -543,7 +525,6 @@ class RouteBuilder
      * @param array|string $target An array describing the target route parameters. These parameters
      *   should indicate the plugin, prefix, controller, and action that this route points to.
      * @param string|null $name The name of the route.
-     * @return \Cake\Routing\Route\Route
      */
     public function head(string $template, array|string $target, ?string $name = null): Route
     {
@@ -557,7 +538,6 @@ class RouteBuilder
      * @param array|string $target An array describing the target route parameters. These parameters
      *   should indicate the plugin, prefix, controller, and action that this route points to.
      * @param string|null $name The name of the route.
-     * @return \Cake\Routing\Route\Route
      */
     public function options(string $template, array|string $target, ?string $name = null): Route
     {
@@ -572,7 +552,6 @@ class RouteBuilder
      * @param array|string $target An array describing the target route parameters. These parameters
      *   should indicate the plugin, prefix, controller, and action that this route points to.
      * @param string|null $name The name of the route.
-     * @return \Cake\Routing\Route\Route
      */
     protected function _methodRoute(string $method, string $template, array|string $target, ?string $name): Route
     {
@@ -619,6 +598,33 @@ class RouteBuilder
         $plugin->disable('routes');
 
         return $this;
+    }
+
+    /**
+     * Add a route object to the collection.
+     *
+     * Use this method when you have a pre-built Route object that you want to add
+     * to the route collection. The Route object's settings will be used as-is.
+     *
+     * ### Options:
+     *
+     * - `_ext` is an array of filename extensions that will be parsed out of the url if present.
+     * - `_middleware` is an array of middleware names to apply to the route.
+     *
+     * @param \Cake\Routing\Route\Route $route The route object to add.
+     * @param array<string, mixed> $options An array of additional options for the route.
+     * @return \Cake\Routing\Route\Route
+     */
+    public function add(Route $route, array $options = []): Route
+    {
+        $options += $this->defaultOptions;
+
+        $options['_ext'] ??= $this->_extensions;
+        $options['_middleware'] ??= $this->middleware;
+
+        $this->_collection->add($route, $options);
+
+        return $route;
     }
 
     /**
@@ -692,6 +698,8 @@ class RouteBuilder
      *
      * The above route will only be matched for GET requests. POST requests will fail to match this route.
      *
+     * Passing a Route object is deprecated since 5.5.0. Use add() for prebuilt routes.
+     *
      * @param \Cake\Routing\Route\Route|string $route A string describing the template of the route
      * @param array|string $defaults An array describing the default route parameters.
      *   These parameters will be used by default and can supply routing parameters that are not dynamic. See above.
@@ -699,12 +707,18 @@ class RouteBuilder
      *   element should match. Also contains additional parameters such as which routed parameters should be
      *   shifted into the passed arguments, supplying patterns for routing parameters and supplying the name of a
      *   custom routing class.
-     * @return \Cake\Routing\Route\Route
      * @throws \InvalidArgumentException
      * @throws \BadMethodCallException
      */
     public function connect(Route|string $route, array|string $defaults = [], array $options = []): Route
     {
+        if ($route instanceof Route) {
+            deprecationWarning(
+                '5.5.0',
+                'Passing a Route object to RouteBuilder::connect() is deprecated. Use add() instead.',
+            );
+        }
+
         $defaults = $this->parseDefaults($defaults);
         $options += $this->defaultOptions;
 
@@ -731,7 +745,6 @@ class RouteBuilder
      * Parse the defaults if they're a string
      *
      * @param array|string $defaults Defaults array from the connect() method.
-     * @return array
      */
     protected function parseDefaults(array|string $defaults): array
     {
@@ -748,7 +761,6 @@ class RouteBuilder
      * @param \Cake\Routing\Route\Route|string $route The route template or route object.
      * @param array $defaults Default parameters.
      * @param array<string, mixed> $options Additional options parameters.
-     * @return \Cake\Routing\Route\Route
      * @throws \InvalidArgumentException when route class or route object is invalid.
      * @throws \BadMethodCallException when the route to make conflicts with the current scope
      */
@@ -826,7 +838,6 @@ class RouteBuilder
      * @param array<string, mixed> $options An array matching the named elements in the route to regular expressions which that
      *   element should match. Also contains additional parameters such as which routed parameters should be
      *   shifted into the passed arguments. As well as supplying patterns for routing parameters.
-     * @return \Cake\Routing\Route\Route
      */
     public function redirect(string $route, array|string $url, array $options = []): Route
     {
@@ -993,6 +1004,12 @@ class RouteBuilder
      */
     public function fallbacks(?string $routeClass = null)
     {
+        if (!Configure::read('debug')) {
+            triggerWarning(
+                'Using fallbacks() routes in non-development mode is dangerous certain configurations.' .
+                'It is recommended that you only use fallbacks() for prototyping and local development.',
+            );
+        }
         $routeClass = $routeClass ?: $this->_routeClass;
         $this->connect('/{controller}', ['action' => 'index'], compact('routeClass'));
         $this->connect('/{controller}/{action}/*', [], compact('routeClass'));

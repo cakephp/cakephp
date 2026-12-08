@@ -37,8 +37,6 @@ class DatabaseSession extends AbstractSession
 
     /**
      * Number of seconds to mark the session as expired
-     *
-     * @var int
      */
     protected int $_timeout;
 
@@ -133,7 +131,7 @@ class DatabaseSession extends AbstractSession
             $pkField => $id,
             'data' => $data,
             'expires' => time() + $this->_timeout,
-        ], ['accessibleFields' => [$pkField => true]]);
+        ], ['patchableFields' => [$pkField => true]]);
 
         return (bool)$this->_table->save($session);
     }

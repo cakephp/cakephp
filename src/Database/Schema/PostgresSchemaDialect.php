@@ -310,7 +310,7 @@ class PostgresSchemaDialect extends SchemaDialect
         $postgisColumns = [];
         $udtTypes = array_column($rows, 'udt_name');
         foreach (['geometry', 'geography'] as $postgisType) {
-            if (in_array($postgisType, $udtTypes)) {
+            if (in_array($postgisType, $udtTypes, true)) {
                 $postgisColumns += $this->describePostgisColumns($postgisType, $name, $schema, $config['database']);
             }
         }
@@ -380,7 +380,6 @@ class PostgresSchemaDialect extends SchemaDialect
      * We need to remove those.
      *
      * @param string|int|null $default The default value.
-     * @return string|int|null
      */
     protected function _defaultValue(string|int|null $default): string|int|null
     {
@@ -406,8 +405,6 @@ class PostgresSchemaDialect extends SchemaDialect
 
     /**
      * Get the query to describe indexes
-     *
-     * @return string
      */
     private function describeIndexQuery(): string
     {
@@ -532,7 +529,6 @@ class PostgresSchemaDialect extends SchemaDialect
      * @param string $name The index name.
      * @param string $type The index type.
      * @param array $row The metadata record to update with.
-     * @return void
      */
     protected function _convertConstraint(TableSchema $schema, string $name, string $type, array $row): void
     {
@@ -616,8 +612,6 @@ class PostgresSchemaDialect extends SchemaDialect
 
     /**
      * Get the query to describe foreign keys
-     *
-     * @return string
      */
     private function describeForeignKeyQuery(): string
     {
@@ -866,7 +860,7 @@ class PostgresSchemaDialect extends SchemaDialect
             TableSchemaInterface::TYPE_TIMESTAMP_FRACTIONAL,
             TableSchemaInterface::TYPE_TIMESTAMP_TIMEZONE,
         ];
-        if (in_array($column['type'], $hasPrecision) && isset($column['precision'])) {
+        if (in_array($column['type'], $hasPrecision, true) && isset($column['precision'])) {
             $out .= '(' . $column['precision'] . ')';
         }
 
@@ -879,7 +873,7 @@ class PostgresSchemaDialect extends SchemaDialect
         ) {
             $out .= '(' . $column['length'] . ',' . (int)$column['precision'] . ')';
         }
-        if (in_array($column['type'], TableSchemaInterface::GEOSPATIAL_TYPES)) {
+        if (in_array($column['type'], TableSchemaInterface::GEOSPATIAL_TYPES, true)) {
             $out = sprintf($out, $column['srid'] ?? self::DEFAULT_SRID);
         }
 
@@ -905,7 +899,7 @@ class PostgresSchemaDialect extends SchemaDialect
         }
         if (
             isset($column['default']) &&
-            in_array($column['type'], $datetimeTypes) &&
+            in_array($column['type'], $datetimeTypes, true) &&
             is_string($column['default']) &&
             strtolower($column['default']) === 'current_timestamp'
         ) {
@@ -1028,7 +1022,6 @@ class PostgresSchemaDialect extends SchemaDialect
      *
      * @param string $prefix The key prefix
      * @param array<string, mixed> $data Key data.
-     * @return string
      */
     protected function _keySql(string $prefix, array $data): string
     {

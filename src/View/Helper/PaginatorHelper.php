@@ -128,7 +128,6 @@ class PaginatorHelper extends Helper
      *
      * @param \Cake\Datasource\Paging\PaginatedInterface<array-key, mixed> $paginated Instance to use.
      * @param array<string, mixed> $options Options array.
-     * @return void
      */
     public function setPaginated(PaginatedInterface $paginated, array $options = []): void
     {
@@ -140,6 +139,7 @@ class PaginatorHelper extends Helper
      * Get pagination instance.
      *
      * @return \Cake\Datasource\Paging\PaginatedInterface<array-key, mixed>
+     * @throws \Cake\Core\Exception\CakeException If no pagination instance is set or found in the view variables.
      */
     protected function paginated(): PaginatedInterface
     {
@@ -185,7 +185,6 @@ class PaginatorHelper extends Helper
      *
      * @param array<string, mixed> $options Default options for pagination links.
      *   See PaginatorHelper::$options for list of keys.
-     * @return void
      */
     public function options(array $options = []): void
     {
@@ -532,6 +531,12 @@ class PaginatorHelper extends Helper
             $paging['sortDefault'] = $this->_removeAlias($paging['sortDefault'], $this->param('alias'));
         }
 
+        // Preserve a multi-key sort (`?sort=-created,title`) unless a new sort was requested.
+        if (!array_key_exists('sort', $options) && !empty($paging['sortQuery'])) {
+            $options['sort'] = $paging['sortQuery'];
+            $options['direction'] = null;
+        }
+
         $options += array_intersect_key(
             $paging,
             ['page' => null, 'limit' => null, 'sort' => null, 'direction' => null],
@@ -627,7 +632,7 @@ class PaginatorHelper extends Helper
      *
      * @param int $page The page number - if not set defaults to 1.
      * @return bool True if the given result set has the specified page number.
-     * @throws \InvalidArgumentException
+     * @throws \Cake\Core\Exception\CakeException If no pagination instance is available.
      * @link https://book.cakephp.org/5/en/views/helpers/paginator.html#checking-the-pagination-state
      */
     public function hasPage(int $page = 1): bool
@@ -793,7 +798,6 @@ class PaginatorHelper extends Helper
      *
      * @param \Cake\View\StringTemplate $templater StringTemplate instance.
      * @param array<string, mixed> $options Options from the numbers() method.
-     * @return string
      */
     protected function _formatNumber(StringTemplate $templater, array $options): string
     {
@@ -1274,7 +1278,7 @@ class PaginatorHelper extends Helper
         // Filter out limits that exceed maxLimit
         $maxLimit = $this->param('maxLimit');
         if ($maxLimit !== null) {
-            $limits = array_filter($limits, function ($limit) use ($maxLimit) {
+            $limits = array_filter($limits, function ($limit) use ($maxLimit): bool {
                 return (int)$limit <= $maxLimit;
             });
             if (!$limits) {

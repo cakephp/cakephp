@@ -49,8 +49,6 @@ class CsrfProtectionMiddlewareTest extends TestCase
      * Data provider for HTTP method tests.
      *
      * HEAD and GET do not populate $_POST or request->data.
-     *
-     * @return array
      */
     public static function safeHttpMethodProvider(): array
     {
@@ -62,8 +60,6 @@ class CsrfProtectionMiddlewareTest extends TestCase
 
     /**
      * Data provider for HTTP methods that can contain request bodies.
-     *
-     * @return array
      */
     public static function httpMethodProvider(): array
     {
@@ -77,7 +73,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
      */
     protected function _getRequestHandler(): RequestHandlerInterface
     {
-        return new TestRequestHandler(function () {
+        return new TestRequestHandler(function (): Response {
             return new Response();
         });
     }
@@ -94,7 +90,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
 
         /** @var \Cake\Http\ServerRequest $updatedRequest */
         $updatedRequest = null;
-        $handler = new TestRequestHandler(function ($request) use (&$updatedRequest) {
+        $handler = new TestRequestHandler(function ($request) use (&$updatedRequest): Response {
             $updatedRequest = $request;
 
             return new Response();
@@ -113,7 +109,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
         $requestAttr = $updatedRequest->getAttribute('csrfToken');
 
         $this->assertNotEquals($cookie['value'], $requestAttr);
-        $this->assertEquals(strlen($cookie['value']) * 2, strlen($requestAttr));
+        $this->assertSame(strlen($cookie['value']) * 2, strlen($requestAttr));
         $this->assertMatchesRegularExpression('/^[A-Z0-9\/+]+=*$/i', $requestAttr);
     }
 
@@ -126,7 +122,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
 
         /** @var \Cake\Http\ServerRequest $updatedRequest */
         $updatedRequest = null;
-        $handler = new TestRequestHandler(function ($request) use (&$updatedRequest) {
+        $handler = new TestRequestHandler(function ($request) use (&$updatedRequest): Response {
             $updatedRequest = $request;
 
             return new Response();
@@ -162,7 +158,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
 
         /** @var \Cake\Http\ServerRequest $updatedRequest */
         $updatedRequest = null;
-        $handler = new TestRequestHandler(function ($request) use (&$updatedRequest) {
+        $handler = new TestRequestHandler(function ($request) use (&$updatedRequest): Response {
             $updatedRequest = $request;
 
             return new Response();
@@ -196,8 +192,6 @@ class CsrfProtectionMiddlewareTest extends TestCase
 
     /**
      * Test that the CSRF tokens are regenerated when token is not valid
-     *
-     * @return void
      */
     public function testRegenerateTokenOnGetWithInvalidData(): void
     {
@@ -223,7 +217,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
         $request = new ServerRequest([
             'environment' => ['REQUEST_METHOD' => 'GET'],
         ]);
-        $handler = new TestRequestHandler(function () {
+        $handler = new TestRequestHandler(function (): RedirectResponse {
             return new RedirectResponse('/');
         });
 
@@ -241,7 +235,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
             'environment' => ['REQUEST_METHOD' => 'GET'],
         ]);
         $request = $request->withAttribute('csrfToken', 'not-good');
-        $handler = new TestRequestHandler(function () {
+        $handler = new TestRequestHandler(function (): RedirectResponse {
             return new RedirectResponse('/');
         });
 
@@ -258,7 +252,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
         $request = new ServerRequest([
             'environment' => ['REQUEST_METHOD' => 'GET'],
         ]);
-        $handler = new TestRequestHandler(function () {
+        $handler = new TestRequestHandler(function (): DiactorosResponse {
             return new DiactorosResponse();
         });
 
@@ -363,7 +357,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
             'cookies' => ['csrfToken' => $token],
         ]);
 
-        $handler = new TestRequestHandler(function ($request) {
+        $handler = new TestRequestHandler(function ($request): Response {
             $this->assertNull($request->getData('_csrfToken'));
 
             return new Response();
@@ -391,7 +385,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
             'cookies' => ['csrfToken' => $token],
         ]);
 
-        $handler = new TestRequestHandler(function ($request) {
+        $handler = new TestRequestHandler(function ($request): Response {
             $this->assertNull($request->getData('_csrfToken'));
 
             return new Response();
@@ -403,8 +397,6 @@ class CsrfProtectionMiddlewareTest extends TestCase
 
     /**
      * Test that invalid string cookies are rejected.
-     *
-     * @return void
      */
     public function testInvalidTokenStringCookies(): void
     {
@@ -422,8 +414,6 @@ class CsrfProtectionMiddlewareTest extends TestCase
 
     /**
      * Test that empty value cookies are rejected
-     *
-     * @return void
      */
     public function testInvalidTokenEmptyStringCookies(): void
     {
@@ -617,13 +607,13 @@ class CsrfProtectionMiddlewareTest extends TestCase
         $response = new Response();
 
         $middleware = new CsrfProtectionMiddleware();
-        $middleware->skipCheckCallback(function (ServerRequestInterface $request) {
+        $middleware->skipCheckCallback(function (ServerRequestInterface $request): bool {
             $this->assertSame('POST', $request->getServerParams()['REQUEST_METHOD']);
 
             return true;
         });
 
-        $handler = new TestRequestHandler(function ($request) {
+        $handler = new TestRequestHandler(function ($request): Response {
             $this->assertEmpty($request->getParsedBody());
 
             return new Response();

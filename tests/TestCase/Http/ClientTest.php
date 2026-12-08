@@ -77,8 +77,6 @@ class ClientTest extends TestCase
 
     /**
      * Data provider for buildUrl() tests
-     *
-     * @return array
      */
     public static function urlProvider(): array
     {
@@ -211,7 +209,7 @@ class ClientTest extends TestCase
         $http = new Client();
 
         $result = $http->buildUrl($url, $query, (array)$opts);
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**
@@ -233,7 +231,7 @@ class ClientTest extends TestCase
         $mock = Mockery::mock(Stream::class);
         $mock->shouldReceive('send')
             ->once()
-            ->withArgs(function ($request) use ($headers) {
+            ->withArgs(function ($request) use ($headers): bool {
                 $this->assertInstanceOf(Request::class, $request);
                 $this->assertSame(Request::METHOD_GET, $request->getMethod());
                 $this->assertSame('2', $request->getProtocolVersion());
@@ -254,6 +252,52 @@ class ClientTest extends TestCase
         $this->assertSame($result, $response);
     }
 
+    public static function newlineValueProvider(): array
+    {
+        return [
+            ["one\ntwo\n", 'onetwo'],
+            ["one\rtwo\r", 'onetwo'],
+            ["one\r\ntwo\r\n", 'onetwo'],
+            ["one\r two\r\n three", 'one two three'],
+        ];
+    }
+
+    /**
+     * test simple get request with headers & cookies.
+     */
+    #[DataProvider('newlineValueProvider')]
+    public function testGetSimpleWithHeadersStripNewlines(string $value, string $expected): void
+    {
+        $response = new Response();
+
+        $headers = [
+            'User-Agent' => 'Cake',
+            'Connection' => 'close',
+            'Content-Type' => 'application/x-www-form-urlencoded',
+            'X-inject' => $value,
+        ];
+
+        $mock = Mockery::mock(Stream::class);
+        $mock->shouldReceive('send')
+            ->once()
+            ->withArgs(function ($request) use ($expected): bool {
+                $this->assertInstanceOf(Request::class, $request);
+                $this->assertSame(Request::METHOD_GET, $request->getMethod());
+                $this->assertSame('2', $request->getProtocolVersion());
+                $this->assertSame('http://cakephp.org/test.html', $request->getUri() . '');
+                $this->assertSame($expected, $request->getHeaderLine('X-inject'));
+
+                return true;
+            })
+            ->andReturn([$response]);
+
+        $http = new Client(['adapter' => $mock, 'protocolVersion' => '2']);
+        $result = $http->get('http://cakephp.org/test.html', [], [
+            'headers' => $headers,
+        ]);
+        $this->assertSame($result, $response);
+    }
+
     /**
      * test get request with no data
      */
@@ -264,7 +308,7 @@ class ClientTest extends TestCase
         $mock = Mockery::mock(Stream::class);
         $mock->shouldReceive('send')
             ->once()
-            ->withArgs(function ($request) {
+            ->withArgs(function ($request): bool {
                 $this->assertSame(Request::METHOD_GET, $request->getMethod());
                 $this->assertEmpty($request->getHeaderLine('Content-Type'), 'Should have no content-type set');
                 $this->assertSame(
@@ -294,7 +338,7 @@ class ClientTest extends TestCase
         $mock = Mockery::mock(Stream::class);
         $mock->shouldReceive('send')
             ->once()
-            ->withArgs(function ($request) {
+            ->withArgs(function ($request): bool {
                 $this->assertSame(Request::METHOD_GET, $request->getMethod());
                 $this->assertSame(
                     'http://cakephp.org/search?q=hi%20there&Category%5Bid%5D%5B0%5D=2&Category%5Bid%5D%5B1%5D=3',
@@ -326,7 +370,7 @@ class ClientTest extends TestCase
         $mock = Mockery::mock(Stream::class);
         $mock->shouldReceive('send')
             ->once()
-            ->withArgs(function ($request) {
+            ->withArgs(function ($request): bool {
                 $this->assertSame(
                     'http://cakephp.org/search?q=hi+there&Category%5Bid%5D%5B0%5D=2&Category%5Bid%5D%5B1%5D=3',
                     $request->getUri() . '',
@@ -359,7 +403,7 @@ class ClientTest extends TestCase
         $mock = Mockery::mock(Stream::class);
         $mock->shouldReceive('send')
             ->once()
-            ->withArgs(function ($request) {
+            ->withArgs(function ($request): bool {
                 $this->assertSame(Request::METHOD_GET, $request->getMethod());
                 $this->assertSame('http://cakephp.org/search', '' . $request->getUri());
                 $this->assertSame('some data', '' . $request->getBody());
@@ -410,7 +454,7 @@ class ClientTest extends TestCase
         ];
         $mock->shouldReceive('send')
             ->once()
-            ->withArgs(function ($request) use ($headers) {
+            ->withArgs(function ($request) use ($headers): bool {
                 $this->assertSame(Request::METHOD_GET, $request->getMethod());
                 $this->assertSame('http://cakephp.org/', '' . $request->getUri());
                 $this->assertSame($headers['Authorization'], $request->getHeaderLine('Authorization'));
@@ -433,8 +477,6 @@ class ClientTest extends TestCase
 
     /**
      * Return a list of HTTP methods.
-     *
-     * @return array
      */
     public static function methodProvider(): array
     {
@@ -460,9 +502,9 @@ class ClientTest extends TestCase
         $mock = Mockery::mock(Stream::class);
         $mock->shouldReceive('send')
             ->once()
-            ->withArgs(function ($request) use ($method) {
+            ->withArgs(function ($request) use ($method): bool {
                 $this->assertInstanceOf(Request::class, $request);
-                $this->assertEquals($method, $request->getMethod());
+                $this->assertSame($method, $request->getMethod());
                 $this->assertSame('http://cakephp.org/projects/add', '' . $request->getUri());
 
                 return true;
@@ -479,8 +521,6 @@ class ClientTest extends TestCase
 
     /**
      * Provider for testing the type option.
-     *
-     * @return array
      */
     public static function typeProvider(): array
     {
@@ -508,7 +548,7 @@ class ClientTest extends TestCase
         $mock = Mockery::mock(Stream::class);
         $mock->shouldReceive('send')
             ->once()
-            ->withArgs(function ($request) use ($headers) {
+            ->withArgs(function ($request) use ($headers): bool {
                 $this->assertSame(Request::METHOD_POST, $request->getMethod());
                 $this->assertEquals($headers['Content-Type'], $request->getHeaderLine('Content-Type'));
                 $this->assertEquals($headers['Accept'], $request->getHeaderLine('Accept'));
@@ -534,10 +574,10 @@ class ClientTest extends TestCase
         $mock = Mockery::mock(Stream::class);
         $mock->shouldReceive('send')
             ->once()
-            ->withArgs(function ($request) use ($headers) {
+            ->withArgs(function ($request) use ($headers): bool {
                 $this->assertSame(Request::METHOD_POST, $request->getMethod());
                 $this->assertEquals($headers['Content-Type'], $request->getHeaderLine('Content-Type'));
-                $this->assertEquals('', (string)$request->getBody());
+                $this->assertSame('', (string)$request->getBody());
 
                 return true;
             })
@@ -567,7 +607,7 @@ class ClientTest extends TestCase
         $mock = Mockery::mock(Stream::class);
         $mock->shouldReceive('send')
             ->once()
-            ->withArgs(function ($request) use ($headers) {
+            ->withArgs(function ($request) use ($headers): bool {
                 $this->assertSame(Request::METHOD_POST, $request->getMethod());
                 $this->assertEquals($headers['Content-Type'], $request->getHeaderLine('Content-Type'));
                 $this->assertEquals('0', (string)$request->getBody());
@@ -601,7 +641,7 @@ class ClientTest extends TestCase
         $mock = Mockery::mock(Stream::class);
         $mock->shouldReceive('send')
             ->times(3)
-            ->withArgs(function ($request) use ($data) {
+            ->withArgs(function ($request) use ($data): bool {
                 $this->assertSame($data, '' . $request->getBody());
                 $this->assertSame('application/x-www-form-urlencoded', $request->getHeaderLine('content-type'));
 
@@ -738,7 +778,7 @@ class ClientTest extends TestCase
         $mock = Mockery::mock(Stream::class);
         $mock->shouldReceive('send')
             ->once()
-            ->withArgs(function ($request) {
+            ->withArgs(function ($request): bool {
                 $this->assertInstanceOf(Request::class, $request);
                 $this->assertSame(Request::METHOD_HEAD, $request->getMethod());
                 $this->assertSame('http://cakephp.org/search?q=hi%20there', '' . $request->getUri());
@@ -783,7 +823,7 @@ class ClientTest extends TestCase
         ]);
 
         $adapter->shouldReceive('send')
-            ->withArgs(function (Request $request, $options) use ($url) {
+            ->withArgs(function (Request $request, $options) use ($url): bool {
                 $this->assertSame($url, (string)$request->getUri());
                 $this->assertArrayNotHasKey('redirect', $options);
 
@@ -793,7 +833,7 @@ class ClientTest extends TestCase
             ->once();
 
         $adapter->shouldReceive('send')
-            ->withArgs(function (Request $request, $options) use ($url) {
+            ->withArgs(function (Request $request, $options) use ($url): bool {
                 $this->assertSame($url . '/redirect1?foo=bar', (string)$request->getUri());
                 $this->assertArrayNotHasKey('redirect', $options);
 
@@ -803,7 +843,7 @@ class ClientTest extends TestCase
             ->once();
 
         $adapter->shouldReceive('send')
-            ->withArgs(function (Request $request, $options) use ($url) {
+            ->withArgs(function (Request $request, $options) use ($url): bool {
                 $this->assertSame($url . '/redirect2#foo', (string)$request->getUri());
                 $this->assertSame([], $options);
 
@@ -850,10 +890,10 @@ class ClientTest extends TestCase
         ]);
 
         $adapter->shouldReceive('send')
-            ->withArgs(function (Request $request, $options) use ($url) {
+            ->withArgs(function (Request $request, $options) use ($url): bool {
                 $this->assertSame($url, (string)$request->getUri());
                 $this->assertArrayNotHasKey('redirect', $options);
-                $this->assertEquals('Bearer abc123', $request->getHeaderLine('Authorization'));
+                $this->assertSame('Bearer abc123', $request->getHeaderLine('Authorization'));
 
                 $cookie = $request->getHeaderLine('Cookie');
                 $this->assertStringContainsString('match-cake', $cookie, 'cookies added');
@@ -866,7 +906,7 @@ class ClientTest extends TestCase
             ->once();
 
         $adapter->shouldReceive('send')
-            ->withArgs(function (Request $request, $options) {
+            ->withArgs(function (Request $request, $options): bool {
                 $this->assertSame('http://notcakephp.org/redirect1?foo=bar', (string)$request->getUri());
                 $this->assertArrayNotHasKey('redirect', $options);
 
@@ -926,10 +966,10 @@ class ClientTest extends TestCase
         ]);
 
         $adapter->shouldReceive('send')
-            ->withArgs(function (Request $request, $options) use ($url) {
+            ->withArgs(function (Request $request, $options) use ($url): bool {
                 $this->assertSame($url, (string)$request->getUri());
                 $this->assertArrayNotHasKey('redirect', $options);
-                $this->assertEquals('Bearer abc123', $request->getHeaderLine('Authorization'));
+                $this->assertSame('Bearer abc123', $request->getHeaderLine('Authorization'));
 
                 $cookie = $request->getHeaderLine('Cookie');
                 $this->assertStringContainsString('match-cake', $cookie, 'cookies added');
@@ -942,7 +982,7 @@ class ClientTest extends TestCase
             ->once();
 
         $adapter->shouldReceive('send')
-            ->withArgs(function (Request $request, $options) {
+            ->withArgs(function (Request $request, $options): bool {
                 $this->assertSame('http://cakephp.org/redirect1?foo=bar', (string)$request->getUri());
                 $this->assertArrayNotHasKey('redirect', $options);
 
@@ -996,7 +1036,7 @@ class ClientTest extends TestCase
         $mock = Mockery::mock(Stream::class);
         $mock->shouldReceive('send')
             ->once()
-            ->withArgs(function ($request) use ($headers) {
+            ->withArgs(function ($request) use ($headers): bool {
                 $this->assertInstanceOf(LaminasRequest::class, $request);
                 $this->assertSame(Request::METHOD_GET, $request->getMethod());
                 $this->assertSame('http://cakephp.org/test.html', $request->getUri() . '');
@@ -1053,7 +1093,7 @@ class ClientTest extends TestCase
             'GET',
             'http://bar.test',
             new Response(body: 'other'),
-            ['match' => function (Request $request, array $options) {
+            ['match' => function (Request $request, array $options): bool {
                 $this->assertSame(['some' => 'value'], $options);
 
                 return true;
@@ -1125,7 +1165,7 @@ class ClientTest extends TestCase
             ->once();
 
         $adapter->shouldReceive('send')
-            ->withArgs(function ($request) {
+            ->withArgs(function ($request): bool {
                 $this->assertSame('http://backstage.example.org', (string)$request->getUri());
                 $this->assertSame('session=backend', $request->getHeaderLine('Cookie'));
 
@@ -1284,7 +1324,7 @@ class ClientTest extends TestCase
     {
         $one = new Response(['HTTP/1.0 200'], 'one');
         Client::addMockResponse('GET', 'http://example.com/info', $one, [
-            'match' => function ($request) {
+            'match' => function ($request): bool {
                 return false;
             },
         ]);
@@ -1354,11 +1394,11 @@ class ClientTest extends TestCase
     {
         $stub = new Response(['HTTP/1.0 200'], 'hello world');
         Client::addMockResponse('POST', 'http://example.com/path', $stub, [
-            'match' => function ($request) {
+            'match' => function ($request): bool {
                 $this->assertInstanceOf(Request::class, $request);
                 $uri = $request->getUri();
-                $this->assertEquals('/path', $uri->getPath());
-                $this->assertEquals('example.com', $uri->getHost());
+                $this->assertSame('/path', $uri->getPath());
+                $this->assertSame('example.com', $uri->getHost());
 
                 return true;
             },
@@ -1377,7 +1417,7 @@ class ClientTest extends TestCase
     {
         $stub = new Response(['HTTP/1.0 200'], 'hello world');
         Client::addMockResponse('POST', 'http://example.com/path', $stub, [
-            'match' => function () {
+            'match' => function (): bool {
                 return false;
             },
         ]);
@@ -1396,7 +1436,7 @@ class ClientTest extends TestCase
     {
         $stub = new Response(['HTTP/1.0 200'], 'hello world');
         Client::addMockResponse('POST', 'http://example.com/path', $stub, [
-            'match' => function ($request) {
+            'match' => function ($request): string {
                 return 'invalid';
             },
         ]);

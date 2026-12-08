@@ -24,6 +24,7 @@ use Cake\Database\ValueBinder;
 use Closure;
 use Countable;
 use InvalidArgumentException;
+use function Cake\Core\deprecationWarning;
 
 /**
  * Represents a SQL Query expression. Internally it stores a tree of
@@ -37,16 +38,12 @@ class QueryExpression implements ExpressionInterface, Countable
     /**
      * String to be used for joining each of the internal expressions
      * this object internally stores for example "AND", "OR", etc.
-     *
-     * @var string
      */
     protected string $_conjunction;
 
     /**
      * A list of strings or other expression objects that represent the "branches" of
      * the expression tree. For example one key of the array might look like "sum > :value"
-     *
-     * @var array
      */
     protected array $_conditions = [];
 
@@ -95,8 +92,6 @@ class QueryExpression implements ExpressionInterface, Countable
 
     /**
      * Gets the currently configured conjunction for the conditions at this level of the expression tree.
-     *
-     * @return string
      */
     public function getConjunction(): string
     {
@@ -147,9 +142,28 @@ class QueryExpression implements ExpressionInterface, Countable
      * @param string|null $type the type name for $value as configured using the Type map.
      * If it is suffixed with "[]" and the value is an array then multiple placeholders
      * will be created, one per each value in the array.
+     * @deprecated 5.5.0 Use equals() instead.
      * @return $this
      */
     public function eq(ExpressionInterface|string $field, mixed $value, ?string $type = null)
+    {
+        deprecationWarning('5.5.0', 'QueryExpression::eq() is deprecated. Use equals() instead.');
+
+        return $this->equals($field, $value, $type);
+    }
+
+    /**
+     * Adds a new condition to the expression object in the form "field = value".
+     *
+     * @param \Cake\Database\ExpressionInterface|string $field Database field to be compared against value
+     * @param mixed $value The value to be bound to $field for comparison
+     * @param string|null $type the type name for $value as configured using the Type map.
+     * If it is suffixed with "[]" and the value is an array then multiple placeholders
+     * will be created, one per each value in the array.
+     * @since 5.5.0
+     * @return $this
+     */
+    public function equals(ExpressionInterface|string $field, mixed $value, ?string $type = null)
     {
         $type ??= $this->_calculateType($field);
 
@@ -164,9 +178,28 @@ class QueryExpression implements ExpressionInterface, Countable
      * @param string|null $type the type name for $value as configured using the Type map.
      * If it is suffixed with "[]" and the value is an array then multiple placeholders
      * will be created, one per each value in the array.
+     * @deprecated 5.5.0 Use notEquals() instead.
      * @return $this
      */
     public function notEq(ExpressionInterface|string $field, mixed $value, ?string $type = null)
+    {
+        deprecationWarning('5.5.0', 'QueryExpression::notEq() is deprecated. Use notEquals() instead.');
+
+        return $this->notEquals($field, $value, $type);
+    }
+
+    /**
+     * Adds a new condition to the expression object in the form "field != value".
+     *
+     * @param \Cake\Database\ExpressionInterface|string $field Database field to be compared against value
+     * @param mixed $value The value to be bound to $field for comparison
+     * @param string|null $type the type name for $value as configured using the Type map.
+     * If it is suffixed with "[]" and the value is an array then multiple placeholders
+     * will be created, one per each value in the array.
+     * @since 5.5.0
+     * @return $this
+     */
+    public function notEquals(ExpressionInterface|string $field, mixed $value, ?string $type = null)
     {
         $type ??= $this->_calculateType($field);
 
@@ -179,9 +212,26 @@ class QueryExpression implements ExpressionInterface, Countable
      * @param \Cake\Database\ExpressionInterface|string $field Database field to be compared against value
      * @param mixed $value The value to be bound to $field for comparison
      * @param string|null $type the type name for $value as configured using the Type map.
+     * @deprecated 5.5.0 Use greaterThan() instead.
      * @return $this
      */
     public function gt(ExpressionInterface|string $field, mixed $value, ?string $type = null)
+    {
+        deprecationWarning('5.5.0', 'QueryExpression::gt() is deprecated. Use greaterThan() instead.');
+
+        return $this->greaterThan($field, $value, $type);
+    }
+
+    /**
+     * Adds a new condition to the expression object in the form "field > value".
+     *
+     * @param \Cake\Database\ExpressionInterface|string $field Database field to be compared against value
+     * @param mixed $value The value to be bound to $field for comparison
+     * @param string|null $type the type name for $value as configured using the Type map.
+     * @since 5.5.0
+     * @return $this
+     */
+    public function greaterThan(ExpressionInterface|string $field, mixed $value, ?string $type = null)
     {
         $type ??= $this->_calculateType($field);
 
@@ -194,9 +244,26 @@ class QueryExpression implements ExpressionInterface, Countable
      * @param \Cake\Database\ExpressionInterface|string $field Database field to be compared against value
      * @param mixed $value The value to be bound to $field for comparison
      * @param string|null $type the type name for $value as configured using the Type map.
+     * @deprecated 5.5.0 Use lessThan() instead.
      * @return $this
      */
     public function lt(ExpressionInterface|string $field, mixed $value, ?string $type = null)
+    {
+        deprecationWarning('5.5.0', 'QueryExpression::lt() is deprecated. Use lessThan() instead.');
+
+        return $this->lessThan($field, $value, $type);
+    }
+
+    /**
+     * Adds a new condition to the expression object in the form "field < value".
+     *
+     * @param \Cake\Database\ExpressionInterface|string $field Database field to be compared against value
+     * @param mixed $value The value to be bound to $field for comparison
+     * @param string|null $type the type name for $value as configured using the Type map.
+     * @since 5.5.0
+     * @return $this
+     */
+    public function lessThan(ExpressionInterface|string $field, mixed $value, ?string $type = null)
     {
         $type ??= $this->_calculateType($field);
 
@@ -209,9 +276,26 @@ class QueryExpression implements ExpressionInterface, Countable
      * @param \Cake\Database\ExpressionInterface|string $field Database field to be compared against value
      * @param mixed $value The value to be bound to $field for comparison
      * @param string|null $type the type name for $value as configured using the Type map.
+     * @deprecated 5.5.0 Use greaterThanOrEquals() instead.
      * @return $this
      */
     public function gte(ExpressionInterface|string $field, mixed $value, ?string $type = null)
+    {
+        deprecationWarning('5.5.0', 'QueryExpression::gte() is deprecated. Use greaterThanOrEquals() instead.');
+
+        return $this->greaterThanOrEquals($field, $value, $type);
+    }
+
+    /**
+     * Adds a new condition to the expression object in the form "field >= value".
+     *
+     * @param \Cake\Database\ExpressionInterface|string $field Database field to be compared against value
+     * @param mixed $value The value to be bound to $field for comparison
+     * @param string|null $type the type name for $value as configured using the Type map.
+     * @since 5.5.0
+     * @return $this
+     */
+    public function greaterThanOrEquals(ExpressionInterface|string $field, mixed $value, ?string $type = null)
     {
         $type ??= $this->_calculateType($field);
 
@@ -224,9 +308,26 @@ class QueryExpression implements ExpressionInterface, Countable
      * @param \Cake\Database\ExpressionInterface|string $field Database field to be compared against value
      * @param mixed $value The value to be bound to $field for comparison
      * @param string|null $type the type name for $value as configured using the Type map.
+     * @deprecated 5.5.0 Use lessThanOrEquals() instead.
      * @return $this
      */
     public function lte(ExpressionInterface|string $field, mixed $value, ?string $type = null)
+    {
+        deprecationWarning('5.5.0', 'QueryExpression::lte() is deprecated. Use lessThanOrEquals() instead.');
+
+        return $this->lessThanOrEquals($field, $value, $type);
+    }
+
+    /**
+     * Adds a new condition to the expression object in the form "field <= value".
+     *
+     * @param \Cake\Database\ExpressionInterface|string $field Database field to be compared against value
+     * @param mixed $value The value to be bound to $field for comparison
+     * @param string|null $type the type name for $value as configured using the Type map.
+     * @since 5.5.0
+     * @return $this
+     */
+    public function lessThanOrEquals(ExpressionInterface|string $field, mixed $value, ?string $type = null)
     {
         $type ??= $this->_calculateType($field);
 
@@ -366,7 +467,6 @@ class QueryExpression implements ExpressionInterface, Countable
      * @param \Cake\Database\ExpressionInterface|object|scalar|null $value The case value.
      * @param string|null $type The case value type. If no type is provided, the type will be tried to be inferred
      *  from the value.
-     * @return \Cake\Database\Expression\CaseStatementExpression
      */
     public function case(mixed $value = null, ?string $type = null): CaseStatementExpression
     {
@@ -508,7 +608,6 @@ class QueryExpression implements ExpressionInterface, Countable
      * @param \Cake\Database\ExpressionInterface|(\Closure(static): static)|array<mixed>|string $conditions to be joined with AND
      * @param array<string, string> $types Associative array of fields pointing to the type of the
      * values that are being passed. Used for correctly binding values to statements.
-     * @return static
      */
     public function and(ExpressionInterface|Closure|array|string $conditions, array $types = []): static
     {
@@ -526,7 +625,6 @@ class QueryExpression implements ExpressionInterface, Countable
      * @param \Cake\Database\ExpressionInterface|(\Closure(static): static)|array<mixed>|string $conditions to be joined with OR
      * @param array<string, string> $types Associative array of fields pointing to the type of the
      * values that are being passed. Used for correctly binding values to statements.
-     * @return static
      */
     public function or(ExpressionInterface|Closure|array|string $conditions, array $types = []): static
     {
@@ -557,8 +655,6 @@ class QueryExpression implements ExpressionInterface, Countable
      * Returns the number of internal conditions that are stored in this expression.
      * Useful to determine if this expression object is void or it will generate
      * a non-empty string when compiled
-     *
-     * @return int
      */
     public function count(): int
     {
@@ -582,7 +678,7 @@ class QueryExpression implements ExpressionInterface, Countable
             return new IdentifierExpression($field);
         };
 
-        return $this->eq($wrapIdentifier($leftField), $wrapIdentifier($rightField));
+        return $this->equals($wrapIdentifier($leftField), $wrapIdentifier($rightField));
     }
 
     /**
@@ -659,8 +755,6 @@ class QueryExpression implements ExpressionInterface, Countable
     /**
      * Returns true if this expression contains any other nested
      * ExpressionInterface objects
-     *
-     * @return bool
      */
     public function hasNestedExpression(): bool
     {
@@ -681,7 +775,6 @@ class QueryExpression implements ExpressionInterface, Countable
      *
      * @param array $conditions list of conditions to be stored in this object
      * @param array<int|string, string> $types list of types associated on fields referenced in $conditions
-     * @return void
      */
     protected function _addConditions(array $conditions, array $types): void
     {
@@ -750,7 +843,6 @@ class QueryExpression implements ExpressionInterface, Countable
      * @param string $condition The value from which the actual field and operator will
      * be extracted.
      * @param mixed $value The value to be bound to a placeholder for the field
-     * @return \Cake\Database\ExpressionInterface|string
      * @throws \InvalidArgumentException If operator is invalid or missing on NULL usage.
      */
     protected function _parseCondition(string $condition, mixed $value): ExpressionInterface|string
@@ -876,7 +968,6 @@ class QueryExpression implements ExpressionInterface, Countable
      *
      * @param string $parameterName The name of the parameter being checked.
      * @param string $value The value to check
-     * @return void
      * @internal
      */
     public static function ensureSimpleString(string $parameterName, string $value): void

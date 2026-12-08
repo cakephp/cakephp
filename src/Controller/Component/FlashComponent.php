@@ -66,7 +66,6 @@ class FlashComponent extends Component
      *   of \Throwable the throwable message will be used and code will be set
      *   in params.
      * @param array<string, mixed> $options An array of options
-     * @return void
      */
     public function set(Throwable|string $message, array $options = []): void
     {
@@ -79,8 +78,6 @@ class FlashComponent extends Component
 
     /**
      * Get flash message utility instance.
-     *
-     * @return \Cake\Http\FlashMessage
      */
     protected function flash(): FlashMessage
     {
@@ -160,7 +157,6 @@ class FlashComponent extends Component
      *
      * @param string $name Element name to use.
      * @param array $args Parameters to pass when calling `FlashComponent::set()`.
-     * @return void
      * @throws \Cake\Http\Exception\InternalErrorException If missing the flash message.
      */
     public function __call(string $name, array $args): void

@@ -126,8 +126,6 @@ class JsonTypeTest extends TestCase
 
     /**
      * Test encoding options
-     *
-     * @return void
      */
     public function testEncodingOptions(): void
     {
@@ -141,8 +139,6 @@ class JsonTypeTest extends TestCase
 
     /**
      * Test decoding options
-     *
-     * @return void
      */
     public function testDecodingOptions(): void
     {

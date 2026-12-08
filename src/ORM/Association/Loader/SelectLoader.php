@@ -38,43 +38,31 @@ class SelectLoader
 {
     /**
      * The alias of the association loading the results
-     *
-     * @var string
      */
     protected string $alias;
 
     /**
      * The alias of the source association
-     *
-     * @var string
      */
     protected string $sourceAlias;
 
     /**
      * The alias of the target association
-     *
-     * @var string
      */
     protected string $targetAlias;
 
     /**
      * The foreignKey to the target association
-     *
-     * @var array|string
      */
     protected array|string $foreignKey;
 
     /**
      * The strategy to use for loading, either select or subquery
-     *
-     * @var string
      */
     protected string $strategy;
 
     /**
      * The binding key for the source association.
-     *
-     * @var array|string
      */
     protected array|string $bindingKey;
 
@@ -87,8 +75,6 @@ class SelectLoader
 
     /**
      * The type of the association triggering the load
-     *
-     * @var string
      */
     protected string $associationType;
 
@@ -123,7 +109,6 @@ class SelectLoader
      * iterator. The options accepted by this method are the same as `Association::eagerLoader()`
      *
      * @param array<string, mixed> $options Same options as `Association::eagerLoader()`
-     * @return \Closure
      */
     public function buildEagerLoader(array $options): Closure
     {
@@ -233,7 +218,6 @@ class SelectLoader
      *
      * @param array|string $finderData The finder name or an array having the name as key
      * and options as value.
-     * @return array
      */
     protected function _extractFinder(array|string $finderData): array
     {
@@ -254,7 +238,6 @@ class SelectLoader
      *
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $fetchQuery The association fetching query
      * @param array<string> $key The foreign key fields to check
-     * @return void
      * @throws \InvalidArgumentException
      */
     protected function _assertFieldsPresent(SelectQuery $fetchQuery, array $key): void
@@ -344,7 +327,6 @@ class SelectLoader
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query Target table's query
      * @param mixed $field The original selected field.
      * @param string $aliasedTable The alias assigned to the joined subquery.
-     * @return mixed
      */
     protected function _rewriteJoinIdentifier(SelectQuery $query, mixed $field, string $aliasedTable): mixed
     {
@@ -399,7 +381,6 @@ class SelectLoader
      * @param array<string> $keys the fields that should be used for filtering
      * @param mixed $filter the value that should be used to match for $key
      * @param string $operator The operator for comparing the tuples
-     * @return \Cake\Database\Expression\TupleComparison
      */
     protected function _createTupleCondition(
         SelectQuery $query,
@@ -526,6 +507,8 @@ class SelectLoader
         $fields = $group;
 
         $columns = $query->clause('select');
+        // A query that groups already has a SELECT list valid for its own GROUP BY, so only the keys join it.
+        $extendGroup = !$query->clause('group');
 
         /** @var \Cake\Database\Expression\QueryExpression|null $order */
         $order = $query->clause('order');
@@ -542,6 +525,7 @@ class SelectLoader
                 &$group,
                 $columns,
                 $includeOrderFields,
+                $extendGroup,
             ) {
                 // A numeric key carries its own column and must not be read as a SELECT offset.
                 if (is_string($field) && isset($columns[$field])) {
@@ -566,7 +550,7 @@ class SelectLoader
                     $fields[] = $selectColumn;
                 }
 
-                if (!$this->isAggregate($column) && !in_array($column, $group, true)) {
+                if ($extendGroup && !$this->isAggregate($column) && !in_array($column, $group, true)) {
                     $group[] = $column;
                 }
 
@@ -595,7 +579,7 @@ class SelectLoader
                 }
                 $fields[$alias] = $column;
 
-                if (!$this->isAggregate($column)) {
+                if ($extendGroup && !$this->isAggregate($column)) {
                     $group[] = $column;
                 }
             }
@@ -638,7 +622,6 @@ class SelectLoader
      * Checks whether a column aggregates rows, in which case it must stay out of the GROUP BY.
      *
      * @param mixed $column The column to check.
-     * @return bool
      */
     protected function isAggregate(mixed $column): bool
     {
@@ -708,7 +691,6 @@ class SelectLoader
      * @param array<string, mixed> $resultMap an array with the foreignKey as keys and
      * the corresponding target table results as value.
      * @param array<string, mixed> $options The options passed to the eagerLoader method
-     * @return \Closure
      */
     protected function _resultInjector(SelectQuery $fetchQuery, array $resultMap, array $options): Closure
     {
@@ -746,7 +728,6 @@ class SelectLoader
      * @param array<string, mixed> $resultMap A keyed arrays containing the target table
      * @param array<string> $sourceKeys An array with aliased keys to match
      * @param string $nestKey The key under which results should be nested
-     * @return \Closure
      */
     protected function _multiKeysInjector(array $resultMap, array $sourceKeys, string $nestKey): Closure
     {

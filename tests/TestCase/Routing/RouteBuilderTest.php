@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Routing;
 
 use BadMethodCallException;
+use Cake\Core\Configure;
 use Cake\Core\Exception\MissingPluginException;
 use Cake\Core\Plugin;
 use Cake\Http\Response;
@@ -138,7 +139,9 @@ class RouteBuilderTest extends TestCase
         $routes = new RouteBuilder($this->collection, '/l', ['prefix' => 'Api']);
 
         $route = new Route('/{controller}');
-        $this->assertSame($route, $routes->connect($route));
+        $this->deprecated(function () use ($route, $routes): void {
+            $this->assertSame($route, $routes->connect($route));
+        });
 
         $result = $this->collection->routes()[0];
         $this->assertSame($route, $result);
@@ -514,13 +517,13 @@ class RouteBuilderTest extends TestCase
     {
         $routes = new RouteBuilder($this->collection, '/b', ['key' => 'value']);
         $routes->plugin('Contacts', ['_namePrefix' => 'contacts.'], function (RouteBuilder $r): void {
-            $this->assertEquals('contacts.', $r->namePrefix());
+            $this->assertSame('contacts.', $r->namePrefix());
         });
 
         $routes = new RouteBuilder($this->collection, '/b', ['key' => 'value']);
         $routes->namePrefix('default.');
         $routes->plugin('Blog', ['_namePrefix' => 'blog.'], function (RouteBuilder $r): void {
-            $this->assertEquals('default.blog.', $r->namePrefix(), 'Should combine nameprefix');
+            $this->assertSame('default.blog.', $r->namePrefix(), 'Should combine nameprefix');
         });
     }
 
@@ -868,6 +871,21 @@ class RouteBuilderTest extends TestCase
     }
 
     /**
+     * Test connecting fallback routes.
+     */
+    public function testFallbacksWarnsDebugFalse(): void
+    {
+        Configure::write('debug', false);
+        $routes = new RouteBuilder($this->collection, '/api', ['prefix' => 'Api']);
+        $this->expectWarningMessageMatches('/is dangerous/', fn() => $routes->fallbacks());
+
+        $all = $this->collection->routes();
+        $this->assertSame('/api/{controller}', $all[0]->template);
+        $this->assertSame('/api/{controller}/{action}/*', $all[1]->template);
+        $this->assertInstanceOf(Route::class, $all[0]);
+    }
+
+    /**
      * Test connecting fallback routes with specific route class
      */
     public function testFallbacksWithClass(): void
@@ -981,7 +999,7 @@ class RouteBuilderTest extends TestCase
      */
     public function testScopeMiddlewarePathMatch(): void
     {
-        $gate = function () {
+        $gate = function (): Response {
             return new Response(['body' => 'no', 'status' => 403]);
         };
 
@@ -1007,6 +1025,59 @@ class RouteBuilderTest extends TestCase
         $this->assertEquals('/{controller}', $result['_route']->template);
         $this->assertEquals('Admin%2fsecret', $result['controller']);
         $this->assertEquals('index', $result['action']);
+    }
+
+    /**
+     * Test covering the behavior of static prefixes that define
+     * a controller scope, that also use fallback routes.
+     *
+     * When middleware are scoped to prefixes, the fallback routes can expose
+     * the same controllers without middleware.
+     *
+     * Using fallback routes is not-recommended for production applications.
+     */
+    public function testScopeMiddlewarePathMatchWithFallbackRoutes(): void
+    {
+        $gate = function (): Response {
+            return new Response(['body' => 'no', 'status' => 403]);
+        };
+
+        $routes = new RouteBuilder($this->collection, '/');
+        $routes->setRouteClass(DashedRoute::class);
+        $routes->registerMiddleware('gate', $gate);
+        $routes->scope('/admin', function (RouteBuilder $routes): void {
+            $routes->applyMiddleware('gate');
+            $routes->connect('/{action}', ['controller' => 'Admin']);
+        });
+        $routes->fallbacks();
+
+        // standard match request
+        $result = $this->collection->parseRequest(new ServerRequest([
+            'url' => '/admin/secret',
+        ]));
+        $this->assertEquals(['gate'], $result['_route']->getMiddleware());
+        $this->assertEquals('/admin/{action}', $result['_route']->template);
+        $this->assertEquals('Admin', $result['controller']);
+        $this->assertEquals('secret', $result['action']);
+
+        // Camelcase prefix (hits fallback routes)
+        // This is an application configuration issue, not a framework security issue.
+        $result = $this->collection->parseRequest(new ServerRequest([
+            'url' => '/Admin/secret',
+        ]));
+        $this->assertEquals([], $result['_route']->getMiddleware());
+        $this->assertEquals('/{controller}/{action}/*', $result['_route']->template);
+        $this->assertEquals('Admin', $result['controller']);
+        $this->assertEquals('secret', $result['action']);
+
+        // Hyphen suffix, hits fallback route with invalid controller name.
+        $result = $this->collection->parseRequest(new ServerRequest([
+            'url' => '/admin-/secret',
+        ]));
+        $this->assertEquals([], $result['_route']->getMiddleware());
+        $this->assertEquals('/{controller}/{action}/*', $result['_route']->template);
+        $this->assertEquals('Admin-', $result['controller']);
+        $this->assertEquals('secret', $result['action']);
     }
 
     /**
@@ -1130,9 +1201,6 @@ class RouteBuilderTest extends TestCase
         $this->assertSame(['test', 'test2'], $route->getMiddleware());
     }
 
-    /**
-     * @return array
-     */
     public static function httpMethodProvider(): array
     {
         return [
@@ -1389,5 +1457,30 @@ class RouteBuilderTest extends TestCase
         $route = $this->collection->routes()[0];
         $this->assertEquals('plugin.example.com', $route->options['_host']);
         $this->assertEquals('MyPlugin', $route->defaults['plugin']);
+    }
+
+    /**
+     * Register a prebuilt route without changing its template or defaults.
+     */
+    public function testAddPrebuiltRoute(): void
+    {
+        $collection = new RouteCollection();
+        $builder = new RouteBuilder($collection, '/scope');
+        $route = new Route('/outside', ['controller' => 'Articles', 'action' => 'index']);
+        $this->assertSame($route, $builder->add($route));
+        $this->assertSame([$route], $collection->routes());
+        $this->assertSame('/outside', $route->template);
+    }
+
+    /**
+     * The legacy overload points callers to add().
+     */
+    public function testConnectRouteObjectDeprecation(): void
+    {
+        $routes = new RouteBuilder($this->collection, '/');
+        $route = new Route('/legacy', ['controller' => 'Articles']);
+        $this->expectDeprecationMessageMatches('/RouteBuilder::connect\(\).*deprecated.*add\(\)/', function () use ($routes, $route): void {
+            $routes->connect($route);
+        });
     }
 }

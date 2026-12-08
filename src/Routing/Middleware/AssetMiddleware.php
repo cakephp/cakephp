@@ -40,8 +40,6 @@ class AssetMiddleware implements MiddlewareInterface
 {
     /**
      * The amount of time to cache the asset.
-     *
-     * @var string
      */
     protected string $cacheTime = '+1 day';
 
@@ -100,7 +98,6 @@ class AssetMiddleware implements MiddlewareInterface
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request to check.
      * @param \SplFileInfo $file The file object to compare.
-     * @return bool
      */
     protected function isNotModified(ServerRequestInterface $request, SplFileInfo $file): bool
     {
@@ -159,12 +156,12 @@ class AssetMiddleware implements MiddlewareInterface
 
         $contentType = MimeType::getMimeTypeForFile($file->getRealPath());
         $modified = $file->getMTime();
-        $expire = strtotime($this->cacheTime);
+        $now = DateTime::now()->getTimestamp();
+        $expire = strtotime($this->cacheTime, $now);
         if ($expire === false) {
             throw new CakeException(sprintf('Invalid cache time value `%s`', $this->cacheTime));
         }
 
-        $now = time();
         $maxAge = $expire - $now;
 
         return $response

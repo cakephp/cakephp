@@ -129,7 +129,6 @@ class Oauth
      *
      * @param \Cake\Http\Client\Request $request The request object.
      * @param array $credentials Authentication credentials.
-     * @return string
      */
     protected function _hmacSha1(Request $request, #[SensitiveParameter] array $credentials): string
     {
@@ -170,12 +169,14 @@ class Oauth
      *
      * @param \Cake\Http\Client\Request $request The request object.
      * @param array $credentials Authentication credentials.
-     * @return string
      */
     protected function _rsaSha1(Request $request, #[SensitiveParameter] array $credentials): string
     {
         if (!function_exists('openssl_pkey_get_private')) {
             throw new CakeException('RSA-SHA1 signature method requires the OpenSSL extension.');
+        }
+        // The OpenSSL error queue is per process, so drop errors left by earlier unrelated calls
+        while (openssl_error_string() !== false) {
         }
 
         $nonce = $credentials['nonce'] ?? bin2hex(Security::randomBytes(16));
@@ -243,7 +244,6 @@ class Oauth
      *
      * @param \Cake\Http\Client\Request $request The request object.
      * @param array $oauthValues Oauth values.
-     * @return string
      */
     public function baseString(Request $request, array $oauthValues): string
     {
@@ -313,7 +313,6 @@ class Oauth
      * @param array $args The arguments to normalize.
      * @param string $path The current path being converted.
      * @see https://tools.ietf.org/html/rfc5849#section-3.4.1.3.2
-     * @return array
      */
     protected function _normalizeData(array $args, string $path = ''): array
     {
@@ -344,7 +343,6 @@ class Oauth
      * Builds the Oauth Authorization header value.
      *
      * @param array $data The oauth_* values to build
-     * @return string
      */
     protected function _buildAuth(array $data): string
     {
@@ -362,7 +360,6 @@ class Oauth
      * URL Encodes a value based on rules of rfc3986
      *
      * @param string $value Value to encode.
-     * @return string
      */
     protected function _encode(string $value): string
     {
@@ -372,7 +369,6 @@ class Oauth
     /**
      * Check for SSL errors and throw an exception if found.
      *
-     * @return void
      * @throws \Cake\Core\Exception\CakeException When an error is found
      */
     protected function checkSslError(): void

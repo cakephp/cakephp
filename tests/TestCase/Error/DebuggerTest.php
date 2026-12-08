@@ -51,6 +51,11 @@ use TestApp\Utility\ThrowsDebugInfo;
 class DebuggerTest extends TestCase
 {
     /**
+     * The export formatter before the test, restored after it.
+     */
+    protected ?string $exportFormatter = null;
+
+    /**
      * @var bool
      */
     protected $restoreError = false;
@@ -64,6 +69,7 @@ class DebuggerTest extends TestCase
         Configure::write('debug', true);
         Log::drop('stderr');
         Log::drop('stdout');
+        $this->exportFormatter = Debugger::getInstance()->getConfig('exportFormatter');
         Debugger::configInstance('exportFormatter', TextFormatter::class);
         // The instances need to be initialized for the tests to pass
         Debugger::getInstance(TestDebugger::class);
@@ -76,6 +82,8 @@ class DebuggerTest extends TestCase
     protected function tearDown(): void
     {
         parent::tearDown();
+        Log::drop('test');
+        Debugger::getInstance()->setConfig('exportFormatter', $this->exportFormatter, false);
         if ($this->restoreError) {
             restore_error_handler();
         }
@@ -87,12 +95,12 @@ class DebuggerTest extends TestCase
     public function testDocRef(): void
     {
         ini_set('docref_root', '');
-        $this->assertEquals(ini_get('docref_root'), '');
+        $this->assertEquals('', ini_get('docref_root'));
         // Force a new instance.
         Debugger::getInstance(TestDebugger::class);
         Debugger::getInstance(Debugger::class);
 
-        $this->assertEquals(ini_get('docref_root'), 'https://secure.php.net/');
+        $this->assertEquals('https://secure.php.net/', ini_get('docref_root'));
     }
 
     /**
@@ -392,7 +400,7 @@ TEXT;
      */
     public function testExportVarMockObject(): void
     {
-        $result = Debugger::exportVar($this->getMockBuilder(Table::class)->getMock());
+        $result = Debugger::exportVar($this->createMock(Table::class));
         $this->assertStringStartsWith('object(Mock', $result);
         $this->assertStringContainsString('_Table_', $result);
     }
@@ -926,7 +934,7 @@ EXPECTED;
      */
     public function testEditorUrlClosure(): void
     {
-        Debugger::addEditor('open', function (string $file, int $line) {
+        Debugger::addEditor('open', function (string $file, int $line): string {
             return "{$file}/{$line}";
         });
         Debugger::setEditor('open');

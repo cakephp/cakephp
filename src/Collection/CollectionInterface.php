@@ -196,9 +196,10 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * });
      * ```
      *
-     * @param callable $callback A callback receiving `($value, $key, $iterator)` that
+     * @template TMapped
+     * @param callable(TValue, TKey, \Iterator<TKey, TValue>): TMapped $callback A callback receiving `($value, $key, $iterator)` that
      *   returns the transformed value for each element.
-     * @return \Cake\Collection\CollectionInterface<TKey, TValue>
+     * @return \Cake\Collection\CollectionInterface<TKey, TMapped>
      */
     public function map(callable $callback): CollectionInterface;
 
@@ -213,7 +214,6 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * @param callable $callback A callback receiving `($accumulator, $value, $key, $iterator)`
      *   that returns the updated accumulator for each iteration.
      * @param mixed $initial The initial state of reduction
-     * @return mixed
      */
     public function reduce(callable $callback, mixed $initial = null): mixed;
 
@@ -339,7 +339,6 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * @param callable|string|null $path The property name to compute the average or a function
      * If no value is passed, an identity function will be used.
      * that will return the value of the property to compute the average.
-     * @return float|int|null
      */
     public function avg(callable|string|null $path = null): float|int|null;
 
@@ -372,7 +371,6 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * @param callable|string|null $path The property name to compute the median or a function
      * If no value is passed, an identity function will be used.
      * that will return the value of the property to compute the median.
-     * @return float|int|null
      */
     public function median(callable|string|null $path = null): float|int|null;
 
@@ -559,7 +557,6 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * @param callable|string|null $path The property name to sum or a function
      * If no value is passed, an identity function will be used.
      * that will return the value of the property to sum.
-     * @return float|int
      */
     public function sumOf(callable|string|null $path = null): float|int;
 
@@ -1023,9 +1020,11 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * });
      * ```
      *
-     * @param callable $callback A callable function that will receive
+     * @template TResultKey
+     * @template TResultValue
+     * @param callable(\Cake\Collection\CollectionInterface<TKey, TValue>): iterable<TResultKey, TResultValue> $callback A callable function that will receive
      * this collection as first argument.
-     * @return \Cake\Collection\CollectionInterface<TKey, TValue>
+     * @return \Cake\Collection\CollectionInterface<TResultKey, TResultValue>
      */
     public function through(callable $callback): CollectionInterface;
 
@@ -1115,8 +1114,6 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * ```
      * (new Collection([]))->isEmpty(); // true
      * ```
-     *
-     * @return bool
      */
     public function isEmpty(): bool;
 
@@ -1124,8 +1121,6 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * Returns the closest nested iterator that can be safely traversed without
      * losing any possible transformations. This is used mainly to remove empty
      * IteratorIterator wrappers that can only slowdown the iteration process.
-     *
-     * @return \Iterator
      */
     public function unwrap(): Iterator;
 
@@ -1167,7 +1162,6 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * Calling this method at the same time that you are iterating this collections, for example in
      * a foreach, will result in undefined behavior. Avoid doing this.
      *
-     *
      * ### Consumes all elements for NoRewindIterator collections:
      *
      * On certain type of collections, calling this method may render unusable afterwards.
@@ -1189,8 +1183,6 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      *
      * If you need the count of elements after taking the keys in consideration
      * (the count of unique keys), you can call `countKeys()`
-     *
-     * @return int
      */
     public function count(): int;
 
@@ -1202,7 +1194,6 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * for details.
      *
      * @see \Cake\Collection\CollectionInterface::count()
-     * @return int
      */
     public function countKeys(): int;
 

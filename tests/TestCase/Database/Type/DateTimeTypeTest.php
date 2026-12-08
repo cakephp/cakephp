@@ -68,8 +68,6 @@ class DateTimeTypeTest extends TestCase
 
     /**
      * Reset timezone to its initial value
-     *
-     * @return void
      */
     protected function tearDown(): void
     {
@@ -211,8 +209,6 @@ class DateTimeTypeTest extends TestCase
 
     /**
      * Data provider for marshal()
-     *
-     * @return array
      */
     public static function marshalProvider(): array
     {
@@ -345,7 +341,7 @@ class DateTimeTypeTest extends TestCase
         $result = $this->type->marshal($expected);
         $this->assertEquals('UTC', $result->getTimezone()->getName());
         $this->assertEquals($expected->toDateTimeString(), $result->addHours(2)->toDateTimeString());
-        $this->assertEquals('Europe/Paris', $expected->getTimezone()->getName());
+        $this->assertSame('Europe/Paris', $expected->getTimezone()->getName());
     }
 
     public function testMarshalWithUserTimezone(): void

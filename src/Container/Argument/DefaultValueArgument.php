@@ -8,7 +8,6 @@ class DefaultValueArgument extends ResolvableArgument implements DefaultValueInt
     protected mixed $defaultValue;
 
     /**
-     * @param string $value
      * @param mixed|null $defaultValue
      */
     public function __construct(string $value, mixed $defaultValue = null)

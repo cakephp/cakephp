@@ -31,8 +31,6 @@ trait EventDispatcherTrait
 
     /**
      * Default class name for new event objects.
-     *
-     * @var string
      */
     protected string $_eventClass = Event::class;
 
@@ -41,8 +39,6 @@ trait EventDispatcherTrait
      *
      * You can use this instance to register any new listeners or callbacks to the
      * object events, or create your own events and trigger them at will.
-     *
-     * @return \Cake\Event\EventManagerInterface
      */
     public function getEventManager(): EventManagerInterface
     {

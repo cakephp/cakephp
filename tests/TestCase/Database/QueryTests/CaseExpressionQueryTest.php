@@ -67,7 +67,7 @@ class CaseExpressionQueryTest extends TestCase
     public function testSimpleCase(): void
     {
         $query = $this->query
-            ->select(function (Query $query) {
+            ->select(function (Query $query): array {
                 return [
                     'name',
                     'category_name' => $query->expr()
@@ -107,7 +107,7 @@ class CaseExpressionQueryTest extends TestCase
         ]);
 
         $query = $this->query
-            ->select(function (Query $query) {
+            ->select(function (Query $query): array {
                 return [
                     'name',
                     'price',
@@ -216,7 +216,7 @@ class CaseExpressionQueryTest extends TestCase
                     $expression = $query->func()->cast($expression, 'integer');
                 }
 
-                return $exp->gt(
+                return $exp->greaterThan(
                     $query->func()->sum($expression),
                     2,
                     'integer',
@@ -292,7 +292,7 @@ class CaseExpressionQueryTest extends TestCase
         ]);
 
         $query = $this->query
-            ->select(function (Query $query) {
+            ->select(function (Query $query): array {
                 return [
                     'val' => $query->expr()
                         ->case($query->expr(':value'))

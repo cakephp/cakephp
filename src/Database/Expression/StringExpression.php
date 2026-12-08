@@ -25,14 +25,8 @@ use Closure;
  */
 class StringExpression implements ExpressionInterface
 {
-    /**
-     * @var string
-     */
     protected string $string;
 
-    /**
-     * @var string
-     */
     protected string $collation;
 
     /**
@@ -49,7 +43,6 @@ class StringExpression implements ExpressionInterface
      * Sets the string collation.
      *
      * @param string $collation String collation
-     * @return void
      */
     public function setCollation(string $collation): void
     {
@@ -59,8 +52,6 @@ class StringExpression implements ExpressionInterface
 
     /**
      * Returns the string collation.
-     *
-     * @return string
      */
     public function getCollation(): string
     {

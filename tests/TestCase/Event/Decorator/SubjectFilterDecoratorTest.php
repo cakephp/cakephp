@@ -32,7 +32,7 @@ class SubjectFilterDecoratorTest extends TestCase
     public function testCanTrigger(): void
     {
         $event = new Event('decorator.test', $this);
-        $callable = function (EventInterface $event) {
+        $callable = function (EventInterface $event): string {
             return 'success';
         };
 
@@ -48,6 +48,6 @@ class SubjectFilterDecoratorTest extends TestCase
         ]);
 
         $this->assertFalse($decorator->canTrigger($event));
-        $this->assertSame(null, $decorator($event));
+        $this->assertNull($decorator($event));
     }
 }

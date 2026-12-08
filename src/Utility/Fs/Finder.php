@@ -27,6 +27,7 @@ use Cake\Utility\Fs\Iterator\FilenameFilterIterator;
 use Cake\Utility\Fs\Iterator\FileTypeFilterIterator;
 use Cake\Utility\Fs\Iterator\GlobFilterIterator;
 use Cake\Utility\Fs\Iterator\HiddenFileFilterIterator;
+use Cake\Utility\Fs\Iterator\SymlinkLoopFilterIterator;
 use Closure;
 use FilesystemIterator;
 use Iterator;
@@ -122,17 +123,20 @@ class Finder
 
     /**
      * Whether to ignore hidden files
-     *
-     * @var bool
      */
     protected bool $ignoreHiddenFiles = true;
 
     /**
      * Whether to search recursively
+     */
+    protected bool $recursive = true;
+
+    /**
+     * Whether to follow symbolic links to directories
      *
      * @var bool
      */
-    protected bool $recursive = true;
+    protected bool $followLinks = false;
 
     /**
      * The iteration mode (files, directories, or all)
@@ -289,7 +293,8 @@ class Finder
         return $this;
     }
 
-    /** Set whether to search recursively into subdirectories.
+    /**
+     * Set whether to search recursively into subdirectories.
      *
      * @param bool $recursive Whether to search recursively (default: true)
      * @return $this
@@ -297,6 +302,26 @@ class Finder
     public function recursive(bool $recursive = true)
     {
         $this->recursive = $recursive;
+
+        return $this;
+    }
+
+    /**
+     * Set whether to follow symbolic links to directories.
+     *
+     * By default, symbolic links to directories are returned as entries but are not
+     * descended into. When enabled, linked directories are traversed as well and are
+     * subject to the same filters, including the depth conditions, as any other entry.
+     *
+     * Links that would cause an infinite loop (for example, a link pointing to one of the
+     * directories currently being traversed) are returned as entries but never descended into.
+     *
+     * @param bool $follow Whether to follow symbolic links (default: true)
+     * @return $this
+     */
+    public function followLinks(bool $follow = true)
+    {
+        $this->followLinks = $follow;
 
         return $this;
     }
@@ -370,7 +395,16 @@ class Finder
             | FilesystemIterator::CURRENT_AS_FILEINFO
             | FilesystemIterator::SKIP_DOTS;
 
+        if ($this->followLinks) {
+            $flags |= RecursiveDirectoryIterator::FOLLOW_SYMLINKS;
+        }
+
         $directory = new RecursiveDirectoryIterator($path, $flags);
+
+        // Avoid infinite recursion through links pointing to a directory already being traversed
+        if ($this->followLinks) {
+            $directory = new SymlinkLoopFilterIterator($directory);
+        }
 
         // Apply hidden file filtering
         if ($this->ignoreHiddenFiles) {

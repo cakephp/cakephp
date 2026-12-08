@@ -724,7 +724,7 @@ class ViewTest extends TestCase
     {
         $this->View->setRequest($this->View->getRequest()->withParam('plugin', 'TestPlugin'));
         $result = $this->View->element('../Tests/index');
-        $this->assertEquals($result, 'test plugin index');
+        $this->assertEquals('test plugin index', $result);
     }
 
     /**
@@ -878,9 +878,9 @@ class ViewTest extends TestCase
         $this->assertSame(View::TYPE_TEMPLATE, $listener->beforeRenderViewType);
         $this->assertSame(View::TYPE_TEMPLATE, $listener->afterRenderViewType);
 
-        $this->assertSame($View->getCurrentType(), View::TYPE_TEMPLATE);
+        $this->assertSame(View::TYPE_TEMPLATE, $View->getCurrentType());
         $View->element('test_element', [], ['callbacks' => true]);
-        $this->assertSame($View->getCurrentType(), View::TYPE_TEMPLATE);
+        $this->assertSame(View::TYPE_TEMPLATE, $View->getCurrentType());
 
         $this->assertSame(View::TYPE_ELEMENT, $listener->beforeRenderViewType);
         $this->assertSame(View::TYPE_ELEMENT, $listener->afterRenderViewType);
@@ -1003,7 +1003,7 @@ class ViewTest extends TestCase
         $manager = Mockery::mock(EventManager::class)->makePartial();
         foreach ($expectedEvents as $eventName) {
             $manager->shouldReceive('dispatch')
-                ->withArgs(function (EventInterface $event) use ($eventName) {
+                ->withArgs(function (EventInterface $event) use ($eventName): bool {
                     $this->assertSame($eventName, $event->getName());
 
                     return true;
@@ -1493,8 +1493,6 @@ class ViewTest extends TestCase
 
     /**
      * Data provider for block related tests.
-     *
-     * @return array
      */
     public static function blockValueProvider(): array
     {
@@ -1775,7 +1773,7 @@ TEXT;
         } catch (Exception $e) {
         }
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(Exception::class, $e);
         $this->assertSame('Exception with open buffers', $e->getMessage());
         $this->assertSame($bufferLevel, ob_get_level());
     }
@@ -1813,7 +1811,7 @@ TEXT;
         Cache::clear('test_view');
         Cache::drop('test_view');
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(Exception::class, $e);
         $this->assertSame('Exception with open buffers', $e->getMessage());
         $this->assertSame($bufferLevel, ob_get_level());
     }
@@ -1890,7 +1888,7 @@ TEXT;
         $this->assertSame($this->View, $result);
 
         $templatePath = $this->View->getTemplatePath();
-        $this->assertSame($templatePath, 'foo');
+        $this->assertSame('foo', $templatePath);
     }
 
     /**
@@ -1902,7 +1900,7 @@ TEXT;
         $this->assertSame($this->View, $result);
 
         $layoutPath = $this->View->getLayoutPath();
-        $this->assertSame($layoutPath, 'foo');
+        $this->assertSame('foo', $layoutPath);
     }
 
     /**
@@ -1914,11 +1912,11 @@ TEXT;
         $this->assertSame($this->View, $result);
 
         $autoLayout = $this->View->isAutoLayoutEnabled();
-        $this->assertSame($autoLayout, false);
+        $this->assertFalse($autoLayout);
 
         $this->View->enableAutoLayout();
         $autoLayout = $this->View->isAutoLayoutEnabled();
-        $this->assertSame($autoLayout, true);
+        $this->assertTrue($autoLayout);
     }
 
     /**
@@ -1943,7 +1941,7 @@ TEXT;
         $this->assertSame($this->View, $result);
 
         $theme = $this->View->getTheme();
-        $this->assertSame($theme, 'foo');
+        $this->assertSame('foo', $theme);
     }
 
     /**
@@ -1955,7 +1953,7 @@ TEXT;
         $this->assertSame($this->View, $result);
 
         $template = $this->View->getTemplate();
-        $this->assertSame($template, 'foo');
+        $this->assertSame('foo', $template);
     }
 
     /**
@@ -1967,7 +1965,7 @@ TEXT;
         $this->assertSame($this->View, $result);
 
         $layout = $this->View->getLayout();
-        $this->assertSame($layout, 'foo');
+        $this->assertSame('foo', $layout);
     }
 
     /**
