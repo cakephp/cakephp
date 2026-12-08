@@ -294,40 +294,40 @@ class RulesCheckerTest extends TestCase
     public function testAddDuplicateName(): void
     {
         $rules = new RulesChecker();
-        $rules->add(fn() => false, 'myUniqueName');
+        $rules->add(fn(): bool => false, 'myUniqueName');
 
         $this->expectException(CakeException::class);
-        $rules->add(fn() => true, 'myUniqueName');
+        $rules->add(fn(): bool => true, 'myUniqueName');
         $this->fail('Exception not thrown');
     }
 
     public function testAddCreateDuplicateName(): void
     {
         $rules = new RulesChecker();
-        $rules->addCreate(fn() => false, 'myUniqueName');
+        $rules->addCreate(fn(): bool => false, 'myUniqueName');
 
         $this->expectException(CakeException::class);
-        $rules->addCreate(fn() => true, 'myUniqueName');
+        $rules->addCreate(fn(): bool => true, 'myUniqueName');
         $this->fail('Exception not thrown');
     }
 
     public function testAddUpdateDuplicateName(): void
     {
         $rules = new RulesChecker();
-        $rules->addUpdate(fn() => false, 'myUniqueName');
+        $rules->addUpdate(fn(): bool => false, 'myUniqueName');
 
         $this->expectException(CakeException::class);
-        $rules->addUpdate(fn() => true, 'myUniqueName');
+        $rules->addUpdate(fn(): bool => true, 'myUniqueName');
         $this->fail('Exception not thrown');
     }
 
     public function testAddDeleteDuplicateName(): void
     {
         $rules = new RulesChecker();
-        $rules->addDelete(fn() => false, 'myUniqueName');
+        $rules->addDelete(fn(): bool => false, 'myUniqueName');
 
         $this->expectException(CakeException::class);
-        $rules->addDelete(fn() => true, 'myUniqueName');
+        $rules->addDelete(fn(): bool => true, 'myUniqueName');
         $this->fail('Exception not thrown');
     }
 }

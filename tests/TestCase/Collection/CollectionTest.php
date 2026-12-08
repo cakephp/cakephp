@@ -302,7 +302,7 @@ class CollectionTest extends TestCase
         $result = $collection->unique();
         $this->assertEquals(['a' => 1, 'b' => 2, 'f' => 3], iterator_to_array($result));
 
-        $result = $collection->unique(fn($v) => (string)$v);
+        $result = $collection->unique(fn($v): string => (string)$v);
         $this->assertEquals(['a' => 1, 'b' => 2, 'f' => 3], iterator_to_array($result));
 
         $result = $collection->unique(fn($v, $k) => $k);
@@ -2792,7 +2792,7 @@ class CollectionTest extends TestCase
         foreach ($collection as $item) {
             $count++;
             // Calling every() inside foreach should not cause infinite loop
-            $result = $collection->every(fn($i) => isset($i['id']));
+            $result = $collection->every(fn($i): bool => isset($i['id']));
             $this->assertTrue($result);
         }
 
@@ -2944,7 +2944,7 @@ class CollectionTest extends TestCase
         $collection = new Collection($items);
 
         $result = $collection->when(true, function ($collection) {
-            return $collection->filter(fn($v) => $v > 2);
+            return $collection->filter(fn($v): bool => $v > 2);
         })->toList();
 
         $this->assertSame([3, 4, 5], $result);
@@ -2959,7 +2959,7 @@ class CollectionTest extends TestCase
         $collection = new Collection($items);
 
         $result = $collection->when(false, function ($collection) {
-            return $collection->filter(fn($v) => $v > 2);
+            return $collection->filter(fn($v): bool => $v > 2);
         })->toList();
 
         $this->assertSame([1, 2, 3, 4, 5], $result);
@@ -2974,7 +2974,7 @@ class CollectionTest extends TestCase
         $collection = new Collection($items);
 
         $result = $collection->when(3, function ($collection, $threshold) {
-            return $collection->filter(fn($v) => $v > $threshold);
+            return $collection->filter(fn($v): bool => $v > $threshold);
         })->toList();
 
         $this->assertSame([4, 5], $result);
@@ -2989,7 +2989,7 @@ class CollectionTest extends TestCase
         $collection = new Collection($items);
 
         $result = $collection->when(0, function ($collection) {
-            return $collection->filter(fn($v) => $v > 1);
+            return $collection->filter(fn($v): bool => $v > 1);
         })->toList();
 
         $this->assertSame([1, 2, 3], $result);
@@ -3004,7 +3004,7 @@ class CollectionTest extends TestCase
         $collection = new Collection($items);
 
         $result = $collection->unless(false, function ($collection) {
-            return $collection->filter(fn($v) => $v > 2);
+            return $collection->filter(fn($v): bool => $v > 2);
         })->toList();
 
         $this->assertSame([3, 4, 5], $result);
@@ -3019,7 +3019,7 @@ class CollectionTest extends TestCase
         $collection = new Collection($items);
 
         $result = $collection->unless(true, function ($collection) {
-            return $collection->filter(fn($v) => $v > 2);
+            return $collection->filter(fn($v): bool => $v > 2);
         })->toList();
 
         $this->assertSame([1, 2, 3, 4, 5], $result);
@@ -3034,7 +3034,7 @@ class CollectionTest extends TestCase
         $collection = new Collection($items);
 
         $result = $collection->unless(null, function ($collection) {
-            return $collection->filter(fn($v) => $v > 1);
+            return $collection->filter(fn($v): bool => $v > 1);
         })->toList();
 
         $this->assertSame([2, 3], $result);
@@ -3049,7 +3049,7 @@ class CollectionTest extends TestCase
         $collection = new Collection($items);
 
         $result = $collection->unless('', function ($collection) {
-            return $collection->filter(fn($v) => $v > 1);
+            return $collection->filter(fn($v): bool => $v > 1);
         })->toList();
 
         $this->assertSame([2, 3], $result);
@@ -3064,8 +3064,8 @@ class CollectionTest extends TestCase
         $collection = new Collection($items);
 
         $result = $collection
-            ->when(true, fn($c) => $c->filter(fn($v) => $v > 1))
-            ->unless(false, fn($c) => $c->filter(fn($v) => $v < 5))
+            ->when(true, fn($c) => $c->filter(fn($v): bool => $v > 1))
+            ->unless(false, fn($c) => $c->filter(fn($v): bool => $v < 5))
             ->toList();
 
         $this->assertSame([2, 3, 4], $result);

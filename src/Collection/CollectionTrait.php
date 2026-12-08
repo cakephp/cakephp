@@ -88,7 +88,7 @@ trait CollectionTrait
      */
     public function filter(?callable $callback = null): CollectionInterface
     {
-        $callback ??= fn($v) => (bool)$v;
+        $callback ??= fn($v): bool => (bool)$v;
 
         return new FilterIterator($this->unwrap(), $callback);
     }
@@ -100,9 +100,9 @@ trait CollectionTrait
      */
     public function reject(?callable $callback = null): CollectionInterface
     {
-        $callback ??= fn($v) => (bool)$v;
+        $callback ??= fn($v): bool => (bool)$v;
 
-        return new FilterIterator($this->unwrap(), fn($value, $key, $items) => !$callback($value, $key, $items));
+        return new FilterIterator($this->unwrap(), fn($value, $key, $items): bool => !$callback($value, $key, $items));
     }
 
     /**
