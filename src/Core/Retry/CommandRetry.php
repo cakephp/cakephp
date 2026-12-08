@@ -27,15 +27,6 @@ use Exception;
  */
 class CommandRetry
 {
-    /**
-     * The strategy to follow should the executed action fail.
-     *
-     * @var \Cake\Core\Retry\RetryStrategyInterface
-     */
-    protected RetryStrategyInterface $strategy;
-
-    protected int $maxRetries;
-
     protected int $numRetries;
 
     /**
@@ -44,10 +35,10 @@ class CommandRetry
      * @param \Cake\Core\Retry\RetryStrategyInterface $strategy The strategy to follow should the action fail
      * @param int $maxRetries The maximum number of retry attempts allowed
      */
-    public function __construct(RetryStrategyInterface $strategy, int $maxRetries = 1)
-    {
-        $this->strategy = $strategy;
-        $this->maxRetries = $maxRetries;
+    public function __construct(
+        protected RetryStrategyInterface $strategy,
+        protected int $maxRetries = 1,
+    ) {
     }
 
     /**

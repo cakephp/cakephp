@@ -23,24 +23,6 @@ namespace Cake\I18n;
 class Package
 {
     /**
-     * Message keys and translations in this package.
-     *
-     * @var array<array|string>
-     */
-    protected array $messages = [];
-
-    /**
-     * The name of a fallback package to use when a message key does not
-     * exist.
-     */
-    protected ?string $fallback = null;
-
-    /**
-     * The name of the formatter to use when formatting translated messages.
-     */
-    protected string $formatter;
-
-    /**
      * Constructor.
      *
      * @param string $formatter The name of the formatter to use.
@@ -48,13 +30,10 @@ class Package
      * @param array<array|string> $messages The messages in this package.
      */
     public function __construct(
-        string $formatter = 'default',
-        ?string $fallback = null,
-        array $messages = [],
+        protected string $formatter = 'default',
+        protected ?string $fallback = null,
+        protected array $messages = [],
     ) {
-        $this->formatter = $formatter;
-        $this->fallback = $fallback;
-        $this->messages = $messages;
     }
 
     /**

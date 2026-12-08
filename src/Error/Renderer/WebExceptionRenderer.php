@@ -89,14 +89,6 @@ class WebExceptionRenderer implements ExceptionRendererInterface
     protected string $method = '';
 
     /**
-     * If set, this will be request used to create the controller that will render
-     * the error.
-     *
-     * @var \Cake\Http\ServerRequest|null
-     */
-    protected ?ServerRequest $request;
-
-    /**
      * Map of exceptions to http status codes.
      *
      * This can be customized for users that don't want specific exceptions to throw 404 errors
@@ -115,10 +107,9 @@ class WebExceptionRenderer implements ExceptionRendererInterface
      * @param \Cake\Http\ServerRequest|null $request The request if this is set it will be used
      *   instead of creating a new one.
      */
-    public function __construct(Throwable $exception, ?ServerRequest $request = null)
+    public function __construct(Throwable $exception, protected ?ServerRequest $request = null)
     {
         $this->error = $exception;
-        $this->request = $request;
         $this->controller = $this->_getController();
     }
 

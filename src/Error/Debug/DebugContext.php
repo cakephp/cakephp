@@ -28,8 +28,6 @@ use SplObjectStorage;
  */
 class DebugContext
 {
-    private int $maxDepth;
-
     private int $depth = 0;
 
     /**
@@ -42,9 +40,8 @@ class DebugContext
      *
      * @param int $maxDepth The desired depth of dump output.
      */
-    public function __construct(int $maxDepth)
+    public function __construct(private int $maxDepth)
     {
-        $this->maxDepth = $maxDepth;
         $this->refs = new SplObjectStorage();
     }
 

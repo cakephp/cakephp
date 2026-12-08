@@ -34,20 +34,13 @@ class SlidingWindowRateLimiter implements RateLimiterInterface
     use ClockTrait;
 
     /**
-     * Cache instance
-     *
-     * @var \Psr\SimpleCache\CacheInterface
-     */
-    protected CacheInterface $cache;
-
-    /**
      * Constructor
      *
      * @param \Psr\SimpleCache\CacheInterface $cache Cache instance
      */
-    public function __construct(CacheInterface $cache)
-    {
-        $this->cache = $cache;
+    public function __construct(
+        protected CacheInterface $cache,
+    ) {
     }
 
     /**
