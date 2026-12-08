@@ -77,7 +77,7 @@ first-class callables.
 #[Validate\Rule(
     'available',
     rule: self::isAvailable(...),
-    on: Validator::WHEN_CREATE,
+    when: Validator::WHEN_CREATE,
     message: 'This username is already in use.',
 )]
 public string $username;
