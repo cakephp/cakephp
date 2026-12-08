@@ -233,7 +233,7 @@ class ValidationAttributeTest extends TestCase
                 rule: static function (string $value, array $context): bool {
                     return $value === ($context['data']['reference'] ?? null);
                 },
-                on: static function (array $context): bool {
+                when: static function (array $context): bool {
                     return $context['newRecord'];
                 },
                 message: 'The references differ',
@@ -242,7 +242,7 @@ class ValidationAttributeTest extends TestCase
             #[Rule(
                 'prefix',
                 rule: 'hasPrefix',
-                on: When::Update,
+                when: When::Update,
                 message: 'Enter an ID',
                 provider: 'references',
                 pass: ['id-'],
