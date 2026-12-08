@@ -19,6 +19,8 @@ namespace Cake\Validation\Attribute;
 use Attribute;
 use Cake\Validation\ValidationRule;
 use Cake\Validation\Validator;
+use Closure;
+use InvalidArgumentException;
 
 /**
  * Adds a named rule using the same options as {@see Validator::add()}.
@@ -27,13 +29,54 @@ use Cake\Validation\Validator;
 final readonly class Rule implements ValidationAttributeInterface
 {
     /**
+     * The configured rule to register with the validator.
+     *
+     * @var \Cake\Validation\ValidationRule|array<string, mixed>
+     */
+    private ValidationRule|array $rule;
+
+    /**
      * Set the name and configuration of the rule.
      *
      * @param string $name The name of the rule.
-     * @param \Cake\Validation\ValidationRule|array<string, mixed> $rule The rule configuration.
+     * @param \Cake\Validation\ValidationRule|callable|list<mixed>|string|null $rule The implementation of the rule.
+     *   Defaults to the named provider method matching the rule name.
+     * @param \Closure|string|null $on When the rule applies.
+     * @param string|null $message The error message when the rule fails.
+     * @param string $provider The name of the rule provider.
+     * @param array $pass Additional arguments for the rule.
+     * @param bool|null $last Whether to stop after failure, or null to use the validator's setting.
      */
-    public function __construct(private string $name, private array|ValidationRule $rule = [])
-    {
+    public function __construct(
+        private string $name,
+        callable|ValidationRule|array|string|null $rule = null,
+        Closure|string|null $on = null,
+        ?string $message = null,
+        string $provider = 'default',
+        array $pass = [],
+        ?bool $last = null,
+    ) {
+        if ($rule instanceof ValidationRule) {
+            if ($on !== null || $message !== null || $provider !== 'default' || $pass !== [] || $last !== null) {
+                throw new InvalidArgumentException('A configured ValidationRule cannot be combined with rule options.');
+            }
+            $this->rule = $rule;
+
+            return;
+        }
+
+        $options = [
+            'rule' => is_object($rule) ? $rule(...) : ($rule ?? $name),
+            'on' => $on,
+            'message' => $message,
+            'provider' => $provider,
+            'pass' => $pass,
+        ];
+        if ($last !== null) {
+            $options['last'] = $last;
+        }
+
+        $this->rule = $options;
     }
 
     /**
