@@ -67,7 +67,12 @@ class SlidingWindowRateLimiter implements RateLimiterInterface
         $attempt = fn(): array => $this->attemptLocked($identifier, $limit, $window, $cost);
 
         return $this->lock()->withLock($identifier, $attempt)
-            ?? ['allowed' => false, 'limit' => $limit, 'remaining' => 0, 'reset' => time() + $window];
+            ?? [
+                'allowed' => false,
+                'limit' => $limit,
+                'remaining' => 0,
+                'reset' => (int)$this->currentTime() + $window,
+            ];
     }
 
     /**
