@@ -892,7 +892,7 @@ class Marshaller
             $nested = (array)$associated[$junctionProperty];
         }
 
-        if (!isset($options['patchableFields'])) {
+        if (!isset($options['patchableFields']) && !isset($options['accessibleFields'])) {
             $options['patchableFields'] = [$junctionProperty => true];
         }
 
