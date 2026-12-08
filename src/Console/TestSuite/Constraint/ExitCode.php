@@ -24,12 +24,6 @@ use PHPUnit\Framework\Constraint\Constraint;
  */
 class ExitCode extends Constraint
 {
-    private ?int $exitCode;
-
-    private array $out;
-
-    private array $err;
-
     /**
      * Constructor
      *
@@ -37,11 +31,8 @@ class ExitCode extends Constraint
      * @param array $out stdout stream
      * @param array $err stderr stream
      */
-    public function __construct(?int $exitCode, array $out, array $err)
+    public function __construct(private ?int $exitCode, private array $out, private array $err)
     {
-        $this->exitCode = $exitCode;
-        $this->out = $out;
-        $this->err = $err;
     }
 
     /**

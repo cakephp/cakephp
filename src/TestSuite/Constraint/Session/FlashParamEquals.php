@@ -32,12 +32,6 @@ class FlashParamEquals extends Constraint
      */
     protected Session $session;
 
-    protected string $key;
-
-    protected string $param;
-
-    protected ?int $at = null;
-
     /**
      * Constructor
      *
@@ -46,8 +40,12 @@ class FlashParamEquals extends Constraint
      * @param string $param Param to check
      * @param int|null $at Expected index
      */
-    public function __construct(?Session $session, string $key, string $param, ?int $at = null)
-    {
+    public function __construct(
+        ?Session $session,
+        protected string $key,
+        protected string $param,
+        protected ?int $at = null,
+    ) {
         if (!$session) {
             $message = 'There is no stored session data. Perhaps you need to run a request?';
             $message .= ' Additionally, ensure `$this->enableRetainFlashMessages()` has been enabled for the test.';
@@ -55,9 +53,6 @@ class FlashParamEquals extends Constraint
         }
 
         $this->session = $session;
-        $this->key = $key;
-        $this->param = $param;
-        $this->at = $at;
     }
 
     /**
