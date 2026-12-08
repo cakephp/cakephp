@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Validation\Attribute;
 
 use Attribute;
+use Cake\Validation\Enum\When;
 use Cake\Validation\Validator;
 use Closure;
 
@@ -29,11 +30,11 @@ final readonly class RequirePresence implements ValidationAttributeInterface
     /**
      * Set the options for this setting.
      *
-     * @param \Closure|string|bool $mode Valid values are true, false, 'create', 'update'.
+     * @param \Cake\Validation\Enum\When|\Closure|bool $when When the field is required.
      * @param string|null $message The message to show if the field presence validation fails.
      */
     public function __construct(
-        private Closure|string|bool $mode = true,
+        private When|Closure|bool $when = true,
         private ?string $message = null,
     ) {
     }
@@ -43,6 +44,6 @@ final readonly class RequirePresence implements ValidationAttributeInterface
      */
     public function apply(Validator $validator, string $field): void
     {
-        $validator->requirePresence($field, $this->mode, $this->message);
+        $validator->requirePresence($field, $this->when, $this->message);
     }
 }

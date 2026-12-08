@@ -20,6 +20,7 @@ declare(strict_types=1);
  */
 namespace Cake\Validation;
 
+use Cake\Validation\Enum\When;
 use Closure;
 use ReflectionFunction;
 
@@ -30,16 +31,24 @@ use ReflectionFunction;
 class ValidationRule
 {
     /**
-     * Constructor
+     * The condition determining when the rule applies.
+     */
+    public readonly Closure|string|null $on;
+
+    /**
+     * Configure the rule and the condition under which it runs.
+     *
+     * @param \Cake\Validation\Enum\When|\Closure|string|null $on When the rule applies.
      */
     public function __construct(
         public readonly Closure $callable,
         public readonly ?string $name = null,
         public readonly ?string $message = null,
-        public readonly Closure|string|null $on = null,
+        When|Closure|string|null $on = null,
         public readonly bool $last = false,
         public readonly array $pass = [],
     ) {
+        $this->on = $on instanceof When ? $on->value : $on;
     }
 
     /**

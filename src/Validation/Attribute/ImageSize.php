@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Validation\Attribute;
 
 use Attribute;
+use Cake\Validation\Enum\When;
 use Cake\Validation\Validator;
 use Closure;
 
@@ -31,12 +32,12 @@ final readonly class ImageSize implements ValidationAttributeInterface
      *
      * @param array<string, mixed> $options Options to validate width and height.
      * @param string|null $message The error message when the rule fails.
-     * @param \Closure|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure|null $when When the rule applies.
      */
     public function __construct(
         private array $options,
         private ?string $message = null,
-        private Closure|string|null $when = null,
+        private When|Closure|null $when = null,
     ) {
     }
 
