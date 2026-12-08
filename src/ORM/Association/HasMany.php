@@ -290,7 +290,7 @@ class HasMany extends Association
             /** @var array<\Cake\Datasource\EntityInterface> $currentEntities */
             $targetEntities = (new Collection($targetEntities))
                 ->reject(
-                    function (EntityInterface $entity) use ($currentEntities, $pkFields) {
+                    function (EntityInterface $entity) use ($currentEntities, $pkFields): bool {
                         if ($entity->isNew()) {
                             return false;
                         }
@@ -401,7 +401,7 @@ class HasMany extends Association
                 $property,
                 (new Collection($sourceEntity->get($property)))
                 ->reject(
-                    function ($assoc) use ($targetEntities) {
+                    function ($assoc) use ($targetEntities): bool {
                         return in_array($assoc, $targetEntities, true);
                     },
                 )
@@ -502,7 +502,7 @@ class HasMany extends Association
             },
         )
         ->filter(
-            function ($v) {
+            function ($v): bool {
                 return !in_array(null, $v, true);
             },
         )
