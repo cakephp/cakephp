@@ -65,16 +65,6 @@ class ConsoleInputOption
     protected array $_choices;
 
     /**
-     * The prompt string
-     */
-    protected ?string $prompt = null;
-
-    /**
-     * Is the option required.
-     */
-    protected bool $required;
-
-    /**
      * The multiple separator.
      */
     protected ?string $_separator = null;
@@ -101,8 +91,8 @@ class ConsoleInputOption
         string|bool|null $default = null,
         array $choices = [],
         bool $multiple = false,
-        bool $required = false,
-        ?string $prompt = null,
+        protected bool $required = false,
+        protected ?string $prompt = null,
         ?string $separator = null,
     ) {
         $this->_name = $name;
@@ -111,8 +101,6 @@ class ConsoleInputOption
         $this->_boolean = $isBoolean;
         $this->_choices = $choices;
         $this->_multiple = $multiple;
-        $this->required = $required;
-        $this->prompt = $prompt;
         $this->_separator = $separator;
 
         if ($isBoolean) {
