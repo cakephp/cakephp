@@ -72,7 +72,6 @@ class FormDataPart implements Stringable
      * header from being added.
      *
      * @param string|null $disposition Use null to get/string to set.
-     * @return string
      */
     public function disposition(?string $disposition = null): string
     {
@@ -87,7 +86,6 @@ class FormDataPart implements Stringable
      * Get/set the contentId for a part.
      *
      * @param string|null $id The content id.
-     * @return string|null
      */
     public function contentId(?string $id = null): ?string
     {
@@ -105,7 +103,6 @@ class FormDataPart implements Stringable
      * generated output.
      *
      * @param string|null $filename Use null to get/string to set.
-     * @return string|null
      */
     public function filename(?string $filename = null): ?string
     {
@@ -120,7 +117,6 @@ class FormDataPart implements Stringable
      * Get/set the content type.
      *
      * @param string|null $type Use null to get/string to set.
-     * @return string|null
      */
     public function type(?string $type): ?string
     {
@@ -137,7 +133,6 @@ class FormDataPart implements Stringable
      * Useful when content bodies are in encodings like base64.
      *
      * @param string|null $type The type of encoding the value has.
-     * @return string|null
      */
     public function transferEncoding(?string $type): ?string
     {
@@ -150,8 +145,6 @@ class FormDataPart implements Stringable
 
     /**
      * Get the part name.
-     *
-     * @return string
      */
     public function name(): string
     {
@@ -160,8 +153,6 @@ class FormDataPart implements Stringable
 
     /**
      * Get the value.
-     *
-     * @return string
      */
     public function value(): string
     {
@@ -172,8 +163,6 @@ class FormDataPart implements Stringable
      * Convert the part into a string.
      *
      * Creates a string suitable for use in HTTP requests.
-     *
-     * @return string
      */
     public function __toString(): string
     {
@@ -212,7 +201,6 @@ class FormDataPart implements Stringable
      *
      * @param string $name The name of the header parameter
      * @param string $value The value of the header parameter
-     * @return string
      */
     protected function _headerParameterToString(string $name, string $value): string
     {

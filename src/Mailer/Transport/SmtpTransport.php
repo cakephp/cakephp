@@ -99,8 +99,6 @@ class SmtpTransport extends AbstractTransport
 
     /**
      * Returns only serializable properties
-     *
-     * @return array
      */
     public function __serialize(): array
     {
@@ -111,8 +109,6 @@ class SmtpTransport extends AbstractTransport
      * Unserialize handler.
      *
      * Ensure that the socket property isn't reinitialized in a broken state.
-     *
-     * @return void
      */
     public function __unserialize(array $data): void
     {
@@ -128,8 +124,6 @@ class SmtpTransport extends AbstractTransport
      *
      * This method tries to connect only in case there is no open
      * connection available already.
-     *
-     * @return void
      */
     public function connect(): void
     {
@@ -141,8 +135,6 @@ class SmtpTransport extends AbstractTransport
 
     /**
      * Check whether an open connection to the SMTP server is available.
-     *
-     * @return bool
      */
     public function connected(): bool
     {
@@ -154,8 +146,6 @@ class SmtpTransport extends AbstractTransport
      *
      * This method tries to disconnect only in case there is an open
      * connection available.
-     *
-     * @return void
      */
     public function disconnect(): void
     {
@@ -188,8 +178,6 @@ class SmtpTransport extends AbstractTransport
      *     // etc...
      * ]
      * ```
-     *
-     * @return array
      */
     public function getLastResponse(): array
     {
@@ -235,7 +223,6 @@ class SmtpTransport extends AbstractTransport
      * Parses and stores the response lines in `'code' => 'message'` format.
      *
      * @param array<string> $responseLines Response lines to parse.
-     * @return void
      */
     protected function _bufferResponseLines(array $responseLines): void
     {
@@ -253,8 +240,6 @@ class SmtpTransport extends AbstractTransport
 
     /**
      * Parses the last response line and extract the preferred authentication type.
-     *
-     * @return void
      */
     protected function _parseAuthType(): void
     {
@@ -301,7 +286,6 @@ class SmtpTransport extends AbstractTransport
     /**
      * Connect to SMTP Server
      *
-     * @return void
      * @throws \Cake\Network\Exception\SocketException
      */
     protected function _connect(): void
@@ -355,7 +339,6 @@ class SmtpTransport extends AbstractTransport
     /**
      * Send authentication
      *
-     * @return void
      * @throws \Cake\Network\Exception\SocketException
      */
     protected function _auth(): void
@@ -413,7 +396,6 @@ class SmtpTransport extends AbstractTransport
      *
      * @param string $username Username.
      * @param string $password Password.
-     * @return void
      */
     protected function _authLogin(string $username, #[SensitiveParameter] string $password): void
     {
@@ -443,7 +425,6 @@ class SmtpTransport extends AbstractTransport
      *
      * @param string $username Username.
      * @param string $token Token.
-     * @return void
      * @see https://learn.microsoft.com/en-us/exchange/client-developer/legacy-protocols/how-to-authenticate-an-imap-pop-smtp-application-by-using-oauth#smtp-protocol-exchange
      * @see https://developers.google.com/gmail/imap/xoauth2-protocol#smtp_protocol_exchange
      */
@@ -462,7 +443,6 @@ class SmtpTransport extends AbstractTransport
      * Prepares the `MAIL FROM` SMTP command.
      *
      * @param string $message The email address to send with the command.
-     * @return string
      */
     protected function _prepareFromCmd(string $message): string
     {
@@ -473,7 +453,6 @@ class SmtpTransport extends AbstractTransport
      * Prepares the `RCPT TO` SMTP command.
      *
      * @param string $message The email address to send with the command.
-     * @return string
      */
     protected function _prepareRcptCmd(string $message): string
     {
@@ -484,7 +463,6 @@ class SmtpTransport extends AbstractTransport
      * Prepares the `from` email address.
      *
      * @param \Cake\Mailer\Message $message Message instance
-     * @return array
      */
     protected function _prepareFromAddress(Message $message): array
     {
@@ -500,7 +478,6 @@ class SmtpTransport extends AbstractTransport
      * Prepares the recipient email addresses.
      *
      * @param \Cake\Mailer\Message $message Message instance
-     * @return array
      */
     protected function _prepareRecipientAddresses(Message $message): array
     {
@@ -515,7 +492,6 @@ class SmtpTransport extends AbstractTransport
      * Prepares the message body.
      *
      * @param \Cake\Mailer\Message $message Message instance
-     * @return string
      */
     protected function _prepareMessage(Message $message): string
     {
@@ -537,7 +513,6 @@ class SmtpTransport extends AbstractTransport
      *
      * @param \Cake\Mailer\Message $message Message instance
      * @throws \Cake\Network\Exception\SocketException
-     * @return void
      */
     protected function _sendRcpt(Message $message): void
     {
@@ -554,7 +529,6 @@ class SmtpTransport extends AbstractTransport
      * Send Data
      *
      * @param \Cake\Mailer\Message $message Message instance
-     * @return void
      * @throws \Cake\Network\Exception\SocketException
      */
     protected function _sendData(Message $message): void
@@ -586,7 +560,6 @@ class SmtpTransport extends AbstractTransport
     /**
      * Disconnect
      *
-     * @return void
      * @throws \Cake\Network\Exception\SocketException
      */
     protected function _disconnect(): void
@@ -602,8 +575,6 @@ class SmtpTransport extends AbstractTransport
      * The session is in an unknown state: the peer may be gone, or still reading
      * the message body, which a QUIT would be appended to. Closing makes the next
      * send open a fresh connection instead of issuing RSET on this one.
-     *
-     * @return void
      */
     protected function abortConnection(): void
     {
@@ -616,7 +587,6 @@ class SmtpTransport extends AbstractTransport
     /**
      * Helper method to generate socket
      *
-     * @return void
      * @throws \Cake\Network\Exception\SocketException
      */
     protected function _generateSocket(): void

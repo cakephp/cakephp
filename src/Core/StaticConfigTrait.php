@@ -71,7 +71,6 @@ trait StaticConfigTrait
      * @param mixed $config Configuration value. Generally an array of name => configuration data for adapter.
      * @throws \BadMethodCallException When trying to modify an existing config.
      * @throws \LogicException When trying to store an invalid structured config array.
-     * @return void
      */
     public static function setConfig(array|string $key, mixed $config = null): void
     {
@@ -313,7 +312,6 @@ REGEXP;
      * Updates the DSN class map for this class.
      *
      * @param array<string, class-string> $map Additions/edits to the class map to apply.
-     * @return void
      */
     public static function setDsnClassMap(array $map): void
     {

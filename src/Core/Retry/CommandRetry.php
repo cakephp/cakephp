@@ -79,8 +79,6 @@ class CommandRetry
 
     /**
      * Returns the last number of retry attempts.
-     *
-     * @return int
      */
     public function getRetries(): int
     {

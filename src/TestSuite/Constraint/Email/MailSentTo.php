@@ -27,8 +27,6 @@ class MailSentTo extends MailSentWith
 
     /**
      * Assertion message string
-     *
-     * @return string
      */
     public function toString(): string
     {

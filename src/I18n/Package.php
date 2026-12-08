@@ -61,7 +61,6 @@ class Package
      * Sets the messages for this package.
      *
      * @param array<array|string> $messages The messages for this package.
-     * @return void
      */
     public function setMessages(array $messages): void
     {
@@ -73,7 +72,6 @@ class Package
      *
      * @param string $key the key of the message
      * @param array|string $message the actual message
-     * @return void
      */
     public function addMessage(string $key, array|string $message): void
     {
@@ -84,7 +82,6 @@ class Package
      * Adds new messages for this package.
      *
      * @param array<array|string> $messages The messages to add in this package.
-     * @return void
      */
     public function addMessages(array $messages): void
     {
@@ -116,7 +113,6 @@ class Package
      * Sets the formatter name for this package.
      *
      * @param string $formatter The formatter name for this package.
-     * @return void
      */
     public function setFormatter(string $formatter): void
     {
@@ -125,8 +121,6 @@ class Package
 
     /**
      * Gets the formatter name for this package.
-     *
-     * @return string
      */
     public function getFormatter(): string
     {
@@ -137,7 +131,6 @@ class Package
      * Sets the fallback package name.
      *
      * @param string|null $fallback The fallback package name.
-     * @return void
      */
     public function setFallback(?string $fallback): void
     {
@@ -146,8 +139,6 @@ class Package
 
     /**
      * Gets the fallback package name.
-     *
-     * @return string|null
      */
     public function getFallback(): ?string
     {

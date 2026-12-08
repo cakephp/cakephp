@@ -28,8 +28,6 @@ trait TypedResultTrait
 
     /**
      * Gets the type of the value this object will generate.
-     *
-     * @return string
      */
     public function getReturnType(): string
     {

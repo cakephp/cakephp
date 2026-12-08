@@ -338,7 +338,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * This method is used to get the fallback connection name if an
      * instance is created through the TableLocator without a connection.
      *
-     * @return string
      * @see \Cake\ORM\Locator\TableLocator::get()
      */
     public static function defaultConnectionName(): string
@@ -362,7 +361,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * ```
      *
      * @param array<string, mixed> $config Configuration options passed to the constructor
-     * @return void
      */
     public function initialize(array $config): void
     {
@@ -388,8 +386,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * Returns the database table name.
      *
      * This can include the database schema name if set using `setTable()`.
-     *
-     * @return string
      */
     public function getTable(): string
     {
@@ -422,8 +418,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
 
     /**
      * Returns the table alias.
-     *
-     * @return string
      */
     public function getAlias(): string
     {
@@ -473,8 +467,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
 
     /**
      * Returns the table registry key used to create this table instance.
-     *
-     * @return string
      */
     public function getRegistryAlias(): string
     {
@@ -496,8 +488,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
 
     /**
      * Returns the connection instance.
-     *
-     * @return \Cake\Database\Connection
      */
     public function getConnection(): Connection
     {
@@ -512,8 +502,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
 
     /**
      * Returns the schema table object describing this table's properties.
-     *
-     * @return \Cake\Database\Schema\TableSchemaInterface
      */
     public function getSchema(): TableSchemaInterface
     {
@@ -568,7 +556,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * Checks if all table name + column name combinations used for
      * queries fit into the max length allowed by database driver.
      *
-     * @return void
      * @throws \Cake\Database\Exception\DatabaseException When an alias combination is too long
      */
     protected function checkAliasLengths(): void
@@ -774,8 +761,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
 
     /**
      * Returns whether the entity-class assertion is enabled for this table.
-     *
-     * @return bool
      */
     public function isEntityClassAssertionEnabled(): bool
     {
@@ -794,7 +779,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * an entity from a different table is passed.
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to validate.
-     * @return void
      * @throws \InvalidArgumentException When the entity does not match the
      *   configured entity class.
      */
@@ -990,7 +974,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * ```
      *
      * @param string $name The alias used for the association.
-     * @return bool
      */
     public function hasAssociation(string $name): bool
     {
@@ -1376,7 +1359,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      *
      * @param string $type The type of finder to call.
      * @param mixed ...$args Arguments matching the finder's parameters.
-     * @return \Cake\ORM\Query\UnhydratedSelectQuery
      * @throws \Cake\Core\Exception\CakeException When the finder does not return the passed query.
      * @since 5.4.0
      */
@@ -1701,7 +1683,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      *
      * @param callable $worker The worker that will run inside the transaction.
      * @param bool $atomic Whether to execute the worker inside a database transaction.
-     * @return mixed
      */
     protected function _executeTransaction(callable $worker, bool $atomic = true): mixed
     {
@@ -1877,7 +1858,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
     /**
      * Creates a new non-hydrating select query.
      *
-     * @return \Cake\ORM\Query\UnhydratedSelectQuery
      * @since 5.4.0
      */
     public function unhydratedSelectQuery(): UnhydratedSelectQuery
@@ -1887,8 +1867,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
 
     /**
      * Creates a new insert query
-     *
-     * @return \Cake\ORM\Query\InsertQuery
      */
     public function insertQuery(): InsertQuery
     {
@@ -1897,8 +1875,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
 
     /**
      * Creates a new update query
-     *
-     * @return \Cake\ORM\Query\UpdateQuery
      */
     public function updateQuery(): UpdateQuery
     {
@@ -1907,8 +1883,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
 
     /**
      * Creates a new delete query
-     *
-     * @return \Cake\ORM\Query\DeleteQuery
      */
     public function deleteQuery(): DeleteQuery
     {
@@ -2147,7 +2121,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      *
      * @param \Cake\Datasource\EntityInterface $entity the entity to be saved
      * @param \ArrayObject<string, mixed> $options the options to use for the save operation
-     * @return \Cake\Datasource\EntityInterface|false
      * @throws \Cake\Database\Exception\DatabaseException When an entity is missing some of the primary keys.
      * @throws \Cake\ORM\Exception\RolledbackTransactionException If the transaction
      *   is aborted in the afterSave event.
@@ -2270,7 +2243,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      *
      * @param \Cake\Datasource\EntityInterface $entity the subject entity from were $data was extracted
      * @param array $data The actual data that needs to be saved
-     * @return \Cake\Datasource\EntityInterface|false
      * @throws \Cake\Database\Exception\DatabaseException if not all the primary keys where supplied or could
      * be generated when the table has composite primary keys. Or when the table has no primary key.
      */
@@ -2375,7 +2347,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      *
      * @param \Cake\Datasource\EntityInterface $entity the subject entity from were $data was extracted
      * @param array $data The actual data that needs to be saved
-     * @return \Cake\Datasource\EntityInterface|false
      * @throws \InvalidArgumentException When primary key data is missing.
      */
     protected function _update(EntityInterface $entity, array $data): EntityInterface|false
@@ -2648,7 +2619,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
     /**
      * @param iterable<\Cake\Datasource\EntityInterface> $entities Entities to delete.
      * @param array<string, mixed> $options Options used.
-     * @return \Cake\Datasource\EntityInterface|null
      */
     protected function _deleteMany(iterable $entities, array $options = []): ?EntityInterface
     {
@@ -2767,7 +2737,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * Returns true if the finder exists for the table
      *
      * @param string $type name of finder to check
-     * @return bool
      */
     public function hasFinder(string $type): bool
     {
@@ -2976,7 +2945,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      *
      * @param string $method name of the method to be invoked
      * @param array $args List of arguments passed to the function
-     * @return mixed
      * @throws \BadMethodCallException
      */
     public function __call(string $method, array $args): mixed
@@ -2998,7 +2966,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * throws an exception.
      *
      * @param string $property the association name
-     * @return \Cake\ORM\Association
      * @throws \Cake\Database\Exception\DatabaseException if no association with such name exists
      */
     public function __get(string $property): Association
@@ -3022,7 +2989,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * exists for this table.
      *
      * @param string $property the association name
-     * @return bool
      */
     public function __isset(string $property): bool
     {
@@ -3387,7 +3353,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * {@inheritDoc}
      *
      * @param \Cake\ORM\RulesChecker $rules The rules object to be modified.
-     * @return \Cake\ORM\RulesChecker
      */
     public function buildRules(RulesChecker $rules): RulesChecker
     {

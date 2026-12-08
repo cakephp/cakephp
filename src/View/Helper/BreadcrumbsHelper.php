@@ -287,8 +287,6 @@ class BreadcrumbsHelper extends Helper
 
     /**
      * Returns the crumb list.
-     *
-     * @return array
      */
     public function getCrumbs(): array
     {

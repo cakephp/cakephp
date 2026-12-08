@@ -156,7 +156,6 @@ class Router
      * Get or set default route class.
      *
      * @param string|null $routeClass Class name.
-     * @return string|null
      */
     public static function defaultRouteClass(?string $routeClass = null): ?string
     {
@@ -195,7 +194,6 @@ class Router
      * Set current request instance.
      *
      * @param \Cake\Http\ServerRequest $request request object.
-     * @return void
      */
     public static function setRequest(ServerRequest $request): void
     {
@@ -211,8 +209,6 @@ class Router
 
     /**
      * Get the current request object.
-     *
-     * @return \Cake\Http\ServerRequest|null
      */
     public static function getRequest(): ?ServerRequest
     {
@@ -222,8 +218,6 @@ class Router
     /**
      * Reloads default Router settings. Resets all class variables and
      * removes all connected routes.
-     *
-     * @return void
      */
     public static function reload(): void
     {
@@ -257,7 +251,6 @@ class Router
      * Extensions and default route classes will not be modified
      *
      * @internal
-     * @return void
      */
     public static function resetRoutes(): void
     {
@@ -292,7 +285,6 @@ class Router
      * ```
      *
      * @param \Closure $function The function to add
-     * @return void
      */
     public static function addUrlFilter(Closure $function): void
     {
@@ -510,7 +502,6 @@ class Router
      *   string.
      * @param bool $full If true, the full base URL will be prepended to the result.
      *   Default is false.
-     * @return bool
      */
     public static function routeExists(array|string|null $url = null, bool $full = false): bool
     {
@@ -536,7 +527,6 @@ class Router
      *
      * @param string|null $base the prefix for URLs generated containing the domain.
      * For example: `http://example.com`
-     * @return string
      */
     public static function fullBaseUrl(?string $base = null): string
     {
@@ -728,7 +718,6 @@ class Router
      *
      * @param string $path The path to set the builder to.
      * @param array<string, mixed> $options The options for the builder
-     * @return \Cake\Routing\RouteBuilder
      */
     public static function createRouteBuilder(string $path, array $options = []): RouteBuilder
     {
@@ -756,8 +745,6 @@ class Router
 
     /**
      * Get the RouteCollection inside the Router
-     *
-     * @return \Cake\Routing\RouteCollection
      */
     public static function getRouteCollection(): RouteCollection
     {
@@ -768,7 +755,6 @@ class Router
      * Set the RouteCollection inside the Router
      *
      * @param \Cake\Routing\RouteCollection $routeCollection route collection
-     * @return void
      */
     public static function setRouteCollection(RouteCollection $routeCollection): void
     {
@@ -779,7 +765,6 @@ class Router
      * Inject route defaults from `_path` key
      *
      * @param array $url Route array with `_path` key
-     * @return array
      */
     protected static function unwrapShortString(array $url): array
     {

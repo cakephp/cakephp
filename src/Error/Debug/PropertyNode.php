@@ -46,8 +46,6 @@ class PropertyNode implements NodeInterface
 
     /**
      * Get the value
-     *
-     * @return \Cake\Error\Debug\NodeInterface
      */
     public function getValue(): NodeInterface
     {
@@ -56,8 +54,6 @@ class PropertyNode implements NodeInterface
 
     /**
      * Get the property visibility
-     *
-     * @return string|null
      */
     public function getVisibility(): ?string
     {
@@ -66,8 +62,6 @@ class PropertyNode implements NodeInterface
 
     /**
      * Get the property name
-     *
-     * @return string
      */
     public function getName(): string
     {

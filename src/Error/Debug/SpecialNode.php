@@ -35,8 +35,6 @@ class SpecialNode implements NodeInterface
 
     /**
      * Get the message/value
-     *
-     * @return string
      */
     public function getValue(): string
     {

@@ -165,7 +165,6 @@ class ViewBuilder implements JsonSerializable
      * Check if view var is set.
      *
      * @param string $name Var name
-     * @return bool
      */
     public function hasVar(string $name): bool
     {
@@ -208,8 +207,6 @@ class ViewBuilder implements JsonSerializable
 
     /**
      * Gets path for template files.
-     *
-     * @return string|null
      */
     public function getTemplatePath(): ?string
     {
@@ -231,8 +228,6 @@ class ViewBuilder implements JsonSerializable
 
     /**
      * Gets path for layout files.
-     *
-     * @return string|null
      */
     public function getLayoutPath(): ?string
     {
@@ -272,8 +267,6 @@ class ViewBuilder implements JsonSerializable
     /**
      * Returns if CakePHP's conventional mode of applying layout files is enabled.
      * Disabled means that layouts will not be automatically applied to rendered views.
-     *
-     * @return bool
      */
     public function isAutoLayoutEnabled(): bool
     {
@@ -296,8 +289,6 @@ class ViewBuilder implements JsonSerializable
 
     /**
      * Gets the plugin name to use.
-     *
-     * @return string|null
      */
     public function getPlugin(): ?string
     {
@@ -367,8 +358,6 @@ class ViewBuilder implements JsonSerializable
 
     /**
      * Gets the helpers to use.
-     *
-     * @return array
      */
     public function getHelpers(): array
     {
@@ -391,8 +380,6 @@ class ViewBuilder implements JsonSerializable
 
     /**
      * Gets the view theme to use.
-     *
-     * @return string|null
      */
     public function getTheme(): ?string
     {
@@ -416,8 +403,6 @@ class ViewBuilder implements JsonSerializable
     /**
      * Gets the name of the view file to render. The name specified is the
      * filename in `templates/<SubFolder>/` without the .php extension.
-     *
-     * @return string|null
      */
     public function getTemplate(): ?string
     {
@@ -441,8 +426,6 @@ class ViewBuilder implements JsonSerializable
 
     /**
      * Gets the name of the layout file to render the view inside.
-     *
-     * @return string|null
      */
     public function getLayout(): ?string
     {
@@ -453,7 +436,6 @@ class ViewBuilder implements JsonSerializable
      * Get view option.
      *
      * @param string $name The name of the option.
-     * @return mixed
      */
     public function getOption(string $name): mixed
     {
@@ -552,8 +534,6 @@ class ViewBuilder implements JsonSerializable
 
     /**
      * Gets the view name.
-     *
-     * @return string|null
      */
     public function getName(): ?string
     {
@@ -579,8 +559,6 @@ class ViewBuilder implements JsonSerializable
 
     /**
      * Gets the view classname.
-     *
-     * @return string|null
      */
     public function getClassName(): ?string
     {
@@ -596,7 +574,6 @@ class ViewBuilder implements JsonSerializable
      * @param \Cake\Http\ServerRequest|null $request The request to use.
      * @param \Cake\Http\Response|null $response The response to use.
      * @param \Cake\Event\EventManagerInterface|null $events The event manager to use.
-     * @return \Cake\View\View
      * @throws \Cake\View\Exception\MissingViewException
      */
     public function build(
@@ -671,7 +648,6 @@ class ViewBuilder implements JsonSerializable
      *
      * @param mixed $item Reference to the view var value.
      * @param string $key View var key.
-     * @return void
      * @throws \InvalidArgumentException
      */
     protected function _checkViewVars(mixed &$item, string $key): void
@@ -711,8 +687,6 @@ class ViewBuilder implements JsonSerializable
 
     /**
      * Magic method used for serializing the view builder object.
-     *
-     * @return array
      */
     public function __serialize(): array
     {
@@ -723,7 +697,6 @@ class ViewBuilder implements JsonSerializable
      * Magic method used to rebuild the view builder object.
      *
      * @param array<string, mixed> $data Data array.
-     * @return void
      */
     public function __unserialize(array $data): void
     {

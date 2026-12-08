@@ -42,8 +42,6 @@ class ScalarNode implements NodeInterface
 
     /**
      * Get the type of value
-     *
-     * @return string
      */
     public function getType(): string
     {

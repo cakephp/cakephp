@@ -189,8 +189,6 @@ class AggregateExpression extends FunctionExpression implements WindowInterface
 
     /**
      * Returns or creates WindowExpression for function.
-     *
-     * @return \Cake\Database\Expression\WindowExpression
      */
     protected function getWindow(): WindowExpression
     {

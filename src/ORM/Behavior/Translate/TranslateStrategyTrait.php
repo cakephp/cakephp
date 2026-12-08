@@ -54,8 +54,6 @@ trait TranslateStrategyTrait
 
     /**
      * Return translation table instance.
-     *
-     * @return \Cake\ORM\Table
      */
     public function getTranslationTable(): Table
     {
@@ -90,7 +88,6 @@ trait TranslateStrategyTrait
      * If no locale has been explicitly set via `setLocale()`, this method will return
      * the currently configured global locale excluding any options set after @.
      *
-     * @return string
      * @see \Cake\I18n\I18n::getLocale()
      * @see \Cake\ORM\Behavior\TranslateBehavior::setLocale()
      */
@@ -105,7 +102,6 @@ trait TranslateStrategyTrait
      * Should only be called if $this->_config['allowEmptyTranslations'] is false.
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to check for empty translations fields inside.
-     * @return void
      */
     protected function unsetEmptyFields(EntityInterface $entity): void
     {
@@ -194,7 +190,6 @@ trait TranslateStrategyTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event The beforeSave event that was fired
      * @param \Cake\Datasource\EntityInterface $entity The entity that is going to be saved
-     * @return void
      */
     public function afterSave(EventInterface $event, EntityInterface $entity): void
     {

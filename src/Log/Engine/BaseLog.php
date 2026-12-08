@@ -115,7 +115,6 @@ abstract class BaseLog extends AbstractLogger
      *
      * @param \Stringable|string $message Formatted message.
      * @param array $context Context for placeholder values.
-     * @return string
      */
     protected function interpolate(Stringable|string $message, array $context = []): string
     {

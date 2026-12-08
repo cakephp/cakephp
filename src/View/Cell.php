@@ -140,8 +140,6 @@ abstract class Cell implements EventDispatcherInterface, Stringable
      *
      * Implement this method to avoid having to overwrite
      * the constructor and calling parent::__construct().
-     *
-     * @return void
      */
     public function initialize(): void
     {
@@ -149,8 +147,6 @@ abstract class Cell implements EventDispatcherInterface, Stringable
 
     /**
      * Get the view builder being used.
-     *
-     * @return \Cake\View\ViewBuilder
      */
     public function viewBuilder(): ViewBuilder
     {

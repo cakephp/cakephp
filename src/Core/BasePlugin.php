@@ -111,8 +111,6 @@ class BasePlugin implements PluginInterface
 
     /**
      * Initialization hook called from constructor.
-     *
-     * @return void
      */
     public function initialize(): void
     {
@@ -227,7 +225,6 @@ class BasePlugin implements PluginInterface
      *
      * @param string $hook The hook name to check
      * @throws \InvalidArgumentException on invalid hooks
-     * @return void
      */
     protected function checkHook(string $hook): void
     {
@@ -287,7 +284,6 @@ class BasePlugin implements PluginInterface
      * Register container services for this plugin.
      *
      * @param \Cake\Core\ContainerInterface $container The container to add services to.
-     * @return void
      */
     public function services(ContainerInterface $container): void
     {
@@ -310,7 +306,6 @@ class BasePlugin implements PluginInterface
      * Register declarative and imperative application events.
      *
      * @param \Cake\Core\PluginApplicationInterface $app The host application
-     * @return void
      */
     protected function registerEvents(PluginApplicationInterface $app): void
     {
@@ -343,7 +338,6 @@ class BasePlugin implements PluginInterface
      * Register application events.
      *
      * @param \Cake\Event\EventManagerInterface $eventManager The global event manager to register listeners on
-     * @return \Cake\Event\EventManagerInterface
      */
     public function events(EventManagerInterface $eventManager): EventManagerInterface
     {

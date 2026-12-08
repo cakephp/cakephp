@@ -304,8 +304,6 @@ class Message implements JsonSerializable
 
     /**
      * Gets "from" address.
-     *
-     * @return array
      */
     public function getFrom(): array
     {
@@ -330,7 +328,6 @@ class Message implements JsonSerializable
     /**
      * Gets the "sender" address. See RFC link below for full explanation.
      *
-     * @return array
      * @link https://tools.ietf.org/html/rfc2822.html#section-3.6.2
      */
     public function getSender(): array
@@ -354,8 +351,6 @@ class Message implements JsonSerializable
 
     /**
      * Gets "Reply-To" address.
-     *
-     * @return array
      */
     public function getReplyTo(): array
     {
@@ -396,8 +391,6 @@ class Message implements JsonSerializable
 
     /**
      * Gets Read Receipt (Disposition-Notification-To header).
-     *
-     * @return array
      */
     public function getReadReceipt(): array
     {
@@ -420,8 +413,6 @@ class Message implements JsonSerializable
 
     /**
      * Gets return path.
-     *
-     * @return array
      */
     public function getReturnPath(): array
     {
@@ -443,8 +434,6 @@ class Message implements JsonSerializable
 
     /**
      * Gets "to" address
-     *
-     * @return array
      */
     public function getTo(): array
     {
@@ -479,8 +468,6 @@ class Message implements JsonSerializable
 
     /**
      * Gets "cc" address.
-     *
-     * @return array
      */
     public function getCc(): array
     {
@@ -515,8 +502,6 @@ class Message implements JsonSerializable
 
     /**
      * Gets "bcc" address.
-     *
-     * @return array
      */
     public function getBcc(): array
     {
@@ -634,8 +619,6 @@ class Message implements JsonSerializable
 
     /**
      * EmailPattern setter/getter
-     *
-     * @return string|null
      */
     public function getEmailPattern(): ?string
     {
@@ -678,7 +661,6 @@ class Message implements JsonSerializable
      *
      * @param string $email Email address to validate
      * @param string $context Which property was set
-     * @return void
      * @throws \InvalidArgumentException If email address does not validate
      */
     protected function validateEmail(string $email, string $context): void
@@ -774,8 +756,6 @@ class Message implements JsonSerializable
 
     /**
      * Gets subject.
-     *
-     * @return string
      */
     public function getSubject(): string
     {
@@ -825,7 +805,6 @@ class Message implements JsonSerializable
      * be used to inject headers.
      *
      * @param array<string, mixed> $headers The map of headers.
-     * @return void
      */
     private function validateHeaderKeys(array $headers): void
     {
@@ -936,7 +915,6 @@ class Message implements JsonSerializable
      * @param array<string> $include List of headers.
      * @param string $eol End of line string for concatenating headers.
      * @param \Closure|null $callback Callback to run each header value through before stringifying.
-     * @return string
      * @see Message::getHeaders()
      */
     public function getHeadersString(array $include = [], string $eol = "\r\n", ?Closure $callback = null): string
@@ -1008,8 +986,6 @@ class Message implements JsonSerializable
 
     /**
      * Gets email format.
-     *
-     * @return string
      */
     public function getEmailFormat(): string
     {
@@ -1058,8 +1034,6 @@ class Message implements JsonSerializable
 
     /**
      * Gets message ID.
-     *
-     * @return string|bool
      */
     public function getMessageId(): string|bool
     {
@@ -1083,8 +1057,6 @@ class Message implements JsonSerializable
 
     /**
      * Gets domain.
-     *
-     * @return string
      */
     public function getDomain(): string
     {
@@ -1245,8 +1217,6 @@ class Message implements JsonSerializable
 
     /**
      * Get generated message body as array.
-     *
-     * @return array
      */
     public function getBody(): array
     {
@@ -1261,7 +1231,6 @@ class Message implements JsonSerializable
      * Get generated body as string.
      *
      * @param string $eol End of line string for imploding.
-     * @return string
      * @see Message::getBody()
      */
     public function getBodyString(string $eol = "\r\n"): string
@@ -1273,8 +1242,6 @@ class Message implements JsonSerializable
 
     /**
      * Create unique boundary identifier
-     *
-     * @return void
      */
     protected function createBoundary(): void
     {
@@ -1464,8 +1431,6 @@ class Message implements JsonSerializable
 
     /**
      * Gets priority.
-     *
-     * @return int|null
      */
     public function getPriority(): ?int
     {
@@ -1560,8 +1525,6 @@ class Message implements JsonSerializable
 
     /**
      * Get text body of message.
-     *
-     * @return string
      */
     public function getBodyText(): string
     {
@@ -1570,8 +1533,6 @@ class Message implements JsonSerializable
 
     /**
      * Get HTML body of message.
-     *
-     * @return string
      */
     public function getBodyHtml(): string
     {
@@ -1584,7 +1545,6 @@ class Message implements JsonSerializable
      *
      * @param string $text The text to be converted
      * @param string $charset the target encoding
-     * @return string
      */
     protected function encodeString(string $text, string $charset): string
     {
@@ -1840,8 +1800,6 @@ class Message implements JsonSerializable
     /**
      * Return the Content-Transfer Encoding value based
      * on the set transferEncoding or set charset.
-     *
-     * @return string
      */
     public function getContentTransferEncoding(): string
     {
@@ -1862,8 +1820,6 @@ class Message implements JsonSerializable
      *
      * Checks fallback/compatibility types which include workarounds
      * for legacy japanese character sets.
-     *
-     * @return string
      */
     public function getContentTypeCharset(): string
     {
@@ -1918,8 +1874,6 @@ class Message implements JsonSerializable
 
     /**
      * Magic method used for serializing the Message object.
-     *
-     * @return array
      */
     public function __serialize(): array
     {
@@ -1938,7 +1892,6 @@ class Message implements JsonSerializable
      * Magic method used to rebuild the Message object.
      *
      * @param array $data Data array.
-     * @return void
      */
     public function __unserialize(array $data): void
     {

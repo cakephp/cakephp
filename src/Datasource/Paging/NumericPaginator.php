@@ -278,7 +278,6 @@ class NumericPaginator implements PaginatorInterface
      * @param \Cake\Datasource\RepositoryInterface $object Repository instance.
      * @param \Cake\Datasource\QueryInterface|null $query Query Instance.
      * @param array<string, mixed> $data Pagination data.
-     * @return \Cake\Datasource\QueryInterface
      */
     protected function getQuery(RepositoryInterface $object, ?QueryInterface $query, array $data): QueryInterface
     {
@@ -323,7 +322,6 @@ class NumericPaginator implements PaginatorInterface
      *
      * @param \Cake\Datasource\QueryInterface $query Query instance.
      * @param array $data Pagination data.
-     * @return int|null
      */
     protected function getCount(QueryInterface $query, array $data): ?int
     {
@@ -336,7 +334,6 @@ class NumericPaginator implements PaginatorInterface
      * @param \Cake\Datasource\RepositoryInterface $object The repository object.
      * @param array<string, mixed> $params Request params
      * @param array<string, mixed> $settings The settings/configuration used for pagination.
-     * @return array
      */
     protected function extractData(RepositoryInterface $object, array $params, array $settings): array
     {
@@ -404,7 +401,6 @@ class NumericPaginator implements PaginatorInterface
      * Add "currentPage" and "pageCount" params.
      *
      * @param array $data Paginator data.
-     * @return void
      */
     protected function addPageCountParams(array $data): void
     {
@@ -426,7 +422,6 @@ class NumericPaginator implements PaginatorInterface
      * Add "start" and "end" params.
      *
      * @param array $data Paginator data.
-     * @return void
      */
     protected function addStartEndParams(array $data): void
     {
@@ -445,7 +440,6 @@ class NumericPaginator implements PaginatorInterface
      * Add "prevPage" and "nextPage" params.
      *
      * @param array $data Paging data.
-     * @return void
      */
     protected function addPrevNextParams(array $data): void
     {
@@ -462,7 +456,6 @@ class NumericPaginator implements PaginatorInterface
      * Add sorting / ordering params.
      *
      * @param array $data Paging data.
-     * @return void
      */
     protected function addSortingParams(array $data): void
     {

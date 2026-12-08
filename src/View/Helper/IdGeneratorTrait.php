@@ -38,8 +38,6 @@ trait IdGeneratorTrait
 
     /**
      * Clear the stored ID suffixes.
-     *
-     * @return void
      */
     protected function _clearIds(): void
     {

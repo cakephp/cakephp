@@ -305,7 +305,6 @@ class Form implements EventListenerInterface, EventDispatcherInterface, Validato
      * Used by `execute()` to execute the form's action.
      *
      * @param array $data Form data.
-     * @return bool
      * @deprecated 5.3.0 Override process() instead.
      */
     protected function _execute(array $data): bool
@@ -319,7 +318,6 @@ class Form implements EventListenerInterface, EventDispatcherInterface, Validato
      * Used by `execute()` to execute the form's action.
      *
      * @param array $data Form data.
-     * @return bool
      */
     protected function process(array $data): bool
     {
@@ -331,7 +329,6 @@ class Form implements EventListenerInterface, EventDispatcherInterface, Validato
      *
      * @param string|null $field The field name or null to get data array with
      *   all fields.
-     * @return mixed
      */
     public function getData(?string $field = null): mixed
     {

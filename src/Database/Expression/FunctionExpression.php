@@ -91,8 +91,6 @@ class FunctionExpression extends QueryExpression implements TypedResultInterface
 
     /**
      * Gets the name of the SQL function to be invoke in this expression.
-     *
-     * @return string
      */
     public function getName(): string
     {
@@ -171,8 +169,6 @@ class FunctionExpression extends QueryExpression implements TypedResultInterface
     /**
      * The name of the function is in itself an expression to generate, thus
      * always adding 1 to the amount of expressions stored in this object.
-     *
-     * @return int
      */
     public function count(): int
     {

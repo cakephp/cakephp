@@ -37,7 +37,6 @@ class DashedRoute extends Route
      * Camelizes the previously dashed plugin route taking into account plugin vendors
      *
      * @param string $plugin Plugin name
-     * @return string
      */
     protected function _camelizePlugin(string $plugin): string
     {
@@ -113,7 +112,6 @@ class DashedRoute extends Route
      * Helper method for dasherizing keys in a URL array.
      *
      * @param array $url An array of URL keys.
-     * @return array
      */
     protected function _dasherize(array $url): array
     {

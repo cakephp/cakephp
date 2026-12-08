@@ -121,7 +121,6 @@ class ConsoleIo
 
     /**
      * @param bool $value Value
-     * @return void
      */
     public function setInteractive(bool $value): void
     {
@@ -289,7 +288,6 @@ class ConsoleIo
      *
      * @param string $message Error message.
      * @param int $code Error code.
-     * @return never
      * @throws \Cake\Console\Exception\StopException
      */
     public function abort(string $message, int $code = CommandInterface::CODE_ERROR): never
@@ -331,7 +329,6 @@ class ConsoleIo
      * @param int $newlines Number of newlines to append.
      * @param int|null $size The number of bytes to overwrite. Defaults to the
      *    length of the last message output.
-     * @return void
      */
     public function overwrite(array|string $message, int $newlines = 1, ?int $size = null): void
     {
@@ -377,7 +374,6 @@ class ConsoleIo
      * Returns a single or multiple linefeeds sequences.
      *
      * @param int $multiplier Number of times the linefeed sequence should be repeated
-     * @return string
      */
     public function nl(int $multiplier = 1): string
     {
@@ -389,7 +385,6 @@ class ConsoleIo
      *
      * @param int $newlines Number of newlines to pre- and append
      * @param int $width Width of the line, defaults to 79
-     * @return void
      */
     public function hr(int $newlines = 0, int $width = 79): void
     {
@@ -414,7 +409,6 @@ class ConsoleIo
      * Change the output mode of the stdout stream
      *
      * @param int $mode The output mode.
-     * @return void
      * @see \Cake\Console\ConsoleOutput::setOutputAs()
      */
     public function setOutputAs(int $mode): void
@@ -425,7 +419,6 @@ class ConsoleIo
     /**
      * Gets defined styles.
      *
-     * @return array
      * @see \Cake\Console\ConsoleOutput::styles()
      */
     public function styles(): array
@@ -437,7 +430,6 @@ class ConsoleIo
      * Get defined style.
      *
      * @param string $style The style to get.
-     * @return array
      * @see \Cake\Console\ConsoleOutput::getStyle()
      */
     public function getStyle(string $style): array
@@ -450,7 +442,6 @@ class ConsoleIo
      *
      * @param string $style The style to set.
      * @param array $definition The array definition of the style to change or create.
-     * @return void
      * @see \Cake\Console\ConsoleOutput::setStyle()
      */
     public function setStyle(string $style, array $definition): void
@@ -541,7 +532,6 @@ class ConsoleIo
      *   one of the verbosity constants (self::VERBOSE, self::QUIET, self::NORMAL)
      *   to control logging levels. VERBOSE enables debug logs, NORMAL does not include debug logs,
      *   QUIET disables notice, info and debug logs.
-     * @return void
      */
     public function setLoggers(int|bool $enable): void
     {

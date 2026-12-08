@@ -156,8 +156,6 @@ class CommonTableExpression implements ExpressionInterface
 
     /**
      * Gets whether this CTE is recursive.
-     *
-     * @return bool
      */
     public function isRecursive(): bool
     {

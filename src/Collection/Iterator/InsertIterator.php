@@ -83,8 +83,6 @@ class InsertIterator extends Collection
 
     /**
      * Advances the cursor to the next record
-     *
-     * @return void
      */
     public function next(): void
     {
@@ -98,8 +96,6 @@ class InsertIterator extends Collection
     /**
      * Returns the current element in the target collection after inserting
      * the value from the source collection into the specified path.
-     *
-     * @return mixed
      */
     public function current(): mixed
     {
@@ -124,8 +120,6 @@ class InsertIterator extends Collection
 
     /**
      * Resets the collection pointer.
-     *
-     * @return void
      */
     public function rewind(): void
     {

@@ -78,8 +78,6 @@ class ValidationRule
     /**
      * Returns whether this rule should break validation process for associated field
      * after it fails
-     *
-     * @return bool
      */
     public function isLast(): bool
     {
@@ -100,7 +98,6 @@ class ValidationRule
      *   new record
      * - data: The full data that was passed to the validation process
      * - field: The name of the field that is being processed
-     * @return array|string|bool
      * @throws \InvalidArgumentException when the supplied rule is not a valid
      * callable for the configured scope
      */
@@ -192,7 +189,6 @@ class ValidationRule
      * Sets the rule properties from the rule entry in validate
      *
      * @param array<string, mixed> $validator [optional]
-     * @return void
      */
     protected function _addValidatorProps(array $validator = []): void
     {
@@ -214,7 +210,6 @@ class ValidationRule
      * Returns the value of a property by name
      *
      * @param string $property The name of the property to retrieve.
-     * @return mixed
      */
     public function get(string $property): mixed
     {

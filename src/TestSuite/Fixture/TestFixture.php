@@ -120,7 +120,6 @@ class TestFixture implements FixtureInterface
     /**
      * Initialize the fixture.
      *
-     * @return void
      * @throws \Cake\ORM\Exception\MissingTableClassException When importing from a table that does not exist.
      */
     public function init(): void
@@ -143,8 +142,6 @@ class TestFixture implements FixtureInterface
      *
      * For plugin fixtures (namespace pattern `{Plugin}\Test\Fixture\`),
      * the plugin name is automatically prepended to the alias.
-     *
-     * @return string
      */
     protected function _aliasFromClass(): string
     {
@@ -167,7 +164,6 @@ class TestFixture implements FixtureInterface
     /**
      * Build fixture schema directly from the datasource
      *
-     * @return void
      * @throws \Cake\Core\Exception\CakeException when trying to reflect a table that does not exist
      */
     protected function _schemaFromReflection(): void
@@ -223,8 +219,6 @@ class TestFixture implements FixtureInterface
 
     /**
      * Converts the internal records into data used to generate a query.
-     *
-     * @return array
      */
     protected function _getRecords(): array
     {

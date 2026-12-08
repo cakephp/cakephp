@@ -57,8 +57,6 @@ class MissingOptionException extends ConsoleException
 
     /**
      * Get the message with suggestions
-     *
-     * @return string
      */
     public function getFullMessage(): string
     {

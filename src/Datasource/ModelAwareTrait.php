@@ -61,7 +61,6 @@ trait ModelAwareTrait
      * If the property is already set it will not be overwritten
      *
      * @param string $name Class name.
-     * @return void
      */
     protected function _setModelClass(string $name): void
     {
@@ -126,7 +125,6 @@ trait ModelAwareTrait
      *
      * @param string $type The name of the repository type the factory function is for.
      * @param \Cake\Datasource\Locator\LocatorInterface|callable $factory The factory function used to create instances.
-     * @return void
      */
     public function modelFactory(string $type, LocatorInterface|callable $factory): void
     {
@@ -135,8 +133,6 @@ trait ModelAwareTrait
 
     /**
      * Get the model type to be used by this class
-     *
-     * @return string
      */
     public function getModelType(): string
     {

@@ -134,7 +134,6 @@ class SelectWithPivotLoader extends SelectLoader
     /**
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $fetchQuery The association fetching query
      * @param array<string> $key The foreign key fields to check
-     * @return void
      */
     protected function _assertFieldsPresent(SelectQuery $fetchQuery, array $key): void
     {
