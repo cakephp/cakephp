@@ -78,7 +78,7 @@ arguments also accept static closures and first-class callables.
 #[Validate\Rule(
     'available',
     rule: self::isAvailable(...),
-    on: When::Create,
+    when: When::Create,
     message: 'This username is already in use.',
 )]
 public string $username;
