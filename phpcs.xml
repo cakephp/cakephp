@@ -4,7 +4,10 @@
     <file>src/</file>
     <file>tests/</file>
 
-    <rule ref="CakePHP"/>
+    <rule ref="CakePHP">
+        <!-- Allow native static return type on chaining methods -->
+        <exclude name="CakePHP.Classes.ReturnTypeHint.InvalidSelf"/>
+    </rule>
     <arg value="ps"/>
     <arg name="colors"/>
     <arg name="parallel" value="8"/>
