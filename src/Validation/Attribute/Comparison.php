@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Validation\Attribute;
 
 use Attribute;
+use Cake\Validation\Enum\When;
 use Cake\Validation\Validator;
 use Closure;
 
@@ -32,13 +33,13 @@ final readonly class Comparison implements ValidationAttributeInterface
      * @param string $operator Can be one of following operator strings:
      * @param mixed $check2 The right value to compare.
      * @param string|null $message The error message when the rule fails.
-     * @param \Closure|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure|null $when When the rule applies.
      */
     public function __construct(
         private string $operator,
         private mixed $check2,
         private ?string $message = null,
-        private Closure|string|null $when = null,
+        private When|Closure|null $when = null,
     ) {
     }
 

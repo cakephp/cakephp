@@ -40,11 +40,12 @@ the rules in a form or table's validation method:
 ```php
 use Cake\ORM\Entity;
 use Cake\Validation\Attribute as Validate;
+use Cake\Validation\Enum\When;
 use Cake\Validation\Validator;
 
 class Contact extends Entity
 {
-    #[Validate\RequirePresence]
+    #[Validate\RequirePresence(when: When::Create)]
     #[Validate\NotEmptyString]
     #[Validate\Email]
     #[Validate\MaxLength(254)]
@@ -70,14 +71,14 @@ return $validator->addFrom($this->getEntityClass(), fields: ['email']);
 
 Use the named attributes for built-in rules and `Rule` for custom rules.
 `Rule` accepts named arguments for `rule`, `on`, `message`, `provider`, `pass`,
-and `last`. The `rule` and `on` arguments also accept static closures and
-first-class callables.
+and `last`. Use a `When` case for a create or update condition. The `rule` and `on`
+arguments also accept static closures and first-class callables.
 
 ```php
 #[Validate\Rule(
     'available',
     rule: self::isAvailable(...),
-    on: Validator::WHEN_CREATE,
+    on: When::Create,
     message: 'This username is already in use.',
 )]
 public string $username;
@@ -87,6 +88,10 @@ Use `#[Validate\Nested(Address::class)]` for a nested input array or
 `#[Validate\NestedMany(Address::class)]` for a list of input arrays. Both also accept
 a configured `Validator` object. To add your own attribute, implement
 `Cake\Validation\Attribute\ValidationAttributeInterface`.
+
+Use `When` with fluent validator methods too, for example
+`$validator->requirePresence('email', when: When::Create)`. The `requirePresence()`
+named argument and per-field option both use `when`. The old `mode` spelling is deprecated.
 
 ## Documentation
 

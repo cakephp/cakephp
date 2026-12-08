@@ -18,6 +18,7 @@ namespace Cake\Test\TestCase\Validation;
 
 use Cake\Http\UploadedFile;
 use Cake\TestSuite\TestCase;
+use Cake\Validation\Enum\When;
 use Cake\Validation\Validation;
 use Cake\Validation\ValidationRule;
 use Cake\Validation\ValidationSet;
@@ -324,7 +325,7 @@ class ValidatorTest extends TestCase
         $validator->requirePresence('title', 'create');
         $this->assertSame('create', $validator->field('title')->isPresenceRequired());
 
-        $validator->requirePresence('title', 'update');
+        $validator->requirePresence('title', when: When::Update);
         $this->assertSame('update', $validator->field('title')->isPresenceRequired());
     }
 
@@ -340,10 +341,10 @@ class ValidatorTest extends TestCase
 
         $validator->requirePresence([
             'title' => [
-                'mode' => false,
+                'when' => false,
             ],
             'content' => [
-                'mode' => 'update',
+                'when' => When::Update,
             ],
             'subject',
         ], true);
@@ -362,12 +363,73 @@ class ValidatorTest extends TestCase
         $validator->requirePresence([
             0,
             1 => [
-                'mode' => false,
+                'when' => false,
             ],
             'another_field',
         ]);
         $this->assertTrue($validator->field('0')->isPresenceRequired());
         $this->assertFalse($validator->field('1')->isPresenceRequired());
+    }
+
+    /**
+     * The deprecated named argument supplies the condition when no new argument is given.
+     */
+    public function testRequirePresenceAcceptsDeprecatedModeArgument(): void
+    {
+        $validator = new Validator();
+        $this->expectDeprecationMessageMatches('/mode.* argument .*deprecated/', function () use ($validator): void {
+            $validator->requirePresence('title', mode: Validator::WHEN_UPDATE);
+        });
+        $this->assertSame(Validator::WHEN_UPDATE, $validator->field('title')->isPresenceRequired());
+
+        $this->expectDeprecationMessageMatches('/mode.* argument .*deprecated/', function () use ($validator): void {
+            $validator->requirePresence('title', when: true, mode: false);
+        });
+        $this->assertTrue($validator->field('title')->isPresenceRequired());
+    }
+
+    /**
+     * Per-field mode values still work, with an explicit when value taking precedence.
+     */
+    public function testRequirePresenceAcceptsDeprecatedPerFieldMode(): void
+    {
+        $validator = new Validator();
+        $this->expectDeprecationMessageMatches('/mode.* per-field option .*deprecated/', function () use ($validator): void {
+            $validator->requirePresence(['title' => ['mode' => false]]);
+        });
+        $this->assertFalse($validator->field('title')->isPresenceRequired());
+
+        $this->expectDeprecationMessageMatches('/mode.* per-field option .*deprecated/', function () use ($validator): void {
+            $validator->requirePresence(['title' => ['mode' => false, 'when' => Validator::WHEN_CREATE]]);
+        });
+        $this->assertSame(Validator::WHEN_CREATE, $validator->field('title')->isPresenceRequired());
+    }
+
+    /**
+     * Fluent, array-based, and nested rules all honor the timing enum.
+     */
+    public function testFluentValidationWithWhenEnum(): void
+    {
+        $address = new Validator()->requirePresence('city', message: 'Enter a city');
+        $validator = new Validator()
+            ->email('email', message: 'Enter a valid email address', when: When::Update)
+            ->add('code', 'email', ['on' => When::Create, 'message' => 'Enter a valid code'])
+            ->requirePresence('name', when: When::Create, message: 'Enter a name')
+            ->allowEmptyArray('tags', message: 'Enter a tag', when: When::Update)
+            ->notEmptyArray('categories', message: 'Enter a category', when: When::Update)
+            ->addNested('address', $address, when: When::Create);
+
+        $data = ['email' => 'invalid', 'code' => 'invalid', 'tags' => [], 'categories' => [], 'address' => []];
+        $this->assertSame([
+            'code' => ['email' => 'Enter a valid code'],
+            'name' => ['_required' => 'Enter a name'],
+            'tags' => ['_empty' => 'Enter a tag'],
+            'address' => ['city' => ['_required' => 'Enter a city']],
+        ], $validator->validate($data));
+        $this->assertSame([
+            'email' => ['email' => 'Enter a valid email address'],
+            'categories' => ['_empty' => 'Enter a category'],
+        ], $validator->validate($data, false));
     }
 
     /**

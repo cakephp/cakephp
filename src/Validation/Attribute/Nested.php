@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Validation\Attribute;
 
 use Attribute;
+use Cake\Validation\Enum\When;
 use Cake\Validation\NestedAttributeValidator;
 use Cake\Validation\Validator;
 use Closure;
@@ -32,12 +33,12 @@ final readonly class Nested implements ValidationAttributeInterface
      *
      * @param \Cake\Validation\Validator|class-string $source The class with attributes or a configured validator.
      * @param string|null $message An additional error message when nested validation fails.
-     * @param \Closure|string|null $when When nested validation applies.
+     * @param \Cake\Validation\Enum\When|\Closure|null $when When nested validation applies.
      */
     public function __construct(
         private string|Validator $source,
         private ?string $message = null,
-        private Closure|string|null $when = null,
+        private When|Closure|null $when = null,
     ) {
     }
 
