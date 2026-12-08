@@ -1384,9 +1384,9 @@ class MarshallerTest extends TestCase
     }
 
     /**
-     * Test merge() with belongsTo and accessibleFields options
+     * Test merge() with belongsTo and patchableFields options
      */
-    public function testMergeAccessibleFieldsBelongsTo(): void
+    public function testMergePatchableFieldsBelongsTo(): void
     {
         $entity = new Entity([
             'id' => 1,
@@ -1402,7 +1402,7 @@ class MarshallerTest extends TestCase
         $result = $marshall->merge(
             $entity,
             $data,
-            ['associated' => ['Users' => ['accessibleFields' => ['username' => true, 'password' => false]]]],
+            ['associated' => ['Users' => ['patchableFields' => ['username' => true, 'password' => false]]]],
         );
 
         $this->assertSame($entity, $result);
@@ -1413,9 +1413,9 @@ class MarshallerTest extends TestCase
     }
 
     /**
-     * Test merge() with hasMany and accessibleFields options
+     * Test merge() with hasMany and patchableFields options
      */
-    public function testMergeAccessibleFieldsHasMany(): void
+    public function testMergePatchableFieldsHasMany(): void
     {
         $entity = new Entity([
             'id' => 1,
@@ -1435,7 +1435,7 @@ class MarshallerTest extends TestCase
         $result = $marshall->merge(
             $entity,
             $data,
-            ['associated' => ['Comments' => ['accessibleFields' => ['comment' => true, 'published' => false]]]],
+            ['associated' => ['Comments' => ['patchableFields' => ['comment' => true, 'published' => false]]]],
         );
 
         $this->assertSame($entity, $result);
@@ -1446,9 +1446,9 @@ class MarshallerTest extends TestCase
     }
 
     /**
-     * Test merge() with belongsToMany and accessibleFields options
+     * Test merge() with belongsToMany and patchableFields options
      */
-    public function testMergeAccessibleFieldsBelongsToMany(): void
+    public function testMergePatchableFieldsBelongsToMany(): void
     {
         $entity = new Entity([
             'id' => 1,
@@ -1469,7 +1469,7 @@ class MarshallerTest extends TestCase
         $result = $marshall->merge(
             $entity,
             $data,
-            ['associated' => ['Tags' => ['accessibleFields' => ['name' => true, 'description' => false]]]],
+            ['associated' => ['Tags' => ['patchableFields' => ['name' => true, 'description' => false]]]],
         );
 
         $this->assertSame($entity, $result);
@@ -1477,6 +1477,36 @@ class MarshallerTest extends TestCase
         $this->assertSame(1, $result->tags[0]->id);
         $this->assertSame('updated', $result->tags[0]->name);
         $this->assertSame('original', $result->tags[0]->description, 'should not be updated');
+    }
+
+    /**
+     * Test merge() with belongsToMany and the deprecated accessibleFields option
+     */
+    public function testMergeAccessibleFieldsBelongsToManyDeprecated(): void
+    {
+        $entity = new Entity([
+            'id' => 1,
+            'title' => 'Haz tags',
+            'tags' => [
+                new Entity(['id' => 1, 'name' => 'Cake', 'description' => 'original']),
+            ],
+        ]);
+        $data = [
+            'tags' => [
+                ['id' => 1, 'name' => 'updated', 'description' => 'not allowed'],
+            ],
+        ];
+        $marshall = new Marshaller($this->articles);
+
+        $this->deprecated(function () use ($marshall, $entity, $data): void {
+            $result = $marshall->merge(
+                $entity,
+                $data,
+                ['associated' => ['Tags' => ['accessibleFields' => ['name' => true, 'description' => false]]]],
+            );
+            $this->assertSame('updated', $result->tags[0]->name);
+            $this->assertSame('original', $result->tags[0]->description, 'should not be updated');
+        });
     }
 
     /**
