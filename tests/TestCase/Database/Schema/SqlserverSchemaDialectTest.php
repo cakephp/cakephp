@@ -1392,7 +1392,7 @@ SQL;
 
         $mock = Mockery::mock(PDO::class);
         $mock->shouldReceive('quote')
-            ->andReturnUsing(function ($value) {
+            ->andReturnUsing(function ($value): string {
                 return "'{$value}'";
             });
 
