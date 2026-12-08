@@ -75,23 +75,17 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
     /**
      * Whether the user select any fields before being executed, this is used
      * to determined if any fields should be automatically be selected.
-     *
-     * @var bool|null
      */
     protected ?bool $hasFields = null;
 
     /**
      * Tracks whether the original query should include
      * fields from the top level table.
-     *
-     * @var bool|null
      */
     protected ?bool $autoFields = null;
 
     /**
      * Whether to hydrate results into entity objects
-     *
-     * @var bool
      */
     protected bool $hydrate = true;
 
@@ -104,8 +98,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
 
     /**
      * Whether aliases are generated for fields.
-     *
-     * @var bool
      */
     protected bool $aliasingEnabled = true;
 
@@ -127,15 +119,11 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
 
     /**
      * Whether the query is standalone or the product of an eager load operation.
-     *
-     * @var bool
      */
     protected bool $eagerLoaded = false;
 
     /**
      * True if the beforeFind event has already been triggered for this query
-     *
-     * @var bool
      */
     protected bool $beforeFindFired = false;
 
@@ -143,8 +131,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
      * The COUNT(*) for the query.
      *
      * When set, count query execution will be bypassed.
-     *
-     * @var int|null
      */
     protected ?int $resultsCount = null;
 
@@ -160,7 +146,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
      *
      * When set, SelectQuery execution will be bypassed.
      *
-     * @var iterable|null
      * @see \Cake\ORM\Query\SelectQuery::setResult()
      */
     protected ?iterable $results = null;
@@ -168,8 +153,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
     /**
      * List of map-reduce routines that should be applied over the query
      * result
-     *
-     * @var array
      */
     protected array $mapReduce = [];
 
@@ -191,8 +174,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
     /**
      * Holds any custom options passed using applyOptions that could not be processed
      * by any method in this class.
-     *
-     * @var array
      */
     protected array $options = [];
 

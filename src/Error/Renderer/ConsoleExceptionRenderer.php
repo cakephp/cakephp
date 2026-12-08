@@ -37,9 +37,6 @@ class ConsoleExceptionRenderer implements ExceptionRendererInterface
      */
     private ConsoleOutput $output;
 
-    /**
-     * @var bool
-     */
     private bool $trace;
 
     /**

@@ -41,14 +41,8 @@ class WindowExpression implements ExpressionInterface, WindowInterface
      */
     protected ?OrderByExpression $order = null;
 
-    /**
-     * @var array|null
-     */
     protected ?array $frame = null;
 
-    /**
-     * @var string|null
-     */
     protected ?string $exclusion = null;
 
     /**

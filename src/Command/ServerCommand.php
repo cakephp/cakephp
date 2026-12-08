@@ -43,36 +43,26 @@ class ServerCommand extends Command
 
     /**
      * server host
-     *
-     * @var string
      */
     protected string $host = self::DEFAULT_HOST;
 
     /**
      * listen port
-     *
-     * @var int
      */
     protected int $port = self::DEFAULT_PORT;
 
     /**
      * document root
-     *
-     * @var string
      */
     protected string $documentRoot = WWW_ROOT;
 
     /**
      * ini path
-     *
-     * @var string
      */
     protected string $iniPath = '';
 
     /**
      * The server type.
-     *
-     * @var string
      */
     protected string $server = 'php';
 

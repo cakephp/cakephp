@@ -50,15 +50,11 @@ class HasMany extends Association
 
     /**
      * The type of join to be used when adding the association to a query
-     *
-     * @var string
      */
     protected string $joinType = SelectQuery::JOIN_TYPE_INNER;
 
     /**
      * The strategy name to be used to fetch associated records.
-     *
-     * @var string
      */
     protected string $strategy = self::STRATEGY_SUBQUERY;
 
@@ -88,8 +84,6 @@ class HasMany extends Association
 
     /**
      * Saving strategy to be used by this association
-     *
-     * @var string
      */
     protected string $saveStrategy = self::SAVE_APPEND;
 
@@ -293,7 +287,7 @@ class HasMany extends Association
             /** @var array<\Cake\Datasource\EntityInterface> $targetEntities */
             $targetEntities = new Collection($targetEntities)
                 ->reject(
-                    function (EntityInterface $entity) use ($currentEntities, $pkFields) {
+                    function (EntityInterface $entity) use ($currentEntities, $pkFields): bool {
                         if ($entity->isNew()) {
                             return false;
                         }
@@ -401,7 +395,7 @@ class HasMany extends Association
                 $property,
                 new Collection($sourceEntity->get($property))
                 ->reject(
-                    function ($assoc) use ($targetEntities) {
+                    function ($assoc) use ($targetEntities): bool {
                         return in_array($assoc, $targetEntities, true);
                     },
                 )
@@ -502,7 +496,7 @@ class HasMany extends Association
             },
         )
         ->filter(
-            function ($v) {
+            function ($v): bool {
                 return !in_array(null, $v, true);
             },
         )

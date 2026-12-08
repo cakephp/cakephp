@@ -65,16 +65,12 @@ class EntityContext implements ContextInterface
 
     /**
      * The name of the top level entity/table object.
-     *
-     * @var string
      */
     protected string $rootName;
 
     /**
      * Boolean to track whether the entity is a
      * collection.
-     *
-     * @var bool
      */
     protected bool $isCollection = false;
 
@@ -573,7 +569,7 @@ class EntityContext implements ContextInterface
      */
     protected function getValidator(array $parts): Validator
     {
-        $keyParts = array_filter(array_slice($parts, 0, -1), function (string $part) {
+        $keyParts = array_filter(array_slice($parts, 0, -1), function (string $part): bool {
             return !is_numeric($part);
         });
         $key = implode('.', $keyParts);
@@ -623,7 +619,7 @@ class EntityContext implements ContextInterface
             return $this->tables[$this->rootName];
         }
 
-        $normalized = array_slice(array_filter($parts, function (string $part) {
+        $normalized = array_slice(array_filter($parts, function (string $part): bool {
             return !is_numeric($part);
         }), 0, -1);
 

@@ -201,16 +201,12 @@ class Table implements
 
     /**
      * Name of the table as it can be found in the database
-     *
-     * @var string|null
      */
     protected ?string $table = null;
 
     /**
      * Human name giving to this particular instance. Multiple objects representing
      * the same database table can exist by using different aliases.
-     *
-     * @var string|null
      */
     protected ?string $alias = null;
 
@@ -268,15 +264,11 @@ class Table implements
      * match the table's configured entity class. Disable per table via
      * {@see Table::disableEntityClassAssertion()} when foreign entities are
      * passed intentionally.
-     *
-     * @var bool
      */
     protected bool $assertEntityClass = true;
 
     /**
      * Registry key used to create this table object
-     *
-     * @var string|null
      */
     protected ?string $registryAlias = null;
 
@@ -2107,7 +2099,6 @@ class Table implements
      *
      * @param \Cake\Datasource\EntityInterface $entity the entity to be saved
      * @param \ArrayObject<string, mixed> $options the options to use for the save operation
-     * @return \Cake\Datasource\EntityInterface|false
      * @throws \Cake\Database\Exception\DatabaseException When an entity is missing some of the primary keys.
      * @throws \Cake\ORM\Exception\RolledbackTransactionException If the transaction
      *   is aborted in the afterSave event.
@@ -2230,7 +2221,6 @@ class Table implements
      *
      * @param \Cake\Datasource\EntityInterface $entity the subject entity from were $data was extracted
      * @param array $data The actual data that needs to be saved
-     * @return \Cake\Datasource\EntityInterface|false
      * @throws \Cake\Database\Exception\DatabaseException if not all the primary keys where supplied or could
      * be generated when the table has composite primary keys. Or when the table has no primary key.
      */
@@ -2251,7 +2241,7 @@ class Table implements
         $primary = array_combine($primary, $id);
         $primary = array_intersect_key($data, $primary) + $primary;
 
-        $filteredKeys = array_filter($primary, function ($v) {
+        $filteredKeys = array_filter($primary, function ($v): bool {
             return $v !== null;
         });
         $data += $filteredKeys;
@@ -2329,7 +2319,6 @@ class Table implements
      *
      * @param \Cake\Datasource\EntityInterface $entity the subject entity from were $data was extracted
      * @param array $data The actual data that needs to be saved
-     * @return \Cake\Datasource\EntityInterface|false
      * @throws \InvalidArgumentException When primary key data is missing.
      */
     protected function update(EntityInterface $entity, array $data): EntityInterface|false

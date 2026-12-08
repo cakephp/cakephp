@@ -9,9 +9,6 @@ abstract class AbstractServiceProvider implements ServiceProviderInterface
 {
     use ContainerAwareTrait;
 
-    /**
-     * @var string|null
-     */
     protected ?string $identifier = null;
 
     /**

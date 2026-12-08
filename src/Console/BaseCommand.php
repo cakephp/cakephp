@@ -51,8 +51,6 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
 
     /**
      * The name of this command.
-     *
-     * @var string
      */
     protected string $name = 'cake unknown';
 
@@ -203,8 +201,6 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
      * command or perform logic that needs to happen before the command runs.
      *
      * @param \Cake\Event\EventInterface<static> $event An Event instance
-     * @param \Cake\Console\Arguments $args
-     * @param \Cake\Console\ConsoleIo $io
      * @link https://book.cakephp.org/5/en/console-commands/commands.html#lifecycle-callbacks
      */
     public function beforeExecute(EventInterface $event, Arguments $args, ConsoleIoInterface $io): void
@@ -216,9 +212,6 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
      * perform logic that needs to happen after the command runs.
      *
      * @param \Cake\Event\EventInterface<static> $event An Event instance
-     * @param \Cake\Console\Arguments $args
-     * @param \Cake\Console\ConsoleIo $io
-     * @param int|null $result
      * @link https://book.cakephp.org/5/en/console-commands/commands.html#lifecycle-callbacks
      */
     public function afterExecute(EventInterface $event, Arguments $args, ConsoleIoInterface $io, ?int $result): void

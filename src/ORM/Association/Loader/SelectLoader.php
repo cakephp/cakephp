@@ -40,43 +40,31 @@ class SelectLoader
 {
     /**
      * The alias of the association loading the results
-     *
-     * @var string
      */
     protected string $alias;
 
     /**
      * The alias of the source association
-     *
-     * @var string
      */
     protected string $sourceAlias;
 
     /**
      * The alias of the target association
-     *
-     * @var string
      */
     protected string $targetAlias;
 
     /**
      * The foreignKey to the target association
-     *
-     * @var array|string
      */
     protected array|string $foreignKey;
 
     /**
      * The strategy to use for loading, either select or subquery
-     *
-     * @var string
      */
     protected string $strategy;
 
     /**
      * The binding key for the source association.
-     *
-     * @var array|string
      */
     protected array|string $bindingKey;
 
@@ -89,8 +77,6 @@ class SelectLoader
 
     /**
      * The type of the association triggering the load
-     *
-     * @var string
      */
     protected string $associationType;
 

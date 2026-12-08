@@ -94,7 +94,6 @@ class ConsoleOutput
      * The current output type.
      *
      * @see \Cake\Console\ConsoleOutput::setOutputAs() For manipulation.
-     * @var int
      */
     protected int $outputAs = self::COLOR;
 

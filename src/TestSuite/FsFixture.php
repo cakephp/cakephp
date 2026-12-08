@@ -88,8 +88,6 @@ final class FsFixture
 
     /**
      * Recursively delete a path if it exists.
-     *
-     * @param string $path
      */
     private static function remove(string $path): void
     {

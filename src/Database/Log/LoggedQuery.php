@@ -52,29 +52,21 @@ class LoggedQuery implements JsonSerializable, Stringable
 
     /**
      * Query string that was executed
-     *
-     * @var string
      */
     protected string $query = '';
 
     /**
      * Number of milliseconds this query took to complete
-     *
-     * @var float
      */
     protected float $took = 0;
 
     /**
      * Associative array with the params bound to the query string
-     *
-     * @var array
      */
     protected array $params = [];
 
     /**
      * Number of rows affected or returned by the query execution
-     *
-     * @var int
      */
     protected int $numRows = 0;
 

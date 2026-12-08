@@ -81,8 +81,6 @@ class QueryCompiler
 
     /**
      * Indicate whether aliases in SELECT clause need to be always quoted.
-     *
-     * @var bool
      */
     protected bool $quotedSelectAliases = false;
 
@@ -336,11 +334,6 @@ class QueryCompiler
      * Builds the SQL string for all the `operation` clauses in this query, when dealing
      * with query objects it will also transform them using their configured SQL
      * dialect.
-     *
-     * @param string $operation
-     * @param array $parts
-     * @param \Cake\Database\Query $query
-     * @param \Cake\Database\ValueBinder $binder
      */
     protected function buildSetOperationPart(
         string $operation,
@@ -353,7 +346,7 @@ class QueryCompiler
             ->getDriver($query->getConnectionRole())
             ->supports(DriverFeature::SET_OPERATIONS_ORDER_BY);
 
-        $parts = array_map(function (array $p) use ($binder, $setOperationsOrderBy) {
+        $parts = array_map(function (array $p) use ($binder, $setOperationsOrderBy): string {
             /** @var \Cake\Database\Expression\IdentifierExpression $expr */
             $expr = $p['query'];
             $p['query'] = $expr->sql($binder);

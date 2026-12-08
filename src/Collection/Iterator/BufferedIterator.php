@@ -38,37 +38,27 @@ class BufferedIterator extends Collection
 
     /**
      * Points to the next record number that should be fetched
-     *
-     * @var int
      */
     protected int $index = 0;
 
     /**
      * Last record fetched from the inner iterator
-     *
-     * @var mixed
      */
     protected mixed $current;
 
     /**
      * Last key obtained from the inner iterator
-     *
-     * @var mixed
      */
     protected mixed $key;
 
     /**
      * Whether the internal iterator's rewind method was already
      * called
-     *
-     * @var bool
      */
     protected bool $started = false;
 
     /**
      * Whether the internal iterator has reached its end.
-     *
-     * @var bool
      */
     protected bool $finished = false;
 

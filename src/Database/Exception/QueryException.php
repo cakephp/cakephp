@@ -23,9 +23,6 @@ class QueryException extends PDOException
 {
     /**
      * Constructor
-     *
-     * @param \Cake\Database\Log\LoggedQuery|string $query
-     * @param \PDOException $previous
      */
     public function __construct(protected LoggedQuery|string $query, PDOException $previous)
     {

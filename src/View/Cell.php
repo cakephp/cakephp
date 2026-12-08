@@ -61,22 +61,16 @@ abstract class Cell implements EventDispatcherInterface, Stringable
 
     /**
      * The cell's action to invoke.
-     *
-     * @var string
      */
     protected string $action;
 
     /**
      * Arguments to pass to cell's action.
-     *
-     * @var array
      */
     protected array $args = [];
 
     /**
      * The plugin name this cell belongs to.
-     *
-     * @var string|null
      */
     protected ?string $plugin = null;
 
@@ -91,8 +85,6 @@ abstract class Cell implements EventDispatcherInterface, Stringable
 
     /**
      * Caching setup.
-     *
-     * @var array|bool
      */
     protected array|bool $cache = false;
 

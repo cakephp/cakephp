@@ -32,22 +32,16 @@ class HelpFormatter
 {
     /**
      * The maximum number of arguments shown when generating usage.
-     *
-     * @var int
      */
     protected int $maxArgs = 6;
 
     /**
      * The maximum number of options shown when generating usage.
-     *
-     * @var int
      */
     protected int $maxOptions = 6;
 
     /**
      * Alias to display in the output.
-     *
-     * @var string
      */
     protected string $alias = 'cake';
 

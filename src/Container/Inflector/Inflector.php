@@ -17,14 +17,8 @@ class Inflector implements ArgumentResolverInterface, InflectorInterface
      */
     protected $callback;
 
-    /**
-     * @var array
-     */
     protected array $methods = [];
 
-    /**
-     * @var array
-     */
     protected array $properties = [];
 
     /**

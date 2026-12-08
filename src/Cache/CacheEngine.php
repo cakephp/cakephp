@@ -70,8 +70,6 @@ abstract class CacheEngine implements CacheInterface, CacheEngineInterface, Even
     /**
      * Contains the compiled string with all group
      * prefixes to be prepended to every key in this cache engine
-     *
-     * @var string
      */
     protected string $groupPrefix = '';
 

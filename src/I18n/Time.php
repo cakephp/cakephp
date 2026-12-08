@@ -42,7 +42,6 @@ class Time extends ChronosTime implements JsonSerializable, Stringable
      * described in (https://secure.php.net/manual/en/class.intldateformatter.php) or a pattern
      * as specified in (https://unicode-org.github.io/icu-docs/apidoc/released/icu4c/classSimpleDateFormat.html#details)
      *
-     * @var array|string|int
      * @see \Cake\I18n\Time::i18nFormat()
      */
     protected static string|int|array $toStringFormat = IntlDateFormatter::SHORT;
@@ -66,7 +65,6 @@ class Time extends ChronosTime implements JsonSerializable, Stringable
      * described in (https://secure.php.net/manual/en/class.intldateformatter.php) or a pattern
      * as specified in (https://unicode-org.github.io/icu-docs/apidoc/released/icu4c/classSimpleDateFormat.html#details)
      *
-     * @var string|int
      * @see \Cake\I18n\Time::nice()
      */
     public static string|int $niceFormat = IntlDateFormatter::MEDIUM;

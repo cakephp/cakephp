@@ -68,8 +68,6 @@ interface PaginatedInterface extends Countable, IteratorAggregate
 
     /**
      * Get paging param.
-     *
-     * @param string $name
      */
     public function pagingParam(string $name): mixed;
 

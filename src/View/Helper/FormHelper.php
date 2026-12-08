@@ -212,8 +212,6 @@ class FormHelper extends Helper
 
     /**
      * Defines the type of form being created. Set by FormHelper::create().
-     *
-     * @var string|null
      */
     protected ?string $requestType = null;
 
@@ -241,8 +239,6 @@ class FormHelper extends Helper
     /**
      * The action attribute value of the last created form.
      * Used to make form/request specific hashes for form tampering protection.
-     *
-     * @var string
      */
     protected string $lastAction = '';
 

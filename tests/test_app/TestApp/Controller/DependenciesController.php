@@ -68,9 +68,6 @@ class DependenciesController extends Controller
         return $this->response->withStringBody(json_encode(compact('dep', 'any', 'str')));
     }
 
-    /**
-     * @param \TestApp\ReflectionDependency $dep
-     */
     public function reflectionDep(ReflectionDependency $dep): Response
     {
         return $this->response->withStringBody(json_encode(compact('dep')));

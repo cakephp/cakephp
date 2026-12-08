@@ -38,16 +38,12 @@ class Router
 {
     /**
      * Default route class.
-     *
-     * @var string
      */
     protected static string $defaultRouteClass = Route::class;
 
     /**
      * Contains the base string that will be applied to all generated URLs
      * For example `https://example.com`
-     *
-     * @var string|null
      */
     protected static ?string $fullBaseUrl = null;
 
@@ -132,8 +128,6 @@ class Router
      * Initial state is populated the first time reload() is called which is at the bottom
      * of this file. This is a cheat as get_class_vars() returns the value of static vars even if they
      * have changed.
-     *
-     * @var array
      */
     protected static array $initialState = [];
 

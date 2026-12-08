@@ -30,22 +30,16 @@ class Security
     /**
      * Default hash method. If `$type` param for `Security::hash()` is not specified
      * this value is used. Defaults to 'sha1'.
-     *
-     * @var string
      */
     public static string $hashType = 'sha1';
 
     /**
      * The HMAC salt to use for encryption and decryption routines
-     *
-     * @var string|null
      */
     protected static ?string $salt = null;
 
     /**
      * The crypto implementation to use.
-     *
-     * @var object|null
      */
     protected static ?object $instance = null;
 

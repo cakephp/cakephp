@@ -108,7 +108,7 @@ class ValidationRuleTest extends TestCase
 
         $Rule = new ValidationRule(
             callable: Closure::fromCallable(Closure::fromCallable($this->willFail(...))),
-            on: function ($context) {
+            on: function ($context): bool {
                 $expected = ['newRecord' => true, 'data' => []];
                 $this->assertEquals($expected, $context);
 
@@ -119,7 +119,7 @@ class ValidationRuleTest extends TestCase
 
         $Rule = new ValidationRule(
             Closure::fromCallable(Closure::fromCallable($this->willFail(...))),
-            on: function ($context) {
+            on: function ($context): bool {
                 $expected = ['newRecord' => true, 'data' => []];
                 $this->assertEquals($expected, $context);
 

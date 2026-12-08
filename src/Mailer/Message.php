@@ -82,36 +82,26 @@ class Message implements JsonSerializable
 
     /**
      * Recipient of the email
-     *
-     * @var array
      */
     protected array $to = [];
 
     /**
      * The mail which the email is sent from
-     *
-     * @var array
      */
     protected array $from = [];
 
     /**
      * The sender email
-     *
-     * @var array
      */
     protected array $sender = [];
 
     /**
      * List of email(s) that the recipient will reply to
-     *
-     * @var array
      */
     protected array $replyTo = [];
 
     /**
      * The read receipt email
-     *
-     * @var array
      */
     protected array $readReceipt = [];
 
@@ -120,8 +110,6 @@ class Message implements JsonSerializable
      * - Remote mailserver down
      * - Remote user has exceeded his quota
      * - Unknown user
-     *
-     * @var array
      */
     protected array $returnPath = [];
 
@@ -130,8 +118,6 @@ class Message implements JsonSerializable
      *
      * List of email's that should receive a copy of the email.
      * The Recipient WILL be able to see this list
-     *
-     * @var array
      */
     protected array $cc = [];
 
@@ -140,59 +126,43 @@ class Message implements JsonSerializable
      *
      * List of email's that should receive a copy of the email.
      * The Recipient WILL NOT be able to see this list
-     *
-     * @var array
      */
     protected array $bcc = [];
 
     /**
      * Message ID
-     *
-     * @var string|bool
      */
     protected string|bool $messageId = true;
 
     /**
      * Domain for messageId generation.
      * Needs to be manually set for CLI mailing as env('HTTP_HOST') is empty
-     *
-     * @var string
      */
     protected string $domain = '';
 
     /**
      * The subject of the email
-     *
-     * @var string
      */
     protected string $subject = '';
 
     /**
      * Associative array of a user defined headers
      * Keys will be prefixed 'X-' as per RFC2822 Section 4.7.5
-     *
-     * @var array
      */
     protected array $headers = [];
 
     /**
      * Text message
-     *
-     * @var string
      */
     protected string $textMessage = '';
 
     /**
      * Html message
-     *
-     * @var string
      */
     protected string $htmlMessage = '';
 
     /**
      * Final message to send
-     *
-     * @var array
      */
     protected array $message = [];
 
@@ -205,31 +175,23 @@ class Message implements JsonSerializable
 
     /**
      * What format should the email be sent in
-     *
-     * @var string
      */
     protected string $emailFormat = self::MESSAGE_TEXT;
 
     /**
      * Charset the email body is sent in
-     *
-     * @var string
      */
     protected string $charset = 'utf-8';
 
     /**
      * Charset the email header is sent in
      * If null, the $charset property will be used as default
-     *
-     * @var string|null
      */
     protected ?string $headerCharset = null;
 
     /**
      * The email transfer encoding used.
      * If null, the $charset property is used for determined the transfer encoding.
-     *
-     * @var string|null
      */
     protected ?string $transferEncoding = null;
 
@@ -248,8 +210,6 @@ class Message implements JsonSerializable
 
     /**
      * The application wide charset, used to encode headers and body
-     *
-     * @var string|null
      */
     protected ?string $appCharset = null;
 
@@ -264,15 +224,11 @@ class Message implements JsonSerializable
 
     /**
      * If set, boundary to use for multipart mime messages
-     *
-     * @var string|null
      */
     protected ?string $boundary = null;
 
     /**
      * Contains the optional priority of the email.
-     *
-     * @var int|null
      */
     protected ?int $priority = null;
 
@@ -297,8 +253,6 @@ class Message implements JsonSerializable
      *
      * If null, filter_var() will be used. Use the emailPattern() method
      * to set a custom pattern.
-     *
-     * @var string|null
      */
     protected ?string $emailPattern = self::EMAIL_PATTERN;
 
@@ -1899,7 +1853,7 @@ class Message implements JsonSerializable
             }
         });
 
-        return array_filter($array, function ($i) {
+        return array_filter($array, function ($i): bool {
             return $i !== null && !is_array($i) && !is_bool($i) && strlen($i) || !empty($i);
         });
     }

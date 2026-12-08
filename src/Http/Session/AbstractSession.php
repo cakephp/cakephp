@@ -92,7 +92,6 @@ abstract class AbstractSession implements SessionHandlerInterface
      * Cleanup old sessions.
      *
      * @param int $max_lifetime Sessions that have not updated for the last maxlifetime seconds will be removed.
-     * @return int|false
      */
     abstract public function gc(int $max_lifetime): int|false;
 }

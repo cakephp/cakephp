@@ -38,8 +38,6 @@ class ValuesExpression implements ExpressionInterface
 
     /**
      * Array of values to insert.
-     *
-     * @var array
      */
     protected array $values = [];
 
@@ -53,8 +51,6 @@ class ValuesExpression implements ExpressionInterface
     /**
      * Whether values have been casted to expressions
      * already.
-     *
-     * @var bool
      */
     protected bool $castedExpressions = false;
 

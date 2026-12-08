@@ -27,8 +27,6 @@ class DistinctComparisonExpression extends ComparisonExpression
 {
     /**
      * Whether to wrap the expression in `NOT (...)`
-     *
-     * @var bool
      */
     protected bool $isNot = false;
 

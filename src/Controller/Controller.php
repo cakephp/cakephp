@@ -106,8 +106,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      * The name of this controller. Controller names are plural, named after the model they manipulate.
      *
      * Set automatically using conventions in Controller::__construct().
-     *
-     * @var string
      */
     protected string $name;
 
@@ -151,8 +149,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * Set to true to automatically render the view
      * after action logic.
-     *
-     * @var bool
      */
     protected bool $autoRender = true;
 
@@ -165,8 +161,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
 
     /**
      * Automatically set to the name of a plugin.
-     *
-     * @var string|null
      */
     protected ?string $plugin = null;
 

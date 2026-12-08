@@ -37,8 +37,6 @@ class MiddlewareQueue implements Countable, SeekableIterator
 {
     /**
      * Internal position for iterator.
-     *
-     * @var int
      */
     protected int $position = 0;
 

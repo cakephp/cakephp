@@ -40,8 +40,6 @@ class AssetMiddleware implements MiddlewareInterface
 {
     /**
      * The amount of time to cache the asset.
-     *
-     * @var string
      */
     protected string $cacheTime = '+1 day';
 

@@ -42,8 +42,6 @@ trait TranslateStrategyTrait
     /**
      * The locale name that will be used to override fields in the bound table
      * from the translations table
-     *
-     * @var string|null
      */
     protected ?string $locale = null;
 

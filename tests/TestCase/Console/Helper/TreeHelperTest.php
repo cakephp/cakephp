@@ -97,7 +97,7 @@ class TreeHelperTest extends TestCase
 
     public function testClosureValue(): void
     {
-        $this->helper->output([fn() => 'from closure']);
+        $this->helper->output([fn(): string => 'from closure']);
         $this->assertEquals([
             '└── from closure',
         ], $this->stub->messages());

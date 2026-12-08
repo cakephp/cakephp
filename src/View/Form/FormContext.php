@@ -36,8 +36,6 @@ class FormContext implements ContextInterface
 
     /**
      * Validator name.
-     *
-     * @var string|null
      */
     protected ?string $validator = null;
 

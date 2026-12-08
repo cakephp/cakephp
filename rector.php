@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\Config\RectorConfig;
-use Rector\Set\ValueObject\SetList;
 
 $cacheDir = getenv('RECTOR_CACHE_DIR') ?: sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'rector';
 
@@ -23,14 +22,12 @@ return RectorConfig::configure()
     ->withPhpSets()
     ->withAttributesSets()
 
-    ->withSets([
-        SetList::CODE_QUALITY,
-        SetList::CODING_STYLE,
-        SetList::DEAD_CODE,
-        SetList::EARLY_RETURN,
-        SetList::INSTANCEOF,
-        SetList::TYPE_DECLARATION,
-    ])
+    ->withPreparedSets(
+        deadCode: true,
+        codeQuality: true,
+        codingStyle: true,
+        typeDeclarations: true,
+    )
 
     ->withSkip([
         __DIR__ . '/tests/test_app/templates',
@@ -51,7 +48,6 @@ return RectorConfig::configure()
         \Rector\CodingStyle\Rector\FuncCall\StrictArraySearchRector::class,
         \Rector\CodingStyle\Rector\FuncCall\VersionCompareFuncCallToConstantRector::class,
         \Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector::class,
-        \Rector\CodingStyle\Rector\Stmt\NewlineAfterStatementRector::class,
         \Rector\CodingStyle\Rector\String_\UseClassKeywordForClassNameResolutionRector::class,
         \Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector::class,
         \Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector::class,
@@ -89,7 +85,6 @@ return RectorConfig::configure()
         \Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictFluentReturnRector::class,
         \Rector\TypeDeclaration\Rector\ClassMethod\ReturnUnionTypeRector::class,
         \Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector::class,
-        \Rector\TypeDeclaration\Rector\Class_\TypedPropertyFromCreateMockAssignRector::class,
         \Rector\TypeDeclaration\Rector\Closure\AddClosureNeverReturnTypeRector::class,
         \Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeRector::class,
         \Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class,

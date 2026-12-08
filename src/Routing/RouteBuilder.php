@@ -64,8 +64,6 @@ class RouteBuilder
 
     /**
      * Default route class to use if none is provided in connect() options.
-     *
-     * @var string
      */
     protected string $routeClass = Route::class;
 
@@ -78,8 +76,6 @@ class RouteBuilder
 
     /**
      * Name prefix for connected routes.
-     *
-     * @var string
      */
     protected string $namePrefix = '';
 

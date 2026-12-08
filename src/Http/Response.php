@@ -135,8 +135,6 @@ class Response implements ResponseInterface, Stringable
 
     /**
      * Status code to send to the client
-     *
-     * @var int
      */
     protected int $status = 200;
 
@@ -156,8 +154,6 @@ class Response implements ResponseInterface, Stringable
 
     /**
      * The charset the response body is encoded with
-     *
-     * @var string
      */
     protected string $charset = 'UTF-8';
 
@@ -185,15 +181,11 @@ class Response implements ResponseInterface, Stringable
 
     /**
      * Reason Phrase
-     *
-     * @var string
      */
     protected string $reasonPhrase = 'OK';
 
     /**
      * Stream mode options.
-     *
-     * @var string
      */
     protected string $streamMode = 'wb+';
 
@@ -836,8 +828,6 @@ class Response implements ResponseInterface, Stringable
     /**
      * Converts the time zone to GMT and returns a string in RFC7231 format.
      * This replaced the deprecated and broken ``DATE_RFC7231`` formatting constant.
-     *
-     * @param \DateTimeInterface|string|int|null $time
      */
     protected function getRfc7231(DateTimeInterface|string|int|null $time = null): string
     {

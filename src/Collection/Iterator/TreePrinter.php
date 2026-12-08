@@ -51,8 +51,6 @@ class TreePrinter extends RecursiveIteratorIterator implements CollectionInterfa
 
     /**
      * Cached value for the current iteration element
-     *
-     * @var mixed
      */
     protected mixed $current = null;
 

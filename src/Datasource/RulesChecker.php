@@ -93,8 +93,6 @@ class RulesChecker
 
     /**
      * Whether to use I18n functions for translating default error messages
-     *
-     * @var bool
      */
     protected bool $useI18n = false;
 

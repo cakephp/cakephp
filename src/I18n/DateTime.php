@@ -39,8 +39,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
      * The default locale to be used for displaying formatted date strings.
      *
      * Use static::setDefaultLocale() and static::getDefaultLocale() instead.
-     *
-     * @var string|null
      */
     protected static ?string $defaultLocale = null;
 
@@ -48,8 +46,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
      * Whether lenient parsing is enabled for IntlDateFormatter.
      *
      * Defaults to true which is the default for IntlDateFormatter.
-     *
-     * @var bool
      */
     protected static bool $lenientParsing = true;
 
@@ -131,7 +127,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
     /**
      * The end of relative time telling
      *
-     * @var string
      * @see \Cake\I18n\DateTime::timeAgoInWords()
      */
     public static string $wordEnd = '+1 month';

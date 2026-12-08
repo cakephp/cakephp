@@ -66,8 +66,6 @@ class ZipIterator implements CollectionInterface
 
     /**
      * Contains the original iterator objects that were attached
-     *
-     * @var array
      */
     protected array $iterators = [];
 

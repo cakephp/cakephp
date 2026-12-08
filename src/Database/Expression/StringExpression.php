@@ -29,9 +29,6 @@ class StringExpression implements ExpressionInterface, TypedResultInterface
 {
     use TypedResultTrait;
 
-    /**
-     * @var string
-     */
     protected string $collation;
 
     /**

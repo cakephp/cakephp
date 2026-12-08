@@ -133,8 +133,6 @@ class Validation
     /**
      * Holds an array of errors messages set in this class.
      * These are used for debugging purposes
-     *
-     * @var array
      */
     public static array $errors = [];
 
@@ -921,7 +919,6 @@ class Validation
     }
 
     /**
-     * @param mixed $check
      * @param class-string $enumClassName
      * @param array<string, mixed> $options
      */
@@ -987,7 +984,6 @@ class Validation
     }
 
     /**
-     * @param \BackedEnum $enum
      * @param array<string, mixed> $options
      */
     protected static function isValidEnum(BackedEnum $enum, array $options): bool
@@ -1219,7 +1215,7 @@ class Validation
         $defaults = ['in' => null, 'max' => null, 'min' => null];
         $options += $defaults;
 
-        $check = array_filter((array)$check, function ($value) {
+        $check = array_filter((array)$check, function ($value): bool {
             return $value || is_numeric($value);
         });
         if (!$check) {

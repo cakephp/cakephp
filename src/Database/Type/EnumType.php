@@ -37,8 +37,6 @@ class EnumType extends BaseType
 {
     /**
      * The type of the enum which is either string or int
-     *
-     * @var string
      */
     protected string $backingType;
 

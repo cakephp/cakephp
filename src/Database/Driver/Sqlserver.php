@@ -88,15 +88,11 @@ class Sqlserver extends Driver
 
     /**
      * String used to start a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $startQuote = '[';
 
     /**
      * String used to end a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $endQuote = ']';
 
@@ -434,7 +430,7 @@ class Sqlserver extends Driver
 
         $order = new OrderByExpression($distinct);
         $query
-            ->select(function (Query $q) use ($distinct, $order) {
+            ->select(function (Query $q) use ($distinct, $order): array {
                 $over = $q->expr('ROW_NUMBER() OVER')
                     ->add('(PARTITION BY')
                     ->add($q->expr()->add($distinct)->setConjunction(','))

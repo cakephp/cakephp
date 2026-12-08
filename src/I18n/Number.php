@@ -51,22 +51,16 @@ class Number
 
     /**
      * Default currency used by Number::currency()
-     *
-     * @var string|null
      */
     protected static ?string $defaultCurrency = null;
 
     /**
      * Default currency format used by Number::currency()
-     *
-     * @var string|null
      */
     protected static ?string $defaultCurrencyFormat = null;
 
     /**
      * Default units used by Number::toReadableSize()
-     *
-     * @var bool
      */
     protected static bool $useIecUnits = false;
 

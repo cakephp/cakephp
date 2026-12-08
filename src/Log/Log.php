@@ -117,8 +117,6 @@ class Log
 
     /**
      * Internal flag for tracking whether configuration has been changed.
-     *
-     * @var bool
      */
     protected static bool $dirtyConfig = false;
 

@@ -51,22 +51,16 @@ class Session
 
     /**
      * Indicates whether the sessions has already started
-     *
-     * @var bool
      */
     protected bool $started = false;
 
     /**
      * The time in seconds the session will be valid for
-     *
-     * @var int
      */
     protected int $lifetime = 0;
 
     /**
      * Whether this session is running under a CLI environment
-     *
-     * @var bool
      */
     protected bool $isCLI = false;
 
@@ -460,7 +454,6 @@ class Session
      *
      * @param string $name The name of the session variable (or a path as sent to Hash.extract)
      * @throws \Cake\Core\Exception\CakeException
-     * @return mixed|null
      */
     public function readOrFail(string $name): mixed
     {

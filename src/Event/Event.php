@@ -28,15 +28,11 @@ class Event implements EventInterface
      * Property used to retain the result value of the event listeners
      *
      * Use setResult() and getResult() to set and get the result.
-     *
-     * @var mixed
      */
     protected mixed $result = null;
 
     /**
      * Flags an event as stopped or not, default is false
-     *
-     * @var bool
      */
     protected bool $stopped = false;
 

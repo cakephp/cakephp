@@ -84,15 +84,11 @@ abstract class Query implements ExpressionInterface, Stringable
 
     /**
      * Connection role ('read' or 'write')
-     *
-     * @var string
      */
     protected string $connectionRole = Connection::ROLE_WRITE;
 
     /**
      * Type of this query (select, insert, update, delete).
-     *
-     * @var string
      */
     protected string $type;
 
@@ -132,8 +128,6 @@ abstract class Query implements ExpressionInterface, Stringable
      * Indicates whether internal state of this query was changed, this is used to
      * discard internal cached objects such as the transformed query or the reference
      * to the executed statement.
-     *
-     * @var bool
      */
     protected bool $dirty = false;
 

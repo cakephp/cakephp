@@ -48,9 +48,6 @@ class FormProtectorTest extends TestCase
 
     /**
      * Helper function for validation.
-     *
-     * @param array $data
-     * @param string|null $errorMessage
      */
     protected function validate(array $data, ?string $errorMessage = null): void
     {

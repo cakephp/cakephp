@@ -177,9 +177,6 @@ class Mailer implements EventListenerInterface
         'transport' => null,
     ];
 
-    /**
-     * @var array|null
-     */
     protected ?array $logConfig = null;
 
     /**

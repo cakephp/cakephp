@@ -71,8 +71,6 @@ class TranslatorRegistry
 
     /**
      * The current locale code.
-     *
-     * @var string
      */
     protected string $locale;
 
@@ -89,15 +87,11 @@ class TranslatorRegistry
     /**
      * The name of the default formatter to use for newly created
      * translators from the fallback loader
-     *
-     * @var string
      */
     protected string $defaultFormatter = 'default';
 
     /**
      * Use fallback-domain for translation loaders.
-     *
-     * @var bool
      */
     protected bool $useFallback = true;
 

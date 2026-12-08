@@ -95,7 +95,6 @@ class CacheSession extends AbstractSession
      * No-op method. Always returns 0 since cache engine don't have garbage collection.
      *
      * @param int $max_lifetime Sessions that have not updated for the last maxlifetime seconds will be removed.
-     * @return int|false
      */
     public function gc(int $max_lifetime): int|false
     {

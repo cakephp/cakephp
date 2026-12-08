@@ -73,15 +73,11 @@ class Form implements EventListenerInterface, EventDispatcherInterface, Validato
 
     /**
      * The errors if any
-     *
-     * @var array
      */
     protected array $errors = [];
 
     /**
      * Form's data.
-     *
-     * @var array
      */
     protected array $data = [];
 

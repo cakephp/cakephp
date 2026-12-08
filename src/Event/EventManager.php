@@ -29,8 +29,6 @@ class EventManager implements EventManagerInterface
 {
     /**
      * The default priority queue value for new, attached listeners
-     *
-     * @var int
      */
     public static int $defaultPriority = 10;
 
@@ -50,8 +48,6 @@ class EventManager implements EventManagerInterface
 
     /**
      * Internal flag to distinguish a common manager from the singleton
-     *
-     * @var bool
      */
     protected bool $isGlobal = false;
 
@@ -64,8 +60,6 @@ class EventManager implements EventManagerInterface
 
     /**
      * Enables automatic adding of events to the event list object if it is present.
-     *
-     * @var bool
      */
     protected bool $trackEvents = false;
 
