@@ -1086,10 +1086,9 @@ class TreeBehaviorTest extends TestCase
     {
         $this->expectException(DatabaseException::class);
         $this->expectExceptionMessage('Cannot use node `5` as parent for entity `2`.');
-        $table = $this->table;
-        $entity = $table->get(2);
+        $entity = $this->table->get(2);
         $entity->parent_id = 5;
-        $table->save($entity);
+        $this->table->save($entity);
     }
 
     /**

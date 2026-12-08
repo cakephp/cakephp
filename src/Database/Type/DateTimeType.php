@@ -201,14 +201,12 @@ class DateTimeType extends BaseType implements BatchCastingInterface
         if ($value === null) {
             return null;
         }
-
-        $class = $this->_className;
         if (is_numeric($value)) {
-            $instance = new $class('@' . $value);
+            $instance = new $this->_className('@' . $value);
         } elseif (str_starts_with($value, '0000-00-00')) {
             return null;
         } else {
-            $instance = new $class($value, $this->dbTimezone);
+            $instance = new $this->_className($value, $this->dbTimezone);
         }
 
         if (
@@ -433,11 +431,9 @@ class DateTimeType extends BaseType implements BatchCastingInterface
      */
     protected function _parseValue(string $value): DateTime|DateTimeImmutable|null
     {
-        $class = $this->_className;
-
         foreach ($this->_marshalFormats as $format) {
             try {
-                $dateTime = $class::createFromFormat($format, $value, $this->userTimezone);
+                $dateTime = $this->_className::createFromFormat($format, $value, $this->userTimezone);
                 // Check for false in case DateTimeImmutable is used
                 if ($dateTime !== false) {
                     return $dateTime;

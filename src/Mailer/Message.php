@@ -999,13 +999,11 @@ class Message implements JsonSerializable
      */
     public function getBodyTypes(): array
     {
-        $format = $this->emailFormat;
-
-        if ($format === static::MESSAGE_BOTH) {
+        if ($this->emailFormat === static::MESSAGE_BOTH) {
             return [static::MESSAGE_HTML, static::MESSAGE_TEXT];
         }
 
-        return [$format];
+        return [$this->emailFormat];
     }
 
     /**

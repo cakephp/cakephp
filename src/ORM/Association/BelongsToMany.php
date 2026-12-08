@@ -794,11 +794,10 @@ class BelongsToMany extends Association
         $assocForeignKey = (array)$belongsTo->getForeignKey();
         $targetBindingKey = (array)$belongsTo->getBindingKey();
         $bindingKey = (array)$this->getBindingKey();
-        $jointProperty = $this->_junctionProperty;
         $junctionRegistryAlias = $junction->getRegistryAlias();
 
         foreach ($targetEntities as $e) {
-            $joint = $e->get($jointProperty);
+            $joint = $e->get($this->_junctionProperty);
             if (!($joint instanceof EntityInterface)) {
                 $joint = new $entityClass([], ['markNew' => true, 'source' => $junctionRegistryAlias]);
             }
@@ -827,8 +826,8 @@ class BelongsToMany extends Association
                 return false;
             }
 
-            $e->set($jointProperty, $joint);
-            $e->setDirty($jointProperty, false);
+            $e->set($this->_junctionProperty, $joint);
+            $e->setDirty($this->_junctionProperty, false);
         }
 
         return true;
@@ -1317,14 +1316,13 @@ class BelongsToMany extends Association
         }
 
         $primary = (array)$target->getPrimaryKey();
-        $jointProperty = $this->_junctionProperty;
         foreach ($targetEntities as $k => $entity) {
             if (!($entity instanceof EntityInterface)) {
                 continue;
             }
             $key = array_values($entity->extract($primary));
             foreach ($present as $i => $data) {
-                if ($key === $data && !$entity->get($jointProperty)) {
+                if ($key === $data && !$entity->get($this->_junctionProperty)) {
                     unset($targetEntities[$k], $present[$i]);
                     break;
                 }
