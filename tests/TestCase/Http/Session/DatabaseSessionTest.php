@@ -170,4 +170,15 @@ class DatabaseSessionTest extends TestCase
         $data = $this->getTableLocator()->get('Sessions')->get('abc123')->data;
         $this->assertEquals('some data', stream_get_contents($data));
     }
+
+    public function testValidateId(): void
+    {
+        $this->getTableLocator()->clear();
+
+        $storage = new DatabaseSession();
+        $this->assertFalse($storage->validateId('not-defined'));
+
+        $storage->write('is-defined', 'stuff');
+        $this->assertTrue($storage->validateId('is-defined'));
+    }
 }

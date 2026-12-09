@@ -52,14 +52,16 @@ abstract class AbstractSession implements
     }
 
     /**
-     * Validate a session ID.
+     * Validate that a session with ID exists.
      *
      * @param string $id The session ID to validate.
      * @return bool
      */
     public function validateId(string $id): bool
     {
-        return true;
+        $data = $this->read($id);
+
+        return $data !== false && $data !== '';
     }
 
     /**
