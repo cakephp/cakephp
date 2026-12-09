@@ -89,7 +89,7 @@ class TestController extends ControllerTestAppController
     {
     }
 
-    private function private_m()
+    private function private_m(): void
     {
     }
 
