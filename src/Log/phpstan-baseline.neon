@@ -25,7 +25,7 @@ parameters:
 			path: Engine/ConsoleLog.php
 
 		-
-			message: '#^Property Cake\\Log\\Engine\\ConsoleLog\:\:\$_output has unknown class Cake\\Console\\ConsoleOutput as its type\.$#'
+			message: '#^Property Cake\\Log\\Engine\\ConsoleLog\:\:\$output has unknown class Cake\\Console\\ConsoleOutput as its type\.$#'
 			identifier: class.notFound
-			count: 2
+			count: 1
 			path: Engine/ConsoleLog.php

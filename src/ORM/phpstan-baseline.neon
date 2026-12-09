@@ -9,7 +9,7 @@ parameters:
 		-
 			message: '#^Method Cake\\ORM\\Behavior\\TimestampBehavior\:\:timestamp\(\) has invalid return type Cake\\I18n\\DateTime\.$#'
 			identifier: class.notFound
-			count: 2
+			count: 1
 			path: Behavior/TimestampBehavior.php
 
 		-
@@ -19,9 +19,9 @@ parameters:
 			path: Behavior/TimestampBehavior.php
 
 		-
-			message: '#^Property Cake\\ORM\\Behavior\\TimestampBehavior\:\:\$_ts has unknown class Cake\\I18n\\DateTime as its type\.$#'
+			message: '#^Property Cake\\ORM\\Behavior\\TimestampBehavior\:\:\$ts has unknown class Cake\\I18n\\DateTime as its type\.$#'
 			identifier: class.notFound
-			count: 2
+			count: 1
 			path: Behavior/TimestampBehavior.php
 
 		-

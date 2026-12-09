@@ -25,18 +25,6 @@ parameters:
 			path: Type/DateTimeType.php
 
 		-
-			message: '#^Method Cake\\Database\\Type\\DateTimeType\:\:_parseLocaleValue\(\) has invalid return type Cake\\I18n\\DateTime\.$#'
-			identifier: class.notFound
-			count: 2
-			path: Type/DateTimeType.php
-
-		-
-			message: '#^Method Cake\\Database\\Type\\DateTimeType\:\:_parseValue\(\) has invalid return type Cake\\I18n\\DateTime\.$#'
-			identifier: class.notFound
-			count: 2
-			path: Type/DateTimeType.php
-
-		-
 			message: '#^Method Cake\\Database\\Type\\DateTimeType\:\:getDateTimeClassName\(\) has invalid return type Cake\\I18n\\DateTime\.$#'
 			identifier: class.notFound
 			count: 1
@@ -45,17 +33,11 @@ parameters:
 		-
 			message: '#^Method Cake\\Database\\Type\\DateTimeType\:\:toPHP\(\) has invalid return type Cake\\I18n\\DateTime\.$#'
 			identifier: class.notFound
-			count: 2
-			path: Type/DateTimeType.php
-
-		-
-			message: '#^PHPDoc tag @var for variable \$class contains unknown class Cake\\I18n\\DateTime\.$#'
-			identifier: class.notFound
 			count: 1
 			path: Type/DateTimeType.php
 
 		-
-			message: '#^Property Cake\\Database\\Type\\DateTimeType\:\:\$_className has unknown class Cake\\I18n\\DateTime as its type\.$#'
+			message: '#^PHPDoc tag @var for variable \$class contains unknown class Cake\\I18n\\DateTime\.$#'
 			identifier: class.notFound
 			count: 1
 			path: Type/DateTimeType.php
@@ -73,12 +55,6 @@ parameters:
 			path: Type/DateType.php
 
 		-
-			message: '#^Method Cake\\Database\\Type\\DateType\:\:_parseLocaleValue\(\) has invalid return type Cake\\I18n\\Date\.$#'
-			identifier: class.notFound
-			count: 2
-			path: Type/DateType.php
-
-		-
 			message: '#^Method Cake\\Database\\Type\\DateType\:\:marshal\(\) should return Cake\\Chronos\\ChronosDate\|null but returns Cake\\I18n\\Date\|null\.$#'
 			identifier: return.type
 			count: 1
@@ -87,12 +63,6 @@ parameters:
 		-
 			message: '#^PHPDoc tag @var for variable \$class contains unknown class Cake\\I18n\\Date\.$#'
 			identifier: class.notFound
-			count: 1
-			path: Type/DateType.php
-
-		-
-			message: '#^Property Cake\\Database\\Type\\DateType\:\:\$_className \(class\-string\<Cake\\Chronos\\ChronosDate\>\) does not accept string\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: Type/DateType.php
 
@@ -124,10 +94,4 @@ parameters:
 			message: '#^Class Cake\\I18n\\Time not found\.$#'
 			identifier: class.notFound
 			count: 3
-			path: Type/TimeType.php
-
-		-
-			message: '#^Property Cake\\Database\\Type\\TimeType\:\:\$_className \(class\-string\<Cake\\Chronos\\ChronosTime\>\) does not accept string\.$#'
-			identifier: assign.propertyType
-			count: 1
 			path: Type/TimeType.php

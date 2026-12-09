@@ -17,3 +17,5 @@ parameters:
 			identifier: trait.unused
 		-
 			identifier: missingType.iterableValue
+		-
+			identifier: unset.possiblyHookedProperty

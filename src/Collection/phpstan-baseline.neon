@@ -63,13 +63,13 @@ parameters:
 		-
 			message: '#^Interface Iterator specifies template type TKey of interface Traversable as mixed but it''s already specified as TKey\.$#'
 			identifier: generics.interfaceConflict
-			count: 2
+			count: 1
 			path: Iterator/TreeIterator.php
 
 		-
 			message: '#^Interface Iterator specifies template type TValue of interface Traversable as mixed but it''s already specified as TValue\.$#'
 			identifier: generics.interfaceConflict
-			count: 2
+			count: 1
 			path: Iterator/TreeIterator.php
 
 		-
@@ -123,13 +123,13 @@ parameters:
 		-
 			message: '#^Interface Iterator specifies template type TKey of interface Traversable as mixed but it''s already specified as TKey\.$#'
 			identifier: generics.interfaceConflict
-			count: 2
+			count: 1
 			path: Iterator/TreePrinter.php
 
 		-
 			message: '#^Interface Iterator specifies template type TValue of interface Traversable as mixed but it''s already specified as string\.$#'
 			identifier: generics.interfaceConflict
-			count: 2
+			count: 1
 			path: Iterator/TreePrinter.php
 
 		-
