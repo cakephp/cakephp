@@ -1477,14 +1477,12 @@ trait EntityTrait
     /**
      * Load the closest declaration of an attribute for the entity class and each field.
      *
-     * @template T of object
-     * @param class-string<T> $attributeClass The non-repeatable attribute to load.
-     * @return array{class: T|null, properties: array<string, T>}
+     * @param class-string $attributeClass The non-repeatable attribute to load.
+     * @return array{class: object|null, properties: array<string, object>}
      */
     protected function getEntityAttributes(string $attributeClass): array
     {
         $className = static::class;
-        /** @var array{class: \Cake\Datasource\T|null, properties: array<string, \Cake\Datasource\T>}|null $cached */
         $cached = static::$entityAttributeCache[$className][$attributeClass] ?? null;
         if ($cached !== null) {
             return $cached;

@@ -1544,7 +1544,7 @@ class EntityTest extends TestCase
             /**
              * Return the class attribute for dynamic properties.
              */
-            public function getDynamicPropertiesAttribute(): ?AllowDynamicProperties
+            public function getDynamicPropertiesAttribute(): ?object
             {
                 return $this->getEntityAttributes(AllowDynamicProperties::class)['class'];
             }
