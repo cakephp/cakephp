@@ -98,7 +98,7 @@ class CursorPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, [], ['limit' => 3]);
 
         $this->assertSame([1, 2, 3], $result->items()->extract('id')->toList());
-        $this->assertSame(3, $result->count());
+        $this->assertCount(3, $result);
         $this->assertSame(1, $result->currentPage());
         $this->assertNull($result->totalCount());
         $this->assertNull($result->pageCount());
@@ -207,7 +207,7 @@ class CursorPaginatorTest extends TestCase
         $table = $this->getTableLocator()->get('Posts');
         $result = $this->Paginator->paginate($table->find()->where(['id' => 0]));
 
-        $this->assertSame(0, $result->count());
+        $this->assertCount(0, $result);
         $this->assertFalse($result->hasNextPage());
         $this->assertFalse($result->hasPrevPage());
     }
@@ -261,7 +261,7 @@ class CursorPaginatorTest extends TestCase
         // Everything after the second page is deleted before following Next.
         $table->deleteAll(['id >' => 4]);
         $empty = $this->Paginator->paginate($table, ['cursor' => $second->nextCursor()], $settings);
-        $this->assertSame(0, $empty->count());
+        $this->assertCount(0, $empty);
         $this->assertNull($empty->nextCursor());
         $this->assertFalse($empty->hasNextPage());
         $this->assertTrue($empty->hasPrevPage());
@@ -280,7 +280,7 @@ class CursorPaginatorTest extends TestCase
         // Same when walking backward and the earlier rows are deleted.
         $table->deleteAll(['id <' => 3]);
         $empty = $this->Paginator->paginate($table, ['cursor' => $second->prevCursor()], $settings);
-        $this->assertSame(0, $empty->count());
+        $this->assertCount(0, $empty);
         $this->assertNull($empty->prevCursor());
         $this->assertTrue($empty->hasNextPage());
 
