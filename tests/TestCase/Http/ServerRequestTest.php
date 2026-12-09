@@ -445,6 +445,14 @@ class ServerRequestTest extends TestCase
         $request->setTrustedProxies(['127.0.0.1']);
         $this->assertSame('10.9.9.9', $request->clientIp(), 'remote_addr used directly');
         $this->assertTrue($request->trustProxy);
+
+        $request = new ServerRequest(['environment' => [
+            'HTTP_X_FORWARDED_FOR' => '127.0.0.1',
+            'REMOTE_ADDR' => '127.0.0.1',
+        ]]);
+        $request->setTrustedProxies(['127.0.0.1']);
+        $this->assertSame('127.0.0.1', $request->clientIp(), 'remote_addr used, no errors');
+        $this->assertTrue($request->trustProxy);
     }
 
     /**
