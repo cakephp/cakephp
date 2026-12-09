@@ -31,27 +31,18 @@ use ReflectionFunction;
 class ValidationRule
 {
     /**
-     * The condition determining when the rule applies.
-     *
-     * @var \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null
-     */
-    public readonly When|Closure|null $on;
-
-    /**
      * Configure the rule and the condition under which it runs.
      *
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $on When the rule applies.
-     * @throws \ValueError If the timing string is not 'create' or 'update'.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $on When the rule applies.
      */
     public function __construct(
         public readonly Closure $callable,
         public readonly ?string $name = null,
         public readonly ?string $message = null,
-        When|Closure|string|null $on = null,
+        public readonly When|Closure|null $on = null,
         public readonly bool $last = false,
         public readonly array $pass = [],
     ) {
-        $this->on = is_string($on) ? When::from($on) : $on;
     }
 
     /**

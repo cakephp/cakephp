@@ -58,6 +58,7 @@ use Cake\ORM\Table;
 use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\Hash;
+use Cake\Validation\Enum\When;
 use Cake\Validation\Validator;
 use Exception;
 use InvalidArgumentException;
@@ -6127,8 +6128,8 @@ class TableTest extends TestCase
         $articles = $this->getTableLocator()->get('Articles');
         $articles->setEntityClass(ProtectedEntity::class);
         $validator = new Validator();
-        $validator->notBlank('title')->requirePresence('title', 'create');
-        $validator->notBlank('body')->requirePresence('body', 'create');
+        $validator->notBlank('title')->requirePresence('title', When::Create);
+        $validator->notBlank('body')->requirePresence('body', When::Create);
         $articles->setValidator('default', $validator);
 
         $this->expectException(PersistenceFailedException::class);

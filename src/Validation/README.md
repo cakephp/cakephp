@@ -94,9 +94,8 @@ Use `When` with fluent validator methods too, for example
 `$validator->requirePresence('email', when: When::Create)`. The named argument and
 per-field option also accept `mode` as an alias for `when`.
 
-Validator methods also accept `'create'`, `'update'`, `Validator::WHEN_CREATE`,
-and `Validator::WHEN_UPDATE`. These values are converted to `When` cases when
-configuring the validator. Any other timing string throws a `ValueError`.
+Use `When::Create` and `When::Update` in place of `Validator::WHEN_CREATE`,
+`Validator::WHEN_UPDATE`, or the corresponding timing strings when upgrading.
 
 ## Documentation
 

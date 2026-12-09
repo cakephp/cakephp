@@ -117,11 +117,8 @@ class ValidationAttributeTest extends TestCase
             $attributeParameter = $constructorParameters[$index];
             $this->assertSame($parameter->name, $attributeParameter->name);
             $type = (string)$parameter->getType();
-            if ($parameter->name === 'when') {
-                $type = str_replace('|string', '', $type);
-                if ($isPresence) {
-                    $type = str_replace('|null', '', $type);
-                }
+            if ($isPresence && $parameter->name === 'when') {
+                $type = str_replace('|null', '', $type);
             }
             $this->assertSame($type, (string)$attributeParameter->getType());
             $this->assertSame($parameter->isDefaultValueAvailable(), $attributeParameter->isDefaultValueAvailable());
@@ -133,9 +130,9 @@ class ValidationAttributeTest extends TestCase
 
         $arguments = array_map(
             static fn(ReflectionParameter $parameter): mixed => match ((string)$parameter->getType()) {
-                When::class . '|Closure|string|bool',
-                When::class . '|Closure|string|bool|null',
-                When::class . '|Closure|string|null' => When::Update,
+                When::class . '|Closure|bool',
+                When::class . '|Closure|bool|null',
+                When::class . '|Closure|null' => When::Update,
                 'bool' => !$parameter->getDefaultValue(),
                 'int', '?int', 'int|float', 'string|int' => 17,
                 'array', 'array|string' => ['example'],

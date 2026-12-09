@@ -68,13 +68,12 @@ class ValidationSet implements ArrayAccess, IteratorAggregate, Countable
     /**
      * Sets whether a field is required to be present in data array.
      *
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool $validatePresent When the field must be present.
-     * @throws \ValueError If the timing string is not 'create' or 'update'.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $validatePresent When the field must be present.
      * @return $this
      */
-    public function requirePresence(When|Closure|string|bool $validatePresent): static
+    public function requirePresence(When|Closure|bool $validatePresent): static
     {
-        $this->validatePresent = is_string($validatePresent) ? When::from($validatePresent) : $validatePresent;
+        $this->validatePresent = $validatePresent;
 
         return $this;
     }
@@ -92,13 +91,12 @@ class ValidationSet implements ArrayAccess, IteratorAggregate, Countable
     /**
      * Sets whether a field value is allowed to be empty.
      *
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool $allowEmpty When the field can be empty.
-     * @throws \ValueError If the timing string is not 'create' or 'update'.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $allowEmpty When the field can be empty.
      * @return $this
      */
-    public function allowEmpty(When|Closure|string|bool $allowEmpty): static
+    public function allowEmpty(When|Closure|bool $allowEmpty): static
     {
-        $this->allowEmpty = is_string($allowEmpty) ? When::from($allowEmpty) : $allowEmpty;
+        $this->allowEmpty = $allowEmpty;
 
         return $this;
     }
