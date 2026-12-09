@@ -50,6 +50,7 @@ use TestApp\View\Object\TestObjectWithoutToString;
 use TestApp\View\Object\TestObjectWithToString;
 use TestApp\View\TestView;
 use TestApp\View\TestViewEventListenerInterface;
+
 use function Cake\Core\env;
 
 /**
@@ -1101,7 +1102,7 @@ class ViewTest extends TestCase
         $manager = Mockery::mock(EventManager::class)->makePartial();
         foreach ($expectedEvents as $eventName) {
             $manager->shouldReceive('dispatch')
-                ->withArgs(function (EventInterface $event) use ($eventName) {
+                ->withArgs(function (EventInterface $event) use ($eventName): bool {
                     $this->assertSame($eventName, $event->getName());
 
                     return true;
@@ -1597,8 +1598,6 @@ class ViewTest extends TestCase
 
     /**
      * Data provider for block related tests.
-     *
-     * @return array
      */
     public static function blockValueProvider(): array
     {
@@ -1879,7 +1878,7 @@ class ViewTest extends TestCase
         } catch (Exception $e) {
         }
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(Exception::class, $e);
         $this->assertSame('Exception with open buffers', $e->getMessage());
         $this->assertSame($bufferLevel, ob_get_level());
     }
@@ -1917,7 +1916,7 @@ class ViewTest extends TestCase
         Cache::clear('test_view');
         Cache::drop('test_view');
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(Exception::class, $e);
         $this->assertSame('Exception with open buffers', $e->getMessage());
         $this->assertSame($bufferLevel, ob_get_level());
     }
@@ -2018,11 +2017,11 @@ class ViewTest extends TestCase
         $this->assertSame($this->View, $result);
 
         $autoLayout = $this->View->isAutoLayoutEnabled();
-        $this->assertSame(false, $autoLayout);
+        $this->assertFalse($autoLayout);
 
         $this->View->enableAutoLayout();
         $autoLayout = $this->View->isAutoLayoutEnabled();
-        $this->assertSame(true, $autoLayout);
+        $this->assertTrue($autoLayout);
     }
 
     /**

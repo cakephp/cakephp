@@ -17,6 +17,7 @@ declare(strict_types=1);
 use Cake\Core\Configure;
 use Cake\Error\Debugger;
 use Psy\Shell;
+
 use function Cake\Core\triggerWarning;
 
 if (!function_exists('debug')) {
@@ -68,7 +69,6 @@ if (!function_exists('stackTrace')) {
      * - `start` - The stack frame to start generating a trace from. Defaults to 1
      *
      * @param array{depth?: int, args?: bool, start?: int} $options Format for outputting stack trace
-     * @return void
      */
     function stackTrace(array $options = []): void
     {
@@ -93,7 +93,6 @@ if (!function_exists('dd')) {
      * It will otherwise just continue code execution and ignore this function.
      *
      * @param mixed ...$vars Variables to show debug information for.
-     * @return void
      * @link https://book.cakephp.org/5/en/development/debugging.html#basic-debugging
      */
     function dd(mixed ...$vars): void
@@ -125,7 +124,6 @@ if (!function_exists('breakpoint')) {
      * eval(breakpoint());
      * ```
      *
-     * @return string|null
      * @link https://psysh.org/
      */
     function breakpoint(): ?string

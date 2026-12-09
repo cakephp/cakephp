@@ -32,22 +32,16 @@ class MapReduce implements IteratorAggregate
 {
     /**
      * Holds the shuffled results emitted from the map phase
-     *
-     * @var array
      */
     protected array $intermediate = [];
 
     /**
      * Holds the results as emitted during the reduce phase
-     *
-     * @var array
      */
     protected array $result = [];
 
     /**
      * Whether the Map-Reduce routine has been executed already on the data
-     *
-     * @var bool
      */
     protected bool $executed = false;
 
@@ -68,8 +62,6 @@ class MapReduce implements IteratorAggregate
 
     /**
      * Count of elements emitted during the Reduce phase
-     *
-     * @var int
      */
     protected int $counter = 0;
 
@@ -120,8 +112,6 @@ class MapReduce implements IteratorAggregate
     /**
      * Returns an iterator with the end result of running the Map and Reduce
      * phases on the original data
-     *
-     * @return \Traversable
      */
     public function getIterator(): Traversable
     {
@@ -139,7 +129,6 @@ class MapReduce implements IteratorAggregate
      * @param mixed $val The record itself to store in the bucket
      * @param mixed $bucket the name of the bucket where to put the record
      * @param mixed $key An optional key to assign to the value
-     * @return void
      */
     public function emitIntermediate(mixed $val, mixed $bucket, mixed $key = null): void
     {
@@ -158,7 +147,6 @@ class MapReduce implements IteratorAggregate
      *
      * @param mixed $val The value to be appended to the final list of results
      * @param mixed $key An optional key to assign to the value
-     * @return void
      */
     public function emit(mixed $val, mixed $key = null): void
     {
@@ -171,7 +159,6 @@ class MapReduce implements IteratorAggregate
      * and calls the mapper function for each record, then for each intermediate
      * bucket created during the Map phase call the reduce function.
      *
-     * @return void
      * @throws \LogicException if emitIntermediate was called but no reducer function
      * was provided
      */

@@ -48,7 +48,6 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
      * @param array|null $parsedBody $_POST superglobal
      * @param array|null $cookies $_COOKIE superglobal
      * @param array|null $files $_FILES superglobal
-     * @return \Cake\Http\ServerRequest
      * @throws \InvalidArgumentException for invalid file values
      */
     public static function fromGlobals(
@@ -103,7 +102,6 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
      *
      * @param array $parsedBody Parsed body.
      * @param \Cake\Http\ServerRequest $request Request instance.
-     * @return \Cake\Http\ServerRequest
      */
     protected static function marshalBodyAndRequestMethod(array $parsedBody, ServerRequest $request): ServerRequest
     {
@@ -147,7 +145,6 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
      * still allowing custom methods like the WebDAV `VERSION-CONTROL`.
      *
      * @param mixed $method The method from the `_method` field or `X-Http-Method-Override` header.
-     * @return string
      * @throws \Cake\Http\Exception\BadRequestException When the method is not a valid override value.
      */
     protected static function normalizeOverrideMethod(mixed $method): string
@@ -167,7 +164,6 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
      *
      * @param array $files Files array for normalization and merging in parsed body.
      * @param \Cake\Http\ServerRequest $request Request instance.
-     * @return \Cake\Http\ServerRequest
      */
     protected static function marshalFiles(array $files, ServerRequest $request): ServerRequest
     {
@@ -191,7 +187,6 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
      * in `$_SERVER`.
      *
      * @param array $server The SERVER data to normalize.
-     * @return array
      */
     protected static function normalizeServer(array $server): array
     {
@@ -260,7 +255,6 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
      * Recognize parallel PHP upload attributes by their leaf types, not form field names.
      *
      * @param array $files Candidate file specification or nested form group.
-     * @return bool
      */
     protected static function isFileSpecification(array $files): bool
     {
@@ -276,7 +270,6 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
      * @param mixed $tmpName Filename or filename tree.
      * @param mixed $size Size or size tree.
      * @param mixed $error Error code or error tree.
-     * @return bool
      */
     protected static function isFileAttributeTree(mixed $tmpName, mixed $size, mixed $error): bool
     {
@@ -364,7 +357,6 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
      *     instance based on it.
      * @param array $serverParams Array of SAPI parameters with which to seed
      *     the generated request instance.
-     * @return \Cake\Http\ServerRequest
      * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingNativeTypeHint
      */
     public function createServerRequest(string $method, $uri, array $serverParams = []): ServerRequest

@@ -117,7 +117,7 @@ class ConnectionHelperTest extends TestCase
     public function testRunWithoutConstraintsWrapsInTransactionWhenDriverRequiresIt(): void
     {
         $connection = ConnectionManager::get('test');
-        assert($connection instanceof Connection);
+        $this->assertInstanceOf(Connection::class, $connection);
         $driver = $connection->getWriteDriver();
 
         $this->skipIf(
@@ -149,7 +149,7 @@ class ConnectionHelperTest extends TestCase
     public function testRunWithoutConstraintsSkipsTransactionWhenDriverSupportsIt(): void
     {
         $connection = ConnectionManager::get('test');
-        assert($connection instanceof Connection);
+        $this->assertInstanceOf(Connection::class, $connection);
         $driver = $connection->getWriteDriver();
 
         $this->skipIf(

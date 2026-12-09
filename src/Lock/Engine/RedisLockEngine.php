@@ -57,8 +57,6 @@ class RedisLockEngine extends LockEngine
 {
     /**
      * Redis connection.
-     *
-     * @var \Redis|\RedisCluster
      */
     protected Redis|RedisCluster $redis;
 

@@ -60,22 +60,16 @@ class Digest implements AuthenticationInterface
 
     /**
      * Algorithm
-     *
-     * @var string
      */
     protected string $algorithm;
 
     /**
      * Hash type
-     *
-     * @var string
      */
     protected string $hashType;
 
     /**
      * Is Sess algorithm
-     *
-     * @var bool
      */
     protected bool $isSessAlgorithm = false;
 
@@ -90,7 +84,6 @@ class Digest implements AuthenticationInterface
      * Set algorithm based on credentials
      *
      * @param array $credentials authentication params
-     * @return void
      */
     protected function setAlgorithm(array $credentials): void
     {
@@ -164,9 +157,6 @@ class Digest implements AuthenticationInterface
         return $credentials;
     }
 
-    /**
-     * @return string
-     */
     protected function generateCnonce(): string
     {
         return uniqid();
@@ -177,7 +167,6 @@ class Digest implements AuthenticationInterface
      *
      * @param \Cake\Http\Client\Request $request The request object.
      * @param array<string, mixed> $credentials Authentication credentials.
-     * @return string
      */
     protected function generateHeader(Request $request, #[SensitiveParameter] array $credentials): string
     {

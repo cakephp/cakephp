@@ -36,15 +36,11 @@ class HelpCommand extends BaseCommand implements CommandCollectionAwareInterface
 {
     /**
      * The command collection to get help on.
-     *
-     * @var \Cake\Console\CommandCollection
      */
     protected CommandCollection $commands;
 
     /**
      * The header line rendered above command listings.
-     *
-     * @var string|null
      */
     protected ?string $headerLine = null;
 
@@ -60,7 +56,6 @@ class HelpCommand extends BaseCommand implements CommandCollectionAwareInterface
      * Set the header line rendered above command listings.
      *
      * @param string $headerLine Header text including optional console markup.
-     * @return void
      */
     public function setHeaderLine(string $headerLine): void
     {
@@ -69,8 +64,6 @@ class HelpCommand extends BaseCommand implements CommandCollectionAwareInterface
 
     /**
      * Main function Prints out the list of commands.
-     *
-     * @return int|null
      */
     public function execute(): ?int
     {
@@ -122,7 +115,6 @@ class HelpCommand extends BaseCommand implements CommandCollectionAwareInterface
      * @param \Cake\Console\ConsoleIoInterface $io The console io
      * @param iterable<string, string|object> $commands The command collection to output.
      * @param bool $verbose Whether to show verbose output with descriptions.
-     * @return void
      */
     protected function asText(ConsoleIoInterface $io, iterable $commands, bool $verbose = false): void
     {
@@ -183,8 +175,6 @@ class HelpCommand extends BaseCommand implements CommandCollectionAwareInterface
 
     /**
      * Get the help output header line.
-     *
-     * @return string
      */
     protected function getHeaderLine(): string
     {
@@ -207,7 +197,6 @@ class HelpCommand extends BaseCommand implements CommandCollectionAwareInterface
      *
      * @param \Cake\Console\ConsoleIoInterface $io The console io
      * @param array<string, array<string>> $invert Inverted command map (class => names).
-     * @return void
      */
     protected function outputGrouped(ConsoleIoInterface $io, array $invert): void
     {
@@ -264,7 +253,6 @@ class HelpCommand extends BaseCommand implements CommandCollectionAwareInterface
      *
      * @param \Cake\Console\ConsoleIoInterface $io The console io
      * @param array<array{name: string, description: string}> $commands List of commands with names and descriptions.
-     * @return void
      */
     protected function outputCompactCommands(ConsoleIoInterface $io, array $commands): void
     {
@@ -355,7 +343,6 @@ class HelpCommand extends BaseCommand implements CommandCollectionAwareInterface
      * @param string $description The description text
      * @param int $maxWidth Maximum terminal width
      * @param int $maxChars Maximum total description characters (0 = unlimited)
-     * @return void
      */
     protected function outputWrappedLine(
         ConsoleIoInterface $io,
@@ -445,7 +432,6 @@ class HelpCommand extends BaseCommand implements CommandCollectionAwareInterface
      * Output relevant paths if defined
      *
      * @param \Cake\Console\ConsoleIoInterface $io IO object.
-     * @return void
      */
     protected function outputPaths(ConsoleIoInterface $io): void
     {
@@ -473,7 +459,6 @@ class HelpCommand extends BaseCommand implements CommandCollectionAwareInterface
 
     /**
      * @param non-empty-array<string> $names Names
-     * @return string
      */
     protected function getShortestName(array $names): string
     {
@@ -500,7 +485,6 @@ class HelpCommand extends BaseCommand implements CommandCollectionAwareInterface
      *
      * @param \Cake\Console\ConsoleIoInterface $io The console io
      * @param iterable<string, string|object> $commands The command collection to output
-     * @return void
      */
     protected function asXml(ConsoleIoInterface $io, iterable $commands): void
     {
@@ -527,7 +511,6 @@ class HelpCommand extends BaseCommand implements CommandCollectionAwareInterface
      * Gets the option parser instance and configures it.
      *
      * @param \Cake\Console\ConsoleOptionParser $parser The parser to build
-     * @return \Cake\Console\ConsoleOptionParser
      */
     protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {

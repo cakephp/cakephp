@@ -65,7 +65,6 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
      * Original fields are those that an entity was instantiated with.
      *
      * @param string $name Name
-     * @return bool
      */
     public function isOriginalField(string $name): bool;
 
@@ -106,14 +105,11 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
      * Returns whether this entity has errors.
      *
      * @param bool $includeNested true will check nested entities for hasErrors()
-     * @return bool
      */
     public function hasErrors(bool $includeNested = true): bool;
 
     /**
      * Returns all validation errors.
-     *
-     * @return array
      */
     public function getErrors(): array;
 
@@ -121,7 +117,6 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
      * Returns validation errors of a field
      *
      * @param string $field Field name to get the errors from
-     * @return array
      */
     public function getError(string $field): array;
 
@@ -165,7 +160,6 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
      * Checks if a field can be patched
      *
      * @param string $field Field name to check
-     * @return bool
      */
     public function isPatchable(string $field): bool;
 
@@ -179,8 +173,6 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
 
     /**
      * Returns the alias of the repository from which this entity came from.
-     *
-     * @return string
      */
     public function getSource(): string;
 
@@ -216,7 +208,6 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
      * and false in all other cases.
      *
      * @param string $field The field to check.
-     * @return bool
      */
     public function hasValue(string $field): bool;
 
@@ -245,7 +236,6 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
      * Returns the value of a field by name
      *
      * @param string $field the name of the field to retrieve
-     * @return mixed
      */
     public function &get(string $field): mixed;
 
@@ -260,9 +250,6 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
 
     /**
      * Returns whether a field has an original value
-     *
-     * @param string $field
-     * @return bool
      */
     public function hasOriginal(string $field): bool;
 
@@ -271,7 +258,6 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
      *
      * @param string $field The name of the field.
      * @param bool $allowFallback whether to allow falling back to the current field value if no original exists
-     * @return mixed
      */
     public function getOriginal(string $field, bool $allowFallback = true): mixed;
 
@@ -288,7 +274,6 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
      * The method will return `true` even when the field is set to `null`.
      *
      * @param array<string>|string $field The field to check.
-     * @return bool
      */
     public function has(array|string $field): bool;
 
@@ -331,8 +316,6 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
      * Sets the entire entity as clean, which means that it will appear as
      * no fields being modified or added at all. This is an useful call
      * for an initial object hydration
-     *
-     * @return void
      */
     public function clean(): void;
 

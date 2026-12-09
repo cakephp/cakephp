@@ -59,8 +59,6 @@ class PersistenceFailedException extends CakeException
 
     /**
      * Get the passed in entity
-     *
-     * @return \Cake\Datasource\EntityInterface
      */
     public function getEntity(): EntityInterface
     {

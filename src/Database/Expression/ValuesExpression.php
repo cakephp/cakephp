@@ -38,23 +38,17 @@ class ValuesExpression implements ExpressionInterface
 
     /**
      * Array of values to insert.
-     *
-     * @var array
      */
     protected array $values = [];
 
     /**
      * The Query object to use as a values expression
-     *
-     * @var \Cake\Database\Query|null
      */
     protected ?Query $query = null;
 
     /**
      * Whether values have been casted to expressions
      * already.
-     *
-     * @var bool
      */
     protected bool $castedExpressions = false;
 
@@ -76,7 +70,6 @@ class ValuesExpression implements ExpressionInterface
      *
      * @param \Cake\Database\Query|array $values Array of data to append into the insert, or
      *   a query for doing INSERT INTO .. SELECT style commands
-     * @return void
      * @throws \Cake\Database\Exception\DatabaseException When mixing array and Query data types.
      */
     public function add(Query|array $values): void
@@ -120,8 +113,6 @@ class ValuesExpression implements ExpressionInterface
 
     /**
      * Gets the columns to be inserted.
-     *
-     * @return array
      */
     public function getColumns(): array
     {
@@ -133,8 +124,6 @@ class ValuesExpression implements ExpressionInterface
      *
      * Because column names could be identifier quoted, we
      * need to strip the identifiers off of the columns.
-     *
-     * @return array
      */
     protected function columnNames(): array
     {
@@ -165,8 +154,6 @@ class ValuesExpression implements ExpressionInterface
 
     /**
      * Gets the values to be inserted.
-     *
-     * @return array
      */
     public function getValues(): array
     {
@@ -194,8 +181,6 @@ class ValuesExpression implements ExpressionInterface
     /**
      * Gets the query object to be used as the values expression to be evaluated
      * to insert records in the table.
-     *
-     * @return \Cake\Database\Query|null
      */
     public function getQuery(): ?Query
     {
@@ -286,8 +271,6 @@ class ValuesExpression implements ExpressionInterface
 
     /**
      * Converts values that need to be casted to expressions
-     *
-     * @return void
      */
     protected function processExpressions(): void
     {

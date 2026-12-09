@@ -22,6 +22,7 @@ use Cake\ORM\Association\Loader\SelectLoader;
 use Cake\ORM\Table;
 use Cake\Utility\Inflector;
 use Closure;
+
 use function Cake\Core\pluginSplit;
 
 /**
@@ -70,8 +71,6 @@ class HasOne extends Association
 
     /**
      * Returns default property name based on association name.
-     *
-     * @return string
      */
     protected function propertyName(): string
     {
@@ -86,7 +85,6 @@ class HasOne extends Association
      * or required information if the row in 'source' did not exist.
      *
      * @param \Cake\ORM\Table $side The potential Table with ownership
-     * @return bool
      */
     public function isOwningSide(Table $side): bool
     {
@@ -95,8 +93,6 @@ class HasOne extends Association
 
     /**
      * Get the relationship type.
-     *
-     * @return string
      */
     public function type(): string
     {

@@ -107,8 +107,6 @@ trait EntityTrait
      * Indicates whether this entity is yet to be persisted.
      * Entities default to assuming they are new. You can use Table::persisted()
      * to set the new flag on an entity based on records in the database.
-     *
-     * @var bool
      */
     protected bool $new = true;
 
@@ -142,15 +140,11 @@ trait EntityTrait
 
     /**
      * The alias of the repository this entity came from
-     *
-     * @var string
      */
     protected string $registryAlias = '';
 
     /**
      * Storing the current visitation status while recursing through entities getting errors.
-     *
-     * @var bool
      */
     protected bool $hasBeenVisited = false;
 
@@ -158,8 +152,6 @@ trait EntityTrait
      * Whether the presence of a field is checked when accessing a property.
      *
      * If enabled an exception will be thrown when trying to access a non-existent property.
-     *
-     * @var bool
      */
     protected bool $requireFieldPresence = false;
 
@@ -192,7 +184,6 @@ trait EntityTrait
      * Magic getter to access fields that have been set in this entity
      *
      * @param string $field Name of the field to access
-     * @return mixed
      */
     public function &__get(string $field): mixed
     {
@@ -204,7 +195,6 @@ trait EntityTrait
      *
      * @param string $field The name of the field to set
      * @param mixed $value The value to set to the field
-     * @return void
      */
     public function __set(string $field, mixed $value): void
     {
@@ -216,7 +206,6 @@ trait EntityTrait
      * and is not set to null.
      *
      * @param string $field The field to check.
-     * @return bool
      */
     public function __isset(string $field): bool
     {
@@ -227,7 +216,6 @@ trait EntityTrait
      * Removes a field from this entity
      *
      * @param string $field The field to unset
-     * @return void
      */
     public function __unset(string $field): void
     {
@@ -402,7 +390,6 @@ trait EntityTrait
      * may have changed internally.
      *
      * @param string $field The field to check.
-     * @return bool
      */
     protected function isModified(string $field, mixed $value): bool
     {
@@ -436,7 +423,6 @@ trait EntityTrait
      * Returns the value of a field by name
      *
      * @param string $field the name of the field to retrieve
-     * @return mixed
      * @throws \InvalidArgumentException if an empty field name is passed
      * @throws \Cake\Datasource\Exception\MissingPropertyException when field does not exist and requireFieldPresence is enabled
      */
@@ -452,7 +438,6 @@ trait EntityTrait
      *
      * @param string $field the name of the field to retrieve
      * @param bool $requireFieldPresence Whether to throw an exception if the field is not present
-     * @return mixed
      * @throws \InvalidArgumentException if an empty field name is passed
      * @throws \Cake\Datasource\Exception\MissingPropertyException If property does not exist and $requireFieldPresence
      */
@@ -505,9 +490,6 @@ trait EntityTrait
 
     /**
      * Returns whether a field has an original value
-     *
-     * @param string $field
-     * @return bool
      */
     public function hasOriginal(string $field): bool
     {
@@ -519,7 +501,6 @@ trait EntityTrait
      *
      * @param string $field the name of the field for which original value is retrieved.
      * @param bool $allowFallback whether to allow falling back to the current field value if no original exists
-     * @return mixed
      * @throws \InvalidArgumentException if an empty field name is passed or if the field has no original value and $allowFallback is false
      */
     public function getOriginal(string $field, bool $allowFallback = true): mixed
@@ -582,7 +563,6 @@ trait EntityTrait
      * present for the method to return `true`.
      *
      * @param array<string>|string $field The field or fields to check.
-     * @return bool
      */
     public function has(array|string $field): bool
     {
@@ -615,7 +595,6 @@ trait EntityTrait
      * and false in all other cases.
      *
      * @param string $field The field to check.
-     * @return bool
      */
     public function hasValue(string $field): bool
     {
@@ -785,7 +764,6 @@ trait EntityTrait
      * Implements $entity[$offset];
      *
      * @param string $offset The offset to get.
-     * @return mixed
      */
     public function &offsetGet(mixed $offset): mixed
     {
@@ -797,7 +775,6 @@ trait EntityTrait
      *
      * @param string $offset The offset to set.
      * @param mixed $value The value to set.
-     * @return void
      */
     public function offsetSet(mixed $offset, mixed $value): void
     {
@@ -808,7 +785,6 @@ trait EntityTrait
      * Implements unset($result[$offset]);
      *
      * @param string $offset The offset to remove.
-     * @return void
      */
     public function offsetUnset(mixed $offset): void
     {
@@ -932,8 +908,6 @@ trait EntityTrait
 
     /**
      * Returns whether a field is an original one
-     *
-     * @return bool
      */
     public function isOriginalField(string $name): bool
     {
@@ -956,7 +930,6 @@ trait EntityTrait
      * Normally there is no need to call this method manually.
      *
      * @param array<string>|string $field the name of a field or a list of fields to set as original
-     * @param bool $merge
      * @return $this
      */
     protected function setOriginalField(string|array $field, bool $merge = true): static
@@ -1025,8 +998,6 @@ trait EntityTrait
      * Sets the entire entity as clean, which means that it will appear as
      * no fields being modified or added at all. This is an useful call
      * for an initial object hydration
-     *
-     * @return void
      */
     public function clean(): void
     {
@@ -1073,7 +1044,6 @@ trait EntityTrait
      * Returns whether this entity has errors.
      *
      * @param bool $includeNested true will check nested entities for hasErrors()
-     * @return bool
      */
     public function hasErrors(bool $includeNested = true): bool
     {
@@ -1108,8 +1078,6 @@ trait EntityTrait
 
     /**
      * Returns all validation errors.
-     *
-     * @return array
      */
     public function getErrors(): array
     {
@@ -1128,7 +1096,7 @@ trait EntityTrait
         try {
             $errors =
                 $this->errors
-                + new Collection($values)->filter(function ($value) {
+                + new Collection($values)->filter(function ($value): bool {
                     return is_array($value) || $value instanceof EntityInterface;
                 })
                     ->map(function ($value) {
@@ -1148,7 +1116,6 @@ trait EntityTrait
      * Returns validation errors of a field
      *
      * @param string $field Field name to get the errors from
-     * @return array
      */
     public function getError(string $field): array
     {
@@ -1294,7 +1261,6 @@ trait EntityTrait
      * Reads if there are errors for one or many objects.
      *
      * @param \Cake\Datasource\EntityInterface|array $object The object to read errors from.
-     * @return bool
      */
     protected function readHasErrors(mixed $object): bool
     {
@@ -1318,7 +1284,6 @@ trait EntityTrait
      *
      * @param \Cake\Datasource\EntityInterface|iterable $object The object to read errors from.
      * @param string|null $path The field name for errors.
-     * @return array
      */
     protected function readError(EntityInterface|iterable $object, ?string $path = null): array
     {
@@ -1355,7 +1320,6 @@ trait EntityTrait
      * Get a single value of an invalid field. Returns null if not set.
      *
      * @param string $field The name of the field.
-     * @return mixed|null
      */
     public function getInvalidField(string $field): mixed
     {
@@ -1461,7 +1425,6 @@ trait EntityTrait
      * ```
      *
      * @param string $field Field name to check
-     * @return bool
      */
     public function isPatchable(string $field): bool
     {
@@ -1472,8 +1435,6 @@ trait EntityTrait
 
     /**
      * Returns the alias of the repository from which this entity came from.
-     *
-     * @return string
      */
     public function getSource(): string
     {
@@ -1497,7 +1458,6 @@ trait EntityTrait
      * Checks if a property exists and is not restricted.
      *
      * @param string $field The field name to check.
-     * @return bool
      */
     protected function propertyExists(string $field): bool
     {
@@ -1540,7 +1500,6 @@ trait EntityTrait
      *
      * @param string $field The field name.
      * @param mixed $value The value to set.
-     * @return void
      */
     protected function setRawValue(string $field, mixed $value): void
     {
@@ -1567,7 +1526,6 @@ trait EntityTrait
      * Falls back to $dynamicFields for fields without a concrete property.
      *
      * @param string $field The field name.
-     * @return mixed
      */
     protected function getRawValue(string $field): mixed
     {
@@ -1616,8 +1574,6 @@ trait EntityTrait
      * Clear the reflection cache.
      *
      * Useful for testing where entity classes may be dynamically defined.
-     *
-     * @return void
      */
     public static function clearReflectionCache(): void
     {

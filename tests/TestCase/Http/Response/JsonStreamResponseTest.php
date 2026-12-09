@@ -26,6 +26,23 @@ use Throwable;
 
 class JsonStreamResponseTest extends TestCase
 {
+    protected ?bool $originalDebug = null;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // Save and disable debug mode for consistent test output
+        $this->originalDebug = Configure::read('debug');
+        Configure::write('debug', false);
+    }
+
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+        // Restore debug mode
+        Configure::write('debug', $this->originalDebug);
+    }
+
     /**
      * @param array<string, mixed> $options Invalid streaming options.
      */
@@ -55,26 +72,6 @@ class JsonStreamResponseTest extends TestCase
         $response = new JsonStreamResponse([1]);
         $this->expectException(InvalidArgumentException::class);
         $response->withStreamOptions(['transform' => false]);
-    }
-
-    /**
-     * @var bool|null
-     */
-    protected ?bool $originalDebug = null;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        // Save and disable debug mode for consistent test output
-        $this->originalDebug = Configure::read('debug');
-        Configure::write('debug', false);
-    }
-
-    protected function tearDown(): void
-    {
-        parent::tearDown();
-        // Restore debug mode
-        Configure::write('debug', $this->originalDebug);
     }
 
     /**
@@ -169,7 +166,7 @@ class JsonStreamResponseTest extends TestCase
         ];
 
         $response = new JsonStreamResponse($data, [
-            'transform' => fn($item) => ['id' => $item->id, 'name' => $item->name],
+            'transform' => fn($item): array => ['id' => $item->id, 'name' => $item->name],
         ]);
         $body = $this->getStreamedBody($response);
 
@@ -453,7 +450,7 @@ class JsonStreamResponseTest extends TestCase
         $response = new JsonStreamResponse($generator(), [
             'envelope' => ['meta' => ['total' => 3, 'page' => 1]],
             'dataKey' => 'articles',
-            'transform' => fn($item) => [
+            'transform' => fn($item): array => [
                 'id' => $item->id,
                 'title' => $item->title,
             ],

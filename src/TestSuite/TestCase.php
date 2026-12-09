@@ -44,6 +44,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase as BaseTestCase;
 use ReflectionClass;
 use ReflectionException;
+
 use function Cake\Core\pluginSplit;
 
 /**
@@ -61,22 +62,15 @@ abstract class TestCase extends BaseTestCase
      */
     protected array $fixtures = [];
 
-    /**
-     * @var \Cake\TestSuite\Fixture\FixtureStrategyInterface|null
-     */
     protected ?FixtureStrategyInterface $fixtureStrategy = null;
 
     /**
      * Configure values to restore at end of test.
-     *
-     * @var array
      */
     protected array $configure = [];
 
     /**
      * Plugins to be loaded after app instance is created ContainerStubTrait::creatApp()
-     *
-     * @var array
      */
     protected array $appPluginsToLoad = [];
 
@@ -87,9 +81,6 @@ abstract class TestCase extends BaseTestCase
      */
     private array $pluginsBeforeTest = [];
 
-    /**
-     * @var \Cake\Error\PhpError|null
-     */
     private ?PhpError $capturedError = null;
 
     /**
@@ -97,7 +88,6 @@ abstract class TestCase extends BaseTestCase
      *
      * @param bool $shouldSkip Whether the test should be skipped.
      * @param string $message The message to display.
-     * @return bool
      */
     public function skipIf(bool $shouldSkip, string $message = ''): bool
     {
@@ -113,7 +103,6 @@ abstract class TestCase extends BaseTestCase
      *
      * @param int $errorLevel value of error_reporting() that needs to use
      * @param \Closure $callable Closure that will receive asserts
-     * @return void
      */
     public function withErrorReporting(int $errorLevel, Closure $callable): void
     {
@@ -142,7 +131,7 @@ abstract class TestCase extends BaseTestCase
 
         $this->capturedError = null;
         set_error_handler(
-            function (int $code, string $description, string $file, int $line) {
+            function (int $code, string $description, string $file, int $line): bool {
                 $trace = Debugger::trace(['start' => 1, 'format' => 'points']);
                 assert(is_array($trace));
                 $this->capturedError = new PhpError($code, $description, $file, $line, $trace);
@@ -171,7 +160,6 @@ abstract class TestCase extends BaseTestCase
      * @param \Closure $callable callable function that will receive asserts.
      * @param int $type Error level to expect, E_DEPRECATED or E_USER_DEPRECATED.
      * @param string|null $phpVersion If set, only applies to this version forward, e.g. `8.4`.
-     * @return void
      */
     public function deprecated(Closure $callable, int $type = E_USER_DEPRECATED, ?string $phpVersion = null): void
     {
@@ -222,8 +210,6 @@ abstract class TestCase extends BaseTestCase
      * This method is called between test and tearDown().
      *
      * Gets the count of expectations on the mocks produced through Mockery.
-     *
-     * @return void
      */
     protected function assertPostConditions(): void
     {
@@ -239,8 +225,6 @@ abstract class TestCase extends BaseTestCase
      * Setup the test case, backup the static object values so they can be restored.
      * Specifically backs up the contents of Configure and paths in App if they have
      * not already been backed up.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -266,8 +250,6 @@ abstract class TestCase extends BaseTestCase
 
     /**
      * teardown any static object changes and restore them.
-     *
-     * @return void
      */
     protected function tearDown(): void
     {
@@ -289,8 +271,6 @@ abstract class TestCase extends BaseTestCase
 
     /**
      * Initialized and loads any use fixtures.
-     *
-     * @return void
      */
     protected function setupFixtures(): void
     {
@@ -302,8 +282,6 @@ abstract class TestCase extends BaseTestCase
 
     /**
      * Unloads any use fixtures.
-     *
-     * @return void
      */
     protected function teardownFixtures(): void
     {
@@ -315,8 +293,6 @@ abstract class TestCase extends BaseTestCase
 
     /**
      * Returns fixture strategy used by these tests.
-     *
-     * @return \Cake\TestSuite\Fixture\FixtureStrategyInterface
      */
     protected function getFixtureStrategy(): FixtureStrategyInterface
     {
@@ -335,7 +311,6 @@ abstract class TestCase extends BaseTestCase
      * and plugins being loaded.
      *
      * @param array|null $appArgs Constructor parameters for the application class.
-     * @return void
      * @since 4.0.1
      */
     public function loadRoutes(?array $appArgs = null): void
@@ -361,17 +336,12 @@ abstract class TestCase extends BaseTestCase
      * elements in CakePHP or applications.
      *
      * @param array $plugins List of Plugins to load.
-     * @return \Cake\Http\BaseApplication
      */
     public function loadPlugins(array $plugins = []): BaseApplication
     {
         $this->appPluginsToLoad = $plugins;
 
         $app = new class('') extends BaseApplication {
-            /**
-             * @param \Cake\Http\MiddlewareQueue $middlewareQueue
-             * @return \Cake\Http\MiddlewareQueue
-             */
             public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
             {
                 return $middlewareQueue;
@@ -468,7 +438,6 @@ abstract class TestCase extends BaseTestCase
      * Useful in test case teardown methods.
      *
      * @param array<string> $names A list of plugins you want to remove.
-     * @return void
      */
     public function removePlugins(array $names = []): void
     {
@@ -480,8 +449,6 @@ abstract class TestCase extends BaseTestCase
 
     /**
      * Restore the plugins that were loaded before the test, if the test changed them.
-     *
-     * @return void
      */
     private function restorePlugins(): void
     {
@@ -499,8 +466,6 @@ abstract class TestCase extends BaseTestCase
      * Clear all plugins from the global plugin collection.
      *
      * Useful in test case teardown methods.
-     *
-     * @return void
      */
     public function clearPlugins(): void
     {
@@ -513,7 +478,6 @@ abstract class TestCase extends BaseTestCase
      * @param string $name Event name
      * @param \Cake\Event\EventManager|null $eventManager Event manager to check, defaults to global event manager
      * @param string $message Assertion failure message
-     * @return void
      */
     public function assertEventFired(string $name, ?EventManager $eventManager = null, string $message = ''): void
     {
@@ -533,7 +497,6 @@ abstract class TestCase extends BaseTestCase
      * @param mixed $dataValue Data value
      * @param \Cake\Event\EventManager|null $eventManager Event manager to check, defaults to global event manager
      * @param string $message Assertion failure message
-     * @return void
      */
     public function assertEventFiredWith(
         string $name,
@@ -555,7 +518,6 @@ abstract class TestCase extends BaseTestCase
      * @param string $expected The expected value.
      * @param string $result The actual value.
      * @param string $message The message to use for failure.
-     * @return void
      */
     public function assertTextNotEquals(string $expected, string $result, string $message = ''): void
     {
@@ -571,7 +533,6 @@ abstract class TestCase extends BaseTestCase
      * @param string $expected The expected value.
      * @param string $result The actual value.
      * @param string $message The message to use for failure.
-     * @return void
      */
     public function assertTextEquals(string $expected, string $result, string $message = ''): void
     {
@@ -587,7 +548,6 @@ abstract class TestCase extends BaseTestCase
      * @param non-empty-string $prefix The prefix to check for.
      * @param string $string The string to search in.
      * @param string $message The message to use for failure.
-     * @return void
      */
     public function assertTextStartsWith(string $prefix, string $string, string $message = ''): void
     {
@@ -604,7 +564,6 @@ abstract class TestCase extends BaseTestCase
      * @param non-empty-string $prefix The prefix to not find.
      * @param string $string The string to search.
      * @param string $message The message to use for failure.
-     * @return void
      */
     public function assertTextStartsNotWith(string $prefix, string $string, string $message = ''): void
     {
@@ -621,7 +580,6 @@ abstract class TestCase extends BaseTestCase
      * @param non-empty-string $suffix The suffix to find.
      * @param string $string The string to search.
      * @param string $message The message to use for failure.
-     * @return void
      */
     public function assertTextEndsWith(string $suffix, string $string, string $message = ''): void
     {
@@ -638,7 +596,6 @@ abstract class TestCase extends BaseTestCase
      * @param non-empty-string $suffix The suffix to not find.
      * @param string $string The string to search.
      * @param string $message The message to use for failure.
-     * @return void
      */
     public function assertTextEndsNotWith(string $suffix, string $string, string $message = ''): void
     {
@@ -656,7 +613,6 @@ abstract class TestCase extends BaseTestCase
      * @param string $haystack The string to search through.
      * @param string $message The message to display on failure.
      * @param bool $ignoreCase Whether the search should be case-sensitive.
-     * @return void
      */
     public function assertTextContains(
         string $needle,
@@ -682,7 +638,6 @@ abstract class TestCase extends BaseTestCase
      * @param string $haystack The string to search through.
      * @param string $message The message to display on failure.
      * @param bool $ignoreCase Whether the search should be case-sensitive.
-     * @return void
      */
     public function assertTextNotContains(
         string $needle,
@@ -706,7 +661,6 @@ abstract class TestCase extends BaseTestCase
      * @param string $expected The expected sql
      * @param string $actual The sql to compare
      * @param string $message The message to display on failure
-     * @return void
      */
     public function assertEqualsSql(
         string $expected,
@@ -725,7 +679,6 @@ abstract class TestCase extends BaseTestCase
      * @param string $pattern The expected sql pattern
      * @param string $actual The sql to compare
      * @param bool $optional Whether quote characters (marked with <>) are optional
-     * @return void
      */
     public function assertRegExpSql(string $pattern, string $actual, bool $optional = false): void
     {
@@ -777,7 +730,6 @@ abstract class TestCase extends BaseTestCase
      * @param array $expected An array, see above
      * @param string $string An HTML/XHTML/XML string
      * @param bool $fullDebug Whether more verbose output should be used.
-     * @return bool
      */
     public function assertHtml(array $expected, string $string, bool $fullDebug = false): bool
     {
@@ -1213,7 +1165,6 @@ abstract class TestCase extends BaseTestCase
     /**
      * @param string $regex A regex to match against the warning message
      * @param \Closure $callable Callable which should trigger the warning
-     * @return void
      * @throws \Exception
      */
     public function expectNoticeMessageMatches(string $regex, Closure $callable): void
@@ -1224,7 +1175,6 @@ abstract class TestCase extends BaseTestCase
     /**
      * @param string $regex A regex to match against the deprecation message
      * @param \Closure $callable Callable which should trigger the warning
-     * @return void
      * @throws \Exception
      */
     public function expectDeprecationMessageMatches(string $regex, Closure $callable): void
@@ -1235,7 +1185,6 @@ abstract class TestCase extends BaseTestCase
     /**
      * @param string $regex A regex to match against the warning message
      * @param \Closure $callable Callable which should trigger the warning
-     * @return void
      * @throws \Exception
      */
     public function expectWarningMessageMatches(string $regex, Closure $callable): void
@@ -1246,7 +1195,6 @@ abstract class TestCase extends BaseTestCase
     /**
      * @param string $regex A regex to match against the error message
      * @param \Closure $callable Callable which should trigger the warning
-     * @return void
      * @throws \Exception
      */
     public function expectErrorMessageMatches(string $regex, Closure $callable): void
@@ -1258,7 +1206,6 @@ abstract class TestCase extends BaseTestCase
      * @param string $regex A regex to match against the warning message
      * @param \Closure $callable Callable which should trigger the warning
      * @param int $errorLevel The error level to listen to
-     * @return void
      * @throws \Exception
      */
     protected function expectErrorHandlerMessageMatches(string $regex, Closure $callable, int $errorLevel): void

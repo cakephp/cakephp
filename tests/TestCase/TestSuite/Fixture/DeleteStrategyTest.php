@@ -169,7 +169,6 @@ class DeleteStrategyTest extends TestCase
      * Removes the rows inserted by this test case's fixtures, children first.
      *
      * @param \Cake\Database\Connection $connection Test connection
-     * @return void
      */
     protected function emptyTables(Connection $connection): void
     {
@@ -182,7 +181,6 @@ class DeleteStrategyTest extends TestCase
     /**
      * @param \Cake\Database\Connection $connection Test connection
      * @param string $table Table name
-     * @return array
      */
     protected function readTable(Connection $connection, string $table): array
     {

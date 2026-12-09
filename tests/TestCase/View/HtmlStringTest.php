@@ -18,11 +18,12 @@ namespace Cake\Test\TestCase\View;
 
 use Cake\TestSuite\TestCase;
 use Cake\View\HtmlString;
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+
 use function Cake\Core\h;
 
 /**
@@ -95,7 +96,7 @@ class HtmlStringTest extends TestCase
      */
     public function testCustomHtmlStringable(): void
     {
-        $html = Mockery::mock(HtmlStringable::class);
+        $html = Mockery::mock(HtmlStringableInterface::class);
         $html->shouldReceive('__toString')->andReturn('<em>Custom</em>');
 
         $this->assertSame('<em>Custom</em>', HtmlString::render($html));

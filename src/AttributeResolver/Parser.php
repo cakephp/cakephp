@@ -354,7 +354,6 @@ class Parser
      * Detect declaring class kind from reflection.
      *
      * @param \ReflectionClass<object> $reflection Class reflection
-     * @return \Cake\AttributeResolver\Enum\DeclaringClassType
      */
     protected function getDeclaringClassType(ReflectionClass $reflection): DeclaringClassType
     {
@@ -433,7 +432,6 @@ class Parser
      * Detect method visibility from reflection metadata.
      *
      * @param \ReflectionMethod $method Method reflection
-     * @return \Cake\AttributeResolver\Enum\MethodVisibility
      */
     protected function getMethodVisibility(ReflectionMethod $method): MethodVisibility
     {

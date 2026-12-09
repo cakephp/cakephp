@@ -19,6 +19,7 @@ namespace Cake\Test\TestCase\ORM\Query;
 use Cake\Database\Driver\Postgres;
 use Cake\ORM\Query\SelectQuery;
 use Cake\TestSuite\TestCase;
+
 use function Cake\Database\Expression\lessThan;
 
 class CaseExpressionQueryTest extends TestCase
@@ -32,7 +33,7 @@ class CaseExpressionQueryTest extends TestCase
         $query = $this->getTableLocator()
             ->get('Products')
             ->unhydratedFind()
-            ->select(function (SelectQuery $query) {
+            ->select(function (SelectQuery $query): array {
                 return [
                     'name',
                     'price',
@@ -72,7 +73,7 @@ class CaseExpressionQueryTest extends TestCase
         $query = $this->getTableLocator()
             ->get('Products')
             ->unhydratedFind()
-            ->select(function (SelectQuery $query) {
+            ->select(function (SelectQuery $query): array {
                 $expression = $query->expr()
                     ->case()
                     ->when(['Products.price' => lessThan(20)])

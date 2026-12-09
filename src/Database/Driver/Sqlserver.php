@@ -88,15 +88,11 @@ class Sqlserver extends Driver
 
     /**
      * String used to start a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $startQuote = '[';
 
     /**
      * String used to end a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $endQuote = ']';
 
@@ -109,7 +105,6 @@ class Sqlserver extends Driver
      * information see: https://github.com/Microsoft/msphpsql/issues/65).
      *
      * @throws \InvalidArgumentException if an unsupported setting is in the driver config
-     * @return void
      */
     public function connect(): void
     {
@@ -436,7 +431,7 @@ class Sqlserver extends Driver
         $query->distinct(false);
 
         $order = new OrderByExpression($distinct);
-        $query->select(function (Query $q) use ($distinct, $order) {
+        $query->select(function (Query $q) use ($distinct, $order): array {
             $over = $q->expr('ROW_NUMBER() OVER')
                 ->add('(PARTITION BY')
                 ->add($q->expr()->add($distinct)->setConjunction(','))
@@ -487,7 +482,6 @@ class Sqlserver extends Driver
      * SQL dialect.
      *
      * @param \Cake\Database\Expression\StringAggExpression $expression The expression to convert to TSQL.
-     * @return void
      */
     protected function transformStringAggExpression(StringAggExpression $expression): void
     {
@@ -500,7 +494,6 @@ class Sqlserver extends Driver
      * SQL dialect.
      *
      * @param \Cake\Database\Expression\FunctionExpression $expression The function expression to convert to TSQL.
-     * @return void
      */
     protected function transformFunctionExpression(FunctionExpression $expression): void
     {

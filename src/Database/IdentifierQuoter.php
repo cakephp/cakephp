@@ -48,7 +48,6 @@ class IdentifierQuoter
      * be used safely in queries without the risk of using reserved words
      *
      * @param string $identifier The identifier to quote.
-     * @return string
      */
     public function quoteIdentifier(string $identifier): string
     {
@@ -110,7 +109,6 @@ class IdentifierQuoter
      * quotes them
      *
      * @param \Cake\Database\Query $query The query to have its identifiers quoted
-     * @return \Cake\Database\Query
      */
     public function quote(Query $query): Query
     {
@@ -137,7 +135,6 @@ class IdentifierQuoter
      * Quotes identifiers inside expression objects
      *
      * @param \Cake\Database\ExpressionInterface $expression The expression object to walk and quote.
-     * @return void
      */
     public function quoteExpression(ExpressionInterface $expression): void
     {
@@ -154,7 +151,6 @@ class IdentifierQuoter
      *
      * @param \Cake\Database\Query $query The query to quote.
      * @param array<string> $parts Query clauses.
-     * @return void
      */
     protected function quoteParts(Query $query, array $parts): void
     {
@@ -227,7 +223,6 @@ class IdentifierQuoter
      * Quotes all identifiers in each of the clauses of a SELECT query
      *
      * @param \Cake\Database\Query\SelectQuery<mixed> $query The query to quote.
-     * @return void
      */
     protected function quoteSelect(SelectQuery $query): void
     {
@@ -244,7 +239,6 @@ class IdentifierQuoter
      * Quotes all identifiers in each of the clauses of a DELETE query
      *
      * @param \Cake\Database\Query\DeleteQuery $query The query to quote.
-     * @return void
      */
     protected function quoteDelete(DeleteQuery $query): void
     {
@@ -261,7 +255,6 @@ class IdentifierQuoter
      * Quotes the table name and columns for an insert query
      *
      * @param \Cake\Database\Query\InsertQuery $query The insert query to quote.
-     * @return void
      */
     protected function quoteInsert(InsertQuery $query): void
     {
@@ -284,7 +277,6 @@ class IdentifierQuoter
      * Quotes the table name for an update query
      *
      * @param \Cake\Database\Query\UpdateQuery $query The update query to quote.
-     * @return void
      */
     protected function quoteUpdate(UpdateQuery $query): void
     {
@@ -299,7 +291,6 @@ class IdentifierQuoter
      * Quotes identifiers in expression objects implementing the field interface
      *
      * @param \Cake\Database\Expression\FieldInterface $expression The expression to quote.
-     * @return void
      */
     protected function quoteComparison(FieldInterface $expression): void
     {
@@ -324,7 +315,6 @@ class IdentifierQuoter
      * and will not have identifiers quoted.
      *
      * @param \Cake\Database\Expression\OrderByExpression $expression The expression to quote.
-     * @return void
      */
     protected function quoteOrderBy(OrderByExpression $expression): void
     {
@@ -346,7 +336,6 @@ class IdentifierQuoter
      * Quotes identifiers in "order by" expression objects
      *
      * @param \Cake\Database\Expression\IdentifierExpression $expression The identifiers to quote.
-     * @return void
      */
     protected function quoteIdentifierExpression(IdentifierExpression $expression): void
     {

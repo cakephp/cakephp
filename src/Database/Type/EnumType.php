@@ -37,8 +37,6 @@ class EnumType extends BaseType
 {
     /**
      * The type of the enum which is either string or int
-     *
-     * @var string
      */
     protected string $backingType;
 
@@ -60,7 +58,7 @@ class EnumType extends BaseType
                 $this->enumClassName,
                 $name,
                 $e->getMessage(),
-            ));
+            ), previous: $e);
         }
 
         $namedType = $reflectionEnum->getBackingType();
@@ -78,7 +76,6 @@ class EnumType extends BaseType
      *
      * @param mixed $value The value to convert.
      * @param \Cake\Database\Driver $driver The driver instance to convert with.
-     * @return string|int|null
      * @throws \InvalidArgumentException When the given value is not a valid value for the associated enum
      */
     public function toDatabase(mixed $value, Driver $driver): string|int|null
@@ -108,14 +105,14 @@ class EnumType extends BaseType
                     get_debug_type($value),
                     $this->backingType,
                     $this->enumClassName,
-                ));
+                ), previous: $exception);
             }
 
             throw new InvalidArgumentException(sprintf(
                 '`%s` is not a valid value for `%s`',
                 $value,
                 $this->enumClassName,
-            ));
+            ), previous: $exception);
         }
     }
 
@@ -124,7 +121,6 @@ class EnumType extends BaseType
      *
      * @param mixed $value The value to convert.
      * @param \Cake\Database\Driver $driver The driver instance to convert with.
-     * @return \BackedEnum|null
      */
     public function toPHP(mixed $value, Driver $driver): ?BackedEnum
     {
@@ -198,7 +194,6 @@ class EnumType extends BaseType
      * ```
      *
      * @param class-string<\BackedEnum> $enumClassName The enum class name
-     * @return string
      */
     public static function from(string $enumClassName): string
     {

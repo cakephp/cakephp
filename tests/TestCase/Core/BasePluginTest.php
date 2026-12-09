@@ -300,7 +300,7 @@ class BasePluginTest extends TestCase
         $basePlugin = new class extends BasePlugin {
             public function events(EventManagerInterface $eventManager): EventManagerInterface
             {
-                $eventManager->on('testTrue', function ($event) {
+                $eventManager->on('testTrue', function ($event): bool {
                     return true;
                 });
 
@@ -327,7 +327,7 @@ class BasePluginTest extends TestCase
         $basePlugin = new class extends BasePlugin {
             public function events(EventManagerInterface $eventManager): EventManagerInterface
             {
-                $eventManager->on('testTrue', function ($event) {
+                $eventManager->on('testTrue', function ($event): bool {
                     return true;
                 });
 

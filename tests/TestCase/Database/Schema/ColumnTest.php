@@ -21,7 +21,6 @@ class ColumnTest extends TestCase
      * must not throw "must not be accessed before initialization".
      *
      * @link https://github.com/cakephp/cakephp/issues/19562
-     * @return void
      */
     public function testUnserializeLegacyDataWithoutNewProperties(): void
     {
@@ -48,7 +47,7 @@ class ColumnTest extends TestCase
     public function testSetName(): void
     {
         $column = new Column('body', 'string');
-        $this->assertEquals('body', $column->getName());
+        $this->assertSame('body', $column->getName());
 
         $column->setName('id');
         $this->assertSame('id', $column->getName());
@@ -57,7 +56,7 @@ class ColumnTest extends TestCase
     public function testSetType(): void
     {
         $column = new Column('body', 'string');
-        $this->assertEquals(TableSchemaInterface::TYPE_STRING, $column->getType());
+        $this->assertSame(TableSchemaInterface::TYPE_STRING, $column->getType());
 
         $column->setType('integer');
         $this->assertSame('integer', $column->getType());
@@ -71,7 +70,7 @@ class ColumnTest extends TestCase
     public function testSetBaseTypeExplicit(): void
     {
         $column = new Column('body', 'string');
-        $this->assertEquals(TableSchemaInterface::TYPE_STRING, $column->getBaseType());
+        $this->assertSame(TableSchemaInterface::TYPE_STRING, $column->getBaseType());
 
         $column->setType('fancy-int')
             ->setBaseType('integer');
@@ -83,8 +82,8 @@ class ColumnTest extends TestCase
     {
         TypeFactory::map('int', IntType::class);
         $column = new Column('int_val', 'int');
-        $this->assertEquals(TableSchemaInterface::TYPE_INTEGER, $column->getBaseType());
-        $this->assertEquals('int', $column->getType());
+        $this->assertSame(TableSchemaInterface::TYPE_INTEGER, $column->getBaseType());
+        $this->assertSame('int', $column->getType());
     }
 
     public function testSetLength(): void
@@ -126,10 +125,10 @@ class ColumnTest extends TestCase
         $this->assertNull($column->getGenerated());
 
         $column->setGenerated('by default');
-        $this->assertEquals('by default', $column->getGenerated());
+        $this->assertSame('by default', $column->getGenerated());
 
         $column->setGenerated(PostgresSchemaDialect::GENERATED_BY_DEFAULT);
-        $this->assertEquals(PostgresSchemaDialect::GENERATED_BY_DEFAULT, $column->getGenerated());
+        $this->assertSame(PostgresSchemaDialect::GENERATED_BY_DEFAULT, $column->getGenerated());
     }
 
     public function testSetIdentity(): void

@@ -22,6 +22,7 @@ use Cake\Http\Exception\RedirectException;
 use Cake\Http\Response;
 use Cake\View\JsonView;
 use OutOfBoundsException;
+use Psr\Http\Message\MessageInterface;
 use RuntimeException;
 
 /**
@@ -29,9 +30,6 @@ use RuntimeException;
  */
 class PostsController extends AppController
 {
-    /**
-     * @return void
-     */
     public function initialize(): void
     {
         $this->loadComponent('Flash');
@@ -83,9 +81,6 @@ class PostsController extends AppController
         $this->viewBuilder()->setLayout($layout);
     }
 
-    /**
-     * @return \Cake\Http\Response|null
-     */
     public function someRedirect(): ?Response
     {
         $this->Flash->success('A success message');
@@ -143,10 +138,8 @@ class PostsController extends AppController
 
     /**
      * Post endpoint for integration testing with security component.
-     *
-     * @return void
      */
-    public function securePost()
+    public function securePost(): Response
     {
         return $this->response->withStringBody('Request was accepted');
     }
@@ -154,7 +147,7 @@ class PostsController extends AppController
     /**
      * @return \Cake\Http\Response
      */
-    public function file()
+    public function file(): MessageInterface|Response
     {
         $filename = $this->request->getQuery('file');
         if ($filename) {
@@ -170,15 +163,12 @@ class PostsController extends AppController
     /**
      * @return \Cake\Http\Response
      */
-    public function header()
+    public function header(): MessageInterface
     {
         return $this->getResponse()->withHeader('X-Cake', 'custom header');
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
-    public function hostData()
+    public function hostData(): Response
     {
         $data = [
             'host' => $this->request->host(),
@@ -188,18 +178,12 @@ class PostsController extends AppController
         return $this->getResponse()->withStringBody(json_encode($data));
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
-    public function empty_response()
+    public function empty_response(): Response
     {
         return $this->getResponse()->withStringBody('');
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
-    public function secretCookie()
+    public function secretCookie(): Response
     {
         return $this->response
             ->withCookie(new Cookie('secrets', 'name'))
@@ -221,10 +205,7 @@ class PostsController extends AppController
         throw new RedirectException('/posts', 302, $headers);
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
-    public function stacked_flash()
+    public function stacked_flash(): Response
     {
         $this->Flash->error('Error 1');
         $this->Flash->error('Error 2');
@@ -234,18 +215,12 @@ class PostsController extends AppController
         return $this->getResponse()->withStringBody('');
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
     public function throw_exception(): never
     {
         $this->Flash->error('Error 1');
         throw new OutOfBoundsException('oh no!');
     }
 
-    /**
-     * @return \Cake\Http\Response
-     */
     public function throw_chained(): never
     {
         $inner = new RuntimeException('inner badness');

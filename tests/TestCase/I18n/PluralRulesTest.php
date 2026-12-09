@@ -38,8 +38,6 @@ class PluralRulesTest extends TestCase
     /**
      * Returns the notable combinations for locales and numbers
      * with the respective plural form that should be selected
-     *
-     * @return array
      */
     public static function localesProvider(): array
     {
@@ -144,13 +142,11 @@ class PluralRulesTest extends TestCase
     #[DataProvider('localesProvider')]
     public function testCalculateBuiltInPluralForms(string $locale, int $number, int $expected): void
     {
-        $this->assertEquals($expected, PluralRules::calculate($locale, $number));
+        $this->assertSame($expected, PluralRules::calculate($locale, $number));
     }
 
     /**
      * Data provider for custom plural rule that returns double the number
-     *
-     * @return array
      */
     public static function customResolverProvider(): array
     {
@@ -173,7 +169,7 @@ class PluralRulesTest extends TestCase
         int $expected,
     ): void {
         PluralRules::setRule($ruleLocale, fn(int $n) => $n * 2);
-        $this->assertEquals($expected, PluralRules::calculate($calcLocale, $number));
+        $this->assertSame($expected, PluralRules::calculate($calcLocale, $number));
     }
 
     /**
@@ -184,6 +180,6 @@ class PluralRulesTest extends TestCase
         $invalidLocale = str_repeat('a', INTL_MAX_LOCALE_LEN + 1);
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage("Invalid locale `{$invalidLocale}` provided");
-        PluralRules::setRule($invalidLocale, fn(int $n) => 42);
+        PluralRules::setRule($invalidLocale, fn(int $n): int => 42);
     }
 }

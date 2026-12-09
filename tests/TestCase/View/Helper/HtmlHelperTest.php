@@ -26,11 +26,12 @@ use Cake\TestSuite\TestCase;
 use Cake\Utility\Filesystem;
 use Cake\View\Helper\HtmlHelper;
 use Cake\View\HtmlString;
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use Cake\View\View;
 use InvalidArgumentException;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
+
 use function Cake\Core\h;
 
 /**
@@ -353,7 +354,7 @@ class HtmlHelperTest extends TestCase
      */
     public function testLinkTrustedHtml(): void
     {
-        $content = Mockery::mock(HtmlStringable::class);
+        $content = Mockery::mock(HtmlStringableInterface::class);
         $content->shouldReceive('__toString')->andReturn('<strong>Save</strong>');
         foreach ([true, false, 'UTF-8'] as $escape) {
             $result = $this->Html->link($content, '/save', [
@@ -2181,9 +2182,6 @@ class HtmlHelperTest extends TestCase
         $this->Html->deleteConfig('defaultMetaBlock');
     }
 
-    /**
-     * @return array
-     */
     public static function dataMetaLinksProvider(): array
     {
         return [
@@ -2199,7 +2197,6 @@ class HtmlHelperTest extends TestCase
      * test canonical and pagination meta links
      *
      * @param string $type
-     * @param array $url
      * @param string $expectedUrl
      */
     #[DataProvider('dataMetaLinksProvider')]

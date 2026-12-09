@@ -39,8 +39,6 @@ class FormProtectionComponent extends Component
 {
     /**
      * Default message used for exceptions thrown.
-     *
-     * @var string
      */
     public const string DEFAULT_EXCEPTION_MESSAGE = 'Form tampering protection token validation failed.';
 
@@ -70,8 +68,6 @@ class FormProtectionComponent extends Component
     /**
      * Get Session id for FormProtector
      * Must be the same as in FormHelper
-     *
-     * @return string
      */
     protected function getSessionId(): string
     {
@@ -87,7 +83,6 @@ class FormProtectionComponent extends Component
      * Token check happens here.
      *
      * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event An Event instance
-     * @return \Cake\Http\Response|null
      */
     public function startup(EventInterface $event): ?Response
     {
@@ -199,7 +194,6 @@ class FormProtectionComponent extends Component
      *
      * @param \Closure $callback Callback
      * @param \Cake\Controller\Exception\FormProtectionException $exception Exception instance.
-     * @return \Cake\Http\Response|null
      */
     protected function executeCallback(Closure $callback, FormProtectionException $exception): ?Response
     {

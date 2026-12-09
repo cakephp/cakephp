@@ -387,8 +387,6 @@ class ErrorHandlerMiddlewareTest extends TestCase
     /**
      * Test that the middleware loads routes if not already loaded, which is the
      * case when an exception occurs before RoutingMiddleware is run.
-     *
-     * @return void
      */
     public function testRoutesLoading(): void
     {

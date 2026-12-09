@@ -41,6 +41,7 @@ use stdClass;
 use TestApp\Database\Type\CustomExpressionType;
 use TestApp\View\Object\TestObjectWithToString;
 use TypeError;
+
 use function Cake\Database\Expression\comparison;
 use function Cake\Database\Expression\equals;
 use function Cake\Database\Expression\notEquals;

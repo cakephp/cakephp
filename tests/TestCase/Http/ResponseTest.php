@@ -215,8 +215,6 @@ class ResponseTest extends TestCase
 
     /**
      * Data provider for content type tests.
-     *
-     * @return array
      */
     public static function charsetTypeProvider(): array
     {
@@ -305,6 +303,8 @@ class ResponseTest extends TestCase
     {
         $response = new Response();
         $since = time();
+        $now = new DateTime($since);
+        DateTime::setTestNow($now);
         $time = $since;
 
         $new = $response->withCache($since, $time);
@@ -1086,8 +1086,6 @@ class ResponseTest extends TestCase
 
     /**
      * Provider for various kinds of unacceptable files.
-     *
-     * @return array
      */
     public static function invalidFileProvider(): array
     {
@@ -1202,8 +1200,6 @@ class ResponseTest extends TestCase
 
     /**
      * A data provider for testing various ranges
-     *
-     * @return array
      */
     public static function rangeProvider(): array
     {
@@ -1275,7 +1271,7 @@ class ResponseTest extends TestCase
         $this->assertSame('binary', $new->getHeaderLine('Content-Transfer-Encoding'));
         $this->assertSame('bytes', $new->getHeaderLine('Accept-Ranges'));
         $this->assertEquals($length, $new->getHeaderLine('Content-Length'));
-        $this->assertEquals($offsetResponse, $new->getHeaderLine('Content-Range'));
+        $this->assertSame($offsetResponse, $new->getHeaderLine('Content-Range'));
     }
 
     /**
@@ -1303,8 +1299,6 @@ class ResponseTest extends TestCase
 
     /**
      * Provider for invalid range header values.
-     *
-     * @return array
      */
     public static function invalidFileRangeProvider(): array
     {

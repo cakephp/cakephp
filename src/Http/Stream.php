@@ -40,19 +40,11 @@ class Stream implements StreamInterface, Stringable
 
     /**
      * Cached capabilities of the attached resource.
-     *
-     * @var bool|null
      */
     protected ?bool $readable = null;
 
-    /**
-     * @var bool|null
-     */
     protected ?bool $writable = null;
 
-    /**
-     * @var bool|null
-     */
     protected ?bool $seekable = null;
 
     /**
@@ -73,7 +65,6 @@ class Stream implements StreamInterface, Stringable
      *
      * @param resource|string $stream A stream resource or a filename/stream URI to open.
      * @param string $mode The mode to open the stream with when a string is given.
-     * @return void
      * @throws \InvalidArgumentException When the provided value is not a valid stream resource.
      * @throws \RuntimeException When the stream cannot be opened.
      */
@@ -322,8 +313,6 @@ class Stream implements StreamInterface, Stringable
 
     /**
      * Treat a resource closed by its owner as detached and discard cached capabilities.
-     *
-     * @return bool
      */
     protected function hasResource(): bool
     {

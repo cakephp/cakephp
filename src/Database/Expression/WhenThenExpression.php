@@ -51,8 +51,6 @@ class WhenThenExpression implements ExpressionInterface
 
     /**
      * The `WHEN` value type.
-     *
-     * @var array|string|null
      */
     protected array|string|null $whenType = null;
 
@@ -66,15 +64,11 @@ class WhenThenExpression implements ExpressionInterface
     /**
      * Whether the `THEN` value has been defined, eg whether `then()`
      * has been invoked.
-     *
-     * @var bool
      */
     protected bool $hasThenBeenDefined = false;
 
     /**
      * The `THEN` result type.
-     *
-     * @var string|null
      */
     protected ?string $thenType = null;
 
@@ -194,7 +188,6 @@ class WhenThenExpression implements ExpressionInterface
     /**
      * Returns the expression's result value type.
      *
-     * @return string|null
      * @see WhenThenExpression::then()
      */
     public function getResultType(): ?string

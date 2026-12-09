@@ -130,8 +130,6 @@ class SocketTest extends TestCase
 
     /**
      * data provider function for testInvalidConnection
-     *
-     * @return array
      */
     public static function invalidConnections(): array
     {
@@ -289,7 +287,7 @@ class SocketTest extends TestCase
         } catch (SocketException $e) {
         }
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(SocketException::class, $e);
     }
 
     /**
@@ -314,7 +312,7 @@ class SocketTest extends TestCase
         } catch (SocketException $e) {
         }
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(SocketException::class, $e);
     }
 
     /**

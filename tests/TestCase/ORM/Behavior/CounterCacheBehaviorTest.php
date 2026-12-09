@@ -376,7 +376,7 @@ class CounterCacheBehaviorTest extends TestCase
                     EventInterface $orgEvent,
                     EntityInterface $orgEntity,
                     Table $orgTable,
-                ) use ($entity, $table) {
+                ) use ($entity, $table): int {
                     $this->assertSame($orgTable, $table);
                     $this->assertSame($orgEntity, $entity);
 
@@ -409,7 +409,7 @@ class CounterCacheBehaviorTest extends TestCase
                     EventInterface $orgEvent,
                     EntityInterface $orgEntity,
                     Table $orgTable,
-                ) use ($entity, $table) {
+                ) use ($entity, $table): bool {
                     $this->assertSame($orgTable, $table);
                     $this->assertSame($orgEntity, $entity);
 
@@ -443,7 +443,7 @@ class CounterCacheBehaviorTest extends TestCase
                     EntityInterface $orgEntity,
                     Table $orgTable,
                     $original,
-                ) use ($entity, $table) {
+                ) use ($entity, $table): int {
                     $this->assertSame($orgTable, $table);
                     $this->assertSame($orgEntity, $entity);
 

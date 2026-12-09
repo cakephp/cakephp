@@ -23,9 +23,6 @@ namespace Cake\I18n;
  */
 class Translator
 {
-    /**
-     * @var string
-     */
     public const string PLURAL_PREFIX = 'p:';
 
     /**
@@ -142,7 +139,6 @@ class Translator
      * @param string $key The message key being handled.
      * @param array $message The message content.
      * @param array $vars The variables containing the `_context` key.
-     * @return array|string
      */
     protected function resolveContext(string $key, array $message, array $vars): array|string
     {
@@ -168,8 +164,6 @@ class Translator
 
     /**
      * Returns the translator package
-     *
-     * @return \Cake\I18n\Package
      */
     public function getPackage(): Package
     {

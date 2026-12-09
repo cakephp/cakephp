@@ -19,9 +19,10 @@ namespace Cake\View\Helper;
 use Cake\Core\Configure;
 use Cake\Http\MimeType;
 use Cake\View\Helper;
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use Cake\View\StringTemplateTrait;
 use InvalidArgumentException;
+
 use function Cake\Core\h;
 
 /**
@@ -245,7 +246,7 @@ class HtmlHelper extends Helper
      * - `escapeAttributes` Set to false to disable escaping of attributes.
      * - `confirm` JavaScript confirmation message.
      *
-     * @param \Cake\View\HtmlStringable|array|string $content The content to be wrapped by `<a>` tags.
+     * @param \Cake\View\HtmlStringableInterface|array|string $content The content to be wrapped by `<a>` tags.
      *   Can be an array if $url is null. If $url is null, $content will be used as both the URL and content.
      * @param array|string|null $url Cake-relative URL or array of URL parameters, or
      *   external URL (starts with http://)
@@ -254,11 +255,11 @@ class HtmlHelper extends Helper
      * @link https://book.cakephp.org/5/en/views/helpers/html.html#creating-links
      */
     public function link(
-        HtmlStringable|array|string $content,
+        HtmlStringableInterface|array|string $content,
         array|string|null $url = null,
         array $options = [],
     ): string {
-        if ($content instanceof HtmlStringable && $url === null) {
+        if ($content instanceof HtmlStringableInterface && $url === null) {
             throw new InvalidArgumentException('An explicit URL is required for trusted HTML link content.');
         }
 
@@ -278,7 +279,7 @@ class HtmlHelper extends Helper
             unset($options['escape']);
         }
 
-        if ($content instanceof HtmlStringable) {
+        if ($content instanceof HtmlStringableInterface) {
             $content = (string)$content;
         } elseif ($escape === true) {
             $content = h($content);
@@ -318,7 +319,7 @@ class HtmlHelper extends Helper
      *    over value of `escape`.
      * - `confirm` JavaScript confirmation message.
      *
-     * @param \Cake\View\HtmlStringable|string $content The content to be wrapped by `<a>` tags.
+     * @param \Cake\View\HtmlStringableInterface|string $content The content to be wrapped by `<a>` tags.
      * @param string $path Cake-relative route path.
      * @param array $params An array specifying any additional parameters.
      *   Can be also any special parameters supported by `Router::url()`.
@@ -328,7 +329,7 @@ class HtmlHelper extends Helper
      * @link https://book.cakephp.org/5/en/views/helpers/html.html#creating-links-from-route-paths
      */
     public function linkFromPath(
-        HtmlStringable|string $content,
+        HtmlStringableInterface|string $content,
         string $path,
         array $params = [],
         array $options = [],
@@ -537,7 +538,6 @@ class HtmlHelper extends Helper
      *
      * @param array{imports?: array<string, string>, scopes?: array<string, array<string, array<string, string>>>, integrity?: array<string, string>} $map Map array.
      * @param array<string, mixed> $options Same options as `UrlHelper::script()`.
-     * @return string
      * @since 5.2.0
      */
     public function importmap(array $map, array $options = []): string
@@ -577,7 +577,6 @@ class HtmlHelper extends Helper
      *
      * @param array $map Import map.
      * @param array<string, mixed> $options Options.
-     * @return array
      */
     protected function getImportPaths(array $map, array $options): array
     {
@@ -640,7 +639,6 @@ class HtmlHelper extends Helper
      *   custom block name.
      *
      * @param array<string, mixed> $options Options for the code block.
-     * @return void
      * @link https://book.cakephp.org/5/en/views/helpers/html.html#creating-inline-javascript-blocks
      */
     public function scriptStart(array $options = []): void
@@ -885,7 +883,6 @@ class HtmlHelper extends Helper
      *
      * @param string $content The content of the row.
      * @param array<string, mixed> $options HTML attributes.
-     * @return string
      */
     public function tableRow(string $content, array $options = []): string
     {
@@ -900,7 +897,6 @@ class HtmlHelper extends Helper
      *
      * @param string $content The content of the cell.
      * @param array<string, mixed> $options HTML attributes.
-     * @return string
      */
     public function tableCell(string $content, array $options = []): string
     {
@@ -918,15 +914,15 @@ class HtmlHelper extends Helper
      * - `escape` Whether the contents should be html_entity escaped.
      *
      * @param string $name Tag name.
-     * @param \Cake\View\HtmlStringable|string|null $text String content that will appear inside the HTML element.
+     * @param \Cake\View\HtmlStringableInterface|string|null $text String content that will appear inside the HTML element.
      *   If null, only a start tag will be printed
      * @param array<string, mixed> $options Additional HTML attributes of the HTML tag, see above.
      * @return string The formatted tag element
      */
-    public function tag(string $name, HtmlStringable|string|null $text = null, array $options = []): string
+    public function tag(string $name, HtmlStringableInterface|string|null $text = null, array $options = []): string
     {
         if (isset($options['escape']) && $options['escape']) {
-            $text = $text instanceof HtmlStringable ? (string)$text : h($text);
+            $text = $text instanceof HtmlStringableInterface ? (string)$text : h($text);
             unset($options['escape']);
         }
         if ($text === null) {
@@ -950,13 +946,16 @@ class HtmlHelper extends Helper
      * - `escape` Whether the contents should be html_entity escaped.
      *
      * @param string|null $class CSS class name of the div element.
-     * @param \Cake\View\HtmlStringable|string|null $text String content that will appear inside the div element.
+     * @param \Cake\View\HtmlStringableInterface|string|null $text String content that will appear inside the div element.
      *   If null, only a start tag will be printed
      * @param array<string, mixed> $options Additional HTML attributes of the DIV tag
      * @return string The formatted DIV element
      */
-    public function div(?string $class = null, HtmlStringable|string|null $text = null, array $options = []): string
-    {
+    public function div(
+        ?string $class = null,
+        HtmlStringableInterface|string|null $text = null,
+        array $options = [],
+    ): string {
         if ($class) {
             $options['class'] = $class;
         }
@@ -972,14 +971,14 @@ class HtmlHelper extends Helper
      * - `escape` Whether the contents should be html_entity escaped.
      *
      * @param string|null $class CSS class name of the p element.
-     * @param \Cake\View\HtmlStringable|string|null $text String content that will appear inside the p element.
+     * @param \Cake\View\HtmlStringableInterface|string|null $text String content that will appear inside the p element.
      * @param array<string, mixed> $options Additional HTML attributes of the P tag
      * @return string The formatted P element
      */
-    public function para(?string $class, HtmlStringable|string|null $text, array $options = []): string
+    public function para(?string $class, HtmlStringableInterface|string|null $text, array $options = []): string
     {
         if (!empty($options['escape'])) {
-            $text = $text instanceof HtmlStringable ? (string)$text : h($text);
+            $text = $text instanceof HtmlStringableInterface ? (string)$text : h($text);
         }
         if ($class) {
             $options['class'] = $class;

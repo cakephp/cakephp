@@ -24,7 +24,6 @@ use Cake\Database\ExpressionInterface;
  *
  * @param mixed $value The value or expression to compare.
  * @param string|null $type The binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function equals(mixed $value, ?string $type = null): Predicate
 {
@@ -36,7 +35,6 @@ function equals(mixed $value, ?string $type = null): Predicate
  *
  * @param mixed $value The value or expression to compare.
  * @param string|null $type The binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function notEquals(mixed $value, ?string $type = null): Predicate
 {
@@ -48,7 +46,6 @@ function notEquals(mixed $value, ?string $type = null): Predicate
  *
  * @param mixed $value The value or expression to compare.
  * @param string|null $type The binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function greaterThan(mixed $value, ?string $type = null): Predicate
 {
@@ -60,7 +57,6 @@ function greaterThan(mixed $value, ?string $type = null): Predicate
  *
  * @param mixed $value The value or expression to compare.
  * @param string|null $type The binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function greaterThanOrEquals(mixed $value, ?string $type = null): Predicate
 {
@@ -72,7 +68,6 @@ function greaterThanOrEquals(mixed $value, ?string $type = null): Predicate
  *
  * @param mixed $value The value or expression to compare.
  * @param string|null $type The binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function lessThan(mixed $value, ?string $type = null): Predicate
 {
@@ -84,7 +79,6 @@ function lessThan(mixed $value, ?string $type = null): Predicate
  *
  * @param mixed $value The value or expression to compare.
  * @param string|null $type The binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function lessThanOrEquals(mixed $value, ?string $type = null): Predicate
 {
@@ -96,7 +90,6 @@ function lessThanOrEquals(mixed $value, ?string $type = null): Predicate
  *
  * @param mixed $value The value or expression to compare.
  * @param string|null $type The binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function like(mixed $value, ?string $type = null): Predicate
 {
@@ -108,7 +101,6 @@ function like(mixed $value, ?string $type = null): Predicate
  *
  * @param mixed $value The value or expression to compare.
  * @param string|null $type The binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function notLike(mixed $value, ?string $type = null): Predicate
 {
@@ -120,7 +112,6 @@ function notLike(mixed $value, ?string $type = null): Predicate
  *
  * @param mixed $value The value or expression to compare.
  * @param string|null $type The binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function isDistinctFrom(mixed $value, ?string $type = null): Predicate
 {
@@ -132,7 +123,6 @@ function isDistinctFrom(mixed $value, ?string $type = null): Predicate
  *
  * @param mixed $value The value or expression to compare.
  * @param string|null $type The binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function isNotDistinctFrom(mixed $value, ?string $type = null): Predicate
 {
@@ -144,7 +134,6 @@ function isNotDistinctFrom(mixed $value, ?string $type = null): Predicate
  *
  * @param \Cake\Database\ExpressionInterface|array|string $values The membership values or subquery.
  * @param string|null $type The element binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function in(ExpressionInterface|array|string $values, ?string $type = null): Predicate
 {
@@ -156,7 +145,6 @@ function in(ExpressionInterface|array|string $values, ?string $type = null): Pre
  *
  * @param \Cake\Database\ExpressionInterface|array|string $values The membership values or subquery.
  * @param string|null $type The element binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function notIn(ExpressionInterface|array|string $values, ?string $type = null): Predicate
 {
@@ -168,7 +156,6 @@ function notIn(ExpressionInterface|array|string $values, ?string $type = null): 
  *
  * @param \Cake\Database\ExpressionInterface|array|string $values The membership values or subquery.
  * @param string|null $type The element binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function inOrNull(ExpressionInterface|array|string $values, ?string $type = null): Predicate
 {
@@ -180,7 +167,6 @@ function inOrNull(ExpressionInterface|array|string $values, ?string $type = null
  *
  * @param \Cake\Database\ExpressionInterface|array|string $values The membership values or subquery.
  * @param string|null $type The element binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function notInOrNull(ExpressionInterface|array|string $values, ?string $type = null): Predicate
 {
@@ -193,7 +179,6 @@ function notInOrNull(ExpressionInterface|array|string $values, ?string $type = n
  * @param mixed $from The beginning of the range.
  * @param mixed $to The end of the range.
  * @param string|null $type The binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function between(mixed $from, mixed $to, ?string $type = null): Predicate
 {
@@ -206,7 +191,6 @@ function between(mixed $from, mixed $to, ?string $type = null): Predicate
  * @param mixed $from The beginning of the range.
  * @param mixed $to The end of the range.
  * @param string|null $type The binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function notBetween(mixed $from, mixed $to, ?string $type = null): Predicate
 {
@@ -215,8 +199,6 @@ function notBetween(mixed $from, mixed $to, ?string $type = null): Predicate
 
 /**
  * Creates a isNull predicate without binding a value.
- *
- * @return \Cake\Database\Expression\Predicate
  */
 function isNull(): Predicate
 {
@@ -225,8 +207,6 @@ function isNull(): Predicate
 
 /**
  * Creates a isNotNull predicate without binding a value.
- *
- * @return \Cake\Database\Expression\Predicate
  */
 function isNotNull(): Predicate
 {
@@ -242,7 +222,6 @@ function isNotNull(): Predicate
  * @param string $operator The trusted SQL operator.
  * @param mixed $value The value or expression to compare.
  * @param string|null $type The binding type, overriding the surrounding field type.
- * @return \Cake\Database\Expression\Predicate
  */
 function comparison(string $operator, mixed $value, ?string $type = null): Predicate
 {

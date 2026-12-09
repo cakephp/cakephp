@@ -130,7 +130,6 @@ class ResultSetFactory
      *
      * @param array $row Array containing columns and values.
      * @param array $data Array containing table and query metadata
-     * @return \Cake\Datasource\EntityInterface|array
      */
     protected function groupResult(array $row, array $data): EntityInterface|array
     {
@@ -250,8 +249,6 @@ class ResultSetFactory
 
     /**
      * Cached DtoMapper instance
-     *
-     * @var \Cake\ORM\DtoMapper|null
      */
     protected ?DtoMapper $dtoMapper = null;
 
@@ -272,7 +269,6 @@ class ResultSetFactory
      *
      * @param array $row Nested array data
      * @param class-string $dtoClass DTO class name
-     * @return object
      */
     public function hydrateDto(array $row, string $dtoClass): object
     {
@@ -312,8 +308,6 @@ class ResultSetFactory
      * Clear the DTO hydrator cache.
      *
      * Useful for testing or when classes are reloaded.
-     *
-     * @return void
      */
     public static function clearDtoHydratorCache(): void
     {
@@ -322,8 +316,6 @@ class ResultSetFactory
 
     /**
      * Get or create the DtoMapper instance.
-     *
-     * @return \Cake\ORM\DtoMapper
      */
     public function getDtoMapper(): DtoMapper
     {

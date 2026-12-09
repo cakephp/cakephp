@@ -246,8 +246,6 @@ class InflectorTest extends TestCase
 
     /**
      * Data provider for testing singularize()
-     *
-     * @return array
      */
     public static function singularizeProvider(): array
     {
@@ -380,8 +378,6 @@ class InflectorTest extends TestCase
 
     /**
      * Data provider for testing pluralize()
-     *
-     * @return array
      */
     public static function pluralizeProvider(): array
     {

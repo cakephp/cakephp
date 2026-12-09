@@ -17,8 +17,9 @@ declare(strict_types=1);
 namespace Cake\View\Widget;
 
 use Cake\View\Form\ContextInterface;
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use Cake\View\StringTemplate;
+
 use function Cake\Core\h;
 
 /**
@@ -31,8 +32,6 @@ class LabelWidget implements WidgetInterface
 {
     /**
      * The template to use.
-     *
-     * @var string
      */
     protected string $labelTemplate = 'label';
 
@@ -61,7 +60,6 @@ class LabelWidget implements WidgetInterface
      *
      * @param array<string, mixed> $data Data array.
      * @param \Cake\View\Form\ContextInterface $context The current form context.
-     * @return string
      */
     public function render(array $data, ContextInterface $context): string
     {
@@ -74,7 +72,9 @@ class LabelWidget implements WidgetInterface
         ];
 
         return $this->templates->format($this->labelTemplate, [
-            'text' => $data['escape'] && !$data['text'] instanceof HtmlStringable ? h($data['text']) : $data['text'],
+            'text' => $data['escape'] && !$data['text'] instanceof HtmlStringableInterface
+                ? h($data['text'])
+                : $data['text'],
             'input' => $data['input'],
             'hidden' => $data['hidden'],
             'templateVars' => $data['templateVars'],

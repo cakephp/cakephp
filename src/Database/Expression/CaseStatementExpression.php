@@ -46,8 +46,6 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
 
     /**
      * Whether this is a simple case expression.
-     *
-     * @var bool
      */
     protected bool $isSimpleVariant = false;
 
@@ -60,8 +58,6 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
 
     /**
      * The case value type.
-     *
-     * @var string|null
      */
     protected ?string $valueType = null;
 
@@ -74,8 +70,6 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
 
     /**
      * Buffer that holds values and types for use with `then()`.
-     *
-     * @var array|null
      */
     protected ?array $whenBuffer = null;
 
@@ -88,15 +82,11 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
 
     /**
      * The else part result type.
-     *
-     * @var string|null
      */
     protected ?string $elseType = null;
 
     /**
      * The return type.
-     *
-     * @var string|null
      */
     protected ?string $returnType = null;
 
@@ -436,7 +426,6 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
      * `then()` and `else() `calls. All types must be identical in order
      * for this to work, otherwise the type will default to `string`.
      *
-     * @return string
      * @see CaseStatementExpression::then()
      */
     public function getReturnType(): string

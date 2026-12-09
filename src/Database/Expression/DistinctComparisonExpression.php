@@ -27,8 +27,6 @@ class DistinctComparisonExpression extends ComparisonExpression
 {
     /**
      * Whether to wrap the expression in `NOT (...)`
-     *
-     * @var bool
      */
     protected bool $isNot = false;
 
@@ -50,6 +48,7 @@ class DistinctComparisonExpression extends ComparisonExpression
      */
     public function sql(ValueBinder $binder): string
     {
+        /** @var \Cake\Database\ExpressionInterface|string $field */
         $field = $this->field;
 
         if ($field instanceof ExpressionInterface) {
@@ -66,7 +65,6 @@ class DistinctComparisonExpression extends ComparisonExpression
             [$template, $value] = $this->stringExpression($binder);
         }
 
-        /** @var string $field */
         $sql = sprintf($template, $field, $this->operator, $value);
 
         return $this->isNot ? "NOT ({$sql})" : $sql;

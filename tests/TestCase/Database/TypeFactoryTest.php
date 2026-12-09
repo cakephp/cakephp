@@ -67,14 +67,12 @@ class TypeFactoryTest extends TestCase
     {
         $type = TypeFactory::build($name);
         $this->assertInstanceOf(TypeInterface::class, $type);
-        $this->assertEquals($name, $type->getName());
-        $this->assertEquals($name, $type->getBaseType());
+        $this->assertSame($name, $type->getName());
+        $this->assertSame($name, $type->getBaseType());
     }
 
     /**
      * provides a basics type list to be used as data provided for a test
-     *
-     * @return array
      */
     public static function basicTypesProvider(): array
     {

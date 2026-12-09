@@ -40,6 +40,7 @@ use LimitIterator;
 use LogicException;
 use RecursiveIteratorIterator;
 use UnitEnum;
+
 use const SORT_ASC;
 use const SORT_DESC;
 use const SORT_NUMERIC;
@@ -88,7 +89,7 @@ trait CollectionTrait
      */
     public function filter(?callable $callback = null): CollectionInterface
     {
-        $callback ??= fn($v) => (bool)$v;
+        $callback ??= fn($v): bool => (bool)$v;
 
         return new FilterIterator($this->unwrap(), $callback);
     }
@@ -100,9 +101,9 @@ trait CollectionTrait
      */
     public function reject(?callable $callback = null): CollectionInterface
     {
-        $callback ??= fn($v) => (bool)$v;
+        $callback ??= fn($v): bool => (bool)$v;
 
-        return new FilterIterator($this->unwrap(), fn($value, $key, $items) => !$callback($value, $key, $items));
+        return new FilterIterator($this->unwrap(), fn($value, $key, $items): bool => !$callback($value, $key, $items));
     }
 
     /**
@@ -145,7 +146,6 @@ trait CollectionTrait
      * ```
      *
      * @param callable $callback a callback function
-     * @return bool
      */
     public function any(callable $callback): bool
     {
@@ -223,7 +223,7 @@ trait CollectionTrait
     {
         $extractor = new ExtractIterator($this->unwrap(), $path);
         if (is_string($path) && str_contains($path, '{*}')) {
-            return $extractor->filter(function ($data) {
+            return $extractor->filter(function ($data): bool {
                 return is_iterable($data);
             })
                 ->unfold();
@@ -259,7 +259,7 @@ trait CollectionTrait
         }
         $result = $result
             ->reduce(
-                function (array $acc, $current) {
+                function (array $acc, $current): array {
                     // index 0 is the count, index 1 is the sum
                     return [$acc[0] + 1, $acc[1] + $current];
                 },
@@ -1042,7 +1042,7 @@ trait CollectionTrait
     public function chunk(int $chunkSize): CollectionInterface
     {
         // @phpstan-ignore return.type
-        return $this->map(function ($v, $k, Iterator $iterator) use ($chunkSize) {
+        return $this->map(function ($v, $k, Iterator $iterator) use ($chunkSize): array {
             $values = [$v];
             for ($i = 1; $i < $chunkSize; $i++) {
                 $iterator->next();
@@ -1064,7 +1064,7 @@ trait CollectionTrait
     public function chunkWithKeys(int $chunkSize, bool $keepKeys = true): CollectionInterface
     {
         // @phpstan-ignore return.type
-        return $this->map(function ($v, $k, Iterator $iterator) use ($chunkSize, $keepKeys) {
+        return $this->map(function ($v, $k, Iterator $iterator) use ($chunkSize, $keepKeys): array {
             $key = 0;
             if ($keepKeys) {
                 $key = $k;
@@ -1321,8 +1321,6 @@ trait CollectionTrait
     /**
      * Unwraps this iterator and returns the simplest
      * traversable that can be used for getting the data out
-     *
-     * @return \Iterator|array
      */
     protected function optimizeUnwrap(): Iterator|array
     {

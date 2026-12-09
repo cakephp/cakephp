@@ -83,8 +83,6 @@ class EncryptedCookieMiddleware implements MiddlewareInterface
      * Fetch the cookie encryption key.
      *
      * Part of the CookieCryptTrait implementation.
-     *
-     * @return string
      */
     protected function getCookieEncryptionKey(): string
     {

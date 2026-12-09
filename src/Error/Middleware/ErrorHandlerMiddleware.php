@@ -33,6 +33,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Throwable;
+
 use function Cake\Core\triggerWarning;
 
 /**
@@ -64,8 +65,6 @@ class ErrorHandlerMiddleware implements MiddlewareInterface
 
     /**
      * ExceptionTrap instance
-     *
-     * @var \Cake\Error\ExceptionTrap|null
      */
     protected ?ExceptionTrap $exceptionTrap = null;
 
@@ -194,8 +193,6 @@ class ErrorHandlerMiddleware implements MiddlewareInterface
 
     /**
      * Ensure that the application's routes are loaded.
-     *
-     * @return void
      */
     protected function loadRoutes(): void
     {

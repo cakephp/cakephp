@@ -87,7 +87,6 @@ class ResultSetDecoratorTest extends TestCase
         $data = new ArrayIterator([1, 2, 3]);
         $decorator = new ResultSetDecorator($data);
 
-        $this->assertSame(3, $decorator->count());
         $this->assertCount(3, $decorator);
     }
 

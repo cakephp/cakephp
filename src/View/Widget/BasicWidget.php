@@ -61,7 +61,6 @@ class BasicWidget implements WidgetInterface
      *
      * @param array<string, mixed> $data The data to build an input with.
      * @param \Cake\View\Form\ContextInterface $context The current form context.
-     * @return string
      */
     public function render(array $data, ContextInterface $context): string
     {

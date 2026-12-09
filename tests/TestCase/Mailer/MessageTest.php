@@ -25,6 +25,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClass;
 use TestApp\Mailer\TestMessage;
+
 use function Cake\Core\env;
 
 /**
@@ -504,8 +505,6 @@ class MessageTest extends TestCase
 
     /**
      * Data provider function for testBuildInvalidData
-     *
-     * @return array
      */
     public static function invalidEmails(): array
     {
@@ -1361,8 +1360,6 @@ class MessageTest extends TestCase
     /**
      * The body must actually be encoded, not merely labelled: a conforming
      * reader decodes what the header announces.
-     *
-     * @return void
      */
     public function testBodyIsBase64EncodedWhenDeclared(): void
     {
@@ -1385,9 +1382,6 @@ class MessageTest extends TestCase
         }
     }
 
-    /**
-     * @return void
-     */
     public function testBodyIsQuotedPrintableEncodedWhenDeclared(): void
     {
         $body = "Line one with a non-ascii character: \u{00e4}\nLine two\n" . str_repeat('x', 90);
@@ -1409,8 +1403,6 @@ class MessageTest extends TestCase
     /**
      * 7bit, 8bit and binary mean "no transformation" — the body must be
      * handed over untouched.
-     *
-     * @return void
      */
     public function testBodyIsNotEncodedForPassThroughEncodings(): void
     {
@@ -1430,8 +1422,6 @@ class MessageTest extends TestCase
     /**
      * getBody() must stay free of side effects — calling it twice may not
      * encode twice.
-     *
-     * @return void
      */
     public function testRepeatedGetBodyDoesNotEncodeTwice(): void
     {

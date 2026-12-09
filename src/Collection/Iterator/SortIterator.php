@@ -21,6 +21,7 @@ use Cake\Chronos\ChronosTime;
 use Cake\Collection\Collection;
 use DateTimeInterface;
 use Iterator;
+
 use const SORT_DESC;
 use const SORT_NUMERIC;
 
@@ -101,9 +102,7 @@ class SortIterator extends Collection
     }
 
     /**
-     * {@inheritDoc}
-     *
-     * @return \Iterator
+     * @inheritDoc
      */
     public function unwrap(): Iterator
     {

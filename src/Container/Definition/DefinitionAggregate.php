@@ -16,9 +16,6 @@ class DefinitionAggregate implements DefinitionAggregateInterface
      */
     protected array $definitions = [];
 
-    /**
-     * @param array $definitions
-     */
     public function __construct(array $definitions = [])
     {
         foreach ($definitions as $definition) {
@@ -31,7 +28,7 @@ class DefinitionAggregate implements DefinitionAggregateInterface
     /**
      * @inheritDoc
      */
-    public function add(string $id, $definition): DefinitionInterface
+    public function add(string $id, mixed $definition): DefinitionInterface
     {
         if (!$definition instanceof DefinitionInterface) {
             $definition = new Definition($id, $definition);
@@ -46,7 +43,7 @@ class DefinitionAggregate implements DefinitionAggregateInterface
     /**
      * @inheritDoc
      */
-    public function addShared(string $id, $definition): DefinitionInterface
+    public function addShared(string $id, mixed $definition): DefinitionInterface
     {
         $definition = $this->add($id, $definition);
 

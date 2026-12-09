@@ -49,9 +49,6 @@ use TestPlugin\TestPluginPlugin as TestPlugin;
  */
 class BaseApplicationTest extends TestCase
 {
-    /**
-     * @var \Cake\Http\BaseApplication
-     */
     protected BaseApplication $app;
 
     /**
@@ -69,7 +66,7 @@ class BaseApplicationTest extends TestCase
 
             public function events(EventManagerInterface $eventManager): EventManagerInterface
             {
-                $eventManager->on('testTrue', function ($event) {
+                $eventManager->on('testTrue', function ($event): bool {
                     return true;
                 });
 
@@ -78,9 +75,6 @@ class BaseApplicationTest extends TestCase
         };
     }
 
-    /**
-     * @return void
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -364,7 +358,7 @@ class BaseApplicationTest extends TestCase
 
             public function events(EventManagerInterface $eventManager): EventManagerInterface
             {
-                $eventManager->on('testTrue', function ($event) {
+                $eventManager->on('testTrue', function ($event): bool {
                     return true;
                 });
 

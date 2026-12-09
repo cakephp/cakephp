@@ -28,19 +28,10 @@ use InvalidArgumentException;
  */
 class ProgressHelperTest extends TestCase
 {
-    /**
-     * @var \Cake\Console\Helper\ProgressHelper
-     */
     protected ProgressHelper $helper;
 
-    /**
-     * @var \Cake\Console\TestSuite\StubConsoleOutput
-     */
     protected StubConsoleOutput $stub;
 
-    /**
-     * @var \Cake\Console\ConsoleIoInterface
-     */
     protected ConsoleIoInterface $io;
 
     /**

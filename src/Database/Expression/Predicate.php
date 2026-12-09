@@ -43,7 +43,6 @@ final readonly class Predicate
      *
      * @param string $field The field or trusted SQL expression to compare.
      * @param string|null $type The type inferred from the surrounding condition array.
-     * @return \Cake\Database\ExpressionInterface
      */
     public function resolve(string $field, ?string $type = null): ExpressionInterface
     {
@@ -130,7 +129,6 @@ final readonly class Predicate
      * Copies expression operands so quoting and compilation cannot mutate another resolution.
      *
      * @param mixed $value The operand to copy.
-     * @return mixed
      */
     private function cloneValue(mixed $value): mixed
     {

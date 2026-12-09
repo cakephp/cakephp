@@ -24,6 +24,7 @@ use Cake\Event\EventInterface;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
+
 use function Cake\Database\Expression\equals;
 use function Cake\Database\Expression\in;
 use function Cake\Database\Expression\notEquals;
@@ -93,8 +94,6 @@ class EavStrategy implements TranslateStrategyInterface
      *
      * Additionally it creates a `i18n` HasMany association that will be
      * used for fetching all translations for each record in the bound table.
-     *
-     * @return void
      */
     protected function setupAssociations(): void
     {
@@ -169,7 +168,6 @@ class EavStrategy implements TranslateStrategyInterface
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event The beforeFind event that was fired.
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query Query
      * @param \ArrayObject<string, mixed> $options The options for the query
-     * @return void
      */
     public function beforeFind(EventInterface $event, SelectQuery $query, ArrayObject $options): void
     {
@@ -237,7 +235,6 @@ class EavStrategy implements TranslateStrategyInterface
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event The beforeSave event that was fired
      * @param \Cake\Datasource\EntityInterface $entity The entity that is going to be saved
      * @param \ArrayObject<string, mixed> $options the options passed to the save method
-     * @return void
      */
     public function beforeSave(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
     {
@@ -343,7 +340,6 @@ class EavStrategy implements TranslateStrategyInterface
      * field name is returned for all other fields.
      *
      * @param string $field Field name to be aliased.
-     * @return string
      */
     public function translationField(string $field): string
     {
@@ -463,7 +459,6 @@ class EavStrategy implements TranslateStrategyInterface
      * entity. The result will be put into its `_i18n` property.
      *
      * @param \Cake\Datasource\EntityInterface $entity Entity
-     * @return void
      */
     protected function bundleTranslatedFields(EntityInterface $entity): void
     {
@@ -525,7 +520,6 @@ class EavStrategy implements TranslateStrategyInterface
      * to the conditions array.
      *
      * @param array $ruleSet An array of array of conditions to be used for finding each
-     * @return array
      */
     protected function findExistingTranslations(array $ruleSet): array
     {

@@ -27,8 +27,6 @@ class SmtpTestTransport extends SmtpTransport
     /**
      * Magic function to call protected methods
      *
-     * @param string $method
-     * @param array $args
      * @return mixed
      */
     public function __call(string $method, array $args)
@@ -39,8 +37,6 @@ class SmtpTestTransport extends SmtpTransport
     /**
      * Returns the authentication type detected and used to connect to the SMTP server.
      * If no authentication was detected, null is returned.
-     *
-     * @return string|null
      */
     public function getAuthType(): ?string
     {

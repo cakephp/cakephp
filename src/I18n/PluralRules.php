@@ -206,7 +206,6 @@ class PluralRules
      * @param \Closure(int): int $resolver A function that takes a plural number and
      *   returns the plural form number for $locale.
      * @throws \InvalidArgumentException If $locale is invalid.
-     * @return void
      */
     public static function setRule(string $locale, Closure $resolver): void
     {

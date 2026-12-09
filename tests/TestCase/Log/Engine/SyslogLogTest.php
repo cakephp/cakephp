@@ -88,8 +88,6 @@ class SyslogLogTest extends TestCase
 
     /**
      * Data provider for the write function test
-     *
-     * @return array
      */
     public static function typesProvider(): array
     {

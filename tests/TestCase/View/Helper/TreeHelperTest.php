@@ -27,6 +27,7 @@ use Cake\View\Helper\TreeHelper;
 use Cake\View\View;
 use RuntimeException;
 use TestApp\Model\Enum\Priority;
+
 use function Cake\Core\h;
 
 class TreeHelperTest extends TestCase
@@ -38,14 +39,8 @@ class TreeHelperTest extends TestCase
         'core.NumberTrees',
     ];
 
-    /**
-     * @var \Cake\ORM\Table
-     */
     protected Table $table;
 
-    /**
-     * @var \Cake\View\Helper\TreeHelper
-     */
     protected TreeHelper $tree;
 
     /**
@@ -60,8 +55,6 @@ class TreeHelperTest extends TestCase
      * - Three
      * - Four
      * -- Four-SubA
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -97,9 +90,6 @@ class TreeHelperTest extends TestCase
         }
     }
 
-    /**
-     * @return void
-     */
     public function testGenerate(): void
     {
         $tree = $this->table->find('threaded')->toArray();
@@ -141,9 +131,6 @@ class TreeHelperTest extends TestCase
         $this->assertTrue(substr_count($output, '<li>') === substr_count($output, '</li>'));
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateWithFindAll(): void
     {
         $tree = $this->table->find('all', order: ['lft' => 'ASC'])->toArray();
@@ -184,9 +171,6 @@ class TreeHelperTest extends TestCase
         $this->assertTextEquals($expected, $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateWithDepth(): void
     {
         $tree = $this->table->find('threaded')->toArray();
@@ -225,9 +209,6 @@ class TreeHelperTest extends TestCase
         $this->assertTextEquals($expected, $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateWithSettings(): void
     {
         $tree = $this->table->find('threaded')->toArray();
@@ -266,9 +247,6 @@ class TreeHelperTest extends TestCase
         $this->assertTextEquals($expected, $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateWithSameTypeAndItemType(): void
     {
         $tree = $this->table->find('threaded')->toArray();
@@ -307,9 +285,6 @@ class TreeHelperTest extends TestCase
         $this->assertTextEquals($expected, $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateWithMaxDepth(): void
     {
         $tree = $this->table->find('threaded')->toArray();
@@ -344,9 +319,6 @@ class TreeHelperTest extends TestCase
         $this->assertTextEquals($expected, $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateWithAutoPath(): void
     {
         $tree = $this->table->find('threaded')->toArray();
@@ -418,9 +390,6 @@ class TreeHelperTest extends TestCase
         $this->assertTextEquals($expected, $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateWithAutoPathAsEntity(): void
     {
         $tree = $this->table->find('threaded')->toArray();
@@ -474,8 +443,6 @@ class TreeHelperTest extends TestCase
      * - Three
      * - Four
      * -- Four-SubA
-     *
-     * @return void
      */
     public function testGenerateWithAutoPathAndHideUnrelated(): void
     {
@@ -537,8 +504,6 @@ class TreeHelperTest extends TestCase
      * - Three
      * - Four
      * -- Four-SubA
-     *
-     * @return void
      */
     public function testGenerateWithAutoPathAndHideUnrelatedAndSiblings(): void
     {
@@ -589,10 +554,6 @@ class TreeHelperTest extends TestCase
         $this->assertTextEquals($expected, $output);
     }
 
-    /**
-     * @param array $data
-     * @return string|null
-     */
     protected function myCallback(array $data): ?string
     {
         /** @var \Cake\ORM\Entity $entity */
@@ -601,10 +562,6 @@ class TreeHelperTest extends TestCase
         return $entity['name'] . ($data['activePathElement'] ? ' (active)' : '');
     }
 
-    /**
-     * @param array $data
-     * @return string|null
-     */
     protected function myCallbackSiblings(array $data): ?string
     {
         /** @var \Cake\ORM\Entity $entity */
@@ -617,9 +574,6 @@ class TreeHelperTest extends TestCase
         return $entity['name'] . ($data['activePathElement'] ? ' (active)' : '');
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateProductive(): void
     {
         $tree = $this->table->find('threaded')->toArray();
@@ -630,9 +584,6 @@ class TreeHelperTest extends TestCase
         $this->assertTextEquals($expected, $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateWithEntityUsage(): void
     {
         $data = [
@@ -693,9 +644,6 @@ class TreeHelperTest extends TestCase
         $this->assertTextEquals($expected, $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateFromArrayWithChildren(): void
     {
         $treeData = [
@@ -741,9 +689,6 @@ class TreeHelperTest extends TestCase
         $this->assertTextEquals($expected, $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateFromArrayWithChildrenInvalid(): void
     {
         $treeData = [
@@ -773,9 +718,6 @@ class TreeHelperTest extends TestCase
         $this->tree->generate($treeData);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateWithSpecialStringable(): void
     {
         $treeData = [
@@ -824,9 +766,6 @@ class TreeHelperTest extends TestCase
         $this->assertTextEquals($expected, $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateEscapesNodeContent(): void
     {
         $treeData = [
@@ -849,9 +788,6 @@ class TreeHelperTest extends TestCase
         $this->assertSame($expected, $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateEscapesAttributes(): void
     {
         $treeData = [
@@ -892,9 +828,6 @@ class TreeHelperTest extends TestCase
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateFlatDepthAndMaxDepth(): void
     {
         $depths = [];
@@ -915,9 +848,6 @@ class TreeHelperTest extends TestCase
         $this->assertSame('<ul><li>A</li><li>D</li></ul>', $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateFlatWithLevelField(): void
     {
         $depths = [];
@@ -945,9 +875,6 @@ class TreeHelperTest extends TestCase
         $this->assertSame('<ul><li>A<ul><li>B</li></ul></li><li>D</li></ul>', $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateFlatCallbackSkipsKeepMarkupBalanced(): void
     {
         $skip = fn(array $data): ?string => in_array($data['data']['name'], ['B', 'C'], true)
@@ -961,9 +888,6 @@ class TreeHelperTest extends TestCase
         $this->assertSame('<ul><li>A<ul><li>B</li></ul></li><li>D</li></ul>', $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateSkippedItemDoesNotLeakAttributes(): void
     {
         $treeData = [
@@ -984,9 +908,6 @@ class TreeHelperTest extends TestCase
         $this->assertSame('<ul><li>Two</li></ul>', $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateSplitCount(): void
     {
         $treeData = [];
@@ -1002,9 +923,6 @@ class TreeHelperTest extends TestCase
         $this->assertSame($first, $second);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateSplitDepth(): void
     {
         $children = [];
@@ -1026,9 +944,6 @@ class TreeHelperTest extends TestCase
         $this->assertStringNotContainsString('</ul><ul>', $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateSplitCountClosesParentItemFirst(): void
     {
         $treeData = [
@@ -1041,9 +956,6 @@ class TreeHelperTest extends TestCase
         $this->assertSame($expected, $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateSplitCountFlat(): void
     {
         $treeData = $this->flatTree();
@@ -1054,9 +966,6 @@ class TreeHelperTest extends TestCase
         $this->assertSame($expected, $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateHideUnrelatedWithTreePathOnly(): void
     {
         $tree = $this->table->find('threaded')->toArray();
@@ -1072,9 +981,6 @@ class TreeHelperTest extends TestCase
         $this->assertSame($expected, $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateHideUnrelatedKeepsEntitiesIntact(): void
     {
         $tree = $this->table->find('threaded')->toArray();
@@ -1099,9 +1005,6 @@ class TreeHelperTest extends TestCase
         $this->assertCount(1, $tree[1]->get('children'));
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateHideUnrelatedFlat(): void
     {
         $output = $this->tree->generate($this->flatTree(), [
@@ -1119,9 +1022,6 @@ class TreeHelperTest extends TestCase
         $this->assertSame('<ul><li>A</li><li>D</li></ul>', $output);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateHideUnrelatedWithNodeKey(): void
     {
         $treeData = [
@@ -1146,10 +1046,6 @@ class TreeHelperTest extends TestCase
         $this->assertSame('<ul><li>A</li><li>B<ul><li>B1</li></ul></li></ul>', $output);
     }
 
-    /**
-     * @param array $data
-     * @return string
-     */
     protected function myCallbackEntity(array $data): string
     {
         /** @var \Cake\ORM\Entity $entity */

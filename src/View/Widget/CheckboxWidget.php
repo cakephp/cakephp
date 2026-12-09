@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\View\Widget;
 
 use Cake\View\Form\ContextInterface;
+
 use function Cake\Core\h;
 
 /**
@@ -85,7 +86,6 @@ class CheckboxWidget extends BasicWidget
      * Checks whether the checkbox should be checked.
      *
      * @param array<string, mixed> $data Data to look at and determine checked state.
-     * @return bool
      */
     protected function isChecked(array $data): bool
     {

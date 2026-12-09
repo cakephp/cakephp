@@ -264,8 +264,6 @@ class DriverTest extends TestCase
 
     /**
      * Data provider for testSchemaValue().
-     *
-     * @return array
      */
     public static function schemaValueProvider(): array
     {

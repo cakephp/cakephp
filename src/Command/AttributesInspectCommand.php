@@ -127,7 +127,6 @@ class AttributesInspectCommand extends Command
      *
      * @param \Cake\AttributeResolver\ValueObject\AttributeInfo $attr Attribute info
      * @param int $number Result number
-     * @return void
      */
     protected function displayAttributeInfo(AttributeInfo $attr, int $number): void
     {

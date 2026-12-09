@@ -51,7 +51,6 @@ class ResponseStream extends Stream
      * Configure the timeout for individual read operations.
      *
      * @param float $seconds Timeout in seconds, or 0 for no timeout.
-     * @return void
      */
     public function setReadTimeout(float $seconds): void
     {
@@ -67,8 +66,6 @@ class ResponseStream extends Stream
 
     /**
      * Decode gzip bytes incrementally, without buffering the response.
-     *
-     * @return void
      */
     public function decodeGzip(): void
     {

@@ -21,6 +21,7 @@ use Cake\Lock\Engine\RedisLockEngine;
 use Cake\TestSuite\TestCase;
 use Redis;
 use RedisException;
+
 use function Cake\Core\env;
 
 /**
@@ -28,14 +29,8 @@ use function Cake\Core\env;
  */
 class RedisLockEngineTest extends TestCase
 {
-    /**
-     * @var \Cake\Lock\Engine\RedisLockEngine|null
-     */
     protected ?RedisLockEngine $engine = null;
 
-    /**
-     * @var \Redis|null
-     */
     protected ?Redis $redis = null;
 
     /**

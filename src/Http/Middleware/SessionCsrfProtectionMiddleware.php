@@ -28,6 +28,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+
 use function Cake\I18n\__d;
 
 /**
@@ -68,14 +69,9 @@ class SessionCsrfProtectionMiddleware implements MiddlewareInterface
      * Callback for deciding whether to skip the token check for particular request.
      *
      * CSRF protection token check will be skipped if the callback returns `true`.
-     *
-     * @var \Closure|null
      */
     protected ?Closure $skipCheckCallback = null;
 
-    /**
-     * @var int
-     */
     public const int TOKEN_VALUE_LENGTH = 32;
 
     /**
@@ -210,7 +206,6 @@ class SessionCsrfProtectionMiddleware implements MiddlewareInterface
      * form tampering protection.
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request object.
-     * @return \Psr\Http\Message\ServerRequestInterface
      */
     protected function unsetTokenField(ServerRequestInterface $request): ServerRequestInterface
     {
@@ -228,8 +223,6 @@ class SessionCsrfProtectionMiddleware implements MiddlewareInterface
      *
      * This token is a simple unique random value as the compare
      * value is stored in the session where it cannot be tampered with.
-     *
-     * @return string
      */
     public function createToken(): string
     {
@@ -241,7 +234,6 @@ class SessionCsrfProtectionMiddleware implements MiddlewareInterface
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request to validate against.
      * @param \Cake\Http\Session $session The session instance.
-     * @return void
      * @throws \Cake\Http\Exception\InvalidCsrfTokenException When the CSRF token is invalid or missing.
      */
     protected function validateToken(ServerRequestInterface $request, Session $session): void

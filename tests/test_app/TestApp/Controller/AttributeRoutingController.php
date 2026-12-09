@@ -20,16 +20,12 @@ class AttributeRoutingController extends AttributeRoutingBaseController
 {
     /**
      * Action fixture for a bare GET attribute at the inherited scope root.
-     *
-     * @return void
      */
     #[Get]
     public function root(): void {}
 
     /**
      * Action fixture used to verify GET and POST attribute shortcuts.
-     *
-     * @return void
      */
     #[Get('/index', 'index')]
     #[Post('/index', 'index-post')]
@@ -37,8 +33,6 @@ class AttributeRoutingController extends AttributeRoutingBaseController
 
     /**
      * Action fixture used to verify repeated route and middleware attributes.
-     *
-     * @return void
      */
     #[Get('/repeated', 'repeated')]
     #[Get('/repeated-alias', 'repeated-alias')]
@@ -50,7 +44,6 @@ class AttributeRoutingController extends AttributeRoutingBaseController
      * Action fixture used to verify placeholder patterns and pass parameters.
      *
      * @param int $id Route parameter value.
-     * @return void
      */
     #[Route('/view/{id}', name: 'view', patterns: ['id' => '\\d+'], pass: ['id'])]
     #[Middleware('rate-limit')]
@@ -58,8 +51,6 @@ class AttributeRoutingController extends AttributeRoutingBaseController
 
     /**
      * Action fixture used to verify method-level extension overrides.
-     *
-     * @return void
      */
     #[Route('/feed', name: 'feed')]
     #[Extensions(['xml'])]
@@ -70,7 +61,6 @@ class AttributeRoutingController extends AttributeRoutingBaseController
      *
      * @param string $slug Route slug value.
      * @param int $id Route identifier value.
-     * @return void
      */
     public function reorder(string $slug, int $id): void {}
 }

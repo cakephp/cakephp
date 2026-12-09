@@ -33,6 +33,7 @@ use ReflectionClass;
 use ReflectionFunction;
 use ReflectionNamedType;
 use ReflectionParameter;
+
 use function Cake\Core\toBool;
 use function Cake\Core\toFloat;
 use function Cake\Core\toInt;
@@ -44,9 +45,6 @@ use function Cake\Core\toInt;
  */
 class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInterface
 {
-    /**
-     * @var \Cake\Controller\Controller
-     */
     protected Controller $controller;
 
     /**
@@ -60,7 +58,6 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
      * Create a controller for a given request.
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request to build a controller for.
-     * @return \Cake\Controller\Controller
      * @throws \Cake\Http\Exception\MissingControllerException
      */
     public function create(ServerRequestInterface $request): Controller
@@ -140,7 +137,6 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
      * Invoke the action.
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request Request instance.
-     * @return \Psr\Http\Message\ResponseInterface
      */
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
@@ -338,7 +334,6 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
      * Check whether a type can be auto-wired by the container.
      *
      * @param string $typeName The type name to check.
-     * @return bool
      */
     protected function canAutoWire(string $typeName): bool
     {
@@ -353,7 +348,6 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
      * Returns the first positional argument key from route params.
      *
      * @param array<int|string, mixed> $passedParams Passed route parameters.
-     * @return int|null
      */
     protected function getFirstPositionalParamKey(array $passedParams): ?int
     {
@@ -390,7 +384,6 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
      *
      * @param string $argument Argument to coerce
      * @param \ReflectionNamedType $type Parameter type
-     * @return array|string|float|int|bool|null
      */
     protected function coerceStringToType(string $argument, ReflectionNamedType $type): array|string|float|int|bool|null
     {
@@ -444,7 +437,6 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
      * Throws an exception when a controller is missing.
      *
      * @param \Cake\Http\ServerRequest $request The request.
-     * @return \Cake\Http\Exception\MissingControllerException
      */
     protected function missingController(ServerRequest $request): MissingControllerException
     {

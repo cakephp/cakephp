@@ -19,6 +19,7 @@ namespace Cake\Log\Engine;
 use Cake\Log\Formatter\DefaultFormatter;
 use Cake\Utility\Text;
 use Stringable;
+
 use function Cake\Core\triggerWarning;
 
 /**
@@ -63,22 +64,16 @@ class FileLog extends BaseLog
 
     /**
      * Path to save log files on.
-     *
-     * @var string
      */
     protected string $path;
 
     /**
      * The name of the file to save logs into.
-     *
-     * @var string|null
      */
     protected ?string $file = null;
 
     /**
      * Max file size, used for log file rotation.
-     *
-     * @var int|null
      */
     protected ?int $size = null;
 
@@ -118,7 +113,6 @@ class FileLog extends BaseLog
      * @param mixed $level The severity level of the message being written.
      * @param \Stringable|string $message The message you want to log.
      * @param array $context Additional information about the logged message
-     * @return void
      * @see \Cake\Log\Log::$levels
      * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingNativeTypeHint
      */

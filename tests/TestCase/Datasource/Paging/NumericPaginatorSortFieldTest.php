@@ -35,20 +35,12 @@ class NumericPaginatorSortFieldTest extends TestCase
         'core.Authors',
     ];
 
-    /**
-     * @var \Cake\ORM\Table
-     */
     protected Table $table;
 
-    /**
-     * @var \Cake\Datasource\Paging\NumericPaginator
-     */
     protected NumericPaginator $paginator;
 
     /**
      * setUp method
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -59,8 +51,6 @@ class NumericPaginatorSortFieldTest extends TestCase
 
     /**
      * Test paginator with SortField objects for default ascending sort
-     *
-     * @return void
      */
     public function testPaginateWithSortFieldAscending(): void
     {
@@ -92,8 +82,6 @@ class NumericPaginatorSortFieldTest extends TestCase
 
     /**
      * Test paginator with SortField objects when direction is explicitly specified
-     *
-     * @return void
      */
     public function testPaginateWithSortFieldExplicitDirection(): void
     {
@@ -146,8 +134,6 @@ class NumericPaginatorSortFieldTest extends TestCase
 
     /**
      * Test paginator with locked SortField objects
-     *
-     * @return void
      */
     public function testPaginateWithLockedSortField(): void
     {
@@ -200,8 +186,6 @@ class NumericPaginatorSortFieldTest extends TestCase
 
     /**
      * Test paginator with mixed SortField objects and strings for backward compatibility
-     *
-     * @return void
      */
     public function testPaginateWithMixedSortFieldAndStrings(): void
     {
@@ -250,8 +234,6 @@ class NumericPaginatorSortFieldTest extends TestCase
 
     /**
      * Test complex real-world scenario with multiple sort maps
-     *
-     * @return void
      */
     public function testComplexRealWorldScenario(): void
     {
@@ -314,8 +296,6 @@ class NumericPaginatorSortFieldTest extends TestCase
 
     /**
      * Test that invalid sort keys are handled correctly with SortField
-     *
-     * @return void
      */
     public function testInvalidSortKeyWithSortField(): void
     {
@@ -342,8 +322,6 @@ class NumericPaginatorSortFieldTest extends TestCase
 
     /**
      * Test paginator with SortField array preset methods
-     *
-     * @return void
      */
     public function testPaginateWithFactoryPresets(): void
     {
@@ -380,8 +358,6 @@ class NumericPaginatorSortFieldTest extends TestCase
 
     /**
      * Test paginator with SortField array configuration
-     *
-     * @return void
      */
     public function testPaginateWithFactoryFluentInterface(): void
     {
@@ -434,8 +410,6 @@ class NumericPaginatorSortFieldTest extends TestCase
 
     /**
      * Test paginator with complete sorts built using SortField arrays
-     *
-     * @return void
      */
     public function testPaginateWithFactoryBuildMap(): void
     {
@@ -469,8 +443,6 @@ class NumericPaginatorSortFieldTest extends TestCase
 
     /**
      * Test paginator with SortableFieldsBuilder
-     *
-     * @return void
      */
     public function testSortsFactory(): void
     {
@@ -542,8 +514,6 @@ class NumericPaginatorSortFieldTest extends TestCase
 
     /**
      * Test SortableFieldsBuilder shorthand where key is used as field
-     *
-     * @return void
      */
     public function testSortsFactoryShorthand(): void
     {
@@ -585,8 +555,6 @@ class NumericPaginatorSortFieldTest extends TestCase
 
     /**
      * Test passing SortableFieldsBuilder instance directly to paginate
-     *
-     * @return void
      */
     public function testSortableFieldsBuilderInstance(): void
     {
@@ -641,8 +609,6 @@ class NumericPaginatorSortFieldTest extends TestCase
 
     /**
      * Default `order` may use an alias/combined sort key resolved via the builder.
-     *
-     * @return void
      */
     public function testDefaultOrderResolvesCombinedKey(): void
     {
@@ -687,8 +653,6 @@ class NumericPaginatorSortFieldTest extends TestCase
 
     /**
      * Uppercase directions in the default order resolve the same as lowercase.
-     *
-     * @return void
      */
     public function testDefaultOrderResolvesUppercaseDirection(): void
     {
@@ -718,8 +682,6 @@ class NumericPaginatorSortFieldTest extends TestCase
 
     /**
      * Locked SortField keeps its locked direction within a default order.
-     *
-     * @return void
      */
     public function testDefaultOrderResolvesLockedSortField(): void
     {
@@ -749,8 +711,6 @@ class NumericPaginatorSortFieldTest extends TestCase
     /**
      * A plain column not registered in the builder must pass through unchanged
      * (BC: the default `order` is developer-controlled, not user input).
-     *
-     * @return void
      */
     public function testDefaultOrderPlainColumnPassesThrough(): void
     {
@@ -773,8 +733,6 @@ class NumericPaginatorSortFieldTest extends TestCase
     /**
      * When a plain field precedes an alias in the default order, the plain
      * field stays the effective primary sort and is the highlighted key.
-     *
-     * @return void
      */
     public function testDefaultOrderPlainFieldBeforeAliasKeepsPrimarySort(): void
     {
@@ -807,8 +765,6 @@ class NumericPaginatorSortFieldTest extends TestCase
      * When a later default-order entry overrides a column produced by the
      * leading alias, the alias is no longer advertised as the active sort
      * (the default order is not equivalent to selecting that alias).
-     *
-     * @return void
      */
     public function testDefaultOrderAliasNotAdvertisedWhenOverridden(): void
     {
@@ -840,8 +796,6 @@ class NumericPaginatorSortFieldTest extends TestCase
     /**
      * A user sort on another column is prepended; the resolved default order
      * is appended after it.
-     *
-     * @return void
      */
     public function testDefaultOrderAppendedAfterUserSort(): void
     {
@@ -878,8 +832,6 @@ class NumericPaginatorSortFieldTest extends TestCase
     /**
      * A user sort wins over a resolved default even when the builder mixes
      * prefixed and unprefixed names for the same column.
-     *
-     * @return void
      */
     public function testDefaultOrderUserSortWinsWithInconsistentPrefixing(): void
     {
@@ -911,8 +863,6 @@ class NumericPaginatorSortFieldTest extends TestCase
 
     /**
      * Mixed SortField objects and plain string fields within a default order.
-     *
-     * @return void
      */
     public function testDefaultOrderResolvesMixedSortFieldAndString(): void
     {
@@ -945,8 +895,6 @@ class NumericPaginatorSortFieldTest extends TestCase
     /**
      * Toggling the default alias link off (back to default direction) keeps the
      * resolved order and does not require a sort param.
-     *
-     * @return void
      */
     public function testDefaultOrderAliasIsHighlightedWithoutQueryString(): void
     {

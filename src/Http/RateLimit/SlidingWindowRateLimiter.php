@@ -99,7 +99,6 @@ class SlidingWindowRateLimiter implements RateLimiterInterface
      * @param int $cost The cost of the request
      * @param int $current Count of the current window
      * @param int $previous Count of the previous window
-     * @return int
      */
     protected function retryAt(int $windowStart, int $window, int $limit, int $cost, int $current, int $previous): int
     {

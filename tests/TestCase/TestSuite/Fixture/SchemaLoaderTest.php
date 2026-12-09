@@ -194,12 +194,12 @@ class SchemaLoaderTest extends TestCase
 
         $constraint = $table->constraint('checked_relation_id');
         assert($constraint instanceof CheckConstraint);
-        $this->assertEquals('checked_relation_id', $constraint->getName());
-        $this->assertEquals('relation_id > 1', $constraint->getExpression());
+        $this->assertSame('checked_relation_id', $constraint->getName());
+        $this->assertSame('relation_id > 1', $constraint->getExpression());
 
         $key = $table->constraint('relation_fk');
         assert($key instanceof ForeignKey);
-        $this->assertEquals('relation_fk', $key->getName());
+        $this->assertSame('relation_fk', $key->getName());
         $this->assertEquals(['relation_id'], $key->getColumns());
     }
 

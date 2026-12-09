@@ -29,9 +29,6 @@ use InvalidArgumentException;
  */
 class DateType extends BaseType implements BatchCastingInterface
 {
-    /**
-     * @var string
-     */
     protected string $format = 'Y-m-d';
 
     /**
@@ -43,8 +40,6 @@ class DateType extends BaseType implements BatchCastingInterface
 
     /**
      * Whether `marshal()` should use locale-aware parser with `_localeMarshalFormat`.
-     *
-     * @var bool
      */
     protected bool $useLocaleMarshal = false;
 
@@ -52,8 +47,6 @@ class DateType extends BaseType implements BatchCastingInterface
      * The locale-aware format `marshal()` uses when `_useLocaleParser` is true.
      *
      * See `Cake\I18n\Date::parseDate()` for accepted formats.
-     *
-     * @var string|int|null
      */
     protected string|int|null $localeMarshalFormat = null;
 
@@ -79,7 +72,6 @@ class DateType extends BaseType implements BatchCastingInterface
      *
      * @param mixed $value The value to convert.
      * @param \Cake\Database\Driver $driver The driver instance to convert with.
-     * @return string|null
      */
     public function toDatabase(mixed $value, Driver $driver): ?string
     {
@@ -101,7 +93,6 @@ class DateType extends BaseType implements BatchCastingInterface
      *
      * @param mixed $value Value to be converted to PHP equivalent
      * @param \Cake\Database\Driver $driver Object from which database preferences and configuration will be extracted
-     * @return \Cake\Chronos\ChronosDate|null
      */
     public function toPHP(mixed $value, Driver $driver): ?ChronosDate
     {
@@ -153,7 +144,6 @@ class DateType extends BaseType implements BatchCastingInterface
      * Convert request data into a datetime object.
      *
      * @param mixed $value Request data
-     * @return \Cake\Chronos\ChronosDate|null
      */
     public function marshal(mixed $value): ?ChronosDate
     {
@@ -247,10 +237,6 @@ class DateType extends BaseType implements BatchCastingInterface
         return $this->className;
     }
 
-    /**
-     * @param string $value
-     * @return \Cake\I18n\Date|null
-     */
     protected function parseLocaleValue(string $value): ?Date
     {
         /** @var class-string<\Cake\I18n\Date> $class */
@@ -264,7 +250,6 @@ class DateType extends BaseType implements BatchCastingInterface
      * formats in `_marshalFormats`.
      *
      * @param string $value The value to parse and convert to an object.
-     * @return \Cake\Chronos\ChronosDate|null
      */
     protected function parseValue(string $value): ?ChronosDate
     {

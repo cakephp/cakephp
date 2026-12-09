@@ -455,8 +455,6 @@ class TextTest extends TestCase
 
     /**
      * data provider for testWordWrap method
-     *
-     * @return array
      */
     public static function wordWrapProvider(): array
     {
@@ -5199,8 +5197,6 @@ This is a new sentence which is manually newlined, but is so long it needs two l
 
     /**
      * filesizes dataprovider
-     *
-     * @return array
      */
     public static function filesizes(): array
     {
@@ -5262,8 +5258,6 @@ This is a new sentence which is manually newlined, but is so long it needs two l
 
     /**
      * Data provider for testTransliterate()
-     *
-     * @return array
      */
     public static function transliterateInputProvider(): array
     {
@@ -5344,9 +5338,6 @@ This is a new sentence which is manually newlined, but is so long it needs two l
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * @return array
-     */
     public static function slugInputProvider(): array
     {
         return [
@@ -5720,10 +5711,6 @@ This is a new sentence which is manually newlined, but is so long it needs two l
 
     /**
      * testMaskValueThrowsOnInvalidMaskCharacter method
-     *
-     * @param string $string
-     * @param array $needles
-     * @param string $maskCharacter
      */
     #[DataProvider('maskValueInvalidCharacterProvider')]
     public function testMaskValueThrowsOnInvalidMaskCharacter(
@@ -5792,10 +5779,6 @@ This is a new sentence which is manually newlined, but is so long it needs two l
 
     /**
      * testMaskRegexThrowsOnInvalidMaskCharacter method
-     *
-     * @param string $string
-     * @param string $patterns
-     * @param string $maskCharacter
      */
     #[DataProvider('maskRegexInvalidCharacterProvider')]
     public function testMaskRegexThrowsOnInvalidMaskCharacter(
@@ -5872,12 +5855,6 @@ This is a new sentence which is manually newlined, but is so long it needs two l
 
     /**
      * testMaskPartialRegexThrowsOnInvalidInput method
-     *
-     * @param string $string
-     * @param string $patterns
-     * @param int $showLeading
-     * @param int $showTrailing
-     * @param string $maskCharacter
      */
     #[DataProvider('maskPartialRegexInvalidInputProvider')]
     public function testMaskPartialRegexThrowsOnInvalidInput(

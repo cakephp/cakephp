@@ -18,6 +18,7 @@ namespace Cake\Console;
 
 use Cake\Console\Exception\ConsoleException;
 use InvalidArgumentException;
+
 use function Cake\Core\env;
 
 /**
@@ -56,29 +57,21 @@ class ConsoleOutput
 {
     /**
      * Raw output constant - no modification of output text.
-     *
-     * @var int
      */
     public const int RAW = 0;
 
     /**
      * Plain output - tags will be stripped.
-     *
-     * @var int
      */
     public const int PLAIN = 1;
 
     /**
      * Color output - Convert known tags in to ANSI color escape codes.
-     *
-     * @var int
      */
     public const int COLOR = 2;
 
     /**
      * Constant for a newline.
-     *
-     * @var string
      */
     public const string LF = PHP_EOL;
 
@@ -93,7 +86,6 @@ class ConsoleOutput
      * The current output type.
      *
      * @see \Cake\Console\ConsoleOutput::setOutputAs() For manipulation.
-     * @var int
      */
     protected int $outputAs = self::COLOR;
 
@@ -256,7 +248,6 @@ class ConsoleOutput
      * Replace tags with color codes.
      *
      * @param array<string, string> $matches An array of matches to replace.
-     * @return string
      */
     protected function replaceTags(array $matches): string
     {
@@ -326,7 +317,6 @@ class ConsoleOutput
      *
      * @param string $style The style to set.
      * @param array $definition The array definition of the style to change or create.
-     * @return void
      */
     public function setStyle(string $style, array $definition): void
     {
@@ -351,8 +341,6 @@ class ConsoleOutput
 
     /**
      * Get the output type on how formatting tags are treated.
-     *
-     * @return int
      */
     public function getOutputAs(): int
     {
@@ -363,7 +351,6 @@ class ConsoleOutput
      * Set the output type on how formatting tags are treated.
      *
      * @param int $type The output type to use. Should be one of the class constants.
-     * @return void
      * @throws \InvalidArgumentException in case of a not supported output type.
      */
     public function setOutputAs(int $type): void

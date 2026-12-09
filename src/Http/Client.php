@@ -172,22 +172,16 @@ class Client implements EventDispatcherInterface, ClientInterface
      *
      * Cookies are indexed by the cookie's domain or
      * request host name.
-     *
-     * @var \Cake\Http\Cookie\CookieCollection
      */
     protected CookieCollection $cookies;
 
     /**
      * Mock adapter for stubbing requests in tests.
-     *
-     * @var \Cake\Http\Client\Adapter\Mock|null
      */
     protected static ?MockAdapter $mockAdapter = null;
 
     /**
      * Adapter for sending requests.
-     *
-     * @var \Cake\Http\Client\AdapterInterface
      */
     protected AdapterInterface $adapter;
 
@@ -266,7 +260,6 @@ class Client implements EventDispatcherInterface, ClientInterface
      * Other parts of the url string are ignored.
      *
      * @param string $url A string URL e.g. https://example.com
-     * @return static
      * @throws \InvalidArgumentException
      */
     public static function createFromUrl(string $url): static
@@ -297,8 +290,6 @@ class Client implements EventDispatcherInterface, ClientInterface
 
     /**
      * Get the cookies stored in the Client.
-     *
-     * @return \Cake\Http\Cookie\CookieCollection
      */
     public function cookies(): CookieCollection
     {
@@ -333,7 +324,6 @@ class Client implements EventDispatcherInterface, ClientInterface
      * @param string $url The url or path you want to request.
      * @param array|string $data The query data you want to send.
      * @param array<string, mixed> $options Additional options for the request.
-     * @return \Cake\Http\Client\Response
      */
     public function get(string $url, array|string $data = [], array $options = []): Response
     {
@@ -359,7 +349,6 @@ class Client implements EventDispatcherInterface, ClientInterface
      * @param string $url The url or path you want to request.
      * @param array|string|null $data The post data you want to send.
      * @param array<string, mixed> $options Additional options for the request.
-     * @return \Cake\Http\Client\Response
      */
     public function post(string $url, array|string|null $data = [], array $options = []): Response
     {
@@ -375,7 +364,6 @@ class Client implements EventDispatcherInterface, ClientInterface
      * @param string $url The url or path you want to request.
      * @param array|string|null $data The request data you want to send.
      * @param array<string, mixed> $options Additional options for the request.
-     * @return \Cake\Http\Client\Response
      */
     public function put(string $url, array|string|null $data = [], array $options = []): Response
     {
@@ -391,7 +379,6 @@ class Client implements EventDispatcherInterface, ClientInterface
      * @param string $url The url or path you want to request.
      * @param array|string|null $data The request data you want to send.
      * @param array<string, mixed> $options Additional options for the request.
-     * @return \Cake\Http\Client\Response
      */
     public function patch(string $url, array|string|null $data = [], array $options = []): Response
     {
@@ -407,7 +394,6 @@ class Client implements EventDispatcherInterface, ClientInterface
      * @param string $url The url or path you want to request.
      * @param array|string|null $data The request data you want to send.
      * @param array<string, mixed> $options Additional options for the request.
-     * @return \Cake\Http\Client\Response
      */
     public function options(string $url, array|string|null $data = [], array $options = []): Response
     {
@@ -423,7 +409,6 @@ class Client implements EventDispatcherInterface, ClientInterface
      * @param string $url The url or path you want to request.
      * @param array|string|null $data The request data you want to send.
      * @param array<string, mixed> $options Additional options for the request.
-     * @return \Cake\Http\Client\Response
      */
     public function trace(string $url, array|string|null $data = [], array $options = []): Response
     {
@@ -439,7 +424,6 @@ class Client implements EventDispatcherInterface, ClientInterface
      * @param string $url The url or path you want to request.
      * @param array|string|null $data The request data you want to send.
      * @param array<string, mixed> $options Additional options for the request.
-     * @return \Cake\Http\Client\Response
      */
     public function delete(string $url, array|string|null $data = [], array $options = []): Response
     {
@@ -455,7 +439,6 @@ class Client implements EventDispatcherInterface, ClientInterface
      * @param string $url The url or path you want to request.
      * @param array $data The query string data you want to send.
      * @param array<string, mixed> $options Additional options for the request.
-     * @return \Cake\Http\Client\Response
      */
     public function head(string $url, array $data = [], array $options = []): Response
     {
@@ -472,7 +455,6 @@ class Client implements EventDispatcherInterface, ClientInterface
      * @param string $url URL to request.
      * @param array|string|null $data The request body.
      * @param array<string, mixed> $options The options to use. Contains auth, proxy, etc.
-     * @return \Cake\Http\Client\Response
      */
     protected function doRequest(string $method, string $url, array|string|null $data, array $options): Response
     {
@@ -528,7 +510,6 @@ class Client implements EventDispatcherInterface, ClientInterface
      *
      * @param \Psr\Http\Message\RequestInterface $request The request to send.
      * @param array<string, mixed> $options Additional options to use.
-     * @return \Cake\Http\Client\Response
      */
     public function send(RequestInterface $request, array $options = []): Response
     {
@@ -608,8 +589,6 @@ class Client implements EventDispatcherInterface, ClientInterface
 
     /**
      * Clear all mocked responses
-     *
-     * @return void
      */
     public static function clearMockResponses(): void
     {
@@ -644,7 +623,6 @@ class Client implements EventDispatcherInterface, ClientInterface
      * @param string $url The URL being matched. See above for examples.
      * @param \Cake\Http\Client\Response $response The response that matches the request.
      * @param array{match?: \Closure(\Psr\Http\Message\RequestInterface, array<string, mixed>): bool} $options See above.
-     * @return void
      */
     public static function addMockResponse(string $method, string $url, Response $response, array $options = []): void
     {
@@ -660,7 +638,6 @@ class Client implements EventDispatcherInterface, ClientInterface
      *
      * @param \Psr\Http\Message\RequestInterface $request The request to send.
      * @param array<string, mixed> $options Additional options to use.
-     * @return \Cake\Http\Client\Response
      */
     protected function processRequest(RequestInterface $request, array $options): Response
     {
@@ -743,7 +720,6 @@ class Client implements EventDispatcherInterface, ClientInterface
      * @param string $url The url including query string.
      * @param array|string|null $data The request body.
      * @param array<string, mixed> $options The options to use. Contains auth, proxy, etc.
-     * @return \Cake\Http\Client\Request
      */
     protected function createRequest(string $method, string $url, array|string|null $data, array $options): Request
     {

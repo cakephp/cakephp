@@ -29,9 +29,6 @@ class StringExpression implements ExpressionInterface, TypedResultInterface
 {
     use TypedResultTrait;
 
-    /**
-     * @var string
-     */
     protected string $collation;
 
     /**
@@ -47,7 +44,6 @@ class StringExpression implements ExpressionInterface, TypedResultInterface
      * Sets the string collation.
      *
      * @param string $collation String collation
-     * @return void
      */
     public function setCollation(string $collation): void
     {
@@ -57,8 +53,6 @@ class StringExpression implements ExpressionInterface, TypedResultInterface
 
     /**
      * Returns the string collation.
-     *
-     * @return string
      */
     public function getCollation(): string
     {

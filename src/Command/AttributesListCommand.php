@@ -128,7 +128,6 @@ class AttributesListCommand extends Command
      * Get filtered collection based on command arguments
      *
      * @param string $configName Configuration name
-     * @return \Cake\AttributeResolver\AttributeCollection
      */
     protected function getFilteredCollection(string $configName): AttributeCollection
     {

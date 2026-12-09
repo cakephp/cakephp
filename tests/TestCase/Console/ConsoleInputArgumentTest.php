@@ -45,10 +45,6 @@ class ConsoleInputArgumentTest extends TestCase
 
     /**
      * Test properties setters and getters.
-     *
-     * @param array $args
-     * @param string $method
-     * @param mixed $expected
      */
     #[DataProvider('dataProperties')]
     public function testProperties(array $args, string $method, mixed $expected): void
@@ -109,7 +105,7 @@ class ConsoleInputArgumentTest extends TestCase
             'red',
         );
         $output = $input->usage();
-        $this->assertEquals('[<red|blue>]', $output);
+        $this->assertSame('[<red|blue>]', $output);
     }
 
     /**
@@ -125,7 +121,7 @@ class ConsoleInputArgumentTest extends TestCase
             'red',
         );
         $output = $input->usage();
-        $this->assertEquals('<red|blue>', $output);
+        $this->assertSame('<red|blue>', $output);
     }
 
     /**
@@ -174,9 +170,6 @@ class ConsoleInputArgumentTest extends TestCase
         $input->validateChoice('red');
     }
 
-    /**
-     * @return array
-     */
     public static function dataValidateChoiceSeparatorSuccess(): array
     {
         return [
@@ -188,10 +181,6 @@ class ConsoleInputArgumentTest extends TestCase
 
     /**
      * Test valid choice with value contain multiple and separator.
-     *
-     * @param array $choices
-     * @param string|null $separator
-     * @param string $value
      */
     #[DataProvider('dataValidateChoiceSeparatorSuccess')]
     public function testValidateChoiceSeparatorSuccess(array $choices, ?string $separator, string $value): void
@@ -219,10 +208,6 @@ class ConsoleInputArgumentTest extends TestCase
 
     /**
      * Test valid choice with value contain multiple and separator.
-     *
-     * @param array $choices
-     * @param string|null $separator
-     * @param string $value
      */
     #[DataProvider('dataValidateChoiceSeparatorFail')]
     public function testValidateChoiceSeparatorFail(array $choices, ?string $separator, string $value): void
@@ -262,6 +247,6 @@ class ConsoleInputArgumentTest extends TestCase
 
             XML;
 
-        $this->assertEquals($expected, (string)$xml->asXML());
+        $this->assertSame($expected, (string)$xml->asXML());
     }
 }

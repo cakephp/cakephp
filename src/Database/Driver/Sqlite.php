@@ -61,22 +61,16 @@ class Sqlite extends Driver
 
     /**
      * Whether the connected server supports window functions.
-     *
-     * @var bool|null
      */
     protected ?bool $supportsWindowFunctions = null;
 
     /**
      * String used to start a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $startQuote = '"';
 
     /**
      * String used to end a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $endQuote = '"';
 
@@ -173,8 +167,6 @@ class Sqlite extends Driver
 
     /**
      * Get the SQL for disabling foreign keys.
-     *
-     * @return string
      */
     public function disableForeignKeySQL(): string
     {
@@ -243,7 +235,6 @@ class Sqlite extends Driver
      * SQL dialect.
      *
      * @param \Cake\Database\Expression\StringAggExpression $expression The expression to convert.
-     * @return void
      */
     protected function transformStringAggExpression(StringAggExpression $expression): void
     {
@@ -256,7 +247,6 @@ class Sqlite extends Driver
      * SQL dialect.
      *
      * @param \Cake\Database\Expression\FunctionExpression $expression The function expression to convert to TSQL.
-     * @return void
      */
     protected function transformFunctionExpression(FunctionExpression $expression): void
     {
@@ -268,7 +258,7 @@ class Sqlite extends Driver
             case 'DATEDIFF':
                 $expression->setName('ROUND')
                     ->setConjunction('-')
-                    ->iterateParts(function ($p) {
+                    ->iterateParts(function ($p): FunctionExpression {
                         return new FunctionExpression('JULIANDAY', [$p['value']], [$p['type']]);
                     });
                 break;

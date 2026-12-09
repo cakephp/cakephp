@@ -23,8 +23,6 @@ class AcquiredLock
 {
     /**
      * Whether the lock has already been released.
-     *
-     * @var bool
      */
     protected bool $released = false;
 
@@ -47,8 +45,6 @@ class AcquiredLock
 
     /**
      * Get the locked resource identifier.
-     *
-     * @return string
      */
     public function getResource(): string
     {
@@ -60,8 +56,6 @@ class AcquiredLock
      *
      * This token is used to verify ownership when releasing
      * or refreshing the lock.
-     *
-     * @return string
      */
     public function getToken(): string
     {
@@ -70,8 +64,6 @@ class AcquiredLock
 
     /**
      * Get the time-to-live in seconds.
-     *
-     * @return int
      */
     public function getTtl(): int
     {
@@ -80,8 +72,6 @@ class AcquiredLock
 
     /**
      * Get the timestamp when the lock was acquired.
-     *
-     * @return float
      */
     public function getAcquiredAt(): float
     {
@@ -124,8 +114,6 @@ class AcquiredLock
 
     /**
      * Check whether the lock has already been released.
-     *
-     * @return bool
      */
     public function isReleased(): bool
     {

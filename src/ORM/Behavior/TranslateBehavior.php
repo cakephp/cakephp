@@ -28,6 +28,7 @@ use Cake\ORM\PropertyMarshalInterface;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
 use Cake\Utility\Inflector;
+
 use function Cake\Core\namespaceSplit;
 use function Cake\Database\Expression\in;
 
@@ -74,8 +75,6 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
 
     /**
      * Translation strategy instance.
-     *
-     * @var \Cake\ORM\Behavior\Translate\TranslateStrategyInterface|null
      */
     protected ?TranslateStrategyInterface $strategy = null;
 
@@ -120,7 +119,6 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
      * Initialize hook
      *
      * @param array<string, mixed> $config The config for this behavior.
-     * @return void
      */
     public function initialize(array $config): void
     {
@@ -131,7 +129,6 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
      * Set default strategy class name.
      *
      * @param class-string<\Cake\ORM\Behavior\Translate\TranslateStrategyInterface> $class Class name.
-     * @return void
      * @since 4.0.0
      */
     public static function setDefaultStrategyClass(string $class): void
@@ -153,7 +150,6 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
     /**
      * Get strategy class instance.
      *
-     * @return \Cake\ORM\Behavior\Translate\TranslateStrategyInterface
      * @since 4.0.0
      */
     public function getStrategy(): TranslateStrategyInterface
@@ -164,7 +160,6 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
     /**
      * Create strategy instance.
      *
-     * @return \Cake\ORM\Behavior\Translate\TranslateStrategyInterface
      * @since 4.0.0
      */
     protected function createStrategy(): TranslateStrategyInterface
@@ -218,7 +213,6 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event The event that was fired.
      * @param \ArrayObject<string, mixed> $data The data being marshalled.
      * @param \ArrayObject<string, mixed> $options The options for marshalling.
-     * @return void
      */
     public function beforeMarshal(EventInterface $event, ArrayObject $data, ArrayObject $options): void
     {
@@ -288,7 +282,6 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
      * If no locale has been explicitly set via `setLocale()`, this method will return
      * the currently configured global locale.
      *
-     * @return string
      * @see \Cake\I18n\I18n::getLocale()
      * @see \Cake\ORM\Behavior\TranslateBehavior::setLocale()
      */
@@ -305,7 +298,6 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
      * field name is returned for all other fields.
      *
      * @param string $field Field name to be aliased.
-     * @return string
      */
     public function translationField(string $field): string
     {
@@ -353,7 +345,6 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
      *
      * @param string $method Method name.
      * @param array $args Method arguments.
-     * @return mixed
      */
     public function __call(string $method, array $args): mixed
     {
@@ -369,7 +360,6 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
      * of the autotable instance.
      *
      * @param \Cake\ORM\Table $table The table class to get a reference name for.
-     * @return string
      */
     protected function referenceName(Table $table): string
     {

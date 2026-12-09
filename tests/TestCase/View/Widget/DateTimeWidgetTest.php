@@ -56,8 +56,6 @@ class DateTimeWidgetTest extends TestCase
 
     /**
      * Data provider for testing various acceptable selected values.
-     *
-     * @return array
      */
     public static function selectedValuesProvider(): array
     {

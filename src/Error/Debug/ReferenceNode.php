@@ -35,8 +35,6 @@ class ReferenceNode implements NodeInterface
 
     /**
      * Get the class name/value
-     *
-     * @return string
      */
     public function getValue(): string
     {
@@ -45,8 +43,6 @@ class ReferenceNode implements NodeInterface
 
     /**
      * Get the reference id for this node.
-     *
-     * @return int
      */
     public function getId(): int
     {

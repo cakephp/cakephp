@@ -19,6 +19,7 @@ namespace Cake\Database\Type;
 use Cake\Database\Type\Attribute\Label;
 use Cake\Utility\Inflector;
 use ReflectionClassConstant;
+
 use function Cake\I18n\__dx;
 
 /**
@@ -35,8 +36,6 @@ trait EnumLabelTrait
      *
      * If the enum case has a `Label` attribute, it will return the label defined in the attribute.
      * Otherwise, it will return a humanized version of the enum case name.
-     *
-     * @return string
      */
     public function label(): string
     {

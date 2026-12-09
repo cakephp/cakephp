@@ -46,7 +46,7 @@ class NumericPaginatorTest extends TestCase
      */
     public function testPaginateCustomFind(): void
     {
-        $titleExtractor = function ($result) {
+        $titleExtractor = function ($result): array {
             $ids = [];
             foreach ($result as $record) {
                 $ids[] = $record->title;
@@ -154,8 +154,6 @@ class NumericPaginatorTest extends TestCase
 
     /**
      * https://github.com/cakephp/cakephp/issues/16909
-     *
-     * @return void
      */
     public function testPaginateOrderWithNumericKeyAndSortSpecified(): void
     {

@@ -16,48 +16,23 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     use ArgumentResolverTrait;
     use ContainerAwareTrait;
 
-    /**
-     * @var string
-     */
     protected string $alias;
 
-    /**
-     * @var mixed
-     */
     protected mixed $concrete;
 
-    /**
-     * @var bool
-     */
     protected bool $shared = false;
 
-    /**
-     * @var array
-     */
     protected array $tags = [];
 
-    /**
-     * @var array
-     */
     protected array $arguments = [];
 
-    /**
-     * @var array
-     */
     protected array $methods = [];
 
-    /**
-     * @var mixed
-     */
     protected mixed $resolved = null;
 
-    /**
-     * @var array
-     */
     protected array $recursiveCheck = [];
 
     /**
-     * @param string     $id
      * @param mixed|null $concrete
      */
     public function __construct(string $id, mixed $concrete = null)
@@ -144,7 +119,7 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     /**
      * @inheritDoc
      */
-    public function setConcrete($concrete): DefinitionInterface
+    public function setConcrete(mixed $concrete): DefinitionInterface
     {
         $this->concrete = $concrete;
         $this->resolved = null;
@@ -155,7 +130,7 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     /**
      * @inheritDoc
      */
-    public function addArgument($arg, ?string $name = null): DefinitionInterface
+    public function addArgument(mixed $arg, ?string $name = null): DefinitionInterface
     {
         if ($name) {
             $this->arguments[$name] = $arg;
@@ -289,10 +264,6 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
         return $concrete;
     }
 
-    /**
-     * @param callable $concrete
-     * @return mixed
-     */
     protected function resolveCallable(callable $concrete): mixed
     {
         $resolved = $this->resolveArguments($this->arguments);
@@ -302,7 +273,6 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
 
     /**
      * @param class-string $concrete
-     * @return object
      * @throws \ReflectionException
      */
     protected function resolveClass(string $concrete): object
@@ -315,10 +285,6 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
         return $instance;
     }
 
-    /**
-     * @param object $instance
-     * @return object
-     */
     protected function invokeMethods(object $instance): object
     {
         foreach ($this->methods as $method) {
@@ -331,10 +297,6 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
         return $instance;
     }
 
-    /**
-     * @param string $alias
-     * @return string
-     */
     public static function normaliseAlias(string $alias): string
     {
         if (str_starts_with($alias, '\\')) {

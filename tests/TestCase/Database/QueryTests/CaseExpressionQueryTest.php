@@ -29,6 +29,7 @@ use Cake\Test\Fixture\CommentsFixture;
 use Cake\Test\Fixture\ProductsFixture;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+
 use function Cake\Database\Expression\greaterThanOrEquals;
 use function Cake\Database\Expression\lessThan;
 
@@ -69,7 +70,7 @@ class CaseExpressionQueryTest extends TestCase
     public function testSimpleCase(): void
     {
         $query = $this->query
-            ->select(function (Query $query) {
+            ->select(function (Query $query): array {
                 return [
                     'name',
                     'category_name' => $query->expr()
@@ -109,7 +110,7 @@ class CaseExpressionQueryTest extends TestCase
         ]);
 
         $query = $this->query
-            ->select(function (Query $query) {
+            ->select(function (Query $query): array {
                 return [
                     'name',
                     'price',
@@ -292,7 +293,7 @@ class CaseExpressionQueryTest extends TestCase
         ]);
 
         $query = $this->query
-            ->select(function (Query $query) {
+            ->select(function (Query $query): array {
                 return [
                     'val' => $query->expr()
                         ->case($query->expr(':value'))

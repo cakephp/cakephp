@@ -35,7 +35,6 @@ class TemplateFileEquals extends Constraint
      * Checks assertion
      *
      * @param mixed $other Expected filename
-     * @return bool
      */
     public function matches(mixed $other): bool
     {
@@ -44,8 +43,6 @@ class TemplateFileEquals extends Constraint
 
     /**
      * Assertion message
-     *
-     * @return string
      */
     public function toString(): string
     {

@@ -21,6 +21,7 @@ use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ValueBinder;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+
 use function Cake\Database\Expression\comparison;
 use function Cake\Database\Expression\equals;
 use function Cake\Database\Expression\greaterThanOrEquals;
@@ -51,8 +52,6 @@ class QueryExpressionTest extends TestCase
 
     /**
      * Tests conditions with multi-word operators.
-     *
-     * @return void
      */
     public function testMultiWordOperators(): void
     {
@@ -65,8 +64,6 @@ class QueryExpressionTest extends TestCase
 
     /**
      * Tests conditions with symbol operators.
-     *
-     * @return void
      */
     public function testSymbolOperators(): void
     {
@@ -330,8 +327,6 @@ class QueryExpressionTest extends TestCase
 
     /**
      * Returns the list of specific comparison methods
-     *
-     * @return array
      */
     public static function methodsProvider(): array
     {

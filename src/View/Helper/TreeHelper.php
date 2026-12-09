@@ -25,6 +25,7 @@ use Cake\View\Helper;
 use Closure;
 use RuntimeException;
 use UnitEnum;
+
 use function Cake\Core\h;
 
 /**
@@ -123,12 +124,9 @@ class TreeHelper extends Helper
     }
 
     /**
-     * @param iterable $data
      * @param array<string, mixed> $config
-     * @param \Cake\Datasource\EntityInterface|iterable|array|null $parent
      * @param array<int, array<string, mixed>> $visibility Visibility of the nodes in `$data`, see `calculateVisibility()`
      * @throws \Exception
-     * @return string
      */
     protected function generateSubTree(
         iterable $data,
@@ -489,7 +487,6 @@ class TreeHelper extends Helper
      * @param string $id Id
      * @param string $key Key
      * @param mixed $value Value
-     * @return void
      */
     public function addItemAttribute(string $id = '', string $key = '', mixed $value = null): void
     {
@@ -526,7 +523,6 @@ class TreeHelper extends Helper
      * @param string $key Key
      * @param mixed|null $value Value
      * @param string $previousOrNext Previous or next
-     * @return void
      */
     public function addTypeAttribute(
         string $id = '',
@@ -555,7 +551,6 @@ class TreeHelper extends Helper
      * @param array $elementData Element data
      * @param bool $clear Clear
      * @param bool $isItem is this an item or type call
-     * @return string
      */
     protected function attributes(
         string $rType,
@@ -611,7 +606,6 @@ class TreeHelper extends Helper
      * Whether the nodes are a flat MPTT result instead of nested `children`.
      *
      * @param array $nodes Nodes
-     * @return bool
      */
     protected function isFlat(array $nodes): bool
     {

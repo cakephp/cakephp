@@ -18,6 +18,7 @@ namespace Cake\Core\Configure;
 
 use Cake\Core\Exception\CakeException;
 use Cake\Core\Plugin;
+
 use function Cake\Core\pluginSplit;
 
 /**
@@ -29,8 +30,6 @@ trait FileConfigTrait
 {
     /**
      * The path this engine finds files on.
-     *
-     * @var string
      */
     protected string $path = '';
 

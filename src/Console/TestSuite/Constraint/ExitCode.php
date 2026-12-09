@@ -37,7 +37,6 @@ class ExitCode extends Constraint
      * Checks if event is in fired array
      *
      * @param mixed $other Constraint check
-     * @return bool
      */
     public function matches(mixed $other): bool
     {
@@ -46,8 +45,6 @@ class ExitCode extends Constraint
 
     /**
      * Assertion message string
-     *
-     * @return string
      */
     public function toString(): string
     {
@@ -58,7 +55,6 @@ class ExitCode extends Constraint
      * Returns the description of the failure.
      *
      * @param mixed $other Expected
-     * @return string
      */
     public function failureDescription(mixed $other): string
     {

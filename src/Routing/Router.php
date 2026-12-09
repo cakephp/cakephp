@@ -38,65 +38,47 @@ class Router
 {
     /**
      * Default route class.
-     *
-     * @var string
      */
     protected static string $defaultRouteClass = Route::class;
 
     /**
      * Contains the base string that will be applied to all generated URLs
      * For example `https://example.com`
-     *
-     * @var string|null
      */
     protected static ?string $fullBaseUrl = null;
 
     /**
      * Regular expression for action names
-     *
-     * @var string
      */
     public const string ACTION = 'index|show|add|create|edit|update|remove|del|delete|view|item';
 
     /**
      * Regular expression for years
-     *
-     * @var string
      */
     public const string YEAR = '[12][0-9]{3}';
 
     /**
      * Regular expression for months
-     *
-     * @var string
      */
     public const string MONTH = '0[1-9]|1[012]';
 
     /**
      * Regular expression for days
-     *
-     * @var string
      */
     public const string DAY = '0[1-9]|[12][0-9]|3[01]';
 
     /**
      * Regular expression for auto increment IDs
-     *
-     * @var string
      */
     public const string ID = '[0-9]+';
 
     /**
      * Regular expression for UUIDs
-     *
-     * @var string
      */
     public const string UUID = '[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}';
 
     /**
      * The route collection routes would be added to.
-     *
-     * @var \Cake\Routing\RouteCollection
      */
     protected static RouteCollection $collection;
 
@@ -123,8 +105,6 @@ class Router
 
     /**
      * Maintains the request object reference.
-     *
-     * @var \Cake\Http\ServerRequest|null
      */
     protected static ?ServerRequest $request = null;
 
@@ -132,8 +112,6 @@ class Router
      * Initial state is populated the first time reload() is called which is at the bottom
      * of this file. This is a cheat as get_class_vars() returns the value of static vars even if they
      * have changed.
-     *
-     * @var array
      */
     protected static array $initialState = [];
 
@@ -163,7 +141,6 @@ class Router
      * Get or set default route class.
      *
      * @param string|null $routeClass Class name.
-     * @return string|null
      */
     public static function defaultRouteClass(?string $routeClass = null): ?string
     {
@@ -202,7 +179,6 @@ class Router
      * Set current request instance.
      *
      * @param \Cake\Http\ServerRequest $request request object.
-     * @return void
      */
     public static function setRequest(ServerRequest $request): void
     {
@@ -218,8 +194,6 @@ class Router
 
     /**
      * Get the current request object.
-     *
-     * @return \Cake\Http\ServerRequest|null
      */
     public static function getRequest(): ?ServerRequest
     {
@@ -229,8 +203,6 @@ class Router
     /**
      * Reloads default Router settings. Resets all class variables and
      * removes all connected routes.
-     *
-     * @return void
      */
     public static function reload(): void
     {
@@ -264,7 +236,6 @@ class Router
      * Extensions and default route classes will not be modified
      *
      * @internal
-     * @return void
      */
     public static function resetRoutes(): void
     {
@@ -299,7 +270,6 @@ class Router
      * ```
      *
      * @param \Closure(array<string, mixed>, \Cake\Http\ServerRequest|null): array<string, mixed> $function The function to add
-     * @return void
      */
     public static function addUrlFilter(Closure $function): void
     {
@@ -517,7 +487,6 @@ class Router
      *   string.
      * @param bool $full If true, the full base URL will be prepended to the result.
      *   Default is false.
-     * @return bool
      */
     public static function routeExists(array|string|null $url = null, bool $full = false): bool
     {
@@ -543,7 +512,6 @@ class Router
      *
      * @param string|null $base the prefix for URLs generated containing the domain.
      * For example: `http://example.com`
-     * @return string
      */
     public static function fullBaseUrl(?string $base = null): string
     {
@@ -732,7 +700,6 @@ class Router
      *
      * @param string $path The path to set the builder to. Defaults to '/'.
      * @param array<string, mixed> $options The options for the builder
-     * @return \Cake\Routing\RouteBuilder
      */
     public static function createRouteBuilder(string $path = '/', array $options = []): RouteBuilder
     {
@@ -765,8 +732,6 @@ class Router
 
     /**
      * Get the RouteCollection inside the Router
-     *
-     * @return \Cake\Routing\RouteCollection
      */
     public static function getRouteCollection(): RouteCollection
     {
@@ -777,7 +742,6 @@ class Router
      * Set the RouteCollection inside the Router
      *
      * @param \Cake\Routing\RouteCollection $routeCollection route collection
-     * @return void
      */
     public static function setRouteCollection(RouteCollection $routeCollection): void
     {
@@ -788,7 +752,6 @@ class Router
      * Inject route defaults from `_path` key
      *
      * @param array $url Route array with `_path` key
-     * @return array
      */
     protected static function unwrapShortString(array $url): array
     {

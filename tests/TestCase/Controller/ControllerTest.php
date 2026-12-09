@@ -491,8 +491,6 @@ class ControllerTest extends TestCase
 
     /**
      * Generates status codes for redirect test.
-     *
-     * @return array
      */
     public static function statusCodeProvider(): array
     {
@@ -517,7 +515,7 @@ class ControllerTest extends TestCase
 
         $response = $Controller->redirect('http://cakephp.org', (int)$code);
         $this->assertSame($response, $Controller->getResponse());
-        $this->assertEquals($code, $response->getStatusCode());
+        $this->assertSame($code, $response->getStatusCode());
         $this->assertSame('http://cakephp.org', $response->getHeaderLine('Location'));
         $this->assertFalse($Controller->isAutoRenderEnabled());
     }
@@ -652,12 +650,12 @@ class ControllerTest extends TestCase
         $controller->startupProcess();
 
         $eventManager->shouldHaveReceived('dispatch')
-            ->withArgs(function ($event) {
+            ->withArgs(function ($event): bool {
                 return $event->getName() === 'Controller.initialize';
             });
 
         $eventManager->shouldHaveReceived('dispatch')
-            ->withArgs(function ($event) {
+            ->withArgs(function ($event): bool {
                 return $event->getName() === 'Controller.startup';
             });
     }
@@ -673,7 +671,7 @@ class ControllerTest extends TestCase
 
         $eventManager->shouldHaveReceived('dispatch')
             ->once()
-            ->withArgs(function ($event) {
+            ->withArgs(function ($event): bool {
                 return $event->getName() === 'Controller.shutdown';
             });
     }
@@ -773,7 +771,7 @@ class ControllerTest extends TestCase
         try {
             $Controller->getAction();
         } catch (MissingActionException $e) {
-            $this->assertEquals(
+            $this->assertSame(
                 'Action `TestController::missing()` could not be found, or is not accessible.',
                 $e->getMessage(),
             );
@@ -1028,7 +1026,7 @@ class ControllerTest extends TestCase
     public function testLoadComponentWithContainer(): void
     {
         $container = new Container();
-        $container->add(FlashComponent::class, function (ComponentRegistry $registry, array $config) {
+        $container->add(FlashComponent::class, function (ComponentRegistry $registry, array $config): FlashComponent {
             return new FlashComponent($registry, $config);
         })
             ->addArgument(ComponentRegistry::class)

@@ -62,7 +62,6 @@ class QueryFactory
      * @param string|null $table The table to insert rows into.
      * @param array $values Associative array of column => value to be inserted.
      * @param array<int|string, string> $types Associative array containing the types to be used for casting.
-     * @return \Cake\Database\Query\InsertQuery
      */
     public function insert(?string $table = null, array $values = [], array $types = []): InsertQuery
     {
@@ -88,7 +87,6 @@ class QueryFactory
      * @param array $values Values to be updated.
      * @param array $conditions Conditions to be set for the update statement.
      * @param array<string, string> $types Associative array containing the types to be used for casting.
-     * @return \Cake\Database\Query\UpdateQuery
      */
     public function update(
         ExpressionInterface|string|null $table = null,
@@ -117,7 +115,6 @@ class QueryFactory
      * @param string|null $table The table to delete rows from.
      * @param array $conditions Conditions to be set for the delete statement.
      * @param array<string, string> $types Associative array containing the types to be used for casting.
-     * @return \Cake\Database\Query\DeleteQuery
      */
     public function delete(?string $table = null, array $conditions = [], array $types = []): DeleteQuery
     {

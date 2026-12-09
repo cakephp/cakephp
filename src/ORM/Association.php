@@ -30,6 +30,7 @@ use Cake\ORM\Query\SelectQuery;
 use Cake\Utility\Inflector;
 use Closure;
 use InvalidArgumentException;
+
 use function Cake\Core\pluginSplit;
 use function Cake\Core\triggerWarning;
 
@@ -46,65 +47,47 @@ abstract class Association
 
     /**
      * Strategy name to use joins for fetching associated records
-     *
-     * @var string
      */
     public const string STRATEGY_JOIN = 'join';
 
     /**
      * Strategy name to use a subquery for fetching associated records
-     *
-     * @var string
      */
     public const string STRATEGY_SUBQUERY = 'subquery';
 
     /**
      * Strategy name to use a select for fetching associated records
-     *
-     * @var string
      */
     public const string STRATEGY_SELECT = 'select';
 
     /**
      * Association type for one to one associations.
-     *
-     * @var string
      */
     public const string ONE_TO_ONE = 'oneToOne';
 
     /**
      * Association type for one to many associations.
-     *
-     * @var string
      */
     public const string ONE_TO_MANY = 'oneToMany';
 
     /**
      * Association type for many to many associations.
-     *
-     * @var string
      */
     public const string MANY_TO_MANY = 'manyToMany';
 
     /**
      * Association type for many to one associations.
-     *
-     * @var string
      */
     public const string MANY_TO_ONE = 'manyToOne';
 
     /**
      * Name given to the association, it usually represents the alias
      * assigned to the target associated table
-     *
-     * @var string
      */
     protected string $name;
 
     /**
      * The class name of the target table object
-     *
-     * @var string
      */
     protected string $className;
 
@@ -125,8 +108,6 @@ abstract class Association
     /**
      * A list of conditions to be always included when fetching records from
      * the target association
-     *
-     * @var \Closure|array
      */
     protected Closure|array $conditions = [];
 
@@ -134,53 +115,39 @@ abstract class Association
      * Whether the records on the target table are dependent on the source table,
      * often used to indicate that records should be removed if the owning record in
      * the source table is deleted.
-     *
-     * @var bool
      */
     protected bool $dependent = false;
 
     /**
      * Whether cascaded deletes should also fire callbacks.
-     *
-     * @var bool
      */
     protected bool $cascadeCallbacks = false;
 
     /**
      * Target table instance
-     *
-     * @var \Cake\ORM\Table
      */
     protected Table $targetTable;
 
     /**
      * The type of join to be used when adding the association to a query
-     *
-     * @var string
      */
     protected string $joinType = SelectQuery::JOIN_TYPE_LEFT;
 
     /**
      * The property name that should be filled with data from the target table
      * in the source table record.
-     *
-     * @var string
      */
     protected string $propertyName;
 
     /**
      * The strategy name to be used to fetch associated records. Some association
      * types might not implement but one strategy to fetch records.
-     *
-     * @var string
      */
     protected string $strategy = self::STRATEGY_JOIN;
 
     /**
      * The default finder name to use for fetching rows from the target table
      * With array value, finder name and default options are allowed.
-     *
-     * @var array|string
      */
     protected array|string $finder = 'all';
 
@@ -244,8 +211,6 @@ abstract class Association
     /**
      * Gets the name for this association, usually the alias
      * assigned to the target associated table
-     *
-     * @return string
      */
     public function getName(): string
     {
@@ -267,8 +232,6 @@ abstract class Association
 
     /**
      * Gets whether cascaded deletes should also fire callbacks.
-     *
-     * @return bool
      */
     public function getCascadeCallbacks(): bool
     {
@@ -303,8 +266,6 @@ abstract class Association
 
     /**
      * Gets the class name of the target table object.
-     *
-     * @return string
      */
     public function getClassName(): string
     {
@@ -326,8 +287,6 @@ abstract class Association
 
     /**
      * Gets the table instance for the source side of the association.
-     *
-     * @return \Cake\ORM\Table
      */
     public function getSource(): Table
     {
@@ -349,8 +308,6 @@ abstract class Association
 
     /**
      * Gets the table instance for the target side of the association.
-     *
-     * @return \Cake\ORM\Table
      */
     public function getTarget(): Table
     {
@@ -414,7 +371,6 @@ abstract class Association
      * the target association.
      *
      * @see \Cake\Database\Query::where() for examples on the format of the array
-     * @return \Closure|array
      */
     public function getConditions(): Closure|array
     {
@@ -498,8 +454,6 @@ abstract class Association
      *
      * This is primarily used to indicate that records should be removed if the owning record in
      * the source table is deleted.
-     *
-     * @return bool
      */
     public function getDependent(): bool
     {
@@ -510,7 +464,6 @@ abstract class Association
      * Whether this association can be expressed directly in a query join
      *
      * @param array<string, mixed> $options custom options key that could alter the return value
-     * @return bool
      */
     public function canBeJoined(array $options = []): bool
     {
@@ -534,8 +487,6 @@ abstract class Association
 
     /**
      * Gets the type of join to be used when adding the association to a query.
-     *
-     * @return string
      */
     public function getJoinType(): string
     {
@@ -560,8 +511,6 @@ abstract class Association
     /**
      * Gets the property name that should be filled with data from the target table
      * in the source table record.
-     *
-     * @return string
      */
     public function getProperty(): string
     {
@@ -586,8 +535,6 @@ abstract class Association
 
     /**
      * Returns default property name based on association name.
-     *
-     * @return string
      */
     protected function propertyName(): string
     {
@@ -627,8 +574,6 @@ abstract class Association
      * Gets the strategy name to be used to fetch associated records. Keep in mind
      * that some association types might not implement but a default strategy,
      * rendering any changes to this setting void.
-     *
-     * @return string
      */
     public function getStrategy(): string
     {
@@ -637,8 +582,6 @@ abstract class Association
 
     /**
      * Gets the default finder to use for fetching rows from the target table.
-     *
-     * @return array|string
      */
     public function getFinder(): array|string
     {
@@ -663,7 +606,6 @@ abstract class Association
      * get passed the original list of options used in the constructor
      *
      * @param array<string, mixed> $options List of options used for initialization
-     * @return void
      */
     protected function options(array $options): void {}
 
@@ -690,7 +632,6 @@ abstract class Association
      *
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query the query to be altered to include the target table data
      * @param array<string, mixed> $options Any extra options or overrides to be taken into account
-     * @return void
      * @throws \RuntimeException Unable to build the query or associations.
      */
     public function attachTo(SelectQuery $query, array $options = []): void
@@ -770,7 +711,6 @@ abstract class Association
      *
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query The query to modify
      * @param array<string, mixed> $options Options array containing the `negateMatch` key.
-     * @return void
      */
     protected function appendNotMatching(SelectQuery $query, array $options): void
     {
@@ -796,7 +736,6 @@ abstract class Association
      *   with this association
      * @param string|null $targetProperty The property name in the source results where the association
      * data should be nested in. Will use the default one if not provided.
-     * @return array
      */
     public function transformRow(array $row, string $nestKey, bool $joined, ?string $targetProperty = null): array
     {
@@ -861,7 +800,6 @@ abstract class Association
      * @param \Cake\Database\ExpressionInterface|\Closure|array|string|null $conditions The conditions to use
      * for checking if any record matches.
      * @see \Cake\ORM\Table::exists()
-     * @return bool
      */
     public function exists(ExpressionInterface|Closure|array|string|null $conditions): bool
     {
@@ -927,7 +865,6 @@ abstract class Association
      * attaching to
      *
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query the query this association is attaching itself to
-     * @return void
      */
     protected function dispatchBeforeFind(SelectQuery $query): void
     {
@@ -941,7 +878,6 @@ abstract class Association
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query the query that will get the fields appended to
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $surrogate the query having the fields to be copied from
      * @param array<string, mixed> $options options passed to the method `attachTo`
-     * @return void
      */
     protected function appendFields(SelectQuery $query, SelectQuery $surrogate, array $options): void
     {
@@ -956,7 +892,7 @@ abstract class Association
             || $surrogate->isAutoFieldsEnabled()
         ) {
             $fields = array_merge($fields, $this->getTarget()->getSchema()->columns());
-        } elseif ($fields !== []) {
+        } elseif ($fields !== [] && $this->needsTargetRow($query, $surrogate, $fields, $options)) {
             // Ensure primary key fields are always included when specific fields are selected
             // This prevents issues with entity hydration when only nullable columns are selected
             $primaryKey = $this->getTarget()->getPrimaryKey();
@@ -983,6 +919,41 @@ abstract class Association
     }
 
     /**
+     * Checks whether the result needs a target row, so its primary key has to be selected.
+     *
+     * Aliases without the `{Alias}__` prefix end up on the source row instead, so a
+     * select made only of those must not cause an (empty) target entity to be built,
+     * unless matching data, nested associations or result formatters need it.
+     *
+     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query The parent query
+     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $surrogate The query built for this association
+     * @param array $fields The fields selected for this association
+     * @param array<string, mixed> $options options passed to the method `attachTo`
+     */
+    protected function needsTargetRow(SelectQuery $query, SelectQuery $surrogate, array $fields, array $options): bool
+    {
+        if (!empty($options['matching']) || !empty($options['hasNestedAssociations'])) {
+            return true;
+        }
+
+        $loader = $surrogate->getEagerLoader();
+        if ($loader->getContain() || $loader->getMatching() || $surrogate->getResultFormatters()) {
+            return true;
+        }
+
+        $prefix = $this->name . '__';
+        $aliases = array_merge(
+            array_keys($query->aliasFields($fields, $this->name)),
+            array_keys($query->aliasFields($query->clause('select'))),
+        );
+
+        return array_any(
+            $aliases,
+            fn(int|string $alias) => is_string($alias) && str_starts_with($alias, $prefix),
+        );
+    }
+
+    /**
      * Adds a formatter function to the passed `$query` if the `$surrogate` query
      * declares any other formatter. Since the `$surrogate` query corresponds to
      * the associated target table, the resulting formatter will be the result of
@@ -993,7 +964,6 @@ abstract class Association
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $surrogate the query having formatters for the associated
      * target table.
      * @param array<string, mixed> $options options passed to the method `attachTo`
-     * @return void
      */
     protected function formatAssociationResults(SelectQuery $query, SelectQuery $surrogate, array $options): void
     {
@@ -1053,7 +1023,6 @@ abstract class Association
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query the query that will get the associations attached to
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $surrogate the query having the containments to be attached
      * @param array<string, mixed> $options options passed to the method `attachTo`
-     * @return void
      */
     protected function bindNewAssociations(SelectQuery $query, SelectQuery $surrogate, array $options): void
     {
@@ -1089,7 +1058,6 @@ abstract class Association
      * clause for getting the results on the target table.
      *
      * @param array<string, mixed> $options list of options passed to attachTo method
-     * @return array
      * @throws \Cake\Database\Exception\DatabaseException if the number of columns in the foreignKey do not
      * match the number of columns in the source table primaryKey
      */
@@ -1145,7 +1113,6 @@ abstract class Association
      *
      * @param array|string $finderData The finder name or an array having the name as key
      * and options as value.
-     * @return array
      */
     protected function extractFinder(array|string $finderData): array
     {
@@ -1163,7 +1130,6 @@ abstract class Association
      * association's associations
      *
      * @param string $property the property name
-     * @return self
      * @throws \RuntimeException if no association with such a name exists
      */
     public function __get(string $property): self
@@ -1188,7 +1154,6 @@ abstract class Association
      *
      * @param string $method name of the method to be invoked
      * @param array $argument List of arguments passed to the function
-     * @return mixed
      * @throws \BadMethodCallException
      */
     public function __call(string $method, array $argument): mixed
@@ -1231,7 +1196,6 @@ abstract class Association
      * - nestKey: The array key under which results will be found when transforming the row
      *
      * @param array<string, mixed> $options The options for eager loading.
-     * @return \Closure
      */
     abstract public function eagerLoader(array $options): Closure;
 
@@ -1253,7 +1217,6 @@ abstract class Association
      * or required information if the row in 'source' did not exist.
      *
      * @param \Cake\ORM\Table $side The potential Table with ownership
-     * @return bool
      */
     abstract public function isOwningSide(Table $side): bool;
 

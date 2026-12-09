@@ -34,9 +34,6 @@ use TestPlugin\Log\Engine\TestPluginLog;
  */
 class LogTest extends TestCase
 {
-    /**
-     * @var string|null
-     */
     protected ?string $errorLogBackup = null;
 
     protected function setUp(): void
@@ -168,8 +165,6 @@ class LogTest extends TestCase
 
     /**
      * Provider for config() tests.
-     *
-     * @return array
      */
     public static function configProvider(): array
     {

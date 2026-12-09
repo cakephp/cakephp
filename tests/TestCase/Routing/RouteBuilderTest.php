@@ -240,8 +240,6 @@ class RouteBuilderTest extends TestCase
 
     /**
      * Test connect() with an invalid route class.
-     *
-     * @return void
      */
     public function testConnectWithInvalidRouteClass(): void
     {
@@ -576,7 +574,7 @@ class RouteBuilderTest extends TestCase
         $routes->plugin(
             'Contacts',
             function (RouteBuilder $r): void {
-                $this->assertEquals('contacts.', $r->namePrefix());
+                $this->assertSame('contacts.', $r->namePrefix());
             },
             ['_namePrefix' => 'contacts.'],
         );
@@ -586,7 +584,7 @@ class RouteBuilderTest extends TestCase
         $routes->plugin(
             'Blog',
             function (RouteBuilder $r): void {
-                $this->assertEquals('default.blog.', $r->namePrefix(), 'Should combine nameprefix');
+                $this->assertSame('default.blog.', $r->namePrefix(), 'Should combine nameprefix');
             },
             ['_namePrefix' => 'blog.'],
         );
@@ -1072,7 +1070,7 @@ class RouteBuilderTest extends TestCase
      */
     public function testScopeMiddlewarePathMatch(): void
     {
-        $gate = function () {
+        $gate = function (): Response {
             return new Response(['body' => 'no', 'status' => 403]);
         };
 
@@ -1111,7 +1109,7 @@ class RouteBuilderTest extends TestCase
      */
     public function testScopeMiddlewarePathMatchWithFallbackRoutes(): void
     {
-        $gate = function () {
+        $gate = function (): Response {
             return new Response(['body' => 'no', 'status' => 403]);
         };
 
@@ -1271,9 +1269,6 @@ class RouteBuilderTest extends TestCase
         $this->assertSame(['test', 'test2'], $route->getMiddleware());
     }
 
-    /**
-     * @return array
-     */
     public static function httpMethodProvider(): array
     {
         return [
@@ -1534,8 +1529,6 @@ class RouteBuilderTest extends TestCase
 
     /**
      * Test that method-level attribute routes are connected.
-     *
-     * @return void
      */
     public function testConnectAttributesConnectsControllerMethodRoutes(): void
     {

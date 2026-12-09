@@ -25,50 +25,36 @@ interface TableSchemaInterface extends SchemaInterface
 {
     /**
      * Binary column type (fixed-length)
-     *
-     * @var string
      */
     public const string TYPE_BINARY = 'binary';
 
     /**
      * Variable-length binary column type
-     *
-     * @var string
      */
     public const string TYPE_VARBINARY = 'varbinary';
 
     /**
      * Binary UUID column type
-     *
-     * @var string
      */
     public const string TYPE_BINARY_UUID = 'binaryuuid';
 
     /**
      * Date column type
-     *
-     * @var string
      */
     public const string TYPE_DATE = 'date';
 
     /**
      * Datetime column type
-     *
-     * @var string
      */
     public const string TYPE_DATETIME = 'datetime';
 
     /**
      * Datetime with fractional seconds column type
-     *
-     * @var string
      */
     public const string TYPE_DATETIME_FRACTIONAL = 'datetimefractional';
 
     /**
      * Time column type
-     *
-     * @var string
      */
     public const string TYPE_TIME = 'time';
 
@@ -83,22 +69,16 @@ interface TableSchemaInterface extends SchemaInterface
 
     /**
      * Timestamp column type
-     *
-     * @var string
      */
     public const string TYPE_TIMESTAMP = 'timestamp';
 
     /**
      * Timestamp with fractional seconds column type
-     *
-     * @var string
      */
     public const string TYPE_TIMESTAMP_FRACTIONAL = 'timestampfractional';
 
     /**
      * Timestamp with time zone column type
-     *
-     * @var string
      */
     public const string TYPE_TIMESTAMP_TIMEZONE = 'timestamptimezone';
 
@@ -111,22 +91,16 @@ interface TableSchemaInterface extends SchemaInterface
 
     /**
      * JSON column type
-     *
-     * @var string
      */
     public const string TYPE_JSON = 'json';
 
     /**
      * String column type
-     *
-     * @var string
      */
     public const string TYPE_STRING = 'string';
 
     /**
      * Char column type
-     *
-     * @var string
      */
     public const string TYPE_CHAR = 'char';
 
@@ -141,64 +115,46 @@ interface TableSchemaInterface extends SchemaInterface
 
     /**
      * Text column type
-     *
-     * @var string
      */
     public const string TYPE_TEXT = 'text';
 
     /**
      * Tiny Integer column type
-     *
-     * @var string
      */
     public const string TYPE_TINYINTEGER = 'tinyinteger';
 
     /**
      * Small Integer column type
-     *
-     * @var string
      */
     public const string TYPE_SMALLINTEGER = 'smallinteger';
 
     /**
      * Integer column type
-     *
-     * @var string
      */
     public const string TYPE_INTEGER = 'integer';
 
     /**
      * Big Integer column type
-     *
-     * @var string
      */
     public const string TYPE_BIGINTEGER = 'biginteger';
 
     /**
      * Float column type
-     *
-     * @var string
      */
     public const string TYPE_FLOAT = 'float';
 
     /**
      * Decimal column type
-     *
-     * @var string
      */
     public const string TYPE_DECIMAL = 'decimal';
 
     /**
      * Boolean column type
-     *
-     * @var string
      */
     public const string TYPE_BOOLEAN = 'boolean';
 
     /**
      * UUID column type
-     *
-     * @var string
      */
     public const string TYPE_UUID = 'uuid';
 
@@ -211,29 +167,21 @@ interface TableSchemaInterface extends SchemaInterface
 
     /**
      * Geometry column type
-     *
-     * @var string
      */
     public const string TYPE_GEOMETRY = 'geometry';
 
     /**
      * Point column type
-     *
-     * @var string
      */
     public const string TYPE_POINT = 'point';
 
     /**
      * Linestring column type
-     *
-     * @var string
      */
     public const string TYPE_LINESTRING = 'linestring';
 
     /**
      * Polygon column type
-     *
-     * @var string
      */
     public const string TYPE_POLYGON = 'polygon';
 
@@ -269,8 +217,6 @@ interface TableSchemaInterface extends SchemaInterface
 
     /**
      * Geospatial column types
-     *
-     * @var array
      */
     public const array GEOSPATIAL_TYPES = [
         self::TYPE_GEOMETRY,
@@ -281,8 +227,6 @@ interface TableSchemaInterface extends SchemaInterface
 
     /**
      * Check whether a table has an autoIncrement column defined.
-     *
-     * @return bool
      */
     public function hasAutoincrement(): bool;
 
@@ -395,7 +339,6 @@ interface TableSchemaInterface extends SchemaInterface
      * Get a Column object representing a column in the table.
      *
      * @param string $name The name of the column.
-     * @return \Cake\Database\Schema\Column
      */
     public function column(string $name): Column;
 
@@ -403,7 +346,6 @@ interface TableSchemaInterface extends SchemaInterface
      * Get an Index object representing an index in the table.
      *
      * @param string $name The name of the index.
-     * @return \Cake\Database\Schema\Index
      */
     public function index(string $name): Index;
 
@@ -411,7 +353,6 @@ interface TableSchemaInterface extends SchemaInterface
      * Get a Constraint object representing a constraint in the table.
      *
      * @param string $name The name of the constraint.
-     * @return \Cake\Database\Schema\Constraint
      */
     public function constraint(string $name): Constraint;
 }

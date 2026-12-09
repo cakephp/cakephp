@@ -59,7 +59,7 @@ class SimplePaginatorTest extends NumericPaginatorTest
      */
     public function testPaginateCustomFind(): void
     {
-        $titleExtractor = function ($result) {
+        $titleExtractor = function ($result): array {
             $ids = [];
             foreach ($result as $record) {
                 $ids[] = $record->title;
@@ -136,7 +136,7 @@ class SimplePaginatorTest extends NumericPaginatorTest
 
         $this->assertSame(1, $pagingParams['start']);
         $this->assertSame(2, $pagingParams['end']);
-        $this->assertSame(2, count($result));
+        $this->assertCount(2, $result);
         $this->assertSame(2, $pagingParams['count']);
         $this->assertFalse($pagingParams['hasNextPage']);
     }

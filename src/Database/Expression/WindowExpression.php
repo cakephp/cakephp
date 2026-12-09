@@ -26,9 +26,6 @@ use InvalidArgumentException;
  */
 class WindowExpression implements ExpressionInterface, WindowInterface
 {
-    /**
-     * @var \Cake\Database\Expression\IdentifierExpression
-     */
     protected IdentifierExpression $name;
 
     /**
@@ -36,19 +33,10 @@ class WindowExpression implements ExpressionInterface, WindowInterface
      */
     protected array $partitions = [];
 
-    /**
-     * @var \Cake\Database\Expression\OrderByExpression|null
-     */
     protected ?OrderByExpression $order = null;
 
-    /**
-     * @var array|null
-     */
     protected ?array $frame = null;
 
-    /**
-     * @var string|null
-     */
     protected ?string $exclusion = null;
 
     /**
@@ -64,8 +52,6 @@ class WindowExpression implements ExpressionInterface, WindowInterface
      *
      * These window expressions only specify a named window and do not
      * specify their own partitions, frame or order.
-     *
-     * @return bool
      */
     public function isNamedOnly(): bool
     {
@@ -326,7 +312,6 @@ class WindowExpression implements ExpressionInterface, WindowInterface
      * @param \Cake\Database\ValueBinder $binder Value binder
      * @param \Cake\Database\ExpressionInterface|string|int|null $offset Frame offset
      * @param string $direction Frame offset direction
-     * @return string
      */
     protected function buildOffsetSql(
         ValueBinder $binder,

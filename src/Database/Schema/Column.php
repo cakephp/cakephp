@@ -75,8 +75,6 @@ class Column
 
     /**
      * Serializes column data.
-     *
-     * @return array
      */
     public function __serialize(): array
     {
@@ -87,7 +85,6 @@ class Column
      * Unserializes column data.
      *
      * @param array $data The data to unserialize
-     * @return void
      */
     public function __unserialize(array $data): void
     {
@@ -137,8 +134,6 @@ class Column
 
     /**
      * Gets the column name.
-     *
-     * @return string|null
      */
     public function getName(): ?string
     {
@@ -149,8 +144,6 @@ class Column
      * Get the base type if defined. Will fallback to `type` if not set.
      *
      * Used to get the base type of a column when the column type is a complex/custom type.
-     *
-     * @return string|null
      */
     public function getBaseType(): ?string
     {
@@ -200,8 +193,6 @@ class Column
 
     /**
      * Gets the column type.
-     *
-     * @return string
      */
     public function getType(): string
     {
@@ -223,8 +214,6 @@ class Column
 
     /**
      * Gets the column length.
-     *
-     * @return int|null
      */
     public function getLength(): ?int
     {
@@ -246,8 +235,6 @@ class Column
 
     /**
      * Gets whether the column allows nulls.
-     *
-     * @return bool|null
      */
     public function getNull(): ?bool
     {
@@ -256,8 +243,6 @@ class Column
 
     /**
      * Does the column allow nulls?
-     *
-     * @return bool
      */
     public function isNull(): bool
     {
@@ -279,8 +264,6 @@ class Column
 
     /**
      * Gets the default column value.
-     *
-     * @return mixed
      */
     public function getDefault(): mixed
     {
@@ -302,8 +285,6 @@ class Column
 
     /**
      * Gets generated option for identity columns. Null otherwise
-     *
-     * @return string|null
      */
     public function getGenerated(): ?string
     {
@@ -325,8 +306,6 @@ class Column
 
     /**
      * Gets whether the column is an identity column.
-     *
-     * @return bool
      */
     public function getIdentity(): bool
     {
@@ -335,8 +314,6 @@ class Column
 
     /**
      * Is the column an identity column?
-     *
-     * @return bool
      */
     public function isIdentity(): bool
     {
@@ -360,8 +337,6 @@ class Column
      * Returns the name of the column to add this column after.
      *
      * Used by MySQL and MariaDB in ALTER TABLE statements.
-     *
-     * @return string|null
      */
     public function getAfter(): ?string
     {
@@ -385,8 +360,6 @@ class Column
 
     /**
      * Returns the value of the ON UPDATE column function.
-     *
-     * @return string|null
      */
     public function getOnUpdate(): ?string
     {
@@ -414,8 +387,6 @@ class Column
      *
      * For example `DECIMAL(5,2)`, 5 is the length and 2 is the precision,
      * and the column could store value from -999.99 to 999.99.
-     *
-     * @return int|null
      */
     public function getPrecision(): ?int
     {
@@ -437,8 +408,6 @@ class Column
 
     /**
      * Gets the column identity increment.
-     *
-     * @return int|null
      */
     public function getIncrement(): ?int
     {
@@ -460,8 +429,6 @@ class Column
 
     /**
      * Gets the column comment.
-     *
-     * @return string|null
      */
     public function getComment(): ?string
     {
@@ -483,8 +450,6 @@ class Column
 
     /**
      * Gets whether field should be unsigned.
-     *
-     * @return bool|null
      */
     public function getUnsigned(): ?bool
     {
@@ -493,8 +458,6 @@ class Column
 
     /**
      * Should the column be signed?
-     *
-     * @return bool
      */
     public function isSigned(): bool
     {
@@ -503,8 +466,6 @@ class Column
 
     /**
      * Should the column be unsigned?
-     *
-     * @return bool
      */
     public function isUnsigned(): bool
     {
@@ -526,8 +487,6 @@ class Column
 
     /**
      * Gets the column collation.
-     *
-     * @return string|null
      */
     public function getCollate(): ?string
     {
@@ -549,8 +508,6 @@ class Column
 
     /**
      * Gets the column character set.
-     *
-     * @return string|null
      */
     public function getCharset(): ?string
     {
@@ -572,8 +529,6 @@ class Column
 
     /**
      * Gets the column SRID from geometry fields.
-     *
-     * @return int|null
      */
     public function getSrid(): ?int
     {
@@ -595,8 +550,6 @@ class Column
 
     /**
      * Gets the geometry type for geometry fields.
-     *
-     * @return string|null
      */
     public function getGeometryType(): ?string
     {
@@ -620,8 +573,6 @@ class Column
 
     /**
      * Gets whether the column is fixed-length.
-     *
-     * @return bool|null
      */
     public function getFixed(): ?bool
     {
@@ -630,8 +581,6 @@ class Column
 
     /**
      * Is the column fixed-length?
-     *
-     * @return bool
      */
     public function isFixed(): bool
     {
@@ -640,8 +589,6 @@ class Column
 
     /**
      * Gets all allowed options. Each option must have a corresponding `setFoo` method.
-     *
-     * @return array
      */
     protected function getValidOptions(): array
     {

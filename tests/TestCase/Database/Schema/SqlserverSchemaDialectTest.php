@@ -109,8 +109,6 @@ class SqlserverSchemaDialectTest extends TestCase
 
     /**
      * Data provider for convert column testing
-     *
-     * @return array
      */
     public static function convertColumnProvider(): array
     {
@@ -665,8 +663,6 @@ class SqlserverSchemaDialectTest extends TestCase
 
     /**
      * Column provider for creating column sql
-     *
-     * @return array
      */
     public static function columnSqlProvider(): array
     {
@@ -992,16 +988,14 @@ class SqlserverSchemaDialectTest extends TestCase
         $schema = new SqlserverSchemaDialect($driver);
 
         $table = new TableSchema('schema_articles')->addColumn($name, $data);
-        $this->assertEquals($expected, $schema->columnSql($table, $name));
+        $this->assertSame($expected, $schema->columnSql($table, $name));
 
         $data['name'] = $name;
-        $this->assertEquals($expected, $schema->columnDefinitionSql($data));
+        $this->assertSame($expected, $schema->columnDefinitionSql($data));
     }
 
     /**
      * Provide data for testing constraintSql
-     *
-     * @return array
      */
     public static function constraintSqlProvider(): array
     {
@@ -1087,7 +1081,7 @@ class SqlserverSchemaDialectTest extends TestCase
             ])
             ->addConstraint($name, $data);
 
-        $this->assertEquals($expected, $schema->constraintSql($table, $name));
+        $this->assertSame($expected, $schema->constraintSql($table, $name));
     }
 
     /**
@@ -1184,8 +1178,6 @@ class SqlserverSchemaDialectTest extends TestCase
 
     /**
      * Provide data for testing constraintSql
-     *
-     * @return array
      */
     public static function indexSqlProvider(): array
     {
@@ -1389,7 +1381,7 @@ class SqlserverSchemaDialectTest extends TestCase
 
         $mock = Mockery::mock(PDO::class);
         $mock->shouldReceive('quote')
-            ->andReturnUsing(function ($value) {
+            ->andReturnUsing(function ($value): string {
                 return "'{$value}'";
             });
 

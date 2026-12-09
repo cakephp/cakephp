@@ -13,8 +13,6 @@ class ContainerAwareListener
 {
     /**
      * Whether the listener has handled an event.
-     *
-     * @var bool
      */
     public bool $wasCalled = false;
 
@@ -29,7 +27,6 @@ class ContainerAwareListener
      * Records that the order placement event was handled.
      *
      * @param \Cake\Event\EventInterface $event Dispatched event.
-     * @return void
      */
     #[EventListener('Order.afterPlace')]
     public function handle(EventInterface $event): void

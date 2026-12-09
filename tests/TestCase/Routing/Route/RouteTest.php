@@ -276,9 +276,6 @@ class RouteTest extends TestCase
         $this->assertSame('xml.gz', $result['_ext']);
     }
 
-    /**
-     * @return array
-     */
     public static function provideMatchParseExtension(): array
     {
         return [
@@ -304,8 +301,6 @@ class RouteTest extends TestCase
      * Expects _parseExtension to match extensions in URLs
      *
      * @param string $url
-     * @param array $expected
-     * @param array $ext
      */
     #[DataProvider('provideMatchParseExtension')]
     public function testMatchParseExtension($url, array $expected, array $ext): void
@@ -315,9 +310,6 @@ class RouteTest extends TestCase
         $this->assertEquals($expected, $result);
     }
 
-    /**
-     * @return array
-     */
     public static function provideNoMatchParseExtension(): array
     {
         return [
@@ -334,7 +326,6 @@ class RouteTest extends TestCase
      * Expects _parseExtension to not match extensions in URLs
      *
      * @param string $url
-     * @param array $ext
      */
     #[DataProvider('provideNoMatchParseExtension')]
     public function testNoMatchParseExtension($url, array $ext): void
@@ -1164,8 +1155,6 @@ class RouteTest extends TestCase
     /**
      * Test that parse() throws a BadRequestException instead of InvalidArgumentException
      * for an invalid method.
-     *
-     * @return void
      */
     public function testParseException(): void
     {

@@ -59,7 +59,7 @@ class CounterCacheCommand extends Command
 
         $methodArgs = [];
         if ($this->args->hasOption('assoc')) {
-            $methodArgs['assocName'] = $this->args->getOption('assoc');
+            $methodArgs['assocName'] = (string)$this->args->getOption('assoc');
         }
         if ($this->args->hasOption('limit')) {
             $methodArgs['limit'] = (int)$this->args->getOption('limit');

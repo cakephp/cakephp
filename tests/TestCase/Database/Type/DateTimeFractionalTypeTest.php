@@ -225,8 +225,6 @@ class DateTimeFractionalTypeTest extends TestCase
 
     /**
      * Data provider for marshal() with microseconds
-     *
-     * @return array
      */
     public static function marshalProvider(): array
     {
@@ -350,8 +348,6 @@ class DateTimeFractionalTypeTest extends TestCase
 
     /**
      * Data provider for marshal() without microseconds
-     *
-     * @return array
      */
     public static function marshalProviderWithoutMicroseconds(): array
     {

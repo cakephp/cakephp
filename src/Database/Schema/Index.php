@@ -74,8 +74,6 @@ class Index
 
     /**
      * Serializes column data.
-     *
-     * @return array
      */
     public function __serialize(): array
     {
@@ -86,7 +84,6 @@ class Index
      * Unserializes index data.
      *
      * @param array $data The data to unserialize
-     * @return void
      */
     public function __unserialize(array $data): void
     {
@@ -149,8 +146,6 @@ class Index
 
     /**
      * Gets the index type.
-     *
-     * @return string
      */
     public function getType(): string
     {
@@ -172,8 +167,6 @@ class Index
 
     /**
      * Gets the index name.
-     *
-     * @return ?string
      */
     public function getName(): ?string
     {
@@ -274,8 +267,6 @@ class Index
 
     /**
      * Get the where clause for partial indexes.
-     *
-     * @return ?string
      */
     public function getWhere(): ?string
     {
@@ -300,8 +291,6 @@ class Index
 
     /**
      * Get the index access method for PostgreSQL.
-     *
-     * @return ?string
      */
     public function getAccessMethod(): ?string
     {

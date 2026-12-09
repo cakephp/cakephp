@@ -37,8 +37,6 @@ class EagerLoadable
 
     /**
      * The Association class instance to use for loading the records.
-     *
-     * @var \Cake\ORM\Association|null
      */
     protected ?Association $instance = null;
 
@@ -53,8 +51,6 @@ class EagerLoadable
     /**
      * A dotted separated string representing the path of associations
      * that should be followed to fetch this level.
-     *
-     * @var string
      */
     protected string $aliasPath;
 
@@ -69,23 +65,17 @@ class EagerLoadable
      * ```
      *
      * The property path of `country` will be `author.company`
-     *
-     * @var string|null
      */
     protected ?string $propertyPath = null;
 
     /**
      * Whether this level can be fetched using a join.
-     *
-     * @var bool
      */
     protected bool $canBeJoined = false;
 
     /**
      * Whether this level was meant for a "matching" fetch
      * operation
-     *
-     * @var bool|null
      */
     protected ?bool $forMatching = null;
 
@@ -100,8 +90,6 @@ class EagerLoadable
      * ```
      *
      * The target property of `country` will be just `country`
-     *
-     * @var string|null
      */
     protected ?string $targetProperty = null;
 
@@ -156,7 +144,6 @@ class EagerLoadable
      *
      * @param string $name The association name.
      * @param \Cake\ORM\EagerLoadable $association The association to load.
-     * @return void
      */
     public function addAssociation(string $name, self $association): void
     {
@@ -176,7 +163,6 @@ class EagerLoadable
     /**
      * Gets the Association class instance to use for loading the records.
      *
-     * @return \Cake\ORM\Association
      * @throws \Cake\Database\Exception\DatabaseException
      */
     public function instance(): Association
@@ -191,8 +177,6 @@ class EagerLoadable
     /**
      * Gets a dot separated string representing the path of associations
      * that should be followed to fetch this level.
-     *
-     * @return string
      */
     public function aliasPath(): string
     {
@@ -210,8 +194,6 @@ class EagerLoadable
      * ```
      *
      * The property path of `country` will be `author.company`
-     *
-     * @return string|null
      */
     public function propertyPath(): ?string
     {
@@ -233,8 +215,6 @@ class EagerLoadable
 
     /**
      * Gets whether this level can be fetched using a join.
-     *
-     * @return bool
      */
     public function canBeJoined(): bool
     {
@@ -269,8 +249,6 @@ class EagerLoadable
     /**
      * Gets whether this level was meant for a
      * "matching" fetch operation.
-     *
-     * @return bool|null
      */
     public function forMatching(): ?bool
     {
@@ -288,8 +266,6 @@ class EagerLoadable
      * ```
      *
      * The target property of `country` will be just `country`
-     *
-     * @return string|null
      */
     public function targetProperty(): ?string
     {

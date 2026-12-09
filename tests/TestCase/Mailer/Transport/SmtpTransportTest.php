@@ -136,7 +136,7 @@ class SmtpTransportTest extends TestCase
         } catch (SocketException $e) {
         }
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(SocketException::class, $e);
         $this->assertSame(
             'SMTP server did not accept the connection or trying to connect to non TLS SMTP server using TLS.',
             $e->getMessage(),
@@ -259,7 +259,7 @@ class SmtpTransportTest extends TestCase
         } catch (SocketException $e) {
         }
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(SocketException::class, $e);
         $this->assertSame('SMTP server did not accept the connection.', $e->getMessage());
         $this->assertInstanceOf(SocketException::class, $e->getPrevious());
         $this->assertStringContainsString('200 Not Accepted', $e->getPrevious()->getMessage());
@@ -268,8 +268,6 @@ class SmtpTransportTest extends TestCase
     /**
      * Test that when "authType" is specified that's that one used instead of the
      * 1st one supported by the server
-     *
-     * @return void
      */
     public function testAuthTypeSet(): void
     {
@@ -492,7 +490,7 @@ class SmtpTransportTest extends TestCase
         } catch (SocketException $e) {
         }
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(SocketException::class, $e);
         $this->assertSame('SMTP server did not accept the username.', $e->getMessage());
         $this->assertInstanceOf(SocketException::class, $e->getPrevious());
         $this->assertStringContainsString('535 5.7.8 Authentication failed', $e->getPrevious()->getMessage());
@@ -526,7 +524,7 @@ class SmtpTransportTest extends TestCase
         } catch (SocketException $e) {
         }
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(SocketException::class, $e);
         $this->assertSame('SMTP server did not accept the password.', $e->getMessage());
         $this->assertInstanceOf(SocketException::class, $e->getPrevious());
         $this->assertStringContainsString('535 5.7.8 Authentication failed', $e->getPrevious()->getMessage());
@@ -882,7 +880,7 @@ class SmtpTransportTest extends TestCase
             )
             ->times(11);
 
-        $andReturnCallback = function ($arg) {
+        $andReturnCallback = function ($arg): int {
             $this->assertNotEquals("QUIT\r\n", $arg);
 
             return 1;

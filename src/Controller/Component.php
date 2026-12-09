@@ -122,7 +122,6 @@ class Component implements EventListenerInterface
      * the constructor and call parent.
      *
      * @param array<string, mixed> $config The configuration settings provided to this component.
-     * @return void
      */
     public function initialize(array $config): void {}
 

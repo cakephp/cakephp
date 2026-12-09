@@ -13,8 +13,6 @@ class AttributeRoutingController extends AppController
 {
     /**
      * Action fixture used to verify namespace-derived prefix routing.
-     *
-     * @return void
      */
     #[Get('/dashboard', 'admin-dashboard')]
     public function dashboard(): void {}

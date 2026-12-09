@@ -24,6 +24,7 @@ use Cake\ORM\Locator\LocatorInterface;
 use InvalidArgumentException;
 use IteratorAggregate;
 use Traversable;
+
 use function Cake\Core\namespaceSplit;
 use function Cake\Core\pluginSplit;
 
@@ -164,7 +165,7 @@ class AssociationCollection implements IteratorAggregate
     {
         $class = array_map('strtolower', (array)$class);
 
-        $out = array_filter($this->items, function (Association $assoc) use ($class) {
+        $out = array_filter($this->items, function (Association $assoc) use ($class): bool {
             [, $name] = namespaceSplit($assoc::class);
 
             return in_array(strtolower($name), $class, true);
@@ -179,7 +180,6 @@ class AssociationCollection implements IteratorAggregate
      * Once removed the association will no longer be reachable
      *
      * @param string $alias The alias name.
-     * @return void
      */
     public function remove(string $alias): void
     {
@@ -190,8 +190,6 @@ class AssociationCollection implements IteratorAggregate
      * Remove all registered associations.
      *
      * Once removed associations will no longer be reachable
-     *
-     * @return void
      */
     public function removeAll(): void
     {
@@ -320,7 +318,6 @@ class AssociationCollection implements IteratorAggregate
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to delete associations for.
      * @param array<string, mixed> $options The options used in the delete operation.
-     * @return bool
      */
     public function cascadeDelete(EntityInterface $entity, array $options): bool
     {
@@ -352,7 +349,6 @@ class AssociationCollection implements IteratorAggregate
      * in this collection.
      *
      * @param array|string|bool $keys the list of association names to normalize
-     * @return array
      */
     public function normalizeKeys(array|string|bool $keys): array
     {

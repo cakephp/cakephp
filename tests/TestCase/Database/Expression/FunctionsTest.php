@@ -22,6 +22,7 @@ use Cake\Database\ValueBinder;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
+
 use function Cake\Database\Expression\between;
 use function Cake\Database\Expression\comparison;
 use function Cake\Database\Expression\equals;

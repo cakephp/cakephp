@@ -56,7 +56,6 @@ class Server implements EventDispatcherInterface
      *
      * @param \Psr\Http\Message\ServerRequestInterface|null $request The request to use or null.
      * @param \Cake\Http\MiddlewareQueue|null $middlewareQueue MiddlewareQueue or null.
-     * @return \Psr\Http\Message\ResponseInterface
      * @throws \RuntimeException When the application does not make a response.
      */
     public function run(
@@ -96,8 +95,6 @@ class Server implements EventDispatcherInterface
      *
      * Calls the application's `bootstrap()` hook. After the application the
      * plugins are bootstrapped and events are registered.
-     *
-     * @return void
      */
     protected function bootstrap(): void
     {
@@ -121,7 +118,6 @@ class Server implements EventDispatcherInterface
      * @param \Psr\Http\Message\ResponseInterface $response The response to emit
      * @param \Cake\Http\ResponseEmitter|null $emitter The emitter to use.
      *   When null, a SAPI Stream Emitter will be used.
-     * @return void
      */
     public function emit(ResponseInterface $response, ?ResponseEmitter $emitter = null): void
     {
@@ -155,8 +151,6 @@ class Server implements EventDispatcherInterface
 
     /**
      * Get the application's event manager or the global one.
-     *
-     * @return \Cake\Event\EventManagerInterface
      */
     public function getEventManager(): EventManagerInterface
     {

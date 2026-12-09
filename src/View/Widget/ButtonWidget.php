@@ -17,8 +17,9 @@ declare(strict_types=1);
 namespace Cake\View\Widget;
 
 use Cake\View\Form\ContextInterface;
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use Cake\View\StringTemplate;
+
 use function Cake\Core\h;
 
 /**
@@ -52,7 +53,6 @@ class ButtonWidget implements WidgetInterface
      *
      * @param array<string, mixed> $data The data to build a button with.
      * @param \Cake\View\Form\ContextInterface $context The current form context.
-     * @return string
      */
     public function render(array $data, ContextInterface $context): string
     {
@@ -65,7 +65,9 @@ class ButtonWidget implements WidgetInterface
         ];
 
         return $this->templates->format('button', [
-            'text' => $data['escape'] && !$data['text'] instanceof HtmlStringable ? h($data['text']) : $data['text'],
+            'text' => $data['escape'] && !$data['text'] instanceof HtmlStringableInterface
+                ? h($data['text'])
+                : $data['text'],
             'templateVars' => $data['templateVars'],
             'attrs' => $this->templates->formatAttributes($data, ['text', 'escapeAttributes']),
         ]);

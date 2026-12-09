@@ -20,6 +20,7 @@ use Cake\Core\Configure;
 use Cake\Core\Plugin;
 use Cake\Utility\Inflector;
 use Uri\Rfc3986\Uri;
+
 use function Cake\Core\pluginSplit;
 
 /**
@@ -29,8 +30,6 @@ class Asset
 {
     /**
      * Inflection type.
-     *
-     * @var string
      */
     protected static string $inflectionType = 'underscore';
 
@@ -39,7 +38,6 @@ class Asset
      *
      * @param string $inflectionType Inflection type. Value should be a valid
      *  method name of `Inflector` class like `'dasherize'` or `'underscore`'`.
-     * @return void
      */
     public static function setInflectionType(string $inflectionType): void
     {
@@ -212,7 +210,6 @@ class Asset
      * Encodes URL parts using rawurlencode().
      *
      * @param string $url The URL to encode.
-     * @return string
      */
     protected static function encodeUrl(string $url): string
     {
@@ -338,8 +335,6 @@ class Asset
 
     /**
      * Get webroot from request.
-     *
-     * @return string
      */
     protected static function requestWebroot(): string
     {

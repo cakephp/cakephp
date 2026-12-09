@@ -32,22 +32,16 @@ class HelpFormatter
 {
     /**
      * The maximum number of arguments shown when generating usage.
-     *
-     * @var int
      */
     protected int $maxArgs = 6;
 
     /**
      * The maximum number of options shown when generating usage.
-     *
-     * @var int
      */
     protected int $maxOptions = 6;
 
     /**
      * Alias to display in the output.
-     *
-     * @var string
      */
     protected string $alias = 'cake';
 
@@ -62,7 +56,6 @@ class HelpFormatter
      * Set the alias
      *
      * @param string $alias The alias
-     * @return void
      */
     public function setAlias(string $alias): void
     {
@@ -73,7 +66,6 @@ class HelpFormatter
      * Get the help as formatted text suitable for output on the command line.
      *
      * @param int $width The width of the help output.
-     * @return string
      */
     public function text(int $width = 72): string
     {
@@ -130,8 +122,6 @@ class HelpFormatter
      * Generate the usage for a shell based on its arguments and options.
      * Usage strings favor short options over the long ones. and optional args will
      * be indicated with []
-     *
-     * @return string
      */
     protected function generateUsage(): string
     {

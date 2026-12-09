@@ -73,7 +73,6 @@ class AttributeRouteConnector
      * Resolves attribute routes from the configured attribute resolver and connects them.
      *
      * @param string $config Attribute resolver config name.
-     * @return void
      */
     public function connect(string $config = 'default'): void
     {
@@ -114,7 +113,6 @@ class AttributeRouteConnector
      *
      * @param string $className Controller class name.
      * @param array<string, array<int, \Cake\AttributeResolver\ValueObject\AttributeInfo>> $classAttributes Attributes grouped by class.
-     * @return void
      */
     protected function connectControllerClass(string $className, array $classAttributes): void
     {
@@ -219,7 +217,6 @@ class AttributeRouteConnector
      *     prefixName: string|null,
      *     prefixPath: string
      * } $state Mutable class route state.
-     * @return void
      */
     protected function applyClassAttributeState(
         string $className,
@@ -284,7 +281,6 @@ class AttributeRouteConnector
      *     prefixName: string|null,
      *     prefixPath: string
      * } $classState Class route state.
-     * @return void
      */
     protected function connectResourceRoutes(array $classMetadata, array $classState): void
     {
@@ -363,7 +359,6 @@ class AttributeRouteConnector
      *     prefixName: string|null,
      *     prefixPath: string
      * } $classState Class route state.
-     * @return void
      */
     protected function connectMethodRoutes(
         string $className,
@@ -507,7 +502,6 @@ class AttributeRouteConnector
      *     prefixPath: string
      * } $classState Class route state.
      * @param array{routeAttributes: array<int, \Cake\Routing\Attribute\Route>, methodMiddleware: array<int, string|\Closure>, methodExtensions: array<int, string>|null} $methodState Method route state.
-     * @return void
      */
     protected function connectMethodRoute(
         RouteAttribute $routeAttribute,
@@ -665,7 +659,6 @@ class AttributeRouteConnector
      * Normalizes an attribute route path to start with a slash and remove duplicates.
      *
      * @param string $path Raw route path.
-     * @return string
      */
     protected function normalizePath(string $path): string
     {

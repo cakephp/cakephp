@@ -48,8 +48,6 @@ class ComponentRegistry extends ObjectRegistry implements EventDispatcherInterfa
 
     /**
      * The controller that this collection is associated with.
-     *
-     * @var \Cake\Controller\Controller|null
      */
     protected ?Controller $Controller = null;
 
@@ -118,7 +116,6 @@ class ComponentRegistry extends ObjectRegistry implements EventDispatcherInterfa
      *
      * @param string $class The classname that is missing.
      * @param string|null $plugin The plugin the component is missing in.
-     * @return void
      * @throws \Cake\Controller\Exception\MissingComponentException
      */
     protected function throwMissingClassError(string $class, ?string $plugin): void
@@ -200,8 +197,6 @@ class ComponentRegistry extends ObjectRegistry implements EventDispatcherInterfa
 
     /**
      * Get container instance.
-     *
-     * @return \Cake\Container\ContainerInterface
      */
     protected function getContainer(): ContainerInterface
     {

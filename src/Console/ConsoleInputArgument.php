@@ -70,7 +70,6 @@ class ConsoleInputArgument
      * Checks if this argument is equal to another argument.
      *
      * @param \Cake\Console\ConsoleInputArgument $argument ConsoleInputArgument to compare to.
-     * @return bool
      */
     public function isEqualTo(self $argument): bool
     {
@@ -84,7 +83,6 @@ class ConsoleInputArgument
      * Generate the help for this argument.
      *
      * @param int $width The width to make the name of the option.
-     * @return string
      */
     public function help(int $width = 0): string
     {
@@ -111,8 +109,6 @@ class ConsoleInputArgument
 
     /**
      * Get the usage value for this argument
-     *
-     * @return string
      */
     public function usage(): string
     {
@@ -130,8 +126,6 @@ class ConsoleInputArgument
 
     /**
      * Get the default value for this argument
-     *
-     * @return string|null
      */
     public function defaultValue(): ?string
     {
@@ -140,8 +134,6 @@ class ConsoleInputArgument
 
     /**
      * Check if this argument is a required argument
-     *
-     * @return bool
      */
     public function isRequired(): bool
     {
@@ -162,7 +154,6 @@ class ConsoleInputArgument
      * Check that $value is a valid choice for this argument.
      *
      * @param string $value The choice to validate.
-     * @return void
      * @throws \Cake\Console\Exception\ConsoleException
      */
     public function validateChoice(string $value): void
@@ -176,7 +167,7 @@ class ConsoleInputArgument
             $values = [$value];
         }
 
-        $unwanted = array_filter($values, fn(string $value) => !in_array($value, $this->choices, true));
+        $unwanted = array_filter($values, fn(string $value): bool => !in_array($value, $this->choices, true));
         if ($unwanted) {
             throw new ConsoleException(
                 sprintf(

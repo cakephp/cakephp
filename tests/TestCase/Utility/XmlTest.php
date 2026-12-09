@@ -31,6 +31,7 @@ use SimpleXMLElement;
 use TestApp\Model\Enum\ArticleStatus;
 use TestApp\Model\Enum\NonBacked;
 use TestApp\Model\Enum\Priority;
+use Throwable;
 use TypeError;
 
 /**
@@ -55,7 +56,7 @@ class XmlTest extends TestCase
             $this->fail('This line should not be executed because of exception above.');
         } catch (XmlException $exception) {
             $cause = $exception->getPrevious();
-            $this->assertNotNull($cause);
+            $this->assertInstanceOf(Throwable::class, $cause);
             $this->assertInstanceOf(Exception::class, $cause);
         }
     }
@@ -170,8 +171,6 @@ class XmlTest extends TestCase
 
     /**
      * data provider function for testBuildInvalidData
-     *
-     * @return array
      */
     public static function invalidDataProvider(): array
     {
@@ -563,8 +562,6 @@ close to 5 million globally.
 
     /**
      * data provider for fromArray() failures
-     *
-     * @return array
      */
     public static function invalidArrayDataProvider(): array
     {
@@ -1251,7 +1248,6 @@ close to 5 million globally.
      * Needed function for testClassnameInValueRegressionTest.
      *
      * @ignore
-     * @return array
      */
     public function toArray(): array
     {

@@ -28,6 +28,7 @@ use Cake\Database\Query\SelectQuery;
 use Cake\Database\ValueBinder;
 use Cake\Datasource\ConnectionManager;
 use Cake\TestSuite\TestCase;
+
 use function Cake\Database\Expression\notEquals;
 
 class CommonTableExpressionQueryTest extends TestCase

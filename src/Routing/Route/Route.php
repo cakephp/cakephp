@@ -22,6 +22,7 @@ use Cake\Http\Exception\BadRequestException;
 use InvalidArgumentException;
 use Psr\Http\Message\ServerRequestInterface;
 use UnitEnum;
+
 use function Cake\Routing\urldecodeSegments;
 
 /**
@@ -58,22 +59,16 @@ class Route
     /**
      * Is this route a greedy route? Greedy routes have a `/*` in their
      * template
-     *
-     * @var bool
      */
     protected bool $greedy = false;
 
     /**
      * The compiled route regular expression
-     *
-     * @var string|null
      */
     protected ?string $compiledRoute = null;
 
     /**
      * The name for a route. Fetch with Route::getName();
-     *
-     * @var string|null
      */
     protected ?string $name = null;
 
@@ -100,8 +95,6 @@ class Route
 
     /**
      * Regex for matching braced placeholders in route template.
-     *
-     * @var string
      */
     protected const string PLACEHOLDER_REGEX = '#\{([a-z][a-z0-9-_]*)\}#i';
 
@@ -294,8 +287,6 @@ class Route
 
     /**
      * Check if a Route has been compiled into a regular expression.
-     *
-     * @return bool
      */
     public function compiled(): bool
     {
@@ -325,8 +316,6 @@ class Route
      *
      * Uses the template, defaults and options properties to compile a
      * regular expression that can be used to parse request strings.
-     *
-     * @return void
      */
     protected function writeRoute(): void
     {
@@ -395,8 +384,6 @@ class Route
 
     /**
      * Get the standardized plugin.controller:action name for a route.
-     *
-     * @return string
      */
     public function getName(): string
     {
@@ -467,7 +454,7 @@ class Route
                 $method = $this->normalizeAndValidateMethods($method);
             }
         } catch (InvalidArgumentException $e) {
-            throw new BadRequestException($e->getMessage());
+            throw new BadRequestException($e->getMessage(), previous: $e);
         }
 
         $compiledRoute = $this->compile();
@@ -787,7 +774,6 @@ class Route
      * Check whether the URL's HTTP method matches.
      *
      * @param array $url The array for the URL being generated.
-     * @return bool
      */
     protected function matchMethod(array $url): bool
     {
@@ -888,8 +874,6 @@ class Route
 
     /**
      * Get the static path portion for this route.
-     *
-     * @return string
      */
     public function staticPath(): string
     {

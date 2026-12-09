@@ -29,8 +29,6 @@ class EventManager implements EventManagerInterface
 {
     /**
      * The default priority queue value for new, attached listeners
-     *
-     * @var int
      */
     public static int $defaultPriority = 10;
 
@@ -50,8 +48,6 @@ class EventManager implements EventManagerInterface
 
     /**
      * Internal flag to distinguish a common manager from the singleton
-     *
-     * @var bool
      */
     protected bool $isGlobal = false;
 
@@ -64,8 +60,6 @@ class EventManager implements EventManagerInterface
 
     /**
      * Enables automatic adding of events to the event list object if it is present.
-     *
-     * @var bool
      */
     protected bool $trackEvents = false;
 
@@ -128,7 +122,6 @@ class EventManager implements EventManagerInterface
      * as individual methods on this manager
      *
      * @param \Cake\Event\EventListenerInterface $subscriber Event listener.
-     * @return void
      */
     protected function attachSubscriber(EventListenerInterface $subscriber): void
     {
@@ -194,7 +187,6 @@ class EventManager implements EventManagerInterface
      *
      * @param \Cake\Event\EventListenerInterface $subscriber the subscriber to be detached
      * @param string|null $eventKey optional event key name to unsubscribe the listener from
-     * @return void
      */
     protected function detachSubscriber(EventListenerInterface $subscriber, ?string $eventKey = null): void
     {
@@ -313,7 +305,6 @@ class EventManager implements EventManagerInterface
      * @template TSubject of object
      * @param \Closure $listener The listener to trigger.
      * @param \Cake\Event\EventInterface<TSubject> $event Event instance.
-     * @return void
      */
     protected function callListener(Closure $listener, EventInterface $event): void
     {
@@ -356,7 +347,6 @@ class EventManager implements EventManagerInterface
      * Returns the listeners for the specified event key indexed by priority
      *
      * @param string $eventKey Event key.
-     * @return array
      */
     public function prioritisedListeners(string $eventKey): array
     {
@@ -371,7 +361,6 @@ class EventManager implements EventManagerInterface
      * Returns the listeners matching a specified pattern
      *
      * @param string $eventKeyPattern Pattern to match.
-     * @return array
      */
     public function matchingListeners(string $eventKeyPattern): array
     {
@@ -424,8 +413,6 @@ class EventManager implements EventManagerInterface
 
     /**
      * Returns whether this manager is set up to track events
-     *
-     * @return bool
      */
     public function isTrackingEvents(): bool
     {

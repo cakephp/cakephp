@@ -25,6 +25,7 @@ use Cake\ORM\Query\SelectQuery;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use Mockery;
+
 use function Cake\Database\Expression\greaterThan;
 
 /**
@@ -603,7 +604,6 @@ class EagerLoaderTest extends TestCase
      * the test suite is running with auto quoting enabled
      *
      * @param array $elements
-     * @return array
      */
     protected function quoteArray($elements): array
     {

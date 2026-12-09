@@ -28,15 +28,11 @@ class Event implements EventInterface
      * Property used to retain the result value of the event listeners
      *
      * Use setResult() and getResult() to set and get the result.
-     *
-     * @var mixed
      */
     protected mixed $result = null;
 
     /**
      * Flags an event as stopped or not, default is false
-     *
-     * @var bool
      */
     protected bool $stopped = false;
 
@@ -64,8 +60,6 @@ class Event implements EventInterface
 
     /**
      * Returns the name of this event. This is usually used as the event identifier
-     *
-     * @return string
      */
     public function getName(): string
     {
@@ -87,8 +81,6 @@ class Event implements EventInterface
 
     /**
      * Stops the event from being used anymore
-     *
-     * @return void
      */
     public function stopPropagation(): void
     {
@@ -107,8 +99,6 @@ class Event implements EventInterface
 
     /**
      * The result value of the event listeners
-     *
-     * @return mixed
      */
     public function getResult(): mixed
     {

@@ -28,9 +28,6 @@ use Psr\Http\Message\ResponseInterface;
  */
 abstract class ResponseBase extends Constraint
 {
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
     protected ResponseInterface $response;
 
     /**
@@ -59,8 +56,6 @@ abstract class ResponseBase extends Constraint
 
     /**
      * Get the response as a Cake response.
-     *
-     * @return \Cake\Http\Response
      */
     protected function getResponse(): Response
     {

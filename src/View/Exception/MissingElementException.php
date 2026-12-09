@@ -21,9 +21,6 @@ use Throwable;
  */
 class MissingElementException extends MissingTemplateException
 {
-    /**
-     * @var string
-     */
     protected string $type = 'Element';
 
     /**
@@ -45,9 +42,6 @@ class MissingElementException extends MissingTemplateException
         parent::__construct($file, $paths, $code, $previous);
     }
 
-    /**
-     * @return string
-     */
     protected function displayName(): string
     {
         return $this->name;

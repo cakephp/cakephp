@@ -31,8 +31,6 @@ class ArrayItemNode implements NodeInterface
 
     /**
      * Get the value
-     *
-     * @return \Cake\Error\Debug\NodeInterface
      */
     public function getValue(): NodeInterface
     {
@@ -41,8 +39,6 @@ class ArrayItemNode implements NodeInterface
 
     /**
      * Get the key
-     *
-     * @return \Cake\Error\Debug\NodeInterface
      */
     public function getKey(): NodeInterface
     {

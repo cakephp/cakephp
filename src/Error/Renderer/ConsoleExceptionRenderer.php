@@ -32,14 +32,8 @@ use Throwable;
  */
 class ConsoleExceptionRenderer implements ExceptionRendererInterface
 {
-    /**
-     * @var \Cake\Console\ConsoleOutput
-     */
     private ConsoleOutput $output;
 
-    /**
-     * @var bool
-     */
     private bool $trace;
 
     /**
@@ -57,8 +51,6 @@ class ConsoleExceptionRenderer implements ExceptionRendererInterface
 
     /**
      * Render an exception into a plain text message.
-     *
-     * @return \Psr\Http\Message\ResponseInterface|string
      */
     public function render(): ResponseInterface|string
     {
@@ -82,7 +74,6 @@ class ConsoleExceptionRenderer implements ExceptionRendererInterface
      *
      * @param \Throwable $exception The exception to render.
      * @param \Throwable|null $parent The Exception index in the chain
-     * @return array
      */
     protected function renderException(Throwable $exception, ?Throwable $parent): array
     {
@@ -124,7 +115,6 @@ class ConsoleExceptionRenderer implements ExceptionRendererInterface
      * Write output to the output stream
      *
      * @param \Psr\Http\Message\ResponseInterface|string $output The output to print.
-     * @return void
      */
     public function write(ResponseInterface|string $output): void
     {

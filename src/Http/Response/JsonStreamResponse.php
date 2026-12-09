@@ -77,23 +77,17 @@ class JsonStreamResponse extends AbstractStreamResponse
 {
     /**
      * Default JSON encoding flags (consistent with JsonView).
-     *
-     * @var int
      */
     public const int DEFAULT_JSON_FLAGS =
         JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_THROW_ON_ERROR;
 
     /**
      * JSON format constant.
-     *
-     * @var string
      */
     public const string FORMAT_JSON = 'json';
 
     /**
      * NDJSON (newline-delimited JSON) format constant.
-     *
-     * @var string
      */
     public const string FORMAT_NDJSON = 'ndjson';
 
@@ -143,7 +137,6 @@ class JsonStreamResponse extends AbstractStreamResponse
      *   format?: 'json'|'ndjson', transform?: (callable(TItem): mixed)|null,
      *   flags?: int, flushEvery?: positive-int, ...<string, mixed>
      * } $options Options to merge with the existing options.
-     * @return static
      */
     public function withStreamOptions(array $options): static
     {
@@ -174,8 +167,6 @@ class JsonStreamResponse extends AbstractStreamResponse
 
     /**
      * Stream data as standard JSON.
-     *
-     * @return void
      */
     protected function streamJson(): void
     {
@@ -227,8 +218,6 @@ class JsonStreamResponse extends AbstractStreamResponse
 
     /**
      * Stream data as NDJSON (newline-delimited JSON).
-     *
-     * @return void
      */
     protected function streamNdjson(): void
     {
@@ -260,7 +249,6 @@ class JsonStreamResponse extends AbstractStreamResponse
      * @param TItem $item Item to encode.
      * @param int $flags JSON encode flags.
      * @param int $index Item index.
-     * @return string
      */
     protected function encodeStreamItem(mixed $item, int $flags, int $index): string
     {
@@ -296,7 +284,6 @@ class JsonStreamResponse extends AbstractStreamResponse
      * @param string|null $root Root key.
      * @param string $dataKey Data key.
      * @param int $flags JSON encode flags.
-     * @return void
      */
     protected function outputJsonPrefix(
         bool $hasWrapper,
@@ -328,7 +315,6 @@ class JsonStreamResponse extends AbstractStreamResponse
      * Output the closing wrapper bytes when needed.
      *
      * @param bool $hasWrapper Whether wrapper output is needed.
-     * @return void
      */
     protected function outputJsonSuffix(bool $hasWrapper): void
     {
@@ -342,7 +328,6 @@ class JsonStreamResponse extends AbstractStreamResponse
      *
      * @param string $message Error message.
      * @param int $index Item index.
-     * @return string
      */
     protected function buildStreamErrorMarker(string $message, int $index): string
     {

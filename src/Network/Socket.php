@@ -62,8 +62,6 @@ class Socket
 
     /**
      * True if the socket stream is encrypted after a {@link \Cake\Network\Socket::enableCrypto()} call
-     *
-     * @var bool
      */
     protected bool $encrypted = false;
 
@@ -180,8 +178,6 @@ class Socket
 
     /**
      * Check the connection status after calling `connect()`.
-     *
-     * @return bool
      */
     public function isConnected(): bool
     {
@@ -227,7 +223,6 @@ class Socket
      * Configure the SSL context options.
      *
      * @param string $host The host name being connected to.
-     * @return void
      */
     protected function setSslContext(string $host): void
     {
@@ -263,7 +258,6 @@ class Socket
      *
      * @param int $code Code number.
      * @param string $message Message.
-     * @return void
      */
     protected function connectionErrorHandler(int $code, string $message): void
     {
@@ -345,7 +339,6 @@ class Socket
      *
      * @param int|null $errNum Error code
      * @param string $errStr Error string
-     * @return void
      */
     public function setLastError(?int $errNum, string $errStr): void
     {
@@ -443,7 +436,6 @@ class Socket
      * Resets the state of this Socket instance to its initial state (before __construct() got executed)
      *
      * @param array|null $state Array with key and values to reset
-     * @return void
      */
     public function reset(?array $state = null): void
     {
@@ -466,7 +458,6 @@ class Socket
      * @param string $type can be one of 'ssl2', 'ssl3', 'ssl23' or 'tls'
      * @param string $clientOrServer can be one of 'client', 'server'. Default is 'client'
      * @param bool $enable enable or disable encryption. Default is true (enable)
-     * @return void
      * @throws \InvalidArgumentException When an invalid encryption scheme is chosen.
      * @throws \Cake\Network\Exception\SocketException When attempting to enable SSL/TLS fails
      * @see stream_socket_enable_crypto
@@ -508,8 +499,6 @@ class Socket
 
     /**
      * Check the encryption status after calling `enableCrypto()`.
-     *
-     * @return bool
      */
     public function isEncrypted(): bool
     {

@@ -74,7 +74,6 @@ class SqlserverCompiler extends QueryCompiler
      * @param array<\Cake\Database\Expression\CommonTableExpression> $parts List of CTEs to be transformed to string
      * @param \Cake\Database\Query $query The query that is being compiled
      * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholder
-     * @return string
      */
     protected function buildWithPart(array $parts, Query $query, ValueBinder $binder): string
     {
@@ -96,7 +95,6 @@ class SqlserverCompiler extends QueryCompiler
      * @param array $parts The parts to build
      * @param \Cake\Database\Query $query The query that is being compiled
      * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholder
-     * @return string
      */
     protected function buildInsertPart(array $parts, Query $query, ValueBinder $binder): string
     {
@@ -123,7 +121,6 @@ class SqlserverCompiler extends QueryCompiler
      *
      * @param int $limit the limit clause
      * @param \Cake\Database\Query $query The query that is being compiled
-     * @return string
      */
     protected function buildLimitPart(int $limit, Query $query): string
     {
@@ -142,7 +139,6 @@ class SqlserverCompiler extends QueryCompiler
      * @param array $parts list of fields to be transformed to string
      * @param \Cake\Database\Query $query The query that is being compiled
      * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholder
-     * @return string
      */
     protected function buildHavingPart(array $parts, Query $query, ValueBinder $binder): string
     {

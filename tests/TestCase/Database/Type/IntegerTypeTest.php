@@ -139,8 +139,6 @@ class IntegerTypeTest extends TestCase
 
     /**
      * Invalid Integer Data Provider
-     *
-     * @return array
      */
     public static function invalidIntegerProvider(): array
     {

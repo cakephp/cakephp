@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\View;
 
 use Cake\Core\Configure;
+
 use function Cake\Core\h;
 
 /**
@@ -60,15 +61,11 @@ class JsonView extends SerializedView
 {
     /**
      * JSON layouts are located in the JSON subdirectory of `Layouts/`
-     *
-     * @var string
      */
     protected string $layoutPath = 'json';
 
     /**
      * JSON views are located in the 'json' subdirectory for controllers' views.
-     *
-     * @var string
      */
     protected string $subDir = 'json';
 

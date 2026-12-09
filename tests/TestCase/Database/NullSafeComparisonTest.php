@@ -15,6 +15,7 @@ use Cake\Database\ValueBinder;
 use Cake\TestSuite\TestCase;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
+
 use function Cake\Database\Expression\isDistinctFrom;
 use function Cake\Database\Expression\isNotDistinctFrom;
 
@@ -51,7 +52,7 @@ class NullSafeComparisonTest extends TestCase
         $connection->shouldReceive('configName')->andReturn('test');
         $connection->shouldReceive('getDriver')->andReturn($driver);
         $connection->shouldReceive('selectQuery')
-            ->andReturnUsing(function () use ($connection) {
+            ->andReturnUsing(function () use ($connection): SelectQuery {
                 return new SelectQuery($connection);
             });
 

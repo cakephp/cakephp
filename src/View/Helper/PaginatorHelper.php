@@ -26,6 +26,7 @@ use Cake\View\StringTemplate;
 use Cake\View\StringTemplateTrait;
 use Cake\View\View;
 use InvalidArgumentException;
+
 use function Cake\Core\h;
 use function Cake\I18n\__;
 
@@ -128,7 +129,6 @@ class PaginatorHelper extends Helper
      *
      * @param \Cake\Datasource\Paging\PaginatedInterface<array-key, mixed> $paginated Instance to use.
      * @param array<string, mixed> $options Options array.
-     * @return void
      */
     public function setPaginated(PaginatedInterface $paginated, array $options = []): void
     {
@@ -186,7 +186,6 @@ class PaginatorHelper extends Helper
      *
      * @param array<string, mixed> $options Default options for pagination links.
      *   See PaginatorHelper::$options for list of keys.
-     * @return void
      */
     public function options(array $options = []): void
     {
@@ -804,7 +803,6 @@ class PaginatorHelper extends Helper
      *
      * @param \Cake\View\StringTemplate $templater StringTemplate instance.
      * @param array<string, mixed> $options Options from the numbers() method.
-     * @return string
      */
     protected function formatNumber(StringTemplate $templater, array $options): string
     {
@@ -1290,7 +1288,7 @@ class PaginatorHelper extends Helper
         // Filter out limits that exceed maxLimit
         $maxLimit = $this->param('maxLimit');
         if ($maxLimit !== null) {
-            $limits = array_filter($limits, function ($limit) use ($maxLimit) {
+            $limits = array_filter($limits, function ($limit) use ($maxLimit): bool {
                 return (int)$limit <= $maxLimit;
             });
             if (!$limits) {

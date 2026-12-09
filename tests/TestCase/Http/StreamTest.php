@@ -60,7 +60,6 @@ class StreamTest extends TestCase
      * Create a temporary file and register it for cleanup.
      *
      * @param string|null $contents Contents to write into the file.
-     * @return string
      */
     protected function createTempFile(?string $contents = 'FOO BAR'): string
     {
@@ -76,8 +75,6 @@ class StreamTest extends TestCase
 
     /**
      * Get a temp file name that does not exist and register it for cleanup.
-     *
-     * @return string
      */
     protected function nonExistentTempFile(): string
     {

@@ -32,9 +32,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class FunctionsQueryTest extends TestCase
 {
-    /**
-     * @var \Cake\Database\Connection
-     */
     protected Connection $connection;
 
     protected function setUp(): void
@@ -242,7 +239,7 @@ class FunctionsQueryTest extends TestCase
             ->setSelectTypeMap(['value' => 'boolean'])
             ->execute()
             ->fetchAll('assoc');
-        $this->assertSame(true, $result[0]['value']);
+        $this->assertTrue($result[0]['value']);
 
         $query = new SelectQuery($this->connection);
         $result = $query->select([
@@ -254,7 +251,7 @@ class FunctionsQueryTest extends TestCase
             ->setSelectTypeMap(['value' => 'boolean'])
             ->execute()
             ->fetchAll('assoc');
-        $this->assertSame(false, $result[0]['value']);
+        $this->assertFalse($result[0]['value']);
     }
 
     public function testJsonExistsOnError(): void
@@ -273,7 +270,7 @@ class FunctionsQueryTest extends TestCase
             ->setSelectTypeMap(['value' => 'boolean'])
             ->execute()
             ->fetchAll('assoc');
-        $this->assertSame(true, $result[0]['value']);
+        $this->assertTrue($result[0]['value']);
     }
 
     private function quoteString(string $value): string

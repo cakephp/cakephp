@@ -29,13 +29,14 @@ use Cake\Utility\Inflector;
 use Cake\View\Form\ContextFactory;
 use Cake\View\Form\ContextInterface;
 use Cake\View\Helper;
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use Cake\View\StringTemplateTrait;
 use Cake\View\View;
 use Cake\View\Widget\WidgetInterface;
 use Cake\View\Widget\WidgetLocator;
 use InvalidArgumentException;
 use Uri\WhatWg\Url;
+
 use function Cake\Core\h;
 use function Cake\I18n\__;
 use function Cake\I18n\__d;
@@ -203,44 +204,32 @@ class FormHelper extends Helper
     /**
      * Constant used internally to skip the securing process,
      * and neither add the field to the hash or to the unlocked fields.
-     *
-     * @var string
      */
     public const string SECURE_SKIP = 'skip';
 
     /**
      * Defines the type of form being created. Set by FormHelper::create().
-     *
-     * @var string|null
      */
     protected ?string $requestType = null;
 
     /**
      * Locator for input widgets.
-     *
-     * @var \Cake\View\Widget\WidgetLocator
      */
     protected WidgetLocator $locator;
 
     /**
      * Context for the current form.
-     *
-     * @var \Cake\View\Form\ContextInterface|null
      */
     protected ?ContextInterface $context = null;
 
     /**
      * Context factory.
-     *
-     * @var \Cake\View\Form\ContextFactory|null
      */
     protected ?ContextFactory $contextFactory = null;
 
     /**
      * The action attribute value of the last created form.
      * Used to make form/request specific hashes for form tampering protection.
-     *
-     * @var string
      */
     protected string $lastAction = '';
 
@@ -272,8 +261,6 @@ class FormHelper extends Helper
 
     /**
      * Form protector
-     *
-     * @var \Cake\Form\FormProtector|null
      */
     protected ?FormProtector $formProtector = null;
 
@@ -343,7 +330,6 @@ class FormHelper extends Helper
      *
      * @param \Cake\View\Form\ContextFactory|null $instance The context factory instance to set.
      * @param array $contexts An array of context providers.
-     * @return \Cake\View\Form\ContextFactory
      */
     public function contextFactory(?ContextFactory $instance = null, array $contexts = []): ContextFactory
     {
@@ -537,7 +523,6 @@ class FormHelper extends Helper
      * Correctly store the last created form action URL.
      *
      * @param array|string|null $url The URL of the last form.
-     * @return void
      */
     protected function lastAction(array|string|null $url = null): void
     {
@@ -553,8 +538,6 @@ class FormHelper extends Helper
     /**
      * Return a CSRF input if the request data is present.
      * Used to secure forms in conjunction with CsrfMiddleware.
-     *
-     * @return string
      */
     protected function csrfField(): string
     {
@@ -670,7 +653,6 @@ class FormHelper extends Helper
      * emits `class="…"` instead.
      *
      * @param string $content Content to wrap.
-     * @return string
      */
     protected function wrapInHiddenBlock(string $content): string
     {
@@ -688,8 +670,6 @@ class FormHelper extends Helper
     /**
      * Get Session id for FormProtector
      * Must be the same as in FormProtectionComponent
-     *
-     * @return string
      */
     protected function getFormProtectorSessionId(): string
     {
@@ -716,7 +696,6 @@ class FormHelper extends Helper
      * Create FormProtector instance.
      *
      * @param array<string, mixed> $formTokenData Token data.
-     * @return \Cake\Form\FormProtector
      */
     protected function createFormProtector(array $formTokenData): FormProtector
     {
@@ -730,8 +709,6 @@ class FormHelper extends Helper
 
     /**
      * Get form protector instance.
-     *
-     * @return \Cake\Form\FormProtector|null
      */
     public function getFormProtector(): ?FormProtector
     {
@@ -761,14 +738,17 @@ class FormHelper extends Helper
      * - `escape` boolean - Whether to HTML escape the contents of the error.
      *
      * @param string $field A field name, like "modelname.fieldname"
-     * @param \Cake\View\HtmlStringable|array|string|null $text Error message as string or array of messages. If an array,
+     * @param \Cake\View\HtmlStringableInterface|array|string|null $text Error message as string or array of messages. If an array,
      *   it should be a hash of key names => messages.
      * @param array<string, mixed> $options See above.
      * @return string Formatted errors or ''.
      * @link https://book.cakephp.org/5/en/views/helpers/form.html#displaying-and-checking-errors
      */
-    public function error(string $field, HtmlStringable|array|string|null $text = null, array $options = []): string
-    {
+    public function error(
+        string $field,
+        HtmlStringableInterface|array|string|null $text = null,
+        array $options = [],
+    ): string {
         if (str_ends_with($field, '._ids')) {
             $field = substr($field, 0, -5);
         }
@@ -785,10 +765,10 @@ class FormHelper extends Helper
             foreach ($error as $k => $e) {
                 if (isset($text[$k])) {
                     $tmp[] = $text[$k];
-                } elseif (!$e instanceof HtmlStringable && isset($text[$e])) {
+                } elseif (!$e instanceof HtmlStringableInterface && isset($text[$e])) {
                     $tmp[] = $text[$e];
                 } else {
-                    $tmp[] = $e instanceof HtmlStringable ? (string)$e : $e;
+                    $tmp[] = $e instanceof HtmlStringableInterface ? (string)$e : $e;
                 }
             }
             $text = $tmp;
@@ -799,7 +779,7 @@ class FormHelper extends Helper
         }
 
         if ($options['escape']) {
-            $escape = static fn(mixed $message): mixed => $text !== null && $message instanceof HtmlStringable
+            $escape = static fn(mixed $message): mixed => $text !== null && $message instanceof HtmlStringableInterface
                 ? (string)$message
                 : h($message);
             $error = is_array($error) ? array_map($escape, $error) : $escape($error);
@@ -877,15 +857,18 @@ class FormHelper extends Helper
      * If you want to nest inputs in the labels, you will need to modify the default templates.
      *
      * @param string $fieldName This should be "modelname.fieldname"
-     * @param \Cake\View\HtmlStringable|string|null $text Text that will appear in the label field. If
+     * @param \Cake\View\HtmlStringableInterface|string|null $text Text that will appear in the label field. If
      *   $text is left undefined the text will be inflected from the
      *   fieldName.
      * @param array<string, mixed> $options An array of HTML attributes.
      * @return string The formatted LABEL element
      * @link https://book.cakephp.org/5/en/views/helpers/form.html#creating-labels
      */
-    public function label(string $fieldName, HtmlStringable|string|null $text = null, array $options = []): string
-    {
+    public function label(
+        string $fieldName,
+        HtmlStringableInterface|string|null $text = null,
+        array $options = [],
+    ): string {
         if ($text === null) {
             $text = $fieldName;
             if (str_ends_with($text, '._ids')) {
@@ -1326,7 +1309,6 @@ class FormHelper extends Helper
      *
      * @param string $fieldName the name of the field to guess a type for
      * @param array<string, mixed> $options the options passed to the input method
-     * @return string
      */
     protected function inputType(string $fieldName, array $options): string
     {
@@ -1554,13 +1536,13 @@ class FormHelper extends Helper
      * used instead of the generated values if present.
      *
      * @param string $fieldName The name of the field to generate label for.
-     * @param \Cake\View\HtmlStringable|array<string, mixed>|string|null $label Label text or array with label attributes.
+     * @param \Cake\View\HtmlStringableInterface|array<string, mixed>|string|null $label Label text or array with label attributes.
      * @param array<string, mixed> $options Options for the label element.
      * @return string Generated label element
      */
     protected function inputLabel(
         string $fieldName,
-        HtmlStringable|array|string|null $label = null,
+        HtmlStringableInterface|array|string|null $label = null,
         array $options = [],
     ): string {
         $options += ['id' => null, 'input' => null, 'nestedInput' => false, 'templateVars' => []];
@@ -1821,12 +1803,12 @@ class FormHelper extends Helper
      * - `confirm` - Confirm message to show. Form execution will only continue if confirmed then.
      * - Any other key is used as an HTML attribute on the generated `<button>` element.
      *
-     * @param \Cake\View\HtmlStringable|string $content The button's caption.
+     * @param \Cake\View\HtmlStringableInterface|string $content The button's caption.
      * @param array<string, mixed> $options Array of options and HTML attributes.
      * @return string An HTML button tag.
      * @link https://book.cakephp.org/5/en/views/helpers/form.html#creating-button-elements
      */
-    public function button(HtmlStringable|string $content, array $options = []): string
+    public function button(HtmlStringableInterface|string $content, array $options = []): string
     {
         $options += [
             'type' => 'submit',
@@ -1866,13 +1848,13 @@ class FormHelper extends Helper
      * - Other options are the same as for button(). HTML attributes are applied to the generated `<button>` element.
      * - `confirm` - Confirm message to show. Form execution will only continue if confirmed then.
      *
-     * @param \Cake\View\HtmlStringable|string $content The button's caption.
+     * @param \Cake\View\HtmlStringableInterface|string $content The button's caption.
      * @param array|string $url URL as string or array
      * @param array<string, mixed> $options Array of options and HTML attributes.
      * @return string An HTML button tag.
      * @link https://book.cakephp.org/5/en/views/helpers/form.html#creating-standalone-buttons-and-post-links
      */
-    public function postButton(HtmlStringable|string $content, array|string $url, array $options = []): string
+    public function postButton(HtmlStringableInterface|string $content, array|string $url, array $options = []): string
     {
         $formOptions = ['url' => $url];
         if (isset($options['method'])) {
@@ -1919,15 +1901,18 @@ class FormHelper extends Helper
      *   element.
      * - The option `onclick` will be replaced.
      *
-     * @param \Cake\View\HtmlStringable|string $content The content to be wrapped by <a> tags.
+     * @param \Cake\View\HtmlStringableInterface|string $content The content to be wrapped by <a> tags.
      * @param array|string|null $url Cake-relative URL or array of URL parameters, or
      *   external URL (starts with http://)
      * @param array<string, mixed> $options Array of HTML attributes.
      * @return string A form based `<a>` element.
      * @link https://book.cakephp.org/5/en/views/helpers/form.html#creating-standalone-buttons-and-post-links
      */
-    public function postLink(HtmlStringable|string $content, array|string|null $url = null, array $options = []): string
-    {
+    public function postLink(
+        HtmlStringableInterface|string $content,
+        array|string|null $url = null,
+        array $options = [],
+    ): string {
         $options += ['block' => $this->getConfig('defaultPostLinkBlock'), 'confirm' => null];
 
         $requestMethod = 'POST';
@@ -2041,7 +2026,7 @@ class FormHelper extends Helper
      * Creates an HTML link, that submits a form to the given URL using the DELETE method.
      *  Requires javascript to be enabled in browser.
      *
-     * @param \Cake\View\HtmlStringable|string $content The content to be wrapped by <a> tags.
+     * @param \Cake\View\HtmlStringableInterface|string $content The content to be wrapped by <a> tags.
      * @param array|string|null $url Cake-relative URL or array of URL parameters, or
      *    external URL (starts with http://)
      * @param array<string, mixed> $options Array of HTML attributes.
@@ -2051,7 +2036,7 @@ class FormHelper extends Helper
      * @since 5.2.0
      */
     public function deleteLink(
-        HtmlStringable|string $content,
+        HtmlStringableInterface|string $content,
         array|string|null $url = null,
         array $options = [],
     ): string {
@@ -2364,7 +2349,6 @@ class FormHelper extends Helper
      *
      * @param string $fieldName The field name.
      * @param array<string, mixed> $options Array of options or HTML attributes.
-     * @return string
      */
     public function month(string $fieldName, array $options = []): string
     {
@@ -2388,7 +2372,6 @@ class FormHelper extends Helper
      *
      * @param string $fieldName The field name.
      * @param array<string, mixed> $options Array of options or HTML attributes.
-     * @return string
      */
     public function dateTime(string $fieldName, array $options = []): string
     {
@@ -2411,7 +2394,6 @@ class FormHelper extends Helper
      *
      * @param string $fieldName The field name.
      * @param array<string, mixed> $options Array of options or HTML attributes.
-     * @return string
      */
     public function time(string $fieldName, array $options = []): string
     {
@@ -2433,7 +2415,6 @@ class FormHelper extends Helper
      *
      * @param string $fieldName The field name.
      * @param array<string, mixed> $options Array of options or HTML attributes.
-     * @return string
      */
     public function date(string $fieldName, array $options = []): string
     {
@@ -2590,7 +2571,6 @@ class FormHelper extends Helper
      *   can be used to overwrite existing providers.
      * @param callable $check A callable that returns an object
      *   when the form context is the correct type.
-     * @return void
      */
     public function addContextProvider(string $type, callable $check): void
     {
@@ -2643,7 +2623,6 @@ class FormHelper extends Helper
      * @param string $name The name of the widget. e.g. 'text'.
      * @param \Cake\View\Widget\WidgetInterface|array|string $spec Either a string class
      *   name or an object implementing the WidgetInterface.
-     * @return void
      */
     public function addWidget(string $name, WidgetInterface|array|string $spec): void
     {
@@ -2660,7 +2639,6 @@ class FormHelper extends Helper
      *
      * @param string $name The name of the widget. e.g. 'text'.
      * @param array $data The data to render.
-     * @return string
      */
     public function widget(string $name, array $data = []): string
     {
@@ -2689,8 +2667,6 @@ class FormHelper extends Helper
      * Restores the default values built into FormHelper.
      *
      * This method will not reset any templates set in custom widgets.
-     *
-     * @return void
      */
     public function resetTemplates(): void
     {
@@ -2723,7 +2699,6 @@ class FormHelper extends Helper
      * Validate value sources.
      *
      * @param array<string> $sources A list of strings identifying a source.
-     * @return void
      * @throws \InvalidArgumentException If sources list contains invalid value.
      */
     protected function validateValueSources(array $sources): void

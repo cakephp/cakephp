@@ -28,7 +28,6 @@ interface FixtureInterface
      *
      * @param \Cake\Datasource\ConnectionInterface $connection An instance of the connection
      *   into which the records will be inserted.
-     * @return void
      */
     public function insert(ConnectionInterface $connection): void;
 
@@ -36,21 +35,16 @@ interface FixtureInterface
      * Truncates the current fixture.
      *
      * @param \Cake\Datasource\ConnectionInterface $connection A reference to a db instance
-     * @return void
      */
     public function truncate(ConnectionInterface $connection): void;
 
     /**
      * Get the connection name this fixture should be inserted into.
-     *
-     * @return string
      */
     public function connection(): string;
 
     /**
      * Get the table/collection name for this fixture.
-     *
-     * @return string
      */
     public function sourceName(): string;
 }

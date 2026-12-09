@@ -35,7 +35,7 @@ class PaginatedResultSetTest extends TestCase
 
         $result = iterator_to_array($paginatedResults);
         $this->assertsame($array, $result);
-        $this->assertSame(3, $paginatedResults->count());
+        $this->assertCount(3, $paginatedResults);
 
         $collection = new Collection($array);
         $paginatedResults = new PaginatedResultSet(
@@ -44,7 +44,7 @@ class PaginatedResultSetTest extends TestCase
         );
         $result = iterator_to_array($paginatedResults);
         $this->assertsame($array, $result);
-        $this->assertSame(3, $paginatedResults->count());
+        $this->assertCount(3, $paginatedResults);
     }
 
     public function testItems(): void

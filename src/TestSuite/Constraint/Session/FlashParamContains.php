@@ -27,9 +27,6 @@ use PHPUnit\Framework\Constraint\Constraint;
  */
 class FlashParamContains extends Constraint
 {
-    /**
-     * @var \Cake\Http\Session
-     */
     protected Session $session;
 
     /**
@@ -61,7 +58,6 @@ class FlashParamContains extends Constraint
      * Compare to flash message(s) using contains logic
      *
      * @param mixed $other Value to compare with
-     * @return bool
      */
     public function matches(mixed $other): bool
     {
@@ -92,8 +88,6 @@ class FlashParamContains extends Constraint
 
     /**
      * Assertion message string
-     *
-     * @return string
      */
     public function toString(): string
     {

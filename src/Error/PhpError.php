@@ -69,8 +69,6 @@ class PhpError
 
     /**
      * Get the PHP error constant.
-     *
-     * @return int
      */
     public function getCode(): int
     {
@@ -79,8 +77,6 @@ class PhpError
 
     /**
      * Get the mapped LOG_ constant.
-     *
-     * @return int
      */
     public function getLogLevel(): int
     {
@@ -91,8 +87,6 @@ class PhpError
 
     /**
      * Get the error code label
-     *
-     * @return string
      */
     public function getLabel(): string
     {
@@ -101,8 +95,6 @@ class PhpError
 
     /**
      * Get the error message.
-     *
-     * @return string
      */
     public function getMessage(): string
     {
@@ -111,8 +103,6 @@ class PhpError
 
     /**
      * Get the error file
-     *
-     * @return string|null
      */
     public function getFile(): ?string
     {
@@ -121,8 +111,6 @@ class PhpError
 
     /**
      * Get the error line number.
-     *
-     * @return int|null
      */
     public function getLine(): ?int
     {
@@ -131,8 +119,6 @@ class PhpError
 
     /**
      * Get the stacktrace as an array.
-     *
-     * @return array
      */
     public function getTrace(): array
     {
@@ -141,8 +127,6 @@ class PhpError
 
     /**
      * Get the stacktrace as a string.
-     *
-     * @return string
      */
     public function getTraceAsString(): string
     {

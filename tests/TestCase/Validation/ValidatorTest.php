@@ -769,7 +769,7 @@ class ValidatorTest extends TestCase
         $validator->allowEmptyString(
             'title',
             'very required',
-            function ($context) {
+            function ($context): bool {
                 return $context['data']['otherField'] === true;
             },
         )
@@ -1619,7 +1619,7 @@ class ValidatorTest extends TestCase
     {
         $validator = new Validator();
         $validator->add('name', 'myRule', [
-            'rule' => function ($data) {
+            'rule' => function ($data): string {
                 $this->assertSame('foo', $data);
 
                 return 'You fail';
@@ -3060,7 +3060,6 @@ class ValidatorTest extends TestCase
     protected function assertProxyMethod($validator, $method, $extra = null, $pass = [], $name = null): void
     {
         $validator->remove('username', $method);
-        $name = $name ?: $method;
         if ($extra !== null) {
             $this->assertSame($validator, $validator->{$method}('username', $extra));
         } else {
@@ -3148,8 +3147,6 @@ class ValidatorTest extends TestCase
     /**
      * Test ensuring that context array doesn't get passed for an optional validation method argument.
      * Validation::decimal() has 2 arguments and only 1 is being passed here.
-     *
-     * @return void
      */
     public function testWithoutPassingAllArguments(): void
     {
@@ -3187,7 +3184,7 @@ class ValidatorTest extends TestCase
 
         $nestedValidator = new Validator();
         $nestedValidator->add('nested_field', 'custom', [
-            'rule' => function ($value, $context) use (&$contextCapture) {
+            'rule' => function ($value, $context) use (&$contextCapture): bool {
                 $contextCapture = $context;
                 // Access parent data through context
                 if (isset($context['parentContext'])) {
@@ -3237,7 +3234,7 @@ class ValidatorTest extends TestCase
 
         $nestedValidator = new Validator();
         $nestedValidator->add('item_name', 'custom', [
-            'rule' => function ($value, $context) use (&$contextCaptures) {
+            'rule' => function ($value, $context) use (&$contextCaptures): bool {
                 $contextCaptures[] = $context;
                 // Validate based on index
                 if (isset($context['nestedManyIndex']) && $context['nestedManyIndex'] === 0) {
@@ -3289,7 +3286,6 @@ class ValidatorTest extends TestCase
      * @param string $rule The rule name.
      * @param string $expectedMessage The expected data validation message.
      * @param mixed $additional Additional configuration (optional).
-     * @return void
      */
     protected function assertValidationMessage(
         string $fieldName,

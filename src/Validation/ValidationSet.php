@@ -42,22 +42,16 @@ class ValidationSet implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Denotes whether the field name key must be present in data array
-     *
-     * @var \Closure|string|bool
      */
     protected Closure|string|bool $validatePresent = false;
 
     /**
      * Denotes if a field is allowed to be empty
-     *
-     * @var \Closure|string|bool
      */
     protected Closure|string|bool $allowEmpty = false;
 
     /**
      * Returns whether a field can be left out.
-     *
-     * @return \Closure|string|bool
      */
     public function isPresenceRequired(): Closure|string|bool
     {
@@ -79,8 +73,6 @@ class ValidationSet implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Returns whether a field can be left empty.
-     *
-     * @return \Closure|string|bool
      */
     public function isEmptyAllowed(): Closure|string|bool
     {
@@ -105,7 +97,6 @@ class ValidationSet implements ArrayAccess, IteratorAggregate, Countable
      * Gets a rule for a given name if exists
      *
      * @param string $name The name under which the rule is set.
-     * @return \Cake\Validation\ValidationRule|null
      */
     public function rule(string $name): ?ValidationRule
     {
@@ -130,7 +121,6 @@ class ValidationSet implements ArrayAccess, IteratorAggregate, Countable
      * Returns whether a validation rule with the given name exists in this set.
      *
      * @param string $name The name to check
-     * @return bool
      */
     public function has(string $name): bool
     {
@@ -192,7 +182,6 @@ class ValidationSet implements ArrayAccess, IteratorAggregate, Countable
      * Returns whether an index exists in the rule set
      *
      * @param string $index name of the rule
-     * @return bool
      */
     public function offsetExists(mixed $index): bool
     {
@@ -203,7 +192,6 @@ class ValidationSet implements ArrayAccess, IteratorAggregate, Countable
      * Returns a rule object by its index
      *
      * @param string $index name of the rule
-     * @return \Cake\Validation\ValidationRule
      */
     public function offsetGet(mixed $index): ValidationRule
     {
@@ -215,7 +203,6 @@ class ValidationSet implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $offset name of the rule
      * @param \Cake\Validation\ValidationRule|array $value Rule to add to $index
-     * @return void
      */
     public function offsetSet(mixed $offset, mixed $value): void
     {
@@ -226,7 +213,6 @@ class ValidationSet implements ArrayAccess, IteratorAggregate, Countable
      * Unsets a validation rule
      *
      * @param string $index name of the rule
-     * @return void
      */
     public function offsetUnset(mixed $index): void
     {
@@ -245,8 +231,6 @@ class ValidationSet implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Returns the number of rules in this set
-     *
-     * @return int
      */
     public function count(): int
     {

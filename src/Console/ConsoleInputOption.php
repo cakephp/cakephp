@@ -29,8 +29,6 @@ class ConsoleInputOption
 {
     /**
      * Default value for the option
-     *
-     * @var string|bool|null
      */
     protected string|bool|null $default = null;
 
@@ -112,7 +110,6 @@ class ConsoleInputOption
      * Generate the help for this option.
      *
      * @param int $width The width to make the name of the option.
-     * @return string
      */
     public function help(int $width = 0): string
     {
@@ -145,8 +142,6 @@ class ConsoleInputOption
 
     /**
      * Get the usage value for this option
-     *
-     * @return string
      */
     public function usage(): string
     {
@@ -168,8 +163,6 @@ class ConsoleInputOption
 
     /**
      * Get the default value for this option
-     *
-     * @return string|bool|null
      */
     public function defaultValue(): string|bool|null
     {
@@ -178,8 +171,6 @@ class ConsoleInputOption
 
     /**
      * Check if this option is required
-     *
-     * @return bool
      */
     public function isRequired(): bool
     {
@@ -188,8 +179,6 @@ class ConsoleInputOption
 
     /**
      * Check if this option is a boolean option
-     *
-     * @return bool
      */
     public function isBoolean(): bool
     {
@@ -198,8 +187,6 @@ class ConsoleInputOption
 
     /**
      * Check if this option accepts multiple values.
-     *
-     * @return bool
      */
     public function acceptsMultiple(): bool
     {
@@ -210,7 +197,6 @@ class ConsoleInputOption
      * Check that a value is a valid choice for this option.
      *
      * @param string|bool $value The choice to validate.
-     * @return void
      * @throws \Cake\Console\Exception\ConsoleException
      */
     public function validateChoice(string|bool $value): void
@@ -227,7 +213,7 @@ class ConsoleInputOption
             $values = array_map('boolval', $values);
         }
 
-        $unwanted = array_filter($values, fn(bool|string $value) => !in_array($value, $this->choices, true));
+        $unwanted = array_filter($values, fn(bool|string $value): bool => !in_array($value, $this->choices, true));
         if ($unwanted) {
             throw new ConsoleException(
                 sprintf(
@@ -252,8 +238,6 @@ class ConsoleInputOption
 
     /**
      * Get the prompt string
-     *
-     * @return string
      */
     public function prompt(): string
     {

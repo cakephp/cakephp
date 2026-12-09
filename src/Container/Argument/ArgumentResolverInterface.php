@@ -10,14 +10,8 @@ interface ArgumentResolverInterface extends ContainerAwareInterface
 {
     /**
      * @param array<\Cake\Container\Argument\ArgumentInterface|string> $arguments
-     * @return array
      */
     public function resolveArguments(array $arguments): array;
 
-    /**
-     * @param \ReflectionFunctionAbstract $method
-     * @param array $args
-     * @return array
-     */
     public function reflectArguments(ReflectionFunctionAbstract $method, array $args = []): array;
 }

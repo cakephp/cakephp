@@ -22,7 +22,6 @@ class PriorityListener
      * High-priority (low number) listener for Model.afterSave.
      *
      * @param \Cake\Event\EventInterface $event Dispatched event.
-     * @return void
      */
     #[EventListener('Model.afterSave', priority: 5)]
     public function highPriority(EventInterface $event): void
@@ -34,7 +33,6 @@ class PriorityListener
      * Low-priority (high number) listener for Model.afterSave.
      *
      * @param \Cake\Event\EventInterface $event Dispatched event.
-     * @return void
      */
     #[EventListener('Model.afterSave', priority: 100)]
     public function lowPriority(EventInterface $event): void

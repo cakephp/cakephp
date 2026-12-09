@@ -34,99 +34,71 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
 {
     /**
      * Column length when using a `tiny` column type
-     *
-     * @var int
      */
     public const int LENGTH_TINY = 255;
 
     /**
      * Column length when using a `medium` column type
-     *
-     * @var int
      */
     public const int LENGTH_MEDIUM = 16_777_215;
 
     /**
      * Column length when using a `long` column type
-     *
-     * @var int
      */
     public const int LENGTH_LONG = 4_294_967_295;
 
     /**
      * Primary constraint type
-     *
-     * @var string
      */
     public const string CONSTRAINT_PRIMARY = 'primary';
 
     /**
      * Unique constraint type
-     *
-     * @var string
      */
     public const string CONSTRAINT_UNIQUE = 'unique';
 
     /**
      * Foreign constraint type
-     *
-     * @var string
      */
     public const string CONSTRAINT_FOREIGN = 'foreign';
 
     /**
      * check constraint type
-     *
-     * @var string
      */
     public const string CONSTRAINT_CHECK = 'check';
 
     /**
      * Index - index type
-     *
-     * @var string
      */
     public const string INDEX_INDEX = Index::INDEX;
 
     /**
      * Fulltext index type
-     *
-     * @var string
      */
     public const string INDEX_FULLTEXT = Index::FULLTEXT;
 
     /**
      * Foreign key cascade action
-     *
-     * @var string
      */
     public const string ACTION_CASCADE = ForeignKey::CASCADE;
 
     /**
      * Foreign key set null action
-     *
-     * @var string
      */
     public const string ACTION_SET_NULL = ForeignKey::SET_NULL;
 
     /**
      * Foreign key no action
-     *
-     * @var string
      */
     public const string ACTION_NO_ACTION = ForeignKey::NO_ACTION;
 
     /**
      * Foreign key restrict action
-     *
-     * @var string
      */
     public const string ACTION_RESTRICT = ForeignKey::RESTRICT;
 
     /**
      * Foreign key restrict default
-     *
-     * @var string
      */
     public const string ACTION_SET_DEFAULT = ForeignKey::SET_DEFAULT;
 
@@ -167,8 +139,6 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
 
     /**
      * Whether the table is temporary
-     *
-     * @var bool
      */
     protected bool $temporary = false;
 
@@ -458,7 +428,6 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
      * Will raise an exception if the column does not exist.
      *
      * @param string $name The name of the column to get.
-     * @return \Cake\Database\Schema\Column
      */
     public function column(string $name): Column
     {
@@ -652,7 +621,6 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
      * Will raise an exception if no index can be found.
      *
      * @param string $name The name of the index to get.
-     * @return \Cake\Database\Schema\Index
      */
     public function index(string $name): Index
     {
@@ -796,8 +764,6 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
 
     /**
      * Check whether a table has an autoIncrement column defined.
-     *
-     * @return bool
      */
     public function hasAutoincrement(): bool
     {
@@ -1009,7 +975,6 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
      * contain arrays of objects.
      *
      * @param array<string, mixed> $data The serialized data.
-     * @return void
      */
     public function __unserialize(array $data): void
     {

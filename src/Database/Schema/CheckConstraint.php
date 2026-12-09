@@ -58,8 +58,6 @@ class CheckConstraint extends Constraint
 
     /**
      * Get the check constraint expression.
-     *
-     * @return string
      */
     public function getExpression(): string
     {

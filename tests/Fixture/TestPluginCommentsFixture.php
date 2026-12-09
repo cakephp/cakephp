@@ -23,8 +23,6 @@ class TestPluginCommentsFixture extends TestFixture
 {
     /**
      * records property
-     *
-     * @var array
      */
     public array $records = [
         [

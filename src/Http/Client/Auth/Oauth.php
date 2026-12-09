@@ -121,7 +121,6 @@ class Oauth implements AuthenticationInterface
      *
      * @param \Cake\Http\Client\Request $request The request object.
      * @param array $credentials Authentication credentials.
-     * @return string
      */
     protected function hmacSha1(Request $request, #[SensitiveParameter] array $credentials): string
     {
@@ -162,7 +161,6 @@ class Oauth implements AuthenticationInterface
      *
      * @param \Cake\Http\Client\Request $request The request object.
      * @param array $credentials Authentication credentials.
-     * @return string
      */
     protected function rsaSha1(Request $request, #[SensitiveParameter] array $credentials): string
     {
@@ -238,7 +236,6 @@ class Oauth implements AuthenticationInterface
      *
      * @param \Cake\Http\Client\Request $request The request object.
      * @param array $oauthValues Oauth values.
-     * @return string
      */
     public function baseString(Request $request, array $oauthValues): string
     {
@@ -307,7 +304,6 @@ class Oauth implements AuthenticationInterface
      * @param array $args The arguments to normalize.
      * @param string $path The current path being converted.
      * @see https://tools.ietf.org/html/rfc5849#section-3.4.1.3.2
-     * @return array
      */
     protected function normalizeData(array $args, string $path = ''): array
     {
@@ -338,7 +334,6 @@ class Oauth implements AuthenticationInterface
      * Builds the Oauth Authorization header value.
      *
      * @param array $data The oauth_* values to build
-     * @return string
      */
     protected function buildAuth(array $data): string
     {
@@ -356,7 +351,6 @@ class Oauth implements AuthenticationInterface
      * URL Encodes a value based on rules of rfc3986
      *
      * @param string $value Value to encode.
-     * @return string
      */
     protected function encode(string $value): string
     {
@@ -366,7 +360,6 @@ class Oauth implements AuthenticationInterface
     /**
      * Check for SSL errors and throw an exception if found.
      *
-     * @return void
      * @throws \Cake\Core\Exception\CakeException When an error is found
      */
     protected function checkSslError(): void

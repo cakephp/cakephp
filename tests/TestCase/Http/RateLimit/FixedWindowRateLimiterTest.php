@@ -32,20 +32,12 @@ class FixedWindowRateLimiterTest extends TestCase
      */
     protected const BOUNDARY = 1800000000;
 
-    /**
-     * @var \Cake\Http\RateLimit\FixedWindowRateLimiter
-     */
     protected FixedWindowRateLimiter $limiter;
 
-    /**
-     * @var \Cake\Chronos\Chronos|null
-     */
     protected ?Chronos $testNow;
 
     /**
      * setUp method
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -61,8 +53,6 @@ class FixedWindowRateLimiterTest extends TestCase
 
     /**
      * tearDown method
-     *
-     * @return void
      */
     public function tearDown(): void
     {
@@ -73,8 +63,6 @@ class FixedWindowRateLimiterTest extends TestCase
 
     /**
      * Test that the window follows the frozen clock
-     *
-     * @return void
      */
     public function testAttemptUsesTestNow(): void
     {
@@ -98,8 +86,6 @@ class FixedWindowRateLimiterTest extends TestCase
 
     /**
      * Test that reset() clears the window of the frozen clock
-     *
-     * @return void
      */
     public function testResetUsesTestNow(): void
     {

@@ -75,6 +75,7 @@ use TestApp\Model\Entity\VirtualUser;
 use TestApp\Model\Table\ArticlesTable;
 use TestApp\Model\Table\UsersTable;
 use TestPlugin\Model\Table\CommentsTable;
+
 use function Cake\Database\Expression\greaterThan;
 use function Cake\Database\Expression\greaterThanOrEquals;
 use function Cake\Database\Expression\in;
@@ -227,13 +228,13 @@ class TableTest extends TestCase
         $table = new Table(['table' => 'users']);
 
         $query = $table->query();
-        $this->assertEquals('users', $query->getRepository()->getTable());
+        $this->assertSame('users', $query->getRepository()->getTable());
 
         $query = $table->selectQuery();
-        $this->assertEquals('users', $query->getRepository()->getTable());
+        $this->assertSame('users', $query->getRepository()->getTable());
 
         $query = $table->subquery();
-        $this->assertEquals('users', $query->getRepository()->getTable());
+        $this->assertSame('users', $query->getRepository()->getTable());
 
         $sql = $query->select(['username'])->sql();
         $this->assertRegExpSql(
@@ -1211,7 +1212,7 @@ class TableTest extends TestCase
 
         $query->expects($this->once())
             ->method('execute')
-            ->will($this->throwException(new DatabaseException('Not good')));
+            ->willThrowException(new DatabaseException('Not good'));
 
         $table->updateAll(['username' => 'mark'], []);
     }
@@ -1289,7 +1290,7 @@ class TableTest extends TestCase
 
         $query->expects($this->once())
             ->method('execute')
-            ->will($this->throwException(new DatabaseException('Not good')));
+            ->willThrowException(new DatabaseException('Not good'));
 
         $table->deleteAll(['id' => greaterThan(4)]);
     }
@@ -1827,9 +1828,7 @@ class TableTest extends TestCase
             ->contain(['Authors' => ['Articles' => ['strategy' => 'select']]])
             ->first();
         $this->assertCount(2, $result->author->articles);
-        foreach ($result->author->articles as $article) {
-            $this->assertInstanceOf(Article::class, $article);
-        }
+        $this->assertContainsOnlyInstancesOf(Article::class, $result->author->articles);
     }
 
     /**
@@ -2719,7 +2718,7 @@ class TableTest extends TestCase
 
         $connection->expects($this->once())->method('begin');
         $connection->expects($this->once())->method('rollback');
-        $query->expects($this->once())->method('execute')->will($this->throwException(new PDOException()));
+        $query->expects($this->once())->method('execute')->willThrowException(new PDOException());
 
         $data = new Entity([
             'username' => 'superuser',
@@ -3181,7 +3180,7 @@ class TableTest extends TestCase
 
             public function buildRules(RulesChecker $rules): RulesChecker
             {
-                return $rules->add(function () {
+                return $rules->add(function (): string {
                     return 'Xyz';
                 });
             }
@@ -3259,7 +3258,7 @@ class TableTest extends TestCase
 
         $articles = $table->getAssociation('Articles')->getTarget();
         $articles->getEventManager()->on('Model.buildRules', function ($event, $rules): void {
-            $rules->addDelete(function ($entity) {
+            $rules->addDelete(function ($entity): bool {
                 if ($entity->author_id === 3) {
                     return false;
                 }
@@ -3390,7 +3389,7 @@ class TableTest extends TestCase
         $sections = $this->getTableLocator()->get('Sections');
         $sectionsMembers = $this->getTableLocator()->get('SectionsMembers');
         $sectionsMembers->getEventManager()->on('Model.buildRules', function ($event, $rules): void {
-            $rules->addDelete(function () {
+            $rules->addDelete(function (): bool {
                 return false;
             });
         });
@@ -3427,7 +3426,7 @@ class TableTest extends TestCase
             ->once();
 
         $mock->shouldReceive('dispatch')
-            ->withArgs(function (EventInterface $event) use ($entity, $options) {
+            ->withArgs(function (EventInterface $event) use ($entity, $options): bool {
                 $this->assertSame('Model.beforeDelete', $event->getName());
                 $this->assertEquals(['entity' => $entity, 'options' => $options], $event->getData());
 
@@ -3436,7 +3435,7 @@ class TableTest extends TestCase
             ->once();
 
         $mock->shouldReceive('dispatch')
-            ->withArgs(function (EventInterface $event) use ($entity, $options) {
+            ->withArgs(function (EventInterface $event) use ($entity, $options): bool {
                 $this->assertSame('Model.afterDelete', $event->getName());
                 $this->assertEquals(['entity' => $entity, 'options' => $options], $event->getData());
 
@@ -3445,7 +3444,7 @@ class TableTest extends TestCase
             ->once();
 
         $mock->shouldReceive('dispatch')
-            ->withArgs(function (EventInterface $event) use ($entity, $options) {
+            ->withArgs(function (EventInterface $event) use ($entity, $options): bool {
                 $this->assertSame('Model.afterDeleteCommit', $event->getName());
                 $this->assertEquals(['entity' => $entity, 'options' => $options], $event->getData());
 
@@ -4231,7 +4230,7 @@ class TableTest extends TestCase
             ],
         ];
         $entity = $articles->patchEntity($entity, $data, ['associated' => ['Tags._joinData']]);
-        $entity = $articles->save($entity);
+        $articles->save($entity);
 
         $expected = [
             [

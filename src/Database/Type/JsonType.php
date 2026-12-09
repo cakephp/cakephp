@@ -27,15 +27,10 @@ use PDO;
  */
 class JsonType extends BaseType implements BatchCastingInterface
 {
-    /**
-     * @var int
-     */
     protected int $encodingOptions = 0;
 
     /**
      * Flags for json_decode()
-     *
-     * @var int
      */
     protected int $decodingOptions = JSON_OBJECT_AS_ARRAY;
 
@@ -44,7 +39,6 @@ class JsonType extends BaseType implements BatchCastingInterface
      *
      * @param mixed $value The value to convert.
      * @param \Cake\Database\Driver $driver The driver instance to convert with.
-     * @return string|null
      * @throws \InvalidArgumentException
      * @throws \JsonException
      */
@@ -66,7 +60,6 @@ class JsonType extends BaseType implements BatchCastingInterface
      *
      * @param mixed $value The value to convert.
      * @param \Cake\Database\Driver $driver The driver instance to convert with.
-     * @return mixed
      */
     public function toPHP(mixed $value, Driver $driver): mixed
     {

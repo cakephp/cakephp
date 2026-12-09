@@ -20,6 +20,7 @@ namespace Cake\Http\Session;
 
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Table;
+
 use function Cake\Database\Expression\lessThan;
 
 /**
@@ -31,15 +32,11 @@ class DatabaseSession extends AbstractSession
 
     /**
      * Reference to the table handling the session data
-     *
-     * @var \Cake\ORM\Table
      */
     protected Table $table;
 
     /**
      * Number of seconds to mark the session as expired
-     *
-     * @var int
      */
     protected int $timeout;
 

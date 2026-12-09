@@ -28,6 +28,7 @@ use Cake\View\Exception\MissingTemplateException;
 use DateTime;
 use InvalidArgumentException;
 use TestApp\Mailer\TestMailer;
+
 use function Cake\Core\env;
 
 class MailerTest extends TestCase
@@ -416,7 +417,7 @@ class MailerTest extends TestCase
             "Here is my body, with multi lines.\nThis is the second line.\r\n\r\nAnd the last.",
         );
         $expected = ['headers', 'message'];
-        $this->assertEquals($expected, array_keys($result));
+        $this->assertSame($expected, array_keys($result));
         $expected = "Here is my body, with multi lines.\r\nThis is the second line.\r\n\r\nAnd the last.\r\n\r\n";
 
         $this->assertSame($expected, $result['message']);
@@ -721,7 +722,7 @@ class MailerTest extends TestCase
 
         // Extract the encoded filename and decode it.
         preg_match("/utf-8''(.*?)\s/", $result['message'], $matches);
-        $this->assertEquals(urldecode($matches[1]), $name);
+        $this->assertSame(urldecode($matches[1]), $name);
     }
 
     /**
@@ -1351,7 +1352,7 @@ class MailerTest extends TestCase
             "Here is my body, with multi lines.\nThis is the second line.\r\n\r\nAnd the last.",
         );
         $expected = ['headers', 'message'];
-        $this->assertEquals($expected, array_keys($result));
+        $this->assertSame($expected, array_keys($result));
         $expected = "Here is my body, with multi lines.\r\nThis is the second line.\r\n\r\nAnd the last.\r\n\r\n";
 
         $this->assertSame($expected, $result['message']);

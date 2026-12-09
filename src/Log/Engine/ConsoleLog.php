@@ -44,8 +44,6 @@ class ConsoleLog extends BaseLog
 
     /**
      * Output stream
-     *
-     * @var \Cake\Console\ConsoleOutput
      */
     protected ConsoleOutput $output;
 
@@ -87,7 +85,6 @@ class ConsoleLog extends BaseLog
      * @param mixed $level The severity level of log you are making.
      * @param \Stringable|string $message The message you want to log.
      * @param array $context Additional information about the logged message
-     * @return void
      * @see \Cake\Log\Log::$levels
      * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingNativeTypeHint
      */

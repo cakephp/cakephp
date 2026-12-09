@@ -19,6 +19,7 @@ namespace Cake\Test\TestCase\Lock\Engine;
 use Cake\Lock\AcquiredLock;
 use Cake\Lock\Engine\MemcachedLockEngine;
 use Cake\TestSuite\TestCase;
+
 use function Cake\Core\env;
 
 /**
@@ -26,9 +27,6 @@ use function Cake\Core\env;
  */
 class MemcachedLockEngineTest extends TestCase
 {
-    /**
-     * @var \Cake\Lock\Engine\MemcachedLockEngine|null
-     */
     protected ?MemcachedLockEngine $engine = null;
 
     /**

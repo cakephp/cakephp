@@ -65,7 +65,6 @@ function debug(mixed $var, ?bool $showHtml = null, bool $showFrom = true): mixed
  * - `start` - The stack frame to start generating a trace from. Defaults to 1
  *
  * @param array<string, mixed> $options Format for outputting stack trace
- * @return void
  */
 function stackTrace(array $options = []): void
 {
@@ -88,7 +87,6 @@ function stackTrace(array $options = []): void
  * It will otherwise just continue code execution and ignore this function.
  *
  * @param mixed ...$vars Variables to show debug information for.
- * @return void
  * @link https://book.cakephp.org/5/en/development/debugging.html#basic-debugging
  */
 function dd(mixed ...$vars): void

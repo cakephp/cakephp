@@ -51,6 +51,7 @@ mago-lint-baseline.toml export-ignore
 tests/composer.lock export-ignore
 tests/phpstan.neon export-ignore
 tests/phpstan-baseline.neon export-ignore
+tests/phpstan-phpunit.php export-ignore
 
 # Split package files
 src/Database/.gitattributes export-ignore

@@ -29,8 +29,6 @@ class TranslatorRegistry
 {
     /**
      * Fallback loader name.
-     *
-     * @var string
      */
     public const string FALLBACK_LOADER = '_fallback';
 
@@ -64,15 +62,11 @@ class TranslatorRegistry
      * A string is applied as-is. A Closure is invoked on every get() call and
      * must return a string. An empty result disables prefixing and restores
      * the legacy cache key format.
-     *
-     * @var \Closure|string
      */
     protected Closure|string $cacheKeyPrefix = '';
 
     /**
      * The current locale code.
-     *
-     * @var string
      */
     protected string $locale;
 
@@ -89,23 +83,17 @@ class TranslatorRegistry
     /**
      * The name of the default formatter to use for newly created
      * translators from the fallback loader
-     *
-     * @var string
      */
     protected string $defaultFormatter = 'default';
 
     /**
      * Use fallback-domain for translation loaders.
-     *
-     * @var bool
      */
     protected bool $useFallback = true;
 
     /**
      * A CacheEngine object that is used to remember translator across
      * requests.
-     *
-     * @var \Psr\SimpleCache\CacheInterface&\Cake\Cache\CacheEngineInterface
      */
     protected CacheInterface&CacheEngineInterface $cacher;
 
@@ -141,7 +129,6 @@ class TranslatorRegistry
      * Sets the default locale code.
      *
      * @param string $locale The new locale code.
-     * @return void
      */
     public function setLocale(string $locale): void
     {
@@ -150,8 +137,6 @@ class TranslatorRegistry
 
     /**
      * Returns the default locale code.
-     *
-     * @return string
      */
     public function getLocale(): string
     {
@@ -160,8 +145,6 @@ class TranslatorRegistry
 
     /**
      * Returns the translator packages
-     *
-     * @return \Cake\I18n\PackageLocator
      */
     public function getPackages(): PackageLocator
     {
@@ -170,8 +153,6 @@ class TranslatorRegistry
 
     /**
      * An object of type FormatterLocator
-     *
-     * @return \Cake\I18n\FormatterLocator
      */
     public function getFormatters(): FormatterLocator
     {
@@ -183,7 +164,6 @@ class TranslatorRegistry
      * requests.
      *
      * @param \Psr\SimpleCache\CacheInterface&\Cake\Cache\CacheEngineInterface $cacher The cacher instance.
-     * @return void
      */
     public function setCacher(CacheInterface&CacheEngineInterface $cacher): void
     {
@@ -217,7 +197,6 @@ class TranslatorRegistry
      * Unrelated to the gettext message context used by {@see __x()}.
      *
      * @param \Closure|string $prefix Static prefix or a Closure returning one.
-     * @return void
      * @throws \InvalidArgumentException If a non-empty string prefix contains invalid characters.
      */
     public function setCacheKeyPrefix(Closure|string $prefix): void
@@ -235,8 +214,6 @@ class TranslatorRegistry
      * Does not touch the persistent cache or any configured prefix/cacher.
      * Intended for long-running workers that switch tenants between jobs
      * and want to bound memory growth.
-     *
-     * @return void
      */
     public function clear(): void
     {
@@ -270,7 +247,6 @@ class TranslatorRegistry
      * Validates a prefix string.
      *
      * @param string $prefix The value to check.
-     * @return void
      * @throws \InvalidArgumentException When the value does not match the allowed pattern.
      */
     protected function assertValidPrefix(string $prefix): void
@@ -380,7 +356,6 @@ class TranslatorRegistry
      *
      * @param string $name The name of the translator package to register a loader for
      * @param callable $loader A callable object that should return a Package
-     * @return void
      */
     public function registerLoader(string $name, callable $loader): void
     {
@@ -409,7 +384,6 @@ class TranslatorRegistry
      * Set if the default domain fallback is used.
      *
      * @param bool $enable flag to enable or disable fallback
-     * @return void
      */
     public function useFallback(bool $enable = true): void
     {
@@ -421,7 +395,6 @@ class TranslatorRegistry
      *
      * @param string $name The name of the package.
      * @param \Cake\I18n\Package $package Package instance
-     * @return \Cake\I18n\Package
      */
     public function setFallbackPackage(string $name, Package $package): Package
     {

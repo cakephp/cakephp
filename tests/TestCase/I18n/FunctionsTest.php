@@ -23,6 +23,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
+
 use function Cake\I18n\toDate;
 use function Cake\I18n\toDateTime;
 
@@ -40,8 +41,8 @@ class FunctionsTest extends TestCase
             return;
         }
         $result = toDateTime($rawValue, $format);
-        $this->assertNotNull($result);
-        $this->assertEquals($expected->format($format), $result->format($format));
+        $this->assertInstanceOf(DateTime::class, $result);
+        $this->assertSame($expected->format($format), $result->format($format));
     }
 
     /**
@@ -148,8 +149,8 @@ class FunctionsTest extends TestCase
             return;
         }
         $result = toDate($rawValue, $format);
-        $this->assertNotNull($result);
-        $this->assertEquals($expected->format($format), $result->format($format));
+        $this->assertInstanceOf(Date::class, $result);
+        $this->assertSame($expected->format($format), $result->format($format));
     }
 
     /**

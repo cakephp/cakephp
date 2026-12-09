@@ -23,6 +23,7 @@ use Cake\View\HtmlString;
 use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
 use Stringable;
+
 use function Cake\Core\deprecationWarning;
 use function Cake\Core\env;
 use function Cake\Core\h;
@@ -571,17 +572,13 @@ class FunctionsTest extends TestCase
     #[DataProvider('toIntProviderWithWarning')]
     public function testToIntWithWarning(mixed $rawValue, ?int $expected): void
     {
-        if (version_compare(PHP_VERSION, '8.5', '>=')) {
-            $this->expectErrorHandlerMessageMatches(
-                '/is not representable as an int, cast occurred/',
-                function () use ($expected, $rawValue): void {
-                    $this->assertSame($expected, toInt($rawValue));
-                },
-                E_WARNING,
-            );
-        } else {
-            $this->assertSame($expected, toInt($rawValue));
-        }
+        $this->expectErrorHandlerMessageMatches(
+            '/is not representable as an int, cast occurred/',
+            function () use ($expected, $rawValue): void {
+                $this->assertSame($expected, toInt($rawValue));
+            },
+            E_WARNING,
+        );
     }
 
     public static function toIntProviderWithWarning(): array

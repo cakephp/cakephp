@@ -29,23 +29,17 @@ class MoFileParser
     /**
      * Magic used for validating the format of a MO file as well as
      * detecting if the machine used to create that file was little endian.
-     *
-     * @var int
      */
     public const int MO_LITTLE_ENDIAN_MAGIC = 0x9504_12de;
 
     /**
      * Magic used for validating the format of a MO file as well as
      * detecting if the machine used to create that file was big endian.
-     *
-     * @var int
      */
     public const int MO_BIG_ENDIAN_MAGIC = 0xde12_0495;
 
     /**
      * The size of the header of a MO file in bytes.
-     *
-     * @var int
      */
     public const int MO_HEADER_SIZE = 28;
 
@@ -158,7 +152,6 @@ class MoFileParser
      *
      * @param resource $stream The File being read.
      * @param bool $isBigEndian Whether the current platform is Big Endian
-     * @return int
      */
     protected function readLong($stream, bool $isBigEndian): int
     {

@@ -164,7 +164,7 @@ class LockTest extends TestCase
 
         $result = Lock::synchronized(
             'test-resource',
-            function () {
+            function (): string {
                 return 'callback-result';
             },
             config: 'tests',
@@ -189,7 +189,7 @@ class LockTest extends TestCase
 
         $result = Lock::synchronized(
             'test-resource',
-            function () {
+            function (): string {
                 return 'should-not-execute';
             },
             timeout: 0,

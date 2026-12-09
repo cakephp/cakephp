@@ -37,6 +37,8 @@ class LoggedQueryTest extends TestCase
 
     protected function setUp(): void
     {
+        parent::setUp();
+
         $this->driver = ConnectionManager::get('test')->getDriver();
 
         if ($this->driver instanceof Sqlserver) {
@@ -403,7 +405,7 @@ class LoggedQueryTest extends TestCase
     public function testRedactorCanBeCleared(): void
     {
         LoggedQuery::setRedactor(static function (string $query, array $params): array {
-            $params = array_map(static fn() => '«REDACTED»', $params);
+            $params = array_map(static fn(): string => '«REDACTED»', $params);
 
             return [$query, $params];
         });
@@ -460,7 +462,7 @@ class LoggedQueryTest extends TestCase
         $query = new LoggedQuery();
         $query->setContext([
             'query' => 'SELECT 1',
-            'redactor' => static fn() => ['', []],
+            'redactor' => static fn(): array => ['', []],
         ]);
 
         // The static stays null (no app-set redactor).

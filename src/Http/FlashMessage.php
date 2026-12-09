@@ -18,6 +18,7 @@ namespace Cake\Http;
 
 use Cake\Core\InstanceConfigTrait;
 use Throwable;
+
 use function Cake\Core\pluginSplit;
 
 /**
@@ -72,7 +73,6 @@ class FlashMessage
      *
      * @param string $message Message to be flashed.
      * @param array<string, mixed> $options An array of options
-     * @return void
      * @see FlashMessage::$defaultConfig For default values for the options.
      */
     public function set(string $message, array $options = []): void
@@ -128,7 +128,6 @@ class FlashMessage
      *
      * @param \Throwable $exception Exception instance.
      * @param array<string, mixed> $options An array of options.
-     * @return void
      * @see FlashMessage::set() For list of valid options
      */
     public function setExceptionMessage(Throwable $exception, array $options = []): void
@@ -144,7 +143,6 @@ class FlashMessage
      * Get the messages for given key and remove from session.
      *
      * @param string $key The key for get messages for.
-     * @return array|null
      */
     public function consume(string $key): ?array
     {
@@ -158,7 +156,6 @@ class FlashMessage
      *
      * @param string $message Message to flash.
      * @param array<string, mixed> $options An array of options.
-     * @return void
      * @see FlashMessage::set() For list of valid options
      */
     public function success(string $message, array $options = []): void
@@ -174,7 +171,6 @@ class FlashMessage
      *
      * @param string $message Message to flash.
      * @param array<string, mixed> $options An array of options.
-     * @return void
      * @see FlashMessage::set() For list of valid options
      */
     public function error(string $message, array $options = []): void
@@ -190,7 +186,6 @@ class FlashMessage
      *
      * @param string $message Message to flash.
      * @param array<string, mixed> $options An array of options.
-     * @return void
      * @see FlashMessage::set() For list of valid options
      */
     public function warning(string $message, array $options = []): void
@@ -206,7 +201,6 @@ class FlashMessage
      *
      * @param string $message Message to flash.
      * @param array<string, mixed> $options An array of options.
-     * @return void
      * @see FlashMessage::set() For list of valid options
      */
     public function info(string $message, array $options = []): void

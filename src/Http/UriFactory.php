@@ -68,7 +68,6 @@ class UriFactory implements UriFactoryInterface
      * Create a Uri instance from SAPI parameters.
      *
      * @param array $server The SERVER data to use.
-     * @return \Cake\Http\Uri
      */
     protected static function createFromSapi(array $server): Uri
     {
@@ -147,7 +146,6 @@ class UriFactory implements UriFactoryInterface
      * Uses the IIS7 UrlRewrite environment, `REQUEST_URI` or `ORIG_PATH_INFO`.
      *
      * @param array $server The SERVER data to use.
-     * @return string
      */
     protected static function marshalRequestPath(array $server): string
     {
@@ -189,7 +187,6 @@ class UriFactory implements UriFactoryInterface
      *
      * @param string $base The base path to remove.
      * @param \Psr\Http\Message\UriInterface $uri The uri to update.
-     * @return \Psr\Http\Message\UriInterface
      */
     protected static function updatePath(string $base, UriInterface $uri): UriInterface
     {

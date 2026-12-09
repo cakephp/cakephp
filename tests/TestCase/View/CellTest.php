@@ -202,7 +202,7 @@ class CellTest extends TestCase
         } catch (MissingCellTemplateException $e) {
         }
 
-        $this->assertNotNull($e);
+        $this->assertInstanceOf(MissingCellTemplateException::class, $e);
         $message = $e->getMessage();
         $this->assertStringContainsString(
             str_replace('/', DS, 'Cell template file `cell/Articles/foo_bar.php` could not be found.'),

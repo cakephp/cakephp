@@ -194,8 +194,6 @@ class CommandRunner implements EventDispatcherInterface
      *
      * Calls the application's `bootstrap()` hook. After the application the
      * plugins are bootstrapped and events are registered.
-     *
-     * @return void
      */
     protected function bootstrap(): void
     {
@@ -207,8 +205,6 @@ class CommandRunner implements EventDispatcherInterface
 
     /**
      * Get the application's event manager or the global one.
-     *
-     * @return \Cake\Event\EventManagerInterface
      */
     public function getEventManager(): EventManagerInterface
     {
@@ -240,7 +236,6 @@ class CommandRunner implements EventDispatcherInterface
      * @param \Cake\Console\ConsoleIoInterface $io The IO wrapper for the created shell class.
      * @param \Cake\Console\CommandCollection $commands The command collection to find the shell in.
      * @param string $name The command name to find
-     * @return \Cake\Console\CommandInterface
      */
     protected function getCommand(ConsoleIoInterface $io, CommandCollection $commands, string $name): CommandInterface
     {
@@ -352,7 +347,6 @@ class CommandRunner implements EventDispatcherInterface
      * sibling-subcommand check as a mistyped subcommand.
      *
      * @param \Cake\Console\CommandInterface $command The resolved command instance to inspect.
-     * @return bool
      */
     protected function isArgumentlessCommand(CommandInterface $command): bool
     {
@@ -376,7 +370,6 @@ class CommandRunner implements EventDispatcherInterface
      * @param \Cake\Console\CommandCollection $commands The command collection.
      * @param string $name The matched command name (e.g. "i18n").
      * @param string $token The unknown next token (e.g. "nonsense").
-     * @return string
      */
     protected function unknownSubcommandMessage(
         CommandCollection $commands,
@@ -427,7 +420,6 @@ class CommandRunner implements EventDispatcherInterface
      * The wrapper for creating command instances.
      *
      * @param class-string<\Cake\Console\CommandInterface> $className Command class name.
-     * @return \Cake\Console\CommandInterface
      */
     protected function createCommand(string $className): CommandInterface
     {
@@ -448,8 +440,6 @@ class CommandRunner implements EventDispatcherInterface
      * Ensure that the application's routes are loaded.
      *
      * Console commands and shells often need to generate URLs.
-     *
-     * @return void
      */
     protected function loadRoutes(): void
     {
