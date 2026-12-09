@@ -30,6 +30,16 @@ use PDOException;
 class MysqlSchemaDialect extends SchemaDialect
 {
     /**
+     * @var string
+     */
+    protected const SRID_CLAUSE = ' SRID %d';
+
+    /**
+     * @var bool
+     */
+    protected const SRID_FOLLOWS_TYPE = false;
+
+    /**
      * Generate the SQL to list the tables and views.
      *
      * @param array<string, mixed> $config The connection configuration to use for
@@ -840,6 +850,14 @@ SQL;
             $out .= '(' . (int)$column['precision'] . ')';
         }
 
+        $sridSql = '';
+        if (isset($column['srid']) && in_array($column['type'], TableSchemaInterface::GEOSPATIAL_TYPES, true)) {
+            $sridSql = sprintf(static::SRID_CLAUSE, $column['srid']);
+        }
+        if (static::SRID_FOLLOWS_TYPE) {
+            $out .= $sridSql;
+        }
+
         if (
             in_array($column['type'], $hasUnsigned, true) &&
             isset($column['unsigned']) &&
@@ -881,8 +899,8 @@ SQL;
             $out .= ' NULL';
             unset($column['default']);
         }
-        if (isset($column['srid']) && in_array($column['type'], TableSchemaInterface::GEOSPATIAL_TYPES, true)) {
-            $out .= " SRID {$column['srid']}";
+        if (!static::SRID_FOLLOWS_TYPE) {
+            $out .= $sridSql;
         }
 
         $defaultExpressionTypes = array_merge(
