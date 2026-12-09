@@ -45,16 +45,6 @@ use function Cake\I18n\__d;
 class Validator implements ArrayAccess, IteratorAggregate, Countable
 {
     /**
-     * By using 'create' you can make fields required when records are first created.
-     */
-    public const string WHEN_CREATE = 'create';
-
-    /**
-     * By using 'update', you can make fields required when they are updated.
-     */
-    public const string WHEN_UPDATE = 'update';
-
-    /**
      * Used to flag nested rules created with addNested() and addNestedMany()
      */
     public const string NESTED = '_nested';
@@ -544,7 +534,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *     callable: \Closure,
      *     name?: string,
      *     message?: string,
-     *     on: \Cake\Validation\Enum\When|string|null|\Closure(array<string, mixed>): bool,
+     *     on: \Cake\Validation\Enum\When|null|\Closure(array<string, mixed>): bool,
      *     last: bool,
      *     pass: array,
      * }
@@ -604,14 +594,14 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The root field for the nested validator.
      * @param \Cake\Validation\Validator $validator The nested validator.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @return $this
      */
     public function addNested(
         string $field,
         self $validator,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         $extra = array_filter(['message' => $message, 'on' => $when]);
 
@@ -654,14 +644,14 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The root field for the nested validator.
      * @param \Cake\Validation\Validator $validator The nested validator.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @return $this
      */
     public function addNestedMany(
         string $field,
         self $validator,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         $extra = array_filter(['message' => $message, 'on' => $when]);
 
@@ -735,17 +725,17 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * The `mode` argument and per-field option are aliases for `when`. When both are given, `when` takes precedence.
      *
      * @param array<string|int, mixed>|string $field the name of the field or list of fields.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool|null $when When the field is required. Defaults to true.
-     *   Also accepts the legacy 'create' and 'update' strings or a callback that returns true when required.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool|null $when When the field is required. Defaults to true.
+     *   A callback can return true when the field is required.
      * @param string|null $message The message to show if the field presence validation fails.
-     * @param \Closure(array<string, mixed>): bool|string|bool|null $mode Alias for $when.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool|null $mode Alias for $when.
      * @return $this
      */
     public function requirePresence(
         array|string $field,
-        When|Closure|string|bool|null $when = null,
+        When|Closure|bool|null $when = null,
         ?string $message = null,
-        Closure|string|bool|null $mode = null,
+        When|Closure|bool|null $mode = null,
     ): static {
         $defaults = [
             'when' => $when ?? $mode ?? true,
@@ -798,10 +788,10 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * $validator->allowEmptyFor('email', Validator::EMPTY_STRING);
      *
      * // Email can be empty on create
-     * $validator->allowEmptyFor('email', Validator::EMPTY_STRING, Validator::WHEN_CREATE);
+     * $validator->allowEmptyFor('email', Validator::EMPTY_STRING, When::Create);
      *
      * // Email can be empty on update
-     * $validator->allowEmptyFor('email', Validator::EMPTY_STRING, Validator::WHEN_UPDATE);
+     * $validator->allowEmptyFor('email', Validator::EMPTY_STRING, When::Update);
      * ```
      *
      * It is possible to conditionally allow emptiness on a field by passing a callback
@@ -835,7 +825,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The name of the field.
      * @param int|null $flags A bitmask of EMPTY_* flags which specify what is empty.
      *   If no flags/bitmask is provided only `null` will be allowed as empty value.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool $when When the field may be empty.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when When the field may be empty.
      * @param string|null $message The message to show if the field is not
      * @since 3.7.0
      * @return $this
@@ -843,7 +833,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
     public function allowEmptyFor(
         string $field,
         ?int $flags = null,
-        When|Closure|string|bool $when = true,
+        When|Closure|bool $when = true,
         ?string $message = null,
     ): static {
         $this->field($field)->allowEmpty($when);
@@ -864,14 +854,14 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The name of the field.
      * @param string|null $message The message to show if the field is not
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool $when When the field may be empty.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when When the field may be empty.
      * @return $this
      * @see \Cake\Validation\Validator::allowEmptyFor() For detail usage
      */
     public function allowEmptyString(
         string $field,
         ?string $message = null,
-        When|Closure|string|bool $when = true,
+        When|Closure|bool $when = true,
     ): static {
         return $this->allowEmptyFor($field, self::EMPTY_STRING, $when, $message);
     }
@@ -883,7 +873,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The name of the field.
      * @param string|null $message The message to show if the field is empty.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool $when When the field must be nonempty.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when When the field must be nonempty.
      * @return $this
      * @see \Cake\Validation\Validator::allowEmptyString()
      * @since 3.8.0
@@ -891,7 +881,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
     public function notEmptyString(
         string $field,
         ?string $message = null,
-        When|Closure|string|bool $when = false,
+        When|Closure|bool $when = false,
     ): static {
         $when = $this->invertWhenClause($when);
 
@@ -906,7 +896,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The name of the field.
      * @param string|null $message The message to show if the field is not
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool $when When the field may be empty.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when When the field may be empty.
      * @return $this
      * @since 3.7.0
      * @see \Cake\Validation\Validator::allowEmptyFor() for examples.
@@ -914,7 +904,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
     public function allowEmptyArray(
         string $field,
         ?string $message = null,
-        When|Closure|string|bool $when = true,
+        When|Closure|bool $when = true,
     ): static {
         return $this->allowEmptyFor($field, self::EMPTY_STRING | self::EMPTY_ARRAY, $when, $message);
     }
@@ -926,14 +916,14 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The name of the field.
      * @param string|null $message The message to show if the field is empty.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool $when When the field must be nonempty.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when When the field must be nonempty.
      * @return $this
      * @see \Cake\Validation\Validator::allowEmptyArray()
      */
     public function notEmptyArray(
         string $field,
         ?string $message = null,
-        When|Closure|string|bool $when = false,
+        When|Closure|bool $when = false,
     ): static {
         $when = $this->invertWhenClause($when);
 
@@ -949,7 +939,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The name of the field.
      * @param string|null $message The message to show if the field is not
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool $when When the field may be empty.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when When the field may be empty.
      * @return $this
      * @since 3.7.0
      * @see \Cake\Validation\Validator::allowEmptyFor() For detail usage
@@ -957,7 +947,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
     public function allowEmptyFile(
         string $field,
         ?string $message = null,
-        When|Closure|string|bool $when = true,
+        When|Closure|bool $when = true,
     ): static {
         return $this->allowEmptyFor($field, self::EMPTY_FILE, $when, $message);
     }
@@ -969,12 +959,12 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The name of the field.
      * @param string|null $message The message to show if the field is empty.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool $when When the field must be nonempty.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when When the field must be nonempty.
      * @return $this
      * @since 3.8.0
      * @see \Cake\Validation\Validator::allowEmptyFile()
      */
-    public function notEmptyFile(string $field, ?string $message = null, When|Closure|string|bool $when = false): static
+    public function notEmptyFile(string $field, ?string $message = null, When|Closure|bool $when = false): static
     {
         $when = $this->invertWhenClause($when);
 
@@ -989,14 +979,14 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The name of the field.
      * @param string|null $message The message to show if the field is not
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool $when When the field may be empty.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when When the field may be empty.
      * @return $this
      * @see \Cake\Validation\Validator::allowEmptyFor() for examples
      */
     public function allowEmptyDate(
         string $field,
         ?string $message = null,
-        When|Closure|string|bool $when = true,
+        When|Closure|bool $when = true,
     ): static {
         return $this->allowEmptyFor($field, self::EMPTY_STRING | self::EMPTY_DATE, $when, $message);
     }
@@ -1006,11 +996,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The name of the field.
      * @param string|null $message The message to show if the field is empty.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool $when When the field must be nonempty.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when When the field must be nonempty.
      * @return $this
      * @see \Cake\Validation\Validator::allowEmptyDate() for examples
      */
-    public function notEmptyDate(string $field, ?string $message = null, When|Closure|string|bool $when = false): static
+    public function notEmptyDate(string $field, ?string $message = null, When|Closure|bool $when = false): static
     {
         $when = $this->invertWhenClause($when);
 
@@ -1028,7 +1018,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The name of the field.
      * @param string|null $message The message to show if the field is not
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool $when When the field may be empty.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when When the field may be empty.
      * @return $this
      * @since 3.7.0
      * @see \Cake\Validation\Validator::allowEmptyFor() for examples.
@@ -1036,7 +1026,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
     public function allowEmptyTime(
         string $field,
         ?string $message = null,
-        When|Closure|string|bool $when = true,
+        When|Closure|bool $when = true,
     ): static {
         return $this->allowEmptyFor($field, self::EMPTY_STRING | self::EMPTY_TIME, $when, $message);
     }
@@ -1048,12 +1038,12 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The name of the field.
      * @param string|null $message The message to show if the field is empty.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool $when When the field must be nonempty.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when When the field must be nonempty.
      * @return $this
      * @since 3.8.0
      * @see \Cake\Validation\Validator::allowEmptyTime()
      */
-    public function notEmptyTime(string $field, ?string $message = null, When|Closure|string|bool $when = false): static
+    public function notEmptyTime(string $field, ?string $message = null, When|Closure|bool $when = false): static
     {
         $when = $this->invertWhenClause($when);
 
@@ -1071,7 +1061,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The name of the field.
      * @param string|null $message The message to show if the field is not
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool $when When the field may be empty.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when When the field may be empty.
      * @return $this
      * @since 3.7.0
      * @see \Cake\Validation\Validator::allowEmptyFor() for examples.
@@ -1079,7 +1069,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
     public function allowEmptyDateTime(
         string $field,
         ?string $message = null,
-        When|Closure|string|bool $when = true,
+        When|Closure|bool $when = true,
     ): static {
         return $this->allowEmptyFor($field, self::EMPTY_STRING | self::EMPTY_DATE | self::EMPTY_TIME, $when, $message);
     }
@@ -1091,7 +1081,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The name of the field.
      * @param string|null $message The message to show if the field is empty.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool $when When the field must be nonempty.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when When the field must be nonempty.
      * @return $this
      * @since 3.8.0
      * @see \Cake\Validation\Validator::allowEmptyDateTime()
@@ -1099,7 +1089,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
     public function notEmptyDateTime(
         string $field,
         ?string $message = null,
-        When|Closure|string|bool $when = false,
+        When|Closure|bool $when = false,
     ): static {
         $when = $this->invertWhenClause($when);
 
@@ -1132,14 +1122,13 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
     /**
      * Invert a when clause for creating notEmpty rules
      *
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|bool $when Indicates when the field is not allowed
-     *   to be empty. An enum case or its backing string selects a record lifecycle.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when Indicates when the field is not allowed
+     *   to be empty. A `When` case selects the record lifecycle.
      *   A closure allows the field to be empty when it returns false.
      * @return \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool
      */
-    protected function invertWhenClause(When|Closure|string|bool $when): When|Closure|bool
+    protected function invertWhenClause(When|Closure|bool $when): When|Closure|bool
     {
-        $when = is_string($when) ? When::from($when) : $when;
         if ($when instanceof When) {
             return $when === When::Create ? When::Update : When::Create;
         }
@@ -1155,11 +1144,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::notBlank()
      * @return $this
      */
-    public function notBlank(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function notBlank(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1181,11 +1170,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::alphaNumeric()
      * @return $this
      */
-    public function alphaNumeric(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function alphaNumeric(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1207,14 +1196,14 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::notAlphaNumeric()
      * @return $this
      */
     public function notAlphaNumeric(
         string $field,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1236,14 +1225,14 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::asciiAlphaNumeric()
      * @return $this
      */
     public function asciiAlphaNumeric(
         string $field,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1265,14 +1254,14 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::notAlphaNumeric()
      * @return $this
      */
     public function notAsciiAlphaNumeric(
         string $field,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1295,7 +1284,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param array $range The inclusive minimum and maximum length you want permitted.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::alphaNumeric()
      * @return $this
      * @throws \InvalidArgumentException
@@ -1304,7 +1293,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         array $range,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if (count($range) !== 2) {
             throw new InvalidArgumentException('The $range argument requires 2 numbers');
@@ -1343,7 +1332,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param array|string $type The type of cards you want to allow. Defaults to 'all'.
      *   You can also supply an array of accepted card types. e.g `['mastercard', 'visa', 'amex']`
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::creditCard()
      * @return $this
      */
@@ -1351,7 +1340,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         array|string $type = 'all',
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if (is_array($type)) {
             $typeEnumeration = implode(', ', $type);
@@ -1396,7 +1385,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param float|int $value The value user data must be greater than.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::comparison()
      * @return $this
      */
@@ -1404,7 +1393,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         float|int $value,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1427,7 +1416,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param float|int $value The value user data must be greater than or equal to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::comparison()
      * @return $this
      */
@@ -1435,7 +1424,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         float|int $value,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1458,7 +1447,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param float|int $value The value user data must be less than.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::comparison()
      * @return $this
      */
@@ -1466,7 +1455,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         float|int $value,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1489,7 +1478,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param float|int $value The value user data must be less than or equal to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::comparison()
      * @return $this
      */
@@ -1497,7 +1486,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         float|int $value,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1520,7 +1509,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param mixed $value The value user data must be equal to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::comparison()
      * @return $this
      */
@@ -1528,7 +1517,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         mixed $value,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1551,7 +1540,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param mixed $value The value user data must be not be equal to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::comparison()
      * @return $this
      */
@@ -1559,7 +1548,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         mixed $value,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1584,7 +1573,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param string $secondField The field you want to compare against.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::compareFields()
      * @return $this
      */
@@ -1592,7 +1581,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         string $secondField,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1615,7 +1604,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param string $secondField The field you want to compare against.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::compareFields()
      * @return $this
      * @since 3.6.0
@@ -1624,7 +1613,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         string $secondField,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1647,7 +1636,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param string $secondField The field you want to compare against.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::compareFields()
      * @return $this
      * @since 3.6.0
@@ -1656,7 +1645,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         string $secondField,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1683,7 +1672,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param string $secondField The field you want to compare against.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::compareFields()
      * @return $this
      * @since 3.6.0
@@ -1692,7 +1681,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         string $secondField,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1719,7 +1708,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param string $secondField The field you want to compare against.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::compareFields()
      * @return $this
      * @since 3.6.0
@@ -1728,7 +1717,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         string $secondField,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1755,7 +1744,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param string $secondField The field you want to compare against.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::compareFields()
      * @return $this
      * @since 3.6.0
@@ -1764,7 +1753,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         string $secondField,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1794,7 +1783,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param string $secondField The field you want to compare against.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::compareFields()
      * @return $this
      * @since 3.6.0
@@ -1803,7 +1792,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         string $secondField,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1830,7 +1819,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param string $secondField The field you want to compare against.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::compareFields()
      * @return $this
      * @since 3.6.0
@@ -1839,7 +1828,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         string $secondField,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -1883,7 +1872,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param array<string> $formats A list of accepted date formats.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::date()
      * @return $this
      */
@@ -1891,7 +1880,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         array $formats = ['ymd'],
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         $formatEnumeration = implode(', ', $formats);
 
@@ -1944,7 +1933,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param array<string> $formats A list of accepted date formats.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::datetime()
      * @return $this
      */
@@ -1952,7 +1941,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         array $formats = ['ymd'],
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         $formatEnumeration = implode(', ', $formats);
 
@@ -1983,11 +1972,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::time()
      * @return $this
      */
-    public function time(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function time(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2010,7 +1999,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param string $type Parser type, one out of 'date', 'time', and 'datetime'
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::localizedTime()
      * @return $this
      */
@@ -2018,7 +2007,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         string $type = 'datetime',
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2040,11 +2029,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::boolean()
      * @return $this
      */
-    public function boolean(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function boolean(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2067,7 +2056,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param int|null $places The number of decimal places to require.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::decimal()
      * @return $this
      */
@@ -2075,7 +2064,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         ?int $places = null,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         $message ??= $this->defaultMessageForDecimal($places);
         $extra = array_filter(['on' => $when, 'message' => $message]);
@@ -2091,7 +2080,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param int|null $places The number of decimal places to require.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::localizedDecimal()
      * @return $this
      */
@@ -2099,7 +2088,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         ?int $places = null,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         $message ??= $this->defaultMessageForDecimal($places);
         $extra = array_filter(['on' => $when, 'message' => $message]);
@@ -2144,7 +2133,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param bool $checkMX Whether to check the MX records.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::email()
      * @return $this
      */
@@ -2152,7 +2141,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         bool $checkMX = false,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2175,7 +2164,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param class-string<\BackedEnum> $enumClassName The valid backed enum class name.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @return $this
      * @see \Cake\Validation\Validation::enum()
      * @since 5.0.3
@@ -2184,7 +2173,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         string $enumClassName,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if (!in_array(BackedEnum::class, (array)class_implements($enumClassName), true)) {
             throw new InvalidArgumentException(
@@ -2216,11 +2205,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::ip()
      * @return $this
      */
-    public function ip(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function ip(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2242,11 +2231,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::ip()
      * @return $this
      */
-    public function ipv4(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function ipv4(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2268,11 +2257,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::ip()
      * @return $this
      */
-    public function ipv6(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function ipv6(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2295,7 +2284,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param int $min The minimum length required.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::minLength()
      * @return $this
      */
@@ -2303,7 +2292,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         int $min,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2326,7 +2315,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param int $min The minimum length required.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::minLengthBytes()
      * @return $this
      */
@@ -2334,7 +2323,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         int $min,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2357,7 +2346,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param int $max The maximum length allowed.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::maxLength()
      * @return $this
      */
@@ -2365,7 +2354,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         int $max,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2388,7 +2377,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param int $max The maximum length allowed.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::maxLengthBytes()
      * @return $this
      */
@@ -2396,7 +2385,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         int $max,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2418,11 +2407,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::numeric()
      * @return $this
      */
-    public function numeric(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function numeric(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2444,11 +2433,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::naturalNumber()
      * @return $this
      */
-    public function naturalNumber(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function naturalNumber(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2470,14 +2459,14 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::naturalNumber()
      * @return $this
      */
     public function nonNegativeInteger(
         string $field,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2500,7 +2489,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param array $range The inclusive upper and lower bounds of the valid range.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::range()
      * @return $this
      * @throws \InvalidArgumentException
@@ -2509,7 +2498,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         array $range,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if (count($range) !== 2) {
             throw new InvalidArgumentException('The $range argument requires 2 numbers');
@@ -2548,11 +2537,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::url()
      * @return $this
      */
-    public function url(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function url(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2576,14 +2565,14 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::url()
      * @return $this
      */
     public function urlWithProtocol(
         string $field,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2606,7 +2595,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param array $list The list of valid options.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::inList()
      * @return $this
      */
@@ -2614,7 +2603,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         array $list,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         $listEnumeration = implode(', ', $list);
 
@@ -2642,11 +2631,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::uuid()
      * @return $this
      */
-    public function uuid(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function uuid(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2669,7 +2658,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param array<string, mixed> $options An array of options.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::uploadedFile() For options
      * @return $this
      */
@@ -2677,7 +2666,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         array $options,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2701,11 +2690,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::geoCoordinate()
      * @return $this
      */
-    public function latLong(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function latLong(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2727,11 +2716,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::latitude()
      * @return $this
      */
-    public function latitude(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function latitude(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2753,11 +2742,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::longitude()
      * @return $this
      */
-    public function longitude(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function longitude(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2779,11 +2768,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::ascii()
      * @return $this
      */
-    public function ascii(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function ascii(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2805,11 +2794,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::utf8()
      * @return $this
      */
-    public function utf8(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function utf8(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2833,11 +2822,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::utf8()
      * @return $this
      */
-    public function utf8Extended(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function utf8Extended(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2859,11 +2848,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::isInteger()
      * @return $this
      */
-    public function integer(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function integer(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2885,11 +2874,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::isArray()
      * @return $this
      */
-    public function array(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function array(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -2911,11 +2900,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::isScalar()
      * @return $this
      */
-    public function scalar(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function scalar(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             $message = 'The provided value must be scalar';
@@ -2936,11 +2925,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * @param string $field The field you want to apply the rule to.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::hexColor()
      * @return $this
      */
-    public function hexColor(string $field, ?string $message = null, When|Closure|string|null $when = null): static
+    public function hexColor(string $field, ?string $message = null, When|Closure|null $when = null): static
     {
         if ($message === null) {
             $message = 'The provided value must be a hex color';
@@ -2963,7 +2952,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param array<string, mixed> $options The options for the validator. Includes the options defined in
      *   \Cake\Validation\Validation::multiple() and the `caseInsensitive` parameter.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::multiple()
      * @return $this
      */
@@ -2971,7 +2960,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         array $options = [],
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             $message = 'The provided value must be a set of multiple options';
@@ -2996,7 +2985,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param int $count The number of elements the array should at least have
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::numElements()
      * @return $this
      */
@@ -3004,7 +2993,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         int $count,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -3034,7 +3023,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field The field you want to apply the rule to.
      * @param int $count The number maximum amount of elements the field should have
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @see \Cake\Validation\Validation::numElements()
      * @return $this
      */
@@ -3042,7 +3031,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         string $field,
         int $count,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
@@ -3103,14 +3092,14 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * @param string $field Field name.
      * @param string $regex Regular expression.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @return $this
      */
     public function regex(
         string $field,
         string $regex,
         ?string $message = null,
-        When|Closure|string|null $when = null,
+        When|Closure|null $when = null,
     ): static {
         if ($message === null) {
             if (!$this->useI18n) {
