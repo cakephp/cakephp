@@ -73,8 +73,13 @@ return RectorConfig::configure()
         \Rector\Php73\Rector\FuncCall\SetCookieRector::class,
         \Rector\Php73\Rector\FuncCall\StringifyStrNeedlesRector::class,
         \Rector\Php73\Rector\String_\SensitiveHereNowDocRector::class,
-        \Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector::class,
         \Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector::class,
+        \Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector::class => [
+            // applied to tests first
+            __DIR__ . '/src',
+            // asserts line numbers inside closures
+            __DIR__ . '/tests/TestCase/Database/ConnectionTest.php',
+        ],
         \Rector\Php81\Rector\Property\ReadOnlyPropertyRector::class,
         \Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector::class,
         \Rector\CodingStyle\Rector\ClassLike\NewlineBetweenClassLikeStmtsRector::class,
