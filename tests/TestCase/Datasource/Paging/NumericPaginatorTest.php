@@ -810,6 +810,21 @@ class NumericPaginatorTest extends TestCase
         $this->assertSame(['PaginatorPosts.id' => 'asc'], $result->pagingParam('completeSort'));
         $this->assertNull($result->pagingParam('sort'));
 
+        // An invalid sort key clears the order, but the tiebreaker is kept.
+        $settings = ['stableSort' => true, 'sortableFields' => ['title']];
+        $result = $this->Paginator->paginate($table, ['sort' => 'nope'], $settings);
+        $this->assertSame(['PaginatorPosts.id' => 'asc'], $result->pagingParam('completeSort'));
+        $this->assertNull($result->pagingParam('sort'));
+
+        // Works together with a multi-key sort.
+        $result = $this->Paginator->paginate($table, ['sort' => 'author_id,-title'], ['stableSort' => true]);
+        $this->assertSame([
+            'PaginatorPosts.author_id' => 'asc',
+            'PaginatorPosts.title' => 'desc',
+            'PaginatorPosts.id' => 'asc',
+        ], $result->pagingParam('completeSort'));
+        $this->assertSame(['author_id' => 'asc', 'title' => 'desc'], $result->pagingParam('sorts'));
+
         // Custom tiebreaker fields.
         $result = $this->Paginator->paginate($table, ['sort' => 'author_id'], ['stableSort' => ['title', 'id']]);
         $this->assertSame([

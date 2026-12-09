@@ -765,6 +765,11 @@ class NumericPaginator implements PaginatorInterface
     /**
      * Append a tiebreaker to the order so pages are stable when sort values repeat.
      *
+     * This runs after `validateSort()` on purpose. The tiebreaker is configuration,
+     * not user input, so it must not be validated against `sortableFields`, must not
+     * become the reported `sort` param when there is no other order, and must be
+     * kept when an invalid sort key clears the order.
+     *
      * @param \Cake\Datasource\RepositoryInterface $object Repository object.
      * @param array<string, mixed> $options The pagination options being used for this request.
      * @return array<string, mixed>
@@ -786,6 +791,7 @@ class NumericPaginator implements PaginatorInterface
         }
 
         $modelAlias = $object->getAlias();
+        $tiebreaker = [];
         foreach ($fields as $key => $value) {
             if (is_string($key)) {
                 $field = $key;
@@ -802,37 +808,13 @@ class NumericPaginator implements PaginatorInterface
             } else {
                 continue;
             }
-            $qualified = str_contains($field, '.') ? $field : $modelAlias . '.' . $field;
-            if ($this->hasOrderField($options['order'], $qualified, $modelAlias)) {
-                continue;
-            }
-            $options['order'][$qualified] = $direction;
+            $tiebreaker[str_contains($field, '.') ? $field : $modelAlias . '.' . $field] = $direction;
         }
+
+        // Fields already part of the order, prefixed or not, keep their direction.
+        $options['order'] = $this->mergeOrder($object, $options['order'], $tiebreaker);
 
         return $options;
-    }
-
-    /**
-     * Check whether an order already contains a field, accounting for prefixed
-     * and unprefixed names of the given model alias.
-     *
-     * @param array $order Order array.
-     * @param string $field Field name.
-     * @param string $modelAlias Model alias.
-     * @return bool
-     */
-    protected function hasOrderField(array $order, string $field, string $modelAlias): bool
-    {
-        if (isset($order[$field])) {
-            return true;
-        }
-        if (str_contains($field, '.')) {
-            [$alias, $fieldName] = explode('.', $field, 2);
-
-            return $alias === $modelAlias && isset($order[$fieldName]);
-        }
-
-        return isset($order[$modelAlias . '.' . $field]);
     }
 
     /**
