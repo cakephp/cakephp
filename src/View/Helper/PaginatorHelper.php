@@ -414,14 +414,9 @@ class PaginatorHelper extends Helper
                 // Handle array of SortField objects
                 if (is_array($fieldConfig) && isset($fieldConfig[0]) && $fieldConfig[0] instanceof SortField) {
                     $sortField = $fieldConfig[0];
-
-                    if (!isset($options['direction'])) {
-                        // Get the default direction (asc if not set, or the locked direction)
-                        $options['direction'] = $sortField->getDirection(SortField::ASC, false);
-                    }
-                    if (!isset($options['lock'])) {
-                        $options['lock'] = $sortField->isLocked();
-                    }
+                    // Get the default direction (asc if not set, or the locked direction)
+                    $options['direction'] ??= $sortField->getDirection(SortField::ASC, false);
+                    $options['lock'] ??= $sortField->isLocked();
                 }
             }
         }
@@ -1283,7 +1278,7 @@ class PaginatorHelper extends Helper
             $limits = array_filter($limits, function ($limit) use ($maxLimit): bool {
                 return (int)$limit <= $maxLimit;
             });
-            if (!$limits) {
+            if ($limits === []) {
                 $limits[$maxLimit] = (string)$maxLimit;
             }
         }

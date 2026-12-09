@@ -310,7 +310,7 @@ class CookieCollection implements IteratorAggregate, Countable
             $cookiePairs[] = $cookie;
         }
 
-        if (!$cookiePairs) {
+        if ($cookiePairs === []) {
             return $request;
         }
 

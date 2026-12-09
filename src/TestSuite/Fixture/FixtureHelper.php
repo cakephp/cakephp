@@ -282,7 +282,7 @@ class FixtureHelper
         $unconstrained = [];
         foreach ($fixtures as $fixture) {
             $references = $this->getForeignReferences($connection, $fixture);
-            if ($references) {
+            if ($references !== []) {
                 $constrained[$fixture->sourceName()] = ['references' => $references, 'fixture' => $fixture];
             } else {
                 $unconstrained[] = $fixture;
@@ -316,9 +316,7 @@ class FixtureHelper
 
         // Get and cache off the schema since TestFixture generates a fake schema based on $fields
         $tableName = $fixture->sourceName();
-        if (!isset($schemas[$tableName])) {
-            $schemas[$tableName] = $connection->getSchemaCollection()->describe($tableName);
-        }
+        $schemas[$tableName] ??= $connection->getSchemaCollection()->describe($tableName);
         $schema = $schemas[$tableName];
 
         $references = [];

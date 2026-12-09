@@ -365,14 +365,12 @@ class SqlserverSchemaDialect extends SchemaDialect
                 $type = TableSchema::CONSTRAINT_UNIQUE;
             }
 
-            if (!isset($indexes[$name])) {
-                $indexes[$name] = [
-                    'name' => $name,
-                    'type' => $type,
-                    'columns' => [],
-                    'length' => [],
-                ];
-            }
+            $indexes[$name] ??= [
+                'name' => $name,
+                'type' => $type,
+                'columns' => [],
+                'length' => [],
+            ];
             if ($row['is_included_column']) {
                 $indexes[$name]['include'][] = $row['column_name'];
             } else {
@@ -422,16 +420,14 @@ class SqlserverSchemaDialect extends SchemaDialect
         $statement = $this->driver->execute($sql, [$name, $schema]);
         foreach ($statement->fetchAll('assoc') as $row) {
             $name = $row['foreign_key_name'];
-            if (!isset($keys[$name])) {
-                $keys[$name] = [
-                    'name' => $name,
-                    'type' => TableSchema::CONSTRAINT_FOREIGN,
-                    'columns' => [],
-                    'references' => [$row['reference_table'], []],
-                    'update' => $this->convertOnClause($row['update_type']),
-                    'delete' => $this->convertOnClause($row['delete_type']),
-                ];
-            }
+            $keys[$name] ??= [
+                'name' => $name,
+                'type' => TableSchema::CONSTRAINT_FOREIGN,
+                'columns' => [],
+                'references' => [$row['reference_table'], []],
+                'update' => $this->convertOnClause($row['update_type']),
+                'delete' => $this->convertOnClause($row['delete_type']),
+            ];
             $keys[$name]['columns'][] = $row['column'];
             $keys[$name]['references'][1][] = $row['reference_column'];
         }

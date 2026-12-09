@@ -577,7 +577,7 @@ class BelongsToMany extends Association
         $bindingKeys = (array)$this->getBindingKey();
         $conditions = [];
 
-        if ($bindingKeys) {
+        if ($bindingKeys !== []) {
             $conditions = array_combine($foreignKeys, $entity->extract($bindingKeys));
         }
 
@@ -1389,7 +1389,7 @@ class BelongsToMany extends Association
             $result[] = $joint;
         }
 
-        if (!$missing) {
+        if ($missing === []) {
             return $result;
         }
 

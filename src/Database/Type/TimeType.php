@@ -64,9 +64,7 @@ class TimeType extends BaseType implements BatchCastingInterface
     {
         parent::__construct($name);
 
-        if ($className === null) {
-            $className = class_exists(Time::class) ? Time::class : ChronosTime::class;
-        }
+        $className ??= class_exists(Time::class) ? Time::class : ChronosTime::class;
 
         $this->className = $className;
     }

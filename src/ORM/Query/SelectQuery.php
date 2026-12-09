@@ -1401,7 +1401,7 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
         if (!$complex && $this->valueBinder !== null) {
             $order = $this->clause('order');
             assert($order === null || $order instanceof QueryExpression);
-            $complex = $order === null ? false : $order->hasNestedExpression();
+            $complex = $order?->hasNestedExpression() ?? false;
         }
 
         $count = ['count' => $query->func()->count('*')];

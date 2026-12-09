@@ -1069,7 +1069,7 @@ class View implements EventDispatcherInterface
      */
     protected function renderFile(string $templateFile, array $data = []): string
     {
-        if (!$data) {
+        if ($data === []) {
             $data = $this->viewVars;
         }
         $this->current = $templateFile;

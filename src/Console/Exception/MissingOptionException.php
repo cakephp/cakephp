@@ -58,7 +58,7 @@ class MissingOptionException extends ConsoleException
             }
         }
 
-        if ($good) {
+        if ($good !== []) {
             $out .= "\n\nOther valid choices:\n\n" . implode("\n", $good);
         }
 

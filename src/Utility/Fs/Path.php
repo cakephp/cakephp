@@ -39,9 +39,7 @@ class Path
 
         // Remove duplicate slashes
         $normalized = preg_replace('#/+#', '/', $path);
-        if ($normalized === null) {
-            $normalized = $path;
-        }
+        $normalized ??= $path;
 
         // Handle trailing slash
         if (!$trailing) {

@@ -1166,8 +1166,8 @@ trait CollectionTrait
 
         $changeIndex = $lastIndex;
 
-        while (!($changeIndex === 0 && $currentIndexes[0] === $collectionArraysCounts[0])) {
-            $currentCombination = array_map(function ($value, array $keys, $index) {
+        while ($changeIndex !== 0 || $currentIndexes[0] !== $collectionArraysCounts[0]) {
+            $currentCombination = array_map(function ($value, array $keys, int $index) {
                 return $value[$keys[$index]];
             }, $collectionArrays, $collectionArraysKeys, $currentIndexes);
 

@@ -738,9 +738,7 @@ class HtmlHelper extends Helper
         }
         $options = array_diff_key($options, ['fullBase' => null, 'pathPrefix' => null]);
 
-        if (!isset($options['alt'])) {
-            $options['alt'] = '';
-        }
+        $options['alt'] ??= '';
 
         $url = false;
         if (!empty($options['url'])) {
@@ -1077,9 +1075,7 @@ class HtmlHelper extends Helper
                         'src' => $source,
                     ];
                 }
-                if (!isset($source['type'])) {
-                    $source['type'] = MimeType::getMimeTypeForFile($source['src']);
-                }
+                $source['type'] ??= MimeType::getMimeTypeForFile($source['src']);
                 $source['src'] = $this->Url->assetUrl($source['src'], $options);
                 $sourceTags .= $this->formatTemplate('tagselfclosing', [
                     'tag' => 'source',

@@ -394,7 +394,7 @@ abstract class SchemaDialect
             $table->addConstraint($key['name'], $key);
         }
         $options = $this->describeOptions($name);
-        if ($options) {
+        if ($options !== []) {
             $table->setOptions($options);
         }
         if ($table->columns() === []) {

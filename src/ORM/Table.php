@@ -948,7 +948,7 @@ class Table implements
             $associations = $this->associations()->keys();
 
             $message = "The `{$name}` association is not defined on `{$this->getAlias()}`.";
-            if ($associations) {
+            if ($associations !== []) {
                 $message .= "\nValid associations are: " . implode(', ', $associations);
             }
             throw new InvalidArgumentException($message);
@@ -2265,7 +2265,7 @@ class Table implements
     protected function insert(EntityInterface $entity, array $data): EntityInterface|false
     {
         $primary = (array)$this->getPrimaryKey();
-        if (!$primary) {
+        if ($primary === []) {
             $msg = sprintf(
                 'Cannot insert row in `%s` table, it has no primary key.',
                 $this->getTable(),
@@ -2299,7 +2299,7 @@ class Table implements
             }
         }
 
-        if (!$data) {
+        if ($data === []) {
             return false;
         }
 
@@ -2365,7 +2365,7 @@ class Table implements
         $primaryKey = $entity->extract($primaryColumns);
 
         $data = array_diff_key($data, $primaryKey);
-        if (!$data) {
+        if ($data === []) {
             return $entity;
         }
 
@@ -2795,7 +2795,7 @@ class Table implements
         $reflected = new ReflectionFunction($callable);
         $params = $reflected->getParameters();
 
-        if ($args) {
+        if ($args !== []) {
             $unNamedArgs = [];
             $namedArgs = [];
             foreach ($args as $key => $value) {
@@ -3228,9 +3228,7 @@ class Table implements
      */
     public function validateUnique(mixed $value, array $options = [], ?array $context = null): bool
     {
-        if ($context === null) {
-            $context = $options;
-        }
+        $context ??= $options;
         $entity = new ($this->getEntityClass())(
             $context['data'],
             [

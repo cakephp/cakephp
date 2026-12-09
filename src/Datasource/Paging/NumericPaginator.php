@@ -374,7 +374,7 @@ class NumericPaginator implements PaginatorInterface
         $validSettings = array_keys($this->defaultConfig);
         $validSettings[] = 'order';
         $extraSettings = array_diff_key($defaults, array_flip($validSettings));
-        if ($extraSettings) {
+        if ($extraSettings !== []) {
             triggerWarning(
                 'Passing query options as paginator settings is no longer supported.'
                 . ' Use a custom finder through the `finder` config or pass a SelectQuery instance to paginate().'

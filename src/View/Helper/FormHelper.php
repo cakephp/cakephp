@@ -1267,9 +1267,7 @@ class FormHelper extends Helper
             case 'radio':
             case 'multicheckbox':
                 $opts = $options['options'];
-                if ($opts === null) {
-                    $opts = [];
-                }
+                $opts ??= [];
                 unset($options['options']);
 
                 return $this->{$options['type']}($fieldName, $opts, $options + ['label' => $label]);
@@ -1711,7 +1709,7 @@ class FormHelper extends Helper
      */
     public function __call(string $method, array $params): string
     {
-        if (!$params) {
+        if ($params === []) {
             throw new CakeException(sprintf('Missing field name for `FormHelper::%s`.', $method));
         }
         $options = $params[1] ?? [];
@@ -2464,9 +2462,7 @@ class FormHelper extends Helper
             $options['id'] = $this->domId($field);
         }
 
-        if (!isset($options['name'])) {
-            $options['name'] = $this->fieldName($field);
-        }
+        $options['name'] ??= $this->fieldName($field);
 
         if (isset($options['value']) && !isset($options['val'])) {
             $options['val'] = $options['value'];
@@ -2706,7 +2702,7 @@ class FormHelper extends Helper
     {
         $diff = array_diff($sources, $this->supportedValueSources);
 
-        if ($diff) {
+        if ($diff !== []) {
             array_walk($diff, fn(string &$x) => $x = "`{$x}`");
             array_walk($this->supportedValueSources, fn(string &$x) => $x = "`{$x}`");
             throw new InvalidArgumentException(sprintf(

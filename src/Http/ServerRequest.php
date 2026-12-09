@@ -477,7 +477,7 @@ class ServerRequest implements ServerRequestInterface
         if (!isset(static::$detectors[$type])) {
             throw new InvalidArgumentException(sprintf('No detector set for type `%s`.', $type));
         }
-        if ($args) {
+        if ($args !== []) {
             return $this->isType($type, $args);
         }
 

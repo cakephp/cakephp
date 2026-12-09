@@ -466,7 +466,7 @@ class SmtpTransport extends AbstractTransport
     protected function prepareFromAddress(Message $message): array
     {
         $from = $message->getReturnPath();
-        if (!$from) {
+        if ($from === []) {
             return $message->getFrom();
         }
 

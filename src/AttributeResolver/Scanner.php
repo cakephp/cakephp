@@ -190,12 +190,10 @@ class Scanner
         $collection = Plugin::getCollection();
         foreach ($collection as $plugin) {
             $pluginName = $plugin->getName();
-            if (!isset($result[$pluginName])) {
-                $result[$pluginName] = [
-                    'path' => $plugin->getPath(),
-                    'plugin' => $pluginName,
-                ];
-            }
+            $result[$pluginName] ??= [
+                'path' => $plugin->getPath(),
+                'plugin' => $pluginName,
+            ];
         }
 
         return array_values($result);

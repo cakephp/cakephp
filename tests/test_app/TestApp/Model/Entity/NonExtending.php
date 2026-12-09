@@ -23,7 +23,7 @@ class NonExtending implements EntityInterface
             'source' => null,
         ];
 
-        if ($properties) {
+        if ($properties !== []) {
             $this->patch($properties, [
                 'setter' => $options['useSetters'],
                 'guard' => $options['guard'],

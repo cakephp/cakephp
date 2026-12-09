@@ -646,7 +646,7 @@ class Client implements EventDispatcherInterface, ClientInterface
         if (static::$mockAdapter) {
             $responses = static::$mockAdapter->send($request, $options);
         }
-        if (!$responses) {
+        if ($responses === []) {
             $responses = $this->adapter->send($request, $options);
         }
         foreach ($responses as $response) {

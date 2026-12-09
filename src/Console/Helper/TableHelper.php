@@ -138,7 +138,7 @@ class TableHelper extends Helper
      */
     public function output(array $args): void
     {
-        if (!$args) {
+        if ($args === []) {
             return;
         }
 
@@ -153,7 +153,7 @@ class TableHelper extends Helper
             $this->rowSeparator($widths);
         }
 
-        if (!$args) {
+        if ($args === []) {
             return;
         }
 

@@ -287,7 +287,7 @@ class ValuesExpression implements ExpressionInterface
 
         $types = $this->requiresToExpressionCasting($types);
 
-        if (!$types) {
+        if ($types === []) {
             return;
         }
 

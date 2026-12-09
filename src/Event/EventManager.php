@@ -284,7 +284,7 @@ class EventManager implements EventManagerInterface
             static::instance()->addEventToList($event);
         }
 
-        if (!$listeners) {
+        if ($listeners === []) {
             return $event;
         }
 

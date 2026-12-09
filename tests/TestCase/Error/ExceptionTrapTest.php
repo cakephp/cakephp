@@ -40,7 +40,7 @@ class ExceptionTrapTest extends TestCase
 {
     private string $memoryLimit;
 
-    private $triggered = false;
+    private bool $triggered = false;
 
     protected function setUp(): void
     {

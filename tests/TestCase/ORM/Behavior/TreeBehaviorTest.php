@@ -1462,7 +1462,7 @@ class TreeBehaviorTest extends TestCase
 
         if (count($result) === count($expected)) {
             $subExpected = array_diff($expected, $result);
-            if ($subExpected) {
+            if ($subExpected !== []) {
                 $subResult = array_intersect_key($result, $subExpected);
                 $this->assertSame($subExpected, $subResult, 'Differences in the tree were found (lft:rght id:display-name)');
             }

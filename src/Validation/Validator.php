@@ -243,7 +243,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
             }
 
             $result = $this->processRules($name, $field, $data, $newRecord, $context);
-            if ($result) {
+            if ($result !== []) {
                 $errors[$name] = $result;
             }
         }
@@ -626,7 +626,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
                         $context['newRecord'],
                         ['parentContext' => $context, 'nestedManyIndex' => $i],
                     );
-                    if ($check) {
+                    if ($check !== []) {
                         $errors[$i] = $check;
                     }
                 }
@@ -3237,7 +3237,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         }
 
         if (is_array($data)) {
-            $allFieldsAreEmpty = array_all($data, fn($field) => !($field !== null && $field !== ''));
+            $allFieldsAreEmpty = array_all($data, fn($field) => $field === null || $field === '');
             if ($allFieldsAreEmpty) {
                 if (($flags & self::EMPTY_DATE) && isset($data['year'])) {
                     return true;

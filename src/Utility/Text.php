@@ -186,7 +186,7 @@ class Text
             $results[] = $buffer;
         }
 
-        if ($results) {
+        if ($results !== []) {
             return array_map('trim', $results);
         }
 
@@ -220,7 +220,7 @@ class Text
     public static function insert(string $str, array $data, array $options = []): string
     {
         $options += ['before' => '{', 'after' => '}', 'escape' => '\\', 'format' => null, 'clean' => false];
-        if (!$data) {
+        if ($data === []) {
             return $options['clean'] ? static::cleanInsert($str, $options) : $str;
         }
 
@@ -967,7 +967,7 @@ class Text
             if ($value < 128) {
                 $map[] = $value;
             } else {
-                if (!$values) {
+                if ($values === []) {
                     $find = $value < 224 ? 2 : 3;
                 }
                 $values[] = $value;
