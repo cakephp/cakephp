@@ -308,8 +308,6 @@ class ResultSetFactory
     }
 
     /**
-     * Clear the DTO hydrator cache.
-     *
      * Useful for testing or when classes are reloaded.
      */
     public static function clearDtoHydratorCache(): void

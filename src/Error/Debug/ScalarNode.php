@@ -49,8 +49,6 @@ class ScalarNode implements NodeInterface
     }
 
     /**
-     * Get the value
-     *
      * @return resource|string|float|int|bool|null
      */
     public function getValue(): mixed

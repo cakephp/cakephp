@@ -109,8 +109,6 @@ class TableLocator extends AbstractLocator implements LocatorInterface
     }
 
     /**
-     * Set fallback class name.
-     *
      * The class that should be used to create a table instance if a concrete
      * class for alias used in `get()` could not be found. Defaults to
      * `Cake\ORM\Table`.

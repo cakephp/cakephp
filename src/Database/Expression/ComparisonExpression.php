@@ -81,8 +81,6 @@ class ComparisonExpression implements ExpressionInterface, FieldInterface
     }
 
     /**
-     * Sets the value
-     *
      * @param mixed $value The value to compare
      */
     public function setValue(mixed $value): void

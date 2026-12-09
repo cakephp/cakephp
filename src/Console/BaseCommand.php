@@ -124,8 +124,6 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
     }
 
     /**
-     * Get the option parser.
-     *
      * You can override buildOptionParser() to define your options & arguments.
      *
      * @throws \Cake\Core\Exception\CakeException When the parser is invalid

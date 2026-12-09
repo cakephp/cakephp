@@ -40,8 +40,6 @@ trait InstanceConfigTrait
     protected bool $_configInitialized = false;
 
     /**
-     * Sets the config.
-     *
      * ### Usage
      *
      * Setting a specific value:

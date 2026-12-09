@@ -1190,8 +1190,6 @@ abstract class TestCase extends BaseTestCase
     }
 
     /**
-     * Set the app namespace
-     *
      * @param string $appNamespace The app namespace, defaults to "TestApp".
      * @return string|null The previous app namespace or null if not set.
      */

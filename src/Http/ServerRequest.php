@@ -397,8 +397,6 @@ class ServerRequest implements ServerRequestInterface
     }
 
     /**
-     * Get trusted proxies
-     *
      * @return array<string>
      */
     public function getTrustedProxies(): array
