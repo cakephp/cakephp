@@ -50,7 +50,7 @@
         "cakephp/log": "If you want to use query logging without providing a logger yourself.",
         "cakephp/utility": "If you want to use EnumLabelTrait or the UUID types."
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "extra": {
         "branch-alias": {

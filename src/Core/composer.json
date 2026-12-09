@@ -45,7 +45,7 @@
         "cakephp/console": "To use ConsoleApplicationInterface or console plugin interfaces.",
         "cakephp/http": "To use HttpApplicationInterface or HTTP plugin interfaces."
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "extra": {
         "branch-alias": {

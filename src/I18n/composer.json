@@ -46,7 +46,7 @@
         "cakephp/cache": "Require this if you want automatic caching of translators",
         "psr/http-server-middleware": "To use LocaleSelectorMiddleware"
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "extra": {
         "branch-alias": {
