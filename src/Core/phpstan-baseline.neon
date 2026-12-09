@@ -273,13 +273,13 @@ parameters:
 		-
 			message: '#^Method Cake\\Core\\EventAwareApplicationInterface\:\:events\(\) has invalid return type Cake\\Event\\EventManagerInterface\.$#'
 			identifier: class.notFound
-			count: 2
+			count: 1
 			path: EventAwareApplicationInterface.php
 
 		-
 			message: '#^Method Cake\\Core\\EventAwareApplicationInterface\:\:pluginEvents\(\) has invalid return type Cake\\Event\\EventManagerInterface\.$#'
 			identifier: class.notFound
-			count: 2
+			count: 1
 			path: EventAwareApplicationInterface.php
 
 		-
@@ -327,13 +327,13 @@ parameters:
 		-
 			message: '#^Method Cake\\Core\\PluginInterface\:\:console\(\) has invalid return type Cake\\Console\\CommandCollection\.$#'
 			identifier: class.notFound
-			count: 2
+			count: 1
 			path: PluginInterface.php
 
 		-
 			message: '#^Method Cake\\Core\\PluginInterface\:\:middleware\(\) has invalid return type Cake\\Http\\MiddlewareQueue\.$#'
 			identifier: class.notFound
-			count: 2
+			count: 1
 			path: PluginInterface.php
 
 		-

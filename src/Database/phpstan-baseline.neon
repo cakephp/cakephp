@@ -33,7 +33,7 @@ parameters:
 		-
 			message: '#^Method Cake\\Database\\Type\\DateTimeType\:\:_parseValue\(\) has invalid return type Cake\\I18n\\DateTime\.$#'
 			identifier: class.notFound
-			count: 2
+			count: 1
 			path: Type/DateTimeType.php
 
 		-
@@ -45,7 +45,7 @@ parameters:
 		-
 			message: '#^Method Cake\\Database\\Type\\DateTimeType\:\:toPHP\(\) has invalid return type Cake\\I18n\\DateTime\.$#'
 			identifier: class.notFound
-			count: 2
+			count: 1
 			path: Type/DateTimeType.php
 
 		-
@@ -75,7 +75,7 @@ parameters:
 		-
 			message: '#^Method Cake\\Database\\Type\\DateType\:\:_parseLocaleValue\(\) has invalid return type Cake\\I18n\\Date\.$#'
 			identifier: class.notFound
-			count: 2
+			count: 1
 			path: Type/DateType.php
 
 		-
