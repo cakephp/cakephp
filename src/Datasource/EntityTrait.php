@@ -19,6 +19,7 @@ namespace Cake\Datasource;
 use Cake\Collection\Collection;
 use Cake\Core\Reflection\PropertyMetadataFactory;
 use Cake\Datasource\Attribute\Guarded;
+use Cake\Datasource\Attribute\Hidden;
 use Cake\Datasource\Attribute\Patchable;
 use Cake\Datasource\Exception\MissingPropertyException;
 use Cake\Utility\Hash;
@@ -74,6 +75,11 @@ trait EntityTrait
      * @var array<string>
      */
     protected array $hidden = [];
+
+    /**
+     * Whether the instance's hidden list already represents its effective configuration.
+     */
+    protected bool $hiddenFieldsOverridden = false;
 
     /**
      * List of computed or virtual fields that **should** be included in JSON or array
@@ -144,7 +150,7 @@ trait EntityTrait
     /**
      * Field defaults derived from attributes, indexed by concrete entity class.
      *
-     * @var array<class-string, array{patchable: array<string, bool>, suppressDefaultWildcard: bool}>
+     * @var array<class-string, array{patchable: array<string, bool>, suppressDefaultWildcard: bool, hidden: list<string>}>
      */
     protected static array $entityFieldMetadata = [];
 
@@ -182,6 +188,7 @@ trait EntityTrait
         'original' => true,
         'originalFields' => true,
         'hidden' => true,
+        'hiddenFieldsOverridden' => true,
         'virtual' => true,
         'dirty' => true,
         'accessors' => true,
@@ -646,7 +653,7 @@ trait EntityTrait
     }
 
     /**
-     * Sets hidden fields.
+     * Sets hidden fields, replacing attribute defaults unless merging is requested.
      *
      * @param array<string> $fields An array of fields to hide from array exports.
      * @param bool $merge Merge the new fields with the existing. By default false.
@@ -655,13 +662,12 @@ trait EntityTrait
     public function setHidden(array $fields, bool $merge = false): static
     {
         if ($merge) {
-            $fields = array_merge($this->hidden, $fields);
-            $this->hidden = array_unique($fields);
-
-            return $this;
+            $fields = array_merge($this->resolveHiddenFields(), $fields);
+            $fields = array_unique($fields);
         }
 
         $this->hidden = $fields;
+        $this->hiddenFieldsOverridden = static::getEntityFieldMetadata()['hidden'] !== [];
 
         return $this;
     }
@@ -673,7 +679,23 @@ trait EntityTrait
      */
     public function getHidden(): array
     {
-        return $this->hidden;
+        return $this->resolveHiddenFields();
+    }
+
+    /**
+     * Combine the configured hidden fields with attribute defaults for this instance.
+     *
+     * @return array<string>
+     */
+    private function resolveHiddenFields(): array
+    {
+        if ($this->hiddenFieldsOverridden) {
+            return $this->hidden;
+        }
+
+        $fields = static::getEntityFieldMetadata()['hidden'];
+
+        return $fields === [] ? $this->hidden : array_unique(array_merge($this->hidden, $fields));
     }
 
     /**
@@ -720,7 +742,7 @@ trait EntityTrait
     {
         $fields = array_merge($this->initializedFieldNames(), $this->virtual);
 
-        return array_values(array_diff($fields, $this->hidden));
+        return array_values(array_diff($fields, $this->resolveHiddenFields()));
     }
 
     /**
@@ -1489,7 +1511,7 @@ trait EntityTrait
     /**
      * Resolve attribute defaults for the fields of the concrete entity class.
      *
-     * @return array{patchable: array<string, bool>, suppressDefaultWildcard: bool}
+     * @return array{patchable: array<string, bool>, suppressDefaultWildcard: bool, hidden: list<string>}
      */
     protected static function getEntityFieldMetadata(): array
     {
@@ -1500,6 +1522,7 @@ trait EntityTrait
 
         $allowed = [];
         $guarded = [];
+        $hidden = [];
         foreach (PropertyMetadataFactory::forClass($class) as $field => $declarations) {
             if (isset(static::$restrictedProperties[$field])) {
                 continue;
@@ -1516,6 +1539,9 @@ trait EntityTrait
                 if ($property->getAttributes(Guarded::class) !== []) {
                     $guarded[$field] = false;
                 }
+                if ($property->getAttributes(Hidden::class) !== []) {
+                    $hidden[$field] = true;
+                }
             }
         }
 
@@ -1523,6 +1549,7 @@ trait EntityTrait
             'patchable' => $guarded + $allowed,
             'suppressDefaultWildcard' => $allowed !== []
                 && new ReflectionProperty($class, 'patchable')->getDeclaringClass()->name === self::class,
+            'hidden' => array_keys($hidden),
         ];
     }
 
