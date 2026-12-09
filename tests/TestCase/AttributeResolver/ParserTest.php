@@ -25,7 +25,13 @@ use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use SplFileInfo;
 use TestApp\Attribute\Resolver\Enum\TestPriority;
+use TestApp\Attribute\Resolver\TestAttributeWithoutConstructor;
 use TestApp\Attribute\Resolver\TestClassReference;
+use TestApp\Attribute\Resolver\TestColumn;
+use TestApp\Attribute\Resolver\TestComplexArgument;
+use TestApp\Attribute\Resolver\TestExclude;
+use TestApp\Attribute\Resolver\TestInclude;
+use TestApp\Attribute\Resolver\TestInject;
 use TestApp\Attribute\Resolver\TestRoute;
 use TestApp\Attribute\Resolver\TestStatus;
 use TestApp\Attribute\Resolver\ValueObject\TestConfig;
@@ -57,7 +63,7 @@ class ParserTest extends TestCase
         $this->assertCount(1, $classAttrs);
 
         $classAttr = array_first($classAttrs);
-        $this->assertSame('TestApp\\Attribute\\Resolver\\TestRoute', $classAttr->attributeName);
+        $this->assertSame(TestRoute::class, $classAttr->attributeName);
         $this->assertSame(['path' => '/test'], $classAttr->arguments);
     }
 
@@ -83,7 +89,7 @@ class ParserTest extends TestCase
 
         foreach ($methodAttrs as $attr) {
             $this->assertSame(AttributeTargetType::METHOD, $attr->target->type);
-            $this->assertSame('TestApp\\Attribute\\Resolver\\TestRoute', $attr->attributeName);
+            $this->assertSame(TestRoute::class, $attr->attributeName);
         }
 
         $visibilityByMethod = [];
@@ -105,7 +111,7 @@ class ParserTest extends TestCase
 
         foreach ($results as $result) {
             $this->assertSame(AttributeTargetType::PROPERTY, $result->target->type);
-            $this->assertSame('TestApp\\Attribute\\Resolver\\TestColumn', $result->attributeName);
+            $this->assertSame(TestColumn::class, $result->attributeName);
         }
     }
 
@@ -118,7 +124,7 @@ class ParserTest extends TestCase
 
         foreach ($results as $result) {
             $this->assertSame(AttributeTargetType::PARAMETER, $result->target->type);
-            $this->assertSame('TestApp\\Attribute\\Resolver\\TestInject', $result->attributeName);
+            $this->assertSame(TestInject::class, $result->attributeName);
         }
     }
 
@@ -131,7 +137,7 @@ class ParserTest extends TestCase
 
         foreach ($results as $result) {
             $this->assertSame(AttributeTargetType::CONSTANT, $result->target->type);
-            $this->assertSame('TestApp\\Attribute\\Resolver\\TestStatus', $result->attributeName);
+            $this->assertSame(TestStatus::class, $result->attributeName);
         }
     }
 
@@ -139,11 +145,11 @@ class ParserTest extends TestCase
     {
         $filePath = $this->testDataPath . 'TestExcludeClass.php';
 
-        $parser = new Parser(['TestApp\\Attribute\\Resolver\\TestExclude']);
+        $parser = new Parser([TestExclude::class]);
         $results = iterator_to_array($parser->parseFile(new SplFileInfo($filePath)), false);
 
         $this->assertCount(1, $results);
-        $this->assertSame('TestApp\\Attribute\\Resolver\\TestInclude', $results[0]->attributeName);
+        $this->assertSame(TestInclude::class, $results[0]->attributeName);
     }
 
     public function testExcludeAttributesByWildcard(): void
@@ -154,7 +160,7 @@ class ParserTest extends TestCase
         $results = iterator_to_array($parser->parseFile(new SplFileInfo($filePath)), false);
 
         $this->assertCount(1, $results);
-        $this->assertSame('TestApp\\Attribute\\Resolver\\TestInclude', $results[0]->attributeName);
+        $this->assertSame(TestInclude::class, $results[0]->attributeName);
     }
 
     public function testHandleNonExistentFile(): void
@@ -211,7 +217,7 @@ class ParserTest extends TestCase
 
         foreach ($results as $result) {
             $this->assertSame(AttributeTargetType::PROPERTY, $result->target->type);
-            $this->assertSame('TestApp\\Attribute\\Resolver\\TestColumn', $result->attributeName);
+            $this->assertSame(TestColumn::class, $result->attributeName);
         }
     }
 
@@ -231,7 +237,7 @@ class ParserTest extends TestCase
         $this->assertCount(1, $methodWithObject);
 
         $attr = array_first($methodWithObject);
-        $this->assertSame('TestApp\\Attribute\\Resolver\\TestComplexArgument', $attr->attributeName);
+        $this->assertSame(TestComplexArgument::class, $attr->attributeName);
         $this->assertArrayHasKey('value', $attr->arguments);
         $this->assertArrayHasKey('object', $attr->arguments);
         $this->assertArrayHasKey('enum', $attr->arguments);
@@ -397,7 +403,7 @@ class ParserTest extends TestCase
         $this->assertCount(2, $results);
 
         foreach ($results as $result) {
-            $this->assertSame('TestApp\\Attribute\\Resolver\\TestAttributeWithoutConstructor', $result->attributeName);
+            $this->assertSame(TestAttributeWithoutConstructor::class, $result->attributeName);
             $this->assertEmpty($result->arguments);
         }
     }

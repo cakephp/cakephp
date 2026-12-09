@@ -53,6 +53,10 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use ReflectionProperty;
+use TestApp\Controller\Admin\AttributeRoutingController as AdminAttributeRoutingController;
+use TestApp\Controller\AttributeRoutingBaseController;
+use TestApp\Controller\AttributeRoutingController;
+use TestPlugin\Controller\AttributeTestController;
 
 /**
  * Tests for attribute route parsing and connection connector.
@@ -128,7 +132,7 @@ class AttributeRouteConnectorTest extends TestCase
     #[DataProvider('optionalPathProvider')]
     public function testConnectWithOmittedPath(string $attribute, string $method, string $scope): void
     {
-        $className = 'TestApp\\Controller\\AttributeRoutingController';
+        $className = AttributeRoutingController::class;
         $attributes = [
             new AttributeInfo(
                 className: $className,
@@ -336,12 +340,12 @@ class AttributeRouteConnectorTest extends TestCase
                 target: new AttributeTarget(AttributeTargetType::METHOD, 'index', 'Missing\\Controller\\GhostController'),
             ),
             new AttributeInfo(
-                className: 'Cake\\Routing\\RouteBuilder',
+                className: RouteBuilder::class,
                 attributeName: Route::class,
                 arguments: ['/builder', 'builder'],
                 filePath: __FILE__,
                 lineNumber: 2,
-                target: new AttributeTarget(AttributeTargetType::METHOD, 'path', 'Cake\\Routing\\RouteBuilder'),
+                target: new AttributeTarget(AttributeTargetType::METHOD, 'path', RouteBuilder::class),
             ),
         ];
 
@@ -360,7 +364,7 @@ class AttributeRouteConnectorTest extends TestCase
         $routes = new RouteBuilder($this->collection, '/');
         $helper = new AttributeRouteConnector($routes);
 
-        $className = 'TestApp\\Controller\\AttributeRoutingBaseController';
+        $className = AttributeRoutingBaseController::class;
         $attributes = [
             new AttributeInfo(
                 className: $className,
@@ -395,7 +399,7 @@ class AttributeRouteConnectorTest extends TestCase
         $routes = new RouteBuilder($this->collection, '/');
         $helper = new AttributeRouteConnector($routes);
 
-        $className = 'TestApp\\Controller\\AttributeRoutingController';
+        $className = AttributeRoutingController::class;
         $attributes = [
             new AttributeInfo(
                 className: $className,
@@ -479,8 +483,8 @@ class AttributeRouteConnectorTest extends TestCase
         $routes = new RouteBuilder($this->collection, '/');
         $helper = new AttributeRouteConnector($routes);
 
-        $className = 'TestApp\\Controller\\AttributeRoutingController';
-        $baseClassName = 'TestApp\\Controller\\AttributeRoutingBaseController';
+        $className = AttributeRoutingController::class;
+        $baseClassName = AttributeRoutingBaseController::class;
         $attributes = [
             new AttributeInfo(
                 className: $baseClassName,
@@ -544,8 +548,8 @@ class AttributeRouteConnectorTest extends TestCase
         $routes = new RouteBuilder($this->collection, '/');
         $helper = new AttributeRouteConnector($routes);
 
-        $className = 'TestApp\\Controller\\AttributeRoutingController';
-        $baseClassName = 'TestApp\\Controller\\AttributeRoutingBaseController';
+        $className = AttributeRoutingController::class;
+        $baseClassName = AttributeRoutingBaseController::class;
         $attributes = [
             new AttributeInfo(
                 className: $baseClassName,
@@ -598,7 +602,7 @@ class AttributeRouteConnectorTest extends TestCase
         $routes = new RouteBuilder($this->collection, '/');
         $helper = new AttributeRouteConnector($routes);
 
-        $className = 'TestApp\\Controller\\AttributeRoutingController';
+        $className = AttributeRoutingController::class;
         $attributes = [
             new AttributeInfo(
                 className: $className,
@@ -646,7 +650,7 @@ class AttributeRouteConnectorTest extends TestCase
         $routes = new RouteBuilder($this->collection, '/');
         $helper = new AttributeRouteConnector($routes);
 
-        $className = 'TestPlugin\\Controller\\AttributeTestController';
+        $className = AttributeTestController::class;
         $attributes = [
             new AttributeInfo(
                 className: $className,
@@ -681,7 +685,7 @@ class AttributeRouteConnectorTest extends TestCase
         $routes = new RouteBuilder($this->collection, '/');
         $helper = new AttributeRouteConnector($routes);
 
-        $className = 'TestApp\\Controller\\AttributeRoutingController';
+        $className = AttributeRoutingController::class;
         $attributes = [
             new AttributeInfo(
                 className: $className,
@@ -753,7 +757,7 @@ class AttributeRouteConnectorTest extends TestCase
         $this->assertNull($helper->callExtractControllerMetadata('App\\Model\\Table\\UsersTable', null));
         $this->assertNull($helper->callExtractControllerMetadata('App\\Controller\\UsersTable', null));
 
-        $metadata = $helper->callExtractControllerMetadata('TestApp\\Controller\\Admin\\AttributeRoutingController', null);
+        $metadata = $helper->callExtractControllerMetadata(AdminAttributeRoutingController::class, null);
         $this->assertSame('AttributeRouting', $metadata['controller']);
         $this->assertSame('Admin', $metadata['prefix']);
         $this->assertSame('/admin', $metadata['prefixPath']);
@@ -776,7 +780,7 @@ class AttributeRouteConnectorTest extends TestCase
             }
         };
 
-        $helper->callConnectControllerClass('TestApp\\Controller\\AttributeRoutingController', []);
+        $helper->callConnectControllerClass(AttributeRoutingController::class, []);
 
         $this->assertCount(0, $this->collection->routes());
     }
@@ -800,7 +804,7 @@ class AttributeRouteConnectorTest extends TestCase
             }
         };
 
-        $className = 'TestApp\\Controller\\AttributeRoutingController';
+        $className = AttributeRoutingController::class;
         $groups = $helper->callGetMethodAttributeGroups($className, [$className], [
             $className => [
                 new AttributeInfo(
@@ -844,7 +848,7 @@ class AttributeRouteConnectorTest extends TestCase
             }
         };
 
-        $className = 'TestApp\\Controller\\AttributeRoutingController';
+        $className = AttributeRoutingController::class;
         $groups = $helper->callGetMethodAttributeGroups($className, [$className], [
             $className => [
                 new AttributeInfo(
@@ -1011,7 +1015,7 @@ class AttributeRouteConnectorTest extends TestCase
         $routes = new RouteBuilder($this->collection, '/');
         $helper = new AttributeRouteConnector($routes);
 
-        $className = 'TestApp\\Controller\\AttributeRoutingController';
+        $className = AttributeRoutingController::class;
         $closureMiddleware = static function ($request, $handler) {
             return $handler->handle($request);
         };
@@ -1059,7 +1063,7 @@ class AttributeRouteConnectorTest extends TestCase
         $routes = new RouteBuilder($this->collection, '/');
         $helper = new AttributeRouteConnector($routes);
 
-        $className = 'TestApp\\Controller\\AttributeRoutingController';
+        $className = AttributeRoutingController::class;
         $classClosureMiddleware = static function ($request, $handler) {
             return $handler->handle($request);
         };
