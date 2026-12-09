@@ -32,7 +32,7 @@ final readonly class Extension implements ValidationAttributeInterface
      *
      * @param array<string> $extensions File extensions to allow. Defaults to
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      */
     public function __construct(
         private array $extensions = ['gif', 'jpeg', 'png', 'jpg', 'jxl', 'webp', 'avif', 'avifs'],

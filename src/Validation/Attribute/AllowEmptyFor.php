@@ -31,7 +31,7 @@ final readonly class AllowEmptyFor implements ValidationAttributeInterface
      * Set the options for this setting.
      *
      * @param int|null $flags A bitmask of EMPTY_* flags which specify what is empty.
-     * @param \Cake\Validation\Enum\When|\Closure|bool $when Indicates when the field is allowed to be empty
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when Indicates when the field is allowed to be empty
      * @param string|null $message The message to show if the field is not
      */
     public function __construct(

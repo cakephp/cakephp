@@ -33,7 +33,7 @@ final readonly class CompareFields implements ValidationAttributeInterface
      * @param string $field The other field to compare against.
      * @param string $operator Comparison operator. See Validation::comparison().
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      */
     public function __construct(
         private string $field,

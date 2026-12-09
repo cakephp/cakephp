@@ -70,9 +70,10 @@ return $validator->addFrom($this->getEntityClass(), fields: ['email']);
 ```
 
 Use the named attributes for built-in rules and `Rule` for custom rules.
-`Rule` accepts named arguments for `rule`, `on`, `message`, `provider`, `pass`,
-and `last`. Use a `When` case for a create or update condition. The `rule` and `on`
-arguments also accept static closures and first-class callables.
+`Rule` accepts named arguments for `rule`, `when`, `message`, `provider`, `pass`,
+and `last`. Use a `When` case for a create or update condition. The `rule` and `when`
+arguments also accept static closures and first-class callables. A `when` callback
+receives the validation context and returns a boolean.
 
 ```php
 #[Validate\Rule(
@@ -92,6 +93,10 @@ a configured `Validator` object. To add your own attribute, implement
 Use `When` with fluent validator methods too, for example
 `$validator->requirePresence('email', when: When::Create)`. The named argument and
 per-field option also accept `mode` as an alias for `when`.
+
+Validator methods also accept `'create'`, `'update'`, `Validator::WHEN_CREATE`,
+and `Validator::WHEN_UPDATE`. These values are converted to `When` cases when
+configuring the validator. Any other timing string throws a `ValueError`.
 
 ## Documentation
 

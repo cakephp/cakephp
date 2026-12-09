@@ -33,7 +33,7 @@ final readonly class Multiple implements ValidationAttributeInterface
      * @param array<string, mixed> $options Options for the check.
      * @param bool $caseInsensitive Set to true for case insensitive comparison.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      */
     public function __construct(
         private array $options = [],

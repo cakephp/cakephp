@@ -42,7 +42,7 @@ final readonly class Rule implements ValidationAttributeInterface
      * @param string $name The name of the rule.
      * @param \Cake\Validation\ValidationRule|callable|list<mixed>|string|null $rule The implementation of the rule.
      *   Defaults to the named provider method matching the rule name.
-     * @param \Cake\Validation\Enum\When|\Closure|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @param string|null $message The error message when the rule fails.
      * @param string $provider The name of the rule provider.
      * @param array $pass Additional arguments for the rule.

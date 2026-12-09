@@ -159,7 +159,7 @@ class ValidationAttributeTest extends TestCase
         $this->assertSame($method->name, new ReflectionFunction($rule->callable)->getName());
         $this->assertSame($arguments, $rule->pass);
         $this->assertSame('Provider error', $rule->message);
-        $this->assertSame(Validator::WHEN_UPDATE, $rule->on);
+        $this->assertSame(When::Update, $rule->on);
     }
 
     /**

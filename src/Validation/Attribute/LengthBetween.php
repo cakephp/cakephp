@@ -32,7 +32,7 @@ final readonly class LengthBetween implements ValidationAttributeInterface
      *
      * @param array $range The inclusive minimum and maximum length you want permitted.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      */
     public function __construct(
         private array $range,

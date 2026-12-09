@@ -31,7 +31,7 @@ final readonly class AllowEmptyDate implements ValidationAttributeInterface
      * Set the options for this setting.
      *
      * @param string|null $message The message to show if the field is not
-     * @param \Cake\Validation\Enum\When|\Closure|bool $when Indicates when the field is allowed to be empty
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when Indicates when the field is allowed to be empty
      */
     public function __construct(
         private ?string $message = null,

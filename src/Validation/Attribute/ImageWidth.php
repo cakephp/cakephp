@@ -33,7 +33,7 @@ final readonly class ImageWidth implements ValidationAttributeInterface
      * @param string $operator Comparison operator.
      * @param int $width Min or max width.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      */
     public function __construct(
         private string $operator,

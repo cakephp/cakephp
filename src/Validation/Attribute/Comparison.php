@@ -33,7 +33,7 @@ final readonly class Comparison implements ValidationAttributeInterface
      * @param string $operator Can be one of following operator strings:
      * @param mixed $check2 The right value to compare.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      */
     public function __construct(
         private string $operator,
