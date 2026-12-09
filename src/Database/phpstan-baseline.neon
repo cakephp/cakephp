@@ -31,6 +31,18 @@ parameters:
 			path: Type/DateTimeType.php
 
 		-
+			message: '#^Method Cake\\Database\\Type\\DateTimeType\:\:parseLocaleValue\(\) has invalid return type Cake\\I18n\\DateTime\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Type/DateTimeType.php
+
+		-
+			message: '#^Method Cake\\Database\\Type\\DateTimeType\:\:parseValue\(\) has invalid return type Cake\\I18n\\DateTime\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Type/DateTimeType.php
+
+		-
 			message: '#^Method Cake\\Database\\Type\\DateTimeType\:\:toPHP\(\) has invalid return type Cake\\I18n\\DateTime\.$#'
 			identifier: class.notFound
 			count: 1
@@ -38,6 +50,12 @@ parameters:
 
 		-
 			message: '#^PHPDoc tag @var for variable \$class contains unknown class Cake\\I18n\\DateTime\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Type/DateTimeType.php
+
+		-
+			message: '#^Property Cake\\Database\\Type\\DateTimeType\:\:\$className has unknown class Cake\\I18n\\DateTime as its type\.$#'
 			identifier: class.notFound
 			count: 1
 			path: Type/DateTimeType.php
@@ -61,8 +79,20 @@ parameters:
 			path: Type/DateType.php
 
 		-
+			message: '#^Method Cake\\Database\\Type\\DateType\:\:parseLocaleValue\(\) has invalid return type Cake\\I18n\\Date\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Type/DateType.php
+
+		-
 			message: '#^PHPDoc tag @var for variable \$class contains unknown class Cake\\I18n\\Date\.$#'
 			identifier: class.notFound
+			count: 1
+			path: Type/DateType.php
+
+		-
+			message: '#^Property Cake\\Database\\Type\\DateType\:\:\$className \(class\-string\<Cake\\Chronos\\ChronosDate\>\) does not accept string\.$#'
+			identifier: assign.propertyType
 			count: 1
 			path: Type/DateType.php
 
@@ -94,4 +124,10 @@ parameters:
 			message: '#^Class Cake\\I18n\\Time not found\.$#'
 			identifier: class.notFound
 			count: 3
+			path: Type/TimeType.php
+
+		-
+			message: '#^Property Cake\\Database\\Type\\TimeType\:\:\$className \(class\-string\<Cake\\Chronos\\ChronosTime\>\) does not accept string\.$#'
+			identifier: assign.propertyType
+			count: 1
 			path: Type/TimeType.php
