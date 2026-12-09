@@ -17,11 +17,14 @@ declare(strict_types=1);
 namespace Cake\Datasource;
 
 use Cake\Collection\Collection;
+use Cake\Datasource\Attribute\Guarded;
+use Cake\Datasource\Attribute\Patchable;
 use Cake\Datasource\Exception\MissingPropertyException;
 use Cake\Utility\Hash;
 use Cake\Utility\Inflector;
 use Error;
 use InvalidArgumentException;
+use ReflectionClass;
 use ReflectionProperty;
 
 /**
@@ -127,7 +130,7 @@ trait EntityTrait
     /**
      * Map of fields in this entity that can be safely mass assigned.
      * Each field name points to a boolean indicating its status.
-     * An empty array means no fields can be patched into the entity.
+     * An empty array leaves the patchable defaults to attribute declarations.
      *
      * The special field '\*' can also be mapped, meaning that any other field
      * not defined in the map will take its value. For example, `'*' => true`
@@ -137,6 +140,18 @@ trait EntityTrait
      * @var array<string, bool>
      */
     protected array $patchable = ['*' => true];
+
+    /**
+     * Entity attribute declarations, by concrete entity class and attribute type.
+     *
+     * @var array<class-string, array<class-string, array{class: object|null, properties: array<string, object>}>>
+     */
+    protected static array $entityAttributeCache = [];
+
+    /**
+     * Whether guarded writes use a wildcard explicitly set on this instance.
+     */
+    protected bool $patchableWildcardOverridden = false;
 
     /**
      * The alias of the repository this entity came from
@@ -174,6 +189,8 @@ trait EntityTrait
         'errors' => true,
         'invalid' => true,
         'patchable' => true,
+        'entityAttributeCache' => true,
+        'patchableWildcardOverridden' => true,
         'registryAlias' => true,
         'hasBeenVisited' => true,
         'requireFieldPresence' => true,
@@ -1384,14 +1401,19 @@ trait EntityTrait
      */
     public function setPatchable(array|string $field, bool $set): static
     {
+        $fields = (array)$field;
+        if (in_array('*', $fields, true) && $this->getEntityAttributes(Patchable::class)['properties'] !== []) {
+            $this->patchableWildcardOverridden = true;
+        }
+
         if ($field === '*') {
-            $this->patchable = array_map(fn() => $set, $this->patchable);
+            $this->patchable = array_map(fn() => $set, $this->resolvePatchableMap());
             $this->patchable['*'] = $set;
 
             return $this;
         }
 
-        foreach ((array)$field as $prop) {
+        foreach ($fields as $prop) {
             $this->patchable[$prop] = $set;
         }
 
@@ -1399,14 +1421,14 @@ trait EntityTrait
     }
 
     /**
-     * Returns the raw patchable configuration for this entity.
+     * Returns the patchable configuration for this entity.
      * The `*` wildcard refers to all fields.
      *
      * @return array<string, bool>
      */
     public function getPatchable(): array
     {
-        return $this->patchable;
+        return $this->resolvePatchableMap();
     }
 
     /**
@@ -1422,9 +1444,75 @@ trait EntityTrait
      */
     public function isPatchable(string $field): bool
     {
-        $value = $this->patchable[$field] ?? null;
+        $patchable = $this->resolvePatchableMap();
+        $value = $patchable[$field] ?? null;
 
-        return ($value === null && !empty($this->patchable['*'])) || $value;
+        return ($value === null && !empty($patchable['*'])) || $value;
+    }
+
+    /**
+     * Combine the class declarations and instance overrides for guarded writes.
+     *
+     * @return array<string, bool>
+     */
+    private function resolvePatchableMap(): array
+    {
+        $allowed = $this->getEntityAttributes(Patchable::class)['properties'];
+        $guarded = $this->getEntityAttributes(Guarded::class)['properties'];
+        if ($allowed === [] && $guarded === []) {
+            return $this->patchable;
+        }
+
+        $patchable = $this->patchable;
+        if (
+            $allowed !== [] && !$this->patchableWildcardOverridden && ($patchable['*'] ?? false)
+            && new ReflectionProperty($this, 'patchable')->getDeclaringClass()->name === self::class
+        ) {
+            unset($patchable['*']);
+        }
+
+        return $patchable + array_fill_keys(array_keys($guarded), false) + array_fill_keys(array_keys($allowed), true);
+    }
+
+    /**
+     * Load the closest declaration of an attribute for the entity class and each field.
+     *
+     * @template T of object
+     * @param class-string<T> $attributeClass The non-repeatable attribute to load.
+     * @return array{class: T|null, properties: array<string, T>}
+     */
+    protected function getEntityAttributes(string $attributeClass): array
+    {
+        $className = static::class;
+        /** @var array{class: \Cake\Datasource\T|null, properties: array<string, \Cake\Datasource\T>}|null $cached */
+        $cached = static::$entityAttributeCache[$className][$attributeClass] ?? null;
+        if ($cached !== null) {
+            return $cached;
+        }
+
+        $attributes = ['class' => null, 'properties' => []];
+        for ($class = new ReflectionClass($className); $class !== false; $class = $class->getParentClass()) {
+            $attributes['class'] ??= ($class->getAttributes($attributeClass)[0] ?? null)?->newInstance();
+
+            foreach ($class->getProperties() as $property) {
+                $name = $property->getName();
+                if (
+                    isset($attributes['properties'][$name]) || isset(static::$restrictedProperties[$name])
+                    || $property->isStatic()
+                    || $property->getDeclaringClass()->getName() !== $class->getName()
+                    || ($property->isPrivate() && $class->getName() !== $className)
+                ) {
+                    continue;
+                }
+
+                $attribute = $property->getAttributes($attributeClass)[0] ?? null;
+                if ($attribute !== null) {
+                    $attributes['properties'][$name] = $attribute->newInstance();
+                }
+            }
+        }
+
+        return static::$entityAttributeCache[$className][$attributeClass] = $attributes;
     }
 
     /**
@@ -1570,6 +1658,7 @@ trait EntityTrait
      */
     public static function clearReflectionCache(): void
     {
+        static::$entityAttributeCache = [];
         static::$reflectionCache = [];
     }
 
@@ -1593,7 +1682,7 @@ trait EntityTrait
 
         return $fields + [
             '[new]' => $this->isNew(),
-            '[patchable]' => $this->patchable,
+            '[patchable]' => $this->resolvePatchableMap(),
             '[dirty]' => $this->dirty,
             '[original]' => $this->original,
             '[originalFields]' => array_values($this->originalFields),
