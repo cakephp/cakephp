@@ -22,6 +22,7 @@ use Cake\Console\CommandCollection;
 use Cake\Core\Configure;
 use Cake\Core\Plugin;
 use Cake\TestSuite\TestCase;
+use Company\TestPluginThree\Command\CompanyCommand;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use TestApp\Command\DemoCommand;
@@ -345,7 +346,7 @@ class CommandCollectionTest extends TestCase
     {
         $this->loadPlugins(['Company/TestPluginThree']);
         $path = Plugin::classPath('Company/TestPluginThree') . 'Command' . DIRECTORY_SEPARATOR;
-        $class = 'Company\TestPluginThree\Command\CompanyCommand';
+        $class = CompanyCommand::class;
 
         $collection = new CommandCollection();
         $result = $collection->discoverDirectory($path, 'Company\TestPluginThree\Command\\', 'maint.');
@@ -366,7 +367,7 @@ class CommandCollectionTest extends TestCase
     {
         $this->loadPlugins(['Company/TestPluginThree']);
         $path = Plugin::classPath('Company/TestPluginThree') . 'Command' . DIRECTORY_SEPARATOR;
-        $class = 'Company\TestPluginThree\Command\CompanyCommand';
+        $class = CompanyCommand::class;
 
         $collection = new CommandCollection();
         $collection->add('company', DemoCommand::class);

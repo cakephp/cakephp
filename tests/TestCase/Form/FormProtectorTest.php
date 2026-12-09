@@ -906,4 +906,64 @@ class FormProtectorTest extends TestCase
 
         $this->validate($data, $errorMessage);
     }
+
+    /**
+     * Test unlockField() only removes fields whose path ends with the unlocked segments
+     */
+    public function testUnlockFieldMatchesWholeSegments(): void
+    {
+        $protector = new FormProtector();
+        $protector->addField('Article.valid');
+        $protector->addField('Article.subtitle');
+        $protector->addField('Article.id');
+        $protector->addField('Comment[Article][body]');
+        $protector->addField('Comment.body');
+        $protector->addField('Article.status', true, 'paid');
+        $protector->addField('Article.flag', true, true);
+        $protector->addField('Comment.id', true, 3);
+        $protector->addField('Tag.id', true, '7');
+
+        $protector->unlockField('id');
+        $protector->unlockField('title');
+        $protector->unlockField('Article.body');
+        $protector->unlockField('Tag.id');
+        $protector->unlockField('');
+
+        $this->assertSame(
+            [
+                0 => 'Article.valid',
+                1 => 'Article.subtitle',
+                4 => 'Comment.body',
+                'Article.status' => 'paid',
+                'Article.flag' => true,
+                'Comment.id' => 3,
+            ],
+            $protector->__debugInfo()['fields'],
+        );
+    }
+
+    /**
+     * Test that fields sharing a suffix with an unlocked field stay protected
+     */
+    public function testUnlockFieldSuffixCollisionStaysProtected(): void
+    {
+        $protector = new FormProtector();
+        $protector->addField('Article.valid');
+        $protector->addField('Article.title');
+        $protector->addField('Article.id', true, '5');
+        $protector->unlockField('id');
+
+        $data = [
+            'Article' => ['valid' => 'yes', 'title' => 'x', 'id' => '5'],
+            '_Token' => $protector->buildTokenData($this->url, $this->sessionId),
+        ];
+        $this->validate($data);
+
+        $tampered = $data;
+        $tampered['Article']['id'] = '6';
+        $this->validate($tampered, 'Tampered field `Article.id` in POST data (expected value `5` but found `6`)');
+
+        unset($data['Article']['valid']);
+        $this->validate($data, 'Missing field `Article.valid` in POST data');
+    }
 }

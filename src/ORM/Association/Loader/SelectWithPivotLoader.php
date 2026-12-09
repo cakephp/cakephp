@@ -76,8 +76,6 @@ class SelectWithPivotLoader extends SelectLoader
      */
     protected function buildQuery(array $options): SelectQuery
     {
-        $name = $this->junctionAssociationName;
-        $assoc = $this->junctionAssoc;
         $queryBuilder = false;
 
         if (!empty($options['queryBuilder'])) {
@@ -101,13 +99,13 @@ class SelectWithPivotLoader extends SelectLoader
         // and that the required keys are in the selected columns.
 
         $tempName = $this->alias . '_CJoin';
-        $schema = $assoc->getSchema();
+        $schema = $this->junctionAssoc->getSchema();
         $joinFields = [];
         $types = [];
 
         foreach ($schema->typeMap() as $f => $type) {
             $key = $tempName . '__' . $f;
-            $joinFields[$key] = "{$name}.{$f}";
+            $joinFields[$key] = "{$this->junctionAssociationName}.{$f}";
             $types[$key] = $type;
         }
 
@@ -117,10 +115,10 @@ class SelectWithPivotLoader extends SelectLoader
 
         $query
             ->getEagerLoader()
-            ->addToJoinsMap($tempName, $assoc, false, $this->junctionProperty);
+            ->addToJoinsMap($tempName, $this->junctionAssoc, false, $this->junctionProperty);
 
-        $assoc->attachTo($query, [
-            'aliasPath' => $assoc->getAlias(),
+        $this->junctionAssoc->attachTo($query, [
+            'aliasPath' => $this->junctionAssoc->getAlias(),
             'includeFields' => false,
             'propertyPath' => $this->junctionProperty,
         ]);
@@ -148,10 +146,9 @@ class SelectWithPivotLoader extends SelectLoader
     protected function linkField(array $options): array|string
     {
         $links = [];
-        $name = $this->junctionAssociationName;
 
         foreach ((array)$options['foreignKey'] as $key) {
-            $links[] = sprintf('%s.%s', $name, $key);
+            $links[] = sprintf('%s.%s', $this->junctionAssociationName, $key);
         }
 
         if (count($links) === 1) {

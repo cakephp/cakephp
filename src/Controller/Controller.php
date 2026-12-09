@@ -36,6 +36,7 @@ use Cake\Http\ServerRequest;
 use Cake\Log\LogTrait;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\Routing\Router;
+use Cake\Utility\Inflector;
 use Cake\View\View;
 use Cake\View\ViewVarsTrait;
 use Closure;
@@ -808,7 +809,7 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
         $templatePath = $this->name;
         if ($this->request->getParam('prefix')) {
             $prefixes = array_map(
-                'Cake\Utility\Inflector::camelize',
+                Inflector::class . '::camelize',
                 explode('/', $this->request->getParam('prefix')),
             );
             $templatePath = implode(DIRECTORY_SEPARATOR, $prefixes) . DIRECTORY_SEPARATOR . $templatePath;

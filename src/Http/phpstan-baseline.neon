@@ -1,0 +1,145 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \$csp of method Cake\\Http\\Middleware\\CspMiddleware\:\:__construct\(\) has invalid type ParagonIE\\CSPBuilder\\CSPBuilder\.$#'
+			identifier: class.notFound
+			count: 2
+			path: Middleware/CspMiddleware.php
+
+		-
+			message: '#^Property Cake\\Http\\Middleware\\CspMiddleware\:\:\$csp has unknown class ParagonIE\\CSPBuilder\\CSPBuilder as its type\.$#'
+			identifier: class.notFound
+			count: 2
+			path: Middleware/CspMiddleware.php
+
+		-
+			message: '#^Used function Cake\\I18n\\__d not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: Middleware/CsrfProtectionMiddleware.php
+
+		-
+			message: '#^Call to static method pool\(\) on an unknown class Cake\\Cache\\Cache\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Middleware/RateLimitMiddleware.php
+
+		-
+			message: '#^Used function Cake\\I18n\\__d not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: Middleware/SessionCsrfProtectionMiddleware.php
+
+		-
+			message: '#^Call to method delete\(\) on an unknown class Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: RateLimit/FixedWindowRateLimiter.php
+
+		-
+			message: '#^Call to method get\(\) on an unknown class Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: RateLimit/FixedWindowRateLimiter.php
+
+		-
+			message: '#^Call to method set\(\) on an unknown class Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: RateLimit/FixedWindowRateLimiter.php
+
+		-
+			message: '#^Parameter \$cache of method Cake\\Http\\RateLimit\\FixedWindowRateLimiter\:\:__construct\(\) has invalid type Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: RateLimit/FixedWindowRateLimiter.php
+
+		-
+			message: '#^Property Cake\\Http\\RateLimit\\FixedWindowRateLimiter\:\:\$cache has unknown class Psr\\SimpleCache\\CacheInterface as its type\.$#'
+			identifier: class.notFound
+			count: 2
+			path: RateLimit/FixedWindowRateLimiter.php
+
+		-
+			message: '#^Call to method delete\(\) on an unknown class Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: RateLimit/SlidingWindowRateLimiter.php
+
+		-
+			message: '#^Call to method get\(\) on an unknown class Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: RateLimit/SlidingWindowRateLimiter.php
+
+		-
+			message: '#^Call to method set\(\) on an unknown class Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: RateLimit/SlidingWindowRateLimiter.php
+
+		-
+			message: '#^Parameter \$cache of method Cake\\Http\\RateLimit\\SlidingWindowRateLimiter\:\:__construct\(\) has invalid type Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: RateLimit/SlidingWindowRateLimiter.php
+
+		-
+			message: '#^Property Cake\\Http\\RateLimit\\SlidingWindowRateLimiter\:\:\$cache has unknown class Psr\\SimpleCache\\CacheInterface as its type\.$#'
+			identifier: class.notFound
+			count: 2
+			path: RateLimit/SlidingWindowRateLimiter.php
+
+		-
+			message: '#^Call to method delete\(\) on an unknown class Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: RateLimit/TokenBucketRateLimiter.php
+
+		-
+			message: '#^Call to method get\(\) on an unknown class Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: RateLimit/TokenBucketRateLimiter.php
+
+		-
+			message: '#^Call to method set\(\) on an unknown class Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: RateLimit/TokenBucketRateLimiter.php
+
+		-
+			message: '#^Parameter \$cache of method Cake\\Http\\RateLimit\\TokenBucketRateLimiter\:\:__construct\(\) has invalid type Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: RateLimit/TokenBucketRateLimiter.php
+
+		-
+			message: '#^Property Cake\\Http\\RateLimit\\TokenBucketRateLimiter\:\:\$cache has unknown class Psr\\SimpleCache\\CacheInterface as its type\.$#'
+			identifier: class.notFound
+			count: 2
+			path: RateLimit/TokenBucketRateLimiter.php
+
+		-
+			message: '#^Used function Cake\\I18n\\__d not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: Response.php
+
+		-
+			message: '#^Call to static method delete\(\) on an unknown class Cake\\Cache\\Cache\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Session/CacheSession.php
+
+		-
+			message: '#^Call to static method read\(\) on an unknown class Cake\\Cache\\Cache\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Session/CacheSession.php
+
+		-
+			message: '#^Call to static method write\(\) on an unknown class Cake\\Cache\\Cache\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Session/CacheSession.php

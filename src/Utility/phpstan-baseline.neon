@@ -1,0 +1,19 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^PHPDoc tag @var for variable \$item contains unknown class Cake\\Datasource\\EntityInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Hash.php
+
+		-
+			message: '#^Function Cake\\I18n\\__d not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: Text.php
+
+		-
+			message: '#^Used function Cake\\I18n\\__d not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: Text.php

@@ -194,8 +194,13 @@ class FormProtector
             $this->unlockedFields[] = $name;
         }
 
+        $nameParts = explode('.', $name);
         foreach ($this->fields as $index => $field) {
-            if (str_ends_with($field, $name)) {
+            if (
+                is_int($index) &&
+                is_string($field) &&
+                array_slice(explode('.', $field), count($nameParts) * -1) === $nameParts
+            ) {
                 unset($this->fields[$index]);
             }
         }

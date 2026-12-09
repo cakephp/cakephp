@@ -1,0 +1,367 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Constant APP not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: App.php
+
+		-
+			message: '#^Constant CAKE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: App.php
+
+		-
+			message: '#^Constant CORE_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: App.php
+
+		-
+			message: '#^Call to method add\(\) on an unknown class Cake\\Container\\Container\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeContainerBridge.php
+
+		-
+			message: '#^Call to method addServiceProvider\(\) on an unknown class Cake\\Container\\Container\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeContainerBridge.php
+
+		-
+			message: '#^Call to method addShared\(\) on an unknown class Cake\\Container\\Container\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeContainerBridge.php
+
+		-
+			message: '#^Call to method delegate\(\) on an unknown class Cake\\Container\\Container\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeContainerBridge.php
+
+		-
+			message: '#^Call to method extend\(\) on an unknown class Cake\\Container\\Container\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeContainerBridge.php
+
+		-
+			message: '#^Call to method get\(\) on an unknown class Cake\\Container\\Container\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeContainerBridge.php
+
+		-
+			message: '#^Call to method getNew\(\) on an unknown class Cake\\Container\\Container\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeContainerBridge.php
+
+		-
+			message: '#^Call to method has\(\) on an unknown class Cake\\Container\\Container\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeContainerBridge.php
+
+		-
+			message: '#^Call to method inflector\(\) on an unknown class Cake\\Container\\Container\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeContainerBridge.php
+
+		-
+			message: '#^Class Cake\\Container\\ServiceProvider\\ServiceProviderInterface not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: CakeContainerBridge.php
+
+		-
+			message: '#^Parameter \$container of method Cake\\Core\\CakeContainerBridge\:\:__construct\(\) has invalid type Cake\\Container\\Container\.$#'
+			identifier: class.notFound
+			count: 2
+			path: CakeContainerBridge.php
+
+		-
+			message: '#^Property Cake\\Core\\CakeContainerBridge\:\:\$container has unknown class Cake\\Container\\Container as its type\.$#'
+			identifier: class.notFound
+			count: 2
+			path: CakeContainerBridge.php
+
+		-
+			message: '#^Call to method addArgument\(\) on an unknown class Cake\\Container\\Definition\\DefinitionInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeDefinitionBridge.php
+
+		-
+			message: '#^Call to method addArguments\(\) on an unknown class Cake\\Container\\Definition\\DefinitionInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeDefinitionBridge.php
+
+		-
+			message: '#^Call to method addMethodCall\(\) on an unknown class Cake\\Container\\Definition\\DefinitionInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeDefinitionBridge.php
+
+		-
+			message: '#^Call to method addMethodCalls\(\) on an unknown class Cake\\Container\\Definition\\DefinitionInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeDefinitionBridge.php
+
+		-
+			message: '#^Call to method addTag\(\) on an unknown class Cake\\Container\\Definition\\DefinitionInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeDefinitionBridge.php
+
+		-
+			message: '#^Call to method getAlias\(\) on an unknown class Cake\\Container\\Definition\\DefinitionInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeDefinitionBridge.php
+
+		-
+			message: '#^Call to method getConcrete\(\) on an unknown class Cake\\Container\\Definition\\DefinitionInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeDefinitionBridge.php
+
+		-
+			message: '#^Call to method getTags\(\) on an unknown class Cake\\Container\\Definition\\DefinitionInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeDefinitionBridge.php
+
+		-
+			message: '#^Call to method hasTag\(\) on an unknown class Cake\\Container\\Definition\\DefinitionInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeDefinitionBridge.php
+
+		-
+			message: '#^Call to method isShared\(\) on an unknown class Cake\\Container\\Definition\\DefinitionInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeDefinitionBridge.php
+
+		-
+			message: '#^Call to method resolve\(\) on an unknown class Cake\\Container\\Definition\\DefinitionInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeDefinitionBridge.php
+
+		-
+			message: '#^Call to method resolveNew\(\) on an unknown class Cake\\Container\\Definition\\DefinitionInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeDefinitionBridge.php
+
+		-
+			message: '#^Call to method setConcrete\(\) on an unknown class Cake\\Container\\Definition\\DefinitionInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeDefinitionBridge.php
+
+		-
+			message: '#^Call to method setShared\(\) on an unknown class Cake\\Container\\Definition\\DefinitionInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeDefinitionBridge.php
+
+		-
+			message: '#^Parameter \$definition of method Cake\\Core\\CakeDefinitionBridge\:\:__construct\(\) has invalid type Cake\\Container\\Definition\\DefinitionInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: CakeDefinitionBridge.php
+
+		-
+			message: '#^Property Cake\\Core\\CakeDefinitionBridge\:\:\$definition has unknown class Cake\\Container\\Definition\\DefinitionInterface as its type\.$#'
+			identifier: class.notFound
+			count: 2
+			path: CakeDefinitionBridge.php
+
+		-
+			message: '#^Call to method getType\(\) on an unknown class Cake\\Container\\Inflector\\InflectorInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeInflectorBridge.php
+
+		-
+			message: '#^Call to method inflect\(\) on an unknown class Cake\\Container\\Inflector\\InflectorInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeInflectorBridge.php
+
+		-
+			message: '#^Call to method invokeMethod\(\) on an unknown class Cake\\Container\\Inflector\\InflectorInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeInflectorBridge.php
+
+		-
+			message: '#^Call to method invokeMethods\(\) on an unknown class Cake\\Container\\Inflector\\InflectorInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeInflectorBridge.php
+
+		-
+			message: '#^Call to method setProperties\(\) on an unknown class Cake\\Container\\Inflector\\InflectorInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeInflectorBridge.php
+
+		-
+			message: '#^Call to method setProperty\(\) on an unknown class Cake\\Container\\Inflector\\InflectorInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: CakeInflectorBridge.php
+
+		-
+			message: '#^Parameter \$inflector of method Cake\\Core\\CakeInflectorBridge\:\:__construct\(\) has invalid type Cake\\Container\\Inflector\\InflectorInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: CakeInflectorBridge.php
+
+		-
+			message: '#^Property Cake\\Core\\CakeInflectorBridge\:\:\$inflector has unknown class Cake\\Container\\Inflector\\InflectorInterface as its type\.$#'
+			identifier: class.notFound
+			count: 2
+			path: CakeInflectorBridge.php
+
+		-
+			message: '#^Constant CONFIG not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: Configure/Engine/IniConfig.php
+
+		-
+			message: '#^Constant CONFIG not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: Configure/Engine/JsonConfig.php
+
+		-
+			message: '#^Constant CONFIG not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: Configure/Engine/PhpConfig.php
+
+		-
+			message: '#^Method Cake\\Core\\ConsoleApplicationInterface\:\:console\(\) has invalid return type Cake\\Console\\CommandCollection\.$#'
+			identifier: class.notFound
+			count: 2
+			path: ConsoleApplicationInterface.php
+
+		-
+			message: '#^Parameter \$commands of method Cake\\Core\\ConsoleApplicationInterface\:\:console\(\) has invalid type Cake\\Console\\CommandCollection\.$#'
+			identifier: class.notFound
+			count: 2
+			path: ConsoleApplicationInterface.php
+
+		-
+			message: '#^Instantiated class Cake\\Container\\Container not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: ContainerFactory.php
+
+		-
+			message: '#^Method Cake\\Core\\EventAwareApplicationInterface\:\:events\(\) has invalid return type Cake\\Event\\EventManagerInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: EventAwareApplicationInterface.php
+
+		-
+			message: '#^Method Cake\\Core\\EventAwareApplicationInterface\:\:pluginEvents\(\) has invalid return type Cake\\Event\\EventManagerInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: EventAwareApplicationInterface.php
+
+		-
+			message: '#^Parameter \$eventManager of method Cake\\Core\\EventAwareApplicationInterface\:\:events\(\) has invalid type Cake\\Event\\EventManagerInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: EventAwareApplicationInterface.php
+
+		-
+			message: '#^Parameter \$eventManager of method Cake\\Core\\EventAwareApplicationInterface\:\:pluginEvents\(\) has invalid type Cake\\Event\\EventManagerInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: EventAwareApplicationInterface.php
+
+		-
+			message: '#^Call to method getEventManager\(\) on an unknown class Cake\\Event\\EventDispatcherInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: ObjectRegistry.php
+
+		-
+			message: '#^Class Cake\\Event\\EventDispatcherInterface not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: ObjectRegistry.php
+
+		-
+			message: '#^Class Cake\\Event\\EventListenerInterface not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: ObjectRegistry.php
+
+		-
+			message: '#^Constant CONFIG not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: PluginConfig.php
+
+		-
+			message: '#^Constant ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: PluginConfig.php
+
+		-
+			message: '#^Method Cake\\Core\\PluginInterface\:\:console\(\) has invalid return type Cake\\Console\\CommandCollection\.$#'
+			identifier: class.notFound
+			count: 2
+			path: PluginInterface.php
+
+		-
+			message: '#^Method Cake\\Core\\PluginInterface\:\:middleware\(\) has invalid return type Cake\\Http\\MiddlewareQueue\.$#'
+			identifier: class.notFound
+			count: 2
+			path: PluginInterface.php
+
+		-
+			message: '#^PHPDoc tag @method for method Cake\\Core\\PluginInterface\:\:events\(\) parameter \#1 \$eventManager contains unknown class Cake\\Event\\EventManagerInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: PluginInterface.php
+
+		-
+			message: '#^PHPDoc tag @method for method Cake\\Core\\PluginInterface\:\:events\(\) return type contains unknown class Cake\\Event\\EventManagerInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: PluginInterface.php
+
+		-
+			message: '#^Parameter \$commands of method Cake\\Core\\PluginInterface\:\:console\(\) has invalid type Cake\\Console\\CommandCollection\.$#'
+			identifier: class.notFound
+			count: 2
+			path: PluginInterface.php
+
+		-
+			message: '#^Parameter \$middlewareQueue of method Cake\\Core\\PluginInterface\:\:middleware\(\) has invalid type Cake\\Http\\MiddlewareQueue\.$#'
+			identifier: class.notFound
+			count: 2
+			path: PluginInterface.php
+
+		-
+			message: '#^Parameter \$routes of method Cake\\Core\\PluginInterface\:\:routes\(\) has invalid type Cake\\Routing\\RouteBuilder\.$#'
+			identifier: class.notFound
+			count: 2
+			path: PluginInterface.php

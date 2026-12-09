@@ -323,12 +323,16 @@ class Route
 
             return;
         }
-        $route = $this->template;
         $names = [];
         $routeParams = [];
         $parsed = preg_quote($this->template, '#');
 
-        preg_match_all(static::PLACEHOLDER_REGEX, $route, $namedElements, PREG_OFFSET_CAPTURE | PREG_SET_ORDER);
+        preg_match_all(
+            static::PLACEHOLDER_REGEX,
+            $this->template,
+            $namedElements,
+            PREG_OFFSET_CAPTURE | PREG_SET_ORDER,
+        );
 
         foreach ($namedElements as $matchArray) {
             // Placeholder name, e.g. "foo"
@@ -353,11 +357,11 @@ class Route
             }
             $names[] = $name;
         }
-        if (preg_match('#\/\*\*$#', $route)) {
+        if (preg_match('#\/\*\*$#', $this->template)) {
             $parsed = (string)preg_replace('#/\\\\\*\\\\\*$#', '(?:/(?P<_trailing_>.*))?', $parsed);
             $this->greedy = true;
         }
-        if (preg_match('#\/\*$#', $route)) {
+        if (preg_match('#\/\*$#', $this->template)) {
             $parsed = (string)preg_replace('#/\\\\\*$#', '(?:/(?P<_args_>.*))?', $parsed);
             $this->greedy = true;
         }

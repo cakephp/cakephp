@@ -410,7 +410,6 @@ class SelectLoader
     protected function linkField(array $options): array|string
     {
         $links = [];
-        $name = $this->alias;
 
         if ($options['foreignKey'] === false && $this->associationType === Association::ONE_TO_MANY) {
             $msg = 'Cannot have foreignKey = false for hasMany associations. ' .
@@ -423,7 +422,7 @@ class SelectLoader
             $this->bindingKey;
 
         foreach ((array)$keys as $key) {
-            $links[] = sprintf('%s.%s', $name, $key);
+            $links[] = sprintf('%s.%s', $this->alias, $key);
         }
 
         if (count($links) === 1) {

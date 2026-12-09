@@ -20,6 +20,7 @@ use Cake\Cache\Engine\NullEngine;
 use Cake\Core\App;
 use Cake\Database\Connection;
 use Cake\Database\Driver;
+use Cake\Database\Driver\Sqlite;
 use Cake\Database\Driver\Sqlserver;
 use Cake\Database\Exception\MissingConnectionException;
 use Cake\Database\Exception\MissingDriverException;
@@ -1267,7 +1268,7 @@ class ConnectionTest extends TestCase
         $this->skipIf(!extension_loaded('pdo_sqlite'), 'Skipping as SQLite extension is missing');
 
         $config = [
-            'driver' => 'Cake\Database\Driver\Sqlite',
+            'driver' => Sqlite::class,
             'database' => ':memory:',
             'username' => 'default-user',
             'password' => 'default-pass',
