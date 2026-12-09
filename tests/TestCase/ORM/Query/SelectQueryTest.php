@@ -2744,7 +2744,7 @@ class SelectQueryTest extends TestCase
 
         // The author entity should be loaded
         $this->assertNotNull($result->author);
-        $this->assertInstanceOf('Cake\ORM\Entity', $result->author);
+        $this->assertInstanceOf(Entity::class, $result->author);
 
         // The primary key should have been automatically added even though we didn't select it
         $this->assertTrue($result->author->has('id'));

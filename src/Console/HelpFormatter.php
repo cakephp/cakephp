@@ -179,24 +179,23 @@ class HelpFormatter
      */
     public function xml(bool $string = true): SimpleXMLElement|string
     {
-        $parser = $this->_parser;
         $xml = new SimpleXMLElement('<shell></shell>');
-        $xml->addChild('command', $parser->getCommand());
-        $xml->addChild('description', $parser->getDescription());
+        $xml->addChild('command', $this->_parser->getCommand());
+        $xml->addChild('description', $this->_parser->getDescription());
 
         $options = $xml->addChild('options');
         if ($options !== null) {
-            foreach ($parser->options() as $option) {
+            foreach ($this->_parser->options() as $option) {
                 $option->xml($options);
             }
         }
         $arguments = $xml->addChild('arguments');
         if ($arguments !== null) {
-            foreach ($parser->arguments() as $argument) {
+            foreach ($this->_parser->arguments() as $argument) {
                 $argument->xml($arguments);
             }
         }
-        $xml->addChild('epilog', $parser->getEpilog());
+        $xml->addChild('epilog', $this->_parser->getEpilog());
 
         return $string ? (string)$xml->asXML() : $xml;
     }

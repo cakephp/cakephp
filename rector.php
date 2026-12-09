@@ -93,7 +93,20 @@ return RectorConfig::configure()
         // Manual - only appliable for part of the code
         \Rector\CodeQuality\Rector\Equal\UseIdenticalOverEqualWithSameTypeRector::class,
         \Rector\DeadCode\Rector\Expression\RemoveDeadStmtRector::class,
-        \Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class,
+        \Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class => [
+            // class_alias() names, read as strings by contrib/validate-deprecation-aliases.php
+            __DIR__ . '/src/Console/Helper/BannerHelper.php',
+            __DIR__ . '/src/Console/Helper/ProgressHelper.php',
+            __DIR__ . '/src/Console/Helper/TableHelper.php',
+            __DIR__ . '/src/Console/Helper/TreeHelper.php',
+            __DIR__ . '/src/Controller/ControllerFactory.php',
+            __DIR__ . '/src/I18n/Date.php',
+            __DIR__ . '/src/I18n/DateTime.php',
+            __DIR__ . '/src/ORM/Query.php',
+            // tests of class names and callables given as strings
+            __DIR__ . '/tests/TestCase/Container/Definition/DefinitionAggregateTest.php',
+            __DIR__ . '/tests/TestCase/Database/Query/SelectQueryTest.php',
+        ],
         \Rector\Php73\Rector\FuncCall\ArrayKeyFirstLastRector::class,
         \Rector\Php80\Rector\FuncCall\ClassOnObjectRector::class,
 

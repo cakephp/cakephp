@@ -1579,7 +1579,7 @@ class ValidatorTest extends TestCase
         $expected = [
             'newRecord' => true,
             'providers' => [
-                'default' => 'Cake\Validation\Validation',
+                'default' => Validation::class,
             ],
             'data' => [
                 'email' => '!',
@@ -1631,7 +1631,7 @@ class ValidatorTest extends TestCase
         $expected = [
             'newRecord' => true,
             'providers' => [
-                'default' => 'Cake\Validation\Validation',
+                'default' => Validation::class,
             ],
             'data' => [
                 'email' => '!',

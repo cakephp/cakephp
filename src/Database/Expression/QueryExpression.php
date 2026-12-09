@@ -690,7 +690,6 @@ class QueryExpression implements ExpressionInterface, Countable
         if ($len === 0) {
             return '';
         }
-        $conjunction = $this->_conjunction;
         $template = $len === 1 ? '%s' : '(%s)';
         $parts = [];
         foreach ($this->_conditions as $part) {
@@ -704,7 +703,7 @@ class QueryExpression implements ExpressionInterface, Countable
             }
         }
 
-        return sprintf($template, implode(" {$conjunction} ", $parts));
+        return sprintf($template, implode(" {$this->_conjunction} ", $parts));
     }
 
     /**
