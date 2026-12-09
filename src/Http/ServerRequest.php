@@ -380,12 +380,13 @@ class ServerRequest implements ServerRequestInterface
             $n = count($addresses);
             if (count($this->trustedProxies) > 0) {
                 // Skip trusted proxies and use the right-most IP that isn't
-                // from a trusted proxy.
-                $untrusted = array_diff($addresses, $this->trustedProxies);
-
-                return $untrusted[count($untrusted) - 1];
-            }
-            if ($n > 0) {
+                // from a trusted proxy. If the list is empty, forwarded-for is
+                // likely invalid.
+                $untrusted = array_values(array_diff($addresses, $this->trustedProxies));
+                if (count($untrusted)) {
+                    return $untrusted[count($untrusted) - 1];
+                }
+            } elseif ($n > 0) {
                 return $addresses[$n - 1];
             }
         }
