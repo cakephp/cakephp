@@ -30,7 +30,7 @@ final readonly class RequirePresence implements ValidationAttributeInterface
     /**
      * Set the options for this setting.
      *
-     * @param \Cake\Validation\Enum\When|\Closure|bool $when When the field is required.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when When the field is required.
      * @param string|null $message The message to show if the field presence validation fails.
      */
     public function __construct(

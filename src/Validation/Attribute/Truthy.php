@@ -32,7 +32,7 @@ final readonly class Truthy implements ValidationAttributeInterface
      *
      * @param array<string|int|bool> $truthyValues List of valid truthy values, defaults to `[true, 1, '1']`.
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      */
     public function __construct(
         private array $truthyValues = [true, 1, '1'],

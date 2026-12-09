@@ -26,11 +26,13 @@ use Cake\Validation\Validator;
 use Closure;
 use InvalidArgumentException;
 use Locale;
+use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
 use TestApp\Model\Enum\ArticleStatus;
 use TestApp\Model\Enum\NonBacked;
 use TestApp\Model\Enum\Priority;
 use Traversable;
+use ValueError;
 
 /**
  * Tests Validator class
@@ -188,7 +190,7 @@ class ValidatorTest extends TestCase
         $this->assertCount(1, $validator->field('user'));
 
         $rule = $validator->field('user')->rule(Validator::NESTED);
-        $this->assertSame('create', $rule->on);
+        $this->assertSame(When::Create, $rule->on);
 
         $errors = $validator->validate(['user' => 'string']);
         $this->assertArrayHasKey('user', $errors);
@@ -245,7 +247,7 @@ class ValidatorTest extends TestCase
         $this->assertCount(1, $validator->field('comments'));
 
         $rule = $validator->field('comments')->rule(Validator::NESTED);
-        $this->assertSame('create', $rule->on);
+        $this->assertSame(When::Create, $rule->on);
 
         $errors = $validator->validate(['comments' => 'string']);
         $this->assertArrayHasKey('comments', $errors);
@@ -323,10 +325,10 @@ class ValidatorTest extends TestCase
         $this->assertFalse($validator->field('title')->isPresenceRequired());
 
         $validator->requirePresence('title', 'create');
-        $this->assertSame('create', $validator->field('title')->isPresenceRequired());
+        $this->assertSame(When::Create, $validator->field('title')->isPresenceRequired());
 
         $validator->requirePresence('title', when: When::Update);
-        $this->assertSame('update', $validator->field('title')->isPresenceRequired());
+        $this->assertSame(When::Update, $validator->field('title')->isPresenceRequired());
     }
 
     /**
@@ -349,7 +351,7 @@ class ValidatorTest extends TestCase
             'subject',
         ], true);
         $this->assertFalse($validator->field('title')->isPresenceRequired());
-        $this->assertSame('update', $validator->field('content')->isPresenceRequired());
+        $this->assertSame(When::Update, $validator->field('content')->isPresenceRequired());
         $this->assertTrue($validator->field('subject')->isPresenceRequired());
     }
 
@@ -378,7 +380,7 @@ class ValidatorTest extends TestCase
     {
         $validator = new Validator();
         $validator->requirePresence('title', mode: Validator::WHEN_UPDATE);
-        $this->assertSame(Validator::WHEN_UPDATE, $validator->field('title')->isPresenceRequired());
+        $this->assertSame(When::Update, $validator->field('title')->isPresenceRequired());
 
         $validator->requirePresence('title', when: true, mode: false);
         $this->assertTrue($validator->field('title')->isPresenceRequired());
@@ -394,7 +396,7 @@ class ValidatorTest extends TestCase
         $this->assertFalse($validator->field('title')->isPresenceRequired());
 
         $validator->requirePresence(['title' => ['mode' => false, 'when' => Validator::WHEN_CREATE]]);
-        $this->assertSame(Validator::WHEN_CREATE, $validator->field('title')->isPresenceRequired());
+        $this->assertSame(When::Create, $validator->field('title')->isPresenceRequired());
     }
 
     /**
@@ -422,6 +424,34 @@ class ValidatorTest extends TestCase
             'email' => ['email' => 'Enter a valid email address'],
             'categories' => ['_empty' => 'Enter a category'],
         ], $validator->validate($data, false));
+    }
+
+    /**
+     * Timing entry points reject unknown strings during configuration.
+     *
+     * @param \Closure(\Cake\Validation\Validator): \Cake\Validation\Validator $configure
+     */
+    #[DataProvider('invalidWhenConfigurations')]
+    public function testRejectsInvalidWhen(Closure $configure): void
+    {
+        $this->expectException(ValueError::class);
+
+        $configure(new Validator());
+    }
+
+    /**
+     * Configurations that use an unsupported timing string.
+     *
+     * @return array<string, array{\Closure(\Cake\Validation\Validator): \Cake\Validation\Validator}>
+     */
+    public static function invalidWhenConfigurations(): array
+    {
+        return [
+            'rule' => [static fn(Validator $validator): Validator => $validator->notBlank('title', when: 'typo')],
+            'presence' => [static fn(Validator $validator): Validator => $validator->requirePresence('title', when: 'typo')],
+            'allow empty' => [static fn(Validator $validator): Validator => $validator->allowEmptyString('title', when: 'typo')],
+            'not empty' => [static fn(Validator $validator): Validator => $validator->notEmptyString('title', when: 'typo')],
+        ];
     }
 
     /**
@@ -699,10 +729,10 @@ class ValidatorTest extends TestCase
         $this->assertTrue($validator->field('title')->isEmptyAllowed());
 
         $validator->allowEmptyString('title', null, 'create');
-        $this->assertSame('create', $validator->field('title')->isEmptyAllowed());
+        $this->assertSame(When::Create, $validator->field('title')->isEmptyAllowed());
 
         $validator->allowEmptyString('title', null, 'update');
-        $this->assertSame('update', $validator->field('title')->isEmptyAllowed());
+        $this->assertSame(When::Update, $validator->field('title')->isEmptyAllowed());
     }
 
     /**
@@ -3087,7 +3117,7 @@ class ValidatorTest extends TestCase
 
         $rule = $validator->field('username')->rule($method);
         $this->assertSame('the message', $rule->message, 'Error messages are not the same');
-        $this->assertSame('create', $rule->on, 'On clause is wrong');
+        $this->assertSame(When::Create, $rule->on, 'On clause is wrong');
     }
 
     /**

@@ -31,7 +31,7 @@ final readonly class NotEmptyFile implements ValidationAttributeInterface
      * Set the options for this setting.
      *
      * @param string|null $message The message to show if the field is empty.
-     * @param \Cake\Validation\Enum\When|\Closure|bool $when Indicates when the field is not allowed
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when Indicates when the field is not allowed
      */
     public function __construct(
         private ?string $message = null,

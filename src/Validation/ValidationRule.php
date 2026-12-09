@@ -32,13 +32,16 @@ class ValidationRule
 {
     /**
      * The condition determining when the rule applies.
+     *
+     * @var \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null
      */
-    public readonly Closure|string|null $on;
+    public readonly When|Closure|null $on;
 
     /**
      * Configure the rule and the condition under which it runs.
      *
-     * @param \Cake\Validation\Enum\When|\Closure|string|null $on When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|string|null $on When the rule applies.
+     * @throws \ValueError If the timing string is not 'create' or 'update'.
      */
     public function __construct(
         public readonly Closure $callable,
@@ -48,7 +51,7 @@ class ValidationRule
         public readonly bool $last = false,
         public readonly array $pass = [],
     ) {
-        $this->on = $on instanceof When ? $on->value : $on;
+        $this->on = is_string($on) ? When::from($on) : $on;
     }
 
     /**
@@ -109,11 +112,8 @@ class ValidationRule
      */
     protected function skip(array $context): bool
     {
-        if (is_string($this->on)) {
-            $newRecord = $context['newRecord'];
-
-            return ($this->on === Validator::WHEN_CREATE && !$newRecord)
-                || ($this->on === Validator::WHEN_UPDATE && $newRecord);
+        if ($this->on instanceof When) {
+            return !$this->on->matches($context['newRecord']);
         }
 
         if ($this->on !== null) {

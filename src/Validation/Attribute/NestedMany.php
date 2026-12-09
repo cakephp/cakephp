@@ -33,7 +33,7 @@ final readonly class NestedMany implements ValidationAttributeInterface
      *
      * @param \Cake\Validation\Validator|class-string $source The class with attributes or a configured validator.
      * @param string|null $message An additional error message when nested validation fails.
-     * @param \Cake\Validation\Enum\When|\Closure|null $when When nested validation applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When nested validation applies.
      */
     public function __construct(
         private string|Validator $source,

@@ -17,17 +17,28 @@ declare(strict_types=1);
 namespace Cake\Validation\Enum;
 
 /**
- * Selects the record lifecycle in which a validation attribute applies.
+ * Selects the record lifecycle in which a validation condition applies.
  */
 enum When: string
 {
     /**
-     * Apply the attribute when validating a new record.
+     * Apply the condition when validating a new record.
      */
     case Create = 'create';
 
     /**
-     * Apply the attribute when validating an existing record.
+     * Apply the condition when validating an existing record.
      */
     case Update = 'update';
+
+    /**
+     * Check whether this condition applies to a new or existing record.
+     */
+    public function matches(bool $newRecord): bool
+    {
+        return match ($this) {
+            self::Create => $newRecord,
+            self::Update => !$newRecord,
+        };
+    }
 }

@@ -32,7 +32,7 @@ final readonly class IpOrRange implements ValidationAttributeInterface
      *
      * @param 'ipv4'|'ipv6'|'both' $type The IP Protocol version to validate against
      * @param string|null $message The error message when the rule fails.
-     * @param \Cake\Validation\Enum\When|\Closure|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      */
     public function __construct(
         private string $type = 'both',
