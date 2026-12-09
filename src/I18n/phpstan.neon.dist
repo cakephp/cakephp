@@ -3,7 +3,7 @@ includes:
 
 parameters:
 	level: 8
-	phpVersion: 80200
+	phpVersion: 80500
 	treatPhpDocTypesAsCertain: false
 	paths:
 		- ./
