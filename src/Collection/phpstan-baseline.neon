@@ -129,7 +129,7 @@ parameters:
 		-
 			message: '#^Interface Iterator specifies template type TValue of interface Traversable as mixed but it''s already specified as string\.$#'
 			identifier: generics.interfaceConflict
-			count: 2
+			count: 1
 			path: Iterator/TreePrinter.php
 
 		-
