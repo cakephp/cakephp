@@ -111,4 +111,12 @@ class CacheSessionTest extends TestCase
         $this->storage->updateTimestamp('abc123', 'some data');
         $this->assertEquals('some data', $this->storage->read('abc123'));
     }
+
+    public function testValidateId(): void
+    {
+        $this->assertFalse($this->storage->validateId('not-defined'));
+
+        $this->storage->write('is-defined', 'stuff');
+        $this->assertTrue($this->storage->validateId('is-defined'));
+    }
 }
