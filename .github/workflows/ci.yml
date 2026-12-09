@@ -249,7 +249,7 @@ jobs:
           php-version: '8.5'
           extensions: mbstring, intl, pcntl
           coverage: none
-          tools: phive, cs2pr
+          tools: phive
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -272,10 +272,6 @@ jobs:
         env:
           GITHUB_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: 'phive install --trust-gpg-keys "$PHIVE_KEYS"'
-
-      # - name: Run mago formatter
-      #   if: always()
-      #   run: vendor/bin/mago format --dry-run && vendor/bin/mago format --check
 
       - name: Run mago linter
         if: always()
@@ -304,17 +300,9 @@ jobs:
         if: always()
         run: tools/psalm --output-format=github
 
-      - name: Setup phpcs cache
+      - name: Run mago format
         if: always()
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/phpcs.cache
-          key: ${{ runner.os }}-phpcs-${{ hashFiles('phpcs.xml', 'composer.lock') }}
-          restore-keys: ${{ runner.os }}-phpcs-
-
-      - name: Run phpcs
-        if: always()
-        run: vendor/bin/phpcs --parallel=8 --cache=${{ runner.temp }}/phpcs.cache --report=checkstyle | cs2pr
+        run: vendor/bin/mago format --dry-run
 
       - name: Run phpstan for tests
         if: env.PHPSTAN_TESTS

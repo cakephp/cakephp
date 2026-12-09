@@ -21,6 +21,7 @@ use Cake\Core\Exception\CakeException;
  */
 class RolledbackTransactionException extends CakeException
 {
-    protected string $messageTemplate = 'The afterSave event in `%s` is aborting the transaction'
-        . ' before the save process is done.';
+    protected string $messageTemplate =
+        'The afterSave event in `%s` is aborting the transaction'
+            . ' before the save process is done.';
 }

@@ -170,6 +170,7 @@ class RedisLockEngine extends LockEngine
             }
 
             return false;
+
             // @codeCoverageIgnoreEnd
         }
 
@@ -210,6 +211,7 @@ class RedisLockEngine extends LockEngine
             }
 
             return false;
+
             // @codeCoverageIgnoreEnd
         }
 

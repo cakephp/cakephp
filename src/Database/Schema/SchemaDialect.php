@@ -161,7 +161,7 @@ abstract class SchemaDialect
         }
 
         $type = TypeFactory::build($columnType);
-        if (!($type instanceof ColumnSchemaAwareInterface)) {
+        if (!$type instanceof ColumnSchemaAwareInterface) {
             return null;
         }
 
@@ -184,7 +184,7 @@ abstract class SchemaDialect
         }
 
         $type = TypeFactory::build($columnType);
-        if (!($type instanceof ColumnSchemaAwareInterface)) {
+        if (!$type instanceof ColumnSchemaAwareInterface) {
             return null;
         }
 

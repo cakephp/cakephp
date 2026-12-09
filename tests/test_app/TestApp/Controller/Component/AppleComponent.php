@@ -35,7 +35,5 @@ class AppleComponent extends Component
     /**
      * startup method
      */
-    public function startup(EventInterface $event): void
-    {
-    }
+    public function startup(EventInterface $event): void {}
 }

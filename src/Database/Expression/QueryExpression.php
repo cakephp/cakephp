@@ -236,7 +236,7 @@ class QueryExpression implements ExpressionInterface, Countable
      */
     public function isNull(ExpressionInterface|string $field): static
     {
-        if (!($field instanceof ExpressionInterface)) {
+        if (!$field instanceof ExpressionInterface) {
             $field = new IdentifierExpression($field);
         }
 
@@ -252,7 +252,7 @@ class QueryExpression implements ExpressionInterface, Countable
      */
     public function isNotNull(ExpressionInterface|string $field): static
     {
-        if (!($field instanceof ExpressionInterface)) {
+        if (!$field instanceof ExpressionInterface) {
             $field = new IdentifierExpression($field);
         }
 
@@ -409,8 +409,7 @@ class QueryExpression implements ExpressionInterface, Countable
         ?string $type = null,
     ): static {
         $or = new static([], $this->getTypeMap(), 'OR');
-        $or
-            ->in($field, $values, $type)
+        $or->in($field, $values, $type)
             ->isNull($field);
 
         return $this->add($or);
@@ -431,8 +430,7 @@ class QueryExpression implements ExpressionInterface, Countable
         ?string $type = null,
     ): static {
         $or = new static([], $this->getTypeMap(), 'OR');
-        $or
-            ->notIn($field, $values, $type)
+        $or->notIn($field, $values, $type)
             ->isNull($field);
 
         return $this->add($or);
@@ -752,7 +750,7 @@ class QueryExpression implements ExpressionInterface, Countable
             if (preg_match($operatorPattern, $expression)) {
                 throw new InvalidArgumentException(sprintf(
                     'Condition key `%s` cannot contain an operator when used with a predicate function. '
-                    . 'Use the field name as key and let the predicate supply the operator.',
+                        . 'Use the field name as key and let the predicate supply the operator.',
                     $condition,
                 ));
             }
@@ -789,7 +787,7 @@ class QueryExpression implements ExpressionInterface, Countable
         $operator = strtoupper(trim($operator));
 
         $type = $this->getTypeMap()->type($expression);
-        $typeMultiple = (is_string($type) && str_contains($type, '[]'));
+        $typeMultiple = is_string($type) && str_contains($type, '[]');
         if (in_array($operator, ['IN', 'NOT IN'], true) || $typeMultiple) {
             $type = $type ?: 'string';
             if (!$typeMultiple) {
@@ -835,8 +833,8 @@ class QueryExpression implements ExpressionInterface, Countable
         if ($value === null && $this->conjunction !== ',') {
             throw new InvalidArgumentException(sprintf(
                 'Expression `%s` has invalid `null` value.'
-                . ' If `null` is a valid value, operator (IS, IS NOT, IS DISTINCT FROM, IS NOT DISTINCT FROM)'
-                . ' is missing or a null-aware predicate such as isNull() or equals() is required.',
+                    . ' If `null` is a valid value, operator (IS, IS NOT, IS DISTINCT FROM, IS NOT DISTINCT FROM)'
+                    . ' is missing or a null-aware predicate such as isNull() or equals() is required.',
                 $expression,
             ));
         }

@@ -21,6 +21,5 @@ class CompositeIncrementsFixture extends TestFixture
     /**
      * records property
      */
-    public array $records = [
-    ];
+    public array $records = [];
 }

@@ -19,9 +19,7 @@ class ReflectionContainer implements ArgumentResolverInterface, ContainerInterfa
 
     protected array $cache = [];
 
-    public function __construct(protected bool $cacheResolutions = false)
-    {
-    }
+    public function __construct(protected bool $cacheResolutions = false) {}
 
     /**
      * @inheritDoc

@@ -19,7 +19,5 @@ class ClassLevelNonPublicMethodListener
      *
      * @param \Cake\Event\EventInterface $event Event being dispatched.
      */
-    protected function handle(EventInterface $event): void
-    {
-    }
+    protected function handle(EventInterface $event): void {}
 }

@@ -57,13 +57,16 @@ class SocketTest extends TestCase
     {
         $this->Socket = new Socket();
         $config = $this->Socket->getConfig();
-        $this->assertSame([
-            'persistent' => false,
-            'host' => 'localhost',
-            'protocol' => 'tcp',
-            'port' => 80,
-            'timeout' => 30,
-        ], $config);
+        $this->assertSame(
+            [
+                'persistent' => false,
+                'host' => 'localhost',
+                'protocol' => 'tcp',
+                'port' => 80,
+                'timeout' => 30,
+            ],
+            $config,
+        );
 
         $this->Socket->reset();
         $this->Socket->__construct(['host' => 'foo-bar']);
@@ -443,7 +446,10 @@ class SocketTest extends TestCase
     public function testConfigContext(): void
     {
         $this->skipIf(!extension_loaded('openssl'), 'OpenSSL is not enabled cannot test SSL.');
-        $this->skipIf(!empty(getenv('http_proxy')) || !empty(getenv('https_proxy')), 'Proxy detected and cannot test SSL.');
+        $this->skipIf(
+            !empty(getenv('http_proxy')) || !empty(getenv('https_proxy')),
+            'Proxy detected and cannot test SSL.',
+        );
         $config = [
             'host' => 'smtp.gmail.com',
             'port' => 465,

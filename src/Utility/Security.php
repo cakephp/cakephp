@@ -59,7 +59,8 @@ class Security
     public static function hash(
         string $string,
         ?string $algorithm = null,
-        #[SensitiveParameter] string|bool $salt = false,
+        #[SensitiveParameter]
+        string|bool $salt = false,
     ): string {
         if (!$algorithm) {
             $algorithm = static::$hashType;
@@ -174,8 +175,8 @@ class Security
             return static::$instance = new OpenSsl();
         }
         throw new InvalidArgumentException(
-            'No compatible crypto engine available. ' .
-            'Load the openssl extension.',
+            'No compatible crypto engine available. '
+                . 'Load the openssl extension.',
         );
     }
 
@@ -195,8 +196,10 @@ class Security
      */
     public static function encrypt(
         string $plain,
-        #[SensitiveParameter] string $key,
-        #[SensitiveParameter] ?string $hmacSalt = null,
+        #[SensitiveParameter]
+        string $key,
+        #[SensitiveParameter]
+        ?string $hmacSalt = null,
     ): string {
         self::checkKey($key, 'encrypt()');
 
@@ -243,8 +246,10 @@ class Security
      * @return array{string, string} A list of $encryption, $authentication keys intended for encrypt() and decrypt().
      */
     protected static function makeEncryptionKeys(
-        #[SensitiveParameter] string $key,
-        #[SensitiveParameter] string $hmacSalt,
+        #[SensitiveParameter]
+        string $key,
+        #[SensitiveParameter]
+        string $hmacSalt,
     ): array {
         if (Configure::read('Security.encryptWithRawKey') === true) {
             $encryption = hash_hkdf('sha256', $key, 32, 'encryption', $hmacSalt);
@@ -271,8 +276,10 @@ class Security
      */
     public static function decrypt(
         string $cipher,
-        #[SensitiveParameter] string $key,
-        #[SensitiveParameter] ?string $hmacSalt = null,
+        #[SensitiveParameter]
+        string $key,
+        #[SensitiveParameter]
+        ?string $hmacSalt = null,
     ): ?string {
         self::checkKey($key, 'decrypt()');
         if (!$cipher) {
