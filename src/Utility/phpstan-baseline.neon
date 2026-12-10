@@ -23,3 +23,9 @@ parameters:
 			identifier: function.notFound
 			count: 1
 			path: Text.php
+
+		-
+			message: '#^Offset 1 might not exist on list\{0: int\<128, 255\>, 1\?: int\<128, 255\>, 2\?: int\<128, 255\>\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: Text.php

@@ -62,7 +62,7 @@
     "suggest": {
         "cakephp/cache": "To use cache session storage",
         "cakephp/console": "To use BaseApplication",
-        "cakephp/i18n": "To make the rate limiters follow DateTime::setTestNow()",
+        "cakephp/i18n": "To make the rate limiters and sessions follow DateTime::setTestNow()",
         "cakephp/log": "To log errors raised while streaming a response",
         "cakephp/orm": "To use database session storage",
         "paragonie/csp-builder": "To use CspMiddleware"

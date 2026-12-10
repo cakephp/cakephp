@@ -18,6 +18,7 @@ namespace Cake\Test\TestCase\Http;
 
 use Cake\Core\Exception\CakeException;
 use Cake\Http\Session;
+use Cake\I18n\DateTime;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
@@ -41,6 +42,110 @@ class SessionTest extends TestCase
         parent::tearDown();
         $this->clearPlugins();
         unset($_SESSION);
+    }
+
+    /**
+     * Test that the session timeout follows DateTime::setTestNow().
+     */
+    #[PreserveGlobalState(false)]
+    #[RunInSeparateProcess]
+    public function testTimeoutUsesTestClock(): void
+    {
+        $session = new TestWebSession([
+            'timeout' => 1,
+            'ini' => [
+                'session.use_cookies' => 0,
+                'session.use_trans_sid' => 0,
+                'session.save_path' => TMP,
+            ],
+        ]);
+        $session->useNativeSession();
+
+        DateTime::setTestNow('2026-01-01 12:00:00');
+        $session->start();
+        $session->write('foo', 'bar');
+        $this->assertSame(DateTime::now()->getTimestamp(), $session->read('Config.time'));
+        $session->close();
+
+        DateTime::setTestNow('2026-01-01 12:01:00');
+        $session->start();
+        $this->assertSame('bar', $session->read('foo'), 'Exactly at the timeout is still valid');
+        $session->close();
+
+        DateTime::setTestNow('2026-01-01 12:02:01');
+        $session->start();
+        $this->assertNull($session->read('foo'), 'Past the timeout the session is destroyed');
+        $this->assertSame(DateTime::now()->getTimestamp(), $session->read('Config.time'));
+
+        $session->destroy();
+    }
+
+    /**
+     * Test that renew() keeps the session ID and data when running on CLI.
+     */
+    public function testRenewOnCli(): void
+    {
+        $session = new Session();
+        $session->write('foo', 'bar');
+
+        $session->renew();
+
+        $this->assertSame('cli', $session->id());
+        $this->assertSame('bar', $session->read('foo'));
+    }
+
+    /**
+     * Test that renew() does not start a session when there is none.
+     */
+    #[PreserveGlobalState(false)]
+    #[RunInSeparateProcess]
+    public function testRenewWithoutSession(): void
+    {
+        $_COOKIE = [];
+        $_GET = [];
+
+        $session = new TestWebSession([
+            'ini' => [
+                'session.use_cookies' => 1,
+                'session.use_trans_sid' => 0,
+            ],
+        ]);
+        $session->useNativeSession();
+
+        $session->renew();
+
+        $this->assertFalse($session->started());
+    }
+
+    /**
+     * Test that renew() regenerates the session ID, keeps the data and
+     * deletes the old session.
+     */
+    #[PreserveGlobalState(false)]
+    #[RunInSeparateProcess]
+    public function testRenew(): void
+    {
+        $session = new TestWebSession([
+            'ini' => [
+                'session.use_cookies' => 0,
+                'session.use_trans_sid' => 0,
+                'session.save_path' => TMP,
+            ],
+        ]);
+        $session->useNativeSession();
+        $session->write('foo', 'bar');
+        $oldId = $session->id();
+        $session->close();
+        $this->assertFileExists(TMP . 'sess_' . $oldId);
+
+        $session->renew();
+
+        $this->assertTrue($session->started());
+        $this->assertNotSame($oldId, $session->id());
+        $this->assertSame('bar', $session->read('foo'));
+        $this->assertFileDoesNotExist(TMP . 'sess_' . $oldId);
+
+        $session->destroy();
     }
 
     public function testInvalidDefaultsNameException(): void

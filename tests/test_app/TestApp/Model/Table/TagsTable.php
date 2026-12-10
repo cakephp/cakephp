@@ -34,7 +34,7 @@ class TagsTable extends Table
     {
         return $query->applyOptions(['preserveKeys' => true])
             ->formatResults(function ($results) {
-                return $results->indexBy(function ($record) {
+                return $results->indexBy(function ($record): string {
                     return Text::slug($record->name);
                 });
             });
