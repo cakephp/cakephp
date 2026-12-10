@@ -104,6 +104,35 @@ class DatabaseSessionTest extends TestCase
     }
 
     /**
+     * Ensure that write() only performs updates on rows that existed when read() was used.
+     */
+    public function testWriteUpdateOnly(): void
+    {
+        // Seed the record
+        $this->storage->write('update-me', 'session data');
+
+        $result = $this->storage->read('update-me');
+        $this->assertEquals('session data', $result);
+
+        $this->assertTrue(
+            $this->storage->write('update-me', 'updated data'),
+            'Updating session that was read is successful',
+        );
+        $sessions = $this->getTableLocator()->get('Sessions');
+
+        // Delete the session record to simulate a concurrent destroy/gc
+        $record = $sessions->get('update-me');
+        $sessions->delete($record);
+
+        $this->assertTrue(
+            $this->storage->write('update-me', 'rebuilt data'),
+            'Updating session that was deleted will return true',
+        );
+        $record = $sessions->findById('update-me')->first();
+        $this->assertNull($record, 'Record should not be recreated');
+    }
+
+    /**
      * test read()
      */
     public function testRead(): void
@@ -128,6 +157,37 @@ class DatabaseSessionTest extends TestCase
         $this->assertTrue($this->storage->destroy('foo'), 'Destroy failed');
         $this->assertSame('', $this->storage->read('foo'), 'Value still present.');
         $this->assertTrue($this->storage->destroy('foo'), 'Destroy should always return true');
+    }
+
+    /**
+     * test that destroyed sessions are restored by explicit write()
+     */
+    public function testDestroyThenWrite(): void
+    {
+        $id = 'session-id';
+        $this->assertTrue($this->storage->write($id, 'Some value'));
+
+        $this->assertTrue($this->storage->destroy($id), 'Destroy failed');
+        $this->assertTrue($this->storage->write($id, 'updated data'));
+
+        $sessions = $this->getTableLocator()->get('Sessions');
+        $record = $sessions->get($id);
+        $this->assertEquals(stream_get_contents($record->data), 'updated data', 'session should be recreated');
+    }
+
+    /**
+     * test that closing a session
+     */
+    public function testCloseThenWrite(): void
+    {
+        $id = 'session-id';
+        $this->assertTrue($this->storage->write($id, 'Some value'));
+
+        $this->assertTrue($this->storage->close(), 'close should return true');
+        $this->assertTrue($this->storage->write($id, 'updated data'), 'write after close will update');
+
+        $sessions = $this->getTableLocator()->get('Sessions');
+        $this->assertNotNull($sessions->findById($id)->first(), 'session is rebuilt');
     }
 
     /**
