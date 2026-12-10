@@ -27,6 +27,6 @@ class TestWebSession extends Session
      */
     public function useNativeSession(): void
     {
-        $this->_isCLI = false;
+        $this->isCLI = false;
     }
 }
