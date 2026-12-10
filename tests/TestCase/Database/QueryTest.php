@@ -347,13 +347,13 @@ class QueryTest extends TestCase
         $this->query->with($cte1);
         $this->assertSame([$cte1], $this->query->clause('with'));
 
-        $this->query->with([$cte2, fn($query) => $cte1]);
+        $this->query->with([$cte2, fn($query): CommonTableExpression => $cte1]);
         $this->assertSame([$cte1, $cte2, $cte1], $this->query->clause('with'));
 
         $this->query->with($cte1, true);
         $this->assertSame([$cte1], $this->query->clause('with'));
 
-        $this->query->with([$cte2, fn($query) => $cte1], true);
+        $this->query->with([$cte2, fn($query): CommonTableExpression => $cte1], true);
         $this->assertSame([$cte2, $cte1], $this->query->clause('with'));
     }
 
