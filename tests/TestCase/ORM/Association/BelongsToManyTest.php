@@ -676,7 +676,7 @@ class BelongsToManyTest extends TestCase
 
         $joint->shouldReceive('save')
             ->once()
-            ->andReturnUsing(function (EntityInterface $e) {
+            ->andReturnUsing(function (EntityInterface $e): EntityInterface {
                 $this->assertSame('Plugin.ArticlesTags', $e->getSource());
 
                 return $e;

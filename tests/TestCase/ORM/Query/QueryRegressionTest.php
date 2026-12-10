@@ -1522,7 +1522,7 @@ class QueryRegressionTest extends TestCase
 
         $tags->getTarget()->getEventManager()->on('Model.beforeFind', function ($e, $query): void {
             $query->formatResults(function ($results) {
-                return $results->map(function (Entity $tag) {
+                return $results->map(function (Entity $tag): Entity {
                     $tag->name .= ' - visited';
 
                     return $tag;

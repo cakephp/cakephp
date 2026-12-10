@@ -3852,7 +3852,7 @@ class SelectQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $query
             ->window('window1', new WindowExpression())
-            ->window('window2', function (WindowExpression $window) {
+            ->window('window2', function (WindowExpression $window): WindowExpression {
                 return $window;
             });
 

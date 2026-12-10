@@ -2651,7 +2651,7 @@ class SelectQueryTest extends TestCase
             ->orderBy(['ArticlesTags.article_id' => 'ASC']);
 
         $query->formatResults(function ($results) {
-            return $results->map(function ($row) {
+            return $results->map(function ($row): string {
                 return sprintf(
                     '%s - %s - %s',
                     $row->tag_id,
@@ -2882,8 +2882,8 @@ class SelectQueryTest extends TestCase
                     ->select([
                         'author_label' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
                     ])
-                    ->formatResults(function (CollectionInterface $authors) {
-                        return $authors->map(function (EntityInterface $author) {
+                    ->formatResults(function (CollectionInterface $authors): CollectionInterface {
+                        return $authors->map(function (EntityInterface $author): EntityInterface {
                             $author->set('formatted', true);
 
                             return $author;
@@ -4271,7 +4271,7 @@ class SelectQueryTest extends TestCase
 
         $cteQuery = $table
             ->find()
-            ->select(function (SelectQuery $query) use ($table) {
+            ->select(function (SelectQuery $query) use ($table): array {
                 $columns = $table->getSchema()->columns();
 
                 return array_combine($columns, $columns) + [
@@ -4337,13 +4337,13 @@ class SelectQueryTest extends TestCase
 
         $articles
             ->unhydratedFind()
-            ->contain('Comments', function (SelectQuery $query) {
+            ->contain('Comments', function (SelectQuery $query): SelectQuery {
                 $this->assertFalse($query->isHydrationEnabled());
                 $this->assertFalse($query->isResultsCastingEnabled());
 
                 return $query;
             })
-            ->contain('Comments.Articles', function (SelectQuery $query) {
+            ->contain('Comments.Articles', function (SelectQuery $query): SelectQuery {
                 $this->assertFalse($query->isHydrationEnabled());
                 $this->assertFalse($query->isResultsCastingEnabled());
 
@@ -4357,7 +4357,7 @@ class SelectQueryTest extends TestCase
                     ->enableHydration()
                     ->enableResultsCasting();
             })
-            ->contain('Comments.Articles.Tags.Articles', function (SelectQuery $query) {
+            ->contain('Comments.Articles.Tags.Articles', function (SelectQuery $query): SelectQuery {
                 $this->assertTrue($query->isHydrationEnabled());
                 $this->assertTrue($query->isResultsCastingEnabled());
 

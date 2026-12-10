@@ -557,7 +557,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         $validationSet = $this->field($field);
         $validationSet->add(
             static::NESTED,
-            $extra + ['callable' => function ($value, $context) use ($validator, $message) {
+            $extra + ['callable' => function ($value, $context) use ($validator, $message): bool|array {
                 if (!is_array($value)) {
                     return false;
                 }
@@ -608,7 +608,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         $validationSet = $this->field($field);
         $validationSet->add(
             static::NESTED,
-            $extra + ['callable' => function ($value, $context) use ($validator, $message) {
+            $extra + ['callable' => function ($value, $context) use ($validator, $message): bool|array {
                 if (!is_array($value)) {
                     return false;
                 }

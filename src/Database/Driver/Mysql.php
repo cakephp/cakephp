@@ -298,7 +298,7 @@ class Mysql extends Driver
      */
     public function supports(DriverFeature $feature): bool
     {
-        $versionCompare = function () use ($feature) {
+        $versionCompare = function () use ($feature): bool {
             return version_compare(
                 $this->version(),
                 $this->featureVersions[$feature->value],
