@@ -445,12 +445,14 @@ class CursorPaginator extends NumericPaginator
     /**
      * Get a short key identifying an order, so cursors of a different order are rejected.
      *
+     * This is not a security measure, cursors are signed. It only needs to be fast and short.
+     *
      * @param array<string, string> $order The order.
      * @return string
      */
     protected function orderKey(array $order): string
     {
-        return hash('crc32b', (string)json_encode($order));
+        return hash('xxh32', (string)json_encode($order));
     }
 
     /**
