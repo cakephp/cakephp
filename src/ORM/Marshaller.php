@@ -446,7 +446,7 @@ class Marshaller
         if ($conditions !== []) {
             /** @var \Traversable<\Cake\Datasource\EntityInterface> $results */
             $results = $target->find()
-                ->andWhere(fn(QueryExpression $exp) => $exp->or($conditions))
+                ->andWhere(fn(QueryExpression $exp): QueryExpression => $exp->or($conditions))
                 ->all();
 
             $keyFields = array_keys($primaryKey);

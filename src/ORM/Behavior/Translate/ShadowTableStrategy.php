@@ -148,7 +148,7 @@ class ShadowTableStrategy implements TranslateStrategyInterface
         $query->contain([$config['hasOneAlias']]);
 
         $query->formatResults(
-            fn(CollectionInterface $results) => $this->rowMapper($results, $locale),
+            fn(CollectionInterface $results): CollectionInterface => $this->rowMapper($results, $locale),
             SelectQuery::PREPEND,
         );
     }

@@ -2537,7 +2537,7 @@ class FormHelper extends Helper
             if (is_array($first)) {
                 $disabled = array_filter(
                     $options['options'],
-                    fn(array $i) => in_array($i['value'], $options['disabled'], true),
+                    fn(array $i): bool => in_array($i['value'], $options['disabled'], true),
                 );
 
                 return $disabled !== [];

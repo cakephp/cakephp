@@ -112,7 +112,7 @@ class StringAggExpression extends AggregateExpression
      */
     public function sql(ValueBinder $binder): string
     {
-        $parts = array_map(fn($part) => $this->stringifyPart($part, $binder), $this->_conditions);
+        $parts = array_map(fn($part): string => $this->stringifyPart($part, $binder), $this->_conditions);
         [$value, $separator] = $parts + [null, null];
 
         $sql = match ($this->syntax) {
