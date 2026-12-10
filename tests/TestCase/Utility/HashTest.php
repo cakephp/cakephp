@@ -2689,25 +2689,18 @@ class HashTest extends TestCase
 
     /**
      * testing method for map callbacks.
-     *
-     * @param mixed $value Value
-     * @return mixed
      */
-    public function mapCallback($value)
+    public function mapCallback(int $value): int
     {
         return $value * 2;
     }
 
     /**
      * testing method for reduce callbacks.
-     *
-     * @param mixed $one First param
-     * @param mixed $two Second param
-     * @return mixed
      */
-    public function reduceCallback($one, $two)
+    public function reduceCallback(?int $one, int $two): int
     {
-        return $one + $two;
+        return (int)$one + $two;
     }
 
     /**
