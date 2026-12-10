@@ -83,7 +83,7 @@ class HelpFormatter
         $out[] = '';
 
         $options = $parser->options();
-        if ($options) {
+        if ($options !== []) {
             $max = $this->getMaxLength($options) + 8;
             $out[] = '<info>Options:</info>';
             $out[] = '';
@@ -98,7 +98,7 @@ class HelpFormatter
         }
 
         $arguments = $parser->arguments();
-        if ($arguments) {
+        if ($arguments !== []) {
             $max = $this->getMaxLength($arguments) + 2;
             $out[] = '<info>Arguments:</info>';
             $out[] = '';

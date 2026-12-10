@@ -2439,7 +2439,7 @@ class SelectQueryTest extends TestCase
     {
         $table = $this->getTableLocator()->get('authors');
         $query = new SelectQuery($table);
-        $query->select()->formatResults(function ($results) {
+        $query->select()->formatResults(function ($results): CollectionInterface {
             $this->assertInstanceOf(ResultSet::class, $results);
 
             return $results->indexBy('id');
@@ -2454,7 +2454,7 @@ class SelectQueryTest extends TestCase
     {
         $table = $this->getTableLocator()->get('authors');
         $query = new SelectQuery($table);
-        $query->select()->formatResults(function ($results) {
+        $query->select()->formatResults(function ($results): CollectionInterface {
             $this->assertInstanceOf(ResultSet::class, $results);
 
             return $results->indexBy('id');

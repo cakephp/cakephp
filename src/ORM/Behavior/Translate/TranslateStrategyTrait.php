@@ -172,7 +172,7 @@ trait TranslateStrategyTrait
                 }
 
                 // Set errors into the root entity, so validation errors match the original form data position.
-                if ($errors) {
+                if ($errors !== []) {
                     $entity->setErrors(['_translations' => $errors]);
                 }
 

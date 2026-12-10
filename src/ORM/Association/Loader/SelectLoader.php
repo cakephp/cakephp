@@ -247,7 +247,7 @@ class SelectLoader
         }
 
         $select = $fetchQuery->aliasFields($fetchQuery->clause('select'));
-        if (!$select) {
+        if ($select === []) {
             return;
         }
 
@@ -263,7 +263,7 @@ class SelectLoader
         }
 
         // Automatically add missing primary key fields to the query
-        if ($missingFields) {
+        if ($missingFields !== []) {
             $fetchQuery->select($missingFields);
         }
     }

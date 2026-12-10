@@ -215,7 +215,7 @@ class ConsoleInputOption
         }
 
         $unwanted = array_filter($values, fn(bool|string $value): bool => !in_array($value, $this->choices, true));
-        if ($unwanted) {
+        if ($unwanted !== []) {
             throw new ConsoleException(
                 sprintf(
                     '`%s` is not a valid value for `--%s`. Please use one of `%s`',

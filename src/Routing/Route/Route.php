@@ -864,7 +864,7 @@ class Route
         if (!empty($params['_ext'])) {
             $out .= '.' . $params['_ext'];
         }
-        if ($query) {
+        if ($query !== []) {
             $out .= rtrim('?' . http_build_query($query), '?');
         }
 

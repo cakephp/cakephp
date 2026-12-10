@@ -489,7 +489,7 @@ class EavStrategy implements TranslateStrategyInterface
             }
         }
 
-        if (!$find) {
+        if ($find === []) {
             return;
         }
 

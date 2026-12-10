@@ -168,7 +168,7 @@ class StringTemplate
      */
     protected function compileTemplates(array $templates = []): void
     {
-        if (!$templates) {
+        if ($templates === []) {
             $templates = array_keys($this->config);
         }
         foreach ($templates as $name) {

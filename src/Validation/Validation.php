@@ -1193,7 +1193,7 @@ class Validation
         $check = array_filter((array)$check, function ($value): bool {
             return $value || is_numeric($value);
         });
-        if (!$check) {
+        if ($check === []) {
             return false;
         }
         if ($options['max'] && count($check) > $options['max']) {

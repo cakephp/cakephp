@@ -115,7 +115,7 @@ class FormProtector
             $field = $this->getFieldNameArray($field);
         }
 
-        if (!$field) {
+        if ($field === []) {
             return $this;
         }
 
@@ -321,7 +321,7 @@ class FormProtector
                 $fieldList[$i] = (string)$key;
             }
         }
-        if ($multi) {
+        if ($multi !== []) {
             $fieldList += array_unique($multi);
         }
 
