@@ -58,7 +58,7 @@ class PostsController extends AppController
         $this->FormProtection->setConfig('unlockedFields', ['some_unlocked_field']);
     }
 
-    public function beforeRender(EventInterface $event)
+    public function beforeRender(EventInterface $event): void
     {
         if ($this->request->getQuery('clear')) {
             $this->set('flash', $this->request->getSession()->consume('Flash'));
@@ -204,7 +204,7 @@ class PostsController extends AppController
             ->withStringBody('ok');
     }
 
-    public function redirectWithCookie()
+    public function redirectWithCookie(): never
     {
         $cookies = [
             Cookie::create('remember', '1'),

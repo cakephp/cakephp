@@ -42,25 +42,6 @@ class CommandRunner implements EventDispatcherInterface
     use EventDispatcherTrait;
 
     /**
-     * The application console commands are being run for.
-     *
-     * @var \Cake\Core\ConsoleApplicationInterface
-     */
-    protected ConsoleApplicationInterface $app;
-
-    /**
-     * The application console commands are being run for.
-     *
-     * @var \Cake\Console\CommandFactoryInterface|null
-     */
-    protected ?CommandFactoryInterface $factory = null;
-
-    /**
-     * The root command name. Defaults to `cake`.
-     */
-    protected string $root;
-
-    /**
      * Alias mappings.
      *
      * @var array<string, string>
@@ -81,13 +62,10 @@ class CommandRunner implements EventDispatcherInterface
      * @param \Cake\Console\CommandFactoryInterface|null $factory Command factory instance.
      */
     public function __construct(
-        ConsoleApplicationInterface $app,
-        string $root = 'cake',
-        ?CommandFactoryInterface $factory = null,
+        protected ConsoleApplicationInterface $app,
+        protected string $root = 'cake',
+        protected ?CommandFactoryInterface $factory = null,
     ) {
-        $this->app = $app;
-        $this->root = $root;
-        $this->factory = $factory;
     }
 
     /**
