@@ -18,8 +18,8 @@ namespace Cake\Http\Middleware;
 
 use Authentication\IdentityInterface;
 use Cake\Cache\Cache;
+use Cake\Http\ClockTrait;
 use Cake\Http\Exception\TooManyRequestsException;
-use Cake\Http\RateLimit\ClockTrait;
 use Cake\Http\RateLimit\FixedWindowRateLimiter;
 use Cake\Http\RateLimit\RateLimiterInterface;
 use Cake\Http\RateLimit\SlidingWindowRateLimiter;

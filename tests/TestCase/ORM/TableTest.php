@@ -5839,13 +5839,13 @@ class TableTest extends TestCase
      */
     public function testDebugInfo(): void
     {
-        $articles = $this->getTableLocator()->get('articles');
+        $articles = $this->getTableLocator()->get('Articles');
         $articles->addBehavior('Timestamp');
         $result = $articles->__debugInfo();
         $expected = [
-            'registryAlias' => 'articles',
+            'registryAlias' => 'Articles',
             'table' => 'articles',
-            'alias' => 'articles',
+            'alias' => 'Articles',
             'entityClass' => Article::class,
             'associations' => ['Authors', 'Tags', 'ArticlesTags'],
             'behaviors' => ['Timestamp'],

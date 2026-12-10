@@ -40,6 +40,8 @@ use const PHP_SESSION_ACTIVE;
  */
 class Session
 {
+    use ClockTrait;
+
     /**
      * The Session handler instance used as an engine for persisting the session data.
      *
@@ -651,11 +653,12 @@ class Session
         $result = false;
 
         $checkTime = $time !== null && $this->_lifetime > 0;
-        if ($checkTime && (time() - (int)$time > $this->_lifetime)) {
+        $now = (int)$this->currentTime();
+        if ($checkTime && ($now - (int)$time > $this->_lifetime)) {
             $result = true;
         }
 
-        $this->write('Config.time', time());
+        $this->write('Config.time', $now);
 
         return $result;
     }
