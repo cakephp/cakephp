@@ -2919,7 +2919,7 @@ class CollectionTest extends TestCase
     {
         $items = [1, 2, 3];
         $collection = new Collection($items);
-        $result = $collection->implode(', ', fn($v): int|float => $v * 2);
+        $result = $collection->implode(', ', fn(int $v): int => $v * 2);
 
         $this->assertSame('2, 4, 6', $result);
     }
