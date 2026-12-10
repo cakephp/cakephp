@@ -239,7 +239,7 @@ class RateLimitMiddlewareTest extends TestCase
     {
         $middleware = new RateLimitMiddleware([
             'cache' => 'rate_limit_test',
-            'costCallback' => fn($request) => -1,
+            'costCallback' => fn($request): int => -1,
         ]);
         $request = new ServerRequest([
             'environment' => ['REMOTE_ADDR' => '127.0.0.1'],

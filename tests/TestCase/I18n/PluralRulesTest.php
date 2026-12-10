@@ -164,7 +164,7 @@ class PluralRulesTest extends TestCase
     #[DataProvider('customResolverProvider')]
     public function testCalculateCustomResolver(string $ruleLocale, string $calcLocale, int $number, int $expected): void
     {
-        PluralRules::setRule($ruleLocale, fn(int $n) => $n * 2);
+        PluralRules::setRule($ruleLocale, fn(int $n): int => $n * 2);
         $this->assertSame($expected, PluralRules::calculate($calcLocale, $number));
     }
 
