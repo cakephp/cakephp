@@ -18,6 +18,7 @@ declare(strict_types=1);
  */
 namespace Cake\Http\Session;
 
+use Cake\Http\ClockTrait;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Table;
 
@@ -26,6 +27,7 @@ use Cake\ORM\Table;
  */
 class DatabaseSession extends AbstractSession
 {
+    use ClockTrait;
     use LocatorAwareTrait;
 
     /**
@@ -130,7 +132,7 @@ class DatabaseSession extends AbstractSession
         $session = $this->_table->newEntity([
             $pkField => $id,
             'data' => $data,
-            'expires' => time() + $this->_timeout,
+            'expires' => (int)$this->currentTime() + $this->_timeout,
         ], ['accessibleFields' => [$pkField => true]]);
 
         return (bool)$this->_table->save($session);
@@ -159,6 +161,6 @@ class DatabaseSession extends AbstractSession
      */
     public function gc(int $max_lifetime): int|false
     {
-        return $this->_table->deleteAll(['expires <' => time()]);
+        return $this->_table->deleteAll(['expires <' => (int)$this->currentTime()]);
     }
 }
