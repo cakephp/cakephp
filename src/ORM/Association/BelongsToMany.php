@@ -494,7 +494,7 @@ class BelongsToMany extends Association
         $subquery = $this->appendJunctionJoin($subquery);
 
         $query
-            ->andWhere(function (QueryExpression $exp) use ($subquery, $conds) {
+            ->andWhere(function (QueryExpression $exp) use ($subquery, $conds): QueryExpression {
                 $fields = array_keys($conds);
                 $identifiers = expr(array_map(identifier(...), $fields), conjunction: ',');
                 $nullExp = clone $exp;
@@ -544,7 +544,7 @@ class BelongsToMany extends Association
             'junctionProperty' => $this->junctionProperty,
             'junctionAssoc' => $this->getTarget()->getAssociation($name),
             'junctionConditions' => $this->junctionConditions(),
-            'finder' => function () {
+            'finder' => function (): SelectQuery {
                 return $this->appendJunctionJoin($this->find(), []);
             },
         ]);
@@ -854,7 +854,7 @@ class BelongsToMany extends Association
         $sourceEntity->set($property, $links);
 
         return $this->junction()->getConnection()->transactional(
-            function () use ($sourceEntity, $targetEntities, $options) {
+            function () use ($sourceEntity, $targetEntities, $options): bool {
                 return $this->saveLinks($sourceEntity, $targetEntities, $options);
             },
         );

@@ -972,7 +972,14 @@ abstract class Association
         $property = $options['propertyPath'];
         $propertyPath = explode('.', $property);
         $query->formatResults(
-            function (CollectionInterface $results, SelectQuery $query) use ($formatters, $property, $propertyPath) {
+            function (
+                CollectionInterface $results,
+                SelectQuery $query,
+            ) use (
+                $formatters,
+                $property,
+                $propertyPath,
+            ): CollectionInterface {
                 $extracted = [];
                 foreach ($results as $result) {
                     foreach ($propertyPath as $propertyPathItem) {
@@ -995,7 +1002,7 @@ abstract class Association
 
                 $results = $results->insert($property, $extracted);
                 if ($query->isHydrationEnabled()) {
-                    return $results->map(function (EntityInterface $result) {
+                    return $results->map(function (EntityInterface $result): EntityInterface {
                         $result->clean();
 
                         return $result;

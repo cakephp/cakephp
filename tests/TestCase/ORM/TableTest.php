@@ -770,7 +770,7 @@ class TableTest extends TestCase
         );
 
         $query = $table->find('all')
-            ->formatResults(function (ResultSet $results) {
+            ->formatResults(function (ResultSet $results): ResultSet {
                 return $results;
             });
         $query->limit(1);
@@ -3551,7 +3551,7 @@ class TableTest extends TestCase
 
         $mock = $this->createMock(EventManager::class);
         $mock->method('dispatch')
-            ->willReturnCallback(function (EventInterface $event) {
+            ->willReturnCallback(function (EventInterface $event): EventInterface {
                 $event->stopPropagation();
 
                 return $event;
@@ -3569,7 +3569,7 @@ class TableTest extends TestCase
 
         $mock = $this->createMock(EventManager::class);
         $mock->method('dispatch')
-            ->willReturnCallback(function (EventInterface $event) {
+            ->willReturnCallback(function (EventInterface $event): EventInterface {
                 $event->stopPropagation();
                 $event->setResult('got stopped');
 
