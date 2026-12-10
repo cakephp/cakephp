@@ -69,7 +69,7 @@ function urldecodeSegments(string $url): string
 {
     $parts = explode('/', $url);
     $parts = array_map(
-        fn(string $part) => str_replace('/', '%2f', rawurldecode($part)),
+        fn(string $part): string => str_replace('/', '%2f', rawurldecode($part)),
         $parts,
     );
 
