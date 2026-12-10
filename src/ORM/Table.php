@@ -1592,10 +1592,9 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
     /**
      * Project query results into DTO instances.
      *
-     * The query only fetches array rows; the mapping into `$class` happens here,
-     * after all result formatters have run. Stack finders on `$query` first when
-     * needed, then hand it here to execute the projection. The passed query is
-     * not modified.
+     * Queries fetch arrays, and then results are mapped into `$class` after all result
+     * formatters have run. You can combine as many finders onto `$query` as
+     * needed before calling `projectAs()`.
      *
      * Rows are mapped from the raw selected columns, so entity visibility and
      * accessors do not affect the DTO data.
