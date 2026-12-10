@@ -759,7 +759,7 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
 
                 if ($constraint->getReferencedTable()) {
                     $constraint->setColumns(array_unique(array_merge(
-                        (array)$constraint->getReferencedColumns(),
+                        $constraint->getReferencedColumns(),
                         [$attrs['references'][1]],
                     )));
                 }

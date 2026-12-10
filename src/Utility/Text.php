@@ -248,11 +248,11 @@ class Text
         $dataReplacements = array_combine($hashKeys, array_values($data));
         foreach ($dataReplacements as $tmpHash => $tmpValue) {
             $tmpValue = is_array($tmpValue) ? '' : (string)$tmpValue;
-            $str = (string)str_replace($tmpHash, $tmpValue, $str);
+            $str = str_replace($tmpHash, $tmpValue, $str);
         }
 
         if ($options['format'] === null && $options['before'] !== null) {
-            $str = (string)str_replace($options['escape'] . $options['before'], $options['before'], $str);
+            $str = str_replace($options['escape'] . $options['before'], $options['before'], $str);
         }
 
         return $options['clean'] ? static::cleanInsert($str, $options) : $str;
@@ -789,7 +789,7 @@ class Text
         }
 
         if (empty($options['html'])) {
-            return (string)$substr($text, $start, $length);
+            return $substr($text, $start, $length);
         }
 
         $totalOffset = 0;
