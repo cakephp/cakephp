@@ -74,10 +74,8 @@ return RectorConfig::configure()
         \Rector\DeadCode\Rector\Node\RemoveNonExistingVarAnnotationRector::class,
         \Rector\Php56\Rector\FuncCall\PowToExpRector::class,
         \Rector\Php81\Rector\Property\ReadOnlyPropertyRector::class,
-        \Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector::class,
         \Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector::class,
         \Rector\TypeDeclaration\Rector\Closure\AddClosureNeverReturnTypeRector::class,
-        \Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeRector::class,
         \Rector\Php85\Rector\Property\AddOverrideAttributeToOverriddenPropertiesRector::class,
         \Rector\Php74\Rector\Property\RestoreDefaultNullToNullableTypePropertyRector::class,
 
