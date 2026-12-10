@@ -63,7 +63,7 @@ class ColumnSchemaAwareTypeIntegrationTest extends TestCase
         $type = Mockery::mock(new ColumnSchemaAwareType('char'))->makePartial();
         $type->shouldReceive('convertColumnDefinition')
             ->once()
-            ->andReturnUsing(function (array $definition, Driver $driver) {
+            ->andReturnUsing(function (array $definition, Driver $driver): null {
                 $this->assertEquals(
                     [
                         'length',

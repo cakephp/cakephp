@@ -733,7 +733,7 @@ class Text
         $pattern = '/&[0-9a-z]{2,8};|&#[0-9]{1,7};|&#x[0-9a-f]{1,6};/i';
         $replace = (string)preg_replace_callback(
             $pattern,
-            function ($match) use ($strlen) {
+            function ($match) use ($strlen): string {
                 $utf8 = html_entity_decode($match[0], ENT_HTML5 | ENT_QUOTES, 'UTF-8');
 
                 return str_repeat(' ', $strlen($utf8, 'UTF-8'));
@@ -1259,13 +1259,13 @@ class Text
             throw new InvalidArgumentException('Mask character must be a single character.');
         }
 
-        $escapedForRegex = array_map(function (string $needle) {
+        $escapedForRegex = array_map(function (string $needle): string {
             return preg_quote($needle, '/');
         }, $needles);
 
         $regexPattern = '/' . implode('|', $escapedForRegex) . '/u';
 
-        return (string)preg_replace_callback($regexPattern, function ($matches) use ($maskCharacter) {
+        return (string)preg_replace_callback($regexPattern, function ($matches) use ($maskCharacter): string {
             return str_repeat($maskCharacter, mb_strlen($matches[0]));
         }, $string);
     }
@@ -1297,7 +1297,7 @@ class Text
         }
 
         foreach ($patterns as $regex) {
-            $string = (string)preg_replace_callback($regex, function ($matches) use ($maskCharacter) {
+            $string = (string)preg_replace_callback($regex, function ($matches) use ($maskCharacter): string {
                 return str_repeat($maskCharacter, mb_strlen($matches[0]));
             }, $string);
         }
@@ -1352,7 +1352,7 @@ class Text
         foreach ($patterns as $regex) {
             $string = (string)preg_replace_callback(
                 $regex,
-                function ($matches) use ($maskCharacter, $showLeading, $showTrailing) {
+                function ($matches) use ($maskCharacter, $showLeading, $showTrailing): string {
                     $match = $matches[0];
                     $matchLen = mb_strlen($match);
                     $middleLen = $matchLen - $showLeading - $showTrailing;

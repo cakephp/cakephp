@@ -285,7 +285,7 @@ class FormHelperTest extends TestCase
     {
         $context = 'My data';
         $stub = new StubContext();
-        $this->Form->addContextProvider('test', function ($request, $data) use ($context, $stub) {
+        $this->Form->addContextProvider('test', function ($request, $data) use ($context, $stub): StubContext {
             $this->assertInstanceOf(ServerRequest::class, $request);
             $this->assertSame($context, $data['entity']);
 
@@ -303,7 +303,7 @@ class FormHelperTest extends TestCase
     {
         $entity = new Article();
         $stub = new StubContext();
-        $this->Form->addContextProvider('orm', function ($request, $data) use ($stub) {
+        $this->Form->addContextProvider('orm', function ($request, $data) use ($stub): StubContext {
             return $stub;
         });
         $this->Form->create($entity);

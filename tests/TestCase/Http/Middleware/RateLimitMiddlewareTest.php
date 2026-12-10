@@ -193,7 +193,7 @@ class RateLimitMiddlewareTest extends TestCase
             'limit' => 10,
             'window' => 60,
             'cache' => 'rate_limit_test',
-            'costCallback' => function ($request) {
+            'costCallback' => function ($request): int {
                 return $request->getMethod() === 'POST' ? 5 : 1;
             },
         ]);
