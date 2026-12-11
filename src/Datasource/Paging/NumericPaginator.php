@@ -90,6 +90,26 @@ class NumericPaginator implements PaginatorInterface
      *   keys are counted, further keys are ignored. A sort key mapped to multiple
      *   fields in `sortableFields` counts as one key. Defaults to
      *   `NumericPaginator::MAX_SORT_KEYS`.
+     * - `stableSort` - Append tiebreaker fields to the order so that rows with
+     *   equal sort values are returned in a deterministic order across pages.
+     *   Accepts a field name, a list of field names, or a map of field names to
+     *   directions. Fields without a direction are sorted ascending. `true` uses
+     *   the repository's primary key. Fields already part of the order are
+     *   skipped. Defaults to `false`.
+     *
+     *   ```
+     *   'stableSort' => true,
+     *   'stableSort' => 'uuid',
+     *   'stableSort' => ['created' => 'desc', 'id' => 'asc'],
+     *   ```
+     *
+     *   Appending the tiebreaker changes the generated `ORDER BY`. An index that
+     *   only covers the sort field can no longer be used to avoid sorting, you
+     *   need a composite index on the sort field and the tiebreaker. Choose
+     *   tiebreaker fields and directions that match an existing index. Finders
+     *   that use `GROUP BY` or aggregates can fail under `ONLY_FULL_GROUP_BY` when
+     *   the tiebreaker is not part of the grouping, configure the fields
+     *   explicitly in that case.
      *
      * @var array<string, mixed>
      */
@@ -102,6 +122,7 @@ class NumericPaginator implements PaginatorInterface
         'finder' => 'all',
         'scope' => null,
         'maxSortKeys' => self::MAX_SORT_KEYS,
+        'stableSort' => false,
     ];
 
     /**
@@ -383,6 +404,7 @@ class NumericPaginator implements PaginatorInterface
 
         $options = $this->mergeOptions($params, $defaults);
         $options = $this->validateSort($object, $options);
+        $options = $this->addStableSort($object, $options);
         $options = $this->checkLimit($options);
 
         $options['page'] = max((int)$options['page'], 1);
@@ -736,6 +758,61 @@ class NumericPaginator implements PaginatorInterface
         }
 
         $options['order'] = $this->_prefix($object, $options['order'], $sortAllowed);
+
+        return $options;
+    }
+
+    /**
+     * Append a tiebreaker to the order so pages are stable when sort values repeat.
+     *
+     * This runs after `validateSort()` on purpose. The tiebreaker is configuration,
+     * not user input, so it must not be validated against `sortableFields`, must not
+     * become the reported `sort` param when there is no other order, and must be
+     * kept when an invalid sort key clears the order.
+     *
+     * @param \Cake\Datasource\RepositoryInterface $object Repository object.
+     * @param array<string, mixed> $options The pagination options being used for this request.
+     * @return array<string, mixed>
+     */
+    protected function addStableSort(RepositoryInterface $object, array $options): array
+    {
+        $stableSort = $options['stableSort'] ?? false;
+        if (!$stableSort || !is_array($options['order'] ?? null)) {
+            return $options;
+        }
+
+        if ($stableSort === true) {
+            if (!method_exists($object, 'getPrimaryKey')) {
+                return $options;
+            }
+            $fields = (array)$object->getPrimaryKey();
+        } else {
+            $fields = (array)$stableSort;
+        }
+
+        $modelAlias = $object->getAlias();
+        $tiebreaker = [];
+        foreach ($fields as $key => $value) {
+            if (is_string($key)) {
+                $field = $key;
+                $direction = is_string($value) ? strtolower($value) : null;
+                if (!in_array($direction, [SortField::ASC, SortField::DESC], true)) {
+                    throw new CakeException(sprintf(
+                        'Invalid `stableSort` direction for `%s`. Use `asc` or `desc`.',
+                        $field,
+                    ));
+                }
+            } elseif (is_string($value)) {
+                $field = $value;
+                $direction = SortField::ASC;
+            } else {
+                continue;
+            }
+            $tiebreaker[str_contains($field, '.') ? $field : $modelAlias . '.' . $field] = $direction;
+        }
+
+        // Fields already part of the order, prefixed or not, keep their direction.
+        $options['order'] = $this->mergeOrder($object, $options['order'], $tiebreaker);
 
         return $options;
     }

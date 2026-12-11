@@ -18,6 +18,12 @@ parameters:
 			identifier: missingType.iterableValue
 		- '#Class Cake\\Database\\Driver\\.+ not found.#'
 		- '#Class Cake\\Database\\Connection not found.#'
+		-
+			message: '#Cake\\Database\\TypeFactory#'
+			path: Paging/CursorPaginator.php
+		-
+			message: '#Cake\\Chronos\\ChronosDate#'
+			path: Paging/CursorPaginator.php
 		- '#Method Cake\\Datasource\\QueryInterface::aliasFields\(\) has invalid return type Cake\\Database\\Expression\\IdentifierExpression.#'
 		- '#Parameter \$fields of method Cake\\Datasource\\QueryInterface::aliasFields\(\) has invalid type Cake\\Database\\Expression\\IdentifierExpression.#'
 		-
