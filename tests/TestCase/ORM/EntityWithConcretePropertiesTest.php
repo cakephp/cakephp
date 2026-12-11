@@ -16,6 +16,8 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\ORM;
 
+use Cake\Core\Reflection\PropertyMetadataFactory;
+use Cake\Datasource\EntityInterface;
 use Cake\Datasource\EntityTrait;
 use Cake\Datasource\Exception\MissingPropertyException;
 use Cake\ORM\Entity;
@@ -23,7 +25,9 @@ use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use Mockery;
 use ReflectionClass;
+use ReflectionProperty;
 use stdClass;
+use TestApp\Core\PropertyMetadataParent;
 use TestApp\Model\Entity\UserWithProps;
 
 /**
@@ -1716,6 +1720,36 @@ class EntityWithConcretePropertiesTest extends TestCase
         // Restricted properties should return false
         $this->assertFalse($method->invoke(null, 'dirty'));
         $this->assertFalse($method->invoke(null, 'reflectionCache'));
+    }
+
+    /**
+     * Field lookup reuses warmed declarations and preserves the entity's field rules.
+     */
+    public function testGetReflectionPropertyReusesWarmEntityMetadata(): void
+    {
+        $entity = new class extends PropertyMetadataParent implements EntityInterface {
+            use EntityTrait;
+
+            /**
+             * A concrete property looked up before the attribute metadata is loaded.
+             */
+            protected string $coldField;
+        };
+
+        $lookup = new ReflectionClass($entity)->getMethod('getReflectionProperty');
+        $coldReflection = $lookup->invoke(null, 'coldField');
+        $this->assertInstanceOf(ReflectionProperty::class, $coldReflection);
+
+        $entity->getPatchable();
+        $declarations = PropertyMetadataFactory::forClass($entity::class);
+
+        $this->assertNotSame($declarations['coldField'][0], $coldReflection);
+        $this->assertSame($coldReflection, $lookup->invoke(null, 'coldField'));
+        $this->assertSame($declarations['title'][0], $lookup->invoke(null, 'title'));
+        $this->assertFalse($lookup->invoke(null, 'reference'));
+        $this->assertFalse($lookup->invoke(null, 'shared'));
+        $this->assertFalse($lookup->invoke(null, 'dirty'));
+        $this->assertFalse($lookup->invoke(null, 'missing'));
     }
 
     /**

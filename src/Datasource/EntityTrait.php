@@ -1565,6 +1565,8 @@ trait EntityTrait
      * negative-cache sentinel allows isset() to serve both cache hit
      * types with a single lookup.
      *
+     * Reuse property declarations once the entity's attribute metadata is loaded.
+     *
      * @param string $field The field name.
      */
     protected static function getReflectionProperty(string $field): ReflectionProperty|false
@@ -1575,11 +1577,24 @@ trait EntityTrait
             return static::$reflectionCache[$class][$field];
         }
 
-        if (isset(static::$restrictedProperties[$field]) || !property_exists(static::class, $field)) {
+        if (isset(static::$restrictedProperties[$field])) {
             return static::$reflectionCache[$class][$field] = false;
         }
 
-        $ref = new ReflectionProperty(static::class, $field);
+        if (isset(static::$entityFieldMetadata[$class])) {
+            $ref = PropertyMetadataFactory::forClass($class)[$field][0] ?? null;
+            if ($ref === null || ($ref->isPrivate() && $ref->getDeclaringClass()->name !== $class)) {
+                return static::$reflectionCache[$class][$field] = false;
+            }
+
+            return static::$reflectionCache[$class][$field] = $ref;
+        }
+
+        if (!property_exists($class, $field)) {
+            return static::$reflectionCache[$class][$field] = false;
+        }
+
+        $ref = new ReflectionProperty($class, $field);
 
         return static::$reflectionCache[$class][$field] = $ref->isStatic() ? false : $ref;
     }
