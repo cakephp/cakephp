@@ -232,15 +232,12 @@ class RedisEngineTest extends TestCase
         return [
             'password string' => ['secret', null],
             'credentials array' => [['cake', 'secret'], null],
-            'default username' => ['secret', 'default'],
-            'zero password' => ['0', null],
         ];
     }
 
     /**
-     * Test that the password is sent to auth() as-is when no username, or the
-     * `default` username, is configured. Keeps support for passing
-     * `['user', 'secret']` as the password and for Redis < 6.
+     * Test that the password is sent to auth() as-is when no username is configured.
+     * Keeps support for passing `['user', 'secret']` as the password.
      */
     #[DataProvider('passwordOnlyProvider')]
     public function testConnectWithPasswordOnly(array|string $password, ?string $username): void
@@ -288,11 +285,10 @@ class RedisEngineTest extends TestCase
             'username without password' => ['cake', false, false],
             'password only' => [null, 'secret', 'secret'],
             'credentials array as password' => [null, ['cake', 'secret'], ['cake', 'secret']],
-            'default username' => ['default', 'secret', 'secret'],
+            'default username' => ['default', 'secret', ['default', 'secret']],
             'username and password' => ['cake', 'secret', ['cake', 'secret']],
             'empty username' => ['', 'secret', 'secret'],
             'zero username' => ['0', 'secret', ['0', 'secret']],
-            'zero password' => ['cake', '0', ['cake', '0']],
         ];
     }
 
@@ -587,11 +583,9 @@ class RedisEngineTest extends TestCase
     {
         return [
             'password only' => [null, 'secret', ''],
-            'default username' => ['default', 'secret', ''],
             'username' => ['cake', 'secret', ':cake'],
-            'credentials array as password' => [null, ['cake', 'secret'], ':cake'],
-            'associative credentials array as password' => [null, ['user' => 'cake', 'pass' => 'secret'], ':cake'],
-            'default user in credentials array' => [null, ['default', 'secret'], ''],
+            'default username' => ['default', 'secret', ':default'],
+            'credentials array as password' => [null, ['cake', 'secret'], ''],
         ];
     }
 

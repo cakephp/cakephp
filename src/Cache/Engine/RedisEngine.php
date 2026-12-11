@@ -281,7 +281,7 @@ class RedisEngine extends CacheEngine
             return false;
         }
 
-        if ($return && $this->hasCredential($this->_config['password'])) {
+        if ($return && $this->_config['password']) {
             $return = $this->_Redis->auth($this->authCredentials());
         }
         if ($return) {
@@ -294,19 +294,15 @@ class RedisEngine extends CacheEngine
     /**
      * Get the credentials to authenticate with.
      *
-     * Returns `[username, password]` when both are configured. Otherwise, and
-     * for the `default` user so Redis < 6 keeps working, `password` is returned as-is.
+     * Returns `[username, password]` when both are configured. If only a password
+     * is set, the password is returned on its own.
      *
      * @return mixed
      */
     protected function authCredentials(): mixed
     {
-        $username = $this->_config['username'];
-        if (
-            $this->hasCredential($username) &&
-            $username !== 'default' &&
-            $this->hasCredential($this->_config['password'])
-        ) {
+        $username = $this->authUser();
+        if ($username !== null && $this->_config['password']) {
             return [$username, $this->_config['password']];
         }
 
@@ -314,39 +310,18 @@ class RedisEngine extends CacheEngine
     }
 
     /**
-     * Get the ACL user that the connection authenticates as.
+     * Get the ACL user configured with the `username` option.
      *
-     * Covers both the `username` option and a `['user', 'secret']` or
-     * `['user' => ..., 'pass' => ...]` credentials array set as `password`.
-     *
-     * @return string|null The user, or null when none is set or it is `default`.
+     * @return string|null The user, or null when none is set.
      */
     protected function authUser(): ?string
     {
-        $credentials = $this->authCredentials();
-        if (!is_array($credentials) || count($credentials) < 2) {
+        $username = $this->_config['username'] ?? null;
+        if ($username === null || $username === '') {
             return null;
         }
 
-        $user = $credentials['user'] ?? $credentials[0] ?? null;
-        if (!$this->hasCredential($user) || $user === 'default') {
-            return null;
-        }
-
-        return (string)$user;
-    }
-
-    /**
-     * Check whether a username or password is set.
-     *
-     * Unlike a truthy check, values such as `'0'` are treated as set.
-     *
-     * @param mixed $value The configured username or password.
-     * @return bool
-     */
-    protected function hasCredential(mixed $value): bool
-    {
-        return !in_array($value, [null, false, '', []], true);
+        return (string)$username;
     }
 
     /**
