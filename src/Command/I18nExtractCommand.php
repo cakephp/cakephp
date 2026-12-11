@@ -25,8 +25,11 @@ use Cake\Core\Configure;
 use Cake\Core\Exception\CakeException;
 use Cake\Core\Plugin;
 use Cake\Database\Type\Attribute\Label;
+use Cake\I18n\Extractor\ExtractorInterface;
+use Cake\I18n\Extractor\MessageCatalog;
 use Cake\Utility\Filesystem;
 use Cake\Utility\Fs\Finder;
+use Cake\Utility\Fs\Path;
 use Cake\Utility\Inflector;
 use ReflectionClass;
 use Throwable;
@@ -107,6 +110,13 @@ class I18nExtractCommand extends Command
     protected int $_countMarkerError = 0;
 
     /**
+     * Extractors for additional file types.
+     *
+     * @var array<\Cake\I18n\Extractor\ExtractorInterface>|null
+     */
+    protected ?array $extractors = null;
+
+    /**
      * @inheritDoc
      */
     public static function defaultName(): string
@@ -120,6 +130,91 @@ class I18nExtractCommand extends Command
     public static function getDescription(): string
     {
         return 'Extract i18n POT files from application source files.';
+    }
+
+    /**
+     * Add an extractor for an additional file type.
+     *
+     * Extractors added later take precedence over earlier ones when
+     * their file patterns overlap.
+     *
+     * @param \Cake\I18n\Extractor\ExtractorInterface $extractor The extractor.
+     * @return $this
+     */
+    public function addExtractor(ExtractorInterface $extractor)
+    {
+        $this->extractors = $this->getExtractors();
+        $this->extractors[] = $extractor;
+
+        return $this;
+    }
+
+    /**
+     * Get the extractors for additional file types.
+     *
+     * On first access the extractors configured in `I18n.extractors` are loaded.
+     * Entries can be class names or extractor instances.
+     *
+     * @return array<\Cake\I18n\Extractor\ExtractorInterface>
+     * @throws \Cake\Core\Exception\CakeException When a configured extractor is invalid.
+     */
+    public function getExtractors(): array
+    {
+        if ($this->extractors !== null) {
+            return $this->extractors;
+        }
+
+        $this->extractors = [];
+        foreach ((array)Configure::read('I18n.extractors', []) as $extractor) {
+            if (is_string($extractor) && is_a($extractor, ExtractorInterface::class, true)) {
+                $extractor = new $extractor();
+            }
+            if (!$extractor instanceof ExtractorInterface) {
+                throw new CakeException(sprintf(
+                    'Extractors configured in `I18n.extractors` must implement `%s`, got `%s`.',
+                    ExtractorInterface::class,
+                    is_string($extractor) ? $extractor : get_debug_type($extractor),
+                ));
+            }
+            $this->extractors[] = $extractor;
+        }
+
+        return $this->extractors;
+    }
+
+    /**
+     * Get the file name patterns of the files to search for translatable strings.
+     *
+     * @return array<string>
+     */
+    protected function getFilePatterns(): array
+    {
+        $patterns = ['*.php'];
+        foreach ($this->getExtractors() as $extractor) {
+            $patterns = array_merge($patterns, $extractor->getFilePatterns());
+        }
+
+        return array_values(array_unique($patterns));
+    }
+
+    /**
+     * Find the extractor responsible for a file.
+     *
+     * @param string $file The file path.
+     * @return \Cake\I18n\Extractor\ExtractorInterface|null The extractor or null if the built-in PHP parser is used.
+     */
+    protected function findExtractor(string $file): ?ExtractorInterface
+    {
+        $filename = basename($file);
+        foreach (array_reverse($this->getExtractors()) as $extractor) {
+            foreach ($extractor->getFilePatterns() as $pattern) {
+                if (Path::matches($pattern, $filename)) {
+                    return $extractor;
+                }
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -409,16 +504,7 @@ class I18nExtractCommand extends Command
         $progress->init(['total' => count($this->_files)]);
         $isVerbose = $args->getOption('verbose');
 
-        $functions = [
-            '__' => ['singular'],
-            '__n' => ['singular', 'plural'],
-            '__d' => ['domain', 'singular'],
-            '__dn' => ['domain', 'singular', 'plural'],
-            '__x' => ['context', 'singular'],
-            '__xn' => ['context', 'singular', 'plural'],
-            '__dx' => ['domain', 'context', 'singular'],
-            '__dxn' => ['domain', 'context', 'singular', 'plural'],
-        ];
+        $functions = MessageCatalog::TRANSLATION_FUNCTIONS;
         $pattern = '/(' . implode('|', array_keys($functions)) . ')\s*\(/';
 
         foreach ($this->_files as $file) {
@@ -429,7 +515,10 @@ class I18nExtractCommand extends Command
 
             $code = (string)file_get_contents($file);
 
-            if (preg_match($pattern, $code) === 1) {
+            $extractor = $this->findExtractor($file);
+            if ($extractor !== null) {
+                $this->extractWithExtractor($io, $extractor, $file, $code);
+            } elseif (preg_match($pattern, $code) === 1) {
                 $allTokens = token_get_all($code);
 
                 $this->_tokens = [];
@@ -445,13 +534,67 @@ class I18nExtractCommand extends Command
                 }
             }
 
-            $this->extractFileReflection($file, $code);
+            if ($extractor === null) {
+                $this->extractFileReflection($file, $code);
+            }
 
             if (!$isVerbose) {
                 $progress->increment(1);
                 $progress->draw();
             }
         }
+    }
+
+    /**
+     * Extract messages from a file using an extractor.
+     *
+     * @param \Cake\Console\ConsoleIo $io The io instance
+     * @param \Cake\I18n\Extractor\ExtractorInterface $extractor The extractor.
+     * @param string $file The file being processed.
+     * @param string $code The file contents.
+     */
+    protected function extractWithExtractor(
+        ConsoleIo $io,
+        ExtractorInterface $extractor,
+        string $file,
+        string $code,
+    ): void {
+        $catalog = new MessageCatalog();
+        $extractor->extract($file, $code, $catalog);
+
+        foreach ($catalog->getMessages() as $message) {
+            $details = [
+                'file' => '.' . str_replace(ROOT, '', $message['file'] ?? $file),
+                'line' => $message['line'],
+            ];
+            if ($message['plural'] !== null) {
+                $details['msgid_plural'] = $this->escapeString($message['plural']);
+            }
+            if ($message['context'] !== null) {
+                $details['msgctxt'] = $this->escapeString($message['context']);
+            }
+            $this->_addTranslation($message['domain'], $this->escapeString($message['msgid']), $details);
+        }
+
+        foreach ($catalog->getErrors() as $error) {
+            $this->reportMarkerError(
+                $io,
+                $error['file'] ?? $file,
+                $error['line'],
+                $error['marker'],
+                $error['content'],
+            );
+        }
+    }
+
+    /**
+     * Escape a raw string for use in a translation template.
+     *
+     * @param string $string The raw string.
+     */
+    protected function escapeString(string $string): string
+    {
+        return addcslashes(str_replace("\r\n", "\n", $string), "\0..\37\\\"");
     }
 
     /**
@@ -805,6 +948,28 @@ class I18nExtractCommand extends Command
     }
 
     /**
+     * Indicate an invalid marker reported by an extractor
+     *
+     * @param \Cake\Console\ConsoleIo $io The io instance.
+     * @param string $file File where invalid marker resides
+     * @param int $line Line number
+     * @param string $marker Marker found
+     * @param string $content The invalid marker content
+     */
+    protected function reportMarkerError(ConsoleIo $io, string $file, int $line, string $marker, string $content): void
+    {
+        if (!str_contains($file, CAKE_CORE_INCLUDE_PATH)) {
+            $this->_countMarkerError++;
+        }
+
+        if (!$this->_markerError) {
+            return;
+        }
+
+        $io->error(sprintf("Invalid marker content in %s:%s\n* %s(%s)\n", $file, $line, $marker, $content));
+    }
+
+    /**
      * Extract Label attribute strings from a PHP file using reflection.
      *
      * @param string $file Absolute path to the file being processed.
@@ -939,10 +1104,11 @@ class I18nExtractCommand extends Command
                 continue;
             }
             $path .= DIRECTORY_SEPARATOR;
-            $files = (new Finder())
-                ->in($path)
-                ->name('*.php')
-                ->files();
+            $finder = (new Finder())->in($path);
+            foreach ($this->getFilePatterns() as $filePattern) {
+                $finder->name($filePattern);
+            }
+            $files = $finder->files();
             foreach ($files as $file) {
                 $this->_files[] = $file->getPathname();
             }
