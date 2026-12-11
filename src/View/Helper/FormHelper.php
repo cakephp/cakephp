@@ -2082,7 +2082,7 @@ class FormHelper extends Helper
         unset($options['secure']);
 
         $isUrl = str_contains($caption, '://');
-        $isImage = preg_match('/\.(jpg|jpe|jpeg|jxl|gif|png|ico|webp|avif|avifs)$/', $caption);
+        $isImage = preg_match('/\.(jpg|jpe|jpeg|jxl|gif|png|ico|webp|avif|avifs)\z/', $caption);
 
         $type = $options['type'];
         unset($options['type']);

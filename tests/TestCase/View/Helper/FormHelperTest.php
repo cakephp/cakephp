@@ -8031,6 +8031,15 @@ class FormHelperTest extends TestCase
         ];
         $this->assertHtml($expected, $result);
 
+        $caption = "diagram.png\n";
+        $result = $this->Form->submit($caption);
+        $expected = [
+            'div' => ['class' => 'submit'],
+            'input' => ['type' => 'submit', 'value' => $caption],
+            '/div',
+        ];
+        $this->assertHtml($expected, $result);
+
         foreach (['jxl', 'webp', 'avif', 'avifs'] as $extension) {
             $result = $this->Form->submit('submit.' . $extension);
             $expected = [

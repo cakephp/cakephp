@@ -47,7 +47,7 @@ class TranslatorRegistry
      *
      * @var string
      */
-    protected const PREFIX_PATTERN = '/^[A-Za-z0-9._-]+$/';
+    protected const PREFIX_PATTERN = '/^[A-Za-z0-9._-]+\z/';
 
     /**
      * A registry to retain translator objects, keyed by prefix bucket, name and locale.

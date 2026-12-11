@@ -666,7 +666,17 @@ class ServerRequestTest extends TestCase
     }
 
     /**
-     * Test getProtocolVersion()
+     * Tests that a method token with a trailing line feed is invalid.
+     */
+    public function testWithMethodRejectsTrailingLineFeed(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        (new ServerRequest())->withMethod("PUT\n");
+    }
+
+    /**
+     * Tests protocol extraction and the default for a missing or invalid server value.
      */
     public function testGetProtocolVersion(): void
     {
@@ -678,6 +688,11 @@ class ServerRequestTest extends TestCase
             'environment' => ['SERVER_PROTOCOL' => 'HTTP/1.0'],
         ]);
         $this->assertSame('1.0', $request->getProtocolVersion());
+
+        $request = new ServerRequest([
+            'environment' => ['SERVER_PROTOCOL' => "HTTP/1.0\n"],
+        ]);
+        $this->assertSame('1.1', $request->getProtocolVersion());
     }
 
     /**

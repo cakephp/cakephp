@@ -844,7 +844,7 @@ class NumericPaginator implements PaginatorInterface
         }
 
         // Check for combined sort-direction format (e.g., 'title-asc' or 'title-desc')
-        if (preg_match('/^(.+)-(asc|desc)$/i', $sortKey, $matches)) {
+        if (preg_match('/^(.+)-(asc|desc)\z/i', $sortKey, $matches)) {
             $sortKey = $matches[1];
             $direction = strtolower($matches[2]);
             $directionSpecified = true;

@@ -183,7 +183,10 @@ class FormProtector
     /**
      * Add to the list of fields that are currently unlocked.
      *
-     * Unlocked fields are not included in the field hash.
+     * Unlocked fields are not included in the field hash. Fields
+     * are suffix matched so `id` will unlock `Comments.id`.
+     * However, to unlock a field with a locked value (like a hidden input)
+     * you need to provide an exact match for the field name.
      *
      * @param string $name The dot separated name for the field.
      * @return $this
