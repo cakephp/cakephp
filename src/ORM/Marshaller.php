@@ -840,7 +840,9 @@ class Marshaller
             $nested = (array)$associated['_joinData'];
         }
 
-        $options['accessibleFields'] = ['_joinData' => true];
+        if (!isset($options['accessibleFields'])) {
+            $options['accessibleFields'] = ['_joinData' => true];
+        }
 
         $records = $this->mergeMany($original, $value, $options);
         foreach ($records as $record) {
