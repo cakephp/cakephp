@@ -381,7 +381,7 @@ class ValidatorTest extends TestCase
     {
         $validator = new Validator();
         $require = true;
-        $validator->requirePresence('title', function ($context) use (&$require) {
+        $validator->requirePresence('title', function ($context) use (&$require): bool {
             $this->assertEquals([], $context['data']);
             $this->assertEquals(['default' => Validation::class], $context['providers']);
             $this->assertSame('title', $context['field']);
@@ -1354,7 +1354,7 @@ class ValidatorTest extends TestCase
     {
         $validator = new Validator();
         $allow = true;
-        $validator->allowEmptyString('title', null, function ($context) use (&$allow) {
+        $validator->allowEmptyString('title', null, function ($context) use (&$allow): bool {
             $this->assertEquals([], $context['data']);
             $this->assertEquals(['default' => Validation::class], $context['providers']);
             $this->assertTrue($context['newRecord']);
@@ -1375,7 +1375,7 @@ class ValidatorTest extends TestCase
     {
         $validator = new Validator();
         $prevent = true;
-        $validator->notEmptyString('title', 'error message', function ($context) use (&$prevent) {
+        $validator->notEmptyString('title', 'error message', function ($context) use (&$prevent): bool {
             $this->assertEquals([], $context['data']);
             $this->assertEquals(['default' => Validation::class], $context['providers']);
             $this->assertFalse($context['newRecord']);

@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Container\Definition;
 
 use Cake\Container\Argument\Literal;
+use Cake\Container\Argument\Literal\StringArgument;
 use Cake\Container\Argument\ResolvableArgument;
 use Cake\Container\Container;
 use Cake\Container\Definition\Definition;
@@ -17,7 +18,7 @@ class DefinitionTest extends TestCase
 {
     public function testDefinitionResolvesClosureWithDefinedArgs(): void
     {
-        $definition = new Definition('callable', function (...$args) {
+        $definition = new Definition('callable', function (...$args): string {
             return implode(' ', $args);
         });
 
@@ -28,7 +29,7 @@ class DefinitionTest extends TestCase
 
     public function testDefinitionResolvesClosureReturningRawArgument(): void
     {
-        $definition = new Definition('callable', function () {
+        $definition = new Definition('callable', function (): StringArgument {
             return new Literal\StringArgument('hello world');
         });
 

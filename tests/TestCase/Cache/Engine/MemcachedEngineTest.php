@@ -269,7 +269,7 @@ class MemcachedEngineTest extends TestCase
     public function testJsonSerializerThrowException(): void
     {
         $this->skipIf(
-            (bool)Memcached::HAVE_JSON,
+            Memcached::HAVE_JSON,
             'Memcached extension is compiled with json support',
         );
 
@@ -296,7 +296,7 @@ class MemcachedEngineTest extends TestCase
             'Memcached::HAVE_MSGPACK constant is not available in Memcached below 3.0.0',
         );
         $this->skipIf(
-            (bool)Memcached::HAVE_MSGPACK,
+            Memcached::HAVE_MSGPACK,
             'Memcached extension is compiled with msgpack support',
         );
 
@@ -319,7 +319,7 @@ class MemcachedEngineTest extends TestCase
     public function testIgbinarySerializerThrowException(): void
     {
         $this->skipIf(
-            (bool)Memcached::HAVE_IGBINARY,
+            Memcached::HAVE_IGBINARY,
             'Memcached extension is compiled with igbinary support',
         );
 

@@ -2029,7 +2029,7 @@ class IntegrationTestTraitTest extends TestCase
      */
     public function testHandleWithMockServices(): void
     {
-        $this->mockService(stdClass::class, function () {
+        $this->mockService(stdClass::class, function (): stdClass {
             return json_decode('{"mock":true}');
         });
         $this->get('/dependencies/requiredDep');
@@ -2055,10 +2055,10 @@ class IntegrationTestTraitTest extends TestCase
      */
     public function testHandleWithMockServicesOverwrite(): void
     {
-        $this->mockService(stdClass::class, function () {
+        $this->mockService(stdClass::class, function (): stdClass {
             return json_decode('{"first":true}');
         });
-        $this->mockService(stdClass::class, function () {
+        $this->mockService(stdClass::class, function (): stdClass {
             return json_decode('{"second":true}');
         });
         $this->get('/dependencies/requiredDep');
@@ -2071,7 +2071,7 @@ class IntegrationTestTraitTest extends TestCase
      */
     public function testHandleWithMockServicesUnset(): void
     {
-        $this->mockService(stdClass::class, function () {
+        $this->mockService(stdClass::class, function (): stdClass {
             return json_decode('{"first":true}');
         });
         $this->removeMockService(stdClass::class);

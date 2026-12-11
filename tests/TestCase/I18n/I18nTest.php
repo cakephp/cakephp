@@ -209,7 +209,7 @@ class I18nTest extends TestCase
             }
         };
 
-        I18n::config('custom', function ($domain, $locale) use ($loader) {
+        I18n::config('custom', function ($domain, $locale) use ($loader): object {
             return new $loader(
                 $domain,
                 $locale,
@@ -752,7 +752,7 @@ class I18nTest extends TestCase
      */
     public function testLoaderFactory(): void
     {
-        I18n::config('custom', function (string $name, string $locale) {
+        I18n::config('custom', function (string $name, string $locale): Package {
             $this->assertSame('custom', $name);
             $package = new Package('default');
 
@@ -796,7 +796,7 @@ class I18nTest extends TestCase
      */
     public function testFallbackLoaderFactory(): void
     {
-        I18n::config(TranslatorRegistry::FALLBACK_LOADER, function (string $name, string $locale) {
+        I18n::config(TranslatorRegistry::FALLBACK_LOADER, function (string $name, string $locale): Package {
             $package = new Package('default');
 
             if ($name === 'custom') {
@@ -908,7 +908,7 @@ class I18nTest extends TestCase
 
             return $package;
         }, 'fr_FR');
-        I18n::config('custom', function ($name, $locale) {
+        I18n::config('custom', function ($name, $locale): Package {
             $this->assertSame('custom', $name);
             $package = new Package('default');
             $package->setMessages([

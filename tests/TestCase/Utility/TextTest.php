@@ -102,7 +102,7 @@ class TextTest extends TestCase
     public function testUuidGenerationWithClosure(): void
     {
         $customUuid = 'custom-uuid-12345678-1234-1234-1234-123456789012';
-        Configure::write('Text.uuidGenerator', function () use ($customUuid) {
+        Configure::write('Text.uuidGenerator', function () use ($customUuid): string {
             return $customUuid;
         });
 

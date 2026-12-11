@@ -61,7 +61,7 @@ class ConditionDecoratorTest extends TestCase
      */
     public function testCascadingEvents(): void
     {
-        $callable = function (EventInterface $event) {
+        $callable = function (EventInterface $event): EventInterface {
             $event->setData('counter', $event->getData('counter') + 1);
 
             return $event;

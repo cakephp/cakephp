@@ -177,7 +177,7 @@ class RequestActionController extends AppController
     public function uploaded_files(): Response
     {
         $files = Hash::flatten($this->request->getUploadedFiles());
-        $names = collection($files)->map(function (UploadedFileInterface $file) {
+        $names = collection($files)->map(function (UploadedFileInterface $file): ?string {
             return $file->getClientFilename();
         });
 

@@ -18,6 +18,7 @@ namespace Cake\TestSuite;
 use Cake\Database\Connection;
 use Cake\Database\DriverFeatureEnum;
 use Cake\Database\Log\QueryLogger;
+use Cake\Database\Schema\TableSchemaInterface;
 use Cake\Datasource\ConnectionManager;
 use Closure;
 
@@ -94,7 +95,7 @@ class ConnectionHelper
 
         $tables = $tables !== null ? array_intersect($tables, $allTables) : $allTables;
         /** @var array<\Cake\Database\Schema\TableSchema> $schemas Specify type for psalm */
-        $schemas = array_map(fn(string $table) => $collection->describe($table), $tables);
+        $schemas = array_map(fn(string $table): TableSchemaInterface => $collection->describe($table), $tables);
 
         $dialect = $connection->getWriteDriver()->schemaDialect();
         foreach ($schemas as $schema) {
@@ -124,7 +125,7 @@ class ConnectionHelper
         $allTables = $collection->listTablesWithoutViews();
         $tables = $tables !== null ? array_intersect($tables, $allTables) : $allTables;
         /** @var array<\Cake\Database\Schema\TableSchema> $schemas Specify type for psalm */
-        $schemas = array_map(fn(string $table) => $collection->describe($table), $tables);
+        $schemas = array_map(fn(string $table): TableSchemaInterface => $collection->describe($table), $tables);
 
         self::runWithoutConstraints($connection, function (Connection $connection) use ($schemas): void {
             $dialect = $connection->getWriteDriver()->schemaDialect();

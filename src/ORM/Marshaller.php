@@ -446,7 +446,7 @@ class Marshaller
         if ($conditions !== []) {
             /** @var \Traversable<\Cake\Datasource\EntityInterface> $results */
             $results = $target->find()
-                ->andWhere(fn(QueryExpression $exp) => $exp->or($conditions))
+                ->andWhere(fn(QueryExpression $exp): QueryExpression => $exp->or($conditions))
                 ->all();
 
             $keyFields = array_keys($primaryKey);
@@ -691,7 +691,7 @@ class Marshaller
         $primary = (array)$this->_table->getPrimaryKey();
 
         $indexed = (new Collection($data))
-            ->groupBy(function ($el) use ($primary) {
+            ->groupBy(function ($el) use ($primary): string {
                 $keys = [];
                 foreach ($primary as $key) {
                     $keys[] = $el[$key] ?? '';
@@ -723,7 +723,7 @@ class Marshaller
         }
 
         $conditions = (new Collection($indexed))
-            ->map(function ($data, $key) {
+            ->map(function ($data, $key): array {
                 return explode(';', (string)$key);
             })
             ->filter(fn($keys): bool => count(Hash::filter($keys)) === count($primary))

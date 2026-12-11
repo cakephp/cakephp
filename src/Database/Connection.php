@@ -289,7 +289,9 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      */
     public function execute(string $sql, array $params = [], array $types = []): StatementInterface
     {
-        return $this->getDisconnectRetry()->run(fn() => $this->getWriteDriver()->execute($sql, $params, $types));
+        return $this->getDisconnectRetry()->run(
+            fn(): StatementInterface => $this->getWriteDriver()->execute($sql, $params, $types),
+        );
     }
 
     /**
@@ -301,7 +303,9 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      */
     public function run(Query $query): StatementInterface
     {
-        return $this->getDisconnectRetry()->run(fn() => $this->getDriver($query->getConnectionRole())->run($query));
+        return $this->getDisconnectRetry()->run(
+            fn(): StatementInterface => $this->getDriver($query->getConnectionRole())->run($query),
+        );
     }
 
     /**

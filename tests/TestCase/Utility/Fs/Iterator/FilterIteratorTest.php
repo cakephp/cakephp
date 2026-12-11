@@ -227,7 +227,7 @@ class FilterIteratorTest extends TestCase
         $recursiveIterator = new RecursiveIteratorIterator($iterator);
         $filtered = new CallbackFilterIterator(
             $recursiveIterator,
-            fn(SplFileInfo $file) => str_ends_with($file->getFilename(), '.php'),
+            fn(SplFileInfo $file): bool => str_ends_with($file->getFilename(), '.php'),
             $this->root,
         );
 

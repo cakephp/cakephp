@@ -18,6 +18,7 @@ namespace Cake\ORM\Behavior;
 
 use Cake\Collection\CollectionInterface;
 use Cake\Collection\Iterator\TreeIterator;
+use Cake\Collection\Iterator\TreePrinter;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Expression\QueryExpression;
@@ -506,7 +507,7 @@ class TreeBehavior extends Behavior
         ?string $spacer = null,
     ): SelectQuery {
         return $query->formatResults(
-            function (CollectionInterface $results) use ($keyPath, $valuePath, $spacer) {
+            function (CollectionInterface $results) use ($keyPath, $valuePath, $spacer): TreePrinter {
                 $keyPath ??= $this->_getPrimaryKey();
                 $valuePath ??= $this->_table->getDisplayField();
                 $spacer ??= '_';
@@ -533,7 +534,7 @@ class TreeBehavior extends Behavior
      */
     public function removeFromTree(EntityInterface $node): EntityInterface|false
     {
-        return $this->_table->getConnection()->transactional(function () use ($node) {
+        return $this->_table->getConnection()->transactional(function () use ($node): EntityInterface|false {
             $this->_ensureFields($node);
 
             return $this->_removeFromTree($node);
@@ -598,7 +599,7 @@ class TreeBehavior extends Behavior
             return false;
         }
 
-        return $this->_table->getConnection()->transactional(function () use ($node, $number) {
+        return $this->_table->getConnection()->transactional(function () use ($node, $number): EntityInterface {
             $this->_ensureFields($node);
 
             return $this->_moveUp($node, $number);
@@ -686,7 +687,7 @@ class TreeBehavior extends Behavior
             return false;
         }
 
-        return $this->_table->getConnection()->transactional(function () use ($node, $number) {
+        return $this->_table->getConnection()->transactional(function () use ($node, $number): EntityInterface {
             $this->_ensureFields($node);
 
             return $this->_moveDown($node, $number);

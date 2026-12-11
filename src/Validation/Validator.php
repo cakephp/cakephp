@@ -530,7 +530,13 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         $extra = array_filter(['message' => $message, 'on' => $when]);
 
         $validationSet = $this->field($field);
-        $validationSet->add(static::NESTED, $extra + ['rule' => function ($value, $context) use ($validator, $message) {
+        $validationSet->add(static::NESTED, $extra + ['rule' => function (
+            $value,
+            $context,
+        ) use (
+            $validator,
+            $message,
+        ): bool|array {
             if (!is_array($value)) {
                 return false;
             }
@@ -578,7 +584,13 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         $extra = array_filter(['message' => $message, 'on' => $when]);
 
         $validationSet = $this->field($field);
-        $validationSet->add(static::NESTED, $extra + ['rule' => function ($value, $context) use ($validator, $message) {
+        $validationSet->add(static::NESTED, $extra + ['rule' => function (
+            $value,
+            $context,
+        ) use (
+            $validator,
+            $message,
+        ): bool|array {
             if (!is_array($value)) {
                 return false;
             }
@@ -2090,7 +2102,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         }
 
         if ($message === null) {
-            $cases = array_map(fn(BackedEnum $case) => $case->value, $enumClassName::cases());
+            $cases = array_map(fn(BackedEnum $case): int|string => $case->value, $enumClassName::cases());
             $caseOptions = implode('`, `', $cases);
             if (!$this->_useI18n) {
                 $message = sprintf('The provided value must be one of `%s`', $caseOptions);

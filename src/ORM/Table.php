@@ -391,7 +391,7 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
     {
         if ($this->_table === null) {
             $table = namespaceSplit(static::class);
-            $table = substr((string)end($table), 0, -5) ?: $this->_alias;
+            $table = substr(end($table), 0, -5) ?: $this->_alias;
             if (!$table) {
                 throw new CakeException(
                     'You must specify either the `alias` or the `table` option for the constructor.',
@@ -423,7 +423,7 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
     {
         if ($this->_alias === null) {
             $alias = namespaceSplit(static::class);
-            $alias = substr((string)end($alias), 0, -5) ?: $this->_table;
+            $alias = substr(end($alias), 0, -5) ?: $this->_table;
             if (!$alias) {
                 throw new CakeException(
                     'You must specify either the `alias` or the `table` option for the constructor.',
@@ -1493,7 +1493,7 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
             ['keyField', 'valueField', 'groupField'],
         );
 
-        return $query->formatResults(fn(CollectionInterface $results) => $results->combine(
+        return $query->formatResults(fn(CollectionInterface $results): CollectionInterface => $results->combine(
             $options['keyField'],
             $options['valueField'],
             $options['groupField'],
@@ -1532,7 +1532,7 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
 
         $options = $this->_setFieldMatchers(compact('keyField', 'parentField'), ['keyField', 'parentField']);
 
-        return $query->formatResults(fn(CollectionInterface $results) => $results->nest(
+        return $query->formatResults(fn(CollectionInterface $results): CollectionInterface => $results->nest(
             $options['keyField'],
             $options['parentField'],
             $nestingKey,
@@ -1628,7 +1628,7 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
         }
         if (count($key) !== count($primaryKey)) {
             $primaryKey = $primaryKey ?: [null];
-            $primaryKey = array_map(function ($key) {
+            $primaryKey = array_map(function ($key): string {
                 return var_export($key, true);
             }, $primaryKey);
 
@@ -1750,7 +1750,7 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
         ]);
 
         $entity = $this->_executeTransaction(
-            fn() => $this->_processFindOrCreate($search, $callback, $options->getArrayCopy()),
+            fn(): array|EntityInterface => $this->_processFindOrCreate($search, $callback, $options->getArrayCopy()),
             $options['atomic'],
         );
 
@@ -2075,7 +2075,7 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
         }
 
         $success = $this->_executeTransaction(
-            fn() => $this->_processSave($entity, $options),
+            fn(): EntityInterface|false => $this->_processSave($entity, $options),
             $options['atomic'],
         );
 
@@ -2552,7 +2552,7 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
         ]);
 
         $success = $this->_executeTransaction(
-            fn() => $this->_processDelete($entity, $options),
+            fn(): bool => $this->_processDelete($entity, $options),
             $options['atomic'],
         );
 

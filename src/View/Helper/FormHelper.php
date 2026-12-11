@@ -2537,7 +2537,7 @@ class FormHelper extends Helper
             if (is_array($first)) {
                 $disabled = array_filter(
                     $options['options'],
-                    fn(array $i) => in_array($i['value'], $options['disabled'], true),
+                    fn(array $i): bool => in_array($i['value'], $options['disabled'], true),
                 );
 
                 return $disabled !== [];
@@ -2695,8 +2695,8 @@ class FormHelper extends Helper
         $diff = array_diff($sources, $this->supportedValueSources);
 
         if ($diff) {
-            array_walk($diff, fn(string &$x) => $x = "`{$x}`");
-            array_walk($this->supportedValueSources, fn(string &$x) => $x = "`{$x}`");
+            array_walk($diff, fn(string &$x): string => $x = "`{$x}`");
+            array_walk($this->supportedValueSources, fn(string &$x): string => $x = "`{$x}`");
             throw new InvalidArgumentException(sprintf(
                 'Invalid value source(s): %s. Valid values are: %s.',
                 implode(', ', $diff),

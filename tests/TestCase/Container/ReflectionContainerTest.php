@@ -136,7 +136,7 @@ class ReflectionContainerTest extends TestCase
     {
         $container = new ReflectionContainer();
 
-        $foo = $container->call(function (Foo $foo) {
+        $foo = $container->call(function (Foo $foo): Foo {
             return $foo;
         });
 

@@ -121,7 +121,7 @@ class EnumLabelTraitTest extends TestCase
         Cache::clear('_cake_translations_');
         I18n::clear();
 
-        I18n::setTranslator('default', function () {
+        I18n::setTranslator('default', function (): Package {
             $package = new Package();
             $package->setMessages([
                 'Published' => 'Publié',
@@ -149,7 +149,7 @@ class EnumLabelTraitTest extends TestCase
         Cache::clear('_cake_translations_');
         I18n::clear();
 
-        I18n::setTranslator('default', function () {
+        I18n::setTranslator('default', function (): Package {
             $package = new Package();
             $package->setMessages([
                 'Article is a draft' => [
@@ -174,7 +174,7 @@ class EnumLabelTraitTest extends TestCase
         Cache::clear('_cake_translations_');
         I18n::clear();
 
-        I18n::setTranslator('news', function () {
+        I18n::setTranslator('news', function (): Package {
             $package = new Package();
             $package->setMessages([
                 'Article is published in the news domain' => [
