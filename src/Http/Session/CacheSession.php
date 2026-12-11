@@ -52,6 +52,14 @@ class CacheSession extends AbstractSession
     }
 
     /**
+     * @inheritDoc
+     */
+    public function validateId(string $id): bool
+    {
+        return Cache::pool($this->_options['config'])->has($id);
+    }
+
+    /**
      * Method used to read from a cache session.
      *
      * @param string $id ID that uniquely identifies session in cache.

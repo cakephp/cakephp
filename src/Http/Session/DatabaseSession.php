@@ -82,6 +82,17 @@ class DatabaseSession extends AbstractSession
     }
 
     /**
+     * @inheritDoc
+     */
+    public function validateId(string $id): bool
+    {
+        $pkField = $this->_table->getPrimaryKey();
+        assert(is_string($pkField));
+
+        return $this->_table->exists([$pkField => $id]);
+    }
+
+    /**
      * Method used to read from a database session.
      *
      * @param string $id ID that uniquely identifies session in database.
