@@ -2299,6 +2299,9 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::url('[1::2::3]'));
     }
 
+    /**
+     * Tests accepted UUID versions and rejects malformed values.
+     */
     public function testUuid(): void
     {
         // v0
@@ -2317,6 +2320,7 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::uuid('550e8400-e29b-11d4-a71-446655440000'));
         $this->assertFalse(Validation::uuid('550e8400-e29b-11d-a716-446655440000'));
         $this->assertFalse(Validation::uuid('550e8400-e29-11d4-a716-446655440000'));
+        $this->assertFalse(Validation::uuid("550e8400-e29b-11d4-a716-446655440000\n"));
     }
 
     /**
