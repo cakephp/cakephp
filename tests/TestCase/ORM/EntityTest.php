@@ -16,7 +16,6 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\ORM;
 
-use AllowDynamicProperties;
 use Cake\Datasource\Attribute\Guarded;
 use Cake\Datasource\Attribute\Patchable;
 use Cake\Datasource\Exception\MissingPropertyException;
@@ -1533,26 +1532,21 @@ class EntityTest extends TestCase
     }
 
     /**
-     * Entity attribute metadata is cached separately for each attribute type.
+     * Guarded declarations take precedence over Patchable declarations across the hierarchy.
      */
-    public function testEntityAttributesAreCachedByAttributeType(): void
+    public function testGuardedAttributeTakesPrecedenceAcrossDeclarations(): void
     {
-        $entity = new #[AllowDynamicProperties] class extends Entity {
+        $entity = new class extends PatchableArticle {
             #[Patchable]
-            public protected(set) string $title;
+            public protected(set) int $id;
 
-            /**
-             * Return the class attribute for dynamic properties.
-             */
-            public function getDynamicPropertiesAttribute(): ?object
-            {
-                return $this->getEntityAttributes(AllowDynamicProperties::class)['class'];
-            }
+            public protected(set) string $title;
         };
 
-        $this->assertInstanceOf(AllowDynamicProperties::class, $entity->getDynamicPropertiesAttribute());
+        $this->assertFalse($entity->isPatchable('id'));
         $this->assertTrue($entity->isPatchable('title'));
-        $this->assertFalse($entity->isPatchable('body'));
+        $this->assertFalse($entity->isPatchable('*'));
+        $this->assertSame(['id' => false, 'title' => true], $entity->getPatchable());
     }
 
     /**

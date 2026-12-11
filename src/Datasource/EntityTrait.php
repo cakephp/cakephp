@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Datasource;
 
 use Cake\Collection\Collection;
+use Cake\Core\Reflection\PropertyMetadataFactory;
 use Cake\Datasource\Attribute\Guarded;
 use Cake\Datasource\Attribute\Patchable;
 use Cake\Datasource\Exception\MissingPropertyException;
@@ -24,7 +25,6 @@ use Cake\Utility\Hash;
 use Cake\Utility\Inflector;
 use Error;
 use InvalidArgumentException;
-use ReflectionClass;
 use ReflectionProperty;
 
 /**
@@ -142,11 +142,11 @@ trait EntityTrait
     protected array $patchable = ['*' => true];
 
     /**
-     * Entity attribute declarations, by concrete entity class and attribute type.
+     * Field defaults derived from attributes, indexed by concrete entity class.
      *
-     * @var array<class-string, array<class-string, array{class: object|null, properties: array<string, object>}>>
+     * @var array<class-string, array{patchable: array<string, bool>, suppressDefaultWildcard: bool}>
      */
-    protected static array $entityAttributeCache = [];
+    protected static array $entityFieldMetadata = [];
 
     /**
      * Whether guarded writes use a wildcard explicitly set on this instance.
@@ -189,7 +189,7 @@ trait EntityTrait
         'errors' => true,
         'invalid' => true,
         'patchable' => true,
-        'entityAttributeCache' => true,
+        'entityFieldMetadata' => true,
         'patchableWildcardOverridden' => true,
         'registryAlias' => true,
         'hasBeenVisited' => true,
@@ -1402,7 +1402,7 @@ trait EntityTrait
     public function setPatchable(array|string $field, bool $set): static
     {
         $fields = (array)$field;
-        if (in_array('*', $fields, true) && $this->getEntityAttributes(Patchable::class)['properties'] !== []) {
+        if (in_array('*', $fields, true) && static::getEntityFieldMetadata()['suppressDefaultWildcard']) {
             $this->patchableWildcardOverridden = true;
         }
 
@@ -1444,10 +1444,15 @@ trait EntityTrait
      */
     public function isPatchable(string $field): bool
     {
-        $patchable = $this->resolvePatchableMap();
-        $value = $patchable[$field] ?? null;
+        if ($field !== '*' && isset($this->patchable[$field])) {
+            return $this->patchable[$field];
+        }
 
-        return ($value === null && !empty($patchable['*'])) || $value;
+        $metadata = static::getEntityFieldMetadata();
+
+        return $metadata['patchable'][$field]
+            ?? $this->getPatchableWildcard($metadata['suppressDefaultWildcard'])
+            ?? false;
     }
 
     /**
@@ -1455,62 +1460,70 @@ trait EntityTrait
      *
      * @return array<string, bool>
      */
-    private function resolvePatchableMap(): array
+    protected function resolvePatchableMap(): array
     {
-        $allowed = $this->getEntityAttributes(Patchable::class)['properties'];
-        $guarded = $this->getEntityAttributes(Guarded::class)['properties'];
-        if ($allowed === [] && $guarded === []) {
-            return $this->patchable;
-        }
-
+        $metadata = static::getEntityFieldMetadata();
         $patchable = $this->patchable;
-        if (
-            $allowed !== [] && !$this->patchableWildcardOverridden && ($patchable['*'] ?? false)
-            && new ReflectionProperty($this, 'patchable')->getDeclaringClass()->name === self::class
-        ) {
+        if ($this->getPatchableWildcard($metadata['suppressDefaultWildcard']) === null) {
             unset($patchable['*']);
         }
 
-        return $patchable + array_fill_keys(array_keys($guarded), false) + array_fill_keys(array_keys($allowed), true);
+        return $patchable + $metadata['patchable'];
     }
 
     /**
-     * Load the closest declaration of an attribute for the entity class and each field.
+     * Get the effective wildcard for this instance, or null when absent.
      *
-     * @param class-string $attributeClass The non-repeatable attribute to load.
-     * @return array{class: object|null, properties: array<string, object>}
+     * @param bool $suppressDefaultWildcard Whether attributes suppress the inherited wildcard.
      */
-    protected function getEntityAttributes(string $attributeClass): array
+    protected function getPatchableWildcard(bool $suppressDefaultWildcard): ?bool
     {
-        $className = static::class;
-        $cached = static::$entityAttributeCache[$className][$attributeClass] ?? null;
-        if ($cached !== null) {
-            return $cached;
+        $wildcard = $this->patchable['*'] ?? null;
+        if ($wildcard === true && $suppressDefaultWildcard && !$this->patchableWildcardOverridden) {
+            return null;
         }
 
-        $attributes = ['class' => null, 'properties' => []];
-        for ($class = new ReflectionClass($className); $class !== false; $class = $class->getParentClass()) {
-            $attributes['class'] ??= ($class->getAttributes($attributeClass)[0] ?? null)?->newInstance();
+        return $wildcard;
+    }
 
-            foreach ($class->getProperties() as $property) {
-                $name = $property->getName();
-                if (
-                    isset($attributes['properties'][$name]) || isset(static::$restrictedProperties[$name])
-                    || $property->isStatic()
-                    || $property->getDeclaringClass()->getName() !== $class->getName()
-                    || ($property->isPrivate() && $class->getName() !== $className)
-                ) {
+    /**
+     * Resolve attribute defaults for the fields of the concrete entity class.
+     *
+     * @return array{patchable: array<string, bool>, suppressDefaultWildcard: bool}
+     */
+    protected static function getEntityFieldMetadata(): array
+    {
+        $class = static::class;
+        if (isset(static::$entityFieldMetadata[$class])) {
+            return static::$entityFieldMetadata[$class];
+        }
+
+        $allowed = [];
+        $guarded = [];
+        foreach (PropertyMetadataFactory::forClass($class) as $field => $declarations) {
+            if (isset(static::$restrictedProperties[$field])) {
+                continue;
+            }
+
+            foreach ($declarations as $property) {
+                if ($property->isPrivate() && $property->getDeclaringClass()->name !== $class) {
                     continue;
                 }
 
-                $attribute = $property->getAttributes($attributeClass)[0] ?? null;
-                if ($attribute !== null) {
-                    $attributes['properties'][$name] = $attribute->newInstance();
+                if ($property->getAttributes(Patchable::class) !== []) {
+                    $allowed[$field] = true;
+                }
+                if ($property->getAttributes(Guarded::class) !== []) {
+                    $guarded[$field] = false;
                 }
             }
         }
 
-        return static::$entityAttributeCache[$className][$attributeClass] = $attributes;
+        return static::$entityFieldMetadata[$class] = [
+            'patchable' => $guarded + $allowed,
+            'suppressDefaultWildcard' => $allowed !== []
+                && new ReflectionProperty($class, 'patchable')->getDeclaringClass()->name === self::class,
+        ];
     }
 
     /**
@@ -1656,7 +1669,7 @@ trait EntityTrait
      */
     public static function clearReflectionCache(): void
     {
-        static::$entityAttributeCache = [];
+        static::$entityFieldMetadata = [];
         static::$reflectionCache = [];
     }
 
