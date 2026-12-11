@@ -113,8 +113,9 @@ class CommandCollectionTest extends TestCase
             [''],
             // Leading spaces
             [' spaced'],
-            // Trailing spaces
+            // Trailing whitespace
             ['spaced '],
+            ["reports daily\n"],
             // Too many words
             ['one two three four'],
         ];
