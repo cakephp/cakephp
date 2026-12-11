@@ -181,6 +181,20 @@ class ValidationAttributeTest extends TestCase
     }
 
     /**
+     * A redeclared property without attributes supplies no validation rules.
+     */
+    public function testAddFromUsesRedeclaredPropertyWithoutAttributes(): void
+    {
+        $source = new class extends ValidationAttributeEntity {
+            public protected(set) string $email;
+        };
+
+        $validator = new Validator()->addFrom($source::class, fields: ['email']);
+
+        $this->assertFalse($validator->hasField('email'));
+    }
+
+    /**
      * Reject a misspelled field before importing any rules.
      */
     public function testAddFromRejectsUnknownField(): void
