@@ -569,6 +569,22 @@ class NumericPaginatorTest extends TestCase
     }
 
     /**
+     * Tests that a combined sort key with a trailing line feed is ignored.
+     */
+    public function testCombinedSortWithTrailingLineFeed(): void
+    {
+        $table = $this->getTableLocator()->get('PaginatorPosts');
+        $params = ['sort' => "title-desc\n"];
+        $settings = ['sortableFields' => ['title' => 'PaginatorPosts.title']];
+
+        $pagingParams = $this->Paginator->paginate($table, $params, $settings)->pagingParams();
+
+        $this->assertNull($pagingParams['sort']);
+        $this->assertNull($pagingParams['direction']);
+        $this->assertSame([], $pagingParams['completeSort']);
+    }
+
+    /**
      * Test combined sort format with sortableFields
      */
     public function testCombinedSortFormatWithSortableFields(): void
