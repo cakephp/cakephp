@@ -134,7 +134,7 @@ class Path
         $path = static::normalize($path);
 
         // Convert glob pattern to regex
-        $regex = '#^' . preg_quote($pattern, '#') . '$#';
+        $regex = '#^' . preg_quote($pattern, '#') . '\z#';
 
         // Replace glob wildcards
         $regex = str_replace(

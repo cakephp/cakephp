@@ -74,4 +74,17 @@ class PathTest extends TestCase
         $this->assertTrue(Path::matches('src/*/Table.php', 'src/Model/Table.php'));
         $this->assertTrue(Path::matches('**/file.php', 'deep/nested/path/file.php'));
     }
+
+    /**
+     * Tests that a trailing line feed must be matched by the glob pattern.
+     */
+    public function testMatchesThroughEndOfPath(): void
+    {
+        $path = "file.php\n";
+
+        $this->assertFalse(Path::matches('file.php', $path));
+        $this->assertFalse(Path::matches('*.php', $path));
+        $this->assertTrue(Path::matches($path, $path));
+        $this->assertTrue(Path::matches('file.php?', $path));
+    }
 }
