@@ -213,7 +213,7 @@ class AssociationCollection implements IteratorAggregate
      */
     public function saveParents(Table $table, EntityInterface $entity, array $associations, array $options = []): bool
     {
-        if (!$associations) {
+        if ($associations === []) {
             return true;
         }
 
@@ -235,7 +235,7 @@ class AssociationCollection implements IteratorAggregate
      */
     public function saveChildren(Table $table, EntityInterface $entity, array $associations, array $options): bool
     {
-        if (!$associations) {
+        if ($associations === []) {
             return true;
         }
 
@@ -305,7 +305,7 @@ class AssociationCollection implements IteratorAggregate
         if (!$entity->isDirty($association->getProperty())) {
             return true;
         }
-        if ($nested) {
+        if ($nested !== []) {
             $options = $nested + $options;
         }
 

@@ -91,7 +91,7 @@ class ConsoleExceptionRenderer implements ExceptionRendererInterface
         $debug = Configure::read('debug');
         if ($debug && $exception instanceof CakeException) {
             $attributes = $exception->getAttributes();
-            if ($attributes) {
+            if ($attributes !== []) {
                 $out[] = '';
                 $out[] = '<info>Exception Attributes</info>';
                 $out[] = '';

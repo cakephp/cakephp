@@ -20,6 +20,9 @@ use Cake\AttributeResolver\AttributeResolver;
 use Cake\Console\CommandInterface;
 use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
 use Cake\TestSuite\TestCase;
+use TestApp\Attribute\Resolver\Fixture\TestAnonymousClass;
+use TestApp\Attribute\Resolver\Fixture\TestController;
+use TestApp\Attribute\Resolver\TestRoute;
 
 /**
  * AttributesListCommandTest class
@@ -399,7 +402,7 @@ class AttributesListCommandTest extends TestCase
     {
         $this->exec('attributes list --attribute TestRoute');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
-        $this->assertOutputContains('TestApp\Attribute\Resolver\TestRoute');
+        $this->assertOutputContains(TestRoute::class);
     }
 
     /**
@@ -409,7 +412,7 @@ class AttributesListCommandTest extends TestCase
     {
         $this->exec('attributes list --verbose --class TestController');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
-        $this->assertOutputContains('TestApp\Attribute\Resolver\Fixture\TestController');
+        $this->assertOutputContains(TestController::class);
     }
 
     /**
@@ -419,7 +422,7 @@ class AttributesListCommandTest extends TestCase
     {
         $this->exec('attributes list --verbose --type class --class TestController');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
-        $this->assertOutputContains('TestApp\Attribute\Resolver\Fixture\TestController');
+        $this->assertOutputContains(TestController::class);
     }
 
     /**
@@ -452,7 +455,7 @@ class AttributesListCommandTest extends TestCase
         $this->exec('attributes list --verbose --class TestAnonymousClass');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
         // With verbose, full class name should appear (no truncation for normal names)
-        $this->assertOutputContains('TestApp\Attribute\Resolver\Fixture\TestAnonymousClass');
+        $this->assertOutputContains(TestAnonymousClass::class);
     }
 
     /**
@@ -463,7 +466,7 @@ class AttributesListCommandTest extends TestCase
         $this->exec('attributes list --verbose --attribute TestRoute --type class');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
         // Should contain full namespace paths without truncation
-        $this->assertOutputContains('TestApp\Attribute\Resolver\TestRoute');
+        $this->assertOutputContains(TestRoute::class);
     }
 
     /**

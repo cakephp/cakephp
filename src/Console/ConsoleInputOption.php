@@ -44,6 +44,7 @@ class ConsoleInputOption
      * @param bool $multiple Whether this option can accept multiple value definition.
      * @param bool $required Whether this option is required or not.
      * @param string|null $prompt The prompt string.
+     * @param string|null $separator The separator to split multiple values of the option, must not contain spaces.
      * @throws \Cake\Console\Exception\ConsoleException
      */
     public function __construct(
@@ -214,7 +215,7 @@ class ConsoleInputOption
         }
 
         $unwanted = array_filter($values, fn(bool|string $value): bool => !in_array($value, $this->choices, true));
-        if ($unwanted) {
+        if ($unwanted !== []) {
             throw new ConsoleException(
                 sprintf(
                     '`%s` is not a valid value for `--%s`. Please use one of `%s`',

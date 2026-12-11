@@ -349,12 +349,13 @@ class ServerRequest implements ServerRequestInterface
             $n = count($addresses);
             if (count($this->trustedProxies) > 0) {
                 // Skip trusted proxies and use the right-most IP that isn't
-                // from a trusted proxy.
-                $untrusted = array_diff($addresses, $this->trustedProxies);
-
-                return $untrusted[count($untrusted) - 1];
-            }
-            if ($n > 0) {
+                // from a trusted proxy. If the list is empty, forwarded-for is
+                // likely invalid.
+                $untrusted = array_values(array_diff($addresses, $this->trustedProxies));
+                if (count($untrusted)) {
+                    return $untrusted[count($untrusted) - 1];
+                }
+            } elseif ($n > 0) {
                 return $addresses[$n - 1];
             }
         }
@@ -477,7 +478,7 @@ class ServerRequest implements ServerRequestInterface
         if (!isset(static::$detectors[$type])) {
             throw new InvalidArgumentException(sprintf('No detector set for type `%s`.', $type));
         }
-        if ($args) {
+        if ($args !== []) {
             return $this->isType($type, $args);
         }
 
@@ -923,7 +924,7 @@ class ServerRequest implements ServerRequestInterface
     {
         $new = clone $this;
 
-        if (!preg_match('/^[!#$%&\'*+.^_`\|~0-9a-z-]+$/i', $method)) {
+        if (!preg_match('/^[!#$%&\'*+.^_`\|~0-9a-z-]+\z/i', $method)) {
             throw new InvalidArgumentException(sprintf(
                 'Unsupported HTTP method `%s` provided.',
                 $method,
@@ -1357,7 +1358,7 @@ class ServerRequest implements ServerRequestInterface
         }
 
         // Lazily populate this data as it is generally not used.
-        preg_match('/^HTTP\/([\d.]+)$/', (string)$this->getEnv('SERVER_PROTOCOL'), $match);
+        preg_match('/^HTTP\/([\d.]+)\z/', (string)$this->getEnv('SERVER_PROTOCOL'), $match);
         $protocol = '1.1';
         if (isset($match[1])) {
             $protocol = $match[1];

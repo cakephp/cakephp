@@ -115,7 +115,7 @@ class FormProtector
             $field = $this->getFieldNameArray($field);
         }
 
-        if (!$field) {
+        if ($field === []) {
             return $this;
         }
 
@@ -183,7 +183,10 @@ class FormProtector
     /**
      * Add to the list of fields that are currently unlocked.
      *
-     * Unlocked fields are not included in the field hash.
+     * Unlocked fields are not included in the field hash. Fields
+     * are suffix matched so `id` will unlock `Comments.id`.
+     * However, to unlock a field with a locked value (like a hidden input)
+     * you need to provide an exact match for the field name.
      *
      * @param string $name The dot separated name for the field.
      * @return $this
@@ -194,8 +197,13 @@ class FormProtector
             $this->unlockedFields[] = $name;
         }
 
+        $nameParts = explode('.', $name);
         foreach ($this->fields as $index => $field) {
-            if (str_ends_with($field, $name)) {
+            if (
+                is_int($index) &&
+                is_string($field) &&
+                array_slice(explode('.', $field), count($nameParts) * -1) === $nameParts
+            ) {
                 unset($this->fields[$index]);
             }
         }
@@ -316,7 +324,7 @@ class FormProtector
                 $fieldList[$i] = (string)$key;
             }
         }
-        if ($multi) {
+        if ($multi !== []) {
             $fieldList += array_unique($multi);
         }
 

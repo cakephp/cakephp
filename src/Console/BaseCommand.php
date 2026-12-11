@@ -69,9 +69,8 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
      *
      * @param \Cake\Console\CommandFactoryInterface|null $factory The factory, which is needed to invoke more commands
      */
-    public function __construct(
-        protected ?CommandFactoryInterface $factory = null,
-    ) {
+    public function __construct(protected ?CommandFactoryInterface $factory = null)
+    {
         $this->getEventManager()->on($this);
     }
 

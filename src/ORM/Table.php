@@ -32,6 +32,7 @@ use Cake\Datasource\ConnectionManager;
 use Cake\Datasource\EntityInterface;
 use Cake\Datasource\Exception\InvalidPrimaryKeyException;
 use Cake\Datasource\RepositoryInterface;
+use Cake\Datasource\ResultSetInterface;
 use Cake\Datasource\RulesAwareTrait;
 use Cake\Event\EventDispatcherInterface;
 use Cake\Event\EventDispatcherTrait;
@@ -947,7 +948,7 @@ class Table implements
             $associations = $this->associations()->keys();
 
             $message = "The `{$name}` association is not defined on `{$this->getAlias()}`.";
-            if ($associations) {
+            if ($associations !== []) {
                 $message .= "\nValid associations are: " . implode(', ', $associations);
             }
             throw new InvalidArgumentException($message);
@@ -1520,6 +1521,166 @@ class Table implements
             $options['keyField'],
             $options['parentField'],
             $nestingKey,
+        ));
+    }
+
+    /**
+     * Execute a key/value list query and return the resulting set.
+     *
+     * Terminal counterpart to the `list` finder ({@see \Cake\ORM\Table::findList()}).
+     * Returns the executed key/value result set instead of a query whose static type
+     * still claims to be a collection of entities. Build and stack finders on
+     * `$query` first when needed.
+     *
+     * ```
+     * // Get an options list of all id -> displayField
+     * $options = $articles->list();
+     *
+     * // Get an options list based on the provided SelectQuery,
+     * // using `title` as the valueField.
+     * $options = $articles->list(
+     *     $articles->find()->where(['published' => true]),
+     *     valueField: 'title',
+     * );
+     * ```
+     *
+     * @param \Cake\ORM\Query\SelectQuery<TEntity|array>|null $query
+     *   A pre-built query, or null to start from `find()`.
+     * @param \Closure|array<string>|string|null $keyField The path to the key field, defaults to the primary key.
+     * @param \Closure|array<string>|string|null $valueField The path to the value field, defaults to the display field.
+     * @param \Closure|array<string>|string|null $groupField The path to the field to group on.
+     * @param string $valueSeparator The separator used to join composite value fields.
+     * @return \Cake\Datasource\ResultSetInterface<array-key, mixed>
+     * @since 5.5.0
+     */
+    public function list(
+        ?SelectQuery $query = null,
+        Closure|array|string|null $keyField = null,
+        Closure|array|string|null $valueField = null,
+        Closure|array|string|null $groupField = null,
+        string $valueSeparator = ' ',
+    ): ResultSetInterface {
+        $query ??= $this->find();
+
+        return $query
+            ->find(
+                'list',
+                keyField: $keyField,
+                valueField: $valueField,
+                groupField: $groupField,
+                valueSeparator: $valueSeparator,
+            )
+            ->all();
+    }
+
+    /**
+     * Project query results into DTO instances.
+     *
+     * Queries fetch arrays, and then results are mapped into `$class` after all result
+     * formatters have run. You can combine as many finders onto `$query` as
+     * needed before calling `projectAs()`.
+     *
+     * Rows are mapped from the raw selected columns, so entity visibility and
+     * accessors do not affect the DTO data.
+     *
+     * ```
+     * $dtos = $articles->projectAs(ArticleDto::class);
+     *
+     * $dtos = $articles->projectAs(
+     *     ArticleDto::class,
+     *     $articles->find()->where(['published' => true])->contain('Authors'),
+     * );
+     * ```
+     *
+     * @template T of object
+     * @param class-string<T> $class The DTO class to map each row into.
+     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array>|null $query
+     *   A pre-built query, or null to start from `find()`.
+     * @return \Cake\Datasource\ResultSetInterface<array-key, T>
+     * @throws \Cake\Core\Exception\CakeException When a row does not map to an instance of `$class`,
+     *   for example a `createFromArray()` factory returning another type.
+     * @since 5.5.0
+     */
+    public function projectAs(string $class, ?SelectQuery $query = null): ResultSetInterface
+    {
+        $query = $this->projectionQuery($query);
+        $factory = $query->resultSetFactory();
+        $hydrator = $factory->getDtoHydrator($class);
+
+        $results = [];
+        foreach ($query->all() as $key => $row) {
+            $results[$key] = $this->assertProjected(is_array($row) ? $hydrator($row) : $row, $class);
+        }
+
+        return $factory->createResultSet($results);
+    }
+
+    /**
+     * Project the first query result into a DTO instance.
+     *
+     * Single-row counterpart to {@see \Cake\ORM\Table::projectAs()}. Like
+     * `SelectQuery::first()`, it limits the query to one row.
+     *
+     * ```
+     * $dto = $articles->projectOne(
+     *     ArticleDto::class,
+     *     $articles->find()->where(['Articles.id' => $id]),
+     * );
+     * ```
+     *
+     * @template T of object
+     * @param class-string<T> $class The DTO class to map the row into.
+     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array>|null $query
+     *   A pre-built query, or null to start from `find()`.
+     * @return T|null The DTO, or null when the query has no result.
+     * @throws \Cake\Core\Exception\CakeException When the row does not map to an instance of `$class`.
+     * @since 5.5.0
+     */
+    public function projectOne(string $class, ?SelectQuery $query = null): ?object
+    {
+        $query = $this->projectionQuery($query);
+
+        $row = $query->first();
+        if ($row === null) {
+            return null;
+        }
+        if (is_array($row)) {
+            $row = $query->resultSetFactory()->getDtoHydrator($class)($row);
+        }
+
+        return $this->assertProjected($row, $class);
+    }
+
+    /**
+     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array>|null $query The query to project.
+     * @return \Cake\ORM\Query\SelectQuery<array> A copy that fetches array rows.
+     */
+    protected function projectionQuery(?SelectQuery $query): SelectQuery
+    {
+        $query = $query === null ? $this->find() : clone $query;
+
+        /** @var \Cake\ORM\Query\SelectQuery<array> */
+        return $query->enableHydration(false);
+    }
+
+    /**
+     * @template T of object
+     * @param mixed $result The projected row.
+     * @param class-string<T> $class The expected DTO class.
+     * @return T
+     * @throws \Cake\Core\Exception\CakeException
+     */
+    protected function assertProjected(mixed $result, string $class): object
+    {
+        if ($result instanceof $class) {
+            return $result;
+        }
+
+        throw new CakeException(sprintf(
+            'Projected result for `%s` is `%s`, expected an instance of `%s`.',
+            static::class,
+            get_debug_type($result),
+            $class,
         ));
     }
 
@@ -2215,7 +2376,7 @@ class Table implements
     protected function insert(EntityInterface $entity, array $data): EntityInterface|false
     {
         $primary = (array)$this->getPrimaryKey();
-        if (!$primary) {
+        if ($primary === []) {
             $msg = sprintf(
                 'Cannot insert row in `%s` table, it has no primary key.',
                 $this->getTable(),
@@ -2249,7 +2410,7 @@ class Table implements
             }
         }
 
-        if (!$data) {
+        if ($data === []) {
             return false;
         }
 
@@ -2315,7 +2476,7 @@ class Table implements
         $primaryKey = $entity->extract($primaryColumns);
 
         $data = array_diff_key($data, $primaryKey);
-        if (!$data) {
+        if ($data === []) {
             return $entity;
         }
 
@@ -2745,7 +2906,7 @@ class Table implements
         $reflected = new ReflectionFunction($callable);
         $params = $reflected->getParameters();
 
-        if ($args) {
+        if ($args !== []) {
             $unNamedArgs = [];
             $namedArgs = [];
             foreach ($args as $key => $value) {
@@ -3178,9 +3339,7 @@ class Table implements
      */
     public function validateUnique(mixed $value, array $options = [], ?array $context = null): bool
     {
-        if ($context === null) {
-            $context = $options;
-        }
+        $context ??= $options;
         $entity = new ($this->getEntityClass())(
             $context['data'],
             [

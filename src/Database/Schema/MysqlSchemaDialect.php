@@ -28,6 +28,16 @@ use PDOException;
 class MysqlSchemaDialect extends SchemaDialect
 {
     /**
+     * @var string
+     */
+    protected const SRID_CLAUSE = ' SRID %d';
+
+    /**
+     * @var bool
+     */
+    protected const SRID_FOLLOWS_TYPE = false;
+
+    /**
      * Generate the SQL to list the tables and views.
      *
      * @param array<string, mixed> $config The connection configuration to use for
@@ -263,14 +273,12 @@ class MysqlSchemaDialect extends SchemaDialect
             } elseif ($type !== TableSchema::CONSTRAINT_PRIMARY) {
                 $type = TableSchema::INDEX_INDEX;
             }
-            if (!isset($indexes[$name])) {
-                $indexes[$name] = [
-                    'name' => $name,
-                    'type' => $type,
-                    'columns' => [],
-                    'length' => [],
-                ];
-            }
+            $indexes[$name] ??= [
+                'name' => $name,
+                'type' => $type,
+                'columns' => [],
+                'length' => [],
+            ];
             // conditional indexes can have null columns
             if ($row['Column_name'] !== null) {
                 $indexes[$name]['columns'][] = $row['Column_name'];
@@ -449,17 +457,15 @@ class MysqlSchemaDialect extends SchemaDialect
         $keys = [];
         foreach ($statement->fetchAll('assoc') as $row) {
             $name = $row['CONSTRAINT_NAME'];
-            if (!isset($keys[$name])) {
-                $keys[$name] = [
-                    'name' => $name,
-                    'type' => TableSchema::CONSTRAINT_FOREIGN,
-                    'columns' => [],
-                    'references' => [$row['REFERENCED_TABLE_NAME'], []],
-                    'update' => $this->convertOnClause($row['UPDATE_RULE'] ?? ''),
-                    'delete' => $this->convertOnClause($row['DELETE_RULE'] ?? ''),
-                    'length' => [],
-                ];
-            }
+            $keys[$name] ??= [
+                'name' => $name,
+                'type' => TableSchema::CONSTRAINT_FOREIGN,
+                'columns' => [],
+                'references' => [$row['REFERENCED_TABLE_NAME'], []],
+                'update' => $this->convertOnClause($row['UPDATE_RULE'] ?? ''),
+                'delete' => $this->convertOnClause($row['DELETE_RULE'] ?? ''),
+                'length' => [],
+            ];
             // Add the columns incrementally
             $keys[$name]['columns'][] = $row['COLUMN_NAME'];
             $keys[$name]['references'][1][] = $row['REFERENCED_COLUMN_NAME'];
@@ -595,9 +601,7 @@ SQL;
             switch ($column['type']) {
                 case TableSchemaInterface::TYPE_STRING:
                     $out .= ' VARCHAR';
-                    if (!isset($column['length'])) {
-                        $column['length'] = 255;
-                    }
+                    $column['length'] ??= 255;
                     break;
                 case TableSchemaInterface::TYPE_TEXT:
                     $isKnownLength = in_array($column['length'], TableSchema::$columnLengths, true);
@@ -680,6 +684,14 @@ SQL;
             $out .= '(' . (int)$column['precision'] . ')';
         }
 
+        $sridSql = '';
+        if (isset($column['srid']) && in_array($column['type'], TableSchemaInterface::GEOSPATIAL_TYPES, true)) {
+            $sridSql = sprintf(static::SRID_CLAUSE, $column['srid']);
+        }
+        if (static::SRID_FOLLOWS_TYPE) {
+            $out .= $sridSql;
+        }
+
         if (
             in_array($column['type'], $hasUnsigned, true) &&
             isset($column['unsigned']) &&
@@ -721,8 +733,8 @@ SQL;
             $out .= ' NULL';
             unset($column['default']);
         }
-        if (isset($column['srid']) && in_array($column['type'], TableSchemaInterface::GEOSPATIAL_TYPES, true)) {
-            $out .= " SRID {$column['srid']}";
+        if (!static::SRID_FOLLOWS_TYPE) {
+            $out .= $sridSql;
         }
 
         $defaultExpressionTypes = array_merge(

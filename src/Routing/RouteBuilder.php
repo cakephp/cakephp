@@ -384,7 +384,7 @@ class RouteBuilder
         $resourceMap = array_merge(static::$resourceMap, $options['map']);
 
         $only = (array)$options['only'];
-        if (!$only) {
+        if ($only === []) {
             $only = array_keys($resourceMap);
         }
 

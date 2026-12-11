@@ -47,7 +47,7 @@ class TransactionStrategy implements FixtureStrategyInterface
      */
     public function setupTest(array $fixtureNames): void
     {
-        if (!$fixtureNames) {
+        if ($fixtureNames === []) {
             return;
         }
 

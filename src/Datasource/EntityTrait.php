@@ -828,9 +828,7 @@ trait EntityTrait
             static::$accessors[$class][$prefix][$titleField] = $method;
         }
 
-        if (!isset(static::$accessors[$class][$type][$property])) {
-            static::$accessors[$class][$type][$property] = '';
-        }
+        static::$accessors[$class][$type][$property] ??= '';
 
         return static::$accessors[$class][$type][$property];
     }
@@ -1469,7 +1467,6 @@ trait EntityTrait
      * types with a single lookup.
      *
      * @param string $field The field name.
-     * @return \ReflectionProperty|false
      */
     protected static function getReflectionProperty(string $field): ReflectionProperty|false
     {

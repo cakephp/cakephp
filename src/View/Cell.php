@@ -201,7 +201,7 @@ abstract class Cell implements EventDispatcherInterface, Stringable
             }
         };
 
-        if ($cache) {
+        if ($cache !== []) {
             return Cache::remember($cache['key'], $render, $cache['config']);
         }
 

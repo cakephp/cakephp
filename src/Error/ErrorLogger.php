@@ -173,7 +173,7 @@ class ErrorLogger implements ErrorLoggerInterface
 
         if ($debug && $exception instanceof CakeException) {
             $attributes = $exception->getAttributes();
-            if ($attributes) {
+            if ($attributes !== []) {
                 $message .= "\nException Attributes: " . var_export($exception->getAttributes(), true);
             }
         }

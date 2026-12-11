@@ -250,7 +250,7 @@ abstract class Association
     {
         if (
             isset($this->targetTable) &&
-            get_class($this->targetTable) !== App::className($className, 'Model/Table', 'Table')
+            $this->targetTable::class !== App::className($className, 'Model/Table', 'Table')
         ) {
             throw new InvalidArgumentException(sprintf(
                 "The class name `%s` doesn't match the target table class name of `%s`.",
@@ -658,7 +658,7 @@ abstract class Association
 
         if ($options['foreignKey']) {
             $joinCondition = $this->joinCondition($options);
-            if ($joinCondition) {
+            if ($joinCondition !== []) {
                 $options['conditions'][] = $joinCondition;
             }
         }
@@ -909,7 +909,7 @@ abstract class Association
                 }
             }
 
-            if ($fieldsToAdd) {
+            if ($fieldsToAdd !== []) {
                 $fields = array_merge($fields, $fieldsToAdd);
             }
         }
@@ -1040,7 +1040,7 @@ abstract class Association
         }
 
         $eagerLoader = $query->getEagerLoader();
-        if ($newContain) {
+        if ($newContain !== []) {
             $eagerLoader->contain($newContain);
         }
 
@@ -1071,7 +1071,7 @@ abstract class Association
 
         $targetOwns = $this->isOwningSide($this->getTarget());
         if (count($foreignKey) !== count($bindingKey)) {
-            if (!$bindingKey) {
+            if ($bindingKey === []) {
                 $table = $targetOwns ? $this->getTarget()->getTable() : $this->getSource()->getTable();
                 $msg = 'The `%s` table does not define a primary key, and cannot have join conditions generated.';
                 throw new DatabaseException(sprintf($msg, $table));

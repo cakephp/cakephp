@@ -137,9 +137,7 @@ class ViewBlock
             return;
         }
 
-        if (!isset($this->blocks[$name])) {
-            $this->blocks[$name] = '';
-        }
+        $this->blocks[$name] ??= '';
         if ($mode === self::PREPEND) {
             $this->blocks[$name] = $value . $this->blocks[$name];
         } else {

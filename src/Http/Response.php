@@ -897,7 +897,7 @@ class Response implements ResponseInterface, Stringable
         }
 
         $param = '';
-        if ($params) {
+        if ($params !== []) {
             $param = '; ' . implode('; ', $params);
         }
 

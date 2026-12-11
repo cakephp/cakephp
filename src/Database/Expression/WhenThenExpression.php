@@ -104,7 +104,7 @@ class WhenThenExpression implements ExpressionInterface
     public function when(object|array|string|float|int|bool $when, array|string|null $type = null): static
     {
         if (is_array($when)) {
-            if (!$when) {
+            if ($when === []) {
                 throw new InvalidArgumentException('The `$when` argument must be a non-empty array');
             }
 
@@ -168,7 +168,7 @@ class WhenThenExpression implements ExpressionInterface
         if (
             $result !== null &&
             !is_scalar($result) &&
-            !(is_object($result) && !($result instanceof Closure))
+            (!is_object($result) || $result instanceof Closure)
         ) {
             throw new InvalidArgumentException(sprintf(
                 'The `$result` argument must be either `null`, a scalar value, an object, ' .

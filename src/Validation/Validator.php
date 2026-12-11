@@ -19,6 +19,7 @@ namespace Cake\Validation;
 use ArrayAccess;
 use ArrayIterator;
 use BackedEnum;
+use Cake\Core\Reflection\PropertyMetadataFactory;
 use Cake\Validation\Attribute\ValidationAttributeInterface;
 use Cake\Validation\Enum\When;
 use Closure;
@@ -27,7 +28,6 @@ use InvalidArgumentException;
 use IteratorAggregate;
 use Psr\Http\Message\UploadedFileInterface;
 use ReflectionAttribute;
-use ReflectionClass;
 use Traversable;
 
 use function Cake\I18n\__d;
@@ -237,7 +237,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
             }
 
             $result = $this->processRules($name, $field, $data, $newRecord, $context);
-            if ($result) {
+            if ($result !== []) {
                 $errors[$name] = $result;
             }
         }
@@ -439,17 +439,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      */
     public function addFrom(string $class, ?array $fields = null): static
     {
-        $properties = [];
-        $reflection = new ReflectionClass($class);
-        while ($reflection !== false) {
-            foreach ($reflection->getProperties() as $property) {
-                if (!$property->isStatic() && $property->getDeclaringClass()->name === $reflection->name) {
-                    $properties[$property->name] ??= $property;
-                }
-            }
-            $reflection = $reflection->getParentClass();
-        }
-
+        $properties = PropertyMetadataFactory::forClass($class);
         if ($fields !== null) {
             foreach ($fields as $field) {
                 if (!isset($properties[$field])) {
@@ -461,7 +451,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
             $properties = array_intersect_key($properties, array_flip($fields));
         }
 
-        foreach ($properties as $field => $property) {
+        foreach ($properties as $field => [$property]) {
             $attributes = $property->getAttributes(
                 ValidationAttributeInterface::class,
                 ReflectionAttribute::IS_INSTANCEOF,
@@ -673,7 +663,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
                         $context['newRecord'],
                         ['parentContext' => $context, 'nestedManyIndex' => $i],
                     );
-                    if ($check) {
+                    if ($check !== []) {
                         $errors[$i] = $check;
                     }
                 }
@@ -3231,7 +3221,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         }
 
         if (is_array($data)) {
-            $allFieldsAreEmpty = array_all($data, fn($field) => !($field !== null && $field !== ''));
+            $allFieldsAreEmpty = array_all($data, fn($field) => $field === null || $field === '');
             if ($allFieldsAreEmpty) {
                 if (($flags & self::EMPTY_DATE) && isset($data['year'])) {
                     return true;

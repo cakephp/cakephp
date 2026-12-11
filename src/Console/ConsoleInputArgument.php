@@ -166,7 +166,7 @@ class ConsoleInputArgument
         }
 
         $unwanted = array_filter($values, fn(string $value): bool => !in_array($value, $this->choices, true));
-        if ($unwanted) {
+        if ($unwanted !== []) {
             throw new ConsoleException(
                 sprintf(
                     '`%s` is not a valid value for `%s`. Please use one of `%s`',

@@ -272,7 +272,7 @@ abstract class Driver implements LoggerAwareInterface
     public function execute(string $sql, array $params = [], array $types = []): StatementInterface
     {
         $statement = $this->prepare($sql);
-        if ($params) {
+        if ($params !== []) {
             $statement->bind($params, $types);
         }
         $this->executeStatement($statement);
@@ -521,7 +521,7 @@ abstract class Driver implements LoggerAwareInterface
         };
 
         $translators = $this->expressionTranslators();
-        if (!$translators) {
+        if ($translators === []) {
             return $query;
         }
 

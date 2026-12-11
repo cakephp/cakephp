@@ -408,7 +408,7 @@ class FormHelperTest extends TestCase
     {
         $context = 'My data';
         $stub = new StubContext();
-        $this->Form->addContextProvider('test', function ($request, $data) use ($context, $stub) {
+        $this->Form->addContextProvider('test', function ($request, $data) use ($context, $stub): StubContext {
             $this->assertInstanceOf(ServerRequest::class, $request);
             $this->assertSame($context, $data['entity']);
 
@@ -2568,11 +2568,20 @@ class FormHelperTest extends TestCase
         $this->Form->text('Article.title');
         $this->Form->text('Article.x');
         $this->Form->text('Article.x.foo');
+        $this->Form->text('Article.box');
+        $this->Form->hidden('Article.status', ['value' => 'max']);
 
         $this->Form->unlockField('x');
 
         $result = $this->Form->getFormProtector()->__debugInfo()['fields'];
-        $this->assertEquals(['Article.title', 'Article.id' => '1', 2 => 'Article.x.foo'], $result);
+        $expected = [
+            'Article.title',
+            'Article.id' => '1',
+            2 => 'Article.x.foo',
+            3 => 'Article.box',
+            'Article.status' => 'max',
+        ];
+        $this->assertEquals($expected, $result);
     }
 
     /**
@@ -8018,6 +8027,15 @@ class FormHelperTest extends TestCase
         $expected = [
             'div' => ['class' => 'submit'],
             'input' => ['type' => 'submit', 'value' => 'Not.an.image'],
+            '/div',
+        ];
+        $this->assertHtml($expected, $result);
+
+        $caption = "diagram.png\n";
+        $result = $this->Form->submit($caption);
+        $expected = [
+            'div' => ['class' => 'submit'],
+            'input' => ['type' => 'submit', 'value' => $caption],
             '/div',
         ];
         $this->assertHtml($expected, $result);

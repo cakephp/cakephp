@@ -1,0 +1,7 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Constant ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: Scanner.php

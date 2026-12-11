@@ -1,0 +1,7 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to static method pool\(\) on an unknown class Cake\\Cache\\Cache\.$#'
+			identifier: class.notFound
+			count: 1
+			path: QueryCacher.php

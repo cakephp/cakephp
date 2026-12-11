@@ -484,7 +484,7 @@ class Hash
         array|string|null $valuePath = null,
         ?string $groupPath = null,
     ): array {
-        if (!$data) {
+        if ($data === []) {
             return [];
         }
 
@@ -540,7 +540,7 @@ class Hash
                 return $out;
             }
         }
-        if (!$vals) {
+        if ($vals === []) {
             return [];
         }
 
@@ -623,7 +623,7 @@ class Hash
                 $next = $data[$key];
                 unset($data[$key]);
 
-                if ($val) {
+                if ($val !== []) {
                     $stack[] = [$val, $next];
                 }
             } elseif (!array_key_exists($key, $data) || $data[$key] != $val) {
@@ -843,7 +843,7 @@ class Hash
      */
     public static function numeric(array $data): bool
     {
-        if (!$data) {
+        if ($data === []) {
             return false;
         }
 
@@ -863,7 +863,7 @@ class Hash
      */
     public static function dimensions(array $data): int
     {
-        if (!$data) {
+        if ($data === []) {
             return 0;
         }
         reset($data);
@@ -1006,7 +1006,7 @@ class Hash
         string|int $dir = 'asc',
         array|string $type = 'regular',
     ): array {
-        if (!$data) {
+        if ($data === []) {
             return [];
         }
         $originalKeys = array_keys($data);
@@ -1162,10 +1162,10 @@ class Hash
      */
     public static function diff(array $data, array $compare): array
     {
-        if (!$data) {
+        if ($data === []) {
             return $compare;
         }
-        if (!$compare) {
+        if ($compare === []) {
             return $data;
         }
         $intersection = array_intersect_key($data, $compare);
@@ -1192,7 +1192,7 @@ class Hash
         if (!$data && $compare !== []) {
             return $compare;
         }
-        if (!$compare) {
+        if ($compare === []) {
             return $data;
         }
         foreach ($compare as $key => $value) {
@@ -1264,7 +1264,7 @@ class Hash
      */
     public static function nest(array $data, array $options = []): array
     {
-        if (!$data) {
+        if ($data === []) {
             return $data;
         }
 
@@ -1304,7 +1304,7 @@ class Hash
             }
         }
 
-        if (!$return) {
+        if ($return === []) {
             throw new InvalidArgumentException('Invalid data array to nest.');
         }
 

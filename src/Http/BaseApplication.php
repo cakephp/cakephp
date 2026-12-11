@@ -265,7 +265,7 @@ abstract class BaseApplication implements
     {
         $eventManager = $this->getEventManager();
         $listeners = $this->eventListeners();
-        if ($listeners) {
+        if ($listeners !== []) {
             $this->registerEventListeners($listeners, $eventManager, $this->getContainer());
         }
 

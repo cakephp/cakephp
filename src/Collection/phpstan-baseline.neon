@@ -1,0 +1,157 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: Iterator/NestIterator.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: Iterator/NoChildrenIterator.php
+
+		-
+			message: '#^Call to method format\(\) on an unknown class Cake\\Chronos\\ChronosDate\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Iterator/SortIterator.php
+
+		-
+			message: '#^Call to method format\(\) on an unknown class Cake\\Chronos\\ChronosTime\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Iterator/SortIterator.php
+
+		-
+			message: '#^Class Cake\\Chronos\\ChronosDate not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Iterator/SortIterator.php
+
+		-
+			message: '#^Class Cake\\Chronos\\ChronosTime not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Iterator/SortIterator.php
+
+		-
+			message: '#^Class RecursiveIteratorIterator specifies template type TKey of interface Iterator as mixed but it''s already specified as TKey\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreeIterator.php
+
+		-
+			message: '#^Class RecursiveIteratorIterator specifies template type TKey of interface Traversable as mixed but it''s already specified as TKey\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreeIterator.php
+
+		-
+			message: '#^Class RecursiveIteratorIterator specifies template type TValue of interface Iterator as mixed but it''s already specified as TValue\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreeIterator.php
+
+		-
+			message: '#^Class RecursiveIteratorIterator specifies template type TValue of interface Traversable as mixed but it''s already specified as TValue\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreeIterator.php
+
+		-
+			message: '#^Interface Iterator specifies template type TKey of interface Traversable as mixed but it''s already specified as TKey\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreeIterator.php
+
+		-
+			message: '#^Interface Iterator specifies template type TValue of interface Traversable as mixed but it''s already specified as TValue\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreeIterator.php
+
+		-
+			message: '#^Interface OuterIterator specifies template type TKey of interface Iterator as mixed but it''s already specified as TKey\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreeIterator.php
+
+		-
+			message: '#^Interface OuterIterator specifies template type TKey of interface Traversable as mixed but it''s already specified as TKey\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreeIterator.php
+
+		-
+			message: '#^Interface OuterIterator specifies template type TValue of interface Iterator as mixed but it''s already specified as TValue\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreeIterator.php
+
+		-
+			message: '#^Interface OuterIterator specifies template type TValue of interface Traversable as mixed but it''s already specified as TValue\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreeIterator.php
+
+		-
+			message: '#^Class RecursiveIteratorIterator specifies template type TKey of interface Iterator as mixed but it''s already specified as TKey\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreePrinter.php
+
+		-
+			message: '#^Class RecursiveIteratorIterator specifies template type TKey of interface Traversable as mixed but it''s already specified as TKey\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreePrinter.php
+
+		-
+			message: '#^Class RecursiveIteratorIterator specifies template type TValue of interface Iterator as mixed but it''s already specified as string\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreePrinter.php
+
+		-
+			message: '#^Class RecursiveIteratorIterator specifies template type TValue of interface Traversable as mixed but it''s already specified as string\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreePrinter.php
+
+		-
+			message: '#^Interface Iterator specifies template type TKey of interface Traversable as mixed but it''s already specified as TKey\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreePrinter.php
+
+		-
+			message: '#^Interface Iterator specifies template type TValue of interface Traversable as mixed but it''s already specified as string\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreePrinter.php
+
+		-
+			message: '#^Interface OuterIterator specifies template type TKey of interface Iterator as mixed but it''s already specified as TKey\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreePrinter.php
+
+		-
+			message: '#^Interface OuterIterator specifies template type TKey of interface Traversable as mixed but it''s already specified as TKey\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreePrinter.php
+
+		-
+			message: '#^Interface OuterIterator specifies template type TValue of interface Iterator as mixed but it''s already specified as string\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreePrinter.php
+
+		-
+			message: '#^Interface OuterIterator specifies template type TValue of interface Traversable as mixed but it''s already specified as string\.$#'
+			identifier: generics.interfaceConflict
+			count: 1
+			path: Iterator/TreePrinter.php

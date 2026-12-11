@@ -514,7 +514,7 @@ class Xml
         }
 
         $asString = trim((string)$xml);
-        if (!$data) {
+        if ($data === []) {
             $data = $asString;
         } elseif ($asString !== '') {
             $data['@'] = $asString;
