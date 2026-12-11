@@ -1560,10 +1560,8 @@ trait EntityTrait
     /**
      * Get cached ReflectionProperty for a concrete field property.
      *
-     * Returns false if the property doesn't exist, is a restricted
-     * (infrastructure) property, or is static. Using false as the
-     * negative-cache sentinel allows isset() to serve both cache hit
-     * types with a single lookup.
+     * Reuses indexed declarations when available and reflects individual properties on a cache miss.
+     * Missing, restricted, static, and inherited private properties are cached as false.
      *
      * @param string $field The field name.
      */
@@ -1575,11 +1573,25 @@ trait EntityTrait
             return static::$reflectionCache[$class][$field];
         }
 
-        if (isset(static::$restrictedProperties[$field]) || !property_exists(static::class, $field)) {
+        if (isset(static::$restrictedProperties[$field])) {
             return static::$reflectionCache[$class][$field] = false;
         }
 
-        $ref = new ReflectionProperty(static::class, $field);
+        $properties = PropertyMetadataFactory::cachedForClass($class);
+        if ($properties !== null) {
+            $ref = $properties[$field][0] ?? null;
+            if ($ref === null || ($ref->isPrivate() && $ref->getDeclaringClass()->name !== $class)) {
+                return static::$reflectionCache[$class][$field] = false;
+            }
+
+            return static::$reflectionCache[$class][$field] = $ref;
+        }
+
+        if (!property_exists($class, $field)) {
+            return static::$reflectionCache[$class][$field] = false;
+        }
+
+        $ref = new ReflectionProperty($class, $field);
 
         return static::$reflectionCache[$class][$field] = $ref->isStatic() ? false : $ref;
     }
