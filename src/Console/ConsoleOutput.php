@@ -310,8 +310,6 @@ class ConsoleOutput
     }
 
     /**
-     * Sets style.
-     *
      * ### Creates or modifies an existing style.
      *
      * ```

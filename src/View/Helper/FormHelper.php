@@ -2673,8 +2673,6 @@ class FormHelper extends Helper
     }
 
     /**
-     * Gets the value sources.
-     *
      * Returns a list, but at least one item, of valid sources, such as: `'context'`, `'data'` and `'query'`.
      *
      * @return array<string> List of value sources.
@@ -2685,8 +2683,6 @@ class FormHelper extends Helper
     }
 
     /**
-     * Validate value sources.
-     *
      * @param array<string> $sources A list of strings identifying a source.
      * @throws \InvalidArgumentException If sources list contains invalid value.
      */
@@ -2706,8 +2702,6 @@ class FormHelper extends Helper
     }
 
     /**
-     * Sets the value sources.
-     *
      * You need to supply one or more valid sources, as a list of strings.
      * Order sets priority.
      *

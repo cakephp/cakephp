@@ -125,8 +125,6 @@ class I18n
     }
 
     /**
-     * Sets a translator.
-     *
      * Configures future translators, this is achieved by passing a callable
      * as the last argument of this function.
      *

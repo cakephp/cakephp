@@ -125,8 +125,6 @@ class ServerCommand extends Command
     }
 
     /**
-     * Execute.
-     *
      * @param \Cake\Console\Arguments $args The command arguments.
      * @param \Cake\Console\ConsoleIo $io The console io
      * @return int The exit code
@@ -147,8 +145,6 @@ class ServerCommand extends Command
     }
 
     /**
-     * Runs the command.
-     *
      * @param string $command The command to run
      * @return int The exit code
      */

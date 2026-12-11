@@ -122,8 +122,6 @@ class TimestampBehavior extends Behavior
     }
 
     /**
-     * implementedEvents
-     *
      * The implemented events of this behavior depend on configuration
      *
      * @return array<string, mixed>
