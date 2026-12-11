@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Validation\Attribute;
 
 use Attribute;
+use Cake\Validation\Enum\When;
 use Cake\Validation\Validator;
 use Closure;
 
@@ -30,12 +31,12 @@ final readonly class AllowEmptyFor implements ValidationAttributeInterface
      * Set the options for this setting.
      *
      * @param int|null $flags A bitmask of EMPTY_* flags which specify what is empty.
-     * @param \Closure|string|bool $when Indicates when the field is allowed to be empty
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $when Indicates when the field is allowed to be empty
      * @param string|null $message The message to show if the field is not
      */
     public function __construct(
         private ?int $flags = null,
-        private Closure|string|bool $when = true,
+        private When|Closure|bool $when = true,
         private ?string $message = null,
     ) {
     }

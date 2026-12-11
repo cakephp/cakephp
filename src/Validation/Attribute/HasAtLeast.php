@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Validation\Attribute;
 
 use Attribute;
+use Cake\Validation\Enum\When;
 use Cake\Validation\Validator;
 use Closure;
 
@@ -31,12 +32,12 @@ final readonly class HasAtLeast implements ValidationAttributeInterface
      *
      * @param int $count The number of elements the array should at least have
      * @param string|null $message The error message when the rule fails.
-     * @param \Closure|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      */
     public function __construct(
         private int $count,
         private ?string $message = null,
-        private Closure|string|null $when = null,
+        private When|Closure|null $when = null,
     ) {
     }
 

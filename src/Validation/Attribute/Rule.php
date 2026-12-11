@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Validation\Attribute;
 
 use Attribute;
+use Cake\Validation\Enum\When;
 use Cake\Validation\ValidationRule;
 use Cake\Validation\Validator;
 use Closure;
@@ -41,7 +42,7 @@ final readonly class Rule implements ValidationAttributeInterface
      * @param string $name The name of the rule.
      * @param \Cake\Validation\ValidationRule|callable|list<mixed>|string|null $rule The implementation of the rule.
      *   Defaults to the named provider method matching the rule name.
-     * @param \Closure|string|null $when When the rule applies.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $when When the rule applies.
      * @param string|null $message The error message when the rule fails.
      * @param string $provider The name of the rule provider.
      * @param array $pass Additional arguments for the rule.
@@ -50,7 +51,7 @@ final readonly class Rule implements ValidationAttributeInterface
     public function __construct(
         private string $name,
         callable|ValidationRule|array|string|null $rule = null,
-        Closure|string|null $when = null,
+        When|Closure|null $when = null,
         ?string $message = null,
         string $provider = 'default',
         array $pass = [],

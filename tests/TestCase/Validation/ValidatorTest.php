@@ -18,6 +18,7 @@ namespace Cake\Test\TestCase\Validation;
 
 use Cake\Http\UploadedFile;
 use Cake\TestSuite\TestCase;
+use Cake\Validation\Enum\When;
 use Cake\Validation\Validation;
 use Cake\Validation\ValidationRule;
 use Cake\Validation\ValidationSet;
@@ -25,11 +26,13 @@ use Cake\Validation\Validator;
 use Closure;
 use InvalidArgumentException;
 use Locale;
+use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
 use TestApp\Model\Enum\ArticleStatus;
 use TestApp\Model\Enum\NonBacked;
 use TestApp\Model\Enum\Priority;
 use Traversable;
+use TypeError;
 
 /**
  * Tests Validator class
@@ -182,12 +185,12 @@ class ValidatorTest extends TestCase
         $inner->requirePresence('username');
 
         $validator = new Validator();
-        $validator->addNested('user', $inner, 'errors found', 'create');
+        $validator->addNested('user', $inner, 'errors found', When::Create);
 
         $this->assertCount(1, $validator->field('user'));
 
         $rule = $validator->field('user')->rule(Validator::NESTED);
-        $this->assertSame('create', $rule->on);
+        $this->assertSame(When::Create, $rule->on);
 
         $errors = $validator->validate(['user' => 'string']);
         $this->assertArrayHasKey('user', $errors);
@@ -239,12 +242,12 @@ class ValidatorTest extends TestCase
         $inner->requirePresence('body');
 
         $validator = new Validator();
-        $validator->addNestedMany('comments', $inner, 'errors found', 'create');
+        $validator->addNestedMany('comments', $inner, 'errors found', When::Create);
 
         $this->assertCount(1, $validator->field('comments'));
 
         $rule = $validator->field('comments')->rule(Validator::NESTED);
-        $this->assertSame('create', $rule->on);
+        $this->assertSame(When::Create, $rule->on);
 
         $errors = $validator->validate(['comments' => 'string']);
         $this->assertArrayHasKey('comments', $errors);
@@ -321,11 +324,11 @@ class ValidatorTest extends TestCase
         $validator->requirePresence('title', false);
         $this->assertFalse($validator->field('title')->isPresenceRequired());
 
-        $validator->requirePresence('title', 'create');
-        $this->assertSame('create', $validator->field('title')->isPresenceRequired());
+        $validator->requirePresence('title', When::Create);
+        $this->assertSame(When::Create, $validator->field('title')->isPresenceRequired());
 
-        $validator->requirePresence('title', 'update');
-        $this->assertSame('update', $validator->field('title')->isPresenceRequired());
+        $validator->requirePresence('title', when: When::Update);
+        $this->assertSame(When::Update, $validator->field('title')->isPresenceRequired());
     }
 
     /**
@@ -340,15 +343,15 @@ class ValidatorTest extends TestCase
 
         $validator->requirePresence([
             'title' => [
-                'mode' => false,
+                'when' => false,
             ],
             'content' => [
-                'mode' => 'update',
+                'when' => When::Update,
             ],
             'subject',
         ], true);
         $this->assertFalse($validator->field('title')->isPresenceRequired());
-        $this->assertSame('update', $validator->field('content')->isPresenceRequired());
+        $this->assertSame(When::Update, $validator->field('content')->isPresenceRequired());
         $this->assertTrue($validator->field('subject')->isPresenceRequired());
     }
 
@@ -362,12 +365,101 @@ class ValidatorTest extends TestCase
         $validator->requirePresence([
             0,
             1 => [
-                'mode' => false,
+                'when' => false,
             ],
             'another_field',
         ]);
         $this->assertTrue($validator->field('0')->isPresenceRequired());
         $this->assertFalse($validator->field('1')->isPresenceRequired());
+    }
+
+    /**
+     * The mode argument supplies the condition when no when argument is given.
+     */
+    public function testRequirePresenceAcceptsModeArgument(): void
+    {
+        $validator = new Validator();
+        $validator->requirePresence('title', mode: When::Update);
+        $this->assertSame(When::Update, $validator->field('title')->isPresenceRequired());
+
+        $validator->requirePresence('title', when: true, mode: false);
+        $this->assertTrue($validator->field('title')->isPresenceRequired());
+    }
+
+    /**
+     * Per-field mode values still work, with an explicit when value taking precedence.
+     */
+    public function testRequirePresenceAcceptsPerFieldMode(): void
+    {
+        $validator = new Validator();
+        $validator->requirePresence(['title' => ['mode' => false]]);
+        $this->assertFalse($validator->field('title')->isPresenceRequired());
+
+        $validator->requirePresence(['title' => ['mode' => false, 'when' => When::Create]]);
+        $this->assertSame(When::Create, $validator->field('title')->isPresenceRequired());
+    }
+
+    /**
+     * Fluent, array-based, and nested rules all honor the timing enum.
+     */
+    public function testFluentValidationWithWhenEnum(): void
+    {
+        $address = new Validator()->requirePresence('city', message: 'Enter a city');
+        $validator = new Validator()
+            ->email('email', message: 'Enter a valid email address', when: When::Update)
+            ->add('code', 'email', ['on' => When::Create, 'message' => 'Enter a valid code'])
+            ->requirePresence('name', when: When::Create, message: 'Enter a name')
+            ->allowEmptyArray('tags', message: 'Enter a tag', when: When::Update)
+            ->notEmptyArray('categories', message: 'Enter a category', when: When::Update)
+            ->addNested('address', $address, when: When::Create);
+
+        $data = ['email' => 'invalid', 'code' => 'invalid', 'tags' => [], 'categories' => [], 'address' => []];
+        $this->assertSame([
+            'code' => ['email' => 'Enter a valid code'],
+            'name' => ['_required' => 'Enter a name'],
+            'tags' => ['_empty' => 'Enter a tag'],
+            'address' => ['city' => ['_required' => 'Enter a city']],
+        ], $validator->validate($data));
+        $this->assertSame([
+            'email' => ['email' => 'Enter a valid email address'],
+            'categories' => ['_empty' => 'Enter a category'],
+        ], $validator->validate($data, false));
+    }
+
+    /**
+     * Timing entry points require enum cases for create and update conditions.
+     */
+    #[DataProvider('stringTimingConditions')]
+    public function testRejectsStringTiming(string $method, string $when): void
+    {
+        $this->expectException(TypeError::class);
+
+        new Validator()->{$method}('title', when: $when);
+    }
+
+    /**
+     * Validator methods that previously accepted create and update as strings.
+     *
+     * @return array<string, array{string, string}>
+     */
+    public static function stringTimingConditions(): array
+    {
+        return [
+            'rule' => ['notBlank', 'create'],
+            'presence' => ['requirePresence', 'update'],
+            'allow empty' => ['allowEmptyString', 'create'],
+            'not empty' => ['notEmptyString', 'update'],
+        ];
+    }
+
+    /**
+     * Rule option arrays also require an enum case to select the record state.
+     */
+    public function testRejectsStringTimingInRuleOptions(): void
+    {
+        $this->expectException(TypeError::class);
+
+        new Validator()->add('title', 'notBlank', ['on' => 'create']);
     }
 
     /**
@@ -406,11 +498,11 @@ class ValidatorTest extends TestCase
         $this->assertFalse($validator->isPresenceRequired('title', true));
         $this->assertFalse($validator->isPresenceRequired('title', false));
 
-        $validator->requirePresence('title', 'create');
+        $validator->requirePresence('title', When::Create);
         $this->assertTrue($validator->isPresenceRequired('title', true));
         $this->assertFalse($validator->isPresenceRequired('title', false));
 
-        $validator->requirePresence('title', 'update');
+        $validator->requirePresence('title', When::Update);
         $this->assertTrue($validator->isPresenceRequired('title', false));
         $this->assertFalse($validator->isPresenceRequired('title', true));
     }
@@ -438,8 +530,8 @@ class ValidatorTest extends TestCase
     public function testErrorsWithPresenceRequiredOnCreate(): void
     {
         $validator = new Validator();
-        $validator->requirePresence('id', 'update');
-        $validator->allowEmptyString('id', 'create');
+        $validator->requirePresence('id', When::Update);
+        $validator->allowEmptyString('id', when: When::Create);
         $validator->requirePresence('title');
 
         $data = [
@@ -644,11 +736,11 @@ class ValidatorTest extends TestCase
         $this->assertSame($validator, $validator->allowEmptyString('title'));
         $this->assertTrue($validator->field('title')->isEmptyAllowed());
 
-        $validator->allowEmptyString('title', null, 'create');
-        $this->assertSame('create', $validator->field('title')->isEmptyAllowed());
+        $validator->allowEmptyString('title', null, When::Create);
+        $this->assertSame(When::Create, $validator->field('title')->isEmptyAllowed());
 
-        $validator->allowEmptyString('title', null, 'update');
-        $this->assertSame('update', $validator->field('title')->isEmptyAllowed());
+        $validator->allowEmptyString('title', null, When::Update);
+        $this->assertSame(When::Update, $validator->field('title')->isEmptyAllowed());
     }
 
     /**
@@ -744,7 +836,7 @@ class ValidatorTest extends TestCase
         $this->assertNotEmpty($validator->validate($data));
 
         $validator = new Validator();
-        $validator->allowEmptyString('title', 'message', 'update');
+        $validator->allowEmptyString('title', 'message', When::Update);
         $this->assertFalse($validator->isEmptyAllowed('title', true));
         $this->assertTrue($validator->isEmptyAllowed('title', false));
 
@@ -859,7 +951,7 @@ class ValidatorTest extends TestCase
         $this->assertSame($expected, $result);
 
         $validator = new Validator();
-        $validator->allowEmptyFile('photo', 'message', 'update');
+        $validator->allowEmptyFile('photo', 'message', When::Update);
         $this->assertFalse($validator->isEmptyAllowed('photo', true));
         $this->assertTrue($validator->isEmptyAllowed('photo', false));
 
@@ -916,7 +1008,7 @@ class ValidatorTest extends TestCase
     public function testNotEmptyFileUpdate(): void
     {
         $validator = new Validator();
-        $validator->notEmptyArray('photo', 'message', 'update');
+        $validator->notEmptyArray('photo', 'message', When::Update);
         $this->assertTrue($validator->isEmptyAllowed('photo', true));
         $this->assertFalse($validator->isEmptyAllowed('photo', false));
 
@@ -972,7 +1064,7 @@ class ValidatorTest extends TestCase
     public function testAllowEmptyDateUpdate(): void
     {
         $validator = new Validator();
-        $validator->allowEmptyArray('date', 'be valid', 'update');
+        $validator->allowEmptyArray('date', 'be valid', When::Update);
         $this->assertFalse($validator->isEmptyAllowed('date', true));
         $this->assertTrue($validator->isEmptyAllowed('date', false));
 
@@ -1037,7 +1129,7 @@ class ValidatorTest extends TestCase
     public function testNotEmptyDateUpdate(): void
     {
         $validator = new Validator();
-        $validator->notEmptyDate('date', 'message', 'update');
+        $validator->notEmptyDate('date', 'message', When::Update);
         $this->assertTrue($validator->isEmptyAllowed('date', true));
         $this->assertFalse($validator->isEmptyAllowed('date', false));
 
@@ -1091,7 +1183,7 @@ class ValidatorTest extends TestCase
     public function testAllowEmptyTimeCondition(): void
     {
         $validator = new Validator();
-        $validator->allowEmptyTime('time', 'valid time', 'update');
+        $validator->allowEmptyTime('time', 'valid time', When::Update);
         $this->assertFalse($validator->isEmptyAllowed('time', true));
         $this->assertTrue($validator->isEmptyAllowed('time', false));
 
@@ -1150,7 +1242,7 @@ class ValidatorTest extends TestCase
     public function testNotEmptyTimeUpdate(): void
     {
         $validator = new Validator();
-        $validator->notEmptyTime('time', 'message', 'update');
+        $validator->notEmptyTime('time', 'message', When::Update);
         $this->assertTrue($validator->isEmptyAllowed('time', true));
         $this->assertFalse($validator->isEmptyAllowed('time', false));
 
@@ -1206,7 +1298,7 @@ class ValidatorTest extends TestCase
     public function testAllowEmptyDateTimeCondition(): void
     {
         $validator = new Validator();
-        $validator->allowEmptyDateTime('published', 'datetime required', 'update');
+        $validator->allowEmptyDateTime('published', 'datetime required', When::Update);
         $this->assertFalse($validator->isEmptyAllowed('published', true));
         $this->assertTrue($validator->isEmptyAllowed('published', false));
 
@@ -1275,7 +1367,7 @@ class ValidatorTest extends TestCase
     public function testNotEmptyDateTimeUpdate(): void
     {
         $validator = new Validator();
-        $validator->notEmptyDateTime('published', 'message', 'update');
+        $validator->notEmptyDateTime('published', 'message', When::Update);
         $this->assertTrue($validator->isEmptyAllowed('published', true));
         $this->assertFalse($validator->isEmptyAllowed('published', false));
 
@@ -1304,11 +1396,11 @@ class ValidatorTest extends TestCase
     public function testNotEmptyModes(): void
     {
         $validator = new Validator();
-        $validator->notEmptyString('title', 'Need a title', 'create');
+        $validator->notEmptyString('title', 'Need a title', When::Create);
         $this->assertFalse($validator->isEmptyAllowed('title', true));
         $this->assertTrue($validator->isEmptyAllowed('title', false));
 
-        $validator->notEmptyString('title', 'Need a title', 'update');
+        $validator->notEmptyString('title', 'Need a title', When::Update);
         $this->assertTrue($validator->isEmptyAllowed('title', true));
         $this->assertFalse($validator->isEmptyAllowed('title', false));
 
@@ -1328,7 +1420,7 @@ class ValidatorTest extends TestCase
     {
         $validator = new Validator();
         $validator->allowEmptyString('title')
-            ->notEmptyString('title', 'Need it', 'update');
+            ->notEmptyString('title', 'Need it', When::Update);
         $this->assertTrue($validator->isEmptyAllowed('title', true));
         $this->assertFalse($validator->isEmptyAllowed('title', false));
 
@@ -1338,7 +1430,7 @@ class ValidatorTest extends TestCase
         $this->assertFalse($validator->isEmptyAllowed('title', false));
 
         $validator->notEmptyString('title')
-            ->allowEmptyString('title', null, 'create');
+            ->allowEmptyString('title', null, When::Create);
         $this->assertTrue($validator->isEmptyAllowed('title', true));
         $this->assertFalse($validator->isEmptyAllowed('title', false));
     }
@@ -1399,11 +1491,11 @@ class ValidatorTest extends TestCase
         $this->assertFalse($validator->isEmptyAllowed('title', true));
         $this->assertFalse($validator->isEmptyAllowed('title', false));
 
-        $validator->allowEmptyString('title', null, 'create');
+        $validator->allowEmptyString('title', null, When::Create);
         $this->assertTrue($validator->isEmptyAllowed('title', true));
         $this->assertFalse($validator->isEmptyAllowed('title', false));
 
-        $validator->allowEmptyString('title', null, 'update');
+        $validator->allowEmptyString('title', null, When::Update);
         $this->assertTrue($validator->isEmptyAllowed('title', false));
         $this->assertFalse($validator->isEmptyAllowed('title', true));
     }
@@ -1892,28 +1984,26 @@ class ValidatorTest extends TestCase
     }
 
     /**
-     * Tests that the 'create' and 'update' modes are preserved when using
-     * nested validators
+     * Tests that rule timing is preserved when using nested validators.
      */
     public function testNestedValidatorCreate(): void
     {
         $validator = new Validator();
         $inner = new Validator();
-        $inner->add('username', 'email', ['rule' => 'email', 'on' => 'create']);
+        $inner->add('username', 'email', ['rule' => 'email', 'on' => When::Create]);
         $validator->addNested('user', $inner);
         $this->assertNotEmpty($validator->validate(['user' => ['username' => 'example']], true));
         $this->assertEmpty($validator->validate(['user' => ['username' => 'a']], false));
     }
 
     /**
-     * Tests that the 'create' and 'update' modes are preserved when using
-     * nested validators
+     * Tests that rule timing is preserved when using a list of nested validators.
      */
     public function testNestedManyValidatorCreate(): void
     {
         $validator = new Validator();
         $inner = new Validator();
-        $inner->add('username', 'email', ['rule' => 'email', 'on' => 'create']);
+        $inner->add('username', 'email', ['rule' => 'email', 'on' => When::Create]);
         $validator->addNestedMany('user', $inner);
         $this->assertNotEmpty($validator->validate(['user' => [['username' => 'example']]], true));
         $this->assertEmpty($validator->validate(['user' => [['username' => 'a']]], false));
@@ -3026,14 +3116,14 @@ class ValidatorTest extends TestCase
 
         $validator->remove('username', $method);
         if ($extra !== null) {
-            $validator->{$method}('username', $extra, 'the message', 'create');
+            $validator->{$method}('username', $extra, 'the message', When::Create);
         } else {
-            $validator->{$method}('username', 'the message', 'create');
+            $validator->{$method}('username', 'the message', When::Create);
         }
 
         $rule = $validator->field('username')->rule($method);
         $this->assertSame('the message', $rule->message, 'Error messages are not the same');
-        $this->assertSame('create', $rule->on, 'On clause is wrong');
+        $this->assertSame(When::Create, $rule->on, 'On clause is wrong');
     }
 
     /**
