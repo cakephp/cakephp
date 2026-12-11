@@ -145,7 +145,7 @@ class Digest implements AuthenticationInterface
         );
 
         $header = $response->getHeader('WWW-Authenticate');
-        if (!$header) {
+        if ($header === []) {
             return [];
         }
         $matches = HeaderUtility::parseWwwAuthenticate($header[0]);

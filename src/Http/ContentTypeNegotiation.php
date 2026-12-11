@@ -71,10 +71,10 @@ class ContentTypeNegotiation
     public function preferredType(RequestInterface $request, array $choices = []): ?string
     {
         $parsed = $this->parseAccept($request);
-        if (!$parsed) {
+        if ($parsed === []) {
             return null;
         }
-        if (!$choices) {
+        if ($choices === []) {
             $preferred = array_first($parsed);
 
             return $preferred[0];
@@ -82,7 +82,7 @@ class ContentTypeNegotiation
 
         foreach ($parsed as $acceptTypes) {
             $common = array_intersect($acceptTypes, $choices);
-            if ($common) {
+            if ($common !== []) {
                 return array_first($common);
             }
         }

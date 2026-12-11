@@ -26,7 +26,7 @@
     "require": {
         "php": ">=8.5",
         "cakephp/core": "6.0.*@dev",
-        "cakephp/chronos": "^3.3",
+        "cakephp/chronos": "4.x-dev",
         "cakephp/datasource": "6.0.*@dev",
         "cakephp/event": "6.0.*@dev",
         "psr/log": "^3.0"
@@ -50,7 +50,7 @@
         "cakephp/log": "If you want to use query logging without providing a logger yourself.",
         "cakephp/utility": "If you want to use EnumLabelTrait or the UUID types."
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "extra": {
         "branch-alias": {

@@ -464,14 +464,12 @@ class SqliteSchemaDialect extends SchemaDialect
                 if (!$row['pk']) {
                     continue;
                 }
-                if (!isset($indexes['primary'])) {
-                    $indexes['primary'] = [
-                        'name' => 'primary',
-                        'type' => TableSchema::CONSTRAINT_PRIMARY,
-                        'columns' => [],
-                        'length' => [],
-                    ];
-                }
+                $indexes['primary'] ??= [
+                    'name' => 'primary',
+                    'type' => TableSchema::CONSTRAINT_PRIMARY,
+                    'columns' => [],
+                    'length' => [],
+                ];
                 $indexes['primary']['columns'][] = $row['name'];
             }
         }
@@ -493,18 +491,16 @@ class SqliteSchemaDialect extends SchemaDialect
         $statement = $this->driver->execute($sql);
         foreach ($statement->fetchAll('assoc') as $row) {
             $id = $row['id'];
-            if (!isset($keys[$id])) {
-                $keys[$id] = [
-                    'name' => $id,
-                    'type' => TableSchema::CONSTRAINT_FOREIGN,
-                    'columns' => [],
-                    'references' => [$row['table'], []],
-                    'update' => $this->convertOnClause($row['on_update'] ?? ''),
-                    'delete' => $this->convertOnClause($row['on_delete'] ?? ''),
-                    'deferrable' => null,
-                    'length' => [],
-                ];
-            }
+            $keys[$id] ??= [
+                'name' => $id,
+                'type' => TableSchema::CONSTRAINT_FOREIGN,
+                'columns' => [],
+                'references' => [$row['table'], []],
+                'update' => $this->convertOnClause($row['on_update'] ?? ''),
+                'delete' => $this->convertOnClause($row['on_delete'] ?? ''),
+                'deferrable' => null,
+                'length' => [],
+            ];
             $keys[$id]['columns'][$row['seq']] = $row['from'];
             $keys[$id]['references'][1][$row['seq']] = $row['to'];
         }
@@ -514,9 +510,7 @@ class SqliteSchemaDialect extends SchemaDialect
             // sqlite doesn't provide a simple way to get foreign key names, but we
             // can extract them from the normalized create table sql.
             $name = $this->extractIndexName($createTableSql, 'FOREIGN\s*KEY', $data['columns']);
-            if ($name === null) {
-                $name = implode('_', $data['columns']) . '_' . $id . '_fk';
-            }
+            $name ??= implode('_', $data['columns']) . '_' . $id . '_fk';
             $keys[$id]['name'] = $name;
 
             // Collapse single columns to a string.

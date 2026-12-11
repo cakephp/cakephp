@@ -31,7 +31,7 @@
         "source": "https://github.com/cakephp/container"
     },
     "require": {
-        "php": ">=8.2",
+        "php": ">=8.5",
         "psr/container": "^1.1 || ^2.0"
     },
     "provide": {

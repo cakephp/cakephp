@@ -49,7 +49,7 @@ class EventFired extends Constraint
     {
         $list = $this->eventManager->getEventList();
 
-        return $list === null ? false : $list->hasEvent($other);
+        return $list?->hasEvent($other) ?? false;
     }
 
     /**

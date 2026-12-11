@@ -826,7 +826,7 @@ abstract class TestCase extends BaseTestCase
                     $attrs[] = '[\s]+' . preg_quote($attr, '/') . '=' . $quotes . $val . $quotes;
                     $i++;
                 }
-                if ($attrs) {
+                if ($attrs !== []) {
                     $regex[] = [
                         'explains' => $explanations,
                         'attrs' => $attrs,
@@ -896,7 +896,6 @@ abstract class TestCase extends BaseTestCase
      * @param string $string The HTML string to check.
      * @param bool $fullDebug Whether more verbose output should be used.
      * @param array|string $regex Full regexp from `assertHtml`
-     * @return string|false
      */
     protected function assertAttributes(
         array $assertions,

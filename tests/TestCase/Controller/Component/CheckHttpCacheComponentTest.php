@@ -28,7 +28,7 @@ use Cake\TestSuite\TestCase;
 class CheckHttpCacheComponentTest extends TestCase
 {
     /**
-     * @var \Cake\Controller\Component\CheckHTtpCacheComponent
+     * @var \Cake\Controller\Component\CheckHttpCacheComponent
      */
     protected $Component;
 

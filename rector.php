@@ -75,18 +75,26 @@ return RectorConfig::configure()
         \Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector::class,
         \Rector\TypeDeclaration\Rector\Closure\AddClosureNeverReturnTypeRector::class,
         \Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeRector::class,
-        \Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class,
-        \Rector\TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class,
-        \Rector\TypeDeclaration\Rector\Property\TypedPropertyFromStrictSetUpRector::class,
         \Rector\Php85\Rector\Property\AddOverrideAttributeToOverriddenPropertiesRector::class,
         \Rector\Php74\Rector\Property\RestoreDefaultNullToNullableTypePropertyRector::class,
 
         // Manual - only appliable for part of the code
         \Rector\CodeQuality\Rector\Equal\UseIdenticalOverEqualWithSameTypeRector::class,
         \Rector\DeadCode\Rector\Expression\RemoveDeadStmtRector::class,
-        \Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class,
-        \Rector\Php73\Rector\FuncCall\ArrayKeyFirstLastRector::class,
-        \Rector\Php80\Rector\FuncCall\ClassOnObjectRector::class,
+        \Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class => [
+            // class_alias() names, read as strings by contrib/validate-deprecation-aliases.php
+            __DIR__ . '/src/Console/Helper/BannerHelper.php',
+            __DIR__ . '/src/Console/Helper/ProgressHelper.php',
+            __DIR__ . '/src/Console/Helper/TableHelper.php',
+            __DIR__ . '/src/Console/Helper/TreeHelper.php',
+            __DIR__ . '/src/Controller/ControllerFactory.php',
+            __DIR__ . '/src/I18n/Date.php',
+            __DIR__ . '/src/I18n/DateTime.php',
+            __DIR__ . '/src/ORM/Query.php',
+            // tests of class names and callables given as strings
+            __DIR__ . '/tests/TestCase/Container/Definition/DefinitionAggregateTest.php',
+            __DIR__ . '/tests/TestCase/Database/Query/SelectQueryTest.php',
+        ],
 
         // Newly aggressive in rector 2.4 - keep the bump behavior-neutral:
         // adds declare(strict_types=1) to test fixtures/config (out of scope here),
@@ -95,26 +103,12 @@ return RectorConfig::configure()
         \Rector\DeadCode\Rector\Ternary\RemoveUselessTernaryRector::class,
 
         // New in rector 2.5 - skipped to keep the version bump behavior-neutral.
-        // Together these touch ~226 files, mostly docblock removal. Whether to apply
-        // them is a separate decision from getting CI green again.
-        \Rector\CodeQuality\Rector\BooleanNot\NegatedAndsToPositiveOrsRector::class,
-        \Rector\CodeQuality\Rector\Property\FixClassCaseSensitivityVarDocblockRector::class,
-        \Rector\DeadCode\Rector\ClassMethod\RemoveMixedDocblockOverruledByNativeTypeRector::class,
-        \Rector\DeadCode\Rector\ClassMethod\RemoveReturnTagIncompatibleWithNativeTypeRector::class,
-        \Rector\DeadCode\Rector\ClassMethod\RemoveUselessUnionReturnDocblockRector::class,
-        \Rector\DeadCode\Rector\Property\RemoveDefaultValueFromAssignedPropertyRector::class,
-        \Rector\DeadCode\Rector\StmtsAwareInterface\RemoveDeadInstanceOfAssertRector::class,
+        \Rector\DeadCode\Rector\ClassMethod\RemoveReturnTagIncompatibleWithNativeTypeRector::class => [
+            __DIR__ . '/src/Collection/CollectionInterface.php',
+        ],
         \Rector\Php80\Rector\NotIdentical\MbStrContainsRector::class,
-        \Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeFromAssertInstanceOfRector::class,
-        \Rector\TypeDeclaration\Rector\FunctionLike\AddClosureParamTypeForArrayMapRector::class,
-        \Rector\TypeDeclaration\Rector\FunctionLike\AddClosureParamTypeFromVariableCallRector::class,
         // New in rector 2.7 - skipped to keep the version bump behavior-neutral.
         \Rector\CodeQuality\Rector\Concat\DirnameDirConcatStringToDirectStringPathRector::class,
-        \Rector\CodeQuality\Rector\If_\ArrayExplicitBoolCompareRector::class,
-        \Rector\CodeQuality\Rector\If_\CompleteMissingIfElseBracketRector::class,
-        \Rector\Php73\Rector\FuncCall\ArrayKeysToArrayKeyFirstLastRector::class,
-        \Rector\Php74\Rector\If_\IfToNullCoalescingAssignRector::class,
-        \Rector\Php80\Rector\Ternary\TernaryToNullsafeCoalesceRector::class,
         // New in rector 2.8
         \Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector::class,
         \Rector\TypeDeclaration\Rector\ClassLike\AddVoidReturnTypeWhereNoReturnRector::class => [

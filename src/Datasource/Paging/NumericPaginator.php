@@ -374,7 +374,7 @@ class NumericPaginator implements PaginatorInterface
         $validSettings = array_keys($this->defaultConfig);
         $validSettings[] = 'order';
         $extraSettings = array_diff_key($defaults, array_flip($validSettings));
-        if ($extraSettings) {
+        if ($extraSettings !== []) {
             triggerWarning(
                 'Passing query options as paginator settings is no longer supported.'
                 . ' Use a custom finder through the `finder` config or pass a SelectQuery instance to paginate().'
@@ -844,7 +844,7 @@ class NumericPaginator implements PaginatorInterface
         }
 
         // Check for combined sort-direction format (e.g., 'title-asc' or 'title-desc')
-        if (preg_match('/^(.+)-(asc|desc)$/i', $sortKey, $matches)) {
+        if (preg_match('/^(.+)-(asc|desc)\z/i', $sortKey, $matches)) {
             $sortKey = $matches[1];
             $direction = strtolower($matches[2]);
             $directionSpecified = true;

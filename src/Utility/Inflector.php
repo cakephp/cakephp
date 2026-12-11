@@ -284,9 +284,7 @@ class Inflector
             return static::$cache['pluralize'][$word];
         }
 
-        if (!isset(static::$cache['uninflected'])) {
-            static::$cache['uninflected'] = '/^(' . implode('|', static::$uninflected) . ')$/i';
-        }
+        static::$cache['uninflected'] ??= '/^(' . implode('|', static::$uninflected) . ')$/i';
 
         if (preg_match(static::$cache['uninflected'], $word, $regs)) {
             static::$cache['pluralize'][$word] = $word;
@@ -339,9 +337,7 @@ class Inflector
             return static::$cache['singularize'][$word];
         }
 
-        if (!isset(static::$cache['uninflected'])) {
-            static::$cache['uninflected'] = '/^(' . implode('|', static::$uninflected) . ')$/i';
-        }
+        static::$cache['uninflected'] ??= '/^(' . implode('|', static::$uninflected) . ')$/i';
 
         if (preg_match(static::$cache['uninflected'], $word, $regs)) {
             static::$cache['singularize'][$word] = $word;

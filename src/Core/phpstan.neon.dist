@@ -1,0 +1,20 @@
+includes:
+	- phpstan-baseline.neon
+
+parameters:
+	level: 8
+	phpVersion: 80500
+	treatPhpDocTypesAsCertain: false
+	paths:
+		- ./
+	excludePaths:
+		- vendor/
+		# These extend, implement or use a type from a package that is not required.
+		- BasePlugin.php
+		- HttpApplicationInterface.php
+		- PluginApplicationInterface.php
+	ignoreErrors:
+		-
+			identifier: trait.unused
+		-
+			identifier: missingType.iterableValue

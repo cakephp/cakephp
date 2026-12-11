@@ -190,7 +190,7 @@ class PostsController extends AppController
             ->withStringBody('ok');
     }
 
-    public function redirectWithCookie()
+    public function redirectWithCookie(): never
     {
         $cookies = [
             Cookie::create('remember', '1'),

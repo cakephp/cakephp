@@ -122,7 +122,7 @@ class RoutesCommand extends Command
             }
         }
 
-        if ($duplicateRoutes) {
+        if ($duplicateRoutes !== []) {
             array_unshift($duplicateRoutes, $header);
             $this->io->warning('The following possible route collisions were detected.');
             $this->io->helper('table')->output($duplicateRoutes);

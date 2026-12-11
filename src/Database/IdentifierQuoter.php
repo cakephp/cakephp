@@ -164,7 +164,7 @@ class IdentifierQuoter
             }
 
             $result = $this->basicQuoter($contents);
-            if ($result) {
+            if ($result !== []) {
                 $part = match ($part) {
                     'group' => 'groupBy',
                     'order' => 'orderBy',

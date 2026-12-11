@@ -431,12 +431,10 @@ class AttributeRouteConnector
                     continue;
                 }
                 $seenAttributes[$attributeKey] = true;
-                if (!isset($methodGroups[$methodKey])) {
-                    $methodGroups[$methodKey] = [
-                        'methodName' => $methodName,
-                        'infos' => [],
-                    ];
-                }
+                $methodGroups[$methodKey] ??= [
+                    'methodName' => $methodName,
+                    'infos' => [],
+                ];
                 $methodGroups[$methodKey]['infos'][] = $info;
             }
         }

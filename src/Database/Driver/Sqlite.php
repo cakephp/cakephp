@@ -134,7 +134,7 @@ class Sqlite extends Driver
             $params[] = 'mode=' . $config['mode'];
         }
 
-        if ($params) {
+        if ($params !== []) {
             $dsn = 'sqlite:file:' . $config['database'] . '?' . implode('&', $params);
         } else {
             $dsn = 'sqlite:' . $config['database'];

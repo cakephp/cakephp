@@ -96,7 +96,7 @@ class ErrorHandlerMiddlewareTest extends TestCase
     {
         $request = ServerRequestFactory::fromGlobals();
 
-        $factory = function ($exception) {
+        $factory = function ($exception): ExceptionRendererInterface {
             $this->assertInstanceOf('LogicException', $exception);
 
             return new class implements ExceptionRendererInterface

@@ -726,7 +726,7 @@ class EntityContext implements ContextInterface
 
         if ($entity instanceof EntityInterface) {
             $error = $entity->getError(implode('.', $remainingParts));
-            if ($error) {
+            if ($error !== []) {
                 return $error;
             }
 

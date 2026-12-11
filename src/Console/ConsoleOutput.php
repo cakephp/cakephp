@@ -254,7 +254,7 @@ class ConsoleOutput
     protected function replaceTags(array $matches): string
     {
         $style = $this->getStyle($matches['tag']);
-        if (!$style) {
+        if ($style === []) {
             return '<' . $matches['tag'] . '>' . $matches['text'] . '</' . $matches['tag'] . '>';
         }
 
@@ -322,7 +322,7 @@ class ConsoleOutput
      */
     public function setStyle(string $style, array $definition): void
     {
-        if (!$definition) {
+        if ($definition === []) {
             unset(static::$styles[$style]);
 
             return;

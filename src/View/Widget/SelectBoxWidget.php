@@ -291,7 +291,7 @@ class SelectBoxWidget extends BasicWidget
             if ($this->isDisabled((string)$key, $disabled)) {
                 $optAttrs['disabled'] = true;
             }
-            if ($templateVars) {
+            if ($templateVars !== []) {
                 $optAttrs['templateVars'] = array_merge($templateVars, $optAttrs['templateVars']);
             }
             $optAttrs['escape'] = $escape;

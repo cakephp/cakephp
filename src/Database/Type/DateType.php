@@ -99,14 +99,12 @@ class DateType extends BaseType implements BatchCastingInterface
         if ($value === null) {
             return null;
         }
-
-        $class = $this->className;
         if (is_int($value)) {
-            $instance = new $class('@' . $value);
+            $instance = new $this->className('@' . $value);
         } elseif (str_starts_with($value, '0000-00-00')) {
             return null;
         } else {
-            $instance = new $class($value);
+            $instance = new $this->className($value);
         }
 
         return $instance;
@@ -251,10 +249,9 @@ class DateType extends BaseType implements BatchCastingInterface
      */
     protected function parseValue(string $value): ?ChronosDate
     {
-        $class = $this->className;
         foreach ($this->marshalFormats as $format) {
             try {
-                return $class::createFromFormat($format, $value);
+                return $this->className::createFromFormat($format, $value);
             } catch (InvalidArgumentException) {
                 continue;
             }
