@@ -43,6 +43,13 @@ class DatabaseSession extends AbstractSession
     protected int $_timeout;
 
     /**
+     * Map of session ids that existed when read.
+     *
+     * @var array<string, true>
+     */
+    protected array $existingIds = [];
+
+    /**
      * Constructor. Looks at Session configuration information and
      * sets up the session model.
      *
@@ -100,6 +107,8 @@ class DatabaseSession extends AbstractSession
      */
     public function read(string $id): string|false
     {
+        unset($this->existingIds[$id]);
+
         $pkField = $this->_table->getPrimaryKey();
         assert(is_string($pkField));
         $result = $this->_table
@@ -111,6 +120,7 @@ class DatabaseSession extends AbstractSession
         if (!$result) {
             return '';
         }
+        $this->existingIds[$id] = true;
 
         if (is_string($result['data'])) {
             return $result['data'];
@@ -146,6 +156,13 @@ class DatabaseSession extends AbstractSession
             'expires' => (int)$this->currentTime() + $this->_timeout,
         ], ['patchableFields' => [$pkField => true]]);
 
+        // If the session data existed at the beginning of the request,
+        // only perform updates, so that concurrent requests don't
+        // insert a session that was deleted by a concurrent request.
+        if (isset($this->existingIds[$id])) {
+            $session->setNew(false);
+        }
+
         return (bool)$this->_table->save($session);
     }
 
@@ -160,6 +177,7 @@ class DatabaseSession extends AbstractSession
         /** @var string $pkField */
         $pkField = $this->_table->getPrimaryKey();
         $this->_table->deleteAll([$pkField => $id]);
+        unset($this->existingIds[$id]);
 
         return true;
     }
