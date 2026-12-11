@@ -672,7 +672,7 @@ class ServerRequestTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
 
-        (new ServerRequest())->withMethod("PUT\n");
+        (void)new ServerRequest()->withMethod("PUT\n");
     }
 
     /**
