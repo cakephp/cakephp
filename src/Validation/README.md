@@ -32,6 +32,62 @@ if ($errors) {
 }
 ```
 
+## Property validation attributes
+
+Declare input rules on an entity, form, or data transfer object's properties. Import
+the rules in a form or table's validation method:
+
+```php
+use Cake\ORM\Entity;
+use Cake\Validation\Attribute as Validate;
+use Cake\Validation\Validator;
+
+class Contact extends Entity
+{
+    #[Validate\RequirePresence]
+    #[Validate\NotEmptyString]
+    #[Validate\Email]
+    #[Validate\MaxLength(254)]
+    public protected(set) string $email;
+}
+
+// In the form:
+public function validationDefault(Validator $validator): Validator
+{
+    return $validator->addFrom(Contact::class, fields: ['email']);
+}
+```
+
+Omit `fields` to import all annotated instance properties. Each property name
+becomes an input field name. The validator reads the attributes from the class and
+checks the submitted array using the usual rules and error messages.
+
+Inside a table's validation method, pass the table's configured entity class.
+
+```php
+return $validator->addFrom($this->getEntityClass(), fields: ['email']);
+```
+
+Use the named attributes for built-in rules and `Rule` for custom rules.
+`Rule` accepts named arguments for `rule`, `on`, `message`, `provider`, `pass`,
+and `last`. The `rule` and `on` arguments also accept static closures and
+first-class callables.
+
+```php
+#[Validate\Rule(
+    'available',
+    rule: self::isAvailable(...),
+    when: Validator::WHEN_CREATE,
+    message: 'This username is already in use.',
+)]
+public string $username;
+```
+
+Use `#[Validate\Nested(Address::class)]` for a nested input array or
+`#[Validate\NestedMany(Address::class)]` for a list of input arrays. Both also accept
+a configured `Validator` object. To add your own attribute, implement
+`Cake\Validation\Attribute\ValidationAttributeInterface`.
+
 ## Documentation
 
 Please make sure you check the [official documentation](https://book.cakephp.org/5/en/core-libraries/validation.html)
