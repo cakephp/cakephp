@@ -701,8 +701,6 @@ class I18nExtractCommandTest extends TestCase
             {
                 $this->_extractTokens($args, $io);
                 $this->collected = $this->_translations;
-                $this->_paths = $this->_files = $this->_storage = [];
-                $this->_translations = $this->_tokens = [];
             }
         };
         $this->runCommand($command, [
@@ -711,8 +709,9 @@ class I18nExtractCommandTest extends TestCase
 
         $this->assertFileDoesNotExist($this->path . DS . 'default.pot');
         $translations = $command->collected;
+        $file = '.' . DS . 'tests' . DS . 'test_app' . DS . 'templates' . DS . 'I18nExtract' . DS . 'messages.i18n.txt';
         $this->assertSame(
-            ['msgid_plural' => false, 'references' => ['./tests/test_app/templates/I18nExtract/messages.i18n.txt' => [2]]],
+            ['msgid_plural' => false, 'references' => [$file => [2]]],
             $translations['default']['Say \"hi\"'][''],
         );
         $this->assertSame('%d items', $translations['my_domain']['One item']['']['msgid_plural']);
