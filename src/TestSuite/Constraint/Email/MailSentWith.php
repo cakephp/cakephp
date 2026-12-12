@@ -45,7 +45,7 @@ class MailSentWith extends MailConstraintBase
      *
      * @param mixed $other Constraint check
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         $emails = $this->getMessages();
         foreach ($emails as $email) {

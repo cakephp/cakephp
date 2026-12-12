@@ -137,7 +137,7 @@ class RoutesCommand extends Command
      *
      * @param \Cake\Console\ConsoleOptionParser $parser The option parser to update
      */
-    public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
+    protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
         $parser
             ->setDescription(static::getDescription())

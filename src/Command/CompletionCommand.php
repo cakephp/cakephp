@@ -54,7 +54,7 @@ class CompletionCommand extends Command implements CommandCollectionAwareInterfa
      *
      * @param \Cake\Console\ConsoleOptionParser $parser The parser to build
      */
-    public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
+    protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
         $modes = [
             'commands' => 'Output a list of available commands',

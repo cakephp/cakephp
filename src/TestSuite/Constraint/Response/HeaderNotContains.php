@@ -27,7 +27,7 @@ class HeaderNotContains extends HeaderContains
      *
      * @param mixed $other Expected content
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return parent::matches($other) === false;
     }

@@ -42,7 +42,7 @@ class NumericPaginatorSortFieldTest extends TestCase
     /**
      * setUp method
      */
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
         $this->table = $this->getTableLocator()->get('Articles');

@@ -40,7 +40,7 @@ class ExitCode extends Constraint
      *
      * @param mixed $other Constraint check
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return $other === $this->exitCode;
     }
@@ -58,7 +58,7 @@ class ExitCode extends Constraint
      *
      * @param mixed $other Expected
      */
-    public function failureDescription(mixed $other): string
+    protected function failureDescription(mixed $other): string
     {
         return '`' . $other . '` ' . $this->toString();
     }
@@ -66,7 +66,7 @@ class ExitCode extends Constraint
     /**
      * @inheritDoc
      */
-    public function additionalFailureDescription(mixed $other): string
+    protected function additionalFailureDescription(mixed $other): string
     {
         return sprintf(
             "STDOUT\n%s\n\nSTDERR\n%s\n",

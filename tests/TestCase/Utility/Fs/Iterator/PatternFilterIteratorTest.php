@@ -33,7 +33,7 @@ class PatternFilterIteratorTest extends TestCase
 {
     protected string $root;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 

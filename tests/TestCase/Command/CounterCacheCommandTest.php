@@ -36,7 +36,7 @@ class CounterCacheCommandTest extends TestCase
     protected Table $Comments;
     protected Table $Users;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 

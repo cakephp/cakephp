@@ -41,7 +41,7 @@ class EventFiredWith extends Constraint
      * @param mixed $other Constraint check
      * @throws \PHPUnit\Framework\AssertionFailedError
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         $eventGroup = [];
         $list = $this->eventManager->getEventList();

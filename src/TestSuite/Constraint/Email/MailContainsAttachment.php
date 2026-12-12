@@ -28,7 +28,7 @@ class MailContainsAttachment extends MailContains
      *
      * @param mixed $other Constraint check
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         [$expectedFilename, $expectedFileInfo] = $other;
 

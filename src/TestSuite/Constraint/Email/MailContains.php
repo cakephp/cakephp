@@ -33,7 +33,7 @@ class MailContains extends MailConstraintBase
      *
      * @param mixed $other Constraint check
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         $other = preg_quote($other, '/');
         $messages = $this->getMessages();

@@ -27,7 +27,7 @@ class BodyNotEmpty extends BodyEmpty
      *
      * @param mixed $other Expected type
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return parent::matches($other) === false;
     }

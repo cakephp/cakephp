@@ -38,7 +38,7 @@ class TemplateFileEquals extends Constraint
      *
      * @param mixed $other Expected filename
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return str_contains($this->filename, $other);
     }

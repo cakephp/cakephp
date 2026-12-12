@@ -338,7 +338,7 @@ class I18nExtractCommand extends Command
      *
      * @param \Cake\Console\ConsoleOptionParser $parser The parser to configure
      */
-    public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
+    protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
         $parser->setDescription([
             static::getDescription(),

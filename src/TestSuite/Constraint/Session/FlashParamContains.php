@@ -59,7 +59,7 @@ class FlashParamContains extends Constraint
      *
      * @param mixed $other Value to compare with
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         // Server::run calls Session::close at the end of the request.
         // Which means, that we cannot use Session object here to access the session data.
