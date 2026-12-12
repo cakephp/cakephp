@@ -270,38 +270,38 @@ xml;
 
         $formatter = new HelpFormatter($parser);
         $result = $formatter->xml();
-        $expected = <<<xml
-<?xml version="1.0"?>
-<shell>
-<command>mycommand</command>
-<description />
-<options>
-	<option name="--help" short="-h" help="Display this help." boolean="1" required="0">
-		<default>false</default>
-		<choices></choices>
-	</option>
-	<option name="--test" short="" help="A test option." boolean="0" required="0">
-		<default></default>
-		<choices>
-			<choice>one</choice>
-			<choice>two</choice>
-		</choices>
-	</option>
-</options>
-<arguments>
-	<argument name="type" help="Resource type." required="1">
-		<choices>
-			<choice>aco</choice>
-			<choice>aro</choice>
-		</choices>
-	</argument>
-	<argument name="other_longer" help="Another argument." required="0" default="foo">
-		<choices></choices>
-	</argument>
-</arguments>
-<epilog />
-</shell>
-xml;
+        $expected = <<<xml_WRAP
+        <?xml version="1.0"?>
+        <shell>
+        <command>mycommand</command>
+        <description />
+        <options>
+            <option name="--help" short="-h" help="Display this help." boolean="1" required="0">
+                <default>false</default>
+                <choices></choices>
+            </option>
+            <option name="--test" short="" help="A test option." boolean="0" required="0">
+                <default></default>
+                <choices>
+                    <choice>one</choice>
+                    <choice>two</choice>
+                </choices>
+            </option>
+        </options>
+        <arguments>
+            <argument name="type" help="Resource type." required="1">
+                <choices>
+                    <choice>aco</choice>
+                    <choice>aro</choice>
+                </choices>
+            </argument>
+            <argument name="other_longer" help="Another argument." required="0" default="foo">
+                <choices></choices>
+            </argument>
+        </arguments>
+        <epilog />
+        </shell>
+        xml_WRAP;
         $this->assertXmlStringEqualsXmlString($expected, $result, 'Help does not match');
     }
 
@@ -318,29 +318,29 @@ xml;
 
         $formatter = new HelpFormatter($parser);
         $result = $formatter->xml();
-        $expected = <<<xml
-<?xml version="1.0"?>
-<shell>
-<command>mycommand</command>
-<description>Description text</description>
-<options>
-	<option name="--help" short="-h" help="Display this help." boolean="1" required="0">
-		<default>false</default>
-		<choices></choices>
-	</option>
-	<option name="--test" short="" help="A test option." boolean="0" required="0">
-		<default></default>
-		<choices></choices>
-	</option>
-</options>
-<arguments>
-	<argument name="model" help="The model to make." required="1">
-		<choices></choices>
-	</argument>
-</arguments>
-<epilog>epilog text</epilog>
-</shell>
-xml;
+        $expected = <<<xml_WRAP
+        <?xml version="1.0"?>
+        <shell>
+        <command>mycommand</command>
+        <description>Description text</description>
+        <options>
+            <option name="--help" short="-h" help="Display this help." boolean="1" required="0">
+                <default>false</default>
+                <choices></choices>
+            </option>
+            <option name="--test" short="" help="A test option." boolean="0" required="0">
+                <default></default>
+                <choices></choices>
+            </option>
+        </options>
+        <arguments>
+            <argument name="model" help="The model to make." required="1">
+                <choices></choices>
+            </argument>
+        </arguments>
+        <epilog>epilog text</epilog>
+        </shell>
+        xml_WRAP;
         $this->assertXmlStringEqualsXmlString($expected, $result, 'Help does not match');
     }
 
@@ -357,29 +357,29 @@ xml;
 
         $formatter = new HelpFormatter($parser);
         $result = $formatter->xml();
-        $expected = <<<xml
-<?xml version="1.0"?>
-<shell>
-<command>mycommand</command>
-<description/>
-<options>
-	<option name="--connection" short="-c" help="The connection to use." boolean="0" required="0">
-		<default>default</default>
-		<choices></choices>
-	</option>
-	<option name="--help" short="-h" help="Display this help." boolean="1" required="0">
-		<default>false</default>
-		<choices></choices>
-	</option>
-	<option name="--test" short="" help="A test option." boolean="0" required="0">
-		<default></default>
-		<choices></choices>
-	</option>
-</options>
-<arguments/>
-<epilog/>
-</shell>
-xml;
+        $expected = <<<xml_WRAP
+        <?xml version="1.0"?>
+        <shell>
+        <command>mycommand</command>
+        <description/>
+        <options>
+            <option name="--connection" short="-c" help="The connection to use." boolean="0" required="0">
+                <default>default</default>
+                <choices></choices>
+            </option>
+            <option name="--help" short="-h" help="Display this help." boolean="1" required="0">
+                <default>false</default>
+                <choices></choices>
+            </option>
+            <option name="--test" short="" help="A test option." boolean="0" required="0">
+                <default></default>
+                <choices></choices>
+            </option>
+        </options>
+        <arguments/>
+        <epilog/>
+        </shell>
+        xml_WRAP;
         $this->assertXmlStringEqualsXmlString($expected, $result, 'Help does not match');
     }
 
@@ -395,32 +395,32 @@ xml;
 
         $formatter = new HelpFormatter($parser);
         $result = $formatter->xml();
-        $expected = <<<xml
-<?xml version="1.0"?>
-<shell>
-	<command>mycommand</command>
-	<description/>
-	<options>
-		<option name="--help" short="-h" help="Display this help." boolean="1" required="0">
-			<default>false</default>
-			<choices></choices>
-		</option>
-		<option name="--test" short="" help="A test option." boolean="0" required="0">
-			<default></default>
-			<choices></choices>
-		</option>
-	</options>
-	<arguments>
-		<argument name="model" help="The model to make." required="1">
-			<choices></choices>
-		</argument>
-		<argument name="other_longer" help="Another argument." required="0">
-			<choices></choices>
-		</argument>
-	</arguments>
-	<epilog/>
-</shell>
-xml;
+        $expected = <<<xml_WRAP
+        <?xml version="1.0"?>
+        <shell>
+            <command>mycommand</command>
+            <description/>
+            <options>
+                <option name="--help" short="-h" help="Display this help." boolean="1" required="0">
+                    <default>false</default>
+                    <choices></choices>
+                </option>
+                <option name="--test" short="" help="A test option." boolean="0" required="0">
+                    <default></default>
+                    <choices></choices>
+                </option>
+            </options>
+            <arguments>
+                <argument name="model" help="The model to make." required="1">
+                    <choices></choices>
+                </argument>
+                <argument name="other_longer" help="Another argument." required="0">
+                    <choices></choices>
+                </argument>
+            </arguments>
+            <epilog/>
+        </shell>
+        xml_WRAP;
         $this->assertXmlStringEqualsXmlString($expected, $result, 'Help does not match');
     }
 

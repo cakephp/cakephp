@@ -35,27 +35,18 @@ use RecursiveFilterIterator;
 final class SymlinkLoopFilterIterator extends RecursiveFilterIterator
 {
     /**
-     * Identities (device and inode) of the directories from the root down to the current one.
-     *
-     * @var array<string>
-     */
-    protected array $visited;
-
-    /**
      * Wraps a directory iterator and records the ancestor directory identities.
      *
      * @param \RecursiveDirectoryIterator $iterator The iterator to wrap
-     * @param array<string> $ancestors Identities of the directories above the one being iterated
+     * @param array<string> $ancestors Identities (device and inode) of the directories above the one being iterated
      */
-    public function __construct(RecursiveDirectoryIterator $iterator, array $ancestors = [])
+    public function __construct(RecursiveDirectoryIterator $iterator, protected array $ancestors = [])
     {
         parent::__construct($iterator);
 
-        $this->visited = $ancestors;
-
         $stat = stat($iterator->getPath());
         if ($stat !== false) {
-            $this->visited[] = $stat['dev'] . ':' . $stat['ino'];
+            $this->ancestors[] = $stat['dev'] . ':' . $stat['ino'];
         }
     }
 
@@ -84,7 +75,7 @@ final class SymlinkLoopFilterIterator extends RecursiveFilterIterator
 
         $stat = stat($current->getPathname());
 
-        return $stat === false || !in_array($stat['dev'] . ':' . $stat['ino'], $this->visited, true);
+        return $stat === false || !in_array($stat['dev'] . ':' . $stat['ino'], $this->ancestors, true);
     }
 
     /**
@@ -95,6 +86,6 @@ final class SymlinkLoopFilterIterator extends RecursiveFilterIterator
         /** @var \RecursiveDirectoryIterator $inner */
         $inner = $this->getInnerIterator();
 
-        return new self($inner->getChildren(), $this->visited);
+        return new self($inner->getChildren(), $this->ancestors);
     }
 }
