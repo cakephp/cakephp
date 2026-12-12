@@ -1,0 +1,5 @@
+__|Hello from a custom template
+__|Say "hi"
+__dn|my_domain|One item|%d items
+__x|menu|Open
+__n|Missing plural

@@ -16,6 +16,12 @@ declare(strict_types=1);
  */
 namespace Cake\Command;
 
+use Cake\Command\I18n\EnumLabelAttributeExtractor;
+use Cake\Command\I18n\ExtractorInterface;
+use Cake\Command\I18n\MessageCatalog;
+use Cake\Command\I18n\PhpTranslationFunctionExtractor;
+use Cake\Command\I18n\PotWriter;
+use Cake\Command\I18n\WriterInterface;
 use Cake\Console\Arguments;
 use Cake\Console\ConsoleIo;
 use Cake\Console\ConsoleOptionParser;
@@ -27,15 +33,30 @@ use Cake\Core\Plugin;
 use Cake\Database\Type\Attribute\Label;
 use Cake\Utility\Filesystem;
 use Cake\Utility\Fs\Finder;
+use Cake\Utility\Fs\Path;
 use Cake\Utility\Inflector;
 use ReflectionClass;
+use ReflectionMethod;
 use Throwable;
 
 /**
  * Language string extractor
+ *
+ * Messages are collected by extractors (see `I18n.extract.extractors`) and
+ * stored by a writer (see `I18n.extract.writer`).
  */
 class I18nExtractCommand extends Command
 {
+    /**
+     * The extractors used when `I18n.extract.extractors` is not configured.
+     *
+     * @var list<class-string<\Cake\Command\I18n\ExtractorInterface>>
+     */
+    public const DEFAULT_EXTRACTORS = [
+        PhpTranslationFunctionExtractor::class,
+        EnumLabelAttributeExtractor::class,
+    ];
+
     /**
      * Paths to use when looking for strings
      *
@@ -64,11 +85,14 @@ class I18nExtractCommand extends Command
      * Contains all content waiting to be written
      *
      * @var array<string, mixed>
+     * @deprecated 5.5.0 Only used by the deprecated `.pot` writing methods. Use `PotWriter` instead.
      */
     protected array $_storage = [];
 
     /**
      * Extracted tokens
+     *
+     * @deprecated 5.5.0 Only used by the deprecated PHP parsing methods. Use `PhpTranslationFunctionExtractor` instead.
      */
     protected array $_tokens = [];
 
@@ -107,6 +131,18 @@ class I18nExtractCommand extends Command
     protected int $_countMarkerError = 0;
 
     /**
+     * The extractors.
+     *
+     * @var list<\Cake\Command\I18n\ExtractorInterface>|null
+     */
+    protected ?array $extractors = null;
+
+    /**
+     * The writer, if one was set or configured.
+     */
+    protected ?WriterInterface $writer = null;
+
+    /**
      * @inheritDoc
      */
     public static function defaultName(): string
@@ -120,6 +156,134 @@ class I18nExtractCommand extends Command
     public static function getDescription(): string
     {
         return 'Extract i18n POT files from application source files.';
+    }
+
+    /**
+     * Get the extractors.
+     *
+     * Uses the extractors configured in `I18n.extract.extractors`, or
+     * `DEFAULT_EXTRACTORS` if none are configured. Entries can be
+     * class names or extractor instances.
+     *
+     * @return list<\Cake\Command\I18n\ExtractorInterface>
+     * @throws \Cake\Core\Exception\CakeException When a configured extractor is invalid.
+     */
+    public function getExtractors(): array
+    {
+        if ($this->extractors !== null) {
+            return $this->extractors;
+        }
+
+        $this->extractors = [];
+        $extractors = Configure::read('I18n.extract.extractors') ?? static::DEFAULT_EXTRACTORS;
+        foreach ((array)$extractors as $extractor) {
+            if (is_string($extractor) && is_a($extractor, ExtractorInterface::class, true)) {
+                $extractor = new $extractor();
+            }
+            if (!$extractor instanceof ExtractorInterface) {
+                throw new CakeException(sprintf(
+                    'Extractors configured in `I18n.extract.extractors` must implement `%s`, got `%s`.',
+                    ExtractorInterface::class,
+                    is_string($extractor) ? $extractor : get_debug_type($extractor),
+                ));
+            }
+            $this->extractors[] = $extractor;
+        }
+
+        return $this->extractors;
+    }
+
+    /**
+     * Set the extractors, replacing the configured ones.
+     *
+     * @param list<\Cake\Command\I18n\ExtractorInterface> $extractors The extractors.
+     * @return $this
+     */
+    public function setExtractors(array $extractors)
+    {
+        $this->extractors = $extractors;
+
+        return $this;
+    }
+
+    /**
+     * Get the writer.
+     *
+     * Uses the writer configured in `I18n.extract.writer`, or `PotWriter`
+     * if none is configured. The configured value can be a class name or
+     * a writer instance.
+     *
+     * @throws \Cake\Core\Exception\CakeException When the configured writer is invalid.
+     */
+    public function getWriter(): WriterInterface
+    {
+        if ($this->writer !== null) {
+            return $this->writer;
+        }
+
+        $writer = Configure::read('I18n.extract.writer') ?? PotWriter::class;
+        if (is_string($writer) && is_a($writer, WriterInterface::class, true)) {
+            $writer = new $writer();
+        }
+        if (!$writer instanceof WriterInterface) {
+            throw new CakeException(sprintf(
+                'The writer configured in `I18n.extract.writer` must implement `%s`, got `%s`.',
+                WriterInterface::class,
+                is_string($writer) ? $writer : get_debug_type($writer),
+            ));
+        }
+
+        return $this->writer = $writer;
+    }
+
+    /**
+     * Set the writer, replacing the configured one.
+     *
+     * @param \Cake\Command\I18n\WriterInterface $writer The writer.
+     * @return $this
+     */
+    public function setWriter(WriterInterface $writer)
+    {
+        $this->writer = $writer;
+
+        return $this;
+    }
+
+    /**
+     * Get the file name patterns of the files to search for translatable strings.
+     *
+     * @return list<string>
+     */
+    protected function getFilePatterns(): array
+    {
+        $patterns = [];
+        foreach ($this->getExtractors() as $extractor) {
+            $patterns = array_merge($patterns, $extractor->getFilePatterns());
+        }
+
+        return array_values(array_unique($patterns));
+    }
+
+    /**
+     * Get the extractors handling a file, in configured order.
+     *
+     * @param string $file The file path.
+     * @return list<\Cake\Command\I18n\ExtractorInterface>
+     */
+    protected function getFileExtractors(string $file): array
+    {
+        $filename = basename($file);
+        $extractors = [];
+        foreach ($this->getExtractors() as $extractor) {
+            foreach ($extractor->getFilePatterns() as $pattern) {
+                if (Path::matches($pattern, $filename)) {
+                    $extractors[] = $extractor;
+                    break;
+                }
+            }
+        }
+
+        return $extractors;
     }
 
     /**
@@ -326,8 +490,17 @@ class I18nExtractCommand extends Command
         $io->out('Output Directory: ' . $this->_output);
         $io->hr();
         $this->_extractTokens($args, $io);
-        $this->_buildFiles($args);
-        $this->_writeFiles($args, $io);
+        if ($this->useLegacyWriter()) {
+            $this->_buildFiles($args);
+            $this->_writeFiles($args, $io);
+        } else {
+            $this->getWriter()->write($this->createCatalog(), $io, [
+                'output' => $this->_output,
+                'merge' => $this->_merge,
+                'overwrite' => (bool)$args->getOption('overwrite'),
+                'location' => !$args->getOption('no-location'),
+            ]);
+        }
         $this->_paths = [];
         $this->_files = [];
         $this->_storage = [];
@@ -409,43 +582,19 @@ class I18nExtractCommand extends Command
         $progress->init(['total' => count($this->_files)]);
         $isVerbose = $args->getOption('verbose');
 
-        $functions = [
-            '__' => ['singular'],
-            '__n' => ['singular', 'plural'],
-            '__d' => ['domain', 'singular'],
-            '__dn' => ['domain', 'singular', 'plural'],
-            '__x' => ['context', 'singular'],
-            '__xn' => ['context', 'singular', 'plural'],
-            '__dx' => ['domain', 'context', 'singular'],
-            '__dxn' => ['domain', 'context', 'singular', 'plural'],
-        ];
-        $pattern = '/(' . implode('|', array_keys($functions)) . ')\s*\(/';
-
         foreach ($this->_files as $file) {
             $this->_file = $file;
             if ($isVerbose) {
                 $io->verbose(sprintf('Processing %s...', $file));
             }
 
-            $code = (string)file_get_contents($file);
-
-            if (preg_match($pattern, $code) === 1) {
-                $allTokens = token_get_all($code);
-
-                $this->_tokens = [];
-                foreach ($allTokens as $token) {
-                    if (!is_array($token) || ($token[0] !== T_WHITESPACE && $token[0] !== T_INLINE_HTML)) {
-                        $this->_tokens[] = $token;
-                    }
-                }
-                unset($allTokens);
-
-                foreach ($functions as $functionName => $map) {
-                    $this->_parse($io, $functionName, $map);
+            $extractors = $this->getFileExtractors($file);
+            if ($extractors) {
+                $code = (string)file_get_contents($file);
+                foreach ($extractors as $extractor) {
+                    $this->runExtractor($extractor, $file, $code);
                 }
             }
-
-            $this->extractFileReflection($file, $code);
 
             if (!$isVerbose) {
                 $progress->increment(1);
@@ -455,11 +604,180 @@ class I18nExtractCommand extends Command
     }
 
     /**
+     * Run an extractor on a file and add the found messages using `_addTranslation()`.
+     *
+     * The default extractors fall back to the deprecated parsing methods
+     * of this class when a subclass overrides them.
+     *
+     * @param \Cake\Command\I18n\ExtractorInterface $extractor The extractor.
+     * @param string $file The file being processed.
+     * @param string $code The file contents.
+     */
+    protected function runExtractor(ExtractorInterface $extractor, string $file, string $code): void
+    {
+        if (
+            $extractor::class === PhpTranslationFunctionExtractor::class
+            && $this->overridesAny(['_parse', '_getStrings', '_formatString', '_markerError'])
+        ) {
+            $this->legacyParse($code);
+
+            return;
+        }
+        if (
+            $extractor::class === EnumLabelAttributeExtractor::class
+            && $this->overridesAny(['extractFileReflection', 'parseClassName'])
+        ) {
+            $this->extractFileReflection($file, $code);
+
+            return;
+        }
+
+        $catalog = new MessageCatalog();
+        $extractor->extract($file, $code, $catalog);
+
+        foreach ($catalog->getMessages() as $message) {
+            $details = [];
+            if ($message->getPlural() !== null) {
+                $details['msgid_plural'] = $this->escapeString($message->getPlural());
+            }
+            if ($message->getContext() !== null) {
+                $details['msgctxt'] = $this->escapeString($message->getContext());
+            }
+            $msgid = $this->escapeString($message->getMsgid());
+            $references = $message->getReferences();
+            if (!$references) {
+                $this->_addTranslation($message->getDomain(), $msgid, $details);
+                continue;
+            }
+            foreach ($references as $referenceFile => $lines) {
+                foreach ($lines as $line) {
+                    $details['file'] = '.' . str_replace(ROOT, '', $referenceFile);
+                    $details['line'] = $line;
+                    $this->_addTranslation($message->getDomain(), $msgid, $details);
+                }
+            }
+        }
+
+        foreach ($catalog->getWarnings() as $warning) {
+            $this->io->warning($warning);
+        }
+
+        foreach ($catalog->getErrors() as $error) {
+            if (!str_contains($error['file'], CAKE_CORE_INCLUDE_PATH)) {
+                $this->_countMarkerError++;
+            }
+
+            if ($this->_markerError) {
+                $this->io->error(sprintf(
+                    "Invalid marker content in %s:%s\n* %s(%s)\n",
+                    $error['file'],
+                    $error['line'],
+                    $error['marker'],
+                    $error['content'],
+                ));
+            }
+        }
+    }
+
+    /**
+     * Parse PHP code using the deprecated `_parse()` method.
+     *
+     * @param string $code The file contents.
+     */
+    private function legacyParse(string $code): void
+    {
+        $functions = MessageCatalog::TRANSLATION_FUNCTIONS;
+        $pattern = '/(' . implode('|', array_keys($functions)) . ')\s*\(/';
+        if (preg_match($pattern, $code) !== 1) {
+            return;
+        }
+
+        $allTokens = token_get_all($code);
+
+        $this->_tokens = [];
+        foreach ($allTokens as $token) {
+            if (!is_array($token) || ($token[0] !== T_WHITESPACE && $token[0] !== T_INLINE_HTML)) {
+                $this->_tokens[] = $token;
+            }
+        }
+        unset($allTokens);
+
+        foreach ($functions as $functionName => $map) {
+            $this->_parse($this->io, $functionName, $map);
+        }
+    }
+
+    /**
+     * Whether the deprecated `.pot` writing methods are overridden and no writer was set or configured.
+     */
+    private function useLegacyWriter(): bool
+    {
+        return $this->writer === null
+            && Configure::read('I18n.extract.writer') === null
+            && $this->overridesAny(['_buildFiles', '_store', '_writeFiles', '_writeHeader', 'checkUnchanged']);
+    }
+
+    /**
+     * Whether a subclass overrides any of the given methods.
+     *
+     * @param list<string> $methods The method names.
+     */
+    private function overridesAny(array $methods): bool
+    {
+        foreach ($methods as $method) {
+            if ((new ReflectionMethod($this, $method))->getDeclaringClass()->getName() !== self::class) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Create a catalog for the writer from the extracted translations.
+     */
+    protected function createCatalog(): MessageCatalog
+    {
+        $catalog = new MessageCatalog();
+        foreach ($this->_translations as $domain => $translations) {
+            foreach ($translations as $msgid => $contexts) {
+                foreach ($contexts as $context => $details) {
+                    $plural = $details['msgid_plural'] ?? false;
+                    $message = $catalog->add(
+                        (string)$domain,
+                        stripcslashes((string)$msgid),
+                        $plural === false ? null : stripcslashes((string)$plural),
+                        $context === '' ? null : stripcslashes((string)$context),
+                    );
+                    foreach ($details['references'] ?? [] as $file => $lines) {
+                        foreach ($lines as $line) {
+                            $message->addReference((string)$file, (int)$line);
+                        }
+                    }
+                }
+            }
+        }
+
+        return $catalog;
+    }
+
+    /**
+     * Escape a string for use in `_addTranslation()`.
+     *
+     * @param string $string The unescaped string.
+     */
+    protected function escapeString(string $string): string
+    {
+        return addcslashes(str_replace("\r\n", "\n", $string), "\0..\37\\\"");
+    }
+
+    /**
      * Parse tokens
      *
      * @param \Cake\Console\ConsoleIo $io The io instance
      * @param string $functionName Function name that indicates translatable string (e.g: '__')
      * @param array $map Array containing what variables it will find (e.g: domain, singular, plural)
+     * @deprecated 5.5.0 Use `PhpTranslationFunctionExtractor` instead.
      */
     protected function _parse(ConsoleIo $io, string $functionName, array $map): void
     {
@@ -520,6 +838,7 @@ class I18nExtractCommand extends Command
      * Build the translate template file contents out of obtained strings
      *
      * @param \Cake\Console\Arguments $args Console arguments
+     * @deprecated 5.5.0 Use `PotWriter` or a custom `WriterInterface` implementation instead.
      */
     protected function _buildFiles(Arguments $args): void
     {
@@ -582,6 +901,7 @@ class I18nExtractCommand extends Command
      * @param string $domain The domain
      * @param string $header The header content.
      * @param string $sentence The sentence to store.
+     * @deprecated 5.5.0 Use `PotWriter` or a custom `WriterInterface` implementation instead.
      */
     protected function _store(string $domain, string $header, string $sentence): void
     {
@@ -599,6 +919,7 @@ class I18nExtractCommand extends Command
      *
      * @param \Cake\Console\Arguments $args The command arguments.
      * @param \Cake\Console\ConsoleIo $io The console io
+     * @deprecated 5.5.0 Use `PotWriter` or a custom `WriterInterface` implementation instead.
      */
     protected function _writeFiles(Arguments $args, ConsoleIo $io): void
     {
@@ -650,6 +971,7 @@ class I18nExtractCommand extends Command
      *
      * @param string $domain Domain
      * @return string Translation template header
+     * @deprecated 5.5.0 Use `PotWriter` or a custom `WriterInterface` implementation instead.
      */
     protected function _writeHeader(string $domain): string
     {
@@ -683,6 +1005,7 @@ class I18nExtractCommand extends Command
      * @param int $headerLength The length of the file header in bytes.
      * @param string $newFileContent The content of the new file.
      * @return bool Whether the old and new file are unchanged.
+     * @deprecated 5.5.0 Use `PotWriter` or a custom `WriterInterface` implementation instead.
      */
     protected function checkUnchanged(string $oldFile, int $headerLength, string $newFileContent): bool
     {
@@ -706,6 +1029,7 @@ class I18nExtractCommand extends Command
      * @param int $position Actual position on tokens array
      * @param int $target Number of strings to extract
      * @return array Strings extracted
+     * @deprecated 5.5.0 Use `PhpTranslationFunctionExtractor` instead.
      */
     protected function _getStrings(int &$position, int $target): array
     {
@@ -747,6 +1071,7 @@ class I18nExtractCommand extends Command
      *
      * @param string $string String to format
      * @return string Formatted string
+     * @deprecated 5.5.0 Use `PhpTranslationFunctionExtractor` instead.
      */
     protected function _formatString(string $string): string
     {
@@ -770,6 +1095,7 @@ class I18nExtractCommand extends Command
      * @param int $line Line number
      * @param string $marker Marker found
      * @param int $count Count
+     * @deprecated 5.5.0 Use `MessageCatalog::addError()` in an extractor instead.
      */
     protected function _markerError(ConsoleIo $io, string $file, int $line, string $marker, int $count): void
     {
@@ -809,6 +1135,7 @@ class I18nExtractCommand extends Command
      *
      * @param string $file Absolute path to the file being processed.
      * @param string $code File contents.
+     * @deprecated 5.5.0 Use `EnumLabelAttributeExtractor` instead.
      */
     protected function extractFileReflection(string $file, string $code): void
     {
@@ -864,6 +1191,7 @@ class I18nExtractCommand extends Command
      *
      * @param string $code PHP source code.
      * @return string|null Fully qualified name, or null if none found.
+     * @deprecated 5.5.0 Use `EnumLabelAttributeExtractor` instead.
      */
     protected function parseClassName(string $code): ?string
     {
@@ -939,10 +1267,11 @@ class I18nExtractCommand extends Command
                 continue;
             }
             $path .= DIRECTORY_SEPARATOR;
-            $files = (new Finder())
-                ->in($path)
-                ->name('*.php')
-                ->files();
+            $finder = (new Finder())->in($path);
+            foreach ($this->getFilePatterns() as $filePattern) {
+                $finder->name($filePattern);
+            }
+            $files = $finder->files();
             foreach ($files as $file) {
                 $this->_files[] = $file->getPathname();
             }
