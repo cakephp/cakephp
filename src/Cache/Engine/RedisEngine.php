@@ -61,6 +61,7 @@ class RedisEngine extends CacheEngine
      * - `duration` Specify how long items in this cache configuration last.
      * - `groups` List of groups or 'tags' associated to every key stored in this config.
      *    handy for deleting a complete group from cache.
+     * - `username` Redis ACL username (Redis 6+). Used together with `password`.
      * - `password` Redis server password.
      * - `persistent` Connect to the Redis server with a persistent connection
      * - `port` port number to the Redis server.
@@ -98,6 +99,7 @@ class RedisEngine extends CacheEngine
         'database' => 0,
         'duration' => 3600,
         'groups' => [],
+        'username' => null,
         'password' => false,
         'persistent' => true,
         'port' => 6379,
@@ -198,7 +200,7 @@ class RedisEngine extends CacheEngine
                 (float)$this->_config['timeout'],
                 (float)$this->_config['readTimeout'],
                 $this->_config['persistent'],
-                $this->_config['password'],
+                $this->authCredentials(),
                 $this->_config['tls'] ? ['ssl' => $ssl] : null, // @codeCoverageIgnore
             );
 
@@ -280,13 +282,46 @@ class RedisEngine extends CacheEngine
         }
 
         if ($return && $this->_config['password']) {
-            $return = $this->_Redis->auth($this->_config['password']);
+            $return = $this->_Redis->auth($this->authCredentials());
         }
         if ($return) {
             return $this->_Redis->select((int)$this->_config['database']);
         }
 
         return $return;
+    }
+
+    /**
+     * Get the credentials to authenticate with.
+     *
+     * Returns `[username, password]` when both are configured. If only a password
+     * is set, the password is returned on its own.
+     *
+     * @return mixed
+     */
+    protected function authCredentials(): mixed
+    {
+        $username = $this->authUser();
+        if ($username !== null && $this->_config['password']) {
+            return [$username, $this->_config['password']];
+        }
+
+        return $this->_config['password'];
+    }
+
+    /**
+     * Get the ACL user configured with the `username` option.
+     *
+     * @return string|null The user, or null when none is set.
+     */
+    protected function authUser(): ?string
+    {
+        $username = $this->_config['username'] ?? null;
+        if ($username === null || $username === '') {
+            return null;
+        }
+
+        return (string)$username;
     }
 
     /**
@@ -329,6 +364,12 @@ class RedisEngine extends CacheEngine
     protected function _connectPersistent(string $server, array $ssl): bool
     {
         $persistentId = $this->_config['port'] . $this->_config['timeout'] . $this->_config['database'];
+
+        // Keep connections for different ACL users apart so they are not reused across identities.
+        $user = $this->authUser();
+        if ($user !== null) {
+            $persistentId .= ':' . $user;
+        }
 
         if ($ssl === []) {
             return $this->_Redis->pconnect(
