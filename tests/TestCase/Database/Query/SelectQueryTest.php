@@ -38,6 +38,7 @@ use Cake\Database\TypeFactory;
 use Cake\Database\TypeMap;
 use Cake\Database\ValueBinder;
 use Cake\Datasource\ConnectionManager;
+use Cake\Error\Debugger;
 use Cake\I18n\DateTime;
 use Cake\Test\TestCase\Database\QueryAssertsTrait;
 use Cake\TestSuite\TestCase;
@@ -1304,7 +1305,7 @@ class SelectQueryTest extends TestCase
         $query->select(['id'])
             ->from('articles')
             ->where([
-                'id' => 'Cake\Error\Debugger::dump',
+                'id' => Debugger::class . '::dump',
                 'title' => ['Cake\Error\Debugger', 'dump'],
                 'author_id' => function (ExpressionInterface $exp): int {
                     return 1;

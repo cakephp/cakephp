@@ -53,7 +53,7 @@ class LinkConstraint
     {
         if (!in_array($requiredLinkStatus, [static::STATUS_LINKED, static::STATUS_NOT_LINKED], true)) {
             throw new InvalidArgumentException(
-                'Argument 2 is expected to match one of the `\Cake\ORM\Rule\LinkConstraint::STATUS_*` constants.',
+                'Argument 2 is expected to match one of the `' . self::class . '::STATUS_*` constants.',
             );
         }
         $this->requiredLinkState = $requiredLinkStatus;
