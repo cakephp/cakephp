@@ -5,9 +5,9 @@ CakePHP application, so the backwards-compatibility promise below decides what i
 
 Sources this file condenses (read them when a case is not covered here):
 
-- Coding conventions: https://book.cakephp.org/5.x/contributing/cakephp-coding-conventions.html
-- Contributing code / target branch: https://book.cakephp.org/5.x/contributing/code.html#choosing-where-your-changes-will-be-merged-into
-- Backwards compatibility: https://book.cakephp.org/5.x/contributing/backwards-compatibility.html
+- Coding conventions: https://book.cakephp.org/latest/contributing/cakephp-coding-conventions.html
+- Contributing code / target branch: https://book.cakephp.org/latest/contributing/code.html#choosing-where-your-changes-will-be-merged-into
+- Backwards compatibility: https://book.cakephp.org/latest/contributing/backwards-compatibility.html
 
 ## Choose the target branch first
 
