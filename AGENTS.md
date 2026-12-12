@@ -22,7 +22,8 @@ Branches follow a fixed scheme relative to the current major `N`; the examples s
 | Breaking change to existing behaviour or API | `(N+1).x` | `6.x` |
 
 Branch your work from the same branch you will target. When a change mixes a fix and a
-feature, split it into separate PRs per branch.
+feature, split it into separate PRs per branch. Check the target branch's PHP requirement in
+`composer.json` before using a newer language feature or built-in API.
 
 ## Backwards compatibility
 
@@ -130,15 +131,25 @@ it. Before handing work back, run and get green:
 ```bash
 composer cs-check                                  # coding standard
 vendor/bin/phpunit tests/TestCase/<Area>/<File>Test.php   # the tests you touched, then `composer test`
-composer stan                                      # phpstan (level 8) + psalm; run `composer stan-setup` once
+composer stan                                      # PHPStan, Psalm and StructArmed
 ```
 
-Tests run against in-memory SQLite by default; set `DB_URL` (see `phpunit.xml.dist`) to target
-MySQL, Postgres or SQL Server. Baselines (`phpstan-baseline.neon`, `psalm-baseline.xml`) are
-regenerated only on the minimum supported PHP version.
+Install the static analysis tools with `composer stan-setup`. Use `composer stan-tests` for
+test changes. It uses `tests/phpstan.neon` and the PHPStan PHPUnit extension installed in CI.
+For PHP source changes, run `composer rector-check` after `composer rector-setup` to review
+Rector's changes in dry-run mode.
+
+Tests run against in-memory SQLite by default. When changing database or ORM behavior, use
+`DB_URL` (see `phpunit.xml.dist`) to run the affected tests against each driver whose behavior
+changes. Record the drivers you tested in the PR.
+
+Regenerate static analysis baselines only when the task calls for it, using the PHP version
+that runs the corresponding analysis in CI.
 
 `src/<Package>/` directories are split into standalone packages (`cakephp/orm`, `cakephp/database`,
 ...). Code in a split package depends only on the packages listed in its own `composer.json`.
+When changing a split package's dependencies, run `php contrib/validate-split-packages.php`
+to check its Composer constraints against the root manifest.
 
 ## Commits and PRs
 
@@ -147,3 +158,5 @@ regenerated only on the minimum supported PHP version.
 - Run `git diff --check` to catch whitespace errors before committing.
 - Rebase onto the target branch before opening the PR; describe the reason for the change in the
   PR body.
+- Document new public APIs and user-facing changes in the [CakePHP Book](https://github.com/cakephp/docs).
+  Link the companion documentation PR from the core PR when available.
