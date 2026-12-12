@@ -37,8 +37,6 @@ class EnumType extends BaseType
 {
     /**
      * The type of the enum which is either string or int
-     *
-     * @var string
      */
     protected string $backingType;
 
@@ -60,7 +58,7 @@ class EnumType extends BaseType
                 $this->enumClassName,
                 $name,
                 $e->getMessage(),
-            ));
+            ), previous: $e);
         }
 
         $namedType = $reflectionEnum->getBackingType();
@@ -107,14 +105,14 @@ class EnumType extends BaseType
                     get_debug_type($value),
                     $this->backingType,
                     $this->enumClassName,
-                ));
+                ), previous: $exception);
             }
 
             throw new InvalidArgumentException(sprintf(
                 '`%s` is not a valid value for `%s`',
                 $value,
                 $this->enumClassName,
-            ));
+            ), previous: $exception);
         }
     }
 

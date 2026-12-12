@@ -51,22 +51,16 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
 
     /**
      * The name of this command.
-     *
-     * @var string
      */
     protected string $name = 'cake unknown';
 
     /**
      * The IO instance to interact with IO
-     *
-     * @var \Cake\Console\ConsoleIoInterface
      */
     protected ConsoleIoInterface $io;
 
     /**
      * The arguments instance which holds the parsed arguments and options
-     *
-     * @var \Cake\Console\Arguments
      */
     protected Arguments $args;
 
@@ -75,9 +69,8 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
      *
      * @param \Cake\Console\CommandFactoryInterface|null $factory The factory, which is needed to invoke more commands
      */
-    public function __construct(
-        protected ?CommandFactoryInterface $factory = null,
-    ) {
+    public function __construct(protected ?CommandFactoryInterface $factory = null)
+    {
         $this->getEventManager()->on($this);
     }
 
@@ -121,9 +114,6 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
         return $root;
     }
 
-    /**
-     * @param \Cake\Console\ConsoleIoInterface $io
-     */
     public function setIo(ConsoleIoInterface $io): void
     {
         $this->io = $io;
@@ -203,8 +193,6 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
      * command or perform logic that needs to happen before the command runs.
      *
      * @param \Cake\Event\EventInterface<static> $event An Event instance
-     * @param \Cake\Console\Arguments $args
-     * @param \Cake\Console\ConsoleIo $io
      * @link https://book.cakephp.org/5/en/console-commands/commands.html#lifecycle-callbacks
      */
     public function beforeExecute(EventInterface $event, Arguments $args, ConsoleIoInterface $io): void
@@ -216,9 +204,6 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
      * perform logic that needs to happen after the command runs.
      *
      * @param \Cake\Event\EventInterface<static> $event An Event instance
-     * @param \Cake\Console\Arguments $args
-     * @param \Cake\Console\ConsoleIo $io
-     * @param int|null $result
      * @link https://book.cakephp.org/5/en/console-commands/commands.html#lifecycle-callbacks
      */
     public function afterExecute(EventInterface $event, Arguments $args, ConsoleIoInterface $io, ?int $result): void
@@ -297,9 +282,6 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
     /**
      * Parses the command-line arguments using the provided option parser and assigns
      * the parsed options and arguments to the command's arguments property.
-     *
-     * @param \Cake\Console\ConsoleOptionParser $parser
-     * @param array $argv
      */
     protected function parseArguments(ConsoleOptionParser $parser, array $argv): void
     {

@@ -14,7 +14,7 @@ class IntegrationCommand extends Command
         $this->io->out('opt: ' . $this->args->getOption('opt'));
     }
 
-    public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
+    protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
         $parser
             ->addArgument('arg', [

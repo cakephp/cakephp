@@ -856,7 +856,7 @@ class SmtpTransportTest extends TestCase
             )
             ->times(11);
 
-        $andReturnCallback = function ($arg) {
+        $andReturnCallback = function ($arg): int {
             $this->assertNotEquals("QUIT\r\n", $arg);
 
             return 1;

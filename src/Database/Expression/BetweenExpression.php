@@ -34,15 +34,11 @@ class BetweenExpression implements ExpressionInterface, FieldInterface, TypedRes
 
     /**
      * The first value in the expression
-     *
-     * @var mixed
      */
     protected mixed $from;
 
     /**
      * The second value in the expression
-     *
-     * @var mixed
      */
     protected mixed $to;
 

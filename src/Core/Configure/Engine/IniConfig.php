@@ -60,8 +60,6 @@ class IniConfig implements ConfigEngineInterface
 
     /**
      * File extension.
-     *
-     * @var string
      */
     protected string $extension = '.ini';
 

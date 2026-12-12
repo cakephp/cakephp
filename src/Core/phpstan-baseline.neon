@@ -1,0 +1,133 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Constant APP not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: App.php
+
+		-
+			message: '#^Constant CAKE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: App.php
+
+		-
+			message: '#^Constant CORE_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: App.php
+
+		-
+			message: '#^Constant CONFIG not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: Configure/Engine/IniConfig.php
+
+		-
+			message: '#^Constant CONFIG not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: Configure/Engine/JsonConfig.php
+
+		-
+			message: '#^Constant CONFIG not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: Configure/Engine/PhpConfig.php
+
+		-
+			message: '#^Method Cake\\Core\\ConsoleApplicationInterface\:\:console\(\) has invalid return type Cake\\Console\\CommandCollection\.$#'
+			identifier: class.notFound
+			count: 2
+			path: ConsoleApplicationInterface.php
+
+		-
+			message: '#^Parameter \$commands of method Cake\\Core\\ConsoleApplicationInterface\:\:console\(\) has invalid type Cake\\Console\\CommandCollection\.$#'
+			identifier: class.notFound
+			count: 2
+			path: ConsoleApplicationInterface.php
+
+		-
+			message: '#^Method Cake\\Core\\EventAwareApplicationInterface\:\:events\(\) has invalid return type Cake\\Event\\EventManagerInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: EventAwareApplicationInterface.php
+
+		-
+			message: '#^Parameter \$eventManager of method Cake\\Core\\EventAwareApplicationInterface\:\:events\(\) has invalid type Cake\\Event\\EventManagerInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: EventAwareApplicationInterface.php
+
+		-
+			message: '#^Call to method getEventManager\(\) on an unknown class Cake\\Event\\EventDispatcherInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: ObjectRegistry.php
+
+		-
+			message: '#^Class Cake\\Event\\EventDispatcherInterface not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: ObjectRegistry.php
+
+		-
+			message: '#^Class Cake\\Event\\EventListenerInterface not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: ObjectRegistry.php
+
+		-
+			message: '#^Constant CONFIG not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: PluginConfig.php
+
+		-
+			message: '#^Constant ROOT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: PluginConfig.php
+
+		-
+			message: '#^Method Cake\\Core\\PluginInterface\:\:console\(\) has invalid return type Cake\\Console\\CommandCollection\.$#'
+			identifier: class.notFound
+			count: 1
+			path: PluginInterface.php
+
+		-
+			message: '#^Method Cake\\Core\\PluginInterface\:\:events\(\) has invalid return type Cake\\Event\\EventManagerInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: PluginInterface.php
+
+		-
+			message: '#^Method Cake\\Core\\PluginInterface\:\:middleware\(\) has invalid return type Cake\\Http\\MiddlewareQueue\.$#'
+			identifier: class.notFound
+			count: 1
+			path: PluginInterface.php
+
+		-
+			message: '#^Parameter \$commands of method Cake\\Core\\PluginInterface\:\:console\(\) has invalid type Cake\\Console\\CommandCollection\.$#'
+			identifier: class.notFound
+			count: 2
+			path: PluginInterface.php
+
+		-
+			message: '#^Parameter \$eventManager of method Cake\\Core\\PluginInterface\:\:events\(\) has invalid type Cake\\Event\\EventManagerInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: PluginInterface.php
+
+		-
+			message: '#^Parameter \$middlewareQueue of method Cake\\Core\\PluginInterface\:\:middleware\(\) has invalid type Cake\\Http\\MiddlewareQueue\.$#'
+			identifier: class.notFound
+			count: 2
+			path: PluginInterface.php
+
+		-
+			message: '#^Parameter \$routes of method Cake\\Core\\PluginInterface\:\:routes\(\) has invalid type Cake\\Routing\\RouteBuilder\.$#'
+			identifier: class.notFound
+			count: 2
+			path: PluginInterface.php

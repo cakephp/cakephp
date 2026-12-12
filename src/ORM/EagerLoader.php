@@ -97,8 +97,6 @@ class EagerLoader
     /**
      * Controls whether fields from associated tables will be eagerly loaded.
      * When set to false, no fields will be loaded from associations.
-     *
-     * @var bool
      */
     protected bool $autoFields = true;
 
@@ -644,14 +642,14 @@ class EagerLoader
         }
 
         $external = $this->externalAssociations($query->getRepository());
-        if (!$external) {
+        if ($external === []) {
             return $results;
         }
 
         if (!is_array($results)) {
             $results = iterator_to_array($results);
         }
-        if (!$results) {
+        if ($results === []) {
             return $results;
         }
 
@@ -884,9 +882,7 @@ class EagerLoader
                     }
                     // Assign empty array to avoid not found association when optional.
                     if (!isset($result[$parts[1][0]])) {
-                        if (!isset($keys[$nestKey][$parts[0]])) {
-                            $keys[$nestKey][$parts[0]] = [];
-                        }
+                        $keys[$nestKey][$parts[0]] ??= [];
                     } else {
                         $value = $result[$parts[1][0]];
                         $keys[$nestKey][$parts[0]][$value] = $value;

@@ -31,29 +31,21 @@ class FormDataPart implements Stringable
 {
     /**
      * Content type to use
-     *
-     * @var string|null
      */
     protected ?string $type = null;
 
     /**
      * Filename to send if using files.
-     *
-     * @var string|null
      */
     protected ?string $filename = null;
 
     /**
      * The encoding used in this part.
-     *
-     * @var string|null
      */
     protected ?string $transferEncoding = null;
 
     /**
      * The contentId for the part
-     *
-     * @var string|null
      */
     protected ?string $contentId = null;
 

@@ -34,8 +34,6 @@ class FormProtector
 {
     /**
      * Fields list.
-     *
-     * @var array
      */
     protected array $fields = [];
 
@@ -48,8 +46,6 @@ class FormProtector
 
     /**
      * Error message providing detail for failed validation.
-     *
-     * @var string|null
      */
     protected ?string $debugMessage = null;
 
@@ -119,7 +115,7 @@ class FormProtector
             $field = $this->getFieldNameArray($field);
         }
 
-        if (!$field) {
+        if ($field === []) {
             return $this;
         }
 
@@ -129,8 +125,8 @@ class FormProtector
             // Only match exact or tail of fields.
             // Historically, unlocks matched *anywhere* but that been restricted.
             if (
-                $fieldParts === $unlockParts ||
-                array_slice($fieldParts, count($unlockParts) * -1) === $unlockParts
+                $fieldParts === $unlockParts
+                || array_slice($fieldParts, count($unlockParts) * -1) === $unlockParts
             ) {
                 return $this;
             }
@@ -187,7 +183,10 @@ class FormProtector
     /**
      * Add to the list of fields that are currently unlocked.
      *
-     * Unlocked fields are not included in the field hash.
+     * Unlocked fields are not included in the field hash. Fields
+     * are suffix matched so `id` will unlock `Comments.id`.
+     * However, to unlock a field with a locked value (like a hidden input)
+     * you need to provide an exact match for the field name.
      *
      * @param string $name The dot separated name for the field.
      * @return $this
@@ -198,8 +197,13 @@ class FormProtector
             $this->unlockedFields[] = $name;
         }
 
+        $nameParts = explode('.', $name);
         foreach ($this->fields as $index => $field) {
-            if (str_ends_with($field, $name)) {
+            if (
+                is_int($index)
+                && is_string($field)
+                && array_slice(explode('.', $field), count($nameParts) * -1) === $nameParts
+            ) {
                 unset($this->fields[$index]);
             }
         }
@@ -320,7 +324,7 @@ class FormProtector
                 $fieldList[$i] = (string)$key;
             }
         }
-        if ($multi) {
+        if ($multi !== []) {
             $fieldList += array_unique($multi);
         }
 
@@ -342,8 +346,8 @@ class FormProtector
                 // Unlocked fields match exactly, or tail suffix.
                 // Historically, unlocks matched *anywhere* but that been restricted.
                 $isUnlocked = (
-                    $keyParts === $off ||
-                    array_slice($keyParts, count($off) * -1) === $off
+                    $keyParts === $off
+                    || array_slice($keyParts, count($off) * -1) === $off
                 );
                 if ($isUnlocked) {
                     break;

@@ -73,7 +73,7 @@ class QueryFactory
             $query->into($table);
         }
 
-        if ($values) {
+        if ($values !== []) {
             $columns = array_keys($values);
             $query
                 ->insert($columns, $types)
@@ -102,10 +102,10 @@ class QueryFactory
         if ($table) {
             $query->update($table);
         }
-        if ($values) {
+        if ($values !== []) {
             $query->set($values, $types);
         }
-        if ($conditions) {
+        if ($conditions !== []) {
             $query->where($conditions, $types);
         }
 
@@ -124,7 +124,7 @@ class QueryFactory
         $query = new DeleteQuery($this->connection)
             ->delete($table);
 
-        if ($conditions) {
+        if ($conditions !== []) {
             $query->where($conditions, $types);
         }
 

@@ -29,22 +29,16 @@ class LinkConstraint
 {
     /**
      * Status that requires a link to be present.
-     *
-     * @var string
      */
     public const string STATUS_LINKED = 'linked';
 
     /**
      * Status that requires a link to not be present.
-     *
-     * @var string
      */
     public const string STATUS_NOT_LINKED = 'notLinked';
 
     /**
      * The link status that is required to be present in order for the check to succeed.
-     *
-     * @var string
      */
     protected string $requiredLinkState;
 
@@ -59,7 +53,7 @@ class LinkConstraint
     {
         if (!in_array($requiredLinkStatus, [static::STATUS_LINKED, static::STATUS_NOT_LINKED], true)) {
             throw new InvalidArgumentException(
-                'Argument 2 is expected to match one of the `\Cake\ORM\Rule\LinkConstraint::STATUS_*` constants.',
+                'Argument 2 is expected to match one of the `' . self::class . '::STATUS_*` constants.',
             );
         }
         $this->requiredLinkState = $requiredLinkStatus;

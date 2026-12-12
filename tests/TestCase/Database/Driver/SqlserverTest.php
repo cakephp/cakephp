@@ -128,7 +128,7 @@ class SqlserverTest extends TestCase
         $driver->__construct($constructorArgs);
 
         $driver->shouldReceive('createPdo')
-            ->withArgs(function ($dns) use ($dnsString) {
+            ->withArgs(function ($dns) use ($dnsString): bool {
                 $this->assertSame($dns, $dnsString);
 
                 return true;

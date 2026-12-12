@@ -23,8 +23,6 @@ class AcquiredLock
 {
     /**
      * Whether the lock has already been released.
-     *
-     * @var bool
      */
     protected bool $released = false;
 

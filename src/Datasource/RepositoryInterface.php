@@ -160,7 +160,6 @@ interface RepositoryInterface
      *
      * @param \Cake\Datasource\EntityInterface $entity the entity to be saved
      * @param array<string, mixed> $options The options to use when saving.
-     * @return \Cake\Datasource\EntityInterface|false
      */
     public function save(EntityInterface $entity, array $options = []): EntityInterface|false;
 

@@ -32,15 +32,11 @@ class TimeType extends BaseType implements BatchCastingInterface
 {
     /**
      * The PHP Time format used when converting to string.
-     *
-     * @var string
      */
     protected string $format = 'H:i:s';
 
     /**
      * Whether `marshal()` should use locale-aware parser with `_localeMarshalFormat`.
-     *
-     * @var bool
      */
     protected bool $useLocaleMarshal = false;
 
@@ -48,8 +44,6 @@ class TimeType extends BaseType implements BatchCastingInterface
      * The locale-aware format `marshal()` uses when `_useLocaleParser` is true.
      *
      * See `Cake\I18n\Time::parseTime()` for accepted formats.
-     *
-     * @var string|int|null
      */
     protected string|int|null $localeMarshalFormat = null;
 
@@ -70,9 +64,7 @@ class TimeType extends BaseType implements BatchCastingInterface
     {
         parent::__construct($name);
 
-        if ($className === null) {
-            $className = class_exists(Time::class) ? Time::class : ChronosTime::class;
-        }
+        $className ??= class_exists(Time::class) ? Time::class : ChronosTime::class;
 
         $this->className = $className;
     }

@@ -143,9 +143,7 @@ class AttributeCollection implements IteratorAggregate, Countable
      */
     protected function hydrate(int $id): AttributeInfo
     {
-        if (!isset($this->hydrated[$id])) {
-            $this->hydrated[$id] = AttributeInfo::fromArray($this->data[$id]);
-        }
+        $this->hydrated[$id] ??= AttributeInfo::fromArray($this->data[$id]);
 
         return $this->hydrated[$id];
     }

@@ -250,8 +250,6 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
 
     /**
      * Returns whether a field has an original value
-     *
-     * @param string $field
      */
     public function hasOriginal(string $field): bool;
 

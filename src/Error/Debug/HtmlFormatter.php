@@ -27,15 +27,10 @@ use function Cake\Core\h;
  */
 class HtmlFormatter implements FormatterInterface
 {
-    /**
-     * @var bool
-     */
     protected static bool $outputHeader = false;
 
     /**
      * Random id so that HTML ids are not shared between dump outputs.
-     *
-     * @var string
      */
     protected string $id;
 

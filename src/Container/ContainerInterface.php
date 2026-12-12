@@ -21,10 +21,6 @@ interface ContainerInterface extends PsrContainerInterface
      */
     public function get(string $id);
 
-    /**
-     * @param string $id
-     * @param mixed $concrete
-     */
     public function add(string $id, mixed $concrete = null): DefinitionInterface;
 
     /**
@@ -39,15 +35,8 @@ interface ContainerInterface extends PsrContainerInterface
      */
     public function addDefinitions(array $definitions): self;
 
-    /**
-     * @param \Cake\Container\ServiceProvider\ServiceProviderInterface $provider
-     */
     public function addServiceProvider(ServiceProviderInterface $provider): self;
 
-    /**
-     * @param string $id
-     * @param mixed $concrete
-     */
     public function addShared(string $id, mixed $concrete = null): DefinitionInterface;
 
     /**
@@ -55,14 +44,8 @@ interface ContainerInterface extends PsrContainerInterface
      */
     public function delegate(PsrContainerInterface $container): self;
 
-    /**
-     * @param string $id
-     */
     public function extend(string $id): DefinitionInterface;
 
-    /**
-     * @param mixed $id
-     */
     public function getNew(mixed $id): mixed;
 
     /**
@@ -70,14 +53,8 @@ interface ContainerInterface extends PsrContainerInterface
      *
      * Unlike `has()`, this only checks explicit definitions, not service providers
      * or delegate containers.
-     *
-     * @param string $id
      */
     public function hasDefinition(string $id): bool;
 
-    /**
-     * @param string $type
-     * @param callable|null $callback
-     */
     public function inflector(string $type, ?callable $callback = null): InflectorInterface;
 }

@@ -49,7 +49,7 @@ class PersistenceFailedException extends CakeException
             foreach (Hash::flatten($this->entity->getErrors()) as $field => $error) {
                 $errors[] = $field . ': "' . $error . '"';
             }
-            if ($errors) {
+            if ($errors !== []) {
                 $message[] = implode(', ', $errors);
                 $this->messageTemplate = 'Entity %s failure. Found the following errors (%s).';
             }

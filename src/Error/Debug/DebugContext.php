@@ -28,9 +28,6 @@ use SplObjectStorage;
  */
 class DebugContext
 {
-    /**
-     * @var int
-     */
     private int $depth = 0;
 
     /**

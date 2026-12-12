@@ -81,8 +81,6 @@ class SyslogLog extends BaseLog
 
     /**
      * Whether the logger connection is open or not
-     *
-     * @var bool
      */
     protected bool $open = false;
 

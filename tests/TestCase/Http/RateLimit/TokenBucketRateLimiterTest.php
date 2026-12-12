@@ -27,20 +27,14 @@ use Cake\TestSuite\TestCase;
  */
 class TokenBucketRateLimiterTest extends TestCase
 {
-    /**
-     * @var \Cake\Http\RateLimit\TokenBucketRateLimiter
-     */
     protected TokenBucketRateLimiter $limiter;
 
-    /**
-     * @var \Cake\Chronos\Chronos|null
-     */
     protected ?Chronos $testNow;
 
     /**
      * setUp method
      */
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -55,7 +49,7 @@ class TokenBucketRateLimiterTest extends TestCase
     /**
      * tearDown method
      */
-    public function tearDown(): void
+    protected function tearDown(): void
     {
         parent::tearDown();
         DateTime::setTestNow($this->testNow);

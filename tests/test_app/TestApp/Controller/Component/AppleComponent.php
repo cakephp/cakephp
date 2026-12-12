@@ -34,8 +34,6 @@ class AppleComponent extends Component
 
     /**
      * startup method
-     *
-     * @param \Cake\Event\EventInterface $event
      */
     public function startup(EventInterface $event): void
     {

@@ -37,16 +37,12 @@ class QueryExpression implements ExpressionInterface, Countable
     /**
      * String to be used for joining each of the internal expressions
      * this object internally stores for example "AND", "OR", etc.
-     *
-     * @var string
      */
     protected string $conjunction;
 
     /**
      * A list of strings or other expression objects that represent the "branches" of
      * the expression tree. For example one key of the array might look like "sum > :value"
-     *
-     * @var array
      */
     protected array $conditions = [];
 
@@ -587,7 +583,6 @@ class QueryExpression implements ExpressionInterface, Countable
         if ($len === 0) {
             return '';
         }
-        $conjunction = $this->conjunction;
         $template = $len === 1 ? '%s' : '(%s)';
         $parts = [];
         foreach ($this->conditions as $part) {
@@ -601,7 +596,7 @@ class QueryExpression implements ExpressionInterface, Countable
             }
         }
 
-        return sprintf($template, implode(" {$conjunction} ", $parts));
+        return sprintf($template, implode(" {$this->conjunction} ", $parts));
     }
 
     /**

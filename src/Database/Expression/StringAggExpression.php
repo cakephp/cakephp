@@ -34,15 +34,11 @@ class StringAggExpression extends AggregateExpression
 
     /**
      * Aggregate-local ORDER BY clause.
-     *
-     * @var \Cake\Database\Expression\OrderByExpression|null
      */
     protected ?OrderByExpression $aggregateOrderBy = null;
 
     /**
      * SQL syntax variant to render.
-     *
-     * @var string
      */
     protected string $syntax = self::SYNTAX_STANDARD;
 

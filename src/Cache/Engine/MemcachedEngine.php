@@ -49,8 +49,6 @@ class MemcachedEngine extends CacheEngine
 {
     /**
      * memcached wrapper.
-     *
-     * @var \Memcached
      */
     protected Memcached $Memcached;
 

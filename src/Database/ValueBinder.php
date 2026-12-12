@@ -34,8 +34,6 @@ class ValueBinder
 
     /**
      * A counter of parameters bound in this expression object
-     *
-     * @var int
      */
     protected int $bindingsCount = 0;
 
@@ -134,7 +132,7 @@ class ValueBinder
     public function attachTo(StatementInterface $statement): void
     {
         $bindings = $this->bindings();
-        if (!$bindings) {
+        if ($bindings === []) {
             return;
         }
 

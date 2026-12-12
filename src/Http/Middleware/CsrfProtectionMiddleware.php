@@ -81,14 +81,9 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      * Callback for deciding whether to skip the token check for particular request.
      *
      * CSRF protection token check will be skipped if the callback returns `true`.
-     *
-     * @var \Closure|null
      */
     protected ?Closure $skipCheckCallback = null;
 
-    /**
-     * @var int
-     */
     public const int TOKEN_VALUE_LENGTH = 16;
 
     /**
@@ -99,8 +94,6 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      *
      * We are currently using sha1 for the hmac which
      * creates 40 bytes.
-     *
-     * @var int
      */
     public const int TOKEN_WITH_CHECKSUM_LENGTH = 56;
 

@@ -144,7 +144,7 @@ class BelongsToManyTest extends TestCase
         $assoc->setSort(['id' => 'ASC']);
         $this->assertSame(['id' => 'ASC'], $assoc->getSort());
 
-        $closure = function () {
+        $closure = function (): array {
             return ['id' => 'ASC'];
         };
         $assoc->setSort($closure);
@@ -177,7 +177,7 @@ class BelongsToManyTest extends TestCase
         $result = $articles->get(1, ...['contain' => 'Tags']);
         $this->assertSame([2, 1], array_column($result['tags'], 'id'));
 
-        $assoc->setSort(function () {
+        $assoc->setSort(function (): array {
             return ['Tags.id' => 'DESC'];
         });
         $result = $articles->get(1, ...['contain' => 'Tags']);
@@ -508,7 +508,7 @@ class BelongsToManyTest extends TestCase
         $this->article->getAssociation($articleTag->getAlias());
 
         $articleTag->getEventManager()->on('Model.buildRules', function ($event, $rules): void {
-            $rules->addDelete(function () {
+            $rules->addDelete(function (): bool {
                 return false;
             });
         });
@@ -1035,7 +1035,7 @@ class BelongsToManyTest extends TestCase
         $articles = $this->getTableLocator()->get('Articles');
         $tags = $this->getTableLocator()->get('Tags');
         $tags->getEventManager()->on('Model.buildRules', function (EventInterface $event, RulesChecker $rules): void {
-            $rules->add(function () {
+            $rules->add(function (): bool {
                 return false;
             }, 'rule', ['errorField' => 'name', 'message' => 'Bad data']);
         });
@@ -1112,7 +1112,7 @@ class BelongsToManyTest extends TestCase
         $tag1 = $tags->find()->where(['Tags.name' => 'tag1'])->firstOrFail();
         $tag2 = $tags->find()->where(['Tags.name' => 'tag2'])->firstOrFail();
 
-        $findArticle = function ($article) use ($articles) {
+        $findArticle = function (EntityInterface $article) use ($articles) {
             return $articles->find()
                 ->where(['CompositeKeyArticles.author_id' => $article->author_id])
                 ->contain('Tags')

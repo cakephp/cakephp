@@ -288,7 +288,7 @@ class ResponseEmitter
         $parts = ['<' . $link->getHref() . '>'];
 
         $rels = $link->getRels();
-        if ($rels) {
+        if ($rels !== []) {
             $parts[] = 'rel="' . implode(' ', $rels) . '"';
         }
 

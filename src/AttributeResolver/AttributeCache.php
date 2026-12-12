@@ -31,8 +31,6 @@ class AttributeCache
 {
     /**
      * Cache interface instance
-     *
-     * @var \Psr\SimpleCache\CacheInterface
      */
     protected CacheInterface $cache;
 

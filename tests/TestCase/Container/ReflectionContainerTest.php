@@ -157,7 +157,7 @@ class ReflectionContainerTest extends TestCase
     public function testCallReflectsOnStaticMethodArguments(): void
     {
         $container = new ReflectionContainer();
-        $container->call('Cake\Test\TestCase\Container\Asset\Foo::staticSetBar');
+        $container->call(Foo::class . '::staticSetBar');
         self::assertInstanceOf(Bar::class, Foo::$staticBar);
         self::assertEquals('hello world', Foo::$staticHello);
     }

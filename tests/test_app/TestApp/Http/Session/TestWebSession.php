@@ -21,4 +21,12 @@ class TestWebSession extends Session
 
         return $result;
     }
+
+    /**
+     * Use native PHP sessions for the whole session lifecycle, not only for _hasSession().
+     */
+    public function useNativeSession(): void
+    {
+        $this->isCLI = false;
+    }
 }

@@ -27,15 +27,11 @@ class UnaryExpression implements ExpressionInterface
 {
     /**
      * Indicates that the operation is in pre-order
-     *
-     * @var int
      */
     public const int PREFIX = 0;
 
     /**
      * Indicates that the operation is in post-order
-     *
-     * @var int
      */
     public const int POSTFIX = 1;
 

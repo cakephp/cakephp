@@ -123,29 +123,21 @@ class Finder
 
     /**
      * Whether to ignore hidden files
-     *
-     * @var bool
      */
     protected bool $ignoreHiddenFiles = true;
 
     /**
      * Whether to search recursively
-     *
-     * @var bool
      */
     protected bool $recursive = true;
 
     /**
      * Whether to follow symbolic links to directories
-     *
-     * @var bool
      */
     protected bool $followLinks = false;
 
     /**
      * The iteration mode (files, directories, or all)
-     *
-     * @var \Cake\Utility\Fs\Enum\FinderMode|null
      */
     protected ?FinderMode $mode = null;
 

@@ -21,9 +21,6 @@ namespace Cake\TestSuite\Fixture;
  */
 class TruncateStrategy implements FixtureStrategyInterface
 {
-    /**
-     * @var \Cake\TestSuite\Fixture\FixtureHelper
-     */
     protected FixtureHelper $helper;
 
     /**
@@ -44,7 +41,7 @@ class TruncateStrategy implements FixtureStrategyInterface
      */
     public function setupTest(array $fixtureNames): void
     {
-        if (!$fixtureNames) {
+        if ($fixtureNames === []) {
             return;
         }
 

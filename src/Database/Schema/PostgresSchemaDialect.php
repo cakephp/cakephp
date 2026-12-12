@@ -497,17 +497,15 @@ class PostgresSchemaDialect extends SchemaDialect
         $statement = $this->driver->execute($sql, [$schema, $name]);
         foreach ($statement->fetchAll('assoc') as $row) {
             $name = $row['name'];
-            if (!isset($keys[$name])) {
-                $keys[$name] = [
-                    'name' => $name,
-                    'type' => TableSchema::CONSTRAINT_FOREIGN,
-                    'columns' => [],
-                    'references' => [$row['references_table'], []],
-                    'update' => $this->convertOnClause($row['on_update']),
-                    'delete' => $this->convertOnClause($row['on_delete']),
-                    'deferrable' => $this->convertDeferrable($row),
-                ];
-            }
+            $keys[$name] ??= [
+                'name' => $name,
+                'type' => TableSchema::CONSTRAINT_FOREIGN,
+                'columns' => [],
+                'references' => [$row['references_table'], []],
+                'update' => $this->convertOnClause($row['on_update']),
+                'delete' => $this->convertOnClause($row['on_delete']),
+                'deferrable' => $this->convertDeferrable($row),
+            ];
             // column indexes start at 1
             $columnOrder = $row['column_order'] - 1;
             $referencedColumnOrder = $row['references_field_order'] - 1;

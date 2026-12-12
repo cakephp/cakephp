@@ -44,22 +44,16 @@ class RulesChecker
 {
     /**
      * Indicates that the checking rules to apply are those used for creating entities
-     *
-     * @var string
      */
     public const string CREATE = 'create';
 
     /**
      * Indicates that the checking rules to apply are those used for updating entities
-     *
-     * @var string
      */
     public const string UPDATE = 'update';
 
     /**
      * Indicates that the checking rules to apply are those used for deleting entities
-     *
-     * @var string
      */
     public const string DELETE = 'delete';
 
@@ -93,8 +87,6 @@ class RulesChecker
 
     /**
      * Whether to use I18n functions for translating default error messages
-     *
-     * @var bool
      */
     protected bool $useI18n = false;
 

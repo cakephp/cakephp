@@ -27,7 +27,7 @@ class BodyNotRegExp extends BodyRegExp
      *
      * @param mixed $other Expected pattern
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return parent::matches($other) === false;
     }

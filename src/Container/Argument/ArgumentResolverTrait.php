@@ -146,7 +146,6 @@ trait ArgumentResolverTrait
      *
      * @param \ReflectionAttribute<object> $attribute The attribute to attempt to resolve.
      * @param \ReflectionParameter $parameter The parameter being resolved.
-     * @return \Cake\Container\Argument\LiteralArgumentInterface|false
      */
     protected function resolveContextualArgumentFromAttribute(
         ReflectionAttribute $attribute,
@@ -174,7 +173,6 @@ trait ArgumentResolverTrait
      * Attempt to resolve a parameter's value from one of its PHP attributes.
      *
      * @param \ReflectionAttribute<object> $attribute The attribute to attempt to resolve.
-     * @return \Cake\Container\Argument\LiteralArgumentInterface|false
      */
     protected function resolveArgumentFromAttribute(ReflectionAttribute $attribute): LiteralArgumentInterface|false
     {

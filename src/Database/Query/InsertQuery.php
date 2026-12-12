@@ -28,8 +28,6 @@ class InsertQuery extends Query
 {
     /**
      * Type of this query.
-     *
-     * @var string
      */
     protected string $type = self::TYPE_INSERT;
 
@@ -63,7 +61,7 @@ class InsertQuery extends Query
      */
     public function insert(array $columns, array $types = []): static
     {
-        if (!$columns) {
+        if ($columns === []) {
             throw new InvalidArgumentException('At least 1 column is required to perform an insert.');
         }
         $this->dirty();

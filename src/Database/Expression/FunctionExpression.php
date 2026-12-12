@@ -36,8 +36,6 @@ class FunctionExpression extends QueryExpression implements TypedResultInterface
 
     /**
      * The name of the function to be constructed when generating the SQL string
-     *
-     * @var string
      */
     protected string $name;
 

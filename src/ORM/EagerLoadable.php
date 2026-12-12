@@ -37,8 +37,6 @@ class EagerLoadable
 
     /**
      * The Association class instance to use for loading the records.
-     *
-     * @var \Cake\ORM\Association|null
      */
     protected ?Association $instance = null;
 
@@ -53,8 +51,6 @@ class EagerLoadable
     /**
      * A dotted separated string representing the path of associations
      * that should be followed to fetch this level.
-     *
-     * @var string
      */
     protected string $aliasPath;
 
@@ -69,23 +65,17 @@ class EagerLoadable
      * ```
      *
      * The property path of `country` will be `author.company`
-     *
-     * @var string|null
      */
     protected ?string $propertyPath = null;
 
     /**
      * Whether this level can be fetched using a join.
-     *
-     * @var bool
      */
     protected bool $canBeJoined = false;
 
     /**
      * Whether this level was meant for a "matching" fetch
      * operation
-     *
-     * @var bool|null
      */
     protected ?bool $forMatching = null;
 
@@ -100,8 +90,6 @@ class EagerLoadable
      * ```
      *
      * The target property of `country` will be just `country`
-     *
-     * @var string|null
      */
     protected ?string $targetProperty = null;
 

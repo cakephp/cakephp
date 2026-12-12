@@ -18,6 +18,7 @@ declare(strict_types=1);
  */
 namespace Cake\Http\Session;
 
+use Cake\Http\ClockTrait;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Table;
 
@@ -28,19 +29,16 @@ use function Cake\Database\Expression\lessThan;
  */
 class DatabaseSession extends AbstractSession
 {
+    use ClockTrait;
     use LocatorAwareTrait;
 
     /**
      * Reference to the table handling the session data
-     *
-     * @var \Cake\ORM\Table
      */
     protected Table $table;
 
     /**
      * Number of seconds to mark the session as expired
-     *
-     * @var int
      */
     protected int $timeout;
 
@@ -134,7 +132,7 @@ class DatabaseSession extends AbstractSession
         $session = $this->table->newEntity([
             $pkField => $id,
             'data' => $data,
-            'expires' => time() + $this->timeout,
+            'expires' => (int)$this->currentTime() + $this->timeout,
         ], ['patchableFields' => [$pkField => true]]);
 
         return (bool)$this->table->save($session);
@@ -163,6 +161,6 @@ class DatabaseSession extends AbstractSession
      */
     public function gc(int $max_lifetime): int|false
     {
-        return $this->table->deleteAll(['expires' => lessThan(time())]);
+        return $this->table->deleteAll(['expires' => lessThan((int)$this->currentTime())]);
     }
 }

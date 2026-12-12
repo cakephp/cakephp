@@ -1086,10 +1086,9 @@ class TreeBehaviorTest extends TestCase
     {
         $this->expectException(DatabaseException::class);
         $this->expectExceptionMessage('Cannot use node `5` as parent for entity `2`.');
-        $table = $this->table;
-        $entity = $table->get(2);
+        $entity = $this->table->get(2);
         $entity->parent_id = 5;
-        $table->save($entity);
+        $this->table->save($entity);
     }
 
     /**
@@ -1463,7 +1462,7 @@ class TreeBehaviorTest extends TestCase
 
         if (count($result) === count($expected)) {
             $subExpected = array_diff($expected, $result);
-            if ($subExpected) {
+            if ($subExpected !== []) {
                 $subResult = array_intersect_key($result, $subExpected);
                 $this->assertSame($subExpected, $subResult, 'Differences in the tree were found (lft:rght id:display-name)');
             }

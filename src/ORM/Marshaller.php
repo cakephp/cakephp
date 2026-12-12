@@ -496,7 +496,7 @@ class Marshaller
      */
     protected function loadAssociatedByIds(Association $assoc, array $ids): array
     {
-        if (!$ids) {
+        if ($ids === []) {
             return [];
         }
 
@@ -716,7 +716,7 @@ class Marshaller
             ->map(function ($data, $key) {
                 return explode(';', (string)$key);
             })
-            ->filter(fn($keys) => count(Hash::filter($keys)) === count($primary))
+            ->filter(fn($keys): bool => count(Hash::filter($keys)) === count($primary))
             ->reduce(function ($conditions, $keys) use ($primary) {
                 $fields = array_map($this->table->aliasField(...), $primary);
                 $conditions['OR'][] = array_combine($fields, $keys);
@@ -872,9 +872,7 @@ class Marshaller
             $nested = (array)$associated[$junctionProperty];
         }
 
-        if (!isset($options['patchableFields'])) {
-            $options['patchableFields'] = [$junctionProperty => true];
-        }
+        $options['patchableFields'] ??= [$junctionProperty => true];
 
         $records = $this->mergeMany($original, $value, $options);
         foreach ($records as $record) {

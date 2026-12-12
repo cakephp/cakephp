@@ -29,9 +29,6 @@ use InvalidArgumentException;
  */
 class DateType extends BaseType implements BatchCastingInterface
 {
-    /**
-     * @var string
-     */
     protected string $format = 'Y-m-d';
 
     /**
@@ -43,8 +40,6 @@ class DateType extends BaseType implements BatchCastingInterface
 
     /**
      * Whether `marshal()` should use locale-aware parser with `_localeMarshalFormat`.
-     *
-     * @var bool
      */
     protected bool $useLocaleMarshal = false;
 
@@ -52,8 +47,6 @@ class DateType extends BaseType implements BatchCastingInterface
      * The locale-aware format `marshal()` uses when `_useLocaleParser` is true.
      *
      * See `Cake\I18n\Date::parseDate()` for accepted formats.
-     *
-     * @var string|int|null
      */
     protected string|int|null $localeMarshalFormat = null;
 
@@ -106,14 +99,12 @@ class DateType extends BaseType implements BatchCastingInterface
         if ($value === null) {
             return null;
         }
-
-        $class = $this->className;
         if (is_int($value)) {
-            $instance = new $class('@' . $value);
+            $instance = new $this->className('@' . $value);
         } elseif (str_starts_with($value, '0000-00-00')) {
             return null;
         } else {
-            $instance = new $class($value);
+            $instance = new $this->className($value);
         }
 
         return $instance;
@@ -242,9 +233,6 @@ class DateType extends BaseType implements BatchCastingInterface
         return $this->className;
     }
 
-    /**
-     * @param string $value
-     */
     protected function parseLocaleValue(string $value): ?Date
     {
         /** @var class-string<\Cake\I18n\Date> $class */
@@ -261,10 +249,9 @@ class DateType extends BaseType implements BatchCastingInterface
      */
     protected function parseValue(string $value): ?ChronosDate
     {
-        $class = $this->className;
         foreach ($this->marshalFormats as $format) {
             try {
-                return $class::createFromFormat($format, $value);
+                return $this->className::createFromFormat($format, $value);
             } catch (InvalidArgumentException) {
                 continue;
             }

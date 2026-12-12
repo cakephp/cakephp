@@ -30,10 +30,6 @@ class AuthorsTable extends Table
         $this->hasMany('Articles');
     }
 
-    /**
-     * @param \Cake\ORM\Query\SelectQuery $query
-     * @param int|null $authorId
-     */
     public function findByAuthor(SelectQuery $query, ?int $authorId = null): SelectQuery
     {
         if ($authorId !== null) {

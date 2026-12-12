@@ -25,8 +25,6 @@ trait FieldTrait
 {
     /**
      * The field name or expression to be used in the left hand side of the operator
-     *
-     * @var \Cake\Database\ExpressionInterface|array|string
      */
     protected ExpressionInterface|array|string $field;
 

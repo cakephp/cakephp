@@ -60,22 +60,16 @@ class Digest implements AuthenticationInterface
 
     /**
      * Algorithm
-     *
-     * @var string
      */
     protected string $algorithm;
 
     /**
      * Hash type
-     *
-     * @var string
      */
     protected string $hashType;
 
     /**
      * Is Sess algorithm
-     *
-     * @var bool
      */
     protected bool $isSessAlgorithm = false;
 
@@ -151,7 +145,7 @@ class Digest implements AuthenticationInterface
         );
 
         $header = $response->getHeader('WWW-Authenticate');
-        if (!$header) {
+        if ($header === []) {
             return [];
         }
         $matches = HeaderUtility::parseWwwAuthenticate($header[0]);

@@ -20,6 +20,7 @@ namespace Cake\Test\TestCase\Http\Session;
 
 use Cake\Datasource\ConnectionManager;
 use Cake\Http\Session\DatabaseSession;
+use Cake\I18n\DateTime;
 use Cake\ORM\Entity;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
@@ -37,12 +38,18 @@ class DatabaseSessionTest extends TestCase
     protected $storage;
 
     /**
+     * @var \Cake\Chronos\Chronos|null
+     */
+    protected $testNow;
+
+    /**
      * setUp
      */
     protected function setUp(): void
     {
         parent::setUp();
         static::setAppNamespace();
+        $this->testNow = DateTime::getTestNow();
         $this->storage = new DatabaseSession();
     }
 
@@ -52,6 +59,7 @@ class DatabaseSessionTest extends TestCase
     protected function tearDown(): void
     {
         unset($this->storage);
+        DateTime::setTestNow($this->testNow);
         parent::tearDown();
     }
 
@@ -87,7 +95,7 @@ class DatabaseSessionTest extends TestCase
         $this->assertTrue($result);
 
         $expires = $this->getTableLocator()->get('Sessions')->get('foo')->expires;
-        $expected = time() + ini_get('session.gc_maxlifetime');
+        $expected = DateTime::now()->getTimestamp() + (int)ini_get('session.gc_maxlifetime');
         $this->assertWithinRange($expected, $expires, 1);
     }
 
@@ -138,7 +146,7 @@ class DatabaseSessionTest extends TestCase
         $storage->setTimeout(0);
         $storage->write('foo', 'Some value');
 
-        sleep(1);
+        DateTime::setTestNow(DateTime::now()->addSeconds(1));
         $storage->gc(0);
         $this->assertSame('', $storage->read('foo'));
     }

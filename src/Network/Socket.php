@@ -62,8 +62,6 @@ class Socket
 
     /**
      * True if the socket stream is encrypted after a {@link \Cake\Network\Socket::enableCrypto()} call
-     *
-     * @var bool
      */
     protected bool $encrypted = false;
 

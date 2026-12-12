@@ -64,22 +64,16 @@ class FileLog extends BaseLog
 
     /**
      * Path to save log files on.
-     *
-     * @var string
      */
     protected string $path;
 
     /**
      * The name of the file to save logs into.
-     *
-     * @var string|null
      */
     protected ?string $file = null;
 
     /**
      * Max file size, used for log file rotation.
-     *
-     * @var int|null
      */
     protected ?int $size = null;
 

@@ -38,15 +38,12 @@ class SlidingWindowRateLimiterTest extends TestCase
      */
     protected $cache;
 
-    /**
-     * @var \Cake\Chronos\Chronos|null
-     */
     protected ?Chronos $testNow;
 
     /**
      * setUp method
      */
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -62,7 +59,7 @@ class SlidingWindowRateLimiterTest extends TestCase
     /**
      * tearDown method
      */
-    public function tearDown(): void
+    protected function tearDown(): void
     {
         parent::tearDown();
         DateTime::setTestNow($this->testNow);

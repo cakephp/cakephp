@@ -29,6 +29,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionMethod;
 use ReflectionProperty;
 use SplFileInfo;
+use TestApp\Attribute\Resolver\TestRoute;
 
 /**
  * Verify attribute scanning across application and plugin paths.
@@ -114,7 +115,7 @@ class ScannerTest extends TestCase
 
     public function testScanAllWithExcludeAttributes(): void
     {
-        $parser = new Parser(['TestApp\\Attribute\\Resolver\\TestRoute']);
+        $parser = new Parser([TestRoute::class]);
         $scanner = new Scanner(
             parser: $parser,
             paths: ['Attribute/Resolver/Fixture/*.php'],
@@ -124,7 +125,7 @@ class ScannerTest extends TestCase
         $results = iterator_to_array($scanner->scanAll(), false);
 
         foreach ($results as $result) {
-            $this->assertNotSame('TestApp\\Attribute\\Resolver\\TestRoute', $result->attributeName);
+            $this->assertNotSame(TestRoute::class, $result->attributeName);
         }
     }
 

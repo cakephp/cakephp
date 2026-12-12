@@ -5,8 +5,14 @@ namespace Cake\Test\TestCase\Container\Asset;
 
 class Foo
 {
+    /**
+     * @var \Cake\Test\TestCase\Container\Asset\Bar|null
+     */
     public $bar;
 
+    /**
+     * @var string|null
+     */
     public $myString;
 
     public static $staticBar;

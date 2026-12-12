@@ -30,8 +30,6 @@ class Collection implements CollectionInterface
 {
     /**
      * Schema dialect instance.
-     *
-     * @var \Cake\Database\Schema\SchemaDialect|null
      */
     protected ?SchemaDialect $dialect = null;
 

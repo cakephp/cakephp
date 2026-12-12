@@ -124,9 +124,7 @@ class TreeHelper extends Helper
     }
 
     /**
-     * @param iterable $data
      * @param array<string, mixed> $config
-     * @param \Cake\Datasource\EntityInterface|iterable|array|null $parent
      * @param array<int, array<string, mixed>> $visibility Visibility of the nodes in `$data`, see `calculateVisibility()`
      * @throws \Exception
      */
@@ -493,7 +491,7 @@ class TreeHelper extends Helper
     {
         if ($value !== null) {
             $this->itemAttributes[$id][$key] = $value;
-        } elseif (!(isset($this->itemAttributes[$id]) && in_array($key, $this->itemAttributes[$id], true))) {
+        } elseif (!isset($this->itemAttributes[$id]) || !in_array($key, $this->itemAttributes[$id], true)) {
             $this->itemAttributes[$id][] = $key;
         }
     }
@@ -538,7 +536,7 @@ class TreeHelper extends Helper
         }
         if ($value !== null) {
             $this->{$var}[$id][$key] = $value;
-        } elseif (!(isset($this->{$var}[$id]) && in_array($key, $this->{$var}[$id], true))) {
+        } elseif (!isset($this->{$var}[$id]) || !in_array($key, $this->{$var}[$id], true)) {
             $this->{$var}[$id][] = $key;
         }
     }
@@ -580,7 +578,7 @@ class TreeHelper extends Helper
                 ? $autoPath[2]
                 : $elementData['activePathElement'];
         }
-        if (!$attributes) {
+        if ($attributes === []) {
             return '';
         }
         foreach ($attributes as $type => $values) {
@@ -634,7 +632,7 @@ class TreeHelper extends Helper
             while ($ancestors && $ancestors[count($ancestors) - 1][1] < $node[$right]) {
                 array_pop($ancestors);
             }
-            $parents[$i] = $ancestors ? $ancestors[count($ancestors) - 1][0] : -1;
+            $parents[$i] = $ancestors !== [] ? $ancestors[count($ancestors) - 1][0] : -1;
             $levels[$i] = $levelField && isset($node[$levelField])
                 ? (int)$node[$levelField] - $baseLevel
                 : count($ancestors);

@@ -48,8 +48,6 @@ class ComponentRegistry extends ObjectRegistry implements EventDispatcherInterfa
 
     /**
      * The controller that this collection is associated with.
-     *
-     * @var \Cake\Controller\Controller|null
      */
     protected ?Controller $Controller = null;
 

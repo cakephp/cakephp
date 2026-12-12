@@ -139,8 +139,6 @@ class Mailer implements EventListenerInterface
 
     /**
      * The transport instance to use for sending mail.
-     *
-     * @var \Cake\Mailer\AbstractTransport|null
      */
     protected ?AbstractTransport $transport = null;
 
@@ -153,15 +151,11 @@ class Mailer implements EventListenerInterface
 
     /**
      * Message instance.
-     *
-     * @var \Cake\Mailer\Message
      */
     protected Message $message;
 
     /**
      * Email Renderer
-     *
-     * @var \Cake\Mailer\Renderer|null
      */
     protected ?Renderer $renderer = null;
 
@@ -177,9 +171,6 @@ class Mailer implements EventListenerInterface
         'transport' => null,
     ];
 
-    /**
-     * @var array|null
-     */
     protected ?array $logConfig = null;
 
     /**

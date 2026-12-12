@@ -27,7 +27,7 @@ class BodyEmpty extends ResponseBase
      *
      * @param mixed $other Expected type
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return empty($this->getBodyAsString());
     }

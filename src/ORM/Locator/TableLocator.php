@@ -67,8 +67,6 @@ class TableLocator extends AbstractLocator implements LocatorInterface
 
     /**
      * Whether fallback class should be used if a table class could not be found.
-     *
-     * @var bool
      */
     protected bool $allowFallbackClass = true;
 
@@ -82,11 +80,9 @@ class TableLocator extends AbstractLocator implements LocatorInterface
      */
     public function __construct(?array $locations = null, ?QueryFactory $queryFactory = null)
     {
-        if ($locations === null) {
-            $locations = [
-                'Model/Table',
-            ];
-        }
+        $locations ??= [
+            'Model/Table',
+        ];
 
         foreach ($locations as $location) {
             $this->addLocation($location);

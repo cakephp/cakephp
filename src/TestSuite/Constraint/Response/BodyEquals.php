@@ -27,7 +27,7 @@ class BodyEquals extends ResponseBase
      *
      * @param mixed $other Expected type
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return $this->getBodyAsString() === $other;
     }

@@ -29,50 +29,36 @@ class ServerCommand extends Command
 {
     /**
      * Default ServerHost
-     *
-     * @var string
      */
     public const string DEFAULT_HOST = 'localhost';
 
     /**
      * Default ListenPort
-     *
-     * @var int
      */
     public const int DEFAULT_PORT = 8765;
 
     /**
      * server host
-     *
-     * @var string
      */
     protected string $host = self::DEFAULT_HOST;
 
     /**
      * listen port
-     *
-     * @var int
      */
     protected int $port = self::DEFAULT_PORT;
 
     /**
      * document root
-     *
-     * @var string
      */
     protected string $documentRoot = WWW_ROOT;
 
     /**
      * ini path
-     *
-     * @var string
      */
     protected string $iniPath = '';
 
     /**
      * The server type.
-     *
-     * @var string
      */
     protected string $server = 'php';
 
@@ -205,7 +191,7 @@ class ServerCommand extends Command
      *
      * @param \Cake\Console\ConsoleOptionParser $parser The option parser to update
      */
-    public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
+    protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
         $parser->setDescription([
             static::getDescription(),

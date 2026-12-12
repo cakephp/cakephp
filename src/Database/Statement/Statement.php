@@ -60,7 +60,7 @@ class Statement implements StatementInterface
      */
     public function bind(array $params, array $types): void
     {
-        if (!$params) {
+        if ($params === []) {
             return;
         }
 
@@ -118,11 +118,6 @@ class Statement implements StatementInterface
         return $this->params;
     }
 
-    /**
-     * @param string|int $column
-     * @param mixed $value
-     * @param int $type
-     */
     protected function performBind(string|int $column, mixed $value, int $type): void
     {
         $this->statement->bindValue($column, $value, $type);

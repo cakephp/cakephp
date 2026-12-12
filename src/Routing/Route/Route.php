@@ -59,22 +59,16 @@ class Route
     /**
      * Is this route a greedy route? Greedy routes have a `/*` in their
      * template
-     *
-     * @var bool
      */
     protected bool $greedy = false;
 
     /**
      * The compiled route regular expression
-     *
-     * @var string|null
      */
     protected ?string $compiledRoute = null;
 
     /**
      * The name for a route. Fetch with Route::getName();
-     *
-     * @var string|null
      */
     protected ?string $name = null;
 
@@ -101,8 +95,6 @@ class Route
 
     /**
      * Regex for matching braced placeholders in route template.
-     *
-     * @var string
      */
     protected const string PLACEHOLDER_REGEX = '#\{([a-z][a-z0-9-_]*)\}#i';
 
@@ -331,12 +323,16 @@ class Route
 
             return;
         }
-        $route = $this->template;
         $names = [];
         $routeParams = [];
         $parsed = preg_quote($this->template, '#');
 
-        preg_match_all(static::PLACEHOLDER_REGEX, $route, $namedElements, PREG_OFFSET_CAPTURE | PREG_SET_ORDER);
+        preg_match_all(
+            static::PLACEHOLDER_REGEX,
+            $this->template,
+            $namedElements,
+            PREG_OFFSET_CAPTURE | PREG_SET_ORDER,
+        );
 
         foreach ($namedElements as $matchArray) {
             // Placeholder name, e.g. "foo"
@@ -361,11 +357,11 @@ class Route
             }
             $names[] = $name;
         }
-        if (preg_match('#\/\*\*$#', $route)) {
+        if (preg_match('#\/\*\*$#', $this->template)) {
             $parsed = (string)preg_replace('#/\\\\\*\\\\\*$#', '(?:/(?P<_trailing_>.*))?', $parsed);
             $this->greedy = true;
         }
-        if (preg_match('#\/\*$#', $route)) {
+        if (preg_match('#\/\*$#', $this->template)) {
             $parsed = (string)preg_replace('#/\\\\\*$#', '(?:/(?P<_args_>.*))?', $parsed);
             $this->greedy = true;
         }
@@ -457,7 +453,7 @@ class Route
                 $method = $this->normalizeAndValidateMethods($method);
             }
         } catch (InvalidArgumentException $e) {
-            throw new BadRequestException($e->getMessage());
+            throw new BadRequestException($e->getMessage(), previous: $e);
         }
 
         $compiledRoute = $this->compile();
@@ -868,7 +864,7 @@ class Route
         if (!empty($params['_ext'])) {
             $out .= '.' . $params['_ext'];
         }
-        if ($query) {
+        if ($query !== []) {
             $out .= rtrim('?' . http_build_query($query), '?');
         }
 

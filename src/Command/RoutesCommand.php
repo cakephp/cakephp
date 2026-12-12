@@ -122,7 +122,7 @@ class RoutesCommand extends Command
             }
         }
 
-        if ($duplicateRoutes) {
+        if ($duplicateRoutes !== []) {
             array_unshift($duplicateRoutes, $header);
             $this->io->warning('The following possible route collisions were detected.');
             $this->io->helper('table')->output($duplicateRoutes);
@@ -137,7 +137,7 @@ class RoutesCommand extends Command
      *
      * @param \Cake\Console\ConsoleOptionParser $parser The option parser to update
      */
-    public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
+    protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
         $parser
             ->setDescription(static::getDescription())

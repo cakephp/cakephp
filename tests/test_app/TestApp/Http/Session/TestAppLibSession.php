@@ -10,6 +10,9 @@ use Cake\Http\Session\AbstractSession;
  */
 class TestAppLibSession extends AbstractSession
 {
+    /**
+     * @var mixed[]
+     */
     public $options = [];
 
     public function __construct(array $options = [])

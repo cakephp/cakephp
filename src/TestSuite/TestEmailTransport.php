@@ -29,9 +29,6 @@ use Cake\Mailer\TransportFactory;
  */
 class TestEmailTransport extends DebugTransport
 {
-    /**
-     * @var array
-     */
     protected static array $messages = [];
 
     /**

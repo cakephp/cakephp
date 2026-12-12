@@ -43,9 +43,6 @@ abstract class BaseLog extends AbstractLogger
         'formatter' => DefaultFormatter::class,
     ];
 
-    /**
-     * @var \Cake\Log\Formatter\AbstractFormatter
-     */
     protected AbstractFormatter $formatter;
 
     /**

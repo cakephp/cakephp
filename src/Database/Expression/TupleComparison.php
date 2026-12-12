@@ -127,7 +127,7 @@ class TupleComparison extends ComparisonExpression
 
             $type = $this->types;
             $isMultiOperation = $this->isMulti();
-            if (!$type) {
+            if ($type === []) {
                 $type = null;
             }
 

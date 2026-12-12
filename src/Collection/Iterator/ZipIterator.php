@@ -52,9 +52,6 @@ class ZipIterator implements CollectionInterface
     /** @use \Cake\Collection\CollectionTrait<TKey, TValue> */
     use CollectionTrait;
 
-    /**
-     * @var \MultipleIterator
-     */
     protected MultipleIterator $multipleIterator;
 
     /**
@@ -66,8 +63,6 @@ class ZipIterator implements CollectionInterface
 
     /**
      * Contains the original iterator objects that were attached
-     *
-     * @var array
      */
     protected array $iterators = [];
 

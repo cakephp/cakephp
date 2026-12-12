@@ -29,7 +29,7 @@ class ContentsContainRow extends ContentsRegExp
      *
      * @param mixed $other Row
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         $row = array_map(function ($cell) {
             return preg_quote($cell, '/');
@@ -51,7 +51,7 @@ class ContentsContainRow extends ContentsRegExp
     /**
      * @param mixed $other Expected content
      */
-    public function failureDescription(mixed $other): string
+    protected function failureDescription(mixed $other): string
     {
         return '`' . new Exporter()->shortenedExport($other) . '` ' . $this->toString();
     }

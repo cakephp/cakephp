@@ -30,15 +30,11 @@ class Number
 {
     /**
      * Format type to format as currency
-     *
-     * @var string
      */
     public const string FORMAT_CURRENCY = 'currency';
 
     /**
      * Format type to format as currency, accounting style (negative numbers in parentheses)
-     *
-     * @var string
      */
     public const string FORMAT_CURRENCY_ACCOUNTING = 'currency_accounting';
 
@@ -51,22 +47,16 @@ class Number
 
     /**
      * Default currency used by Number::currency()
-     *
-     * @var string|null
      */
     protected static ?string $defaultCurrency = null;
 
     /**
      * Default currency format used by Number::currency()
-     *
-     * @var string|null
      */
     protected static ?string $defaultCurrencyFormat = null;
 
     /**
      * Default units used by Number::toReadableSize()
-     *
-     * @var bool
      */
     protected static bool $useIecUnits = false;
 

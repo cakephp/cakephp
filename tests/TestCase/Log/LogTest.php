@@ -34,9 +34,6 @@ use TestPlugin\Log\Engine\TestPluginLog;
  */
 class LogTest extends TestCase
 {
-    /**
-     * @var string|null
-     */
     protected ?string $errorLogBackup = null;
 
     protected function setUp(): void

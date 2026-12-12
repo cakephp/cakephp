@@ -1,5 +1,9 @@
+includes:
+	- phpstan-baseline.neon
+
 parameters:
 	level: 8
+	phpVersion: 80500
 	treatPhpDocTypesAsCertain: false
 	bootstrapFiles:
 		- tests/phpstan-bootstrap.php
@@ -9,6 +13,7 @@ parameters:
 		- BaseApplication.php
 		- Runner.php
 		- Session.php
+		- Session/DatabaseSession.php
 		- vendor/
 	ignoreErrors:
 		-

@@ -32,9 +32,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class FunctionsQueryTest extends TestCase
 {
-    /**
-     * @var \Cake\Database\Connection
-     */
     protected Connection $connection;
 
     protected function setUp(): void

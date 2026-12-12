@@ -42,7 +42,7 @@ class NumericPaginatorTest extends TestCase
      */
     public function testPaginateCustomFind(): void
     {
-        $titleExtractor = function ($result) {
+        $titleExtractor = function ($result): array {
             $ids = [];
             foreach ($result as $record) {
                 $ids[] = $record->title;
@@ -568,6 +568,22 @@ class NumericPaginatorTest extends TestCase
         $this->assertEquals('author_id', $pagingParams['sort']);
         $this->assertEquals('desc', $pagingParams['direction']);
         $this->assertEquals(['PaginatorPosts.author_id' => 'desc'], $pagingParams['completeSort']);
+    }
+
+    /**
+     * Tests that a combined sort key with a trailing line feed is ignored.
+     */
+    public function testCombinedSortWithTrailingLineFeed(): void
+    {
+        $table = $this->getTableLocator()->get('PaginatorPosts');
+        $params = ['sort' => "title-desc\n"];
+        $settings = ['sortableFields' => ['title' => 'PaginatorPosts.title']];
+
+        $pagingParams = $this->Paginator->paginate($table, $params, $settings)->pagingParams();
+
+        $this->assertNull($pagingParams['sort']);
+        $this->assertNull($pagingParams['direction']);
+        $this->assertSame([], $pagingParams['completeSort']);
     }
 
     /**

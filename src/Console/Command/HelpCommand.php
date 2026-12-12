@@ -36,15 +36,11 @@ class HelpCommand extends BaseCommand implements CommandCollectionAwareInterface
 {
     /**
      * The command collection to get help on.
-     *
-     * @var \Cake\Console\CommandCollection
      */
     protected CommandCollection $commands;
 
     /**
      * The header line rendered above command listings.
-     *
-     * @var string|null
      */
     protected ?string $headerLine = null;
 

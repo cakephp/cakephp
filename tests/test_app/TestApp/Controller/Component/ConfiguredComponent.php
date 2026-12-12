@@ -43,9 +43,6 @@ class ConfiguredComponent extends Component
         parent::__construct($registry, $config);
     }
 
-    /**
-     * @param array $config
-     */
     public function initialize(array $config): void
     {
         $this->configCopy = $config;

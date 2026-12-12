@@ -1004,7 +1004,7 @@ class ViewTest extends TestCase
         $manager = Mockery::mock(EventManager::class)->makePartial();
         foreach ($expectedEvents as $eventName) {
             $manager->shouldReceive('dispatch')
-                ->withArgs(function (EventInterface $event) use ($eventName) {
+                ->withArgs(function (EventInterface $event) use ($eventName): bool {
                     $this->assertSame($eventName, $event->getName());
 
                     return true;

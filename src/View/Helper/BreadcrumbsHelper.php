@@ -306,7 +306,7 @@ class BreadcrumbsHelper extends Helper
         $templater = $this->templater();
         $separatorString = '';
 
-        if ($separator) {
+        if ($separator !== []) {
             if (isset($separator['innerAttrs'])) {
                 $separator['innerAttrs'] = $templater->formatAttributes($separator['innerAttrs']);
             }

@@ -79,7 +79,6 @@ class ConsoleOptionParser
      * Description text - displays before options when help is generated
      *
      * @see \Cake\Console\ConsoleOptionParser::setDescription()
-     * @var string
      */
     protected string $description = '';
 
@@ -87,7 +86,6 @@ class ConsoleOptionParser
      * Epilog text - displays after options when help is generated
      *
      * @see \Cake\Console\ConsoleOptionParser::setEpilog()
-     * @var string
      */
     protected string $epilog = '';
 
@@ -116,15 +114,11 @@ class ConsoleOptionParser
 
     /**
      * Command name.
-     *
-     * @var string
      */
     protected string $command = '';
 
     /**
      * Array of args (argv).
-     *
-     * @var array
      */
     protected array $tokens = [];
 
@@ -132,7 +126,6 @@ class ConsoleOptionParser
      * Root alias used in help output
      *
      * @see \Cake\Console\HelpFormatter::setAlias()
-     * @var string
      */
     protected string $rootName = 'cake';
 

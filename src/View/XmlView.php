@@ -63,15 +63,11 @@ class XmlView extends SerializedView
 {
     /**
      * XML layouts are located in the `layouts/xml/` subdirectory
-     *
-     * @var string
      */
     protected string $layoutPath = 'xml';
 
     /**
      * XML views are located in the 'xml' subdirectory for controllers' views.
-     *
-     * @var string
      */
     protected string $subDir = 'xml';
 
@@ -115,7 +111,7 @@ class XmlView extends SerializedView
         $rootNode = $this->getConfig('rootNode', 'response');
 
         if (is_array($serialize)) {
-            if (!$serialize) {
+            if ($serialize === []) {
                 $serialize = '';
             } elseif (count($serialize) === 1) {
                 $serialize = current($serialize);

@@ -32,8 +32,6 @@ trait StringTemplateTrait
 
     /**
      * StringTemplate instance.
-     *
-     * @var \Cake\View\StringTemplate|null
      */
     protected ?StringTemplate $templater = null;
 

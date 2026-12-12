@@ -28,8 +28,6 @@ trait CommonQueryTrait
 {
     /**
      * Instance of a repository/table object this query is bound to.
-     *
-     * @var \Cake\ORM\Table
      */
     protected Table $repository;
 

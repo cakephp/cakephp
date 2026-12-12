@@ -40,8 +40,6 @@ class PluginLoadCommand extends Command
 
     /**
      * Config file
-     *
-     * @var string
      */
     protected string $configFile = CONFIG . 'plugins.php';
 
@@ -158,7 +156,6 @@ class PluginLoadCommand extends Command
     }
 
     /**
-     * @param string $path
      * @return array<string, bool>
      */
     protected function recommendations(string $path): array
@@ -199,7 +196,7 @@ class PluginLoadCommand extends Command
      *
      * @param \Cake\Console\ConsoleOptionParser $parser The option parser to update
      */
-    public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
+    protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
         return $parser
             ->setDescription(static::getDescription())

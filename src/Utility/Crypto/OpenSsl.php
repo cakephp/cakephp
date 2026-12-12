@@ -29,9 +29,6 @@ use SensitiveParameter;
  */
 class OpenSsl
 {
-    /**
-     * @var string
-     */
     protected const string METHOD_AES_256_CBC = 'aes-256-cbc';
 
     /**

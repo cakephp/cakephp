@@ -41,8 +41,6 @@ class UnfoldIterator extends IteratorIterator implements RecursiveIterator
 
     /**
      * A reference to the internal iterator this object is wrapping.
-     *
-     * @var \Traversable
      */
     protected Traversable $innerIterator;
 

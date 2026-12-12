@@ -72,15 +72,11 @@ abstract class BaseApplication implements
 
     /**
      * Plugin Collection
-     *
-     * @var \Cake\Core\PluginCollection
      */
     protected PluginCollection $plugins;
 
     /**
      * Container
-     *
-     * @var \Cake\Container\ContainerInterface|null
      */
     protected ?ContainerInterface $container = null;
 
@@ -269,7 +265,7 @@ abstract class BaseApplication implements
     {
         $eventManager = $this->getEventManager();
         $listeners = $this->eventListeners();
-        if ($listeners) {
+        if ($listeners !== []) {
             $this->registerEventListeners($listeners, $eventManager, $this->getContainer());
         }
 

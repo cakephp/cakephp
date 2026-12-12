@@ -46,15 +46,11 @@ trait MessageTrait
 
     /**
      * The HTTP protocol version.
-     *
-     * @var string
      */
     protected string $protocol = '1.1';
 
     /**
      * The message body.
-     *
-     * @var \Psr\Http\Message\StreamInterface
      */
     protected StreamInterface $stream;
 

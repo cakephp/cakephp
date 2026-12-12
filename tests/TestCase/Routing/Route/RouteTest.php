@@ -289,8 +289,6 @@ class RouteTest extends TestCase
      * Expects _parseExtension to match extensions in URLs
      *
      * @param string $url
-     * @param array $expected
-     * @param array $ext
      */
     #[DataProvider('provideMatchParseExtension')]
     public function testMatchParseExtension($url, array $expected, array $ext): void
@@ -316,7 +314,6 @@ class RouteTest extends TestCase
      * Expects _parseExtension to not match extensions in URLs
      *
      * @param string $url
-     * @param array $ext
      */
     #[DataProvider('provideNoMatchParseExtension')]
     public function testNoMatchParseExtension($url, array $ext): void

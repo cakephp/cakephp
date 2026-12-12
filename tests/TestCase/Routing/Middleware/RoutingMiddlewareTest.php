@@ -86,7 +86,7 @@ class RoutingMiddlewareTest extends TestCase
     {
         $this->builder->connect('/testpath', ['controller' => 'Articles', 'action' => 'index'], ['routeClass' => HeaderRedirectRoute::class]);
         $request = ServerRequestFactory::fromGlobals(['REQUEST_URI' => '/testpath']);
-        $handler = new TestRequestHandler(function ($request) {
+        $handler = new TestRequestHandler(function ($request): Response {
             return new Response();
         });
         $middleware = new RoutingMiddleware($this->app());
@@ -103,7 +103,7 @@ class RoutingMiddlewareTest extends TestCase
     public function testRouterSetParams(): void
     {
         $request = ServerRequestFactory::fromGlobals(['REQUEST_URI' => '/articles']);
-        $handler = new TestRequestHandler(function ($req) {
+        $handler = new TestRequestHandler(function ($req): Response {
             $expected = [
                 'controller' => 'Articles',
                 'action' => 'index',
@@ -126,7 +126,7 @@ class RoutingMiddlewareTest extends TestCase
     public function testRouterSetRoute(): void
     {
         $request = ServerRequestFactory::fromGlobals(['REQUEST_URI' => '/articles']);
-        $handler = new TestRequestHandler(function ($req) {
+        $handler = new TestRequestHandler(function ($req): Response {
             $this->assertInstanceOf(Route::class, $req->getAttribute('route'));
             $this->assertSame('/articles', $req->getAttribute('route')->staticPath());
 
@@ -143,7 +143,7 @@ class RoutingMiddlewareTest extends TestCase
     {
         $request = ServerRequestFactory::fromGlobals(['REQUEST_URI' => '/articles']);
         $request = $request->withAttribute('params', ['_csrfToken' => 'i-am-groot']);
-        $handler = new TestRequestHandler(function ($req) {
+        $handler = new TestRequestHandler(function ($req): Response {
             $expected = [
                 'controller' => 'Articles',
                 'action' => 'index',
@@ -168,7 +168,7 @@ class RoutingMiddlewareTest extends TestCase
         Router::reload();
 
         $request = ServerRequestFactory::fromGlobals(['REQUEST_URI' => '/app/articles']);
-        $handler = new TestRequestHandler(function ($req) {
+        $handler = new TestRequestHandler(function ($req): Response {
             $expected = [
                 'controller' => 'Articles',
                 'action' => 'index',
@@ -205,7 +205,7 @@ class RoutingMiddlewareTest extends TestCase
             }
         };
         $middleware = new RoutingMiddleware($app);
-        $middleware->process($request, new TestRequestHandler(function ($req) {
+        $middleware->process($request, new TestRequestHandler(function ($req): Response {
             $expected = [
                 'controller' => 'Articles',
                 'action' => 'index',
@@ -227,7 +227,7 @@ class RoutingMiddlewareTest extends TestCase
     {
         $request = ServerRequestFactory::fromGlobals(['REQUEST_URI' => '/articles']);
         $request = $request->withAttribute('params', ['controller' => 'Articles']);
-        $handler = new TestRequestHandler(function ($req) {
+        $handler = new TestRequestHandler(function ($req): Response {
             $this->assertEquals(['controller' => 'Articles'], $req->getAttribute('params'));
 
             return new Response();
@@ -265,7 +265,7 @@ class RoutingMiddlewareTest extends TestCase
             null,
             ['_method' => 'PATCH'],
         );
-        $handler = new TestRequestHandler(function ($req) {
+        $handler = new TestRequestHandler(function ($req): Response {
             $expected = [
                 'controller' => 'Articles',
                 'action' => 'index',
@@ -312,7 +312,7 @@ class RoutingMiddlewareTest extends TestCase
             'REQUEST_METHOD' => 'GET',
             'REQUEST_URI' => '/api/ping',
         ]);
-        $app = $this->app(function ($req) {
+        $app = $this->app(function ($req): Response {
             $this->log[] = 'last';
 
             return new Response();
@@ -335,7 +335,7 @@ class RoutingMiddlewareTest extends TestCase
 
             return $handler->handle($request);
         });
-        $this->builder->registerMiddleware('second', function ($request, $handler) {
+        $this->builder->registerMiddleware('second', function ($request, $handler): Response {
             $this->log[] = 'second';
 
             return new Response();
@@ -367,7 +367,7 @@ class RoutingMiddlewareTest extends TestCase
      */
     public function testInvokeScopedMiddlewareReturnResponseMainScope(): void
     {
-        $this->builder->registerMiddleware('first', function ($request, $handler) {
+        $this->builder->registerMiddleware('first', function ($request, $handler): Response {
             $this->log[] = 'first';
 
             return new Response();
@@ -433,7 +433,7 @@ class RoutingMiddlewareTest extends TestCase
             'REQUEST_METHOD' => 'GET',
             'REQUEST_URI' => $url,
         ]);
-        $app = $this->app(function ($req) {
+        $app = $this->app(function ($req): Response {
             $this->log[] = 'last';
 
             return new Response();
@@ -468,7 +468,7 @@ class RoutingMiddlewareTest extends TestCase
             $routes->connect('/testpath', ['controller' => 'Articles', 'action' => 'index']);
         });
         $request = ServerRequestFactory::fromGlobals(['REQUEST_URI' => '/testpath']);
-        $handler = new TestRequestHandler(function ($request) {
+        $handler = new TestRequestHandler(function ($request): Response {
             return new Response(['status' => 200]);
         });
         $middleware = new RoutingMiddleware($app);
@@ -486,7 +486,7 @@ class RoutingMiddlewareTest extends TestCase
             $routes->connect('/testpath', ['controller' => 'Articles', 'action' => 'index']);
         });
         $request = ServerRequestFactory::fromGlobals(['REQUEST_URI' => '/testpath']);
-        $handler = new TestRequestHandler(function ($request) {
+        $handler = new TestRequestHandler(function ($request): Response {
             return new Response(['status' => 200]);
         });
         $middleware = new RoutingMiddleware($app);

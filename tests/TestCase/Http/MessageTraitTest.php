@@ -351,7 +351,6 @@ class MessageTraitTest extends TestCase
     }
 
     /**
-     * @param string $name
      * @param array<string>|string $value
      */
     #[DataProvider('headersWithInjectionVectors')]
@@ -363,7 +362,6 @@ class MessageTraitTest extends TestCase
     }
 
     /**
-     * @param string $name
      * @param array<string>|string $value
      */
     #[DataProvider('headersWithInjectionVectors')]
@@ -375,7 +373,6 @@ class MessageTraitTest extends TestCase
     }
 
     /**
-     * @param string $name
      * @param array<string>|string $value
      */
     #[DataProvider('headersWithInjectionVectors')]

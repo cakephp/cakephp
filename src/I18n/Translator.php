@@ -23,9 +23,6 @@ namespace Cake\I18n;
  */
 class Translator
 {
-    /**
-     * @var string
-     */
     public const string PLURAL_PREFIX = 'p:';
 
     /**
@@ -102,7 +99,7 @@ class Translator
             unset($tokensValues['_context']);
         }
 
-        if (!$tokensValues) {
+        if ($tokensValues === []) {
             // Fallback for plurals that were using the singular key
             if (is_array($message)) {
                 return array_first($message + ['']);

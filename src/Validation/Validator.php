@@ -42,22 +42,16 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
 {
     /**
      * By using 'create' you can make fields required when records are first created.
-     *
-     * @var string
      */
     public const string WHEN_CREATE = 'create';
 
     /**
      * By using 'update', you can make fields required when they are updated.
-     *
-     * @var string
      */
     public const string WHEN_UPDATE = 'update';
 
     /**
      * Used to flag nested rules created with addNested() and addNestedMany()
-     *
-     * @var string
      */
     public const string NESTED = '_nested';
 
@@ -65,8 +59,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * A flag for allowEmptyFor()
      *
      * When `null` is given, it will be recognized as empty.
-     *
-     * @var int
      */
     public const int EMPTY_NULL = 0;
 
@@ -74,8 +66,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * A flag for allowEmptyFor()
      *
      * When an empty string is given, it will be recognized as empty.
-     *
-     * @var int
      */
     public const int EMPTY_STRING = 1;
 
@@ -83,8 +73,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      * A flag for allowEmptyFor()
      *
      * When an empty array is given, it will be recognized as empty.
-     *
-     * @var int
      */
     public const int EMPTY_ARRAY = 2;
 
@@ -93,8 +81,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * The return value of \Psr\Http\Message\UploadedFileInterface::getError()
      * method must be equal to `UPLOAD_ERR_NO_FILE`.
-     *
-     * @var int
      */
     public const int EMPTY_FILE = 4;
 
@@ -103,8 +89,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * When an array is given, if it contains the `year` key, and only empty strings
      * or null values, it will be recognized as empty.
-     *
-     * @var int
      */
     public const int EMPTY_DATE = 8;
 
@@ -113,15 +97,11 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      *
      * When an array is given, if it contains the `hour` key, and only empty strings
      * or null values, it will be recognized as empty.
-     *
-     * @var int
      */
     public const int EMPTY_TIME = 16;
 
     /**
      * A combination of the all EMPTY_* flags
-     *
-     * @var int
      */
     public const int EMPTY_ALL = self::EMPTY_STRING
         | self::EMPTY_ARRAY
@@ -161,8 +141,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Whether to use I18n functions for translating default error messages
-     *
-     * @var bool
      */
     protected bool $useI18n;
 
@@ -183,8 +161,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Whether to apply last flag to generated rule(s).
-     *
-     * @var bool
      */
     protected bool $stopOnFailure = false;
 
@@ -267,7 +243,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
             }
 
             $result = $this->processRules($name, $field, $data, $newRecord, $context);
-            if ($result) {
+            if ($result !== []) {
                 $errors[$name] = $result;
             }
         }
@@ -650,7 +626,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
                         $context['newRecord'],
                         ['parentContext' => $context, 'nestedManyIndex' => $i],
                     );
-                    if ($check) {
+                    if ($check !== []) {
                         $errors[$i] = $check;
                     }
                 }
@@ -1111,7 +1087,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
             return $when === static::WHEN_CREATE ? static::WHEN_UPDATE : static::WHEN_CREATE;
         }
         if ($when instanceof Closure) {
-            return fn($context) => !$when($context);
+            return fn($context): bool => !$when($context);
         }
 
         return $when;
@@ -3030,7 +3006,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         $extra = array_filter(['on' => $when, 'message' => $message]);
 
         return $this->add($field, 'hasAtLeast', $extra + [
-            'rule' => function ($value) use ($count) {
+            'rule' => function ($value) use ($count): bool {
                 if (is_array($value) && isset($value['_ids'])) {
                     $value = $value['_ids'];
                 }
@@ -3069,7 +3045,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         $extra = array_filter(['on' => $when, 'message' => $message]);
 
         return $this->add($field, 'hasAtMost', $extra + [
-            'rule' => function ($value) use ($count) {
+            'rule' => function ($value) use ($count): bool {
                 if (is_array($value) && isset($value['_ids'])) {
                     $value = $value['_ids'];
                 }
@@ -3261,7 +3237,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         }
 
         if (is_array($data)) {
-            $allFieldsAreEmpty = array_all($data, fn($field) => !($field !== null && $field !== ''));
+            $allFieldsAreEmpty = array_all($data, fn($field) => $field === null || $field === '');
             if ($allFieldsAreEmpty) {
                 if (($flags & self::EMPTY_DATE) && isset($data['year'])) {
                     return true;

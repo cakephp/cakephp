@@ -30,16 +30,12 @@ class FloatType extends BaseType implements BatchCastingInterface
 {
     /**
      * The class to use for representing number objects
-     *
-     * @var string
      */
     public static string $numberClass = Number::class;
 
     /**
      * Whether numbers should be parsed using a locale aware parser
      * when marshaling string inputs.
-     *
-     * @var bool
      */
     protected bool $useLocaleParser = false;
 

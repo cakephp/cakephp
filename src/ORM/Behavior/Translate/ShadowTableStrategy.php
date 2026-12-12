@@ -219,7 +219,7 @@ class ShadowTableStrategy implements TranslateStrategyInterface
 
         $select = array_filter($query->clause('select'), is_string(...));
 
-        if (!$select) {
+        if ($select === []) {
             return true;
         }
 

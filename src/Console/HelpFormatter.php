@@ -32,22 +32,16 @@ class HelpFormatter
 {
     /**
      * The maximum number of arguments shown when generating usage.
-     *
-     * @var int
      */
     protected int $maxArgs = 6;
 
     /**
      * The maximum number of options shown when generating usage.
-     *
-     * @var int
      */
     protected int $maxOptions = 6;
 
     /**
      * Alias to display in the output.
-     *
-     * @var string
      */
     protected string $alias = 'cake';
 
@@ -89,7 +83,7 @@ class HelpFormatter
         $out[] = '';
 
         $options = $parser->options();
-        if ($options) {
+        if ($options !== []) {
             $max = $this->getMaxLength($options) + 8;
             $out[] = '<info>Options:</info>';
             $out[] = '';
@@ -104,7 +98,7 @@ class HelpFormatter
         }
 
         $arguments = $parser->arguments();
-        if ($arguments) {
+        if ($arguments !== []) {
             $max = $this->getMaxLength($arguments) + 2;
             $out[] = '<info>Arguments:</info>';
             $out[] = '';
@@ -178,24 +172,23 @@ class HelpFormatter
      */
     public function xml(bool $string = true): SimpleXMLElement|string
     {
-        $parser = $this->parser;
         $xml = new SimpleXMLElement('<shell></shell>');
-        $xml->addChild('command', $parser->getCommand());
-        $xml->addChild('description', $parser->getDescription());
+        $xml->addChild('command', $this->parser->getCommand());
+        $xml->addChild('description', $this->parser->getDescription());
 
         $options = $xml->addChild('options');
         if ($options !== null) {
-            foreach ($parser->options() as $option) {
+            foreach ($this->parser->options() as $option) {
                 $option->xml($options);
             }
         }
         $arguments = $xml->addChild('arguments');
         if ($arguments !== null) {
-            foreach ($parser->arguments() as $argument) {
+            foreach ($this->parser->arguments() as $argument) {
                 $argument->xml($arguments);
             }
         }
-        $xml->addChild('epilog', $parser->getEpilog());
+        $xml->addChild('epilog', $this->parser->getEpilog());
 
         return $string ? (string)$xml->asXML() : $xml;
     }

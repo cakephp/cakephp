@@ -32,8 +32,6 @@ trait StringCompareTrait
      * The base path for output comparisons
      *
      * Must be initialized before use
-     *
-     * @var string
      */
     protected string $compareBasePath = '';
 
@@ -41,8 +39,6 @@ trait StringCompareTrait
      * Update comparisons to match test changes
      *
      * Initialized with the env variable UPDATE_TEST_COMPARISON_FILES
-     *
-     * @var bool
      */
     protected bool $updateComparisons;
 

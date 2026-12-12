@@ -25,29 +25,21 @@ interface CookieInterface
 {
     /**
      * Expires attribute format.
-     *
-     * @var string
      */
     public const string EXPIRES_FORMAT = 'D, d-M-Y H:i:s T';
 
     /**
      * SameSite attribute value: Lax
-     *
-     * @var string
      */
     public const string SAMESITE_LAX = 'Lax';
 
     /**
      * SameSite attribute value: Strict
-     *
-     * @var string
      */
     public const string SAMESITE_STRICT = 'Strict';
 
     /**
      * SameSite attribute value: None
-     *
-     * @var string
      */
     public const string SAMESITE_NONE = 'None';
 

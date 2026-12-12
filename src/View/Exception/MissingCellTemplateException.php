@@ -21,9 +21,6 @@ use Throwable;
  */
 class MissingCellTemplateException extends MissingTemplateException
 {
-    /**
-     * @var string
-     */
     protected string $type = 'Cell template';
 
     /**

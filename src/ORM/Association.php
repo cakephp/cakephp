@@ -47,65 +47,47 @@ abstract class Association
 
     /**
      * Strategy name to use joins for fetching associated records
-     *
-     * @var string
      */
     public const string STRATEGY_JOIN = 'join';
 
     /**
      * Strategy name to use a subquery for fetching associated records
-     *
-     * @var string
      */
     public const string STRATEGY_SUBQUERY = 'subquery';
 
     /**
      * Strategy name to use a select for fetching associated records
-     *
-     * @var string
      */
     public const string STRATEGY_SELECT = 'select';
 
     /**
      * Association type for one to one associations.
-     *
-     * @var string
      */
     public const string ONE_TO_ONE = 'oneToOne';
 
     /**
      * Association type for one to many associations.
-     *
-     * @var string
      */
     public const string ONE_TO_MANY = 'oneToMany';
 
     /**
      * Association type for many to many associations.
-     *
-     * @var string
      */
     public const string MANY_TO_MANY = 'manyToMany';
 
     /**
      * Association type for many to one associations.
-     *
-     * @var string
      */
     public const string MANY_TO_ONE = 'manyToOne';
 
     /**
      * Name given to the association, it usually represents the alias
      * assigned to the target associated table
-     *
-     * @var string
      */
     protected string $name;
 
     /**
      * The class name of the target table object
-     *
-     * @var string
      */
     protected string $className;
 
@@ -126,8 +108,6 @@ abstract class Association
     /**
      * A list of conditions to be always included when fetching records from
      * the target association
-     *
-     * @var \Closure|array
      */
     protected Closure|array $conditions = [];
 
@@ -135,53 +115,39 @@ abstract class Association
      * Whether the records on the target table are dependent on the source table,
      * often used to indicate that records should be removed if the owning record in
      * the source table is deleted.
-     *
-     * @var bool
      */
     protected bool $dependent = false;
 
     /**
      * Whether cascaded deletes should also fire callbacks.
-     *
-     * @var bool
      */
     protected bool $cascadeCallbacks = false;
 
     /**
      * Target table instance
-     *
-     * @var \Cake\ORM\Table
      */
     protected Table $targetTable;
 
     /**
      * The type of join to be used when adding the association to a query
-     *
-     * @var string
      */
     protected string $joinType = SelectQuery::JOIN_TYPE_LEFT;
 
     /**
      * The property name that should be filled with data from the target table
      * in the source table record.
-     *
-     * @var string
      */
     protected string $propertyName;
 
     /**
      * The strategy name to be used to fetch associated records. Some association
      * types might not implement but one strategy to fetch records.
-     *
-     * @var string
      */
     protected string $strategy = self::STRATEGY_JOIN;
 
     /**
      * The default finder name to use for fetching rows from the target table
      * With array value, finder name and default options are allowed.
-     *
-     * @var array|string
      */
     protected array|string $finder = 'all';
 
@@ -284,7 +250,7 @@ abstract class Association
     {
         if (
             isset($this->targetTable)
-            && get_class($this->targetTable) !== App::className($className, 'Model/Table', 'Table')
+            && App::className($className, 'Model/Table', 'Table') !== $this->targetTable::class
         ) {
             throw new InvalidArgumentException(sprintf(
                 "The class name `%s` doesn't match the target table class name of `%s`.",
@@ -692,7 +658,7 @@ abstract class Association
 
         if ($options['foreignKey']) {
             $joinCondition = $this->joinCondition($options);
-            if ($joinCondition) {
+            if ($joinCondition !== []) {
                 $options['conditions'][] = $joinCondition;
             }
         }
@@ -943,7 +909,7 @@ abstract class Association
                 }
             }
 
-            if ($fieldsToAdd) {
+            if ($fieldsToAdd !== []) {
                 $fields = array_merge($fields, $fieldsToAdd);
             }
         }
@@ -1074,7 +1040,7 @@ abstract class Association
         }
 
         $eagerLoader = $query->getEagerLoader();
-        if ($newContain) {
+        if ($newContain !== []) {
             $eagerLoader->contain($newContain);
         }
 
@@ -1105,7 +1071,7 @@ abstract class Association
 
         $targetOwns = $this->isOwningSide($this->getTarget());
         if (count($foreignKey) !== count($bindingKey)) {
-            if (!$bindingKey) {
+            if ($bindingKey === []) {
                 $table = $targetOwns ? $this->getTarget()->getTable() : $this->getSource()->getTable();
                 $msg = 'The `%s` table does not define a primary key, and cannot have join conditions generated.';
                 throw new DatabaseException(sprintf($msg, $table));

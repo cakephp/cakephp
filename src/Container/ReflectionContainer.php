@@ -17,14 +17,8 @@ class ReflectionContainer implements ArgumentResolverInterface, ContainerInterfa
     use ArgumentResolverTrait;
     use ContainerAwareTrait;
 
-    /**
-     * @var array
-     */
     protected array $cache = [];
 
-    /**
-     * @param bool $cacheResolutions
-     */
     public function __construct(protected bool $cacheResolutions = false)
     {
     }
@@ -78,7 +72,6 @@ class ReflectionContainer implements ArgumentResolverInterface, ContainerInterfa
     /**
      * Get a new instance, bypassing the cache.
      *
-     * @param string $id
      * @param array<string, mixed> $args
      */
     public function getNew(string $id, array $args = []): mixed
@@ -105,8 +98,6 @@ class ReflectionContainer implements ArgumentResolverInterface, ContainerInterfa
     }
 
     /**
-     * @param callable|string $callable
-     * @param array $args
      * @throws \Psr\Container\ContainerExceptionInterface
      * @throws \Psr\Container\NotFoundExceptionInterface
      * @throws \ReflectionException

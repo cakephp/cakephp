@@ -36,6 +36,7 @@ use Cake\Http\ServerRequest;
 use Cake\Log\LogTrait;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\Routing\Router;
+use Cake\Utility\Inflector;
 use Cake\View\View;
 use Cake\View\ViewVarsTrait;
 use Closure;
@@ -106,8 +107,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      * The name of this controller. Controller names are plural, named after the model they manipulate.
      *
      * Set automatically using conventions in Controller::__construct().
-     *
-     * @var string
      */
     protected string $name;
 
@@ -116,7 +115,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      * This object contains all the information about a request and several methods for reading
      * additional information about the request.
      *
-     * @var \Cake\Http\ServerRequest
      * @link https://book.cakephp.org/5/en/controllers/request-response.html#request
      */
     protected ServerRequest $request;
@@ -124,7 +122,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * An instance of a Response object that contains information about the impending response
      *
-     * @var \Cake\Http\Response
      * @link https://book.cakephp.org/5/en/controllers/request-response.html#response
      */
     protected Response $response;
@@ -151,22 +148,16 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * Set to true to automatically render the view
      * after action logic.
-     *
-     * @var bool
      */
     protected bool $autoRender = true;
 
     /**
      * Instance of ComponentRegistry used to create Components
-     *
-     * @var \Cake\Controller\ComponentRegistry|null
      */
     protected ?ComponentRegistry $components = null;
 
     /**
      * Automatically set to the name of a plugin.
-     *
-     * @var string|null
      */
     protected ?string $plugin = null;
 
@@ -753,7 +744,7 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     protected function chooseViewClass(): ?string
     {
         $possibleViewClasses = $this->viewClasses();
-        if (!$possibleViewClasses) {
+        if ($possibleViewClasses === []) {
             return null;
         }
         // Controller or component has already made a view class decision.
@@ -818,7 +809,7 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
         $templatePath = $this->name;
         if ($this->request->getParam('prefix')) {
             $prefixes = array_map(
-                'Cake\Utility\Inflector::camelize',
+                Inflector::class . '::camelize',
                 explode('/', $this->request->getParam('prefix')),
             );
             $templatePath = implode(DIRECTORY_SEPARATOR, $prefixes) . DIRECTORY_SEPARATOR . $templatePath;

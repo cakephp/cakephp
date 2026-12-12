@@ -22,9 +22,6 @@ use Throwable;
  */
 class MissingTemplateException extends CakeException
 {
-    /**
-     * @var string
-     */
     protected string $type = 'Template';
 
     /**

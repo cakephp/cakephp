@@ -1018,7 +1018,7 @@ class RouteBuilderTest extends TestCase
      */
     public function testScopeMiddlewarePathMatch(): void
     {
-        $gate = function () {
+        $gate = function (): Response {
             return new Response(['body' => 'no', 'status' => 403]);
         };
 
@@ -1057,7 +1057,7 @@ class RouteBuilderTest extends TestCase
      */
     public function testScopeMiddlewarePathMatchWithFallbackRoutes(): void
     {
-        $gate = function () {
+        $gate = function (): Response {
             return new Response(['body' => 'no', 'status' => 403]);
         };
 

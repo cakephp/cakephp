@@ -40,19 +40,11 @@ class Stream implements StreamInterface, Stringable
 
     /**
      * Cached capabilities of the attached resource.
-     *
-     * @var bool|null
      */
     protected ?bool $readable = null;
 
-    /**
-     * @var bool|null
-     */
     protected ?bool $writable = null;
 
-    /**
-     * @var bool|null
-     */
     protected ?bool $seekable = null;
 
     /**

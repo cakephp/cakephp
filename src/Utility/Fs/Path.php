@@ -39,9 +39,7 @@ class Path
 
         // Remove duplicate slashes
         $normalized = preg_replace('#/+#', '/', $path);
-        if ($normalized === null) {
-            $normalized = $path;
-        }
+        $normalized ??= $path;
 
         // Handle trailing slash
         if (!$trailing) {
@@ -207,7 +205,7 @@ class Path
         $path = static::normalize($path);
 
         // Convert glob pattern to regex
-        $regex = '#^' . preg_quote($pattern, '#') . '$#';
+        $regex = '#^' . preg_quote($pattern, '#') . '\z#';
 
         // Replace glob wildcards
         $regex = str_replace(

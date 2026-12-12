@@ -75,8 +75,6 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
 
     /**
      * Translation strategy instance.
-     *
-     * @var \Cake\ORM\Behavior\Translate\TranslateStrategyInterface|null
      */
     protected ?TranslateStrategyInterface $strategy = null;
 
@@ -334,7 +332,7 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
 
         return $query
             ->contain([$targetAlias => function (QueryInterface $query) use ($locales, $targetAlias) {
-                if ($locales) {
+                if ($locales !== []) {
                     $query->where(["{$targetAlias}.locale" => in($locales)]);
                 }
 

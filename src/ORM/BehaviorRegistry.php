@@ -39,8 +39,6 @@ class BehaviorRegistry extends ObjectRegistry implements EventDispatcherInterfac
 
     /**
      * The table using this registry.
-     *
-     * @var \Cake\ORM\Table
      */
     protected Table $table;
 

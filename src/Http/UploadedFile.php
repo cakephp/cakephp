@@ -49,22 +49,16 @@ class UploadedFile implements UploadedFileInterface
 
     /**
      * Path to the uploaded file.
-     *
-     * @var string|null
      */
     protected ?string $file = null;
 
     /**
      * Stream of the uploaded file.
-     *
-     * @var \Psr\Http\Message\StreamInterface|null
      */
     protected ?StreamInterface $stream = null;
 
     /**
      * Whether the file has been moved already.
-     *
-     * @var bool
      */
     protected bool $moved = false;
 

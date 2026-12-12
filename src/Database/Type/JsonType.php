@@ -27,15 +27,10 @@ use PDO;
  */
 class JsonType extends BaseType implements BatchCastingInterface
 {
-    /**
-     * @var int
-     */
     protected int $encodingOptions = 0;
 
     /**
      * Flags for json_decode()
-     *
-     * @var int
      */
     protected int $decodingOptions = JSON_OBJECT_AS_ARRAY;
 

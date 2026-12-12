@@ -107,8 +107,6 @@ trait EntityTrait
      * Indicates whether this entity is yet to be persisted.
      * Entities default to assuming they are new. You can use Table::persisted()
      * to set the new flag on an entity based on records in the database.
-     *
-     * @var bool
      */
     protected bool $new = true;
 
@@ -142,15 +140,11 @@ trait EntityTrait
 
     /**
      * The alias of the repository this entity came from
-     *
-     * @var string
      */
     protected string $registryAlias = '';
 
     /**
      * Storing the current visitation status while recursing through entities getting errors.
-     *
-     * @var bool
      */
     protected bool $hasBeenVisited = false;
 
@@ -158,8 +152,6 @@ trait EntityTrait
      * Whether the presence of a field is checked when accessing a property.
      *
      * If enabled an exception will be thrown when trying to access a non-existent property.
-     *
-     * @var bool
      */
     protected bool $requireFieldPresence = false;
 
@@ -498,8 +490,6 @@ trait EntityTrait
 
     /**
      * Returns whether a field has an original value
-     *
-     * @param string $field
      */
     public function hasOriginal(string $field): bool
     {
@@ -838,9 +828,7 @@ trait EntityTrait
             static::$accessors[$class][$prefix][$titleField] = $method;
         }
 
-        if (!isset(static::$accessors[$class][$type][$property])) {
-            static::$accessors[$class][$type][$property] = '';
-        }
+        static::$accessors[$class][$type][$property] ??= '';
 
         return static::$accessors[$class][$type][$property];
     }
@@ -940,7 +928,6 @@ trait EntityTrait
      * Normally there is no need to call this method manually.
      *
      * @param array<string>|string $field the name of a field or a list of fields to set as original
-     * @param bool $merge
      * @return $this
      */
     protected function setOriginalField(string|array $field, bool $merge = true): static
@@ -1106,7 +1093,7 @@ trait EntityTrait
         $this->hasBeenVisited = true;
         try {
             $errors = $this->errors + new Collection($values)
-                ->filter(function ($value) {
+                ->filter(function ($value): bool {
                     return is_array($value) || $value instanceof EntityInterface;
                 })
                 ->map(function ($value) {
@@ -1327,7 +1314,6 @@ trait EntityTrait
      * Get a single value of an invalid field. Returns null if not set.
      *
      * @param string $field The name of the field.
-     * @return mixed|null
      */
     public function getInvalidField(string $field): mixed
     {
@@ -1481,7 +1467,6 @@ trait EntityTrait
      * types with a single lookup.
      *
      * @param string $field The field name.
-     * @return \ReflectionProperty|false
      */
     protected static function getReflectionProperty(string $field): ReflectionProperty|false
     {

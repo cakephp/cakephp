@@ -37,15 +37,11 @@ class ComparisonExpression implements ExpressionInterface, FieldInterface, Typed
 
     /**
      * The value to be used in the right hand side of the operation
-     *
-     * @var mixed
      */
     protected mixed $value;
 
     /**
      * Whether the value in this expression is a traversable
-     *
-     * @var bool
      */
     protected bool $isMultiple = false;
 

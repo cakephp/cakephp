@@ -29,7 +29,7 @@ class InflectorAggregate implements InflectorAggregateInterface
     /**
      * @inheritDoc
      */
-    public function inflect($object): mixed
+    public function inflect(mixed $object): mixed
     {
         foreach ($this->getIterator() as $inflector) {
             $type = $inflector->getType();

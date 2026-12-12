@@ -27,7 +27,7 @@ class FileSentAs extends ResponseBase
      *
      * @param mixed $other Expected type
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         $file = $this->getResponse()->getFile();
         if (!$file) {

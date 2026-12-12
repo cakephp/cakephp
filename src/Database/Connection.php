@@ -56,57 +56,39 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
 {
     use EventDispatcherTrait;
 
-    /**
-     * @var \Cake\Database\Driver
-     */
     protected Driver $readDriver;
 
-    /**
-     * @var \Cake\Database\Driver
-     */
     protected Driver $writeDriver;
 
     /**
      * Contains how many nested transactions have been started.
-     *
-     * @var int
      */
     protected int $transactionLevel = 0;
 
     /**
      * Whether a transaction is active in this connection.
-     *
-     * @var bool
      */
     protected bool $transactionStarted = false;
 
     /**
      * Whether this connection can and should use savepoints for nested
      * transactions.
-     *
-     * @var bool
      */
     protected bool $useSavePoints = false;
 
     /**
      * Cacher object instance.
-     *
-     * @var \Psr\SimpleCache\CacheInterface|null
      */
     protected ?CacheInterface $cacher = null;
 
     /**
      * The schema collection object
-     *
-     * @var \Cake\Database\Schema\CollectionInterface|null
      */
     protected ?SchemaCollectionInterface $schemaCollection = null;
 
     /**
      * NestedTransactionRollbackException object instance, will be stored if
      * the rollback method is called in some nested transaction.
-     *
-     * @var \Cake\Database\Exception\NestedTransactionRollbackException|null
      */
     protected ?NestedTransactionRollbackException $nestedTransactionRollbackException = null;
 

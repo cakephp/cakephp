@@ -1,0 +1,13 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Function Cake\\I18n\\__d not found\.$#'
+			identifier: function.notFound
+			count: 64
+			path: Validator.php
+
+		-
+			message: '#^Used function Cake\\I18n\\__d not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: Validator.php

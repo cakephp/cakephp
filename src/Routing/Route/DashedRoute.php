@@ -30,8 +30,6 @@ class DashedRoute extends Route
      *
      * Default values need to be inflected so that they match the inflections that
      * match() will create.
-     *
-     * @var array|null
      */
     protected ?array $inflectedDefaults = null;
 

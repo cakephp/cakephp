@@ -96,7 +96,7 @@ class RoutingMiddleware implements MiddlewareInterface
             );
         }
         $matching = Router::getRouteCollection()->getMiddleware($middleware);
-        if (!$matching) {
+        if ($matching === []) {
             return $handler->handle($request);
         }
 

@@ -635,13 +635,13 @@ class ControllerTest extends TestCase
 
         $eventManager
             ->shouldHaveReceived('dispatch')
-            ->withArgs(function ($event) {
+            ->withArgs(function ($event): bool {
                 return $event->getName() === 'Controller.initialize';
             });
 
         $eventManager
             ->shouldHaveReceived('dispatch')
-            ->withArgs(function ($event) {
+            ->withArgs(function ($event): bool {
                 return $event->getName() === 'Controller.startup';
             });
     }
@@ -657,7 +657,7 @@ class ControllerTest extends TestCase
 
         $eventManager->shouldHaveReceived('dispatch')
             ->once()
-            ->withArgs(function ($event) {
+            ->withArgs(function ($event): bool {
                 return $event->getName() === 'Controller.shutdown';
             });
     }
@@ -1009,7 +1009,7 @@ class ControllerTest extends TestCase
     public function testLoadComponentWithContainer(): void
     {
         $container = new Container();
-        $container->add(FlashComponent::class, function (ComponentRegistry $registry, array $config) {
+        $container->add(FlashComponent::class, function (ComponentRegistry $registry, array $config): FlashComponent {
             return new FlashComponent($registry, $config);
         })
         ->addArgument(ComponentRegistry::class)

@@ -251,8 +251,6 @@ class ResultSetFactory
 
     /**
      * Cached DtoMapper instance
-     *
-     * @var \Cake\ORM\DtoMapper|null
      */
     protected ?DtoMapper $dtoMapper = null;
 

@@ -1184,7 +1184,6 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * Calling this method at the same time that you are iterating this collections, for example in
      * a foreach, will result in undefined behavior. Avoid doing this.
      *
-     *
      * ### Consumes all elements for NoRewindIterator collections:
      *
      * On certain type of collections, calling this method may render unusable afterwards.

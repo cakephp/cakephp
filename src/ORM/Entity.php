@@ -65,7 +65,7 @@ class Entity implements EntityInterface, InvalidPropertyInterface
             $this->setNew($options['markNew']);
         }
 
-        if ($properties) {
+        if ($properties !== []) {
             if ($options['markClean'] && !$options['useSetters'] && !$options['guard']) {
                 $this->setOriginalField(array_keys($properties));
 

@@ -34,6 +34,7 @@ use Cake\Datasource\ConnectionManager;
 use Cake\Datasource\EntityInterface;
 use Cake\Datasource\Exception\InvalidPrimaryKeyException;
 use Cake\Datasource\Exception\RecordNotFoundException;
+use Cake\Datasource\ResultSetInterface;
 use Cake\Event\EventInterface;
 use Cake\Event\EventManager;
 use Cake\I18n\DateTime;
@@ -1422,6 +1423,60 @@ class TableTest extends TestCase
             ],
         ];
         $this->assertSame($expected, $query->toArray());
+    }
+
+    /**
+     * Tests the terminal list() repository method returns the executed key/value result set.
+     */
+    public function testList(): void
+    {
+        $table = new Table([
+            'table' => 'users',
+            'connection' => $this->connection,
+        ]);
+        $table->setDisplayField('username');
+
+        $expected = [
+            1 => 'mariano',
+            2 => 'nate',
+            3 => 'larry',
+            4 => 'garrett',
+        ];
+        $result = $table->list($table->find()->orderBy('id'));
+        $this->assertInstanceOf(ResultSetInterface::class, $result);
+        $this->assertSame($expected, $result->toArray());
+    }
+
+    /**
+     * Tests list() builds a default query when none is passed and honors field options.
+     */
+    public function testListDefaultQueryAndOptions(): void
+    {
+        $table = new Table([
+            'table' => 'users',
+            'connection' => $this->connection,
+        ]);
+        $table->setDisplayField('username');
+
+        $result = $table->list()->toArray();
+        ksort($result);
+        $expected = [
+            1 => 'mariano',
+            2 => 'nate',
+            3 => 'larry',
+            4 => 'garrett',
+        ];
+        ksort($expected);
+        $this->assertSame($expected, $result);
+
+        $grouped = $table->list(
+            $table->find()
+                ->select(['id', 'username', 'odd' => new QueryExpression('id % 2')])
+                ->orderBy('id'),
+            groupField: 'odd',
+        )->toArray();
+        $this->assertSame(['mariano', 'larry'], array_values($grouped[1]));
+        $this->assertSame(['nate', 'garrett'], array_values($grouped[0]));
     }
 
     /**
@@ -3177,7 +3232,7 @@ class TableTest extends TestCase
 
             public function buildRules(RulesChecker $rules): RulesChecker
             {
-                return $rules->add(function () {
+                return $rules->add(function (): string {
                     return 'Xyz';
                 });
             }
@@ -3254,7 +3309,7 @@ class TableTest extends TestCase
 
         $articles = $table->getAssociation('Articles')->getTarget();
         $articles->getEventManager()->on('Model.buildRules', function ($event, $rules): void {
-            $rules->addDelete(function ($entity) {
+            $rules->addDelete(function ($entity): bool {
                 if ($entity->author_id === 3) {
                     return false;
                 }
@@ -3385,7 +3440,7 @@ class TableTest extends TestCase
         $sections = $this->getTableLocator()->get('Sections');
         $sectionsMembers = $this->getTableLocator()->get('SectionsMembers');
         $sectionsMembers->getEventManager()->on('Model.buildRules', function ($event, $rules): void {
-            $rules->addDelete(function () {
+            $rules->addDelete(function (): bool {
                 return false;
             });
         });
@@ -3422,7 +3477,7 @@ class TableTest extends TestCase
             ->once();
 
         $mock->shouldReceive('dispatch')
-            ->withArgs(function (EventInterface $event) use ($entity, $options) {
+            ->withArgs(function (EventInterface $event) use ($entity, $options): bool {
                 $this->assertSame('Model.beforeDelete', $event->getName());
                 $this->assertEquals(['entity' => $entity, 'options' => $options], $event->getData());
 
@@ -3431,7 +3486,7 @@ class TableTest extends TestCase
             ->once();
 
         $mock->shouldReceive('dispatch')
-            ->withArgs(function (EventInterface $event) use ($entity, $options) {
+            ->withArgs(function (EventInterface $event) use ($entity, $options): bool {
                 $this->assertSame('Model.afterDelete', $event->getName());
                 $this->assertEquals(['entity' => $entity, 'options' => $options], $event->getData());
 
@@ -3440,7 +3495,7 @@ class TableTest extends TestCase
             ->once();
 
         $mock->shouldReceive('dispatch')
-            ->withArgs(function (EventInterface $event) use ($entity, $options) {
+            ->withArgs(function (EventInterface $event) use ($entity, $options): bool {
                 $this->assertSame('Model.afterDeleteCommit', $event->getName());
                 $this->assertEquals(['entity' => $entity, 'options' => $options], $event->getData());
 
@@ -3768,7 +3823,7 @@ class TableTest extends TestCase
     public function testValidatorWithMissingMethod(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('The `Cake\ORM\Table::validationMissing()` validation method does not exist.');
+        $this->expectExceptionMessage('The `' . Table::class . '::validationMissing()` validation method does not exist.');
         $table = new Table();
         $table->getValidator('missing');
     }
@@ -4220,7 +4275,7 @@ class TableTest extends TestCase
             ],
         ];
         $entity = $articles->patchEntity($entity, $data, ['associated' => ['Tags._joinData']]);
-        $entity = $articles->save($entity);
+        $articles->save($entity);
 
         $expected = [
             [
@@ -5878,13 +5933,13 @@ class TableTest extends TestCase
      */
     public function testDebugInfo(): void
     {
-        $articles = $this->getTableLocator()->get('articles');
+        $articles = $this->getTableLocator()->get('Articles');
         $articles->addBehavior('Timestamp');
         $result = $articles->__debugInfo();
         $expected = [
-            'registryAlias' => 'articles',
+            'registryAlias' => 'Articles',
             'table' => 'articles',
-            'alias' => 'articles',
+            'alias' => 'Articles',
             'entityClass' => Article::class,
             'associations' => ['Authors', 'Tags', 'ArticlesTags'],
             'behaviors' => ['Timestamp'],

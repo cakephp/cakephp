@@ -34,23 +34,17 @@ trait TranslateStrategyTrait
 
     /**
      * Table instance
-     *
-     * @var \Cake\ORM\Table
      */
     protected Table $table;
 
     /**
      * The locale name that will be used to override fields in the bound table
      * from the translations table
-     *
-     * @var string|null
      */
     protected ?string $locale = null;
 
     /**
      * Instance of Table responsible for translating
-     *
-     * @var \Cake\ORM\Table
      */
     protected Table $translationTable;
 
@@ -178,7 +172,7 @@ trait TranslateStrategyTrait
                 }
 
                 // Set errors into the root entity, so validation errors match the original form data position.
-                if ($errors) {
+                if ($errors !== []) {
                     $entity->setErrors(['_translations' => $errors]);
                 }
 

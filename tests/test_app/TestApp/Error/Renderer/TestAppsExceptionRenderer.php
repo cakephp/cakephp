@@ -18,9 +18,7 @@ class TestAppsExceptionRenderer extends WebExceptionRenderer
     protected function getController(): Controller
     {
         $request = $this->request ?: Router::getRequest();
-        if ($request === null) {
-            $request = new ServerRequest();
-        }
+        $request ??= new ServerRequest();
         try {
             $controller = new TestAppsErrorController($request);
             $controller->viewBuilder()->setLayout('banana');

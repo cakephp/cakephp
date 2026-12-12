@@ -46,29 +46,21 @@ trait ConsoleIntegrationTestTrait
 
     /**
      * Last exit code
-     *
-     * @var int|null
      */
     protected ?int $exitCode = null;
 
     /**
      * Console output stub
-     *
-     * @var \Cake\Console\TestSuite\StubConsoleOutput|null
      */
     protected ?StubConsoleOutput $out = null;
 
     /**
      * Console error output stub
-     *
-     * @var \Cake\Console\TestSuite\StubConsoleOutput|null
      */
     protected ?StubConsoleOutput $err = null;
 
     /**
      * Console input mock
-     *
-     * @var \Cake\Console\TestSuite\StubConsoleInput|null
      */
     protected ?StubConsoleInput $in = null;
 

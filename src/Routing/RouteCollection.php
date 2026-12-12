@@ -64,15 +64,11 @@ class RouteCollection
 
     /**
      * A map of middleware names and the related objects.
-     *
-     * @var array
      */
     protected array $middleware = [];
 
     /**
      * A map of middleware group names and the related middleware names.
-     *
-     * @var array
      */
     protected array $middlewareGroups = [];
 

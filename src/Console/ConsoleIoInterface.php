@@ -14,22 +14,16 @@ interface ConsoleIoInterface
 {
     /**
      * Output constant making verbose shells.
-     *
-     * @var int
      */
     public const int VERBOSE = 2;
 
     /**
      * Output constant for making normal shells.
-     *
-     * @var int
      */
     public const int NORMAL = 1;
 
     /**
      * Output constants for making quiet shells.
-     *
-     * @var int
      */
     public const int QUIET = 0;
 

@@ -1279,7 +1279,7 @@ class MailerTest extends TestCase
     public function testMissingActionThrowsException(): void
     {
         $this->expectException(MissingActionException::class);
-        $this->expectExceptionMessage('Mail Cake\Mailer\Mailer::test() could not be found, or is not accessible.');
+        $this->expectExceptionMessage('Mail ' . Mailer::class . '::test() could not be found, or is not accessible.');
         new Mailer()->send('test');
     }
 

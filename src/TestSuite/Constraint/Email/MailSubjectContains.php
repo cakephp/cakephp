@@ -30,7 +30,7 @@ class MailSubjectContains extends MailConstraintBase
      *
      * @param mixed $other Constraint check
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         if (!is_string($other)) {
             throw new InvalidArgumentException(

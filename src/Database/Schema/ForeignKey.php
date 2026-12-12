@@ -59,9 +59,6 @@ class ForeignKey extends Constraint
      */
     protected ?string $update = null;
 
-    /**
-     * @var string|null
-     */
     protected ?string $deferrable = null;
 
     /**

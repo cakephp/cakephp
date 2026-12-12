@@ -30,8 +30,6 @@ class HelperRegistry extends ObjectRegistry
 {
     /**
      * IO instance.
-     *
-     * @var \Cake\Console\ConsoleIoInterface
      */
     protected ConsoleIoInterface $io;
 

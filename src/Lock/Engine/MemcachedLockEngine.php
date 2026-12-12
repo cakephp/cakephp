@@ -39,8 +39,6 @@ class MemcachedLockEngine extends LockEngine
 {
     /**
      * Memcached connection.
-     *
-     * @var \Memcached
      */
     protected Memcached $memcached;
 

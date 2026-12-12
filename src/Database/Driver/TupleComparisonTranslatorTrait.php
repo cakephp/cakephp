@@ -83,7 +83,7 @@ trait TupleComparisonTranslatorTrait
         }
 
         $type = $expression->getType();
-        if ($type) {
+        if ($type !== []) {
             /** @var array<string, string> $typeMap */
             $typeMap = array_combine($fields, $type) ?: [];
         } else {

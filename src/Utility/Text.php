@@ -55,8 +55,6 @@ class Text
 
     /**
      * Whether to use I18n functions for translating default error messages
-     *
-     * @var bool
      */
     protected static bool $useI18n;
 
@@ -188,7 +186,7 @@ class Text
             $results[] = $buffer;
         }
 
-        if ($results) {
+        if ($results !== []) {
             return array_map('trim', $results);
         }
 
@@ -222,7 +220,7 @@ class Text
     public static function insert(string $str, array $data, array $options = []): string
     {
         $options += ['before' => '{', 'after' => '}', 'escape' => '\\', 'format' => null, 'clean' => false];
-        if (!$data) {
+        if ($data === []) {
             return $options['clean'] ? static::cleanInsert($str, $options) : $str;
         }
 
@@ -632,8 +630,8 @@ class Text
                 if ($truncate === '') {
                     if (
                         !preg_match(
-                            '/^(area|base|basefont|br|col|embed|frame|hr|img|input|isindex|link|meta|param' .
-                                '|source|track|wbr)$/i',
+                            '/^(area|base|basefont|br|col|embed|frame|hr|img|input|isindex|link|meta|param'
+                                . '|source|track|wbr)$/i',
                             $tag[2],
                         )
                     ) {
@@ -969,7 +967,7 @@ class Text
             if ($value < 128) {
                 $map[] = $value;
             } else {
-                if (!$values) {
+                if ($values === []) {
                     $find = $value < 224 ? 2 : 3;
                 }
                 $values[] = $value;
@@ -1254,7 +1252,7 @@ class Text
             return $string;
         }
 
-        $needles = array_unique(array_filter($needles, fn($n) => $n !== ''));
+        $needles = array_unique(array_filter($needles, fn($n): bool => $n !== ''));
 
         if ($needles === []) {
             return $string;
@@ -1291,7 +1289,7 @@ class Text
             $patterns = [$patterns];
         }
 
-        $patterns = array_unique(array_filter($patterns, fn(string $n) => $n !== ''));
+        $patterns = array_unique(array_filter($patterns, fn(string $n): bool => $n !== ''));
 
         if ($string === '' || $patterns === []) {
             return $string;
@@ -1340,7 +1338,7 @@ class Text
             $patterns = [$patterns];
         }
 
-        $patterns = array_unique(array_filter($patterns, fn(string $n) => $n !== ''));
+        $patterns = array_unique(array_filter($patterns, fn(string $n): bool => $n !== ''));
 
         if ($string === '' || $patterns === []) {
             return $string;

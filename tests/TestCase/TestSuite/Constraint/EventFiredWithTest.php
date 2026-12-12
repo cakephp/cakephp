@@ -43,18 +43,18 @@ class EventFiredWithTest extends TestCase
 
         $constraint = new EventFiredWith($manager, 'key', 'value');
 
-        $this->assertTrue($constraint->matches('my.event'));
-        $this->assertFalse($constraint->matches('my.other.event'));
-        $this->assertFalse($constraint->matches('event.not.fired'));
+        $this->assertTrue($constraint->evaluate('my.event', '', true));
+        $this->assertFalse($constraint->evaluate('my.other.event', '', true));
+        $this->assertFalse($constraint->evaluate('event.not.fired', '', true));
 
         $constraint = new EventFiredWith($manager, 'key', null);
 
-        $this->assertTrue($constraint->matches('my.other.event'));
-        $this->assertFalse($constraint->matches('my.event'));
+        $this->assertTrue($constraint->evaluate('my.other.event', '', true));
+        $this->assertFalse($constraint->evaluate('my.event', '', true));
 
         $constraint = new EventFiredWith($manager, 'key', $obj);
 
-        $this->assertTrue($constraint->matches('my.obj.event'));
+        $this->assertTrue($constraint->evaluate('my.obj.event', '', true));
     }
 
     /**
@@ -76,7 +76,7 @@ class EventFiredWithTest extends TestCase
 
         $constraint = new EventFiredWith($manager, 'key', 'value');
 
-        $constraint->matches('my.event');
+        $constraint->evaluate('my.event', '', true);
     }
 
     /**
@@ -95,7 +95,7 @@ class EventFiredWithTest extends TestCase
         $manager->getEventList()->add($myEvent);
 
         $constraint = new EventFiredWith($manager, 'data', ['one' => 1]);
-        $constraint->matches('my.event');
+        $constraint->evaluate('my.event', '', true);
         $this->assertSame('was fired with `data` matching `{"one":1}`', $constraint->toString());
     }
 }

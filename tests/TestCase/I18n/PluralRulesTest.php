@@ -176,6 +176,6 @@ class PluralRulesTest extends TestCase
         $invalidLocale = str_repeat('a', INTL_MAX_LOCALE_LEN + 1);
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage("Invalid locale `{$invalidLocale}` provided");
-        PluralRules::setRule($invalidLocale, fn(int $n) => 42);
+        PluralRules::setRule($invalidLocale, fn(int $n): int => 42);
     }
 }

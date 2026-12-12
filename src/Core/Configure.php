@@ -52,8 +52,6 @@ class Configure
 
     /**
      * Flag to track whether ini_set exists.
-     *
-     * @var bool|null
      */
     protected static ?bool $hasIniSet = null;
 
@@ -270,7 +268,7 @@ class Configure
     {
         $engines = array_keys(static::$engines);
 
-        return array_map(function (int|string $key) {
+        return array_map(function (int|string $key): string {
             return (string)$key;
         }, $engines);
     }
@@ -376,7 +374,7 @@ class Configure
             throw new CakeException(sprintf('There is no `%s` config engine.', $config));
         }
         $values = static::$values;
-        if ($keys) {
+        if ($keys !== []) {
             $values = array_intersect_key($values, array_flip($keys));
         }
 

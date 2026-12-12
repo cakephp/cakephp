@@ -16,8 +16,6 @@ class BlueberryComponent extends Component
 
     /**
      * initialize method
-     *
-     * @param array $config
      */
     public function initialize(array $config): void
     {

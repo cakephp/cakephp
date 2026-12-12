@@ -46,8 +46,6 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
 
     /**
      * Whether this is a simple case expression.
-     *
-     * @var bool
      */
     protected bool $isSimpleVariant = false;
 
@@ -60,8 +58,6 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
 
     /**
      * The case value type.
-     *
-     * @var string|null
      */
     protected ?string $valueType = null;
 
@@ -74,8 +70,6 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
 
     /**
      * Buffer that holds values and types for use with `then()`.
-     *
-     * @var array|null
      */
     protected ?array $whenBuffer = null;
 
@@ -88,15 +82,11 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
 
     /**
      * The else part result type.
-     *
-     * @var string|null
      */
     protected ?string $elseType = null;
 
     /**
      * The return type.
-     *
-     * @var string|null
      */
     protected ?string $returnType = null;
 
@@ -126,7 +116,7 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
             if (
                 $value !== null
                 && !is_scalar($value)
-                && !(is_object($value) && !($value instanceof Closure))
+                && (!is_object($value) || $value instanceof Closure)
             ) {
                 throw new InvalidArgumentException(sprintf(
                     'The `$value` argument must be either `null`, a scalar value, an object, '
@@ -408,7 +398,7 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
         if (
             $result !== null
             && !is_scalar($result)
-            && !(is_object($result) && !($result instanceof Closure))
+            && (!is_object($result) || $result instanceof Closure)
         ) {
             throw new InvalidArgumentException(sprintf(
                 'The `$result` argument must be either `null`, a scalar value, an object, '

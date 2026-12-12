@@ -25,7 +25,7 @@ use function Cake\Core\h;
  *
  * This class marks markup as trusted; it does not sanitize it.
  */
-final readonly class HtmlString implements HtmlStringable, JsonSerializable
+final readonly class HtmlString implements HtmlStringableInterface, JsonSerializable
 {
     /**
      * Wrap trusted markup without escaping it.
@@ -47,11 +47,11 @@ final readonly class HtmlString implements HtmlStringable, JsonSerializable
     /**
      * Render content by escaping ordinary text and preserving explicitly trusted HTML.
      *
-     * @param \Cake\View\HtmlStringable|string $text Text or trusted markup to render.
+     * @param \Cake\View\HtmlStringableInterface|string $text Text or trusted markup to render.
      */
-    public static function render(string|HtmlStringable $text): string
+    public static function render(string|HtmlStringableInterface $text): string
     {
-        return $text instanceof HtmlStringable ? (string)$text : h($text);
+        return $text instanceof HtmlStringableInterface ? (string)$text : h($text);
     }
 
     /**

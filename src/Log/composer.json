@@ -39,7 +39,7 @@
     "provide": {
         "psr/log-implementation": "^3.0"
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "extra": {
         "branch-alias": {

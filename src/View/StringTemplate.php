@@ -96,8 +96,6 @@ class StringTemplate
 
     /**
      * A stack of template sets that have been stashed temporarily.
-     *
-     * @var array
      */
     protected array $configStack = [];
 
@@ -170,7 +168,7 @@ class StringTemplate
      */
     protected function compileTemplates(array $templates = []): void
     {
-        if (!$templates) {
+        if ($templates === []) {
             $templates = array_keys($this->config);
         }
         foreach ($templates as $name) {

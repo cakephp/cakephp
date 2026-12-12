@@ -10,7 +10,6 @@ class WhenThenExpressionStub extends WhenThenExpression
     /**
      * Returns the `WHEN` value type.
      *
-     * @return array|string|null
      * @see when()
      */
     public function getWhenType(): ?string

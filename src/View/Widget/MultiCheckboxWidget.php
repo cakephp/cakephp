@@ -52,8 +52,6 @@ class MultiCheckboxWidget extends BasicWidget
 
     /**
      * Label widget instance.
-     *
-     * @var \Cake\View\Widget\LabelWidget
      */
     protected LabelWidget $label;
 

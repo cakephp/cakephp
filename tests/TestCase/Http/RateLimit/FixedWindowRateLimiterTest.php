@@ -32,20 +32,14 @@ class FixedWindowRateLimiterTest extends TestCase
      */
     protected const BOUNDARY = 1800000000;
 
-    /**
-     * @var \Cake\Http\RateLimit\FixedWindowRateLimiter
-     */
     protected FixedWindowRateLimiter $limiter;
 
-    /**
-     * @var \Cake\Chronos\Chronos|null
-     */
     protected ?Chronos $testNow;
 
     /**
      * setUp method
      */
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -60,7 +54,7 @@ class FixedWindowRateLimiterTest extends TestCase
     /**
      * tearDown method
      */
-    public function tearDown(): void
+    protected function tearDown(): void
     {
         parent::tearDown();
         DateTime::setTestNow($this->testNow);

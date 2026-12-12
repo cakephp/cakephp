@@ -30,8 +30,6 @@ class PostgresCompiler extends QueryCompiler
      * Always quote aliases in SELECT clause.
      *
      * Postgres auto converts unquoted identifiers to lower case.
-     *
-     * @var bool
      */
     protected bool $quotedSelectAliases = true;
 

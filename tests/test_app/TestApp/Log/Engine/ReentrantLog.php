@@ -34,15 +34,11 @@ class ReentrantLog extends BaseLog
 
     /**
      * Guards the stub against running away if the reentrancy check ever stops working.
-     *
-     * @var int
      */
     public int $limit = 20;
 
     /**
      * @param mixed $level
-     * @param \Stringable|string $message
-     * @param array $context
      */
     public function log($level, Stringable|string $message, array $context = []): void
     {

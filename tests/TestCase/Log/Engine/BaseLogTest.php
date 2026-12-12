@@ -27,7 +27,7 @@ use TestApp\Log\Formatter\ValidFormatter;
 
 class BaseLogTest extends TestCase
 {
-    private $testData = ['ä', 'ö', 'ü'];
+    private array $testData = ['ä', 'ö', 'ü'];
 
     private TestBaseLog $logger;
 

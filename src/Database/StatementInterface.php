@@ -27,7 +27,6 @@ interface StatementInterface extends IteratorAggregate
     /**
      * Maps to PDO::FETCH_NUM.
      *
-     * @var string
      * @link https://www.php.net/manual/en/pdo.constants.php
      */
     public const string FETCH_TYPE_NUM = 'num';
@@ -35,7 +34,6 @@ interface StatementInterface extends IteratorAggregate
     /**
      * Maps to PDO::FETCH_ASSOC.
      *
-     * @var string
      * @link https://www.php.net/manual/en/pdo.constants.php
      */
     public const string FETCH_TYPE_ASSOC = 'assoc';
@@ -43,7 +41,6 @@ interface StatementInterface extends IteratorAggregate
     /**
      * Maps to PDO::FETCH_OBJ.
      *
-     * @var string
      * @link https://www.php.net/manual/en/pdo.constants.php
      */
     public const string FETCH_TYPE_OBJ = 'obj';
