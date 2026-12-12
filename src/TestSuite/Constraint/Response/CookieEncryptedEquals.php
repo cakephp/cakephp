@@ -45,7 +45,7 @@ class CookieEncryptedEquals extends CookieEquals
      *
      * @param mixed $other Expected content
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         $cookie = $this->readCookie($this->cookieName);
 

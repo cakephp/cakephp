@@ -27,7 +27,7 @@ class CookieSet extends ResponseBase
      *
      * @param mixed $other Expected content
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         $cookie = $this->readCookie($other);
 

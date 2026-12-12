@@ -47,7 +47,7 @@ class SchemaDialectTest extends TestCase
     /**
      * Setup function
      */
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
         $this->dialect = ConnectionManager::get('test')->getDriver()->schemaDialect();

@@ -27,7 +27,7 @@ class BodyRegExp extends ResponseBase
      *
      * @param mixed $other Expected pattern
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return preg_match($other, $this->getBodyAsString()) > 0;
     }
@@ -43,7 +43,7 @@ class BodyRegExp extends ResponseBase
     /**
      * @param mixed $other Expected
      */
-    public function failureDescription(mixed $other): string
+    protected function failureDescription(mixed $other): string
     {
         return '`' . $other . '` ' . $this->toString();
     }

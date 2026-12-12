@@ -34,7 +34,7 @@ abstract class StatusCodeBase extends ResponseBase
      *
      * @param array{0: int, 1: int}|int $other Array of min/max status codes, or a single code
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         if ($other === null) {
             if (!isset($this->code)) {

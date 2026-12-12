@@ -56,7 +56,7 @@ class TreeHelperTest extends TestCase
      * - Four
      * -- Four-SubA
      */
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 

@@ -35,7 +35,7 @@ class StatusCode extends StatusCodeBase
      *
      * @param mixed $other Expected code
      */
-    public function failureDescription(mixed $other): string
+    protected function failureDescription(mixed $other): string
     {
         return '`' . $other . '` ' . $this->toString();
     }

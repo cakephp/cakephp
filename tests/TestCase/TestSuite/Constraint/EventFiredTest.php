@@ -31,8 +31,8 @@ class EventFiredTest extends TestCase
 
         $constraint = new EventFired($manager);
 
-        $this->assertTrue($constraint->matches('my.event'));
-        $this->assertTrue($constraint->matches('my.other.event'));
-        $this->assertFalse($constraint->matches('event.not.fired'));
+        $this->assertTrue($constraint->evaluate('my.event', '', true));
+        $this->assertTrue($constraint->evaluate('my.other.event', '', true));
+        $this->assertFalse($constraint->evaluate('event.not.fired', '', true));
     }
 }

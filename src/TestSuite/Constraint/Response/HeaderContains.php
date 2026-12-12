@@ -27,7 +27,7 @@ class HeaderContains extends HeaderEquals
      *
      * @param mixed $other Expected content
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return mb_strpos($this->response->getHeaderLine($this->headerName), $other) !== false;
     }
