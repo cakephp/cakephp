@@ -84,7 +84,7 @@ class LinkConstraintTest extends TestCase
     public function testInvalidConstructorArgumentTwo(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Argument 2 is expected to match one of the `\Cake\ORM\Rule\LinkConstraint::STATUS_*` constants.');
+        $this->expectExceptionMessage('Argument 2 is expected to match one of the `' . LinkConstraint::class . '::STATUS_*` constants.');
 
         new LinkConstraint('Association', 'invalid');
     }
