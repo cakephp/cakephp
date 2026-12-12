@@ -50,8 +50,8 @@ class PotWriterTest extends TestCase
     public function testWrite(): void
     {
         $catalog = new MessageCatalog();
-        $catalog->add('default', "Say \"hi\"\n", file: ROOT . DS . 'templates' . DS . 'a.php', line: 3);
-        $catalog->add('admin/users', 'One', 'Many', 'ctx', ROOT . DS . 'src' . DS . 'b.php', 5);
+        $catalog->add('default', "Say \"hi\"\n", file: './templates/a.php', line: 3);
+        $catalog->add('admin/users', 'One', 'Many', 'ctx', './src/b.php', 5);
 
         (new PotWriter())->write($catalog, $this->io(), ['output' => $this->path]);
 
@@ -66,8 +66,8 @@ class PotWriterTest extends TestCase
     public function testWriteMergeWithoutLocation(): void
     {
         $catalog = new MessageCatalog();
-        $catalog->add('default', 'Hello', file: ROOT . DS . 'a.php', line: 1);
-        $catalog->add('admin', 'Hello', file: ROOT . DS . 'b.php', line: 2);
+        $catalog->add('default', 'Hello', file: './a.php', line: 1);
+        $catalog->add('admin', 'Hello', file: './b.php', line: 2);
 
         (new PotWriter())->write($catalog, $this->io(), [
             'output' => $this->path,

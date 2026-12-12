@@ -20,7 +20,10 @@ use Cake\Command\I18n\ExtractorInterface;
 use Cake\Command\I18n\MessageCatalog;
 use Cake\Command\I18n\PotWriter;
 use Cake\Command\I18nExtractCommand;
+use Cake\Console\Arguments;
+use Cake\Console\ConsoleIo;
 use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
+use Cake\Console\TestSuite\StubConsoleInput;
 use Cake\Console\TestSuite\StubConsoleOutput;
 use Cake\Core\Configure;
 use Cake\Core\Exception\CakeException;
@@ -661,5 +664,144 @@ class I18nExtractCommandTest extends TestCase
         $this->expectExceptionMessage('The writer configured in `I18n.extract.writer` must implement');
 
         (new I18nExtractCommand())->getWriter();
+    }
+
+    /**
+     * Run a command instance with the given extra arguments.
+     *
+     * @param \Cake\Command\I18nExtractCommand $command The command.
+     * @param list<string> $argv Additional arguments.
+     */
+    protected function runCommand(I18nExtractCommand $command, array $argv = []): StubConsoleOutput
+    {
+        $out = new StubConsoleOutput();
+        $io = new ConsoleIo($out, new StubConsoleOutput(), new StubConsoleInput([]));
+        $command->run([
+            '--merge=no',
+            '--extract-core=no',
+            '--paths=' . TEST_APP . 'templates' . DS . 'Pages',
+            '--output=' . $this->path . DS,
+            ...$argv,
+        ], $io);
+
+        return $out;
+    }
+
+    /**
+     * Test subclasses overriding `_extract()` still get the extracted messages in `$_translations`.
+     */
+    public function testLegacyExtractOverrideReadsTranslations(): void
+    {
+        Configure::write('I18n.extract.extractors', [...I18nExtractCommand::DEFAULT_EXTRACTORS, LineExtractor::class]);
+
+        $command = new class extends I18nExtractCommand {
+            public array $collected = [];
+
+            protected function _extract(Arguments $args, ConsoleIo $io): void
+            {
+                $this->_extractTokens($args, $io);
+                $this->collected = $this->_translations;
+                $this->_paths = $this->_files = $this->_storage = [];
+                $this->_translations = $this->_tokens = [];
+            }
+        };
+        $this->runCommand($command, [
+            '--paths=' . TEST_APP . 'templates' . DS . 'Pages,' . TEST_APP . 'templates' . DS . 'I18nExtract',
+        ]);
+
+        $this->assertFileDoesNotExist($this->path . DS . 'default.pot');
+        $translations = $command->collected;
+        $this->assertSame(
+            ['msgid_plural' => false, 'references' => ['./tests/test_app/templates/I18nExtract/messages.i18n.txt' => [2]]],
+            $translations['default']['Say \"hi\"'][''],
+        );
+        $this->assertSame('%d items', $translations['my_domain']['One item']['']['msgid_plural']);
+        $this->assertArrayHasKey('mail', $translations['default']['letter']);
+        $this->assertArrayHasKey('double \"quoted\"', $translations['default']);
+        $this->assertSame(
+            'You have %d new messages.',
+            $translations['default']['You have %d new message.']['']['msgid_plural'],
+        );
+    }
+
+    /**
+     * Test subclasses overriding the deprecated PHP parsing methods keep working.
+     */
+    public function testLegacyParseOverride(): void
+    {
+        $command = new class extends I18nExtractCommand {
+            public array $parsed = [];
+
+            protected function _parse(ConsoleIo $io, string $functionName, array $map): void
+            {
+                $this->parsed[] = $functionName;
+                parent::_parse($io, $functionName, $map);
+            }
+        };
+        $this->runCommand($command);
+
+        $this->assertSame(array_keys(MessageCatalog::TRANSLATION_FUNCTIONS), array_unique($command->parsed));
+        $result = file_get_contents($this->path . DS . 'default.pot');
+        $this->assertStringContainsString('msgid "double \"quoted\""', $result);
+    }
+
+    /**
+     * Test subclasses overriding the deprecated `.pot` writing methods keep working.
+     */
+    public function testLegacyWriterOverride(): void
+    {
+        $command = new class extends I18nExtractCommand {
+            protected function _writeHeader(string $domain): string
+            {
+                return "# Custom header for {$domain}\n" . parent::_writeHeader($domain);
+            }
+        };
+        $this->runCommand($command);
+
+        $result = file_get_contents($this->path . DS . 'default.pot');
+        $this->assertStringStartsWith("# Custom header for default\n", $result);
+        $this->assertStringContainsString('msgid "Editing this Page"', $result);
+    }
+
+    /**
+     * Test a configured writer is used even if the deprecated writing methods are overridden.
+     */
+    public function testConfiguredWriterWinsOverLegacyWriterOverride(): void
+    {
+        $writer = new CollectingWriter();
+        Configure::write('I18n.extract.writer', $writer);
+
+        $command = new class extends I18nExtractCommand {
+            protected function _writeHeader(string $domain): string
+            {
+                return 'never used';
+            }
+        };
+        $this->runCommand($command);
+
+        $this->assertFileDoesNotExist($this->path . DS . 'default.pot');
+        $this->assertNotNull($writer->catalog);
+    }
+
+    /**
+     * Test messages of extractors pass through `_addTranslation()`.
+     */
+    public function testExtractorMessagesUseAddTranslation(): void
+    {
+        Configure::write('I18n.extract.extractors', [LineExtractor::class]);
+
+        $command = new class extends I18nExtractCommand {
+            protected function _addTranslation(string $domain, string $msgid, array $details = []): void
+            {
+                if ($domain === 'my_domain') {
+                    return;
+                }
+                parent::_addTranslation($domain, $msgid, $details);
+            }
+        };
+        $this->runCommand($command, ['--paths=' . TEST_APP . 'templates' . DS . 'I18nExtract']);
+
+        $this->assertFileExists($this->path . DS . 'default.pot');
+        $this->assertFileDoesNotExist($this->path . DS . 'my_domain.pot');
     }
 }

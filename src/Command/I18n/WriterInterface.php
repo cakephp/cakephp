@@ -36,6 +36,8 @@ interface WriterInterface
      * - `overwrite`: Whether to overwrite existing files without asking.
      * - `location`: Whether to include file locations of messages.
      *
+     * Message references passed by the command use paths relative to `ROOT`, e.g. `./templates/Pages/home.php`.
+     *
      * @param \Cake\Command\I18n\MessageCatalog $catalog The extracted messages.
      * @param \Cake\Console\ConsoleIo $io The console io.
      * @param array<string, mixed> $options The writer options.
