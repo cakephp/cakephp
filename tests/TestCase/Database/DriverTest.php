@@ -103,11 +103,9 @@ class DriverTest extends TestCase
     /**
      * Test schemaValue().
      * Uses a provider for all the different values we can pass to the method.
-     *
-     * @param mixed $input
      */
     #[DataProvider('schemaValueProvider')]
-    public function testSchemaValue($input, string $expected): void
+    public function testSchemaValue(mixed $input, string $expected): void
     {
         $result = $this->driver->schemaValue($input);
         $this->assertSame($expected, $result);

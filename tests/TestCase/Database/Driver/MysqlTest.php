@@ -187,12 +187,8 @@ class MysqlTest extends TestCase
         $this->assertTrue($driver->isConnected());
     }
 
-    /**
-     * @param string $dbVersion
-     * @param string $expectedVersion
-     */
     #[DataProvider('versionStringProvider')]
-    public function testVersion($dbVersion, $expectedVersion): void
+    public function testVersion(string $dbVersion, string $expectedVersion): void
     {
         $connection = Mockery::mock(PDO::class);
         $connection->shouldReceive('getAttribute')

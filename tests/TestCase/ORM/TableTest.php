@@ -5686,11 +5686,9 @@ class TableTest extends TestCase
     /**
      * Test that get() will use the primary key for searching and return the first
      * entity found
-     *
-     * @param array $options
      */
     #[DataProvider('providerForTestGet')]
-    public function testGet($options): void
+    public function testGet(array $options): void
     {
         $table = $this->getMockBuilder(Table::class)
             ->onlyMethods(['selectQuery'])
@@ -5750,14 +5748,9 @@ class TableTest extends TestCase
 
     /**
      * Test that get() will use the cache.
-     *
-     * @param array $options
-     * @param string $cacheKey
-     * @param string $cacheConfig
-     * @param mixed $primaryKey
      */
     #[DataProvider('providerForTestGetWithCache')]
-    public function testGetWithCache($options, $cacheKey, $cacheConfig, $primaryKey): void
+    public function testGetWithCache(array $options, string $cacheKey, string $cacheConfig, int|string|DateTime $primaryKey): void
     {
         $table = $this->getMockBuilder(Table::class)
             ->onlyMethods(['selectQuery'])
