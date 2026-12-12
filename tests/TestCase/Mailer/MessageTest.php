@@ -509,11 +509,9 @@ HTML;
 
     /**
      * testBuildInvalidData
-     *
-     * @param array|string $value
      */
     #[DataProvider('invalidEmails')]
-    public function testInvalidEmail($value): void
+    public function testInvalidEmail(string|array $value): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->message->setTo($value);
@@ -521,11 +519,9 @@ HTML;
 
     /**
      * testBuildInvalidData
-     *
-     * @param array|string $value
      */
     #[DataProvider('invalidEmails')]
-    public function testInvalidEmailAdd($value): void
+    public function testInvalidEmailAdd(string|array $value): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->message->addTo($value);

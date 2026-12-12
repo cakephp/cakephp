@@ -914,13 +914,9 @@ class ServerRequestFactoryTest extends TestCase
 
     /**
      * Test environment detection
-     *
-     * @param string $name
-     * @param array $data
-     * @param array $expected
      */
     #[DataProvider('environmentGenerator')]
-    public function testEnvironmentDetection($name, $data, $expected): void
+    public function testEnvironmentDetection(string $name, array $data, array $expected): void
     {
         if (isset($data['App'])) {
             Configure::write('App', $data['App']);

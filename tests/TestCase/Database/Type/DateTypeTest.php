@@ -216,12 +216,9 @@ class DateTypeTest extends TestCase
 
     /**
      * test marshaling data.
-     *
-     * @param mixed $value
-     * @param mixed $expected
      */
     #[DataProvider('marshalProvider')]
-    public function testMarshal($value, $expected): void
+    public function testMarshal(mixed $value, ?Date $expected): void
     {
         $result = $this->type->marshal($value);
         $this->assertEquals($expected, $result);

@@ -1388,11 +1388,9 @@ class ServerRequestTest extends TestCase
 
     /**
      * Test reading params
-     *
-     * @param mixed $expected
      */
     #[DataProvider('paramReadingDataProvider')]
-    public function testGetParam(string $toRead, $expected): void
+    public function testGetParam(string $toRead, mixed $expected): void
     {
         $request = new ServerRequest([
             'url' => '/',

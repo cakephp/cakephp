@@ -255,7 +255,7 @@ class ColumnTest extends TestCase
     }
 
     #[DataProvider('toArrayDataProvider')]
-    public function testToArrayDatetimeToDatetimeFractional(string $inType, $precision, $outType): void
+    public function testToArrayDatetimeToDatetimeFractional(string $inType, ?int $precision, string $outType): void
     {
         $column = new Column('created', $inType, precision: $precision);
         $result = $column->toArray();

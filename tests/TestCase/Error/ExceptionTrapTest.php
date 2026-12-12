@@ -455,7 +455,7 @@ class ExceptionTrapTest extends TestCase
     #[DataProvider('initialMemoryProvider')]
     #[PreserveGlobalState(false)]
     #[RunInSeparateProcess]
-    public function testIncreaseMemoryLimit($initial): void
+    public function testIncreaseMemoryLimit(string $initial): void
     {
         $this->skipIf(
             ini_set('memory_limit', $initial) === false,

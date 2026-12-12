@@ -1181,11 +1181,9 @@ class BelongsToManyTest extends TestCase
 
     /**
      * Test that saving an empty set on create works.
-     *
-     * @param mixed $value
      */
     #[DataProvider('emptyProvider')]
-    public function testSaveAssociatedEmptySetSuccess($value): void
+    public function testSaveAssociatedEmptySetSuccess(mixed $value): void
     {
         $table = new Table(['alias' => 'Articles', 'table' => 'articles']);
         $table->setSchema([]);
@@ -1205,11 +1203,9 @@ class BelongsToManyTest extends TestCase
 
     /**
      * Test that saving an empty set on update works.
-     *
-     * @param mixed $value
      */
     #[DataProvider('emptyProvider')]
-    public function testSaveAssociatedEmptySetUpdateSuccess($value): void
+    public function testSaveAssociatedEmptySetUpdateSuccess(mixed $value): void
     {
         $table = new Table(['alias' => 'Articles', 'table' => 'articles']);
         $table->setSchema([]);
