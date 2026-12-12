@@ -14,18 +14,16 @@ declare(strict_types=1);
  * @since         5.5.0
  * @license       https://opensource.org/licenses/mit-license.php MIT License
  */
-namespace Cake\I18n\Extractor;
+namespace Cake\Command\I18n;
 
 use InvalidArgumentException;
 
 /**
- * Collects translatable messages and marker errors found by an extractor.
+ * Collects the translatable messages, marker errors and warnings of an extraction run.
  *
- * Message strings are stored unescaped. Escaping for the output format is done
- * by the consumer of the catalog.
+ * Messages are deduplicated by domain, msgid and context. Strings are stored unescaped.
  *
- * @phpstan-type Message array{domain: string, msgid: string, context: string|null, plural: string|null, file: string|null, line: int}
- * @phpstan-type MarkerError array{marker: string, file: string|null, line: int, content: string}
+ * @phpstan-type MarkerError array{marker: string, file: string, line: int, content: string}
  */
 class MessageCatalog
 {
@@ -46,7 +44,9 @@ class MessageCatalog
     ];
 
     /**
-     * @var list<Message>
+     * Messages indexed by domain, msgid and context.
+     *
+     * @var array<string, array<string, array<string, \Cake\Command\I18n\Message>>>
      */
     protected array $messages = [];
 
@@ -56,45 +56,53 @@ class MessageCatalog
     protected array $errors = [];
 
     /**
-     * Add a message.
+     * @var list<string>
+     */
+    protected array $warnings = [];
+
+    /**
+     * Add a message, or a reference to it if it already exists.
      *
      * @param string $domain The translation domain.
      * @param string $msgid The singular message.
-     * @param string|null $context The message context.
      * @param string|null $plural The plural message.
-     * @param string|null $file The file the message was found in. Defaults to the file being processed.
+     * @param string|null $context The message context.
+     * @param string|null $file The file the message was found in.
      * @param int $line The line the message was found on.
-     * @return $this
+     * @return \Cake\Command\I18n\Message
      */
     public function add(
         string $domain,
         string $msgid,
-        ?string $context = null,
         ?string $plural = null,
+        ?string $context = null,
         ?string $file = null,
         int $line = 0,
-    ) {
-        $this->messages[] = [
-            'domain' => $domain,
-            'msgid' => $msgid,
-            'context' => $context,
-            'plural' => $plural,
-            'file' => $file,
-            'line' => $line,
-        ];
+    ): Message {
+        $contextKey = $context ?? '';
+        $message = $this->messages[$domain][$msgid][$contextKey] ??= new Message(
+            $domain,
+            $msgid,
+            context: $context === '' ? null : $context,
+        );
+        if ($plural !== null) {
+            $message->setPlural($plural);
+        }
+        if ($file !== null) {
+            $message->addReference($file, $line);
+        }
 
-        return $this;
+        return $message;
     }
 
     /**
-     * Add a message based on the string arguments passed to a translation function.
+     * Add a message from the string arguments passed to a translation function.
      *
-     * When the number of arguments does not match the arguments the function expects,
-     * a marker error is added instead.
+     * A marker error is added instead when fewer arguments than the function expects are given.
      *
      * @param string $function The function name, e.g. `__dn`.
      * @param array<string> $arguments The string literal arguments passed to the function.
-     * @param string|null $file The file the call was found in. Defaults to the file being processed.
+     * @param string $file The file the call was found in.
      * @param int $line The line the call was found on.
      * @param array<string, list<string>> $functions Function map, defaults to `TRANSLATION_FUNCTIONS`.
      * @return bool Whether a message was added.
@@ -103,7 +111,7 @@ class MessageCatalog
     public function addFromFunction(
         string $function,
         array $arguments,
-        ?string $file = null,
+        string $file,
         int $line = 0,
         array $functions = self::TRANSLATION_FUNCTIONS,
     ): bool {
@@ -123,8 +131,8 @@ class MessageCatalog
         $this->add(
             $values['domain'] ?? 'default',
             $values['singular'] ?? '',
-            $values['context'] ?? null,
             $values['plural'] ?? null,
+            $values['context'] ?? null,
             $file,
             $line,
         );
@@ -136,12 +144,12 @@ class MessageCatalog
      * Add a marker error, e.g. a translation function called with non-literal arguments.
      *
      * @param string $marker The translation function name.
-     * @param string|null $file The file the error was found in. Defaults to the file being processed.
+     * @param string $file The file the error was found in.
      * @param int $line The line the error was found on.
      * @param string $content The invalid marker content, shown when marker errors are displayed.
      * @return $this
      */
-    public function addError(string $marker, ?string $file = null, int $line = 0, string $content = '')
+    public function addError(string $marker, string $file, int $line = 0, string $content = '')
     {
         $this->errors[] = [
             'marker' => $marker,
@@ -154,22 +162,67 @@ class MessageCatalog
     }
 
     /**
-     * Get the collected messages.
+     * Add a warning to display to the user.
      *
-     * @return list<Message>
+     * @param string $warning The warning.
+     * @return $this
      */
-    public function getMessages(): array
+    public function addWarning(string $warning)
     {
-        return $this->messages;
+        $this->warnings[] = $warning;
+
+        return $this;
     }
 
     /**
-     * Get the collected marker errors.
+     * Get the domains messages were found for, in the order they were first found.
+     *
+     * @return list<string>
+     */
+    public function getDomains(): array
+    {
+        return array_map('strval', array_keys($this->messages));
+    }
+
+    /**
+     * Get the messages, optionally only those of one domain.
+     *
+     * @param string|null $domain The domain, or null for all domains.
+     * @return list<\Cake\Command\I18n\Message>
+     */
+    public function getMessages(?string $domain = null): array
+    {
+        $domains = $domain === null ? $this->messages : [$domain => $this->messages[$domain] ?? []];
+
+        $messages = [];
+        foreach ($domains as $msgids) {
+            foreach ($msgids as $contexts) {
+                foreach ($contexts as $message) {
+                    $messages[] = $message;
+                }
+            }
+        }
+
+        return $messages;
+    }
+
+    /**
+     * Get the marker errors.
      *
      * @return list<MarkerError>
      */
     public function getErrors(): array
     {
         return $this->errors;
+    }
+
+    /**
+     * Get the warnings.
+     *
+     * @return list<string>
+     */
+    public function getWarnings(): array
+    {
+        return $this->warnings;
     }
 }

@@ -16,6 +16,9 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\Command;
 
+use Cake\Command\I18n\ExtractorInterface;
+use Cake\Command\I18n\MessageCatalog;
+use Cake\Command\I18n\PotWriter;
 use Cake\Command\I18nExtractCommand;
 use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
 use Cake\Console\TestSuite\StubConsoleOutput;
@@ -24,6 +27,7 @@ use Cake\Core\Exception\CakeException;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\Filesystem;
 use stdClass;
+use TestApp\I18n\CollectingWriter;
 use TestApp\I18n\LineExtractor;
 
 /**
@@ -462,7 +466,10 @@ class I18nExtractCommandTest extends TestCase
      */
     public function testExtractWithConfiguredExtractor(): void
     {
-        Configure::write('I18n.extractors', [LineExtractor::class]);
+        Configure::write('I18n.extract.extractors', [
+            ...I18nExtractCommand::DEFAULT_EXTRACTORS,
+            LineExtractor::class,
+        ]);
 
         $this->exec(
             'i18n extract ' .
@@ -481,7 +488,7 @@ class I18nExtractCommandTest extends TestCase
         $this->assertStringContainsString("#: {$file}:4\nmsgctxt \"menu\"\nmsgid \"Open\"\nmsgstr \"\"", $result);
         $this->assertStringNotContainsString('Missing plural', $result);
 
-        // PHP files are still parsed by the built-in parser
+        // PHP files are still parsed by the default extractors
         $this->assertStringContainsString('#: ./tests/test_app/templates/Pages/extract.php:', $result);
 
         $result = file_get_contents($this->path . DS . 'my_domain.pot');
@@ -490,11 +497,66 @@ class I18nExtractCommandTest extends TestCase
     }
 
     /**
+     * Test configured extractors replace the default extractors.
+     */
+    public function testConfiguredExtractorsReplaceDefaults(): void
+    {
+        Configure::write('I18n.extract.extractors', [new LineExtractor()]);
+
+        $this->exec(
+            'i18n extract ' .
+            '--merge=no ' .
+            '--extract-core=no ' .
+            '--paths=' . TEST_APP . 'templates' . DS . 'I18nExtract,' . TEST_APP . 'templates' . DS . 'Pages ' .
+            '--output=' . $this->path . DS,
+        );
+        $this->assertExitSuccess();
+
+        $result = file_get_contents($this->path . DS . 'default.pot');
+        $this->assertStringContainsString('msgid "Hello from a custom template"', $result);
+        $this->assertStringNotContainsString('extract.php', $result);
+    }
+
+    /**
+     * Test all extractors matching a file are run for it.
+     */
+    public function testMultipleExtractorsForSameFile(): void
+    {
+        $extractor = new class implements ExtractorInterface {
+            public function getFilePatterns(): array
+            {
+                return ['*.php'];
+            }
+
+            public function extract(string $file, string $code, MessageCatalog $catalog): void
+            {
+                $catalog->add('default', 'Added by a second extractor', file: $file, line: 1);
+            }
+        };
+        Configure::write('I18n.extract.extractors', [...I18nExtractCommand::DEFAULT_EXTRACTORS, $extractor]);
+
+        $this->exec(
+            'i18n extract ' .
+            '--merge=no ' .
+            '--extract-core=no ' .
+            '--files=' . TEST_APP . 'templates' . DS . 'Pages' . DS . 'extract.php ' .
+            '--paths=' . TEST_APP . 'templates' . DS . 'Pages ' .
+            '--output=' . $this->path . DS,
+        );
+        $this->assertExitSuccess();
+
+        $result = file_get_contents($this->path . DS . 'default.pot');
+        $this->assertStringContainsString('msgid "Editing this Page"', $result);
+        $expected = "#: ./tests/test_app/templates/Pages/extract.php:1\nmsgid \"Added by a second extractor\"";
+        $this->assertStringContainsString($expected, $result);
+    }
+
+    /**
      * Test marker errors reported by extractors are displayed.
      */
     public function testExtractorMarkerError(): void
     {
-        Configure::write('I18n.extractors', [new LineExtractor()]);
+        Configure::write('I18n.extract.extractors', [LineExtractor::class]);
 
         $this->exec(
             'i18n extract ' .
@@ -505,7 +567,8 @@ class I18nExtractCommandTest extends TestCase
             '--output=' . $this->path . DS,
         );
         $this->assertExitSuccess();
-        $this->assertErrorContains('Invalid marker content in ' . TEST_APP . 'templates' . DS . 'I18nExtract' . DS . 'messages.i18n.txt:5');
+        $file = TEST_APP . 'templates' . DS . 'I18nExtract' . DS . 'messages.i18n.txt';
+        $this->assertErrorContains('Invalid marker content in ' . $file . ':5');
         $this->assertErrorContains('* __n(Missing plural)');
     }
 
@@ -526,32 +589,77 @@ class I18nExtractCommandTest extends TestCase
     }
 
     /**
+     * Test using a configured writer.
+     */
+    public function testConfiguredWriter(): void
+    {
+        $writer = new CollectingWriter();
+        Configure::write('I18n.extract.writer', $writer);
+
+        $this->exec(
+            'i18n extract ' .
+            '--merge=yes ' .
+            '--no-location ' .
+            '--extract-core=no ' .
+            '--paths=' . TEST_APP . 'templates' . DS . 'Pages ' .
+            '--output=' . $this->path . DS,
+        );
+        $this->assertExitSuccess();
+        $this->assertOutputContains('Collected ');
+        $this->assertFileDoesNotExist($this->path . DS . 'default.pot');
+
+        $this->assertNotNull($writer->catalog);
+        $this->assertSame(['default', 'domain'], $writer->catalog->getDomains());
+        $this->assertSame([
+            'output' => $this->path . DS,
+            'merge' => true,
+            'overwrite' => false,
+            'location' => false,
+        ], $writer->options);
+    }
+
+    /**
+     * Test defaults and setters for extractors and writer.
+     */
+    public function testExtractorsAndWriterAccessors(): void
+    {
+        $command = new I18nExtractCommand();
+        $this->assertSame(
+            I18nExtractCommand::DEFAULT_EXTRACTORS,
+            array_map(get_class(...), $command->getExtractors()),
+        );
+        $this->assertInstanceOf(PotWriter::class, $command->getWriter());
+
+        $extractor = new LineExtractor();
+        $writer = new CollectingWriter();
+        $command->setExtractors([$extractor])->setWriter($writer);
+        $this->assertSame([$extractor], $command->getExtractors());
+        $this->assertSame($writer, $command->getWriter());
+    }
+
+    /**
      * Test invalid configured extractors throw an exception.
      */
     public function testInvalidConfiguredExtractor(): void
     {
-        Configure::write('I18n.extractors', [stdClass::class]);
+        Configure::write('I18n.extract.extractors', [stdClass::class]);
 
         $this->expectException(CakeException::class);
-        $this->expectExceptionMessage('Extractors configured in `I18n.extractors` must implement');
+        $this->expectExceptionMessage('Extractors configured in `I18n.extract.extractors` must implement');
 
         (new I18nExtractCommand())->getExtractors();
     }
 
     /**
-     * Test adding extractors at runtime.
+     * Test an invalid configured writer throws an exception.
      */
-    public function testAddExtractor(): void
+    public function testInvalidConfiguredWriter(): void
     {
-        Configure::write('I18n.extractors', [LineExtractor::class]);
+        Configure::write('I18n.extract.writer', stdClass::class);
 
-        $extractor = new LineExtractor();
-        $command = new I18nExtractCommand();
-        $command->addExtractor($extractor);
+        $this->expectException(CakeException::class);
+        $this->expectExceptionMessage('The writer configured in `I18n.extract.writer` must implement');
 
-        $extractors = $command->getExtractors();
-        $this->assertCount(2, $extractors);
-        $this->assertInstanceOf(LineExtractor::class, $extractors[0]);
-        $this->assertSame($extractor, $extractors[1]);
+        (new I18nExtractCommand())->getWriter();
     }
 }
