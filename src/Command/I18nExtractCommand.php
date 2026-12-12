@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 namespace Cake\Command;
 
+use Cake\Command\I18n\ConsoleIoAwareWriterInterface;
 use Cake\Command\I18n\EnumLabelAttributeExtractor;
 use Cake\Command\I18n\ExtractorInterface;
 use Cake\Command\I18n\MessageCatalog;
@@ -494,7 +495,11 @@ class I18nExtractCommand extends Command
             $this->_buildFiles($args);
             $this->_writeFiles($args, $io);
         } else {
-            $this->getWriter()->write($this->createCatalog(), $io, [
+            $writer = $this->getWriter();
+            if ($writer instanceof ConsoleIoAwareWriterInterface) {
+                $writer->setIo($io);
+            }
+            $writer->write($this->createCatalog(), [
                 'output' => $this->_output,
                 'merge' => $this->_merge,
                 'overwrite' => (bool)$args->getOption('overwrite'),

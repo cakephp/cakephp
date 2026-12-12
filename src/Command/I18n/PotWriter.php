@@ -16,7 +16,7 @@ declare(strict_types=1);
  */
 namespace Cake\Command\I18n;
 
-use Cake\Console\ConsoleIo;
+use Cake\Console\ConsoleIoInterface;
 use Cake\Core\Configure;
 use Cake\Core\Exception\CakeException;
 use Cake\Utility\Filesystem;
@@ -24,13 +24,39 @@ use Cake\Utility\Filesystem;
 /**
  * Writes the extracted messages to gettext `.pot` files, one per domain.
  */
-class PotWriter implements WriterInterface
+class PotWriter implements ConsoleIoAwareWriterInterface
 {
+    /**
+     * The console io.
+     */
+    protected ?ConsoleIoInterface $io = null;
+
+    /**
+     * @param \Cake\Console\ConsoleIoInterface|null $io The console io.
+     */
+    public function __construct(?ConsoleIoInterface $io = null)
+    {
+        $this->io = $io;
+    }
+
     /**
      * @inheritDoc
      */
-    public function write(MessageCatalog $catalog, ConsoleIo $io, array $options): void
+    public function setIo(ConsoleIoInterface $io): void
     {
+        $this->io = $io;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function write(MessageCatalog $catalog, array $options): void
+    {
+        $io = $this->io;
+        if ($io === null) {
+            throw new CakeException('`PotWriter` requires console IO. Call `setIo()` or pass it to the constructor.');
+        }
+
         $options += [
             'output' => '',
             'merge' => false,
@@ -111,9 +137,9 @@ class PotWriter implements WriterInterface
      * @param array<string, array<string, string>> $storage Location comments indexed by domain and entry.
      * @param string $outputPath The output directory.
      * @param bool $overwriteAll Whether to overwrite existing files without asking.
-     * @param \Cake\Console\ConsoleIo $io The console io.
+     * @param \Cake\Console\ConsoleIoInterface $io The console io.
      */
-    protected function writeFiles(array $storage, string $outputPath, bool $overwriteAll, ConsoleIo $io): void
+    protected function writeFiles(array $storage, string $outputPath, bool $overwriteAll, ConsoleIoInterface $io): void
     {
         $io->out();
         foreach ($storage as $domain => $sentences) {

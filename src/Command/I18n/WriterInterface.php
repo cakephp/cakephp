@@ -16,13 +16,14 @@ declare(strict_types=1);
  */
 namespace Cake\Command\I18n;
 
-use Cake\Console\ConsoleIo;
-
 /**
  * Stores the messages collected by the `i18n extract` command.
  *
  * Configure the writer using the `I18n.extract.writer` configure key.
  * Defaults to `PotWriter`.
+ *
+ * Writers that need to print progress or ask the user questions should
+ * implement `ConsoleIoAwareWriterInterface` instead.
  */
 interface WriterInterface
 {
@@ -39,8 +40,7 @@ interface WriterInterface
      * Message references passed by the command use paths relative to `ROOT`, e.g. `./templates/Pages/home.php`.
      *
      * @param \Cake\Command\I18n\MessageCatalog $catalog The extracted messages.
-     * @param \Cake\Console\ConsoleIo $io The console io.
      * @param array<string, mixed> $options The writer options.
      */
-    public function write(MessageCatalog $catalog, ConsoleIo $io, array $options): void;
+    public function write(MessageCatalog $catalog, array $options): void;
 }

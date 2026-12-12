@@ -21,6 +21,7 @@ use Cake\Command\I18n\PotWriter;
 use Cake\Console\ConsoleIo;
 use Cake\Console\TestSuite\StubConsoleInput;
 use Cake\Console\TestSuite\StubConsoleOutput;
+use Cake\Core\Exception\CakeException;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\Filesystem;
 
@@ -53,7 +54,7 @@ class PotWriterTest extends TestCase
         $catalog->add('default', "Say \"hi\"\n", file: './templates/a.php', line: 3);
         $catalog->add('admin/users', 'One', 'Many', 'ctx', './src/b.php', 5);
 
-        (new PotWriter())->write($catalog, $this->io(), ['output' => $this->path]);
+        (new PotWriter($this->io()))->write($catalog, ['output' => $this->path]);
 
         $default = (string)file_get_contents($this->path . 'default.pot');
         $this->assertStringContainsString("#: ./templates/a.php:3\nmsgid \"Say \\\"hi\\\"\\n\"\nmsgstr \"\"\n", $default);
@@ -63,13 +64,21 @@ class PotWriterTest extends TestCase
         $this->assertStringContainsString($expected, $admin);
     }
 
+    public function testWriteWithoutIo(): void
+    {
+        $this->expectException(CakeException::class);
+        $this->expectExceptionMessage('requires console IO');
+
+        (new PotWriter())->write(new MessageCatalog(), ['output' => $this->path]);
+    }
+
     public function testWriteMergeWithoutLocation(): void
     {
         $catalog = new MessageCatalog();
         $catalog->add('default', 'Hello', file: './a.php', line: 1);
         $catalog->add('admin', 'Hello', file: './b.php', line: 2);
 
-        (new PotWriter())->write($catalog, $this->io(), [
+        (new PotWriter($this->io()))->write($catalog, [
             'output' => $this->path,
             'merge' => true,
             'location' => false,
