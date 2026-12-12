@@ -95,7 +95,11 @@ mechanical rules (4-space indent, braces, spacing, line length of 120 hard / ~10
 ### Naming
 
 - Methods and variables: camelBack (`$userTable`, `getConfig()`); descriptive but short.
-- Classes, enums and enum cases: CamelCase.
+- Classes, interfaces, traits, enums and enum cases use CamelCase.
+- End new interface names with `Interface` and new trait names with `Trait`, as in
+  `EventDispatcherInterface` and `EventDispatcherTrait`.
+- Place new enums in an `Enum` subnamespace and omit the `Enum` suffix, as in
+  `Cake\Utility\Fs\Enum\FinderMode`. Preserve existing public enum names on `5.x`.
 - Constants: `UPPER_SNAKE_CASE`.
 - Always declare visibility explicitly (`public`, `protected`, `private`).
 - Class-less files: `lower_snake_case.php`.
