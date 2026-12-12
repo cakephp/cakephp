@@ -19,6 +19,7 @@ namespace Cake\Test\TestCase\Command;
 use Cake\Command\I18n\ExtractorInterface;
 use Cake\Command\I18n\MessageCatalog;
 use Cake\Command\I18n\PotWriter;
+use Cake\Command\I18n\WriterInterface;
 use Cake\Command\I18nExtractCommand;
 use Cake\Console\Arguments;
 use Cake\Console\ConsoleIo;
@@ -619,6 +620,36 @@ class I18nExtractCommandTest extends TestCase
             'overwrite' => false,
             'location' => false,
         ], $writer->options);
+    }
+
+    /**
+     * Test using a configured writer that does not need console IO.
+     */
+    public function testConfiguredWriterWithoutConsoleIo(): void
+    {
+        $writer = new class implements WriterInterface {
+            public ?MessageCatalog $catalog = null;
+
+            public array $options = [];
+
+            public function write(MessageCatalog $catalog, array $options): void
+            {
+                $this->catalog = $catalog;
+                $this->options = $options;
+            }
+        };
+        Configure::write('I18n.extract.writer', $writer);
+
+        $this->exec(
+            'i18n extract ' .
+            '--extract-core=no ' .
+            '--paths=' . TEST_APP . 'templates' . DS . 'Pages ' .
+            '--output=' . $this->path . DS,
+        );
+        $this->assertExitSuccess();
+        $this->assertFileDoesNotExist($this->path . DS . 'default.pot');
+        $this->assertNotNull($writer->catalog);
+        $this->assertSame(['default', 'domain'], $writer->catalog->getDomains());
     }
 
     /**
