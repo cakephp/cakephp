@@ -961,13 +961,9 @@ class PaginatorHelperTest extends TestCase
     /**
      * Verify that sort links always result in a url that is page 1 (page not
      * present in the url)
-     *
-     * @param string $field
-     * @param array $options
-     * @param string $expected
      */
     #[DataProvider('urlGenerationResetsToPage1Provider')]
-    public function testUrlGenerationResetsToPage1($field, $options, $expected): void
+    public function testUrlGenerationResetsToPage1(string $field, array $options, string $expected): void
     {
         $this->setPaginatedResult([
             'alias' => 'Article',
@@ -2946,16 +2942,8 @@ class PaginatorHelperTest extends TestCase
         ];
     }
 
-    /**
-     * @param int $page
-     * @param int $prevPage
-     * @param int $nextPage
-     * @param int $pageCount
-     * @param array $options
-     * @param string $expected
-     */
     #[DataProvider('dataMetaProvider')]
-    public function testMeta($page, $prevPage, $nextPage, $pageCount, $options, $expected): void
+    public function testMeta(int $page, bool $prevPage, bool $nextPage, int $pageCount, array $options, string $expected): void
     {
         $this->setPaginatedResult([
             'currentPage' => $page,

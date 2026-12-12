@@ -124,12 +124,9 @@ class FunctionsGlobalTest extends TestCase
 
     /**
      * Test cases for h()
-     *
-     * @param mixed $value
-     * @param mixed $expected
      */
     #[DataProvider('hInputProvider')]
-    public function testH($value, $expected): void
+    public function testH(mixed $value, mixed $expected): void
     {
         $result = h($value);
         $this->assertSame($expected, $result);

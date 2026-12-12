@@ -44,11 +44,9 @@ class TableGetWithCustomFinderTest extends TestCase
 
     /**
      * Test that get() will call a custom finder.
-     *
-     * @param array $options
      */
     #[DataProvider('providerForTestGetWithCustomFinder')]
-    public function testGetWithCustomFinder($options): void
+    public function testGetWithCustomFinder(array $options): void
     {
         $queryFactory = Mockery::mock(QueryFactory::class);
         $table = new GetWithCustomFinderTable([

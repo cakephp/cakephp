@@ -114,12 +114,9 @@ class SqlserverTest extends TestCase
 
     /**
      * Test if all options in dns string are set
-     *
-     * @param array $constructorArgs
-     * @param string $dnsString
      */
     #[DataProvider('dnsStringDataProvider')]
-    public function testDnsString($constructorArgs, $dnsString): void
+    public function testDnsString(array $constructorArgs, string $dnsString): void
     {
         $this->skipIf($this->missingExtension, 'pdo_sqlsrv is not installed.');
         $driver = Mockery::mock(Sqlserver::class)

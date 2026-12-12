@@ -182,11 +182,9 @@ class XmlTest extends TestCase
 
     /**
      * testBuildInvalidData
-     *
-     * @param mixed $value
      */
     #[DataProvider('invalidDataProvider')]
-    public function testBuildInvalidData($value): void
+    public function testBuildInvalidData(string $value): void
     {
         $this->expectException(CakeException::class);
         Xml::build($value);
@@ -602,11 +600,9 @@ XML;
 
     /**
      * testFromArrayFail method
-     *
-     * @param mixed $value
      */
     #[DataProvider('invalidArrayDataProvider')]
-    public function testFromArrayFail($value): void
+    public function testFromArrayFail(array|DateTime $value): void
     {
         $this->expectException(Exception::class);
         Xml::fromArray($value);
