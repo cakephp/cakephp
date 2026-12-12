@@ -14,26 +14,26 @@ declare(strict_types=1);
  * @since         5.5.0
  * @license       https://opensource.org/licenses/mit-license.php MIT License
  */
-namespace Cake\I18n\Extractor;
+namespace Cake\Command\I18n;
 
 /**
- * Extracts translatable messages from source files.
+ * Extracts translatable messages from source files for the `i18n extract` command.
  *
- * Implementations are used by the `i18n extract` command to support file types
- * other than PHP, e.g. Twig templates. Register them using the `I18n.extractors`
- * configure key:
+ * Every extractor whose file patterns match a file is run for that file,
+ * in the order the extractors are configured. Configure them using the
+ * `I18n.extract.extractors` configure key:
  *
  * ```
- * Configure::write('I18n.extractors', [MyTemplateExtractor::class]);
+ * Configure::write('I18n.extract.extractors', [
+ *     ...I18nExtractCommand::DEFAULT_EXTRACTORS,
+ *     MyTemplateExtractor::class,
+ * ]);
  * ```
  */
 interface ExtractorInterface
 {
     /**
-     * Get the file name glob patterns this extractor can handle, e.g. `['*.twig']`.
-     *
-     * Files matching any of the patterns are collected when searching paths
-     * and are passed to `extract()` instead of the built-in PHP parser.
+     * Get the file name glob patterns this extractor handles, e.g. `['*.twig']`.
      *
      * @return array<string>
      */
@@ -44,7 +44,7 @@ interface ExtractorInterface
      *
      * @param string $file Absolute path of the file being processed.
      * @param string $code The file contents.
-     * @param \Cake\I18n\Extractor\MessageCatalog $catalog The catalog to add messages and marker errors to.
+     * @param \Cake\Command\I18n\MessageCatalog $catalog The catalog to add messages, marker errors and warnings to.
      */
     public function extract(string $file, string $code, MessageCatalog $catalog): void;
 }
