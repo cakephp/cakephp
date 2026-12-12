@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\ORM;
 
 use Cake\Datasource\Attribute\Guarded;
+use Cake\Datasource\Attribute\Hidden;
 use Cake\Datasource\Attribute\Patchable;
 use Cake\Datasource\Exception\MissingPropertyException;
 use Cake\ORM\Entity;
@@ -1082,6 +1083,62 @@ class EntityTest extends TestCase
         $entity = new Entity($data);
         $entity->setHidden(['secret']);
         $this->assertEquals(['name' => 'mark', 'id' => 1], $entity->toArray());
+    }
+
+    /**
+     * Hidden attributes and configured fields are excluded from array and JSON exports.
+     */
+    public function testHiddenAttributeIsExcludedFromExports(): void
+    {
+        $entity = new class (['title' => 'Article', 'secret' => 'example', 'internal_note' => 'Internal']) extends Entity {
+            protected array $hidden = ['internal_note'];
+
+            #[Hidden]
+            public protected(set) string $secret;
+        };
+
+        $this->assertSame(['internal_note', 'secret'], $entity->getHidden());
+        $this->assertSame(['title'], $entity->getVisible());
+        $this->assertSame(['title' => 'Article'], $entity->toArray());
+        $this->assertSame('{"title":"Article"}', json_encode($entity, JSON_THROW_ON_ERROR));
+        $this->assertSame('example', $entity->get('secret'));
+    }
+
+    /**
+     * A redeclared property keeps the parent's Hidden attribute.
+     */
+    public function testHiddenAttributeAppliesToARedeclaredProperty(): void
+    {
+        $article = new class (['title' => 'Article', 'internalNote' => 'Internal']) extends PatchableArticle {
+            public protected(set) string $internalNote;
+        };
+
+        $this->assertSame(['internalNote'], $article->getHidden());
+        $this->assertSame(['title' => 'Article'], $article->toArray());
+        $this->assertSame('{"title":"Article"}', json_encode($article, JSON_THROW_ON_ERROR));
+        $this->assertSame('Internal', $article->get('internalNote'));
+    }
+
+    /**
+     * Runtime hidden lists can merge with or replace attribute defaults per instance.
+     */
+    public function testHiddenAttributeSupportsRuntimeOverrides(): void
+    {
+        $entity = new class (['secret' => 'example', 'note' => 'Internal']) extends Entity {
+            #[Hidden]
+            public protected(set) string $secret;
+        };
+        $untouched = clone $entity;
+
+        $entity->setHidden(['note'], true);
+        $this->assertSame(['secret', 'note'], $entity->getHidden());
+
+        $entity->setHidden([]);
+        $this->assertSame([], $entity->getHidden());
+
+        $entity->setHidden(['note'], true);
+        $this->assertSame(['secret' => 'example'], $entity->toArray());
+        $this->assertSame(['note' => 'Internal'], $untouched->toArray());
     }
 
     /**
