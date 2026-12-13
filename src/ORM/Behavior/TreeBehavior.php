@@ -222,7 +222,7 @@ class TreeBehavior extends Behavior
     {
         $config = $this->getConfig();
         try {
-            $this->_refreshFields($entity);
+            $this->refreshFields($entity);
         } catch (RecordNotFoundException) {
             // The node has been deleted already, there is nothing to remove from the tree
             return;
@@ -242,7 +242,7 @@ class TreeBehavior extends Behavior
                 }
 
                 // Deleting the children has already moved the rest of the tree
-                $this->_refreshFields($entity);
+                $this->refreshFields($entity);
                 $left = $entity->get($config['left']);
                 $right = $entity->get($config['right']);
             } else {
@@ -272,7 +272,7 @@ class TreeBehavior extends Behavior
     {
         $config = $this->getConfig();
         $parentNode = $this->_getNode($parent);
-        $this->_refreshFields($entity);
+        $this->refreshFields($entity);
         $parentLeft = $parentNode->get($config['left']);
         $parentRight = $parentNode->get($config['right']);
         $right = $entity->get($config['right']);
@@ -331,7 +331,7 @@ class TreeBehavior extends Behavior
     {
         $config = $this->getConfig();
         $edge = $this->_getMax();
-        $this->_refreshFields($entity);
+        $this->refreshFields($entity);
         $right = $entity->get($config['right']);
         $left = $entity->get($config['left']);
         $diff = $right - $left;
@@ -539,7 +539,7 @@ class TreeBehavior extends Behavior
     public function removeFromTree(EntityInterface $node): EntityInterface|false
     {
         return $this->_table->getConnection()->transactional(function () use ($node) {
-            $this->_refreshFields($node);
+            $this->refreshFields($node);
 
             return $this->_removeFromTree($node);
         });
@@ -604,7 +604,7 @@ class TreeBehavior extends Behavior
         }
 
         return $this->_table->getConnection()->transactional(function () use ($node, $number) {
-            $this->_refreshFields($node);
+            $this->refreshFields($node);
 
             return $this->_moveUp($node, $number);
         });
@@ -692,7 +692,7 @@ class TreeBehavior extends Behavior
         }
 
         return $this->_table->getConnection()->transactional(function () use ($node, $number) {
-            $this->_refreshFields($node);
+            $this->refreshFields($node);
 
             return $this->_moveDown($node, $number);
         });
@@ -951,7 +951,7 @@ class TreeBehavior extends Behavior
      * @param \Cake\Datasource\EntityInterface $entity The entity to refresh fields for
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When the row of the entity doesn't exist anymore
      */
-    protected function _refreshFields(EntityInterface $entity): void
+    protected function refreshFields(EntityInterface $entity): void
     {
         $config = $this->getConfig();
         $fields = [$config['left'], $config['right']];
