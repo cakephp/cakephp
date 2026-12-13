@@ -260,6 +260,21 @@ close to 5 million globally.
     }
 
     /**
+     * Tests that values in a list are converted like other values.
+     */
+    public function testFromArrayListOfValues(): void
+    {
+        $obj = Xml::fromArray(['prices' => ['price' => [0.0, 1.5, 0, '0', '', null]]]);
+        $this->assertSame(['0', '1.5', '0', '0', '', ''], array_map(strval(...), iterator_to_array($obj->price, false)));
+
+        $obj = Xml::fromArray(['flags' => ['flag' => [true, false]]]);
+        $this->assertSame(['1', '0'], array_map(strval(...), iterator_to_array($obj->flag, false)));
+
+        $obj = Xml::fromArray(['articles' => ['status' => [ArticleStatus::Published, ArticleStatus::Unpublished]]]);
+        $this->assertSame(['Y', 'N'], array_map(strval(...), iterator_to_array($obj->status, false)));
+    }
+
+    /**
      * testFromArray method
      */
     public function testFromArray(): void

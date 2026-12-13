@@ -435,8 +435,13 @@ class Xml
                 $childNS = $value['xmlns:'];
                 unset($value['xmlns:']);
             }
-        } elseif ($value || $value === 0 || $value === '0') {
-            $childValue = (string)$value;
+        } elseif ($value !== null && $value !== '') {
+            $childValue = match (true) {
+                $value instanceof BackedEnum => (string)$value->value,
+                $value instanceof UnitEnum => $value->name,
+                is_bool($value) => (string)(int)$value,
+                default => (string)$value,
+            };
         }
 
         $child = $dom->createElement($key);
