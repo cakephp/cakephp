@@ -539,16 +539,17 @@ class CookieCollectionTest extends TestCase
             'http=name; HttpOnly; Secure;',
             'expires=expiring; Expires=Mon, 17-Apr-2023 10:22:22; Path=/api; HttpOnly; Secure;',
             'expired=expired; version=1; Expires=Wed, 15-Jun-2015 10:22:22;',
-            'invalid=invalid-secure; Expires=Mon, 17-Apr-2023 10:22:22; Secure=true; SameSite=none',
+            'secure=value; Expires=Mon, 17-Apr-2023 10:22:22; Secure=true; SameSite=none',
+            '=invalid-name; Path=/',
             '7=numeric',
         ];
         $cookies = CookieCollection::createFromHeader($header);
-        $this->assertCount(4, $cookies);
+        $this->assertCount(5, $cookies, 'Cookies with an invalid name should not be present');
         $this->assertTrue($cookies->has('http'));
         $this->assertTrue($cookies->has('expires'));
         $this->assertFalse($cookies->has('version'));
         $this->assertTrue($cookies->has('expired'), 'Expired cookies should be present');
-        $this->assertFalse($cookies->has('invalid'), 'Invalid cookies should not be present');
+        $this->assertTrue($cookies->get('secure')->isSecure());
         $this->assertTrue($cookies->has('7'));
     }
 
