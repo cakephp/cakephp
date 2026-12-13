@@ -17,7 +17,9 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\ORM\Behavior;
 
 use Cake\Database\Exception\DatabaseException;
+use Cake\Datasource\EntityInterface;
 use Cake\Datasource\Exception\RecordNotFoundException;
+use Cake\Event\EventInterface;
 use Cake\ORM\Entity;
 use Cake\TestSuite\TestCase;
 
@@ -372,7 +374,7 @@ class TreeBehaviorTest extends TestCase
         $table->addBehavior('Tree', ['scope' => ['menu' => 'main-menu']]);
 
         // top level, won't move
-        $node = $this->table->getBehavior('Tree')->moveUp($table->get(1), 10);
+        $node = $table->getBehavior('Tree')->moveUp($table->get(1), 10);
         $this->assertEquals(['lft' => 1, 'rght' => 10], $node->extract(['lft', 'rght']));
         $expected = [
             ' 1:10 -  1:Link 1',
@@ -1200,12 +1202,12 @@ class TreeBehaviorTest extends TestCase
         $this->assertTrue($table->delete($entity));
 
         $expected = [
-            ' 1:12 -  1:electronics',
+            ' 1:10 -  1:electronics',
             '_ 2: 9 -  2:televisions',
             '__ 3: 4 -  3:tube',
             '__ 5: 6 -  4:lcd',
             '__ 7: 8 -  5:plasma',
-            '13:14 - 11:alien hardware',
+            '11:12 - 11:alien hardware',
         ];
         $this->assertMpttValues($expected, $this->table);
 
@@ -1214,6 +1216,156 @@ class TreeBehaviorTest extends TestCase
             ->where(['number_tree_id' => 7])
             ->count();
         $this->assertSame(0, $count);
+    }
+
+    /**
+     * Tests that callbacks are fired once for each node of a subtree
+     */
+    public function testDeleteNestedSubTreeWithCallbacks(): void
+    {
+        $table = $this->table;
+        $table->getBehavior('Tree')->setConfig(['cascadeCallbacks' => true]);
+
+        $deleted = [];
+        $table->getEventManager()->on('Model.beforeDelete', function (EventInterface $event, EntityInterface $entity) use (&$deleted): void {
+            $deleted[] = $entity->id;
+        });
+
+        $this->assertTrue($table->delete($table->get(1)));
+
+        $expected = [
+            ' 1: 2 - 11:alien hardware',
+        ];
+        $this->assertMpttValues($expected, $table);
+        sort($deleted);
+        $this->assertSame(range(1, 10), $deleted);
+    }
+
+    /**
+     * Tests deleting several nodes that were loaded together
+     */
+    public function testDeleteMany(): void
+    {
+        $table = $this->table;
+        $entities = $table->find()->where(['id IN' => [2, 7]])->orderBy(['id' => 'ASC'])->toArray();
+        $this->assertSame($entities, $table->deleteMany($entities));
+
+        $expected = [
+            ' 1: 8 -  1:electronics',
+            '_ 2: 7 -  6:portable',
+            '__ 3: 4 -  9:cd',
+            '__ 5: 6 - 10:radios',
+            ' 9:10 - 11:alien hardware',
+        ];
+        $this->assertMpttValues($expected, $table);
+    }
+
+    /**
+     * Tests changing the parent of several nodes that were loaded together
+     */
+    public function testReParentMany(): void
+    {
+        $table = $this->table;
+        $entities = $table->find()->where(['id IN' => [2, 6]])->orderBy(['id' => 'ASC'])->toArray();
+        foreach ($entities as $entity) {
+            $entity->set('parent_id', 11);
+        }
+        $table->saveManyOrFail($entities);
+
+        $expected = [
+            ' 1: 2 -  1:electronics',
+            ' 3:22 - 11:alien hardware',
+            '_ 4:11 -  2:televisions',
+            '__ 5: 6 -  3:tube',
+            '__ 7: 8 -  4:lcd',
+            '__ 9:10 -  5:plasma',
+            '_12:21 -  6:portable',
+            '__13:16 -  7:mp3',
+            '___14:15 -  8:flash',
+            '__17:18 -  9:cd',
+            '__19:20 - 10:radios',
+        ];
+        $this->assertMpttValues($expected, $table);
+    }
+
+    /**
+     * Tests moving nodes that were loaded before another node was moved
+     */
+    public function testMoveAfterOtherNode(): void
+    {
+        $table = $this->table;
+        $tree = $table->getBehavior('Tree');
+        $televisions = $table->get(2);
+        $radios = $table->get(10);
+
+        $tree->moveDown($televisions);
+        $tree->moveUp($radios, true);
+
+        $expected = [
+            ' 1:20 -  1:electronics',
+            '_ 2:11 -  6:portable',
+            '__ 3: 4 - 10:radios',
+            '__ 5: 8 -  7:mp3',
+            '___ 6: 7 -  8:flash',
+            '__ 9:10 -  9:cd',
+            '_12:19 -  2:televisions',
+            '__13:14 -  3:tube',
+            '__15:16 -  4:lcd',
+            '__17:18 -  5:plasma',
+            '21:22 - 11:alien hardware',
+        ];
+        $this->assertMpttValues($expected, $table);
+        $this->assertSame(3, $radios->lft);
+        $this->assertSame(4, $radios->rght);
+    }
+
+    /**
+     * Tests removing nested nodes that were loaded together
+     */
+    public function testRemoveNestedNodesFromTree(): void
+    {
+        $table = $this->table;
+        $portable = $table->get(6);
+        $mp3 = $table->get(7);
+
+        $tree = $table->getBehavior('Tree');
+        $tree->removeFromTree($portable);
+        $tree->removeFromTree($mp3);
+
+        $expected = [
+            ' 1:16 -  1:electronics',
+            '_ 2: 9 -  2:televisions',
+            '__ 3: 4 -  3:tube',
+            '__ 5: 6 -  4:lcd',
+            '__ 7: 8 -  5:plasma',
+            '_10:11 -  8:flash',
+            '_12:13 -  9:cd',
+            '_14:15 - 10:radios',
+            '17:18 - 11:alien hardware',
+            '19:20 -  6:portable',
+            '21:22 -  7:mp3',
+        ];
+        $this->assertMpttValues($expected, $table);
+        $this->assertSame(1, $table->get(8)->parent_id);
+    }
+
+    /**
+     * Tests setting a node as root when it is the last root already
+     */
+    public function testRootingLastRoot(): void
+    {
+        $table = $this->table;
+        $child = $table->newEntity(['name' => 'ufo', 'parent_id' => 11]);
+        $table->saveOrFail($child);
+        $table->getBehavior('Tree')->removeFromTree($table->get(11));
+        $table->deleteOrFail($table->get(11));
+
+        $child->set('parent_id');
+        $table->saveOrFail($child);
+
+        $node = $table->get($child->id);
+        $this->assertSame(21, $node->lft);
+        $this->assertSame(22, $node->rght);
     }
 
     /**
