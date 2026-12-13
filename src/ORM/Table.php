@@ -632,8 +632,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
     }
 
     /**
-     * Sets the display field.
-     *
      * @param array<string>|string $field Name to be used as display field.
      * @return $this
      */
@@ -806,8 +804,6 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
     }
 
     /**
-     * Add a behavior.
-     *
      * Adds a behavior to this table's behavior collection. Behaviors
      * provide an easy way to create horizontally re-usable features
      * that can provide trait like functionality, and allow for events

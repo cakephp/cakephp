@@ -212,7 +212,6 @@ class FormData implements Countable, Stringable
 
     /**
      * Check whether the current payload
-     * is multipart.
      *
      * A payload will become multipart when you add files
      * or use add() with a Part instance.

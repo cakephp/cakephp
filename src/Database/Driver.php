@@ -435,8 +435,6 @@ abstract class Driver implements LoggerAwareInterface
     }
 
     /**
-     * Commits a transaction.
-     *
      * @return bool True on success, false otherwise.
      */
     public function commitTransaction(): bool
@@ -451,8 +449,6 @@ abstract class Driver implements LoggerAwareInterface
     }
 
     /**
-     * Rollbacks a transaction.
-     *
      * @return bool True on success, false otherwise.
      */
     public function rollbackTransaction(): bool
@@ -1013,8 +1009,6 @@ abstract class Driver implements LoggerAwareInterface
     }
 
     /**
-     * Enable query logging.
-     *
      * @return $this
      */
     public function enableQueryLogging()
@@ -1025,8 +1019,6 @@ abstract class Driver implements LoggerAwareInterface
     }
 
     /**
-     * Disable query logging.
-     *
      * @return $this
      */
     public function disableQueryLogging()

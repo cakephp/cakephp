@@ -40,8 +40,6 @@ abstract class ServiceProvider extends AbstractServiceProvider implements Bootab
     protected array $provides = [];
 
     /**
-     * Get the container.
-     *
      * @return \Cake\Core\ContainerInterface
      */
     public function getContainer(): DefinitionContainerInterface

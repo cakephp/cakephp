@@ -240,8 +240,6 @@ class CookieCollection implements IteratorAggregate, Countable
     }
 
     /**
-     * Gets the iterator
-     *
      * @return \Traversable<string, \Cake\Http\Cookie\CookieInterface>
      */
     public function getIterator(): Traversable
