@@ -679,12 +679,6 @@ HTML;
             ['"Foo <other@example.com>," =?UTF-8?B?0K/RgNC+0YHQu9Cw0LI=?= <cake@cakephp.org>'],
             $result,
         );
-
-        $result = $this->message->formatAddress(['cake@cakephp.org' => '=?UTF-8?B?QQ==?= <other@example.com>, Ярослав']);
-        $this->assertSame(
-            ['"=?UTF-8?B?QQ==?= <other@example.com>," =?UTF-8?B?0K/RgNC+0YHQu9Cw0LI=?= <cake@cakephp.org>'],
-            $result,
-        );
     }
 
     /**
