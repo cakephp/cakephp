@@ -232,12 +232,14 @@ class RedisEngineTest extends TestCase
         return [
             'password string' => ['secret', null],
             'credentials array' => [['cake', 'secret'], null],
+            'empty username' => ['secret', ''],
         ];
     }
 
     /**
      * Test that the password is sent to auth() as-is when no username is configured.
-     * Keeps support for passing `['user', 'secret']` as the password.
+     * Keeps support for passing `['user', 'secret']` as the password, and for
+     * password-only DSNs such as `redis://:secret@host` that set an empty username.
      */
     #[DataProvider('passwordOnlyProvider')]
     public function testConnectWithPasswordOnly(array|string $password, ?string $username): void
@@ -282,12 +284,11 @@ class RedisEngineTest extends TestCase
     {
         return [
             'no password' => [null, false, false],
-            'username without password' => ['cake', false, false],
+            'username without password' => ['cake', false, ['cake', false]],
             'password only' => [null, 'secret', 'secret'],
             'credentials array as password' => [null, ['cake', 'secret'], ['cake', 'secret']],
             'default username' => ['default', 'secret', ['default', 'secret']],
             'username and password' => ['cake', 'secret', ['cake', 'secret']],
-            'empty username' => ['', 'secret', 'secret'],
             'zero username' => ['0', 'secret', ['0', 'secret']],
         ];
     }
@@ -585,6 +586,7 @@ class RedisEngineTest extends TestCase
             'password only' => [null, 'secret', ''],
             'username' => ['cake', 'secret', ':cake'],
             'default username' => ['default', 'secret', ':default'],
+            'empty username' => ['', 'secret', ''],
             'credentials array as password' => [null, ['cake', 'secret'], ''],
         ];
     }

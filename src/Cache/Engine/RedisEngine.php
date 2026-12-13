@@ -137,6 +137,11 @@ class RedisEngine extends CacheEngine
 
         parent::init($config);
 
+        // A password-only DSN such as `redis://:secret@host` is parsed with an empty username.
+        if ($this->_config['username'] === '') {
+            $this->_config['username'] = null;
+        }
+
         return $this->_connect();
     }
 
@@ -294,34 +299,19 @@ class RedisEngine extends CacheEngine
     /**
      * Get the credentials to authenticate with.
      *
-     * Returns `[username, password]` when both are configured. If only a password
-     * is set, the password is returned on its own.
+     * Returns `[username, password]` when a username is configured. Otherwise
+     * the password is returned as-is.
      *
      * @return mixed
      */
     protected function authCredentials(): mixed
     {
-        $username = $this->authUser();
-        if ($username !== null && $this->_config['password']) {
-            return [$username, $this->_config['password']];
-        }
+        $username = $this->_config['username'];
+        $password = $this->_config['password'];
 
-        return $this->_config['password'];
-    }
-
-    /**
-     * Get the ACL user configured with the `username` option.
-     *
-     * @return string|null The user, or null when none is set.
-     */
-    protected function authUser(): ?string
-    {
-        $username = $this->_config['username'] ?? null;
-        if ($username === null || $username === '') {
-            return null;
-        }
-
-        return (string)$username;
+        return $username !== null
+            ? [$username, $password]
+            : $password;
     }
 
     /**
@@ -366,9 +356,8 @@ class RedisEngine extends CacheEngine
         $persistentId = $this->_config['port'] . $this->_config['timeout'] . $this->_config['database'];
 
         // Keep connections for different ACL users apart so they are not reused across identities.
-        $user = $this->authUser();
-        if ($user !== null) {
-            $persistentId .= ':' . $user;
+        if ($this->_config['username'] !== null) {
+            $persistentId .= ':' . $this->_config['username'];
         }
 
         if ($ssl === []) {
