@@ -1594,10 +1594,7 @@ class Message implements JsonSerializable
                 continue;
             }
             if (!preg_match('/<[a-z]+.*>/i', $line)) {
-                $formatted = array_merge(
-                    $formatted,
-                    explode("\n", Text::wordWrap($line, $wrapLength, "\n", $cut)),
-                );
+                $formatted = array_merge($formatted, $this->wrapLine($line, $wrapLength, $cut));
                 continue;
             }
 
@@ -1618,7 +1615,7 @@ class Message implements JsonSerializable
                             if ($tmpLineLength > 0) {
                                 $formatted = array_merge(
                                     $formatted,
-                                    explode("\n", Text::wordWrap(trim($tmpLine), $wrapLength, "\n", $cut)),
+                                    $this->wrapLine(trim($tmpLine), $wrapLength, $cut),
                                 );
                                 $tmpLine = '';
                                 $tmpLineLength = 0;
@@ -1635,13 +1632,14 @@ class Message implements JsonSerializable
                     }
                     continue;
                 }
-                if ($char === '<') {
+                if ($char === '<' && preg_match('/[a-z\/!?]/i', $line[$i + 1] ?? '')) {
                     $tagOpen = true;
                     $tag = '<';
                     continue;
                 }
                 if ($char === ' ' && $tmpLineLength >= $wrapLength) {
-                    $formatted[] = $tmpLine;
+                    $formatted = array_merge($formatted, $this->wrapLine($tmpLine, $wrapLength, $cut));
+                    $tmpLine = '';
                     $tmpLineLength = 0;
                     continue;
                 }
@@ -1668,11 +1666,47 @@ class Message implements JsonSerializable
                     }
                 }
             }
-            if ($tmpLine) {
-                $formatted[] = $tmpLine;
+            if ($tagOpen) {
+                // The tag is closed in one of the next lines.
+                $tmpLine .= $tag;
+            }
+            if ($tmpLine !== '') {
+                $formatted = array_merge($formatted, $this->wrapLine($tmpLine, $wrapLength, $cut));
             }
         }
         $formatted[] = '';
+
+        return $formatted;
+    }
+
+    /**
+     * Wrap a line at its spaces.
+     *
+     * The length is measured in bytes, because that is what mail servers limit.
+     *
+     * @param string $line Line to wrap
+     * @param int $wrapLength The line length
+     * @param bool $cut Whether words that are longer than a line are cut
+     * @return array<string> Wrapped line
+     */
+    protected function wrapLine(string $line, int $wrapLength, bool $cut): array
+    {
+        $lines = explode("\n", wordwrap($line, $wrapLength, "\n"));
+        if (!$cut) {
+            return $lines;
+        }
+
+        $formatted = [];
+        foreach ($lines as $part) {
+            $length = strlen($part);
+            while ($length > $wrapLength) {
+                $start = mb_strcut($part, 0, $wrapLength, $this->charset);
+                $formatted[] = $start;
+                $part = mb_substr($part, mb_strlen($start, $this->charset), null, $this->charset);
+                $length = strlen($part);
+            }
+            $formatted[] = $part;
+        }
 
         return $formatted;
     }
