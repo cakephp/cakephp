@@ -184,12 +184,9 @@ class AssociationCollectionTest extends TestCase
 
     /**
      * Test getting association names by getByType.
-     *
-     * @param string $belongsToStr
-     * @param string $belongsToManyStr
      */
     #[DataProvider('associationCollectionType')]
-    public function testGetByType($belongsToStr, $belongsToManyStr): void
+    public function testGetByType(string $belongsToStr, string $belongsToManyStr): void
     {
         $belongsTo = new BelongsTo('', new Table());
         $this->associations->add('Users', $belongsTo);

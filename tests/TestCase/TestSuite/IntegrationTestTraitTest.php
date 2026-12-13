@@ -1837,7 +1837,7 @@ class IntegrationTestTraitTest extends TestCase
      * @param mixed ...$rest
      */
     #[DataProvider('assertionFailureMessagesProvider')]
-    public function testAssertionFailureMessages($assertion, $message, $url, ...$rest): void
+    public function testAssertionFailureMessages(string $assertion, string $message, string $url, ...$rest): void
     {
         $this->expectException(AssertionFailedError::class);
         $this->expectExceptionMessage($message);

@@ -543,11 +543,9 @@ class DateTimeTest extends TestCase
 
     /**
      * Test that invalid datetime values do not trigger errors.
-     *
-     * @param mixed $value
      */
     #[DataProvider('invalidDataProvider')]
-    public function testToStringInvalid($value): void
+    public function testToStringInvalid(?string $value): void
     {
         $time = new DateTime($value);
         $this->assertIsString((string)$time);
@@ -556,11 +554,9 @@ class DateTimeTest extends TestCase
 
     /**
      * Test that invalid datetime values do not trigger errors.
-     *
-     * @param mixed $value
      */
     #[DataProvider('invalidDataProvider')]
-    public function testToStringInvalidFrozen($value): void
+    public function testToStringInvalidFrozen(?string $value): void
     {
         $time = new DateTime($value);
         $this->assertIsString((string)$time);

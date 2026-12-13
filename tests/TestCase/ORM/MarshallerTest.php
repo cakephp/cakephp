@@ -1535,11 +1535,9 @@ class MarshallerTest extends TestCase
 
     /**
      * Test merging empty values into an entity.
-     *
-     * @param mixed $value
      */
     #[DataProvider('emptyProvider')]
-    public function testMergeFalseyValues($value): void
+    public function testMergeFalseyValues(int|string $value): void
     {
         $marshall = new Marshaller($this->articles);
         $entity = new Entity();
