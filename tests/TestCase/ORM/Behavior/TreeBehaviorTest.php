@@ -22,6 +22,7 @@ use Cake\Datasource\Exception\RecordNotFoundException;
 use Cake\Event\EventInterface;
 use Cake\ORM\Entity;
 use Cake\TestSuite\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Translate behavior test case
@@ -1258,6 +1259,68 @@ class TreeBehaviorTest extends TestCase
             ' 9:10 - 11:alien hardware',
         ];
         $this->assertMpttValues($expected, $table);
+    }
+
+    /**
+     * Tests that deleting a node again doesn't change the tree
+     */
+    public function testDeleteDeletedNode(): void
+    {
+        $table = $this->table;
+        $node = $table->get(3);
+        $copy = $table->get(3);
+        $child = $table->get(8);
+
+        $table->deleteOrFail($node);
+        $table->deleteOrFail($table->get(7));
+        $this->assertFalse($table->delete($copy));
+        $this->assertFalse($table->delete($child));
+
+        $expected = [
+            ' 1:14 -  1:electronics',
+            '_ 2: 7 -  2:televisions',
+            '__ 3: 4 -  4:lcd',
+            '__ 5: 6 -  5:plasma',
+            '_ 8:13 -  6:portable',
+            '__ 9:10 -  9:cd',
+            '__11:12 - 10:radios',
+            '15:16 - 11:alien hardware',
+        ];
+        $this->assertMpttValues($expected, $table);
+    }
+
+    /**
+     * Tests that a deleted node can't be moved
+     *
+     * @param string $method The method of the behavior
+     */
+    #[DataProvider('moveMethodsProvider')]
+    public function testMoveDeletedNode(string $method): void
+    {
+        $table = $this->table;
+        $node = $table->get(4);
+        $table->deleteOrFail($table->get(4));
+        $before = $table->find()->select(['id', 'lft', 'rght'])->orderByAsc('id')->disableHydration()->toArray();
+
+        try {
+            $table->getBehavior('Tree')->{$method}($node);
+            $this->fail('The node does not exist');
+        } catch (RecordNotFoundException) {
+            $after = $table->find()->select(['id', 'lft', 'rght'])->orderByAsc('id')->disableHydration()->toArray();
+            $this->assertSame($before, $after);
+        }
+    }
+
+    /**
+     * @return array<string, array<string>>
+     */
+    public static function moveMethodsProvider(): array
+    {
+        return [
+            'moveUp' => ['moveUp'],
+            'moveDown' => ['moveDown'],
+            'removeFromTree' => ['removeFromTree'],
+        ];
     }
 
     /**

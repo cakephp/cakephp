@@ -221,7 +221,12 @@ class TreeBehavior extends Behavior
     public function beforeDelete(EventInterface $event, EntityInterface $entity): void
     {
         $config = $this->getConfig();
-        $this->_refreshFields($entity);
+        try {
+            $this->_refreshFields($entity);
+        } catch (RecordNotFoundException) {
+            // The node has been deleted already, there is nothing to remove from the tree
+            return;
+        }
         $left = $entity->get($config['left']);
         $right = $entity->get($config['right']);
 
@@ -944,6 +949,7 @@ class TreeBehavior extends Behavior
      * that was loaded before the change can't be used to modify the tree.
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to refresh fields for
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When the row of the entity doesn't exist anymore
      */
     protected function _refreshFields(EntityInterface $entity): void
     {
@@ -963,9 +969,10 @@ class TreeBehavior extends Behavior
             ->first();
 
         if (!$fresh instanceof EntityInterface) {
-            $this->_ensureFields($entity);
-
-            return;
+            throw new RecordNotFoundException(sprintf(
+                'Record not found in table `%s`.',
+                $this->_table->getTable(),
+            ));
         }
 
         foreach ($fields as $field) {
