@@ -2628,14 +2628,18 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
                 '_primary' => true,
             ]);
 
-        $failed = $this->_executeTransaction(function () use ($entities, $options) {
+        /** @var \Cake\Datasource\EntityInterface|null $failed */
+        $failed = null;
+        $this->_executeTransaction(function () use ($entities, $options, &$failed): bool {
             foreach ($entities as $entity) {
                 if (!$this->_processDelete($entity, $options)) {
-                    return $entity;
+                    $failed = $entity;
+
+                    return false;
                 }
             }
 
-            return null;
+            return true;
         }, $options['atomic']);
 
         if ($failed === null && $this->_transactionCommitted($options['atomic'], $options['_primary'])) {
