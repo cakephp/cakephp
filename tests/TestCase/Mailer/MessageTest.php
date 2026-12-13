@@ -223,6 +223,58 @@ HTML;
     }
 
     /**
+     * Tests that a tag, that continues in the next line, and less than signs are kept in long lines.
+     */
+    public function testWrapLongLineWithUnclosedTag(): void
+    {
+        $text = str_repeat('<b>word</b> ', 90);
+
+        $this->message->setBodyHtml($text . "<a\nhref=\"https://cakephp.org\">link</a>");
+        $this->assertStringEndsWith("<a\nhref=\"https://cakephp.org\">link</a>", $this->message->getBodyHtml());
+
+        $this->message->setBodyHtml($text . '5 < 6 and more');
+        $this->assertStringEndsWith('5 < 6 and more', $this->message->getBodyHtml());
+    }
+
+    /**
+     * Tests that text after a very long word is not duplicated.
+     */
+    public function testWrapTextAfterLongWord(): void
+    {
+        $css = str_repeat('.a{color:red}', 100);
+        $this->message->setBodyHtml("<style>{$css} .b{color:blue}</style><p>text</p>");
+
+        $result = $this->message->getBodyHtml();
+        $this->assertSame(100, substr_count(str_replace("\n", '', $result), '.a{color:red}'));
+        $this->assertStringEndsWith('.b{color:blue}</style><p>text</p>', $result);
+        $this->assertLineLengths(str_replace("\n", "\r\n", $result));
+    }
+
+    /**
+     * Tests that lines are wrapped at spaces and measured in bytes.
+     */
+    public function testWrapMultibyteText(): void
+    {
+        $text = trim(str_repeat('Привет, это письмо о доставке заказа. ', 40));
+        $this->message->setBodyText($text);
+
+        $result = $this->message->getBodyText();
+        $this->assertSame($text, str_replace("\n", ' ', $result));
+        $this->assertLineLengths(str_replace("\n", "\r\n", $result));
+
+        // There are no spaces, so the line is cut between two characters.
+        $text = str_repeat('これは注文の配送に関する情報です。', 30);
+        $this->message->setBodyHtml("<p>{$text}</p>");
+
+        $result = $this->message->getBodyHtml();
+        $this->assertSame("<p>{$text}</p>", str_replace("\n", '', $result));
+        $this->assertLineLengths(str_replace("\n", "\r\n", $result));
+        foreach (explode("\n", $result) as $line) {
+            $this->assertTrue(mb_check_encoding($line, 'UTF-8'));
+        }
+    }
+
+    /**
      * CakeEmailTest::testWrapForJapaneseEncoding()
      */
     public function testWrapForJapaneseEncoding(): void
