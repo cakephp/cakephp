@@ -57,9 +57,9 @@ class FormProtectorTest extends TestCase
         $result = $protector->validate($data, $this->url, $this->sessionId);
 
         if ($errorMessage === null) {
-            $this->assertTrue($result);
+            $this->assertTrue($result, 'expected validate() to pass');
         } else {
-            $this->assertFalse($result);
+            $this->assertFalse($result, 'expected validate() to fail');
             $this->assertSame($errorMessage, $protector->getError());
         }
     }
@@ -842,5 +842,134 @@ class FormProtectorTest extends TestCase
         ];
         Configure::write('debug', false);
         $this->validate($data, 'Unexpected `_Token.debug` found in request data');
+    }
+
+    public static function unlockedFieldMatchLeafProvider(): array
+    {
+        return [
+            [
+                [
+                    'Model' => [
+                        'id' => 1,
+                        'username' => 'mark',
+                    ],
+                    'x' => 12,
+                    'y' => 12,
+                ],
+                ['Model.id'],
+                null,
+            ],
+            [
+                // x is accepted as a leaf field
+                [
+                    'Model' => [
+                        'id' => 1,
+                        'username' => 'mark',
+                        'x' => 'accept',
+                    ],
+                ],
+                ['Model.id'],
+                null,
+            ],
+            [
+                [
+                    'Model' => [
+                        'id' => 1,
+                        'username' => 'mark',
+                    ],
+                    // y is in the middle of a field path and should not be unlocked.
+                    'items' => [
+                        0 => ['id' => 1],
+                        'y' => ['id' => 'reject'],
+                    ],
+                    'x' => 12,
+                    'y' => 12,
+                ],
+                ['Model.id', 'items.0.id'],
+                'Unexpected field `items.y.id` in POST data',
+            ],
+        ];
+    }
+
+    /**
+     * test that unlocked fields are suffix matched
+     *
+     * @dataProvider unlockedFieldMatchLeafProvider
+     */
+    public function testValidateUnlockedFieldOnlyMatchLeaf(array $data, array $fields, ?string $errorMessage): void
+    {
+        $unlocked = 'Model.username|x|y';
+        $debug = urlencode(json_encode([$this->url, $fields, ['Model.username', 'x', 'y']]));
+        $fields = urlencode(
+            hash_hmac(
+                'sha1',
+                $this->url . serialize($fields) . $unlocked . $this->sessionId,
+                Security::getSalt(),
+            ),
+        );
+        $token = compact('fields', 'unlocked', 'debug');
+        $data['_Token'] = $token;
+
+        $this->validate($data, $errorMessage);
+    }
+
+    /**
+     * Test unlockField() only removes fields whose path ends with the unlocked segments
+     */
+    public function testUnlockFieldMatchesWholeSegments(): void
+    {
+        $protector = new FormProtector();
+        $protector->addField('Article.valid');
+        $protector->addField('Article.subtitle');
+        $protector->addField('Article.id');
+        $protector->addField('Comment[Article][body]');
+        $protector->addField('Comment.body');
+        $protector->addField('Article.status', true, 'paid');
+        $protector->addField('Article.flag', true, true);
+        $protector->addField('Comment.id', true, 3);
+        $protector->addField('Tag.id', true, '7');
+
+        $protector->unlockField('id');
+        $protector->unlockField('title');
+        $protector->unlockField('Article.body');
+        $protector->unlockField('Tag.id');
+        $protector->unlockField('');
+
+        $this->assertSame(
+            [
+                0 => 'Article.valid',
+                1 => 'Article.subtitle',
+                4 => 'Comment.body',
+                'Article.status' => 'paid',
+                'Article.flag' => true,
+                'Comment.id' => 3,
+            ],
+            $protector->__debugInfo()['fields'],
+        );
+    }
+
+    /**
+     * Test that fields sharing a suffix with an unlocked field stay protected
+     */
+    public function testUnlockFieldSuffixCollisionStaysProtected(): void
+    {
+        $protector = new FormProtector();
+        $protector->addField('Article.valid');
+        $protector->addField('Article.title');
+        $protector->addField('Article.id', true, '5');
+        $protector->unlockField('id');
+
+        $data = [
+            'Article' => ['valid' => 'yes', 'title' => 'x', 'id' => '5'],
+            '_Token' => $protector->buildTokenData($this->url, $this->sessionId),
+        ];
+        $this->validate($data);
+
+        $tampered = $data;
+        $tampered['Article']['id'] = '6';
+        $this->validate($tampered, 'Tampered field `Article.id` in POST data (expected value `5` but found `6`)');
+
+        unset($data['Article']['valid']);
+        $this->validate($data, 'Missing field `Article.valid` in POST data');
     }
 }
