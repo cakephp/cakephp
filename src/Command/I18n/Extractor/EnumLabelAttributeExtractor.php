@@ -14,8 +14,9 @@ declare(strict_types=1);
  * @since         5.5.0
  * @license       https://opensource.org/licenses/mit-license.php MIT License
  */
-namespace Cake\Command\I18n;
+namespace Cake\Command\I18n\Extractor;
 
+use Cake\Command\I18n\MessageCatalog;
 use Cake\Database\Type\Attribute\Label;
 use ReflectionClass;
 use Throwable;

@@ -14,9 +14,9 @@ declare(strict_types=1);
  * @since         5.5.0
  * @license       https://opensource.org/licenses/mit-license.php MIT License
  */
-namespace Cake\Test\TestCase\Command\I18n;
+namespace Cake\Test\TestCase\Command\I18n\Extractor;
 
-use Cake\Command\I18n\EnumLabelAttributeExtractor;
+use Cake\Command\I18n\Extractor\EnumLabelAttributeExtractor;
 use Cake\Command\I18n\MessageCatalog;
 use Cake\TestSuite\TestCase;
 

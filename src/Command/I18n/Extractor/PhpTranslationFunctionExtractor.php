@@ -14,7 +14,9 @@ declare(strict_types=1);
  * @since         5.5.0
  * @license       https://opensource.org/licenses/mit-license.php MIT License
  */
-namespace Cake\Command\I18n;
+namespace Cake\Command\I18n\Extractor;
+
+use Cake\Command\I18n\MessageCatalog;
 
 /**
  * Extracts messages passed as string literals to the `__()` family of functions in PHP files.

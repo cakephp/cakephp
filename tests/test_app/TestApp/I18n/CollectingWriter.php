@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace TestApp\I18n;
 
 use Cake\Command\I18n\MessageCatalog;
-use Cake\Command\I18n\WriterInterface;
+use Cake\Command\I18n\Writer\WriterInterface;
 use Cake\Console\ConsoleIo;
 
 /**

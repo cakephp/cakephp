@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace TestApp\I18n;
 
-use Cake\Command\I18n\ExtractorInterface;
+use Cake\Command\I18n\Extractor\ExtractorInterface;
 use Cake\Command\I18n\MessageCatalog;
 
 /**

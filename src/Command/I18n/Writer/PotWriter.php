@@ -14,8 +14,9 @@ declare(strict_types=1);
  * @since         5.5.0
  * @license       https://opensource.org/licenses/mit-license.php MIT License
  */
-namespace Cake\Command\I18n;
+namespace Cake\Command\I18n\Writer;
 
+use Cake\Command\I18n\MessageCatalog;
 use Cake\Console\ConsoleIo;
 use Cake\Core\Configure;
 use Cake\Core\Exception\CakeException;

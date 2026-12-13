@@ -16,9 +16,9 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\Command;
 
-use Cake\Command\I18n\ExtractorInterface;
+use Cake\Command\I18n\Extractor\ExtractorInterface;
 use Cake\Command\I18n\MessageCatalog;
-use Cake\Command\I18n\PotWriter;
+use Cake\Command\I18n\Writer\PotWriter;
 use Cake\Command\I18nExtractCommand;
 use Cake\Console\Arguments;
 use Cake\Console\ConsoleIo;

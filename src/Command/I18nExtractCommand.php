@@ -16,12 +16,12 @@ declare(strict_types=1);
  */
 namespace Cake\Command;
 
-use Cake\Command\I18n\EnumLabelAttributeExtractor;
-use Cake\Command\I18n\ExtractorInterface;
+use Cake\Command\I18n\Extractor\EnumLabelAttributeExtractor;
+use Cake\Command\I18n\Extractor\ExtractorInterface;
+use Cake\Command\I18n\Extractor\PhpTranslationFunctionExtractor;
 use Cake\Command\I18n\MessageCatalog;
-use Cake\Command\I18n\PhpTranslationFunctionExtractor;
-use Cake\Command\I18n\PotWriter;
-use Cake\Command\I18n\WriterInterface;
+use Cake\Command\I18n\Writer\PotWriter;
+use Cake\Command\I18n\Writer\WriterInterface;
 use Cake\Console\Arguments;
 use Cake\Console\ConsoleIo;
 use Cake\Console\ConsoleOptionParser;
@@ -50,7 +50,7 @@ class I18nExtractCommand extends Command
     /**
      * The extractors used when `I18n.extract.extractors` is not configured.
      *
-     * @var list<class-string<\Cake\Command\I18n\ExtractorInterface>>
+     * @var list<class-string<\Cake\Command\I18n\Extractor\ExtractorInterface>>
      */
     public const DEFAULT_EXTRACTORS = [
         PhpTranslationFunctionExtractor::class,
@@ -133,7 +133,7 @@ class I18nExtractCommand extends Command
     /**
      * The extractors.
      *
-     * @var list<\Cake\Command\I18n\ExtractorInterface>|null
+     * @var list<\Cake\Command\I18n\Extractor\ExtractorInterface>|null
      */
     protected ?array $extractors = null;
 
@@ -165,7 +165,7 @@ class I18nExtractCommand extends Command
      * `DEFAULT_EXTRACTORS` if none are configured. Entries can be
      * class names or extractor instances.
      *
-     * @return list<\Cake\Command\I18n\ExtractorInterface>
+     * @return list<\Cake\Command\I18n\Extractor\ExtractorInterface>
      * @throws \Cake\Core\Exception\CakeException When a configured extractor is invalid.
      */
     public function getExtractors(): array
@@ -196,7 +196,7 @@ class I18nExtractCommand extends Command
     /**
      * Set the extractors, replacing the configured ones.
      *
-     * @param list<\Cake\Command\I18n\ExtractorInterface> $extractors The extractors.
+     * @param list<\Cake\Command\I18n\Extractor\ExtractorInterface> $extractors The extractors.
      * @return $this
      */
     public function setExtractors(array $extractors)
@@ -239,7 +239,7 @@ class I18nExtractCommand extends Command
     /**
      * Set the writer, replacing the configured one.
      *
-     * @param \Cake\Command\I18n\WriterInterface $writer The writer.
+     * @param \Cake\Command\I18n\Writer\WriterInterface $writer The writer.
      * @return $this
      */
     public function setWriter(WriterInterface $writer)
@@ -268,7 +268,7 @@ class I18nExtractCommand extends Command
      * Get the extractors handling a file, in configured order.
      *
      * @param string $file The file path.
-     * @return list<\Cake\Command\I18n\ExtractorInterface>
+     * @return list<\Cake\Command\I18n\Extractor\ExtractorInterface>
      */
     protected function getFileExtractors(string $file): array
     {
@@ -609,7 +609,7 @@ class I18nExtractCommand extends Command
      * The default extractors fall back to the deprecated parsing methods
      * of this class when a subclass overrides them.
      *
-     * @param \Cake\Command\I18n\ExtractorInterface $extractor The extractor.
+     * @param \Cake\Command\I18n\Extractor\ExtractorInterface $extractor The extractor.
      * @param string $file The file being processed.
      * @param string $code The file contents.
      */
