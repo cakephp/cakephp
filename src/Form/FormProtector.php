@@ -255,6 +255,11 @@ class FormProtector
 
             return null;
         }
+        if (!is_string($formData['_Token']['unlocked'])) {
+            $this->debugMessage = '`_Token.unlocked` is invalid.';
+
+            return null;
+        }
         if (Configure::read('debug') && !isset($formData['_Token']['debug'])) {
             $this->debugMessage = sprintf($message, '_Token.debug');
 
@@ -335,21 +340,28 @@ class FormProtector
             ),
         );
 
+        // Both lists come from request data and are checked before the token is, so look fields
+        // up in indexes instead of scanning the lists for every posted key, which is quadratic.
+        $lockedIndex = array_flip($locked);
+        [$unlockedChildren, $unlockedEnds] = $this->indexUnlockedFields($unlockedFields);
+
         /** @var string $key */
         foreach ($fieldList as $i => $key) {
-            $isLocked = in_array($key, $locked, true);
+            $isLocked = isset($lockedIndex[$key]);
             $keyParts = explode('.', (string)$key);
 
-            foreach ($unlockedFields as $off) {
-                $off = explode('.', $off);
-
-                // Unlocked fields match exactly, or tail suffix.
-                // Historically, unlocks matched *anywhere* but that been restricted.
-                $isUnlocked = (
-                    $keyParts === $off ||
-                    array_slice($keyParts, count($off) * -1) === $off
-                );
-                if ($isUnlocked) {
+            // Unlocked fields match exactly, or tail suffix.
+            // Historically, unlocks matched *anywhere* but that been restricted.
+            // Walk the key's segments from the end through the index of reversed unlocked names.
+            $isUnlocked = false;
+            $node = 0;
+            for ($j = count($keyParts) - 1; $j >= 0; $j--) {
+                if (!isset($unlockedChildren[$node][$keyParts[$j]])) {
+                    break;
+                }
+                $node = $unlockedChildren[$node][$keyParts[$j]];
+                if (isset($unlockedEnds[$node])) {
+                    $isUnlocked = true;
                     break;
                 }
             }
@@ -366,6 +378,35 @@ class FormProtector
         $fieldList += $lockedFields;
 
         return $fieldList;
+    }
+
+    /**
+     * Index unlocked field names by their dot-separated segments, last segment first.
+     *
+     * A field is unlocked when its segments, read from the end, reach a node marked as the end
+     * of an unlocked name: that is an exact match or a tail-suffix match. Nodes are stored in
+     * flat arrays so a name with many segments does not create deeply nested arrays.
+     *
+     * @param array<string> $unlockedFields Unlocked field names.
+     * @return array{0: array<int, array<string|int, int>>, 1: array<int, true>} Child links and end nodes.
+     */
+    protected function indexUnlockedFields(array $unlockedFields): array
+    {
+        $children = [[]];
+        $ends = [];
+        foreach ($unlockedFields as $name) {
+            $node = 0;
+            foreach (array_reverse(explode('.', (string)$name)) as $part) {
+                if (!isset($children[$node][$part])) {
+                    $children[$node][$part] = count($children);
+                    $children[] = [];
+                }
+                $node = $children[$node][$part];
+            }
+            $ends[$node] = true;
+        }
+
+        return [$children, $ends];
     }
 
     /**
