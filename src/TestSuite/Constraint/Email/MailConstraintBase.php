@@ -26,16 +26,13 @@ use PHPUnit\Framework\Constraint\Constraint;
  */
 abstract class MailConstraintBase extends Constraint
 {
-    protected ?int $at = null;
-
     /**
      * Constructor
      *
      * @param int|null $at At
      */
-    public function __construct(?int $at = null)
+    public function __construct(protected ?int $at = null)
     {
-        $this->at = $at;
     }
 
     /**

@@ -32,14 +32,6 @@ class FlashParamContains extends Constraint
      */
     protected Session $session;
 
-    protected string $key;
-
-    protected string $param;
-
-    protected ?int $at = null;
-
-    protected bool $ignoreCase;
-
     /**
      * Constructor
      *
@@ -51,10 +43,10 @@ class FlashParamContains extends Constraint
      */
     public function __construct(
         ?Session $session,
-        string $key,
-        string $param,
-        ?int $at = null,
-        bool $ignoreCase = false,
+        protected string $key,
+        protected string $param,
+        protected ?int $at = null,
+        protected bool $ignoreCase = false,
     ) {
         if (!$session) {
             $message = 'There is no stored session data. Perhaps you need to run a request?';
@@ -63,10 +55,6 @@ class FlashParamContains extends Constraint
         }
 
         $this->session = $session;
-        $this->key = $key;
-        $this->param = $param;
-        $this->at = $at;
-        $this->ignoreCase = $ignoreCase;
     }
 
     /**

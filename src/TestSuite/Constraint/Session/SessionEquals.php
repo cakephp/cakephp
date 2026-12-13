@@ -25,16 +25,13 @@ use PHPUnit\Framework\Constraint\Constraint;
  */
 class SessionEquals extends Constraint
 {
-    protected string $path;
-
     /**
      * Constructor
      *
      * @param string $path Session Path
      */
-    public function __construct(string $path)
+    public function __construct(protected string $path)
     {
-        $this->path = $path;
     }
 
     /**
