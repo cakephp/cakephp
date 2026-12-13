@@ -1273,8 +1273,8 @@ class TreeBehaviorTest extends TestCase
 
         $table->deleteOrFail($node);
         $table->deleteOrFail($table->get(7));
-        $this->assertFalse($table->delete($copy));
-        $this->assertFalse($table->delete($child));
+        $this->assertFalse($table->delete($copy, ['atomic' => false]));
+        $this->assertFalse($table->delete($child, ['atomic' => false]));
 
         $expected = [
             ' 1:14 -  1:electronics',
