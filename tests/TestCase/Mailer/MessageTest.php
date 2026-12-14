@@ -402,6 +402,7 @@ HTML;
             ["part-\ntwo"],
             ["part-\rtwo"],
             ["part-\r\ntwo"],
+            ["part-two\n"],
             ["part-\ttwo"],
             ['part two'],
         ];
