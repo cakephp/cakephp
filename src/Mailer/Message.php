@@ -809,7 +809,7 @@ class Message implements JsonSerializable
     private function validateHeaderKeys(array $headers): void
     {
         foreach (array_keys($headers) as $key) {
-            if (!preg_match('/^[A-Za-z][A-Za-z0-9-_]+$/', $key)) {
+            if (!preg_match('/^[A-Za-z][A-Za-z0-9-_]+\z/', $key)) {
                 throw new InvalidArgumentException("The key `{$key}` is not a valid header key.");
             }
         }
