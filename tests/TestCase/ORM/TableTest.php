@@ -3313,10 +3313,8 @@ class TableTest extends TestCase
      */
     public function testDeleteNoDependentNoCascade(): void
     {
-        $table = $this->getTableLocator()->get('authors');
-        $table->hasMany('article', [
-            'dependent' => false,
-        ]);
+        $table = $this->getTableLocator()->get('Authors');
+        $table->getAssociation('Articles')->setDependent(false);
 
         $query = $table->find('all')->where(['id' => 1]);
         $entity = $query->first();
@@ -4080,7 +4078,7 @@ class TableTest extends TestCase
             ]),
         ];
 
-        $table = $this->getTableLocator()->get('authors');
+        $table = $this->getTableLocator()->get('Authors');
         $this->assertSame($entity, $table->save($entity));
         $this->assertFalse($entity->isNew());
         $this->assertFalse($entity->articles[0]->isNew());
@@ -4096,7 +4094,7 @@ class TableTest extends TestCase
      */
     public function testSaveHasManyOverwrite(): void
     {
-        $table = $this->getTableLocator()->get('authors');
+        $table = $this->getTableLocator()->get('Authors');
 
         $entity = $table->get(3, contain: ['Articles']);
         $data = [
