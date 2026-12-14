@@ -571,11 +571,11 @@ class TreeBehavior extends Behavior
             $query = $this->_scope($this->_table->updateQuery());
             $levelField = new IdentifierExpression($config['level']);
             $query
-                ->set($query->expr()->eq($levelField, $query->expr([$levelField, '1'])->setConjunction('-')))
+                ->set($query->expr()->equals($levelField, $query->expr([$levelField, '1'])->setConjunction('-')))
                 ->where(
                     fn(QueryExpression $exp) => $exp
-                        ->gt($config['leftField'], $left)
-                        ->lt($config['rightField'], $right),
+                        ->greaterThan($config['leftField'], $left)
+                        ->lessThan($config['rightField'], $right),
                 )
                 ->execute();
 
