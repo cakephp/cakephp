@@ -343,8 +343,6 @@ class Socket
     }
 
     /**
-     * Set the last error.
-     *
      * @param int|null $errNum Error code
      * @param string $errStr Error string
      */

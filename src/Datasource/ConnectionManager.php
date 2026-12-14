@@ -160,8 +160,6 @@ class ConnectionManager
     }
 
     /**
-     * Drop an alias.
-     *
      * Removes an alias from ConnectionManager. Fetching the aliased
      * connection may fail if there is no other connection with that name.
      *

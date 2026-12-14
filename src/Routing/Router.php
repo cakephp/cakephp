@@ -35,9 +35,6 @@ use Throwable;
  */
 class Router
 {
-    /**
-     * Default route class.
-     */
     protected static string $_defaultRouteClass = Route::class;
 
     /**

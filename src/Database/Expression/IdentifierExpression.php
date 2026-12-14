@@ -70,8 +70,6 @@ class IdentifierExpression implements ExpressionInterface
     }
 
     /**
-     * Sets the collation.
-     *
      * @param string $collation Identifier collation
      */
     public function setCollation(string $collation): void

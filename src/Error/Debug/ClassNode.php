@@ -43,8 +43,6 @@ class ClassNode implements NodeInterface
     }
 
     /**
-     * Add a property
-     *
      * @param \Cake\Error\Debug\PropertyNode $node The property to add.
      */
     public function addProperty(PropertyNode $node): void

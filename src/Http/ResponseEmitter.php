@@ -140,8 +140,6 @@ class ResponseEmitter
     }
 
     /**
-     * Emit the status line.
-     *
      * Emits the status line using the protocol version and status code from
      * the response; if a reason phrase is available, it, too, is emitted.
      *

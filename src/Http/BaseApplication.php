@@ -143,8 +143,6 @@ abstract class BaseApplication implements
     }
 
     /**
-     * Add an optional plugin
-     *
      * If it isn't available, ignore it.
      *
      * @param \Cake\Core\PluginInterface|string $name The plugin name or plugin object.

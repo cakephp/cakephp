@@ -193,7 +193,7 @@ class ValidationTest extends TestCase
     }
 
     /**
-     * testNotAlphaNumeric method
+     * Tests that values containing non-alphanumeric characters pass the inverse ASCII rule.
      */
     public function testNotAsciiAlphaNumeric(): void
     {
@@ -209,6 +209,7 @@ class ValidationTest extends TestCase
         $this->assertTrue(Validation::notAsciiAlphaNumeric('ÆΔΩЖÇ'));
         $this->assertTrue(Validation::notAsciiAlphaNumeric('12 234'));
         $this->assertTrue(Validation::notAsciiAlphaNumeric('dfd 234'));
+        $this->assertTrue(Validation::notAsciiAlphaNumeric("frferrf\n"));
         $this->assertTrue(Validation::notAsciiAlphaNumeric("\n"));
         $this->assertTrue(Validation::notAsciiAlphaNumeric("\t"));
         $this->assertTrue(Validation::notAsciiAlphaNumeric("\r"));
@@ -744,11 +745,13 @@ class ValidationTest extends TestCase
     }
 
     /**
-     * testCustomRegexForCreditCardWithLuhnCheck method
+     * Tests custom card formats with Luhn validation and rejects partial built-in matches.
      */
     public function testCustomRegexForCreditCardWithLuhnCheck(): void
     {
-        $this->assertTrue(Validation::creditCard('12332110426226941', 'fast', true, '/123321\\d{11}/'));
+        $customNumber = '12332110426226941';
+        $this->assertTrue(Validation::creditCard($customNumber, 'fast', true, '/123321\\d{11}/'));
+        $this->assertFalse(Validation::creditCard($customNumber, 'all'));
         $this->assertFalse(Validation::creditCard('12332105933743585', 'fast', true, '/123321\\d{11}/'));
         $this->assertFalse(Validation::creditCard('12332105933743587', 'fast', true, '/123321\\d{11}/'));
         $this->assertFalse(Validation::creditCard('12312305933743585', 'fast', true, '/123321\\d{11}/'));
@@ -2014,13 +2017,14 @@ class ValidationTest extends TestCase
     }
 
     /**
-     * testEmailDeep method
+     * Tests email validation with a DNS lookup and a whole-address match.
      */
     public function testEmailDeep(): void
     {
         $this->skipIf((bool)gethostbynamel('example.abcd'), 'Your DNS service responds for nonexistent domains, skipping deep email checks.');
 
         $this->assertTrue(Validation::email('abc.efg@cakephp.org', true));
+        $this->assertFalse(Validation::email("abc.efg@cakephp.org\n", true));
         $this->assertFalse(Validation::email('abc.efg@caphpkeinvalid.com', true));
     }
 
@@ -2299,6 +2303,9 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::url('[1::2::3]'));
     }
 
+    /**
+     * Tests accepted UUID versions and rejects malformed values.
+     */
     public function testUuid(): void
     {
         // v0
@@ -2317,6 +2324,67 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::uuid('550e8400-e29b-11d4-a71-446655440000'));
         $this->assertFalse(Validation::uuid('550e8400-e29b-11d-a716-446655440000'));
         $this->assertFalse(Validation::uuid('550e8400-e29-11d4-a716-446655440000'));
+        $this->assertFalse(Validation::uuid("550e8400-e29b-11d4-a716-446655440000\n"));
+    }
+
+    /**
+     * Supplies valid values for built-in patterns that should match the entire input.
+     */
+    public static function trailingLineFeedProvider(): array
+    {
+        return [
+            'ASCII alphanumeric' => [Validation::asciiAlphaNumeric(...), 'abc123'],
+            'positive natural number' => [Validation::naturalNumber(...), '123'],
+            'natural number allowing zero' => [Validation::naturalNumber(...), '0', true],
+            'integer' => [Validation::isInteger(...), '-123'],
+            'decimal' => [Validation::decimal(...), '-12.34'],
+            'decimal requiring fractional digits' => [Validation::decimal(...), '-12.34', true],
+            'decimal with fixed precision' => [Validation::decimal(...), '-12.34', 2],
+            'leading currency symbol' => [Validation::money(...), '$123.45'],
+            'trailing currency symbol' => [Validation::money(...), '123.45$', 'right'],
+            'year month day' => [Validation::date(...), '2024-12-27', 'ymd'],
+            'day month year' => [Validation::date(...), '31-12-2024', 'dmy'],
+            'day month leap year' => [Validation::date(...), '29-02-2024', 'dmy'],
+            'dmy day 1-28' => [Validation::date(...), '27-12-2024', 'dmy'],
+            'month day year' => [Validation::date(...), '12-31-2024', 'mdy'],
+            'month day leap year' => [Validation::date(...), '02-29-2024', 'mdy'],
+            'mdy day 1-28' => [Validation::date(...), '12-27-2024', 'mdy'],
+            'day named month year' => [Validation::date(...), '27 December 2024', 'dMy'],
+            'named month day year' => [Validation::date(...), 'December 27, 2024', 'Mdy'],
+            'named month year' => [Validation::date(...), 'December 2024', 'My'],
+            'month year' => [Validation::date(...), '12/2024', 'my'],
+            'year month' => [Validation::date(...), '2024/12', 'ym'],
+            'year' => [Validation::date(...), '2024', 'y'],
+            '24-hour time' => [Validation::time(...), '13:45:59.123'],
+            '12-hour time' => [Validation::time(...), '1:45 pm'],
+            'ISO 8601 date' => [Validation::iso8601(...), '2024-12-27'],
+            'ISO 8601 timestamp' => [Validation::iso8601(...), '2024-12-27T13:45:59Z'],
+            'ISO 8601 datetime in UTC' => [Validation::datetime(...), '2024-12-27T13:45:59Z', 'iso8601'],
+            'ISO 8601 datetime with an offset' => [Validation::datetime(...), '2024-12-27T13:45:59+02:00', 'iso8601'],
+            'ISO 8601 datetime with fractional seconds' => [Validation::datetime(...), '2024-12-27T13:45:59.123', 'iso8601'],
+            'email' => [Validation::email(...), 'person@example.com'],
+            'URL without scheme' => [Validation::url(...), 'example.com'],
+            'URL with required scheme' => [Validation::url(...), 'https://example.com', true],
+            'coordinate pair' => [Validation::geoCoordinate(...), '51.5, 0.1'],
+            'latitude' => [Validation::latitude(...), '51.5'],
+            'longitude' => [Validation::longitude(...), '0.1'],
+            'card fast check' => [Validation::creditCard(...), '349106433773483'],
+            'card all brands' => [Validation::creditCard(...), '349106433773483', 'all'],
+            'Diners card' => [Validation::creditCard(...), '38801277489875', ['diners']],
+            'Mastercard' => [Validation::creditCard(...), '5526443162217562', ['mc']],
+            'Switch card' => [Validation::creditCard(...), '4936387053303824', ['switch']],
+            'IBAN' => [Validation::iban(...), 'BR1500000000000010932840814P2'],
+        ];
+    }
+
+    /**
+     * Tests that a final line feed makes an otherwise valid value fail validation.
+     */
+    #[DataProvider('trailingLineFeedProvider')]
+    public function testRejectsTrailingLineFeed(callable $validate, string $value, mixed ...$arguments): void
+    {
+        $this->assertTrue($validate($value, ...$arguments));
+        $this->assertFalse($validate($value . "\n", ...$arguments));
     }
 
     /**

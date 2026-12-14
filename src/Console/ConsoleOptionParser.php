@@ -330,8 +330,6 @@ class ConsoleOptionParser
     }
 
     /**
-     * Gets the epilog.
-     *
      * @return string The value of the epilog.
      */
     public function getEpilog(): string
