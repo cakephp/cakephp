@@ -138,8 +138,6 @@ class ServerCommand extends Command
     }
 
     /**
-     * Runs the command.
-     *
      * @param string $command The command to run
      * @return int The exit code
      */

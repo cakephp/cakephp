@@ -625,8 +625,6 @@ class Table implements
     }
 
     /**
-     * Sets the display field.
-     *
      * @param array<string>|string $field Name to be used as display field.
      * @return $this
      */
@@ -799,8 +797,6 @@ class Table implements
     }
 
     /**
-     * Add a behavior.
-     *
      * Adds a behavior to this table's behavior collection. Behaviors
      * provide an easy way to create horizontally re-usable features
      * that can provide trait like functionality, and allow for events
@@ -2746,14 +2742,18 @@ class Table implements
                 '_primary' => true,
             ]);
 
-        $failed = $this->executeTransaction(function () use ($entities, $options) {
+        /** @var \Cake\Datasource\EntityInterface|null $failed */
+        $failed = null;
+        $this->executeTransaction(function () use ($entities, $options, &$failed): bool {
             foreach ($entities as $entity) {
                 if (!$this->processDelete($entity, $options)) {
-                    return $entity;
+                    $failed = $entity;
+
+                    return false;
                 }
             }
 
-            return null;
+            return true;
         }, $options['atomic']);
 
         if ($failed === null && $this->transactionCommitted($options['atomic'], $options['_primary'])) {

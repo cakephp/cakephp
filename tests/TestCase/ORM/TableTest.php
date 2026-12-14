@@ -3657,6 +3657,48 @@ class TableTest extends TestCase
     }
 
     /**
+     * Test that deleteMany() keeps all the records when one of them can't be deleted.
+     */
+    public function testDeleteManyFailed(): void
+    {
+        $table = $this->getTableLocator()->get('users');
+        $table->rulesChecker()->addDelete(fn(EntityInterface $entity) => $entity->id !== 2);
+
+        $committed = 0;
+        $table->getEventManager()->on('Model.afterDeleteCommit', function () use (&$committed): void {
+            $committed++;
+        });
+
+        $expectedCount = $table->find()->count();
+        $entities = $table->find()->orderBy(['id' => 'ASC'])->limit(3)->toArray();
+
+        $this->assertFalse($table->deleteMany($entities));
+        $this->assertSame($expectedCount, $table->find()->count());
+        $this->assertSame(0, $committed);
+    }
+
+    /**
+     * Test that deleteManyOrFail() keeps all the records when one of them can't be deleted.
+     */
+    public function testDeleteManyOrFailFailed(): void
+    {
+        $table = $this->getTableLocator()->get('users');
+        $table->rulesChecker()->addDelete(fn(EntityInterface $entity) => $entity->id !== 2);
+
+        $expectedCount = $table->find()->count();
+        $entities = $table->find()->orderBy(['id' => 'ASC'])->limit(3)->toArray();
+
+        try {
+            $table->deleteManyOrFail($entities);
+            $this->fail('Exception was not thrown');
+        } catch (PersistenceFailedException $e) {
+            $this->assertSame($entities[1], $e->getEntity());
+        }
+
+        $this->assertSame($expectedCount, $table->find()->count());
+    }
+
+    /**
      * test hasField()
      */
     public function testHasField(): void

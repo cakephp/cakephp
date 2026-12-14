@@ -3,7 +3,7 @@ parameters:
 		-
 			message: '#^Function Cake\\I18n\\__d not found\.$#'
 			identifier: function.notFound
-			count: 64
+			count: 66
 			path: Validator.php
 
 		-

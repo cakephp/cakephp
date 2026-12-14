@@ -101,8 +101,6 @@ class CachedCollection implements CollectionInterface
     }
 
     /**
-     * Set a cacher.
-     *
      * @param \Psr\SimpleCache\CacheInterface $cacher Cacher object
      * @return $this
      */
@@ -114,8 +112,6 @@ class CachedCollection implements CollectionInterface
     }
 
     /**
-     * Get a cacher.
-     *
      * @return \Psr\SimpleCache\CacheInterface $cacher Cacher object
      */
     public function getCacher(): CacheInterface

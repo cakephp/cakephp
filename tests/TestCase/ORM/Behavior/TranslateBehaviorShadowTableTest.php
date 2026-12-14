@@ -47,6 +47,7 @@ class TranslateBehaviorShadowTableTest extends TranslateBehaviorEavTest
         'core.TagsShadowTranslations',
         'core.SpecialTagsTranslations',
         'core.SectionsTranslations',
+        'core.Translates',
     ];
 
     /**

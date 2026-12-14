@@ -1184,6 +1184,12 @@ class RouteTest extends TestCase
         $result = $route->parse('/posts/foo%20bar', 'GET');
         $this->assertSame('foo bar', $result['slug']);
 
+        $result = $route->parse('/posts/c++', 'GET');
+        $this->assertSame('c++', $result['slug']);
+
+        $result = $route->parse('/posts/c++%20notes', 'GET');
+        $this->assertSame('c++ notes', $result['slug']);
+
         $result = $route->parse('/posts%2ffoo', 'GET');
         $this->assertNull($result, 'encoded / should not count as real / ');
     }

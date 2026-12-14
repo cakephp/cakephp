@@ -149,8 +149,6 @@ class App
     }
 
     /**
-     * _classExistsInBase
-     *
      * Test isolation wrapper
      *
      * @param string $name Class name.

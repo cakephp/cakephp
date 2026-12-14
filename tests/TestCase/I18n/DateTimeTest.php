@@ -272,6 +272,37 @@ class DateTimeTest extends TestCase
     }
 
     /**
+     * Data provider for testTimeAgoInWordsCalendar
+     *
+     * @return array<string, array<string>>
+     */
+    public static function timeAgoCalendarProvider(): array
+    {
+        return [
+            'one day less than 10 years' => ['2016-12-14', '2026-12-13', '9 years, 11 months, 4 weeks, 1 day'],
+            'one day less than a year' => ['2025-12-14', '2026-12-13', '11 months, 4 weeks, 1 day'],
+            'exactly a year' => ['2025-12-14', '2026-12-14', '1 year'],
+            'days after February' => ['2021-12-20', '2023-03-12', '1 year, 2 months, 2 weeks, 6 days'],
+            'less than a month in March' => ['2021-01-30', '2021-03-01', '4 weeks, 2 days'],
+        ];
+    }
+
+    /**
+     * Tests that the difference in years, months and days is the one of the calendar in both directions.
+     */
+    #[DataProvider('timeAgoCalendarProvider')]
+    public function testTimeAgoInWordsCalendar(string $past, string $future, string $expected): void
+    {
+        $options = ['accuracy' => 'day', 'end' => '+20 years'];
+
+        DateTime::setTestNow($future);
+        $this->assertSame($expected . ' ago', (new DateTime($past))->timeAgoInWords($options));
+
+        DateTime::setTestNow($past);
+        $this->assertSame($expected, (new DateTime($future))->timeAgoInWords($options));
+    }
+
+    /**
      * Test the format option of timeAgoInWords()
      */
     public function testTimeAgoInWordsWithFormat(): void

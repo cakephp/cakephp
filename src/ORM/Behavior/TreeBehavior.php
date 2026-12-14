@@ -160,7 +160,7 @@ class TreeBehavior extends Behavior
      */
     public function afterSave(EventInterface $event, EntityInterface $entity): void
     {
-        if (!$this->config['level'] || $entity->isNew()) {
+        if (!$this->config['level'] || $entity->isNew() || !$entity->isDirty($this->config['parent'])) {
             return;
         }
 
@@ -558,12 +558,29 @@ class TreeBehavior extends Behavior
             [$config['parent'] => $parent],
             [$config['parent'] => $node->get($primary)],
         );
+        $fields = [$config['parent'], $config['left'], $config['right']];
+
+        if ($config['level']) {
+            $query = $this->scope($this->table->updateQuery());
+            $levelField = new IdentifierExpression($config['level']);
+            $query
+                ->set($query->expr()->equals($levelField, $query->expr([$levelField, '1'])->setConjunction('-')))
+                ->where(
+                    fn(QueryExpression $exp) => $exp
+                        ->greaterThan($config['leftField'], $left)
+                        ->lessThan($config['rightField'], $right),
+                )
+                ->execute();
+
+            $node->set($config['level'], 0);
+            $fields[] = $config['level'];
+        }
+
+        $edge = $this->getMax();
         $this->sync(1, '-', 'BETWEEN ' . ($left + 1) . ' AND ' . ($right - 1));
         $this->sync(2, '-', "> {$right}");
-        $edge = $this->getMax();
-        $node->set($config['left'], $edge + 1);
-        $node->set($config['right'], $edge + 2);
-        $fields = [$config['parent'], $config['left'], $config['right']];
+        $node->set($config['left'], $edge - 1);
+        $node->set($config['right'], $edge);
 
         $this->table->updateAll($node->extract($fields), [$primary => $node->get($primary)]);
 

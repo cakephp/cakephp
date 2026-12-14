@@ -31,8 +31,6 @@ class StatusCode extends StatusCodeBase
     }
 
     /**
-     * Failure description
-     *
      * @param mixed $other Expected code
      */
     protected function failureDescription(mixed $other): string

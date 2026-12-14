@@ -507,8 +507,6 @@ class ViewBuilder implements JsonSerializable
     }
 
     /**
-     * Get the config merge strategy.
-     *
      * @return self::MERGE_DEEP|self::MERGE_SHALLOW
      */
     public function getConfigMergeStrategy(): string

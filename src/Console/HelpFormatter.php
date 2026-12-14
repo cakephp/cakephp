@@ -55,8 +55,6 @@ class HelpFormatter
     }
 
     /**
-     * Set the alias
-     *
      * @param string $alias The alias
      */
     public function setAlias(string $alias): void
