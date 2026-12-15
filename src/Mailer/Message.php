@@ -809,7 +809,7 @@ class Message implements JsonSerializable
     private function validateHeaderKeys(array $headers): void
     {
         foreach (array_keys($headers) as $key) {
-            if (!preg_match('/^[A-Za-z][A-Za-z0-9-_]+$/', $key)) {
+            if (!preg_match('/^[A-Za-z][A-Za-z0-9-_]+\z/', $key)) {
                 throw new InvalidArgumentException("The key `{$key}` is not a valid header key.");
             }
         }
@@ -905,6 +905,11 @@ class Message implements JsonSerializable
             $headers['Content-Type'] = 'text/html; charset=' . $this->getContentTypeCharset();
         }
         $headers['Content-Transfer-Encoding'] = $this->getContentTransferEncoding();
+        $isMultipart = $this->attachments || $this->emailFormat === static::MESSAGE_BOTH;
+        if ($isMultipart && in_array($headers['Content-Transfer-Encoding'], ['base64', 'quoted-printable'], true)) {
+            // Only the parts are encoded. The message itself must not have these encodings, see RFC 2045, section 6.4.
+            $headers['Content-Transfer-Encoding'] = '7bit';
+        }
 
         return $headers;
     }
@@ -956,11 +961,17 @@ class Message implements JsonSerializable
             if ($email === $alias) {
                 $return[] = $email;
             } else {
-                $encoded = $this->encodeForHeader($alias);
-                if (preg_match('/[^a-z0-9+\-\\=? ]/i', $encoded)) {
-                    $encoded = '"' . addcslashes($encoded, '"\\') . '"';
+                $name = $this->encodeForHeader($alias);
+                $encodedWords = '';
+                // Words in front of the first one that needs encoding aren't encoded. Only they can be quoted,
+                // as encoded words aren't decoded in quotes, see RFC 2047, section 5.
+                if (preg_match('/^(.*?)(\s*(?:=\?[^?\s]+\?B\?[a-z0-9+\/=]+\?=(?:\r\n )?)+)$/isD', $name, $matches)) {
+                    [, $name, $encodedWords] = $matches;
                 }
-                $return[] = sprintf('%s <%s>', $encoded, $email);
+                if (preg_match('/[^a-z0-9+\-\\=? ]/i', $name)) {
+                    $name = '"' . addcslashes($name, '"\\') . '"';
+                }
+                $return[] = sprintf('%s <%s>', $name . $encodedWords, $email);
             }
         }
 
