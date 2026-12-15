@@ -38,8 +38,6 @@ return RectorConfig::configure()
         \Rector\CodeQuality\Rector\If_\SimplifyIfReturnBoolRector::class,
         \Rector\CodeQuality\Rector\Include_\AbsolutizeRequireAndIncludePathRector::class,
         \Rector\CodeQuality\Rector\Isset_\IssetOnPropertyObjectToPropertyExistsRector::class,
-        \Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector::class,
-        \Rector\CodingStyle\Rector\ClassMethod\NewlineBeforeNewAssignSetRector::class,
         \Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector::class,
         \Rector\DeadCode\Rector\Cast\RecastingRemovalRector::class,
         \Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector::class => [
@@ -50,16 +48,10 @@ return RectorConfig::configure()
         \Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector::class => [
             __DIR__ . '/tests/test_app',
         ],
-        \Rector\DeadCode\Rector\MethodCall\RemoveNullArgOnNullDefaultParamRector::class => [
-            __DIR__ . '/tests/TestCase/Database/Expression/QueryExpressionTest.php',
-            __DIR__ . '/tests/TestCase/ORM/Query/QueryRegressionTest.php',
-        ],
         \Rector\DeadCode\Rector\Node\RemoveNonExistingVarAnnotationRector::class,
         \Rector\Php56\Rector\FuncCall\PowToExpRector::class,
-        \Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector::class,
         \Rector\Php81\Rector\Property\ReadOnlyPropertyRector::class,
         \Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector::class,
-        \Rector\CodingStyle\Rector\ClassLike\NewlineBetweenClassLikeStmtsRector::class,
         \Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector::class,
         \Rector\TypeDeclaration\Rector\Closure\AddClosureNeverReturnTypeRector::class,
         \Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeRector::class,
