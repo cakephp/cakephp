@@ -1930,7 +1930,7 @@ class ValidationTest extends TestCase
             ['+1234', null, true],
             [(float)1234, null, true],
             [(float)1234, null, true],
-            [(int)1234, null, true],
+            [1234, null, true],
 
             // value, null, false
             ['', null, false],
@@ -1961,7 +1961,7 @@ class ValidationTest extends TestCase
             ['', true, false],
             ['string', true, false],
             ['1234.', true, false],
-            [(int)1234, true, false],
+            [1234, true, false],
             ['1234', true, false],
             ['-1234', true, false],
             ['+1234', true, false],
@@ -1989,7 +1989,7 @@ class ValidationTest extends TestCase
             [.00, 2, false],
             [(float)1234, 1, false],
             [(float)1234, 1, false],
-            [(int)1234, 1, false],
+            [1234, 1, false],
             [1234.5678, 3, false],
             [-1234.5678, 3, false],
             [1234.5678, 3, false],
