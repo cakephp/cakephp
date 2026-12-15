@@ -905,6 +905,11 @@ class Message implements JsonSerializable
             $headers['Content-Type'] = 'text/html; charset=' . $this->getContentTypeCharset();
         }
         $headers['Content-Transfer-Encoding'] = $this->getContentTransferEncoding();
+        $isMultipart = $this->attachments || $this->emailFormat === static::MESSAGE_BOTH;
+        if ($isMultipart && in_array($headers['Content-Transfer-Encoding'], ['base64', 'quoted-printable'], true)) {
+            // Only the parts are encoded. The message itself must not have these encodings, see RFC 2045, section 6.4.
+            $headers['Content-Transfer-Encoding'] = '7bit';
+        }
 
         return $headers;
     }

@@ -23,6 +23,7 @@ use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use Laminas\Diactoros\UploadedFile;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use ReflectionClass;
 use TestApp\Mailer\TestMessage;
 use function Cake\Core\env;
@@ -1331,6 +1332,26 @@ HTML;
 
         $charset = $this->message->setHeaderCharset('Shift_JIS');
         $this->assertSame('Shift_JIS', $charset->getHeaderCharset());
+    }
+
+    /**
+     * Tests that only the parts of a multipart message are encoded, not the message itself.
+     */
+    #[TestWith(['base64'])]
+    #[TestWith(['quoted-printable'])]
+    public function testTransferEncodingOfMultipartMessage(string $encoding): void
+    {
+        $message = new Message(['transferEncoding' => $encoding]);
+        $message->setBody(['text' => 'Text', 'html' => '<p>Html</p>']);
+        $this->assertSame($encoding, $message->getHeaders()['Content-Transfer-Encoding']);
+
+        $message->setEmailFormat(Message::MESSAGE_BOTH);
+        $this->assertSame('7bit', $message->getHeaders()['Content-Transfer-Encoding']);
+        $this->assertSame(2, substr_count($message->getBodyString(), "Content-Transfer-Encoding: {$encoding}"));
+
+        $message->setEmailFormat(Message::MESSAGE_TEXT);
+        $message->setAttachments(['file.txt' => ['data' => 'Data', 'mimetype' => 'text/plain']]);
+        $this->assertSame('7bit', $message->getHeaders()['Content-Transfer-Encoding']);
     }
 
     /**
