@@ -23,6 +23,7 @@ use Cake\Mailer\Transport\DebugTransport;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use ReflectionClass;
 use TestApp\Mailer\TestMessage;
 
@@ -403,6 +404,7 @@ HTML;
             ["part-\ntwo"],
             ["part-\rtwo"],
             ["part-\r\ntwo"],
+            ["part-two\n"],
             ["part-\ttwo"],
             ['part two'],
         ];
@@ -713,6 +715,24 @@ HTML;
     }
 
     /**
+     * Tests that encoded words aren't quoted, but all special characters in front of them are.
+     */
+    public function testFormatAddressEncodedWords(): void
+    {
+        $result = $this->message->formatAddress(['cake@cakephp.org' => 'Ярослав']);
+        $this->assertSame(['=?UTF-8?B?0K/RgNC+0YHQu9Cw0LI=?= <cake@cakephp.org>'], $result);
+
+        $result = $this->message->formatAddress(['cake@cakephp.org' => 'Last, Ярослав']);
+        $this->assertSame(['"Last," =?UTF-8?B?0K/RgNC+0YHQu9Cw0LI=?= <cake@cakephp.org>'], $result);
+
+        $result = $this->message->formatAddress(['cake@cakephp.org' => 'Foo <other@example.com>, Ярослав']);
+        $this->assertSame(
+            ['"Foo <other@example.com>," =?UTF-8?B?0K/RgNC+0YHQu9Cw0LI=?= <cake@cakephp.org>'],
+            $result,
+        );
+    }
+
+    /**
      * testFormatAddressJapanese
      */
     public function testFormatAddressJapanese(): void
@@ -723,12 +743,12 @@ HTML;
         $this->assertSame($expected, $result);
 
         $result = $this->message->formatAddress(['cake@cakephp.org' => '寿限無寿限無五劫の擦り切れ海砂利水魚の水行末雲来末風来末食う寝る処に住む処やぶら小路の藪柑子パイポパイポパイポのシューリンガンシューリンガンのグーリンダイグーリンダイのポンポコピーのポンポコナーの長久命の長助']);
-        $expected = ["\"=?ISO-2022-JP?B?GyRCPHc4Qkw1PHc4Qkw1OF45ZSROOyQkakBaJGwzJDo9TXg/ZTV7GyhC?=\r\n" .
+        $expected = ["=?ISO-2022-JP?B?GyRCPHc4Qkw1PHc4Qkw1OF45ZSROOyQkakBaJGwzJDo9TXg/ZTV7GyhC?=\r\n" .
             " =?ISO-2022-JP?B?GyRCJE4/ZTlUS3YxQE1oS3ZJd01oS3Y/KSQmPzIkaz1oJEs9OyRgGyhC?=\r\n" .
             " =?ISO-2022-JP?B?GyRCPWgkZCRWJGk+Lk8pJE5pLjQ7O1IlUSUkJV0lUSUkJV0lUSUkGyhC?=\r\n" .
             " =?ISO-2022-JP?B?GyRCJV0kTiU3JWUhPCVqJXMlLCVzJTclZSE8JWolcyUsJXMkTiUwGyhC?=\r\n" .
             " =?ISO-2022-JP?B?GyRCITwlaiVzJUAlJCUwITwlaiVzJUAlJCROJV0lcyVdJTMlVCE8GyhC?=\r\n" .
-            ' =?ISO-2022-JP?B?GyRCJE4lXSVzJV0lMyVKITwkTkQ5NVdMPyRORDk9dRsoQg==?=" <cake@cakephp.org>'];
+            ' =?ISO-2022-JP?B?GyRCJE4lXSVzJV0lMyVKITwkTkQ5NVdMPyRORDk9dRsoQg==?= <cake@cakephp.org>'];
         $this->assertSame($expected, $result);
     }
 
@@ -1309,6 +1329,26 @@ HTML;
 
         $charset = $this->message->setHeaderCharset('Shift_JIS');
         $this->assertSame('Shift_JIS', $charset->getHeaderCharset());
+    }
+
+    /**
+     * Tests that only the parts of a multipart message are encoded, not the message itself.
+     */
+    #[TestWith(['base64'])]
+    #[TestWith(['quoted-printable'])]
+    public function testTransferEncodingOfMultipartMessage(string $encoding): void
+    {
+        $message = new Message(['transferEncoding' => $encoding]);
+        $message->setBody(['text' => 'Text', 'html' => '<p>Html</p>']);
+        $this->assertSame($encoding, $message->getHeaders()['Content-Transfer-Encoding']);
+
+        $message->setEmailFormat(Message::MESSAGE_BOTH);
+        $this->assertSame('7bit', $message->getHeaders()['Content-Transfer-Encoding']);
+        $this->assertSame(2, substr_count($message->getBodyString(), "Content-Transfer-Encoding: {$encoding}"));
+
+        $message->setEmailFormat(Message::MESSAGE_TEXT);
+        $message->setAttachments(['file.txt' => ['data' => 'Data', 'mimetype' => 'text/plain']]);
+        $this->assertSame('7bit', $message->getHeaders()['Content-Transfer-Encoding']);
     }
 
     /**
