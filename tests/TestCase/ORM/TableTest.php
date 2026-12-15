@@ -3639,7 +3639,7 @@ class TableTest extends TestCase
     public function testDeleteManyFailed(): void
     {
         $table = $this->getTableLocator()->get('users');
-        $table->rulesChecker()->addDelete(fn(EntityInterface $entity) => $entity->id !== 2);
+        $table->rulesChecker()->addDelete(fn(EntityInterface $entity): bool => $entity->id !== 2);
 
         $committed = 0;
         $table->getEventManager()->on('Model.afterDeleteCommit', function () use (&$committed): void {
@@ -3660,7 +3660,7 @@ class TableTest extends TestCase
     public function testDeleteManyOrFailFailed(): void
     {
         $table = $this->getTableLocator()->get('users');
-        $table->rulesChecker()->addDelete(fn(EntityInterface $entity) => $entity->id !== 2);
+        $table->rulesChecker()->addDelete(fn(EntityInterface $entity): bool => $entity->id !== 2);
 
         $expectedCount = $table->find()->count();
         $entities = $table->find()->orderBy(['id' => 'ASC'])->limit(3)->toArray();
