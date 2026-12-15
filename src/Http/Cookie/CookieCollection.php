@@ -374,8 +374,6 @@ class CookieCollection implements IteratorAggregate, Countable
         $uri = $request->getUri();
         $host = static::normalizeDomain($uri->getHost());
         $path = $uri->getPath() ?: '/';
-        $separator = strrpos($path, '/');
-        $defaultPath = $separator === false || $separator === 0 ? '/' : substr($path, 0, $separator);
 
         // The default is the directory of the request path.
         // https://datatracker.ietf.org/doc/html/rfc6265#section-5.1.4
