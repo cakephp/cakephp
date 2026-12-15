@@ -24,6 +24,4 @@ use Stringable;
  * Implementations must escape any untrusted values included in their markup.
  * This contract does not bypass attribute escaping or explicit calls to h().
  */
-interface HtmlStringableInterface extends Stringable
-{
-}
+interface HtmlStringableInterface extends Stringable {}

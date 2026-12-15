@@ -438,11 +438,14 @@ class StringTemplateTest extends TestCase
             'new_class',
             'class',
         );
-        $this->assertEquals([
-            'class' => ['current_class', 'new_class'],
-            'other_index1' => false,
-            'type' => 'text',
-        ], $result);
+        $this->assertEquals(
+            [
+                'class' => ['current_class', 'new_class'],
+                'other_index1' => false,
+                'type' => 'text',
+            ],
+            $result,
+        );
 
         $result = $this->template->addClass(
             [
@@ -453,11 +456,14 @@ class StringTemplateTest extends TestCase
             'new_class',
             'my_class',
         );
-        $this->assertEquals([
-            'other_index1' => false,
-            'type' => 'text',
-            'my_class' => ['current_class', 'new_class'],
-        ], $result);
+        $this->assertEquals(
+            [
+                'other_index1' => false,
+                'type' => 'text',
+                'my_class' => ['current_class', 'new_class'],
+            ],
+            $result,
+        );
 
         $result = $this->template->addClass(
             [
@@ -469,12 +475,15 @@ class StringTemplateTest extends TestCase
             'new_class',
             'nonexistent',
         );
-        $this->assertEquals([
-            'class' => [
-                'current_class',
-                'text',
+        $this->assertEquals(
+            [
+                'class' => [
+                    'current_class',
+                    'text',
+                ],
+                'nonexistent' => ['new_class'],
             ],
-            'nonexistent' => ['new_class'],
-        ], $result);
+            $result,
+        );
     }
 }

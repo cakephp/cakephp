@@ -57,7 +57,5 @@ class TestExceptionRenderer implements ExceptionRendererInterface
      *
      * @param \Psr\Http\Message\ResponseInterface|string $output The output or response to send.
      */
-    public function write(ResponseInterface|string $output): void
-    {
-    }
+    public function write(ResponseInterface|string $output): void {}
 }

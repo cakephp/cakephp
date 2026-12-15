@@ -19,7 +19,5 @@ class NonPublicMethodListener
      * @param \Cake\Event\EventInterface $event Dispatched event.
      */
     #[EventListener('Order.afterPlace')]
-    protected function handle(EventInterface $event): void
-    {
-    }
+    protected function handle(EventInterface $event): void {}
 }
