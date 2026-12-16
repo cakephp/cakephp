@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see \Cake\Validation\Validation::compareWith()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class CompareWith implements ValidationAttributeInterface
+readonly class CompareWith implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

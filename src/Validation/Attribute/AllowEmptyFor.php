@@ -24,7 +24,7 @@ use Closure;
  * Configure the {@see Validator::allowEmptyFor()} setting on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class AllowEmptyFor implements ValidationAttributeInterface
+readonly class AllowEmptyFor implements ValidationAttributeInterface
 {
     /**
      * Set the options for this setting.

@@ -24,7 +24,7 @@ use Closure;
  * Configure the {@see Validator::notEmptyFile()} setting on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class NotEmptyFile implements ValidationAttributeInterface
+readonly class NotEmptyFile implements ValidationAttributeInterface
 {
     /**
      * Set the options for this setting.

@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see Validator::greaterThan()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class GreaterThan implements ValidationAttributeInterface
+readonly class GreaterThan implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

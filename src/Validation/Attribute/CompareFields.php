@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see \Cake\Validation\Validation::compareFields()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class CompareFields implements ValidationAttributeInterface
+readonly class CompareFields implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

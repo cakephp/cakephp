@@ -24,7 +24,7 @@ use Closure;
  * Configure the {@see Validator::allowEmptyArray()} setting on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class AllowEmptyArray implements ValidationAttributeInterface
+readonly class AllowEmptyArray implements ValidationAttributeInterface
 {
     /**
      * Set the options for this setting.

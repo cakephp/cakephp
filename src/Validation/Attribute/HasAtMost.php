@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see Validator::hasAtMost()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class HasAtMost implements ValidationAttributeInterface
+readonly class HasAtMost implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

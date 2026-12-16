@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see \Cake\Validation\Validation::custom()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class Custom implements ValidationAttributeInterface
+readonly class Custom implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

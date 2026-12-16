@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see Validator::notEqualToField()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class NotEqualToField implements ValidationAttributeInterface
+readonly class NotEqualToField implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

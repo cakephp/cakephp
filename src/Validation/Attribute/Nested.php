@@ -25,7 +25,7 @@ use Closure;
  * Validates a nested array using property attributes or a configured validator.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class Nested implements ValidationAttributeInterface
+readonly class Nested implements ValidationAttributeInterface
 {
     /**
      * Select the validator for the nested array.

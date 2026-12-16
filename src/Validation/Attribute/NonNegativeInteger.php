@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see Validator::nonNegativeInteger()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class NonNegativeInteger implements ValidationAttributeInterface
+readonly class NonNegativeInteger implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.
