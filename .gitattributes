@@ -77,7 +77,6 @@ src/Datasource/phpstan-baseline.neon export-ignore
 src/Datasource/tests/ export-ignore
 src/Event/.gitattributes export-ignore
 src/Event/phpstan.neon.dist export-ignore
-src/Event/phpstan-baseline.neon export-ignore
 src/Form/.gitattributes export-ignore
 src/Form/phpstan.neon.dist export-ignore
 src/Form/phpstan-baseline.neon export-ignore
