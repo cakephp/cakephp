@@ -109,7 +109,7 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
                 }
             }
             if ($hasComponents) {
-                $controller = $reflection->newInstance(request: $request, components: $components);
+                $controller = $reflection->newInstanceArgs(['request' => $request, 'components' => $components]);
             } else {
                 $controller = $reflection->newInstance($request);
             }
