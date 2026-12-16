@@ -471,6 +471,16 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
     }
 
     /**
+     * Create a fresh validator for a class referenced by a nested validation attribute.
+     *
+     * Subclasses can configure the child validator before its field rules are loaded.
+     */
+    protected function createNestedValidator(): self
+    {
+        return new self();
+    }
+
+    /**
      * Adds a new rule to a field's rule set. If second argument is an array
      * then rules list for the field will be replaced with second argument and
      * third argument will be ignored.
