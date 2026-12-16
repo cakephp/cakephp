@@ -509,7 +509,7 @@ class ControllerTest extends TestCase
     {
         $Controller = new Controller(new ServerRequest());
 
-        $response = $Controller->redirect('http://cakephp.org', (int)$code);
+        $response = $Controller->redirect('http://cakephp.org', $code);
         $this->assertSame($response, $Controller->getResponse());
         $this->assertSame($code, $response->getStatusCode());
         $this->assertSame('http://cakephp.org', $response->getHeaderLine('Location'));

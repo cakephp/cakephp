@@ -69,7 +69,7 @@ class XmlTest extends TestCase
         $xml = '<tag>value</tag>';
         $obj = Xml::build($xml);
         $this->assertInstanceOf(SimpleXMLElement::class, $obj);
-        $this->assertSame('tag', (string)$obj->getName());
+        $this->assertSame('tag', $obj->getName());
         $this->assertSame('value', (string)$obj);
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?><tag>value</tag>';

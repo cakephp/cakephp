@@ -39,7 +39,6 @@ return RectorConfig::configure()
         \Rector\CodeQuality\Rector\Include_\AbsolutizeRequireAndIncludePathRector::class,
         \Rector\CodeQuality\Rector\Isset_\IssetOnPropertyObjectToPropertyExistsRector::class,
         \Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector::class,
-        \Rector\DeadCode\Rector\Cast\RecastingRemovalRector::class,
         \Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector::class => [
             __DIR__ . '/tests/test_app',
         ],

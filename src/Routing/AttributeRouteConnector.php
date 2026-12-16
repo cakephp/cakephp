@@ -629,7 +629,7 @@ class AttributeRouteConnector
 
         [, $controllerPath] = explode('\\Controller\\', $className, 2);
         $parts = explode('\\', $controllerPath);
-        $controllerClass = (string)array_pop($parts);
+        $controllerClass = array_pop($parts);
 
         if (!str_ends_with($controllerClass, 'Controller')) {
             return null;

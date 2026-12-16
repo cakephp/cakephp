@@ -89,7 +89,7 @@ class BannerHelper extends Helper
         ];
         foreach ($args as $line) {
             $lineLength = mb_strlen($line);
-            $linePadding = (int)max($this->padding, $bannerLength - $lineLength - $this->padding);
+            $linePadding = max($this->padding, $bannerLength - $lineLength - $this->padding);
 
             $lines[] = $start .
                 str_repeat(' ', $this->padding) .
