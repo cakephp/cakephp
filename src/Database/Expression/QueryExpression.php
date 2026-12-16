@@ -408,7 +408,7 @@ class QueryExpression implements ExpressionInterface, Countable
         ExpressionInterface|array|string $values,
         ?string $type = null,
     ) {
-        $or = new static([], $this->getTypeMap(), 'OR');
+        $or = new self([], $this->getTypeMap(), 'OR');
         $or
             ->in($field, $values, $type)
             ->isNull($field);
@@ -430,7 +430,7 @@ class QueryExpression implements ExpressionInterface, Countable
         ExpressionInterface|array|string $values,
         ?string $type = null,
     ) {
-        $or = new static([], $this->getTypeMap(), 'OR');
+        $or = new self([], $this->getTypeMap(), 'OR');
         $or
             ->notIn($field, $values, $type)
             ->isNull($field);
@@ -678,7 +678,7 @@ class QueryExpression implements ExpressionInterface, Countable
             $numericKey = is_numeric($k);
 
             if ($c instanceof Closure) {
-                $expr = new static([], $typeMap);
+                $expr = new self([], $typeMap);
                 $c = $c($expr, $this);
             }
 
@@ -710,12 +710,12 @@ class QueryExpression implements ExpressionInterface, Countable
             }
 
             if ($numericKey && $isArray || $isOperator) {
-                $this->_conditions[] = new static($c, $typeMap, $numericKey ? 'AND' : $k);
+                $this->_conditions[] = new self($c, $typeMap, $numericKey ? 'AND' : $k);
                 continue;
             }
 
             if ($isNot) {
-                $this->_conditions[] = new UnaryExpression('NOT', new static($c, $typeMap));
+                $this->_conditions[] = new UnaryExpression('NOT', new self($c, $typeMap));
                 continue;
             }
 

@@ -45,7 +45,7 @@ parameters:
 		-
 			message: '#^Unsafe usage of new static\(\)\.$#'
 			identifier: new.static
-			count: 9
+			count: 4
 			path: src/Database/Expression/QueryExpression.php
 
 		-
@@ -59,12 +59,6 @@ parameters:
 			identifier: constructor.unusedParameter
 			count: 1
 			path: src/Error/Renderer/ConsoleExceptionRenderer.php
-
-		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
-			count: 1
-			path: src/Event/EventManager.php
 
 		-
 			message: '#^Constructor of class Cake\\Http\\Client\\Auth\\Digest has an unused parameter \$options\.$#'
