@@ -81,8 +81,6 @@ abstract class TestCase extends BaseTestCase
      */
     private array $pluginsBeforeTest = [];
 
-    private ?PhpError $capturedError = null;
-
     /**
      * Overrides SimpleTestCase::skipIf to provide a boolean return value
      *
@@ -129,12 +127,12 @@ abstract class TestCase extends BaseTestCase
         $default = error_reporting();
         error_reporting($errorLevel);
 
-        $this->capturedError = null;
+        $capturedError = null;
         set_error_handler(
-            function (int $code, string $description, string $file, int $line): bool {
+            function (int $code, string $description, string $file, int $line) use (&$capturedError): bool {
                 $trace = Debugger::trace(['start' => 1, 'format' => 'points']);
                 assert(is_array($trace));
-                $this->capturedError = new PhpError($code, $description, $file, $line, $trace);
+                $capturedError = new PhpError($code, $description, $file, $line, $trace);
 
                 return true;
             },
@@ -147,11 +145,11 @@ abstract class TestCase extends BaseTestCase
             restore_error_handler();
             error_reporting($default);
         }
-        if ($this->capturedError === null) {
+        if (!$capturedError instanceof PhpError) {
             $this->fail('No error was captured');
         }
 
-        return $this->capturedError;
+        return $capturedError;
     }
 
     /**
@@ -844,7 +842,7 @@ abstract class TestCase extends BaseTestCase
             $matches = false;
             if (isset($assertion['attrs'])) {
                 /**
-                 * @var array<string, mixed> $assertion
+                 * @var array{explains: list<string>, attrs: non-empty-list<non-empty-string>} $assertion
                  * @var string $string
                  */
                 $string = $this->assertAttributes($assertion, $string, $fullDebug, $regex);
@@ -857,7 +855,7 @@ abstract class TestCase extends BaseTestCase
 
             // If 'attrs' is not present then the array is just a regular int-offset one
             /**
-             * @var array<int, mixed> $assertion
+             * @var array{string, string, int<1, max>} $assertion
              */
             [$description, $expressions, $itemNum] = $assertion;
             $expression = '';
@@ -1013,7 +1011,7 @@ abstract class TestCase extends BaseTestCase
      *
      * @template T of \Cake\ORM\Table
      * @param class-string<T>|string $alias The model to get a mock for.
-     * @param array<string> $methods The list of methods to mock
+     * @param list<non-empty-string> $methods The list of methods to mock
      * @param array<string, mixed> $options The config data for the mock's constructor.
      * @throws \Cake\ORM\Exception\MissingTableClassException
      * @return ($alias is class-string<T> ? T&\PHPUnit\Framework\MockObject\MockObject : \Cake\ORM\Table&\PHPUnit\Framework\MockObject\MockObject)
