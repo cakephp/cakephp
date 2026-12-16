@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see Validator::utf8()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class Utf8 implements ValidationAttributeInterface
+readonly class Utf8 implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

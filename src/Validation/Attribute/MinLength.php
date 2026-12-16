@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see Validator::minLength()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class MinLength implements ValidationAttributeInterface
+readonly class MinLength implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

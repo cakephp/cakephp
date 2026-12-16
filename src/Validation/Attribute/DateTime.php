@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see Validator::dateTime()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class DateTime implements ValidationAttributeInterface
+readonly class DateTime implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

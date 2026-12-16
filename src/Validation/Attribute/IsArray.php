@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see Validator::array()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class IsArray implements ValidationAttributeInterface
+readonly class IsArray implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

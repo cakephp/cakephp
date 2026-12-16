@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see \Cake\Validation\Validation::equalTo()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class EqualTo implements ValidationAttributeInterface
+readonly class EqualTo implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

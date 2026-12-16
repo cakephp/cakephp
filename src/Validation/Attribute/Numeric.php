@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see Validator::numeric()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class Numeric implements ValidationAttributeInterface
+readonly class Numeric implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see \Cake\Validation\Validation::enumOnly()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class EnumOnly implements ValidationAttributeInterface
+readonly class EnumOnly implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see Validator::equalToField()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class EqualToField implements ValidationAttributeInterface
+readonly class EqualToField implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

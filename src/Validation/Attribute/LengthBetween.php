@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see Validator::lengthBetween()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class LengthBetween implements ValidationAttributeInterface
+readonly class LengthBetween implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.
