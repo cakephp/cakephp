@@ -1073,7 +1073,7 @@ abstract class TestCase extends BaseTestCase
             return $method->name;
         }, $reflection->getMethods());
 
-        $existingMethods = array_intersect($classMethods, $methods);
+        $existingMethods = array_values(array_intersect($classMethods, $methods));
         /** @var list<non-empty-string> $nonExistingMethods */
         $nonExistingMethods = array_diff($methods, $existingMethods);
 
