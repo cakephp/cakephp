@@ -882,7 +882,7 @@ abstract class TestCase extends BaseTestCase
             $matches = false;
             if (isset($assertion['attrs'])) {
                 /**
-                 * @var array<string, mixed> $assertion
+                 * @var array{explains: list<string>, attrs: non-empty-list<non-empty-string>} $assertion
                  * @var string $string
                  */
                 $string = $this->_assertAttributes($assertion, $string, $fullDebug, $regex);
@@ -895,7 +895,7 @@ abstract class TestCase extends BaseTestCase
 
             // If 'attrs' is not present then the array is just a regular int-offset one
             /**
-             * @var array<int, mixed> $assertion
+             * @var array{string, string, int<1, max>} $assertion
              */
             [$description, $expressions, $itemNum] = $assertion;
             $expression = '';
