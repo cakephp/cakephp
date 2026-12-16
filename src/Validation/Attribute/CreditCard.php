@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see Validator::creditCard()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class CreditCard implements ValidationAttributeInterface
+readonly class CreditCard implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

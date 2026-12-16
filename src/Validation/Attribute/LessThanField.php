@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see Validator::lessThanField()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class LessThanField implements ValidationAttributeInterface
+readonly class LessThanField implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

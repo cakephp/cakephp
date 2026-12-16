@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see \Cake\Validation\Validation::iso8601()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class Iso8601 implements ValidationAttributeInterface
+readonly class Iso8601 implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

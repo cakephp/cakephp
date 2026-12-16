@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see \Cake\Validation\Validation::imageHeight()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class ImageHeight implements ValidationAttributeInterface
+readonly class ImageHeight implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see Validator::email()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class Email implements ValidationAttributeInterface
+readonly class Email implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

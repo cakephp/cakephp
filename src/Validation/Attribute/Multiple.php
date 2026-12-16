@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see \Cake\Validation\Validation::multiple()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class Multiple implements ValidationAttributeInterface
+readonly class Multiple implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

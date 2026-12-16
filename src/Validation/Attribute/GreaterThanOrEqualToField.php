@@ -24,7 +24,7 @@ use Closure;
  * Add the {@see Validator::greaterThanOrEqualToField()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class GreaterThanOrEqualToField implements ValidationAttributeInterface
+readonly class GreaterThanOrEqualToField implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

@@ -25,7 +25,7 @@ use Closure;
  * Validates each array in a collection using property attributes or a configured validator.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class NestedMany implements ValidationAttributeInterface
+readonly class NestedMany implements ValidationAttributeInterface
 {
     /**
      * Select the validator for each array in the collection.
