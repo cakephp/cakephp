@@ -26,7 +26,6 @@ use Traversable;
  *
  * @extends \Cake\Collection\Collection<mixed, mixed>
  * @implements \RecursiveIterator<mixed, mixed>
- * @phpstan-consistent-constructor
  */
 class NestIterator extends Collection implements RecursiveIterator
 {
@@ -59,7 +58,7 @@ class NestIterator extends Collection implements RecursiveIterator
     {
         $property = $this->_propertyExtractor($this->_nestKey);
 
-        return new static($property($this->current()), $this->_nestKey);
+        return new self($property($this->current()), $this->_nestKey);
     }
 
     /**

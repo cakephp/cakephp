@@ -29,8 +29,6 @@ use Psr\Http\Server\MiddlewareInterface;
 
 /**
  * Provides features for building routes and parsing/matching URLs to routes.
- *
- * @phpstan-consistent-constructor
  */
 class RouteBuilder
 {
@@ -943,7 +941,7 @@ class RouteBuilder
         unset($params['_namePrefix']);
 
         $params += $this->_params;
-        $builder = new static($this->_collection, $path, $params, [
+        $builder = new self($this->_collection, $path, $params, [
             'routeClass' => $this->_routeClass,
             'extensions' => $this->_extensions,
             'namePrefix' => $namePrefix,

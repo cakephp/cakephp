@@ -25,8 +25,6 @@ use InvalidArgumentException;
  * for a table once a query is provided and delegates the job of creating the
  * required joins and decorating the results so that those associations can be
  * part of the result set.
- *
- * @phpstan-consistent-constructor
  */
 class EagerLoader
 {
@@ -238,7 +236,7 @@ class EagerLoader
      */
     public function setMatching(string $associationPath, ?Closure $builder = null, array $options = [])
     {
-        $this->_matching ??= new static();
+        $this->_matching ??= new self();
 
         $options += ['joinType' => SelectQuery::JOIN_TYPE_INNER];
         $sharedOptions = ['negateMatch' => false, 'matching' => true] + $options;
@@ -269,7 +267,7 @@ class EagerLoader
      */
     public function getMatching(): array
     {
-        $this->_matching ??= new static();
+        $this->_matching ??= new self();
 
         return $this->_matching->getContain();
     }
