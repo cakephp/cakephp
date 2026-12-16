@@ -22,6 +22,7 @@ use Cake\Database\Schema\TableSchema;
 use Cake\Form\Form;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
+use Cake\Validation\Attribute\Email;
 use Cake\Validation\Attribute\Integer;
 use Cake\Validation\Attribute\MaxLength;
 use Cake\Validation\Attribute\Nested;
@@ -31,8 +32,10 @@ use Cake\Validation\Validation;
 use Cake\Validation\ValidationRule;
 use Cake\Validation\Validator;
 use Cake\View\Form\FormContext;
+use Closure;
 use InvalidArgumentException;
 use Mockery;
+use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClass;
 use ReflectionFunction;
@@ -351,6 +354,84 @@ class ValidationAttributeTest extends TestCase
             ]),
         );
         $this->assertSame([], $validator->validate(['children' => [['label' => 'broken']]], false));
+    }
+
+    /**
+     * Nested attributes use the parent's factory to build validators with independent field rules.
+     */
+    public function testNestedAttributesUseParentValidatorFactory(): void
+    {
+        $source = new class {
+            /**
+             * Address validated with the application's fallback message.
+             */
+            #[Email]
+            public string $email;
+
+            /**
+             * Address with a field-specific message.
+             */
+            #[Email(message: 'Enter a backup email address')]
+            public string $backup_email;
+
+            /**
+             * Contact submitted as a nested record.
+             */
+            #[Nested(self::class)]
+            public array $contact;
+
+            /**
+             * Contacts submitted as a list of nested records.
+             */
+            #[NestedMany(self::class)]
+            public array $contacts;
+        };
+        $validator = new class ('Enter a work email address') extends Validator {
+            /**
+             * Set the application's default email validation message.
+             */
+            public function __construct(private readonly string $emailMessage)
+            {
+                parent::__construct();
+            }
+
+            /**
+             * Apply the configured fallback when the email rule has no explicit message.
+             */
+            #[Override]
+            public function email(
+                string $field,
+                bool $checkMX = false,
+                ?string $message = null,
+                Closure|string|null $when = null,
+            ): static {
+                return parent::email($field, $checkMX, $message ?? $this->emailMessage, $when);
+            }
+
+            /**
+             * Pass the application's message to a fresh child validator.
+             */
+            #[Override]
+            protected function createNestedValidator(): Validator
+            {
+                return new self($this->emailMessage);
+            }
+        };
+        $validator->addFrom($source::class)->requirePresence('registration_id');
+
+        $contact = ['email' => 'invalid', 'backup_email' => 'invalid'];
+        $contactErrors = [
+            'email' => ['email' => 'Enter a work email address'],
+            'backup_email' => ['email' => 'Enter a backup email address'],
+        ];
+        $this->assertSame(
+            ['contact' => $contactErrors, 'contacts' => [$contactErrors]],
+            $validator->validate([
+                'registration_id' => '123',
+                'contact' => $contact,
+                'contacts' => [$contact],
+            ]),
+        );
     }
 
     /**
