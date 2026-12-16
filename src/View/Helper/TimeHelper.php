@@ -324,10 +324,9 @@ class TimeHelper extends Helper
         ];
         $options['timezone'] = $this->_getTimezone($options['timezone']);
         if ($options['timezone'] && $dateTime instanceof DateTimeInterface) {
-            if ($dateTime instanceof DateTime) {
-                $dateTime = clone $dateTime;
+            if (!$dateTime instanceof DateTime) {
+                $dateTime = new DateTime($dateTime);
             }
-            /** @var \DateTimeImmutable|\DateTime $dateTime */
             $dateTime = $dateTime->setTimezone($options['timezone']);
             unset($options['timezone']);
         }
