@@ -48,7 +48,7 @@ class PropertyMetadataFactoryTest extends TestCase
     }
 
     /**
-     * The cache reuses reflection handles and keeps lookups isolated by class.
+     * Looking up cached declarations leaves unindexed classes cold and reuses indexed handles.
      */
     public function testForClassCachesDeclarationsByClass(): void
     {
@@ -59,9 +59,12 @@ class PropertyMetadataFactoryTest extends TestCase
             public string $description;
         };
 
+        $this->assertNull(PropertyMetadataFactory::cachedForClass($child::class));
+
         $properties = PropertyMetadataFactory::forClass($child::class);
 
         $this->assertCount(1, $properties['title']);
+        $this->assertSame($properties, PropertyMetadataFactory::cachedForClass($child::class));
         $this->assertSame($properties, PropertyMetadataFactory::forClass($child::class));
         $this->assertArrayNotHasKey('description', PropertyMetadataFactory::forClass(PropertyMetadataParent::class));
     }

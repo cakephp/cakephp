@@ -57,4 +57,15 @@ class PropertyMetadataFactory
 
         return static::$propertiesByClass[$className] = $properties;
     }
+
+    /**
+     * Return the cached declarations for a class, or null until the class is indexed.
+     *
+     * @param class-string $className The class to look up.
+     * @return array<string, non-empty-list<\ReflectionProperty>>|null
+     */
+    public static function cachedForClass(string $className): ?array
+    {
+        return static::$propertiesByClass[$className] ?? null;
+    }
 }
