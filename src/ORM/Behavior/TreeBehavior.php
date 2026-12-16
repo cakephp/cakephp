@@ -966,14 +966,7 @@ class TreeBehavior extends Behavior
         $fresh = $this->_table->find()
             ->select($fields)
             ->where([$this->_table->aliasField($primaryKey) => $entity->get($primaryKey)])
-            ->first();
-
-        if (!$fresh instanceof EntityInterface) {
-            throw new RecordNotFoundException(sprintf(
-                'Record not found in table `%s`.',
-                $this->_table->getTable(),
-            ));
-        }
+            ->firstOrFail();
 
         foreach ($fields as $field) {
             $entity->set($field, $fresh->get($field), ['guard' => false]);
