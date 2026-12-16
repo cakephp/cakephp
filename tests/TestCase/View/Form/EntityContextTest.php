@@ -22,6 +22,7 @@ use Cake\Collection\Collection;
 use Cake\Core\Exception\CakeException;
 use Cake\ORM\Entity;
 use Cake\TestSuite\TestCase;
+use Cake\Validation\Enum\When;
 use Cake\Validation\Validator;
 use Cake\View\Form\EntityContext;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -1345,8 +1346,8 @@ class EntityContextTest extends TestCase
         $comments->setValidator('custom', $validator);
 
         $validator = new Validator();
-        $validator->requirePresence('article_id', 'create');
-        $validator->requirePresence('tag_id', 'create');
+        $validator->requirePresence('article_id', When::Create);
+        $validator->requirePresence('tag_id', When::Create);
         $articlesTags->setValidator('default', $validator);
     }
 

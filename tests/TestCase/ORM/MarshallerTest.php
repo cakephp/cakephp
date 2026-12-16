@@ -23,6 +23,7 @@ use Cake\ORM\Association;
 use Cake\ORM\Entity;
 use Cake\ORM\Marshaller;
 use Cake\TestSuite\TestCase;
+use Cake\Validation\Enum\When;
 use Cake\Validation\Validator;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -3365,10 +3366,10 @@ class MarshallerTest extends TestCase
         $entity->clean();
 
         $this->articles->getValidator()
-            ->requirePresence('thing', 'update')
-            ->requirePresence('id', 'update')
+            ->requirePresence('thing', When::Update)
+            ->requirePresence('id', When::Update)
             ->add('author_id', 'numeric', ['rule' => 'numeric'])
-            ->add('id', 'numeric', ['rule' => 'numeric', 'on' => 'update']);
+            ->add('id', 'numeric', ['rule' => 'numeric', 'on' => When::Update]);
 
         $expected = clone $entity;
         $result = $marshall->merge($expected, $data, []);
@@ -3378,7 +3379,7 @@ class MarshallerTest extends TestCase
         $this->assertNotEmpty($result->getError('thing'));
         $this->assertEmpty($result->getError('id'));
 
-        $this->articles->getValidator()->requirePresence('thing', 'create');
+        $this->articles->getValidator()->requirePresence('thing', When::Create);
         $result = $marshall->merge($entity, $data, []);
 
         $this->assertEmpty($result->getError('thing'));
@@ -3405,8 +3406,8 @@ class MarshallerTest extends TestCase
         $entity->clean();
 
         $this->articles->getValidator()
-            ->requirePresence('thing', 'update')
-            ->add('author_id', 'numeric', ['rule' => 'numeric', 'on' => 'update']);
+            ->requirePresence('thing', When::Update)
+            ->add('author_id', 'numeric', ['rule' => 'numeric', 'on' => When::Update]);
 
         $expected = clone $entity;
         $result = $marshall->merge($expected, $data, []);

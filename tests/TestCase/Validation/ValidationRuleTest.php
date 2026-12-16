@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Validation;
 
 use Cake\TestSuite\TestCase;
+use Cake\Validation\Enum\When;
 use Cake\Validation\ValidationRule;
 use Closure;
 
@@ -89,13 +90,13 @@ class ValidationRuleTest extends TestCase
     {
         $data = 'some data';
 
-        $Rule = new ValidationRule(Closure::fromCallable($this->willFail(...)), on: 'create');
+        $Rule = new ValidationRule(Closure::fromCallable($this->willFail(...)), on: When::Create);
         $this->assertFalse($Rule->process($data, ['newRecord' => true]));
 
-        $Rule = new ValidationRule(Closure::fromCallable($this->willFail(...)), on: 'update');
+        $Rule = new ValidationRule(Closure::fromCallable($this->willFail(...)), on: When::Update);
         $this->assertTrue($Rule->process($data, ['newRecord' => true]));
 
-        $Rule = new ValidationRule(Closure::fromCallable($this->willFail(...)), on: 'update');
+        $Rule = new ValidationRule(Closure::fromCallable($this->willFail(...)), on: When::Update);
         $this->assertFalse($Rule->process($data, ['newRecord' => false]));
     }
 

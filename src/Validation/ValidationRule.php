@@ -20,6 +20,7 @@ declare(strict_types=1);
  */
 namespace Cake\Validation;
 
+use Cake\Validation\Enum\When;
 use Closure;
 use ReflectionFunction;
 
@@ -30,13 +31,15 @@ use ReflectionFunction;
 class ValidationRule
 {
     /**
-     * Constructor
+     * Configure the rule and the condition under which it runs.
+     *
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|null $on When the rule applies.
      */
     public function __construct(
         public readonly Closure $callable,
         public readonly ?string $name = null,
         public readonly ?string $message = null,
-        public readonly Closure|string|null $on = null,
+        public readonly When|Closure|null $on = null,
         public readonly bool $last = false,
         public readonly array $pass = [],
     ) {
@@ -100,11 +103,8 @@ class ValidationRule
      */
     protected function skip(array $context): bool
     {
-        if (is_string($this->on)) {
-            $newRecord = $context['newRecord'];
-
-            return ($this->on === Validator::WHEN_CREATE && !$newRecord)
-                || ($this->on === Validator::WHEN_UPDATE && $newRecord);
+        if ($this->on instanceof When) {
+            return !$this->on->matches($context['newRecord']);
         }
 
         if ($this->on !== null) {
