@@ -29,6 +29,8 @@ use Psr\Http\Server\MiddlewareInterface;
 
 /**
  * Provides features for building routes and parsing/matching URLs to routes.
+ *
+ * @phpstan-consistent-constructor
  */
 class RouteBuilder
 {

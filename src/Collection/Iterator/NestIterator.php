@@ -26,6 +26,7 @@ use Traversable;
  *
  * @extends \Cake\Collection\Collection<mixed, mixed>
  * @implements \RecursiveIterator<mixed, mixed>
+ * @phpstan-consistent-constructor
  */
 class NestIterator extends Collection implements RecursiveIterator
 {

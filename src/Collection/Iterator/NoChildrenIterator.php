@@ -28,6 +28,7 @@ use RecursiveIterator;
  * @template TValue
  * @extends \Cake\Collection\Collection<TKey, TValue>
  * @implements \RecursiveIterator<TKey, TValue>
+ * @phpstan-consistent-constructor
  */
 class NoChildrenIterator extends Collection implements RecursiveIterator
 {
