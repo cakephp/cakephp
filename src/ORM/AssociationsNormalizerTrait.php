@@ -96,7 +96,6 @@ trait AssociationsNormalizerTrait
      * - Special data keys start with underscore: _joinData, _ids
      *
      * @param array $options The options array to check.
-     * @return bool
      */
     protected function _shouldExtractAssociations(array $options): bool
     {

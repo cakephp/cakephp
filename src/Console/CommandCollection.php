@@ -75,7 +75,7 @@ class CommandCollection implements IteratorAggregate, Countable
                 ),
             );
         }
-        if (!preg_match('/^[^\s]+(?:(?: [^\s]+){1,2})?$/ui', $name)) {
+        if (!preg_match('/^[^\s]+(?:(?: [^\s]+){1,2})?\z/ui', $name)) {
             throw new InvalidArgumentException(
                 "The command name `{$name}` is invalid. Names can only be a maximum of three words.",
             );
@@ -136,7 +136,6 @@ class CommandCollection implements IteratorAggregate, Countable
      * Check whether the named shell exists in the collection.
      *
      * @param string $name The named shell.
-     * @return bool
      */
     public function has(string $name): bool
     {
@@ -173,8 +172,6 @@ class CommandCollection implements IteratorAggregate, Countable
      * Implementation of Countable.
      *
      * Get the number of commands in the collection.
-     *
-     * @return int
      */
     public function count(): int
     {

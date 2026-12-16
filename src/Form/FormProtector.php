@@ -34,8 +34,6 @@ class FormProtector
 {
     /**
      * Fields list.
-     *
-     * @var array
      */
     protected array $fields = [];
 
@@ -48,8 +46,6 @@ class FormProtector
 
     /**
      * Error message providing detail for failed validation.
-     *
-     * @var string|null
      */
     protected ?string $debugMessage = null;
 
@@ -59,7 +55,6 @@ class FormProtector
      * @param mixed $formData Form data.
      * @param string $url URL form was POSTed to.
      * @param string $sessionId Session id for hash generation.
-     * @return bool
      */
     public function validate(mixed $formData, string $url, string $sessionId): bool
     {
@@ -126,7 +121,13 @@ class FormProtector
 
         foreach ($this->unlockedFields as $unlockField) {
             $unlockParts = explode('.', $unlockField);
-            if (array_values(array_intersect($field, $unlockParts)) === $unlockParts) {
+            $fieldParts = array_values($field);
+            // Only match exact or tail of fields.
+            // Historically, unlocks matched *anywhere* but that been restricted.
+            if (
+                $fieldParts === $unlockParts ||
+                array_slice($fieldParts, count($unlockParts) * -1) === $unlockParts
+            ) {
                 return $this;
             }
         }
@@ -182,7 +183,10 @@ class FormProtector
     /**
      * Add to the list of fields that are currently unlocked.
      *
-     * Unlocked fields are not included in the field hash.
+     * Unlocked fields are not included in the field hash. Fields
+     * are suffix matched so `id` will unlock `Comments.id`.
+     * However, to unlock a field with a locked value (like a hidden input)
+     * you need to provide an exact match for the field name.
      *
      * @param string $name The dot separated name for the field.
      * @return $this
@@ -193,9 +197,15 @@ class FormProtector
             $this->unlockedFields[] = $name;
         }
 
-        $index = array_search($name, $this->fields, true);
-        if ($index !== false) {
-            unset($this->fields[$index]);
+        $nameParts = explode('.', $name);
+        foreach ($this->fields as $index => $field) {
+            if (
+                is_int($index) &&
+                is_string($field) &&
+                array_slice(explode('.', $field), count($nameParts) * -1) === $nameParts
+            ) {
+                unset($this->fields[$index]);
+            }
         }
         unset($this->fields[$name]);
 
@@ -204,8 +214,6 @@ class FormProtector
 
     /**
      * Get validation error message.
-     *
-     * @return string|null
      */
     public function getError(): ?string
     {
@@ -287,7 +295,6 @@ class FormProtector
      * Return the fields list for the hash calculation
      *
      * @param array $formData Data array
-     * @return array
      */
     protected function extractFields(array $formData): array
     {
@@ -331,11 +338,17 @@ class FormProtector
         /** @var string $key */
         foreach ($fieldList as $i => $key) {
             $isLocked = in_array($key, $locked, true);
+            $keyParts = explode('.', (string)$key);
 
             foreach ($unlockedFields as $off) {
                 $off = explode('.', $off);
-                $field = array_values(array_intersect(explode('.', $key), $off));
-                $isUnlocked = ($field === $off);
+
+                // Unlocked fields match exactly, or tail suffix.
+                // Historically, unlocks matched *anywhere* but that been restricted.
+                $isUnlocked = (
+                    $keyParts === $off ||
+                    array_slice($keyParts, count($off) * -1) === $off
+                );
                 if ($isUnlocked) {
                     break;
                 }
@@ -428,7 +441,6 @@ class FormProtector
      * @param array<string> $unlockedFields Unlocked fields.
      * @param string $url Form URL.
      * @param string $sessionId Session Id.
-     * @return string
      */
     protected function generateHash(array $fields, array $unlockedFields, string $url, string $sessionId): string
     {

@@ -141,8 +141,6 @@ class AppTest extends TestCase
      *  suffix
      *  existsInBase (Base meaning App or plugin namespace)
      *  expected return value
-     *
-     * @return array
      */
     public static function classNameProvider(): array
     {
@@ -196,8 +194,6 @@ class AppTest extends TestCase
      *  type
      *  suffix
      *  expected return value
-     *
-     * @return array
      */
     public static function shortNameProvider(): array
     {

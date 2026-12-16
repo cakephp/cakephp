@@ -41,15 +41,11 @@ class CorsBuilder
 
     /**
      * The request's Origin header value
-     *
-     * @var string
      */
     protected string $_origin;
 
     /**
      * Whether the request was over SSL.
-     *
-     * @var bool
      */
     protected bool $_isSsl;
 

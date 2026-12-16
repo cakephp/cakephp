@@ -31,8 +31,6 @@ class CookieTest extends TestCase
 {
     /**
      * Generate invalid cookie names.
-     *
-     * @return array
      */
     public static function invalidNameProvider(): array
     {
@@ -475,6 +473,51 @@ class CookieTest extends TestCase
         $result = Cookie::createFromHeaderString($header);
 
         $this->assertSame('', $result->getValue());
+    }
+
+    /**
+     * @return array<string, array<mixed>>
+     */
+    public static function headerAttributesProvider(): array
+    {
+        $defaults = ['path' => '/default', 'domain' => 'example.com', 'secure' => false, 'httpOnly' => false];
+
+        return [
+            'path without value' => ['path', $defaults],
+            'empty path' => ['Path=', $defaults],
+            'relative path' => ['Path=articles', $defaults],
+            'path with equal sign' => ['Path=/a=b', ['path' => '/a=b'] + $defaults],
+            'whitespace' => ['Path = /app ; Secure ', ['path' => '/app', 'secure' => true] + $defaults],
+            'domain without value' => ['domain', $defaults],
+            'empty domain' => ['Domain=', $defaults],
+            'uppercase domain' => ['Domain=WWW.Example.com', ['domain' => 'www.example.com'] + $defaults],
+            'flags with value' => ['Secure=true; HttpOnly=1', ['secure' => true, 'httpOnly' => true] + $defaults],
+            'expires without value' => ['expires', $defaults],
+            'invalid max-age' => ['Max-Age=abc', $defaults],
+            'samesite without value' => ['samesite', $defaults],
+        ];
+    }
+
+    /**
+     * Test that unusual attributes are read like in browsers
+     *
+     * @param array<string, mixed> $expected
+     * @link https://datatracker.ietf.org/doc/html/rfc6265#section-5.2
+     */
+    #[DataProvider('headerAttributesProvider')]
+    public function testCreateFromHeaderStringAttributes(string $attributes, array $expected): void
+    {
+        $cookie = Cookie::createFromHeaderString("name=value; {$attributes}", ['path' => '/default', 'domain' => 'example.com']);
+
+        $this->assertSame('value', $cookie->getValue());
+        $this->assertNull($cookie->getExpiry());
+        $this->assertNull($cookie->getSameSite());
+        $this->assertEquals($expected, [
+            'path' => $cookie->getPath(),
+            'domain' => $cookie->getDomain(),
+            'secure' => $cookie->isSecure(),
+            'httpOnly' => $cookie->isHttpOnly(),
+        ]);
     }
 
     public function testDefaults(): void

@@ -63,7 +63,6 @@ class SortableFieldsBuilder
      * associative map format (['key' => 'field', ...]).
      *
      * @param array<mixed> $config Array configuration
-     * @return static
      */
     public static function fromArray(array $config): static
     {
@@ -104,7 +103,6 @@ class SortableFieldsBuilder
      * Create builder from callable factory.
      *
      * @param \Closure $factory Closure that receives builder and returns it
-     * @return static
      */
     public static function fromCallable(Closure $factory): static
     {

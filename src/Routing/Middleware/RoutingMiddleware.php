@@ -63,8 +63,6 @@ class RoutingMiddleware implements MiddlewareInterface
 
     /**
      * Trigger the application's and plugin's routes() hook.
-     *
-     * @return void
      */
     protected function loadRoutes(): void
     {

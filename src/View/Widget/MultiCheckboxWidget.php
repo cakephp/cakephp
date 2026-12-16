@@ -119,7 +119,6 @@ class MultiCheckboxWidget extends BasicWidget
      *
      * @param array<string, mixed> $data The data to generate a checkbox set with.
      * @param \Cake\View\Form\ContextInterface $context The current form context.
-     * @return string
      */
     public function render(array $data, ContextInterface $context): string
     {
@@ -193,7 +192,6 @@ class MultiCheckboxWidget extends BasicWidget
      *
      * @param array<string, mixed> $checkbox An array containing checkbox key/value option pairs
      * @param \Cake\View\Form\ContextInterface $context Context object.
-     * @return string
      */
     protected function _renderInput(array $checkbox, ContextInterface $context): string
     {
@@ -254,7 +252,6 @@ class MultiCheckboxWidget extends BasicWidget
      *
      * @param string $key The key to test.
      * @param array<string>|string|int|false|null $selected The selected values.
-     * @return bool
      */
     protected function _isSelected(string $key, array|string|int|false|null $selected): bool
     {
@@ -274,7 +271,6 @@ class MultiCheckboxWidget extends BasicWidget
      *
      * @param string $key The key to test.
      * @param mixed $disabled The disabled values.
-     * @return bool
      */
     protected function _isDisabled(string $key, mixed $disabled): bool
     {

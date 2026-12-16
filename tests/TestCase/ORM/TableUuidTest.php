@@ -47,8 +47,6 @@ class TableUuidTest extends TestCase
 
     /**
      * Provider for testing that string and binary uuids work the same
-     *
-     * @return array
      */
     public static function uuidTableProvider(): array
     {

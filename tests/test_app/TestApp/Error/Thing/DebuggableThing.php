@@ -8,7 +8,7 @@ class DebuggableThing
     /**
      * @inheritDoc
      */
-    public function __debugInfo()
+    public function __debugInfo(): array
     {
         return ['foo' => 'bar', 'inner' => new self()];
     }

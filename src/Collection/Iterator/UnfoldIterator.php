@@ -65,8 +65,6 @@ class UnfoldIterator extends IteratorIterator implements RecursiveIterator
     /**
      * Returns true as each of the elements in the array represent a
      * list of items
-     *
-     * @return bool
      */
     public function hasChildren(): bool
     {

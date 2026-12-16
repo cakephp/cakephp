@@ -44,8 +44,6 @@ trait TypeMapTrait
 
     /**
      * Returns the existing type map.
-     *
-     * @return \Cake\Database\TypeMap
      */
     public function getTypeMap(): TypeMap
     {

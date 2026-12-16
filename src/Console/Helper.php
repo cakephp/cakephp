@@ -59,7 +59,6 @@ abstract class Helper
      * This method should output content using `$this->_io`.
      *
      * @param array $args The arguments for the helper.
-     * @return void
      */
     abstract public function output(array $args): void;
 }

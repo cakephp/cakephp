@@ -35,27 +35,19 @@ use function Cake\Core\deprecationWarning;
 class MiddlewareDispatcher
 {
     /**
-     * The application that is being dispatched.
-     *
-     * @var \Cake\Core\HttpApplicationInterface
-     */
-    protected HttpApplicationInterface $app;
-
-    /**
      * Constructor
      *
      * @param \Cake\Core\HttpApplicationInterface $app The test case to run.
      */
-    public function __construct(HttpApplicationInterface $app)
-    {
-        $this->app = $app;
+    public function __construct(
+        protected HttpApplicationInterface $app,
+    ) {
     }
 
     /**
      * Resolve the provided URL into a string.
      *
      * @param array|string $url The URL array/string to resolve.
-     * @return string
      * @deprecated 5.1.0 Use IntegrationTestTrait::resolveUrl() instead.
      */
     public function resolveUrl(array|string $url): string
@@ -77,7 +69,6 @@ class MiddlewareDispatcher
      * Convert a URL array into a string URL via routing.
      *
      * @param array $url The url to resolve
-     * @return string
      * @deprecated 5.1.0 Use IntegrationTestTrait::resolveRouter() instead.
      */
     protected function resolveRoute(array $url): string
@@ -112,7 +103,6 @@ class MiddlewareDispatcher
      * Create a PSR7 request from the request spec.
      *
      * @param array<string, mixed> $spec The request spec.
-     * @return \Cake\Http\ServerRequest
      */
     protected function _createRequest(array $spec): ServerRequest
     {

@@ -84,8 +84,6 @@ class Index
      * "Typed property ...::$accessMethod must not be accessed before
      * initialization". This most commonly surfaces via the Migrations plugin's
      * `schema-dump-*.lock` files during `migrations diff`.
-     *
-     * @return void
      */
     public function __wakeup(): void
     {
@@ -134,8 +132,6 @@ class Index
 
     /**
      * Gets the index type.
-     *
-     * @return string
      */
     public function getType(): string
     {
@@ -157,8 +153,6 @@ class Index
 
     /**
      * Gets the index name.
-     *
-     * @return ?string
      */
     public function getName(): ?string
     {
@@ -259,8 +253,6 @@ class Index
 
     /**
      * Get the where clause for partial indexes.
-     *
-     * @return ?string
      */
     public function getWhere(): ?string
     {
@@ -285,8 +277,6 @@ class Index
 
     /**
      * Get the index access method for PostgreSQL.
-     *
-     * @return ?string
      */
     public function getAccessMethod(): ?string
     {

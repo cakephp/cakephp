@@ -44,8 +44,6 @@ class TextExceptionRenderer implements ExceptionRendererInterface
 
     /**
      * Render an exception into a plain text message.
-     *
-     * @return \Psr\Http\Message\ResponseInterface|string
      */
     public function render(): ResponseInterface|string
     {
@@ -63,7 +61,6 @@ class TextExceptionRenderer implements ExceptionRendererInterface
      * Write output to stdout.
      *
      * @param \Psr\Http\Message\ResponseInterface|string $output The output to print.
-     * @return void
      */
     public function write(ResponseInterface|string $output): void
     {

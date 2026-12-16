@@ -93,22 +93,16 @@ abstract class Driver implements LoggerAwareInterface
     /**
      * Indicates whether the driver is doing automatic identifier quoting
      * for all queries
-     *
-     * @var bool
      */
     protected bool $_autoQuoting = false;
 
     /**
      * String used to start a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $_startQuote = '';
 
     /**
      * String used to end a database identifier quoting to make it safe
-     *
-     * @var string
      */
     protected string $_endQuote = '';
 
@@ -121,22 +115,16 @@ abstract class Driver implements LoggerAwareInterface
 
     /**
      * The server version
-     *
-     * @var string|null
      */
     protected ?string $_version = null;
 
     /**
      * Whether to log queries generated during this connection.
-     *
-     * @var bool
      */
     protected bool $logQueries = false;
 
     /**
      * The last number of connection retry attempts.
-     *
-     * @var int
      */
     protected int $connectRetries = 0;
 
@@ -371,9 +359,6 @@ abstract class Driver implements LoggerAwareInterface
     /**
      * Create a QueryException from a PDOException
      *
-     * @param \PDOException $exception
-     * @param \Cake\Database\StatementInterface $statement
-     * @param array|null $params
      * @return \Cake\Database\Exception\QueryException
      */
     protected function createQueryException(
@@ -450,8 +435,6 @@ abstract class Driver implements LoggerAwareInterface
     }
 
     /**
-     * Commits a transaction.
-     *
      * @return bool True on success, false otherwise.
      */
     public function commitTransaction(): bool
@@ -466,8 +449,6 @@ abstract class Driver implements LoggerAwareInterface
     }
 
     /**
-     * Rollbacks a transaction.
-     *
      * @return bool True on success, false otherwise.
      */
     public function rollbackTransaction(): bool
@@ -1028,8 +1009,6 @@ abstract class Driver implements LoggerAwareInterface
     }
 
     /**
-     * Enable query logging.
-     *
      * @return $this
      */
     public function enableQueryLogging()
@@ -1040,8 +1019,6 @@ abstract class Driver implements LoggerAwareInterface
     }
 
     /**
-     * Disable query logging.
-     *
      * @return $this
      */
     public function disableQueryLogging()

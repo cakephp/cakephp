@@ -18,6 +18,7 @@ namespace Cake\I18n;
 
 use Cake\Chronos\ChronosDate;
 use Cake\Chronos\DifferenceFormatterInterface;
+use DateTimeImmutable;
 use DateTimeInterface;
 
 /**
@@ -211,68 +212,16 @@ class RelativeTimeFormatter implements DifferenceFormatterInterface
 
         // If more than a week, then take into account the length of months
         if ($diff >= 604800) {
-            $future = [];
-            [
-                $future['H'],
-                $future['i'],
-                $future['s'],
-                $future['d'],
-                $future['m'],
-                $future['Y'],
-            ] = explode('/', date('H/i/s/d/m/Y', $futureTime));
+            $past = new DateTimeImmutable(date('Y-m-d', $pastTime));
+            $interval = $past->diff(new DateTimeImmutable(date('Y-m-d', $futureTime)));
 
-            $past = [];
-            [
-                $past['H'],
-                $past['i'],
-                $past['s'],
-                $past['d'],
-                $past['m'],
-                $past['Y'],
-            ] = explode('/', date('H/i/s/d/m/Y', $pastTime));
+            $years = $interval->y;
+            $months = $interval->m;
             $weeks = 0;
-            $days = 0;
+            $days = $interval->d;
             $hours = 0;
             $minutes = 0;
             $seconds = 0;
-
-            $years = (int)$future['Y'] - (int)$past['Y'];
-            $months = (int)$future['m'] + (12 * $years) - (int)$past['m'];
-
-            if ($months >= 12) {
-                $years = floor($months / 12);
-                $months -= $years * 12;
-            }
-            if ((int)$future['m'] < (int)$past['m'] && (int)$future['Y'] - (int)$past['Y'] === 1) {
-                $years--;
-            }
-
-            if ((int)$future['d'] >= (int)$past['d']) {
-                $days = (int)$future['d'] - (int)$past['d'];
-            } else {
-                $daysInPastMonth = (int)date('t', $pastTime);
-                $daysInFutureMonth = (int)date('t', (int)mktime(0, 0, 0, (int)$future['m'] - 1, 1, (int)$future['Y']));
-
-                if (!$backwards) {
-                    $days = $daysInPastMonth - (int)$past['d'] + (int)$future['d'];
-                } else {
-                    $days = $daysInFutureMonth - (int)$past['d'] + (int)$future['d'];
-                }
-
-                if ($future['m'] !== $past['m']) {
-                    $months--;
-                }
-            }
-
-            if (!$months && $years >= 1 && $diff < $years * 31536000) {
-                $months = 11;
-                $years--;
-            }
-
-            if ($months >= 12) {
-                $years++;
-                $months -= 12;
-            }
 
             if ($days >= 7) {
                 $weeks = floor($days / 7);

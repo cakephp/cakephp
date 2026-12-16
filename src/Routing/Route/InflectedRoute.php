@@ -29,8 +29,6 @@ class InflectedRoute extends Route
      *
      * Default values need to be inflected so that they match the inflections that match()
      * will create.
-     *
-     * @var array|null
      */
     protected ?array $_inflectedDefaults = null;
 
@@ -94,7 +92,6 @@ class InflectedRoute extends Route
      * Helper method for underscoring keys in a URL array.
      *
      * @param array $url An array of URL keys.
-     * @return array
      */
     protected function _underscore(array $url): array
     {

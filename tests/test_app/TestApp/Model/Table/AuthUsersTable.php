@@ -53,10 +53,8 @@ class AuthUsersTable extends Table
             throw new CakeException(__('Username not defined'));
         }
 
-        $query = $this->find()
+        return $this->find()
             ->where(['username' => $options['username']])
             ->select(['id', 'username', 'password']);
-
-        return $query;
     }
 }

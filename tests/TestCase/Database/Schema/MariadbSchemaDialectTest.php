@@ -324,7 +324,8 @@ CREATE TABLE schema_geometry (
     id INTEGER,
     geo_line LINESTRING,
     geo_geometry GEOMETRY,
-    geo_point POINT
+    geo_point POINT REF_SYSTEM_ID=4326,
+    geo_polygon POLYGON REF_SYSTEM_ID=3857 NOT NULL
 )
 SQL;
         $connection->execute($table);
@@ -369,12 +370,44 @@ SQL;
                 'precision' => null,
                 'length' => null,
                 'comment' => '',
-                'srid' => null,
+                'srid' => 4326,
+            ],
+            'geo_polygon' => [
+                'type' => 'polygon',
+                'null' => false,
+                'default' => null,
+                'precision' => null,
+                'length' => null,
+                'comment' => '',
+                'srid' => 3857,
             ],
         ];
         foreach ($expected as $field => $definition) {
+            $this->assertSame($definition['srid'] ?? null, $result->getColumn($field)['srid'] ?? null, "SRID mismatch in {$field} column");
             $this->assertEquals($definition, $result->getColumn($field), "Mismatch in {$field} column");
         }
+    }
+
+    /**
+     * Mariadb uses `REF_SYSTEM_ID` right after the type instead of a trailing `SRID`.
+     *
+     * Overrides a provider in MysqlSchemaDialectTest
+     *
+     * @return array<array{string, array<string, mixed>, string}>
+     */
+    public static function columnSqlProvider(): array
+    {
+        $cases = array_filter(
+            parent::columnSqlProvider(),
+            fn(array $case) => !str_contains($case[2], ' SRID '),
+        );
+
+        return array_merge($cases, [
+            ['g', ['type' => 'geometry', 'null' => false, 'srid' => 4326], '`g` GEOMETRY REF_SYSTEM_ID=4326 NOT NULL'],
+            ['p', ['type' => 'point', 'null' => false, 'srid' => 4326], '`p` POINT REF_SYSTEM_ID=4326 NOT NULL'],
+            ['l', ['type' => 'linestring', 'null' => false, 'srid' => 4326], '`l` LINESTRING REF_SYSTEM_ID=4326 NOT NULL'],
+            ['p', ['type' => 'polygon', 'null' => false, 'srid' => 4326], '`p` POLYGON REF_SYSTEM_ID=4326 NOT NULL'],
+        ]);
     }
 
     /**

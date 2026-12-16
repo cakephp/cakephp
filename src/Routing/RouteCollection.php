@@ -64,15 +64,11 @@ class RouteCollection
 
     /**
      * A map of middleware names and the related objects.
-     *
-     * @var array
      */
     protected array $_middleware = [];
 
     /**
      * A map of middleware group names and the related middleware names.
-     *
-     * @var array
      */
     protected array $_middlewareGroups = [];
 
@@ -89,7 +85,6 @@ class RouteCollection
      * @param \Cake\Routing\Route\Route $route The route object to add.
      * @param array<string, mixed> $options Additional options for the route. Primarily for the
      *   `_name` option, which enables named routes.
-     * @return void
      */
     public function add(Route $route, array $options = []): void
     {
@@ -426,7 +421,6 @@ class RouteCollection
      * Check if the named middleware group has been created.
      *
      * @param string $name The name of the middleware group to check.
-     * @return bool
      */
     public function hasMiddlewareGroup(string $name): bool
     {
@@ -437,7 +431,6 @@ class RouteCollection
      * Check if the named middleware has been registered.
      *
      * @param string $name The name of the middleware to check.
-     * @return bool
      */
     public function hasMiddleware(string $name): bool
     {
@@ -448,7 +441,6 @@ class RouteCollection
      * Check if the named middleware or middleware group has been registered.
      *
      * @param string $name The name of the middleware to check.
-     * @return bool
      */
     public function middlewareExists(string $name): bool
     {

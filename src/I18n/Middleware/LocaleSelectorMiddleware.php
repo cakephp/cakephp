@@ -31,8 +31,6 @@ class LocaleSelectorMiddleware implements MiddlewareInterface
 {
     /**
      * List of valid locales for the request
-     *
-     * @var array
      */
     protected array $locales = [];
 

@@ -27,7 +27,7 @@ use RuntimeException;
 
 class TestsAppsController extends AppController
 {
-    public function index()
+    public function index(): void
     {
         $var = '';
         if ($this->request->getQuery('var')) {
@@ -39,12 +39,12 @@ class TestsAppsController extends AppController
     /**
      * @return \Cake\Http\Response
      */
-    public function some_method()
+    public function some_method(): Response
     {
         return $this->response->withStringBody('5');
     }
 
-    public function set_action()
+    public function set_action(): void
     {
         $this->set('var', 'string');
         $this->render('index');
@@ -69,7 +69,7 @@ class TestsAppsController extends AppController
     /**
      * @return \Cake\Http\Response
      */
-    public function set_type()
+    public function set_type(): Response
     {
         return $this->response->withType('json');
     }

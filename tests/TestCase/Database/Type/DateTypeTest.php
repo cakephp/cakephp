@@ -133,8 +133,6 @@ class DateTypeTest extends TestCase
 
     /**
      * Data provider for marshal()
-     *
-     * @return array
      */
     public static function marshalProvider(): array
     {

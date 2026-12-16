@@ -494,7 +494,7 @@ class EntityTest extends TestCase
         $entity = new Entity();
         $entity->things = ['a', 'b'];
         $entity->things[] = 'c';
-        $this->assertEquals(['a', 'b', 'c'], $entity->things);
+        $this->assertSame(['a', 'b', 'c'], $entity->things);
     }
 
     /**
@@ -1618,8 +1618,6 @@ class EntityTest extends TestCase
 
     /**
      * Provides empty values
-     *
-     * @return array
      */
     public function emptyNamesProvider(): array
     {

@@ -25,8 +25,6 @@ class MailContains extends MailConstraintBase
 {
     /**
      * Mail type to check contents of
-     *
-     * @var string|null
      */
     protected ?string $type = null;
 

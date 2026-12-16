@@ -32,9 +32,6 @@ class ErrorCodeWaitStrategy implements RetryStrategyInterface
      */
     protected array $errorCodes;
 
-    /**
-     * @var int
-     */
     protected int $retryInterval;
 
     /**

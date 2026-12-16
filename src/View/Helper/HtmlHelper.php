@@ -525,7 +525,6 @@ class HtmlHelper extends Helper
      *
      * @param array{imports?: array<string, string>, scopes?: array<string, array<string, array<string, string>>>, integrity?: array<string, string>} $map Map array.
      * @param array<string, mixed> $options Same options as `UrlHelper::script()`.
-     * @return string
      * @since 5.2.0
      */
     public function importmap(array $map, array $options = []): string
@@ -565,7 +564,6 @@ class HtmlHelper extends Helper
      *
      * @param array $map Import map.
      * @param array<string, mixed> $options Options.
-     * @return array
      */
     protected function getImportPaths(array $map, array $options): array
     {
@@ -628,7 +626,6 @@ class HtmlHelper extends Helper
      *   custom block name.
      *
      * @param array<string, mixed> $options Options for the code block.
-     * @return void
      * @link https://book.cakephp.org/5/en/views/helpers/html.html#creating-inline-javascript-blocks
      */
     public function scriptStart(array $options = []): void
@@ -885,7 +882,6 @@ class HtmlHelper extends Helper
      *
      * @param string $content The content of the row.
      * @param array<string, mixed> $options HTML attributes.
-     * @return string
      */
     public function tableRow(string $content, array $options = []): string
     {
@@ -900,7 +896,6 @@ class HtmlHelper extends Helper
      *
      * @param string $content The content of the cell.
      * @param array<string, mixed> $options HTML attributes.
-     * @return string
      */
     public function tableCell(string $content, array $options = []): string
     {

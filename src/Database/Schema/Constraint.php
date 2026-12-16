@@ -97,8 +97,6 @@ class Constraint
 
     /**
      * Gets the constraint type.
-     *
-     * @return string
      */
     public function getType(): string
     {
@@ -120,8 +118,6 @@ class Constraint
 
     /**
      * Gets the constraint name.
-     *
-     * @return ?string
      */
     public function getName(): ?string
     {

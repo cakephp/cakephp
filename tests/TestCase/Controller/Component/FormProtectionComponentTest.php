@@ -265,7 +265,7 @@ class FormProtectionComponentTest extends TestCase
 
     public function testCallbackReturnResponse(): void
     {
-        $this->FormProtection->setConfig('validationFailureCallback', function (FormProtectionException $exception) {
+        $this->FormProtection->setConfig('validationFailureCallback', function (FormProtectionException $exception): Response {
             return new Response(['body' => 'from callback']);
         });
 

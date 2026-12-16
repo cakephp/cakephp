@@ -33,6 +33,7 @@ use Cake\Datasource\ConnectionManager;
 use Cake\Datasource\EntityInterface;
 use Cake\Datasource\Exception\InvalidPrimaryKeyException;
 use Cake\Datasource\Exception\RecordNotFoundException;
+use Cake\Datasource\ResultSetInterface;
 use Cake\Event\EventInterface;
 use Cake\Event\EventManager;
 use Cake\I18n\DateTime;
@@ -223,13 +224,13 @@ class TableTest extends TestCase
         $table = new Table(['table' => 'users']);
 
         $query = $table->query();
-        $this->assertEquals('users', $query->getRepository()->getTable());
+        $this->assertSame('users', $query->getRepository()->getTable());
 
         $query = $table->selectQuery();
-        $this->assertEquals('users', $query->getRepository()->getTable());
+        $this->assertSame('users', $query->getRepository()->getTable());
 
         $query = $table->subquery();
-        $this->assertEquals('users', $query->getRepository()->getTable());
+        $this->assertSame('users', $query->getRepository()->getTable());
 
         $sql = $query->select(['username'])->sql();
         $this->assertRegExpSql(
@@ -626,7 +627,6 @@ class TableTest extends TestCase
     /**
      * Undocumented function
      *
-     * @return void
      * @deprecated
      */
     public function testFindAllOldStyleOptionsArray(): void
@@ -1210,7 +1210,7 @@ class TableTest extends TestCase
 
         $query->expects($this->once())
             ->method('execute')
-            ->will($this->throwException(new DatabaseException('Not good')));
+            ->willThrowException(new DatabaseException('Not good'));
 
         $table->updateAll(['username' => 'mark'], []);
     }
@@ -1270,7 +1270,7 @@ class TableTest extends TestCase
 
         $query->expects($this->once())
             ->method('execute')
-            ->will($this->throwException(new DatabaseException('Not good')));
+            ->willThrowException(new DatabaseException('Not good'));
 
         $table->deleteAll(['id >' => 4]);
     }
@@ -1426,6 +1426,60 @@ class TableTest extends TestCase
             ],
         ];
         $this->assertSame($expected, $query->toArray());
+    }
+
+    /**
+     * Tests the terminal list() repository method returns the executed key/value result set.
+     */
+    public function testList(): void
+    {
+        $table = new Table([
+            'table' => 'users',
+            'connection' => $this->connection,
+        ]);
+        $table->setDisplayField('username');
+
+        $expected = [
+            1 => 'mariano',
+            2 => 'nate',
+            3 => 'larry',
+            4 => 'garrett',
+        ];
+        $result = $table->list($table->find()->orderBy('id'));
+        $this->assertInstanceOf(ResultSetInterface::class, $result);
+        $this->assertSame($expected, $result->toArray());
+    }
+
+    /**
+     * Tests list() builds a default query when none is passed and honors field options.
+     */
+    public function testListDefaultQueryAndOptions(): void
+    {
+        $table = new Table([
+            'table' => 'users',
+            'connection' => $this->connection,
+        ]);
+        $table->setDisplayField('username');
+
+        $result = $table->list()->toArray();
+        ksort($result);
+        $expected = [
+            1 => 'mariano',
+            2 => 'nate',
+            3 => 'larry',
+            4 => 'garrett',
+        ];
+        ksort($expected);
+        $this->assertSame($expected, $result);
+
+        $grouped = $table->list(
+            $table->find()
+                ->select(['id', 'username', 'odd' => new QueryExpression('id % 2')])
+                ->orderBy('id'),
+            groupField: 'odd',
+        )->toArray();
+        $this->assertSame(['mariano', 'larry'], array_values($grouped[1]));
+        $this->assertSame(['nate', 'garrett'], array_values($grouped[0]));
     }
 
     /**
@@ -1727,7 +1781,6 @@ class TableTest extends TestCase
     /**
      * Test find('list') called with option array instead of named args for backwards compatility
      *
-     * @return void
      * @deprecated
      */
     public function testFindListWithArray(): void
@@ -1881,9 +1934,7 @@ class TableTest extends TestCase
             ->contain(['Authors' => ['Articles' => ['strategy' => 'select']]])
             ->first();
         $this->assertCount(2, $result->author->articles);
-        foreach ($result->author->articles as $article) {
-            $this->assertInstanceOf(Article::class, $article);
-        }
+        $this->assertContainsOnlyInstancesOf(Article::class, $result->author->articles);
     }
 
     /**
@@ -2745,7 +2796,7 @@ class TableTest extends TestCase
         $connection->expects($this->once())->method('begin');
         $connection->expects($this->once())->method('rollback');
         $query->expects($this->once())->method('execute')
-            ->will($this->throwException(new PDOException()));
+            ->willThrowException(new PDOException());
 
         $data = new Entity([
             'username' => 'superuser',
@@ -3206,7 +3257,7 @@ class TableTest extends TestCase
 
             public function buildRules(RulesChecker $rules): RulesChecker
             {
-                return $rules->add(function () {
+                return $rules->add(function (): string {
                     return 'Xyz';
                 });
             }
@@ -3283,7 +3334,7 @@ class TableTest extends TestCase
 
         $articles = $table->getAssociation('Articles')->getTarget();
         $articles->getEventManager()->on('Model.buildRules', function ($event, $rules): void {
-            $rules->addDelete(function ($entity) {
+            $rules->addDelete(function ($entity): bool {
                 if ($entity->author_id === 3) {
                     return false;
                 }
@@ -3317,10 +3368,8 @@ class TableTest extends TestCase
      */
     public function testDeleteNoDependentNoCascade(): void
     {
-        $table = $this->getTableLocator()->get('authors');
-        $table->hasMany('article', [
-            'dependent' => false,
-        ]);
+        $table = $this->getTableLocator()->get('Authors');
+        $table->getAssociation('Articles')->setDependent(false);
 
         $query = $table->find('all')->where(['id' => 1]);
         $entity = $query->first();
@@ -3414,7 +3463,7 @@ class TableTest extends TestCase
         $sections = $this->getTableLocator()->get('Sections');
         $sectionsMembers = $this->getTableLocator()->get('SectionsMembers');
         $sectionsMembers->getEventManager()->on('Model.buildRules', function ($event, $rules): void {
-            $rules->addDelete(function () {
+            $rules->addDelete(function (): bool {
                 return false;
             });
         });
@@ -3451,7 +3500,7 @@ class TableTest extends TestCase
             ->once();
 
         $mock->shouldReceive('dispatch')
-            ->withArgs(function (EventInterface $event) use ($entity, $options) {
+            ->withArgs(function (EventInterface $event) use ($entity, $options): bool {
                 $this->assertSame('Model.beforeDelete', $event->getName());
                 $this->assertEquals(['entity' => $entity, 'options' => $options], $event->getData());
 
@@ -3460,7 +3509,7 @@ class TableTest extends TestCase
             ->once();
 
         $mock->shouldReceive('dispatch')
-            ->withArgs(function (EventInterface $event) use ($entity, $options) {
+            ->withArgs(function (EventInterface $event) use ($entity, $options): bool {
                 $this->assertSame('Model.afterDelete', $event->getName());
                 $this->assertEquals(['entity' => $entity, 'options' => $options], $event->getData());
 
@@ -3469,7 +3518,7 @@ class TableTest extends TestCase
             ->once();
 
         $mock->shouldReceive('dispatch')
-            ->withArgs(function (EventInterface $event) use ($entity, $options) {
+            ->withArgs(function (EventInterface $event) use ($entity, $options): bool {
                 $this->assertSame('Model.afterDeleteCommit', $event->getName());
                 $this->assertEquals(['entity' => $entity, 'options' => $options], $event->getData());
 
@@ -3632,6 +3681,48 @@ class TableTest extends TestCase
     }
 
     /**
+     * Test that deleteMany() keeps all the records when one of them can't be deleted.
+     */
+    public function testDeleteManyFailed(): void
+    {
+        $table = $this->getTableLocator()->get('users');
+        $table->rulesChecker()->addDelete(fn(EntityInterface $entity) => $entity->id !== 2);
+
+        $committed = 0;
+        $table->getEventManager()->on('Model.afterDeleteCommit', function () use (&$committed): void {
+            $committed++;
+        });
+
+        $expectedCount = $table->find()->count();
+        $entities = $table->find()->orderBy(['id' => 'ASC'])->limit(3)->toArray();
+
+        $this->assertFalse($table->deleteMany($entities));
+        $this->assertSame($expectedCount, $table->find()->count());
+        $this->assertSame(0, $committed);
+    }
+
+    /**
+     * Test that deleteManyOrFail() keeps all the records when one of them can't be deleted.
+     */
+    public function testDeleteManyOrFailFailed(): void
+    {
+        $table = $this->getTableLocator()->get('users');
+        $table->rulesChecker()->addDelete(fn(EntityInterface $entity) => $entity->id !== 2);
+
+        $expectedCount = $table->find()->count();
+        $entities = $table->find()->orderBy(['id' => 'ASC'])->limit(3)->toArray();
+
+        try {
+            $table->deleteManyOrFail($entities);
+            $this->fail('Exception was not thrown');
+        } catch (PersistenceFailedException $e) {
+            $this->assertSame($entities[1], $e->getEntity());
+        }
+
+        $this->assertSame($expectedCount, $table->find()->count());
+    }
+
+    /**
      * test hasField()
      */
     public function testHasField(): void
@@ -3700,8 +3791,6 @@ class TableTest extends TestCase
 
     /**
      * Checks that entity is passed into context.
-     *
-     * @return void
      */
     public function testValidatorWithEntityInContext(): void
     {
@@ -4044,7 +4133,7 @@ class TableTest extends TestCase
             ]),
         ];
 
-        $table = $this->getTableLocator()->get('authors');
+        $table = $this->getTableLocator()->get('Authors');
         $this->assertSame($entity, $table->save($entity));
         $this->assertFalse($entity->isNew());
         $this->assertFalse($entity->articles[0]->isNew());
@@ -4060,7 +4149,7 @@ class TableTest extends TestCase
      */
     public function testSaveHasManyOverwrite(): void
     {
-        $table = $this->getTableLocator()->get('authors');
+        $table = $this->getTableLocator()->get('Authors');
 
         $entity = $table->get(3, contain: ['Articles']);
         $data = [
@@ -5643,8 +5732,6 @@ class TableTest extends TestCase
 
     /**
      * Test get() with options array.
-     *
-     * @return void
      */
     public function testGetBackwardsCompatibility(): void
     {
@@ -5792,13 +5879,13 @@ class TableTest extends TestCase
      */
     public function testDebugInfo(): void
     {
-        $articles = $this->getTableLocator()->get('articles');
+        $articles = $this->getTableLocator()->get('Articles');
         $articles->addBehavior('Timestamp');
         $result = $articles->__debugInfo();
         $expected = [
-            'registryAlias' => 'articles',
+            'registryAlias' => 'Articles',
             'table' => 'articles',
-            'alias' => 'articles',
+            'alias' => 'Articles',
             'entityClass' => Article::class,
             'associations' => ['Authors', 'Tags', 'ArticlesTags'],
             'behaviors' => ['Timestamp'],

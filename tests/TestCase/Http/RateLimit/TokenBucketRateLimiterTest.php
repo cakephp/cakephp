@@ -38,8 +38,6 @@ class TokenBucketRateLimiterTest extends TestCase
 
     /**
      * setUp method
-     *
-     * @return void
      */
     public function setUp(): void
     {
@@ -55,8 +53,6 @@ class TokenBucketRateLimiterTest extends TestCase
 
     /**
      * tearDown method
-     *
-     * @return void
      */
     public function tearDown(): void
     {
@@ -67,8 +63,6 @@ class TokenBucketRateLimiterTest extends TestCase
 
     /**
      * Test that tokens refill with the frozen clock, including fractions of a second
-     *
-     * @return void
      */
     public function testAttemptUsesTestNow(): void
     {

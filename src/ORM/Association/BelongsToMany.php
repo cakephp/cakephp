@@ -60,15 +60,11 @@ class BelongsToMany extends Association
 
     /**
      * The type of join to be used when adding the association to a query
-     *
-     * @var string
      */
     protected string $_joinType = SelectQuery::JOIN_TYPE_INNER;
 
     /**
      * The strategy name to be used to fetch associated records.
-     *
-     * @var string
      */
     protected string $_strategy = self::STRATEGY_SUBQUERY;
 
@@ -81,31 +77,23 @@ class BelongsToMany extends Association
 
     /**
      * Junction table name
-     *
-     * @var string
      */
     protected string $_junctionTableName;
 
     /**
      * The name of the hasMany association from the target table
      * to the junction table
-     *
-     * @var string
      */
     protected string $_junctionAssociationName;
 
     /**
      * The name of the property to be set containing data from the junction table
      * once a record from the target table is hydrated
-     *
-     * @var string
      */
     protected string $_junctionProperty = '_joinData';
 
     /**
      * Saving strategy to be used by this association
-     *
-     * @var string
      */
     protected string $_saveStrategy = self::SAVE_REPLACE;
 
@@ -138,22 +126,16 @@ class BelongsToMany extends Association
      * on the source table is deleted.
      *
      * Defaults to true for backwards compatibility.
-     *
-     * @var bool
      */
     protected bool $_dependent = true;
 
     /**
      * Filtered conditions that reference the target table.
-     *
-     * @var array|null
      */
     protected ?array $_targetConditions = null;
 
     /**
      * Filtered conditions that reference the junction table.
-     *
-     * @var array|null
      */
     protected ?array $_junctionConditions = null;
 
@@ -248,7 +230,6 @@ class BelongsToMany extends Association
      * are passed, the current configured table instance is returned
      *
      * @param \Cake\ORM\Table|string|null $table Name or instance for the join table
-     * @return \Cake\ORM\Table
      * @throws \InvalidArgumentException If the expected associations are incompatible with existing associations.
      */
     public function junction(Table|string|null $table = null): Table
@@ -312,8 +293,6 @@ class BelongsToMany extends Association
 
     /**
      * Get the junction property naeme.
-     *
-     * @return string
      */
     public function getJunctionProperty(): string
     {
@@ -334,7 +313,6 @@ class BelongsToMany extends Association
      * @param \Cake\ORM\Table $junction The junction table.
      * @param \Cake\ORM\Table $source The source table.
      * @param \Cake\ORM\Table $target The target table.
-     * @return void
      */
     protected function _generateTargetAssociations(Table $junction, Table $source, Table $target): void
     {
@@ -380,7 +358,6 @@ class BelongsToMany extends Association
      *
      * @param \Cake\ORM\Table $junction The junction table.
      * @param \Cake\ORM\Table $source The source table.
-     * @return void
      */
     protected function _generateSourceAssociations(Table $junction, Table $source): void
     {
@@ -416,7 +393,6 @@ class BelongsToMany extends Association
      * @param \Cake\ORM\Table $junction The junction table.
      * @param \Cake\ORM\Table $source The source table.
      * @param \Cake\ORM\Table $target The target table.
-     * @return void
      * @throws \InvalidArgumentException If the expected associations are incompatible with existing associations.
      */
     protected function _generateJunctionAssociations(Table $junction, Table $source, Table $target): void
@@ -466,7 +442,6 @@ class BelongsToMany extends Association
      *
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query the query to be altered to include the target table data
      * @param array<string, mixed> $options Any extra options or overrides to be taken in account
-     * @return void
      */
     public function attachTo(SelectQuery $query, array $options = []): void
     {
@@ -506,7 +481,6 @@ class BelongsToMany extends Association
     /**
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query The query to append to.
      * @param array<string, mixed> $options The options for not matching.
-     * @return void
      */
     protected function _appendNotMatching(SelectQuery $query, array $options): void
     {
@@ -549,8 +523,6 @@ class BelongsToMany extends Association
 
     /**
      * Get the relationship type.
-     *
-     * @return string
      */
     public function type(): string
     {
@@ -561,7 +533,6 @@ class BelongsToMany extends Association
      * Return false as join conditions are defined in the junction table
      *
      * @param array<string, mixed> $options list of options passed to attachTo method
-     * @return array
      */
     protected function _joinCondition(array $options): array
     {
@@ -648,7 +619,6 @@ class BelongsToMany extends Association
      * of the association via the joint table.
      *
      * @param \Cake\ORM\Table $side The potential Table with ownership
-     * @return bool
      */
     public function isOwningSide(Table $side): bool
     {
@@ -825,11 +795,10 @@ class BelongsToMany extends Association
         $assocForeignKey = (array)$belongsTo->getForeignKey();
         $targetBindingKey = (array)$belongsTo->getBindingKey();
         $bindingKey = (array)$this->getBindingKey();
-        $jointProperty = $this->_junctionProperty;
         $junctionRegistryAlias = $junction->getRegistryAlias();
 
         foreach ($targetEntities as $e) {
-            $joint = $e->get($jointProperty);
+            $joint = $e->get($this->_junctionProperty);
             if (!($joint instanceof EntityInterface)) {
                 $joint = new $entityClass([], ['markNew' => true, 'source' => $junctionRegistryAlias]);
             }
@@ -858,8 +827,8 @@ class BelongsToMany extends Association
                 return false;
             }
 
-            $e->set($jointProperty, $joint);
-            $e->setDirty($jointProperty, false);
+            $e->set($this->_junctionProperty, $joint);
+            $e->setDirty($this->_junctionProperty, false);
         }
 
         return true;
@@ -1016,8 +985,6 @@ class BelongsToMany extends Association
     /**
      * Gets the current join table, either the name of the Table instance or the instance itself.
      * Returns null if not defined.
-     *
-     * @return \Cake\ORM\Table|string|null
      */
     public function getThrough(): Table|string|null
     {
@@ -1059,8 +1026,6 @@ class BelongsToMany extends Association
     /**
      * Returns filtered conditions that specifically reference
      * the junction table.
-     *
-     * @return array
      */
     protected function junctionConditions(): array
     {
@@ -1217,7 +1182,7 @@ class BelongsToMany extends Association
         }
 
         return $this->junction()->getConnection()->transactional(
-            function () use ($sourceEntity, $targetEntities, $primaryValue, $options) {
+            function () use ($sourceEntity, $targetEntities, $primaryValue, $options): bool {
                 $junction = $this->junction();
                 $target = $this->getTarget();
 
@@ -1352,14 +1317,13 @@ class BelongsToMany extends Association
         }
 
         $primary = (array)$target->getPrimaryKey();
-        $jointProperty = $this->_junctionProperty;
         foreach ($targetEntities as $k => $entity) {
             if (!($entity instanceof EntityInterface)) {
                 continue;
             }
             $key = array_values($entity->extract($primary));
             foreach ($present as $i => $data) {
-                if ($key === $data && !$entity->get($jointProperty)) {
+                if ($key === $data && !$entity->get($this->_junctionProperty)) {
                     unset($targetEntities[$k], $present[$i]);
                     break;
                 }
@@ -1382,7 +1346,6 @@ class BelongsToMany extends Association
      *   of this association
      * @param array<\Cake\Datasource\EntityInterface> $targetEntities list of entities belonging to the `target` side
      *   of this association
-     * @return bool
      * @throws \InvalidArgumentException
      */
     protected function _checkPersistenceStatus(EntityInterface $sourceEntity, array $targetEntities): bool
@@ -1447,12 +1410,12 @@ class BelongsToMany extends Association
         $hasMany = $source->getAssociation($junction->getAlias());
         /** @var array<string> $foreignKey */
         $foreignKey = (array)$this->getForeignKey();
-        $foreignKey = array_map(function (string $key) {
+        $foreignKey = array_map(function (string $key): string {
             return $key . ' IS';
         }, $foreignKey);
         /** @var array<string> $assocForeignKey */
         $assocForeignKey = (array)$belongsTo->getForeignKey();
-        $assocForeignKey = array_map(function (string $key) {
+        $assocForeignKey = array_map(function (string $key): string {
             return $key . ' IS';
         }, $assocForeignKey);
         $sourceKey = $sourceEntity->extract((array)$source->getPrimaryKey());
@@ -1479,8 +1442,6 @@ class BelongsToMany extends Association
      * Returns the name of the association from the target table to the junction table,
      * this name is used to generate alias in the query and to later on retrieve the
      * results.
-     *
-     * @return string
      */
     protected function _junctionAssociationName(): string
     {
@@ -1499,13 +1460,12 @@ class BelongsToMany extends Association
      * name based of the associated tables will be generated if none found.
      *
      * @param string|null $name The name of the junction table.
-     * @return string
      */
     protected function _junctionTableName(?string $name = null): string
     {
         if ($name === null) {
             if (empty($this->_junctionTableName)) {
-                $tablesNames = array_map('Cake\Utility\Inflector::underscore', [
+                $tablesNames = array_map(Inflector::class . '::underscore', [
                     $this->getSource()->getTable(),
                     $this->getTarget()->getTable(),
                 ]);
@@ -1523,7 +1483,6 @@ class BelongsToMany extends Association
      * Parse extra options passed in the constructor.
      *
      * @param array<string, mixed> $options original list of options passed in constructor
-     * @return void
      */
     protected function _options(array $options): void
     {

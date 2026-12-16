@@ -301,8 +301,6 @@ class QueryRegressionTest extends TestCase
 
     /**
      * Returns an array with the saving strategies for a belongsTo association
-     *
-     * @return array
      */
     public static function strategyProvider(): array
     {
@@ -818,8 +816,8 @@ class QueryRegressionTest extends TestCase
     public function testFirstOnResultSet(): void
     {
         $results = $this->getTableLocator()->get('Articles')->find()->all();
-        $this->assertSame(3, $results->count());
-        $this->assertNotNull($results->first());
+        $this->assertCount(3, $results);
+        $this->assertInstanceOf(EntityInterface::class, $results->first());
         $this->assertCount(3, $results->toArray());
     }
 
@@ -1071,7 +1069,7 @@ class QueryRegressionTest extends TestCase
     {
         $table = $this->getTableLocator()->get('Comments');
         $ratio = $table->find()
-            ->select(function ($query) use ($table) {
+            ->select(function ($query) use ($table): array {
                 $allCommentsCount = $table->find()->select($query->func()->count('*'));
                 $countToFloat = $query->expr([$query->func()->count('*'), '1.0'])->setConjunction('*');
 
@@ -1152,7 +1150,6 @@ class QueryRegressionTest extends TestCase
      * default types set for columns.
      *
      * @see https://github.com/cakephp/cakephp/issues/13049
-     * @return void
      */
     public function testTypemapInFunctions3(): void
     {
@@ -1556,7 +1553,7 @@ class QueryRegressionTest extends TestCase
 
         $query = $table
             ->find()
-            ->select(function (SelectQuery $q) use ($table) {
+            ->select(function (SelectQuery $q) use ($table): array {
                 return [
                     'value' => $q
                         ->func()
@@ -1583,7 +1580,7 @@ class QueryRegressionTest extends TestCase
 
         $query = $table
             ->find()
-            ->select(function (SelectQuery $q) use ($table) {
+            ->select(function (SelectQuery $q) use ($table): array {
                 return [
                     'value' => $q->func()->UPPER([
                         $table
@@ -1610,7 +1607,7 @@ class QueryRegressionTest extends TestCase
 
         $query = $table
             ->find()
-            ->select(function (SelectQuery $q) use ($table) {
+            ->select(function (SelectQuery $q) use ($table): array {
                 return [
                     'value' => $q
                         ->func()
@@ -1646,7 +1643,7 @@ class QueryRegressionTest extends TestCase
 
         $query = $table
             ->find()
-            ->select(function (SelectQuery $q) use ($table) {
+            ->select(function (SelectQuery $q) use ($table): array {
                 return [
                     'value' => $q->func()->coalesce([
                         $table
@@ -1675,7 +1672,7 @@ class QueryRegressionTest extends TestCase
 
         $query = $table
             ->find()
-            ->select(function (SelectQuery $q) use ($table) {
+            ->select(function (SelectQuery $q) use ($table): array {
                 return [
                     'value' => $q->func()->concat([
                         $table
@@ -1702,7 +1699,7 @@ class QueryRegressionTest extends TestCase
 
         $query = $table
             ->find()
-            ->select(function (SelectQuery $q) use ($table) {
+            ->select(function (SelectQuery $q) use ($table): array {
                 return [
                     'value' => $q->func()->concat([
                         $table
@@ -1727,7 +1724,6 @@ class QueryRegressionTest extends TestCase
      * properly propagated in eager loaded associations.
      *
      * @see https://github.com/cakephp/cakephp/issues/11395
-     * @return void
      */
     public function testEagerLoadingWithOrderAndLimitPreservation(): void
     {
@@ -1767,7 +1763,7 @@ class QueryRegressionTest extends TestCase
             ->where(['Authors.id' => 1]);
 
         $result = $query->first();
-        $this->assertNotNull($result);
+        $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertNotEmpty($result->articles, 'Author should have articles');
 
         // Check that we got exactly 2 articles due to the limit (not less)
@@ -1798,7 +1794,7 @@ class QueryRegressionTest extends TestCase
             ->where(['Authors.id' => 1]);
 
         $result = $query->first();
-        $this->assertNotNull($result);
+        $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertGreaterThan(2, count($result->articles), 'Should have all articles when no limit');
 
         $titles = collection($result->articles)->extract('title')->toArray();
@@ -1814,7 +1810,7 @@ class QueryRegressionTest extends TestCase
             ->where(['Authors.id' => 1]);
 
         $result = $query->first();
-        $this->assertNotNull($result);
+        $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertCount(1, $result->articles, 'Should return exactly 1 article when limit is 1');
     }
 

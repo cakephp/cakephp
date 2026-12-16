@@ -59,9 +59,6 @@ class ForeignKey extends Constraint
      */
     protected ?string $update = null;
 
-    /**
-     * @var string|null
-     */
     protected ?string $deferrable = null;
 
     /**
@@ -106,8 +103,6 @@ class ForeignKey extends Constraint
 
     /**
      * Gets the foreign key referenced table.
-     *
-     * @return ?string
      */
     public function getReferencedTable(): ?string
     {
@@ -173,8 +168,6 @@ class ForeignKey extends Constraint
 
     /**
      * Gets ON DELETE action for the foreign key.
-     *
-     * @return string|null
      */
     public function getDelete(): ?string
     {
@@ -183,8 +176,6 @@ class ForeignKey extends Constraint
 
     /**
      * Gets ON UPDATE action for the foreign key.
-     *
-     * @return string|null
      */
     public function getUpdate(): ?string
     {
@@ -209,7 +200,6 @@ class ForeignKey extends Constraint
      *
      * @param string $action Action
      * @throws \InvalidArgumentException
-     * @return string
      */
     protected function normalizeAction(string $action): string
     {
@@ -245,7 +235,6 @@ class ForeignKey extends Constraint
      *
      * @param string $deferrable Deferrable
      * @throws \InvalidArgumentException
-     * @return string
      */
     protected function normalizeDeferrable(string $deferrable): string
     {

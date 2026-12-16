@@ -36,6 +36,7 @@ use Cake\Http\ServerRequest;
 use Cake\Log\LogTrait;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\Routing\Router;
+use Cake\Utility\Inflector;
 use Cake\View\View;
 use Cake\View\ViewVarsTrait;
 use Closure;
@@ -105,8 +106,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      * The name of this controller. Controller names are plural, named after the model they manipulate.
      *
      * Set automatically using conventions in Controller::__construct().
-     *
-     * @var string
      */
     protected string $name;
 
@@ -150,8 +149,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * Set to true to automatically render the view
      * after action logic.
-     *
-     * @var bool
      */
     protected bool $autoRender = true;
 
@@ -164,8 +161,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
 
     /**
      * Automatically set to the name of a plugin.
-     *
-     * @var string|null
      */
     protected ?string $plugin = null;
 
@@ -241,8 +236,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      *
      * Implement this method to avoid having to overwrite
      * the constructor and call parent.
-     *
-     * @return void
      */
     public function initialize(): void
     {
@@ -250,8 +243,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
 
     /**
      * Get the component registry for this controller.
-     *
-     * @return \Cake\Controller\ComponentRegistry
      */
     public function components(): ComponentRegistry
     {
@@ -272,7 +263,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      *
      * @param string $name The name of the component to load.
      * @param array<string, mixed> $config The config for the component.
-     * @return \Cake\Controller\Component
      * @throws \Exception
      * @link https://book.cakephp.org/5/en/controllers.html#configuring-components-to-load
      */
@@ -346,7 +336,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * Returns the controller name.
      *
-     * @return string
      * @since 3.6.0
      */
     public function getName(): string
@@ -371,7 +360,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * Returns the plugin name.
      *
-     * @return string|null
      * @since 3.6.0
      */
     public function getPlugin(): ?string
@@ -396,7 +384,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * Returns true if an action should be rendered automatically.
      *
-     * @return bool
      * @since 3.6.0
      */
     public function isAutoRenderEnabled(): bool
@@ -433,7 +420,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * Gets the request instance.
      *
-     * @return \Cake\Http\ServerRequest
      * @since 3.6.0
      */
     public function getRequest(): ServerRequest
@@ -462,7 +448,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * Gets the response instance.
      *
-     * @return \Cake\Http\Response
      * @since 3.6.0
      */
     public function getResponse(): Response
@@ -487,7 +472,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * Get the closure for action to be invoked by ControllerFactory.
      *
-     * @return \Closure
      * @throws \Cake\Controller\Exception\MissingActionException
      */
     public function getAction(): Closure
@@ -514,7 +498,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      *
      * @param \Closure $action The action closure.
      * @param array $args The arguments to be passed when invoking action.
-     * @return void
      */
     public function invokeAction(Closure $action, array $args): void
     {
@@ -543,7 +526,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      * @param array{only?: array|string, except?: array|string} $options Valid options:
      *  - `only`: (array|string) Only run the middleware for specified actions.
      *  - `except`: (array|string) Run the middleware for all actions except the specified ones.
-     * @return void
      * @since 4.3.0
      */
     public function middleware(MiddlewareInterface|Closure|string $middleware, array $options = []): void
@@ -557,7 +539,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * Get middleware to be applied for this controller.
      *
-     * @return array
      * @since 4.3.0
      */
     public function getMiddleware(): array
@@ -611,8 +592,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      * - Initializes components, which fires their `initialize` callback
      * - Calls the controller `beforeFilter`.
      * - triggers Component `startup` methods.
-     *
-     * @return \Psr\Http\Message\ResponseInterface|null
      */
     public function startupProcess(): ?ResponseInterface
     {
@@ -635,8 +614,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      *
      * - triggers the component `shutdown` callback.
      * - calls the Controller's `afterFilter` method.
-     *
-     * @return \Psr\Http\Message\ResponseInterface|null
      */
     public function shutdownProcess(): ?ResponseInterface
     {
@@ -653,7 +630,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      *
      * @param \Psr\Http\Message\UriInterface|array|string $url A string, array-based URL or UriInterface instance.
      * @param int $status HTTP status code. Defaults to `302`.
-     * @return \Cake\Http\Response|null
      * @link https://book.cakephp.org/5/en/controllers.html#redirecting-to-other-pages
      */
     public function redirect(UriInterface|array|string $url, int $status = 302): ?Response
@@ -829,15 +805,13 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
 
     /**
      * Get the templatePath based on controller name and request prefix.
-     *
-     * @return string
      */
     protected function _templatePath(): string
     {
         $templatePath = $this->name;
         if ($this->request->getParam('prefix')) {
             $prefixes = array_map(
-                'Cake\Utility\Inflector::camelize',
+                Inflector::class . '::camelize',
                 explode('/', $this->request->getParam('prefix')),
             );
             $templatePath = implode(DIRECTORY_SEPARATOR, $prefixes) . DIRECTORY_SEPARATOR . $templatePath;

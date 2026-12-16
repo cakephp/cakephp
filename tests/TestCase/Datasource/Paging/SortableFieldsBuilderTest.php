@@ -28,8 +28,6 @@ class SortableFieldsBuilderTest extends TestCase
 {
     /**
      * Test basic add() functionality
-     *
-     * @return void
      */
     public function testAdd(): void
     {
@@ -45,8 +43,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test add() with multiple fields
-     *
-     * @return void
      */
     public function testAddMultipleFields(): void
     {
@@ -62,8 +58,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test add() with string fields
-     *
-     * @return void
      */
     public function testAddStringFields(): void
     {
@@ -79,8 +73,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test add() with no fields (shorthand)
-     *
-     * @return void
      */
     public function testAddShorthand(): void
     {
@@ -95,8 +87,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test create() with null returns null
-     *
-     * @return void
      */
     public function testCreateWithNull(): void
     {
@@ -106,8 +96,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test create() from simple array
-     *
-     * @return void
      */
     public function testCreateFromSimpleArray(): void
     {
@@ -122,8 +110,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test create() from associative map
-     *
-     * @return void
      */
     public function testCreateFromMap(): void
     {
@@ -142,8 +128,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test create() from callable
-     *
-     * @return void
      */
     public function testCreateFromCallable(): void
     {
@@ -161,15 +145,13 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test resolve() with simple string mapping
-     *
-     * @return void
      */
     public function testResolveSimpleMapping(): void
     {
         $builder = SortableFieldsBuilder::create([
             'name' => 'Users.name',
         ]);
-        $this->assertNotNull($builder);
+        $this->assertInstanceOf(SortableFieldsBuilder::class, $builder);
 
         $result = $builder->resolve('name', 'asc', true);
         $this->assertSame(['Users.name' => 'asc'], $result);
@@ -180,15 +162,13 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test resolve() with invalid key returns null
-     *
-     * @return void
      */
     public function testResolveInvalidKey(): void
     {
         $builder = SortableFieldsBuilder::create([
             'name' => 'Users.name',
         ]);
-        $this->assertNotNull($builder);
+        $this->assertInstanceOf(SortableFieldsBuilder::class, $builder);
 
         $result = $builder->resolve('invalid', 'asc', true);
         $this->assertNull($result);
@@ -196,15 +176,13 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test resolve() with multi-column array
-     *
-     * @return void
      */
     public function testResolveMultiColumn(): void
     {
         $builder = SortableFieldsBuilder::create([
             'newest' => ['created', 'title'],
         ]);
-        $this->assertNotNull($builder);
+        $this->assertInstanceOf(SortableFieldsBuilder::class, $builder);
 
         $result = $builder->resolve('newest', 'desc', true);
         $expected = [
@@ -216,8 +194,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test resolve() with SortField objects
-     *
-     * @return void
      */
     public function testResolveWithSortFieldObjects(): void
     {
@@ -227,7 +203,7 @@ class SortableFieldsBuilderTest extends TestCase
                 SortField::asc('title'),
             ],
         ]);
-        $this->assertNotNull($builder);
+        $this->assertInstanceOf(SortableFieldsBuilder::class, $builder);
 
         // Without direction specified - use defaults
         $result = $builder->resolve('popular', 'asc', false);
@@ -252,8 +228,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test resolve() with locked SortField
-     *
-     * @return void
      */
     public function testResolveWithLockedSortField(): void
     {
@@ -263,7 +237,7 @@ class SortableFieldsBuilderTest extends TestCase
                 SortField::asc('title'),
             ],
         ]);
-        $this->assertNotNull($builder);
+        $this->assertInstanceOf(SortableFieldsBuilder::class, $builder);
 
         // Try to override locked field with asc
         $result = $builder->resolve('relevance', 'asc', true);
@@ -276,8 +250,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test resolve() with default directions when not specified
-     *
-     * @return void
      */
     public function testResolveWithDefaultDirections(): void
     {
@@ -287,7 +259,7 @@ class SortableFieldsBuilderTest extends TestCase
                 'created' => 'desc',
             ],
         ]);
-        $this->assertNotNull($builder);
+        $this->assertInstanceOf(SortableFieldsBuilder::class, $builder);
 
         // No direction specified - use defaults
         $result = $builder->resolve('custom', 'asc', false);
@@ -316,13 +288,11 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test resolve() with simple array format
-     *
-     * @return void
      */
     public function testResolveWithSimpleArray(): void
     {
         $builder = SortableFieldsBuilder::create(['title', 'created', 'author_id']);
-        $this->assertNotNull($builder);
+        $this->assertInstanceOf(SortableFieldsBuilder::class, $builder);
 
         $result = $builder->resolve('title', 'asc', true);
         $this->assertSame(['title' => 'asc'], $result);
@@ -336,8 +306,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test resolve() with empty array uses key as field
-     *
-     * @return void
      */
     public function testResolveWithEmptyArray(): void
     {
@@ -350,8 +318,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test fromArray() static method with simple array format
-     *
-     * @return void
      */
     public function testFromArrayWithSimpleFormat(): void
     {
@@ -366,8 +332,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test fromArray() static method with associative map format
-     *
-     * @return void
      */
     public function testFromArrayWithMapFormat(): void
     {
@@ -385,8 +349,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test fromArray() with SortField object (not in array)
-     *
-     * @return void
      */
     public function testFromArrayWithSortFieldObject(): void
     {
@@ -404,8 +366,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test fromArray() with mixed format (numeric and string keys)
-     *
-     * @return void
      */
     public function testFromArrayWithMixedFormat(): void
     {
@@ -428,8 +388,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test fromArray() with invalid type throws exception
-     *
-     * @return void
      */
     public function testFromArrayWithInvalidType(): void
     {
@@ -445,8 +403,6 @@ class SortableFieldsBuilderTest extends TestCase
 
     /**
      * Test fromCallable() static method
-     *
-     * @return void
      */
     public function testFromCallable(): void
     {

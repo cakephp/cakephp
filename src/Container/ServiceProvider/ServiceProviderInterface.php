@@ -13,7 +13,6 @@ interface ServiceProviderInterface extends ContainerAwareInterface
     public function getIdentifier(): string;
 
     /**
-     * @param string $id
      * @return bool
      */
     public function provides(string $id): bool;
@@ -24,7 +23,6 @@ interface ServiceProviderInterface extends ContainerAwareInterface
     public function register(): void;
 
     /**
-     * @param string $id
      * @return $this
      */
     public function setIdentifier(string $id): ServiceProviderInterface;

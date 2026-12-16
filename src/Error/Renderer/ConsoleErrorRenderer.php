@@ -32,9 +32,6 @@ class ConsoleErrorRenderer implements ErrorRendererInterface
      */
     protected ConsoleOutput $output;
 
-    /**
-     * @var bool
-     */
     protected bool $trace = false;
 
     /**

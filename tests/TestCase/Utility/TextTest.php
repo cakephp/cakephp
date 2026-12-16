@@ -389,8 +389,6 @@ class TextTest extends TestCase
 
     /**
      * data provider for testWordWrap method
-     *
-     * @return array
      */
     public static function wordWrapProvider(): array
     {
@@ -1626,8 +1624,6 @@ HTML;
 
     /**
      * filesizes dataprovider
-     *
-     * @return array
      */
     public static function filesizes(): array
     {
@@ -1689,8 +1685,6 @@ HTML;
 
     /**
      * Data provider for testTransliterate()
-     *
-     * @return array
      */
     public static function transliterateInputProvider(): array
     {
@@ -1763,9 +1757,6 @@ HTML;
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * @return array
-     */
     public static function slugInputProvider(): array
     {
         return [
@@ -2098,10 +2089,6 @@ HTML;
 
     /**
      * testMaskValueThrowsOnInvalidMaskCharacter method
-     *
-     * @param string $string
-     * @param array $needles
-     * @param string $maskCharacter
      */
     #[DataProvider('maskValueInvalidCharacterProvider')]
     public function testMaskValueThrowsOnInvalidMaskCharacter(string $string, array $needles, string $maskCharacter): void
@@ -2162,10 +2149,6 @@ HTML;
 
     /**
      * testMaskRegexThrowsOnInvalidMaskCharacter method
-     *
-     * @param string $string
-     * @param string $patterns
-     * @param string $maskCharacter
      */
     #[DataProvider('maskRegexInvalidCharacterProvider')]
     public function testMaskRegexThrowsOnInvalidMaskCharacter(string $string, string $patterns, string $maskCharacter): void
@@ -2233,12 +2216,6 @@ HTML;
 
     /**
      * testMaskPartialRegexThrowsOnInvalidInput method
-     *
-     * @param string $string
-     * @param string $patterns
-     * @param int $showLeading
-     * @param int $showTrailing
-     * @param string $maskCharacter
      */
     #[DataProvider('maskPartialRegexInvalidInputProvider')]
     public function testMaskPartialRegexThrowsOnInvalidInput(string $string, string $patterns, int $showLeading, int $showTrailing, string $maskCharacter): void

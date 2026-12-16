@@ -1,5 +1,9 @@
+includes:
+	- phpstan-baseline.neon
+
 parameters:
 	level: 8
+	phpVersion: 80200
 	treatPhpDocTypesAsCertain: false
 	bootstrapFiles:
 		- tests/phpstan-bootstrap.php
@@ -21,3 +25,9 @@ parameters:
 			identifier: function.impossibleType
 			count: 1
 			path: EagerLoader.php
+
+		-
+			message: '#^Binary operation "\+" between array and array\|Cake\\ORM\\Query\\SelectQuery\<array\|TEntity of Cake\\Datasource\\EntityInterface \= Cake\\Datasource\\EntityInterface\>\|\(callable\(\)\: mixed\) results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: Table.php

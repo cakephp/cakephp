@@ -120,7 +120,6 @@ class HelperRegistry extends ObjectRegistry implements EventDispatcherInterface
      *
      * @param string $class The classname that is missing.
      * @param string|null $plugin The plugin the helper is missing in.
-     * @return void
      * @throws \Cake\View\Exception\MissingHelperException
      */
     protected function _throwMissingClassError(string $class, ?string $plugin): void

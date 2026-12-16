@@ -97,15 +97,11 @@ class View implements EventDispatcherInterface
 
     /**
      * The name of the plugin.
-     *
-     * @var string|null
      */
     protected ?string $plugin = null;
 
     /**
      * Name of the controller that created the View if any.
-     *
-     * @var string
      */
     protected string $name = '';
 
@@ -118,16 +114,12 @@ class View implements EventDispatcherInterface
 
     /**
      * The name of the subfolder containing templates for this View.
-     *
-     * @var string
      */
     protected string $templatePath = '';
 
     /**
      * The name of the template file to render. The name specified
      * is the filename in `templates/<SubFolder>/` without the .php extension.
-     *
-     * @var string
      */
     protected string $template = '';
 
@@ -135,23 +127,17 @@ class View implements EventDispatcherInterface
      * The name of the layout file to render the template inside of. The name specified
      * is the filename of the layout in `templates/layout/` without the .php
      * extension.
-     *
-     * @var string
      */
     protected string $layout = 'default';
 
     /**
      * The name of the layouts subfolder containing layouts for this View.
-     *
-     * @var string
      */
     protected string $layoutPath = '';
 
     /**
      * Turns on or off CakePHP's conventional mode of applying layout files. On by default.
      * Setting to off means that layouts will not be automatically applied to rendered templates.
-     *
-     * @var bool
      */
     protected bool $autoLayout = true;
 
@@ -164,23 +150,17 @@ class View implements EventDispatcherInterface
 
     /**
      * File extension. Defaults to ".php".
-     *
-     * @var string
      */
     protected string $_ext = '.php';
 
     /**
      * Sub-directory for this template file. This is often used for extension based routing.
      * Eg. With an `xml` extension, $subDir would be `xml/`
-     *
-     * @var string
      */
     protected string $subDir = '';
 
     /**
      * The view theme to use.
-     *
-     * @var string|null
      */
     protected ?string $theme = null;
 
@@ -205,7 +185,6 @@ class View implements EventDispatcherInterface
      * the default configuration elements are stored under. You can also choose a cache config
      * per element.
      *
-     * @var string
      * @see \Cake\View\View::element()
      */
     protected string $elementCache = 'default';
@@ -213,8 +192,6 @@ class View implements EventDispatcherInterface
     /**
      * The merge strategy for config options.
      * Can be MERGE_DEEP (recursive merge, default for BC) or MERGE_SHALLOW (simple merge).
-     *
-     * @var string
      */
     protected string $configMergeStrategy = ViewBuilder::MERGE_DEEP;
 
@@ -258,16 +235,12 @@ class View implements EventDispatcherInterface
 
     /**
      * The currently rendering view file. Used for resolving parent files.
-     *
-     * @var string
      */
     protected string $_current = '';
 
     /**
      * Currently rendering an element. Used for finding parent fragments
      * for elements.
-     *
-     * @var string
      */
     protected string $_currentType = '';
 
@@ -386,8 +359,6 @@ class View implements EventDispatcherInterface
      * is constructed.
      *
      * Helpers can be added using {@link addHelper()} method.
-     *
-     * @return void
      */
     public function initialize(): void
     {
@@ -396,8 +367,6 @@ class View implements EventDispatcherInterface
 
     /**
      * Set the response content-type based on the view's contentType()
-     *
-     * @return void
      */
     protected function setContentType(): void
     {
@@ -426,7 +395,6 @@ class View implements EventDispatcherInterface
     /**
      * Gets the request instance.
      *
-     * @return \Cake\Http\ServerRequest
      * @since 3.7.0
      */
     public function getRequest(): ServerRequest
@@ -454,8 +422,6 @@ class View implements EventDispatcherInterface
 
     /**
      * Gets the response instance.
-     *
-     * @return \Cake\Http\Response
      */
     public function getResponse(): Response
     {
@@ -477,8 +443,6 @@ class View implements EventDispatcherInterface
 
     /**
      * Get path for templates files.
-     *
-     * @return string
      */
     public function getTemplatePath(): string
     {
@@ -500,8 +464,6 @@ class View implements EventDispatcherInterface
 
     /**
      * Get path for layout files.
-     *
-     * @return string
      */
     public function getLayoutPath(): string
     {
@@ -524,8 +486,6 @@ class View implements EventDispatcherInterface
     /**
      * Returns if CakePHP's conventional mode of applying layout files is enabled.
      * Disabled means that layouts will not be automatically applied to rendered views.
-     *
-     * @return bool
      */
     public function isAutoLayoutEnabled(): bool
     {
@@ -562,8 +522,6 @@ class View implements EventDispatcherInterface
 
     /**
      * Get the current view theme.
-     *
-     * @return string|null
      */
     public function getTheme(): ?string
     {
@@ -586,8 +544,6 @@ class View implements EventDispatcherInterface
     /**
      * Get the name of the template file to render. The name specified is the
      * filename in `templates/<SubFolder>/` without the .php extension.
-     *
-     * @return string
      */
     public function getTemplate(): string
     {
@@ -612,8 +568,6 @@ class View implements EventDispatcherInterface
      * Get the name of the layout file to render the template inside of.
      * The name specified is the filename of the layout in `templates/layout/`
      * without the .php extension.
-     *
-     * @return string
      */
     public function getLayout(): string
     {
@@ -1042,7 +996,6 @@ class View implements EventDispatcherInterface
      * Check if a block exists
      *
      * @param string $name Name of the block
-     * @return bool
      */
     public function exists(string $name): bool
     {
@@ -1094,8 +1047,6 @@ class View implements EventDispatcherInterface
 
     /**
      * Retrieve the current template type
-     *
-     * @return string
      */
     public function getCurrentType(): string
     {
@@ -1206,8 +1157,6 @@ class View implements EventDispatcherInterface
 
     /**
      * Get the helper registry in use by this View class.
-     *
-     * @return \Cake\View\HelperRegistry
      */
     public function helpers(): HelperRegistry
     {
@@ -1219,7 +1168,6 @@ class View implements EventDispatcherInterface
      *
      * @param string $helper Helper.
      * @param array<string, mixed> $config Config.
-     * @return void
      */
     protected function addHelper(string $helper, array $config = []): void
     {
@@ -1265,7 +1213,6 @@ class View implements EventDispatcherInterface
     /**
      * Get sub-directory for this template files.
      *
-     * @return string
      * @see \Cake\View\View::$subDir
      * @since 3.7.0
      */
@@ -1277,7 +1224,6 @@ class View implements EventDispatcherInterface
     /**
      * Returns the View's controller name.
      *
-     * @return string
      * @since 3.7.7
      */
     public function getName(): string
@@ -1288,7 +1234,6 @@ class View implements EventDispatcherInterface
     /**
      * Returns the plugin name.
      *
-     * @return string|null
      * @since 3.7.0
      */
     public function getPlugin(): ?string
@@ -1497,7 +1442,6 @@ class View implements EventDispatcherInterface
      * Get an iterator for layout paths.
      *
      * @param string|null $plugin The plugin to fetch paths for.
-     * @return \Generator
      */
     protected function getLayoutPaths(?string $plugin): Generator
     {
@@ -1541,7 +1485,6 @@ class View implements EventDispatcherInterface
      * Get an iterator for element paths.
      *
      * @param string|null $plugin The plugin to fetch paths for.
-     * @return \Generator
      */
     protected function getElementPaths(?string $plugin): Generator
     {
@@ -1695,7 +1638,6 @@ class View implements EventDispatcherInterface
      * @param string $file Element file path
      * @param array $data Data to render
      * @param array<string, mixed> $options Element options
-     * @return string
      * @triggers View.beforeRender $this, [$file]
      * @triggers View.afterRender $this, [$file, $element]
      */

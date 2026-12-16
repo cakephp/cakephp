@@ -21,7 +21,6 @@ readonly class ArticleArrayDto
      *
      * @param array $data The data array
      * @param bool $ignoreMissing Whether to ignore missing fields
-     * @return self
      */
     public static function createFromArray(array $data, bool $ignoreMissing = false): self
     {

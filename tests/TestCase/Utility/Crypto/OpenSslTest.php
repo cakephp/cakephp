@@ -44,8 +44,8 @@ class OpenSslTest extends TestCase
         $txt = 'The quick brown fox';
         $key = 'This key is enough bytes';
         $result = $this->crypt->encrypt($txt, $key);
-        $this->assertNotEquals($txt, $result, 'Should be encrypted.');
-        $this->assertNotEquals($result, $this->crypt->encrypt($txt, $key), 'Each result is unique.');
+        $this->assertNotSame($txt, $result, 'Should be encrypted.');
+        $this->assertNotSame($result, $this->crypt->encrypt($txt, $key), 'Each result is unique.');
         $this->assertSame($txt, $this->crypt->decrypt($result, $key));
     }
 

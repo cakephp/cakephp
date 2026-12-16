@@ -1,0 +1,79 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^@readonly property cannot have a default value\.$#'
+			identifier: property.readOnlyByPhpDocDefaultValue
+			count: 7
+			path: Date.php
+
+		-
+			message: '#^@readonly property cannot have a default value\.$#'
+			identifier: property.readOnlyByPhpDocDefaultValue
+			count: 9
+			path: DateTime.php
+
+		-
+			message: '#^Caught class Cake\\Cache\\Exception\\InvalidArgumentException not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: I18n.php
+
+		-
+			message: '#^Throwing object of an unknown class Cake\\Cache\\Exception\\InvalidArgumentException\.$#'
+			identifier: class.notFound
+			count: 1
+			path: I18n.php
+
+		-
+			message: '#^@readonly property cannot have a default value\.$#'
+			identifier: property.readOnlyByPhpDocDefaultValue
+			count: 4
+			path: Time.php
+
+		-
+			message: '#^Call to method get\(\) on an unknown class Cake\\Cache\\CacheEngineInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: TranslatorRegistry.php
+
+		-
+			message: '#^Call to method get\(\) on an unknown class Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: TranslatorRegistry.php
+
+		-
+			message: '#^Call to method set\(\) on an unknown class Cake\\Cache\\CacheEngineInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: TranslatorRegistry.php
+
+		-
+			message: '#^Call to method set\(\) on an unknown class Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: TranslatorRegistry.php
+
+		-
+			message: '#^Parameter \$cacher of method Cake\\I18n\\TranslatorRegistry\:\:setCacher\(\) has invalid type Cake\\Cache\\CacheEngineInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: TranslatorRegistry.php
+
+		-
+			message: '#^Parameter \$cacher of method Cake\\I18n\\TranslatorRegistry\:\:setCacher\(\) has invalid type Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: TranslatorRegistry.php
+
+		-
+			message: '#^Property Cake\\I18n\\TranslatorRegistry\:\:\$_cacher has unknown class Cake\\Cache\\CacheEngineInterface as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: TranslatorRegistry.php
+
+		-
+			message: '#^Property Cake\\I18n\\TranslatorRegistry\:\:\$_cacher has unknown class Psr\\SimpleCache\\CacheInterface as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: TranslatorRegistry.php

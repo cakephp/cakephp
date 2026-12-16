@@ -24,8 +24,6 @@ class FakeConnection implements ConnectionInterface
 
     /**
      * Returns the set config
-     *
-     * @return array
      */
     public function config(): array
     {

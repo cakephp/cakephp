@@ -70,7 +70,6 @@ class BannerHelper extends Helper
      * Output a banner
      *
      * @param array $args The messages to output
-     * @return void
      */
     public function output(array $args): void
     {

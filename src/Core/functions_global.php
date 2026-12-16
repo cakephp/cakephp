@@ -41,7 +41,6 @@ if (!function_exists('pathCombine')) {
      *  - If true, ensures a trailing forward-slash is added if one doesn't exist
      *  - If false, ensures any trailing slash is removed
      *  - if null, ignores trailing slashes
-     * @return string
      */
     function pathCombine(array $parts, ?bool $trailing = null): string
     {
@@ -169,7 +168,6 @@ if (!function_exists('triggerWarning')) {
      * Triggers an E_USER_WARNING.
      *
      * @param string $message The warning message.
-     * @return void
      */
     function triggerWarning(string $message): void
     {
@@ -185,7 +183,6 @@ if (!function_exists('deprecationWarning')) {
      * @param string $message The message to output as a deprecation warning.
      * @param int $stackFrame The stack frame to include in the error. Defaults to 1
      *   as that should point to application/plugin code.
-     * @return void
      */
     function deprecationWarning(string $version, string $message, int $stackFrame = 1): void
     {

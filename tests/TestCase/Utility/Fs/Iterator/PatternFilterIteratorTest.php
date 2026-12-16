@@ -31,9 +31,6 @@ use RecursiveIteratorIterator;
  */
 class PatternFilterIteratorTest extends TestCase
 {
-    /**
-     * @var string
-     */
     protected string $root;
 
     public function setUp(): void

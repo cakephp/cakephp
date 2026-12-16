@@ -42,8 +42,6 @@ class JsonViewTest extends TestCase
      * Generates testRenderWithoutView data.
      *
      * Note: array($data, $serialize, expected)
-     *
-     * @return array
      */
     public static function renderWithoutViewProvider(): array
     {

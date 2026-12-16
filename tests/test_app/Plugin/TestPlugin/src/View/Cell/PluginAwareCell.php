@@ -12,15 +12,11 @@ class PluginAwareCell extends Cell
 {
     /**
      * Plugin name captured during initialize.
-     *
-     * @var string|null
      */
     public ?string $pluginFromInitialize = null;
 
     /**
      * Plugin name captured during action.
-     *
-     * @var string|null
      */
     public ?string $pluginFromAction = null;
 

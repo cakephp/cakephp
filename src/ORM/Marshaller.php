@@ -736,7 +736,7 @@ class Marshaller
             ->map(function ($data, $key) {
                 return explode(';', (string)$key);
             })
-            ->filter(fn($keys) => count(Hash::filter($keys)) === count($primary))
+            ->filter(fn($keys): bool => count(Hash::filter($keys)) === count($primary))
             ->reduce(function ($conditions, $keys) use ($primary) {
                 $fields = array_map($this->_table->aliasField(...), $primary);
                 $conditions['OR'][] = array_combine($fields, $keys);
@@ -892,7 +892,9 @@ class Marshaller
             $nested = (array)$associated[$junctionProperty];
         }
 
-        $options['patchableFields'] = [$junctionProperty => true];
+        if (!isset($options['patchableFields']) && !isset($options['accessibleFields'])) {
+            $options['patchableFields'] = [$junctionProperty => true];
+        }
 
         $records = $this->mergeMany($original, $value, $options);
         foreach ($records as $record) {
@@ -928,7 +930,6 @@ class Marshaller
      * @param \Cake\Datasource\EntityInterface $entity The entity that was marshaled.
      * @param array $data readOnly $data to use.
      * @param array<string, mixed> $options List of options that are readOnly.
-     * @return void
      */
     protected function dispatchAfterMarshal(EntityInterface $entity, array $data, array $options = []): void
     {
@@ -945,7 +946,6 @@ class Marshaller
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to extract the field from.
      * @param string $field The field to extract.
-     * @return mixed
      */
     protected function fieldValue(EntityInterface $entity, string $field): mixed
     {

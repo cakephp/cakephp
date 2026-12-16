@@ -32,8 +32,6 @@ class HashTest extends TestCase
 {
     /**
      * Data provider
-     *
-     * @return array
      */
     public static function articleData(): array
     {
@@ -268,8 +266,6 @@ class HashTest extends TestCase
 
     /**
      * Data provider
-     *
-     * @return array
      */
     public static function articleDataSets(): array
     {
@@ -281,8 +277,6 @@ class HashTest extends TestCase
 
     /**
      * Data provider
-     *
-     * @return array
      */
     public static function userData(): array
     {

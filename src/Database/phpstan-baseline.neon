@@ -1,0 +1,133 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to an undefined static method Cake\\I18n\\DateTime\:\:parseDateTime\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: Type/DateTimeType.php
+
+		-
+			message: '#^Call to method getTimezone\(\) on an unknown class Cake\\I18n\\DateTime\.$#'
+			identifier: class.notFound
+			count: 4
+			path: Type/DateTimeType.php
+
+		-
+			message: '#^Call to method setTimezone\(\) on an unknown class Cake\\I18n\\DateTime\.$#'
+			identifier: class.notFound
+			count: 5
+			path: Type/DateTimeType.php
+
+		-
+			message: '#^Class Cake\\I18n\\DateTime not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Type/DateTimeType.php
+
+		-
+			message: '#^Method Cake\\Database\\Type\\DateTimeType\:\:_parseLocaleValue\(\) has invalid return type Cake\\I18n\\DateTime\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Type/DateTimeType.php
+
+		-
+			message: '#^Method Cake\\Database\\Type\\DateTimeType\:\:_parseValue\(\) has invalid return type Cake\\I18n\\DateTime\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Type/DateTimeType.php
+
+		-
+			message: '#^Method Cake\\Database\\Type\\DateTimeType\:\:getDateTimeClassName\(\) has invalid return type Cake\\I18n\\DateTime\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Type/DateTimeType.php
+
+		-
+			message: '#^Method Cake\\Database\\Type\\DateTimeType\:\:toPHP\(\) has invalid return type Cake\\I18n\\DateTime\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Type/DateTimeType.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$class contains unknown class Cake\\I18n\\DateTime\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Type/DateTimeType.php
+
+		-
+			message: '#^Property Cake\\Database\\Type\\DateTimeType\:\:\$_className has unknown class Cake\\I18n\\DateTime as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Type/DateTimeType.php
+
+		-
+			message: '#^Call to an undefined static method Cake\\I18n\\Date\:\:parseDate\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: Type/DateType.php
+
+		-
+			message: '#^Class Cake\\I18n\\Date not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Type/DateType.php
+
+		-
+			message: '#^Method Cake\\Database\\Type\\DateType\:\:_parseLocaleValue\(\) has invalid return type Cake\\I18n\\Date\.$#'
+			identifier: class.notFound
+			count: 2
+			path: Type/DateType.php
+
+		-
+			message: '#^Method Cake\\Database\\Type\\DateType\:\:marshal\(\) should return Cake\\Chronos\\ChronosDate\|null but returns Cake\\I18n\\Date\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: Type/DateType.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$class contains unknown class Cake\\I18n\\Date\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Type/DateType.php
+
+		-
+			message: '#^Property Cake\\Database\\Type\\DateType\:\:\$_className \(class\-string\<Cake\\Chronos\\ChronosDate\>\) does not accept string\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: Type/DateType.php
+
+		-
+			message: '#^Class Cake\\I18n\\Number not found\.$#'
+			identifier: class.notFound
+			count: 3
+			path: Type/DecimalType.php
+
+		-
+			message: '#^Used function Cake\\I18n\\__dx not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: Type/EnumLabelTrait.php
+
+		-
+			message: '#^Class Cake\\I18n\\Number not found\.$#'
+			identifier: class.notFound
+			count: 3
+			path: Type/FloatType.php
+
+		-
+			message: '#^Call to an undefined static method Cake\\Chronos\\ChronosTime&Cake\\I18n\\Time\:\:parseTime\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: Type/TimeType.php
+
+		-
+			message: '#^Class Cake\\I18n\\Time not found\.$#'
+			identifier: class.notFound
+			count: 3
+			path: Type/TimeType.php
+
+		-
+			message: '#^Property Cake\\Database\\Type\\TimeType\:\:\$_className \(class\-string\<Cake\\Chronos\\ChronosTime\>\) does not accept string\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: Type/TimeType.php

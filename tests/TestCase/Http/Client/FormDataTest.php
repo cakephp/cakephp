@@ -267,8 +267,6 @@ class FormDataTest extends TestCase
 
     /**
      * Ensure that content-types from uploaded files have newlines removed.
-     *
-     * @return void
      */
     public function testAddFileUploadedFileContentType(): void
     {

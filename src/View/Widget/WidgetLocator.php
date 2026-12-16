@@ -42,8 +42,6 @@ class WidgetLocator
 {
     /**
      * Array of widgets + widget configuration.
-     *
-     * @var array
      */
     protected array $_widgets = [];
 
@@ -84,7 +82,6 @@ class WidgetLocator
      * widgets.
      *
      * @param string $file The file to load
-     * @return void
      */
     public function load(string $file): void
     {
@@ -110,7 +107,6 @@ class WidgetLocator
      * with plugin notation, or fully namespaced class names.
      *
      * @param array $widgets Array of widgets to use.
-     * @return void
      */
     public function add(array $widgets): void
     {
@@ -172,8 +168,6 @@ class WidgetLocator
 
     /**
      * Clear the registry and reset the widgets.
-     *
-     * @return void
      */
     public function clear(): void
     {

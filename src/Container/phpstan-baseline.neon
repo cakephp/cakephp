@@ -1,0 +1,19 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Template type RequestedType of method Cake\\Container\\Container\:\:get\(\) is not referenced in a parameter\.$#'
+			identifier: method.templateTypeNotInParameter
+			count: 1
+			path: Container.php
+
+		-
+			message: '#^Template type RequestedType of method Cake\\Container\\Container\:\:getNew\(\) is not referenced in a parameter\.$#'
+			identifier: method.templateTypeNotInParameter
+			count: 1
+			path: Container.php
+
+		-
+			message: '#^Template type RequestedType of method Cake\\Container\\Container\:\:make\(\) is not referenced in a parameter\.$#'
+			identifier: method.templateTypeNotInParameter
+			count: 1
+			path: Container.php

@@ -52,7 +52,6 @@ class CacheRegistry extends ObjectRegistry
      *
      * @param string $class The classname that is missing.
      * @param string|null $plugin The plugin the cache is missing in.
-     * @return void
      * @throws \BadMethodCallException
      */
     protected function _throwMissingClassError(string $class, ?string $plugin): void

@@ -21,15 +21,9 @@ namespace Cake\Error\Debug;
  */
 class PropertyNode implements NodeInterface
 {
-    /**
-     * @var string
-     */
     private string $name;
 
-    /**
-     * @var string|null
-     */
-    private ?string $visibility = null;
+    private ?string $visibility;
 
     /**
      * @var \Cake\Error\Debug\NodeInterface
@@ -52,8 +46,6 @@ class PropertyNode implements NodeInterface
 
     /**
      * Get the value
-     *
-     * @return \Cake\Error\Debug\NodeInterface
      */
     public function getValue(): NodeInterface
     {
@@ -62,8 +54,6 @@ class PropertyNode implements NodeInterface
 
     /**
      * Get the property visibility
-     *
-     * @return string|null
      */
     public function getVisibility(): ?string
     {
@@ -72,8 +62,6 @@ class PropertyNode implements NodeInterface
 
     /**
      * Get the property name
-     *
-     * @return string
      */
     public function getName(): string
     {

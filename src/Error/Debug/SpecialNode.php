@@ -21,9 +21,6 @@ namespace Cake\Error\Debug;
  */
 class SpecialNode implements NodeInterface
 {
-    /**
-     * @var string
-     */
     private string $value;
 
     /**
@@ -38,8 +35,6 @@ class SpecialNode implements NodeInterface
 
     /**
      * Get the message/value
-     *
-     * @return string
      */
     public function getValue(): string
     {

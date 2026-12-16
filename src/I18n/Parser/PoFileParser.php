@@ -69,7 +69,6 @@ class PoFileParser
      * Items with an empty id are ignored.
      *
      * @param string $resource The file name to parse
-     * @return array
      */
     public function parse(string $resource): array
     {
@@ -144,7 +143,6 @@ class PoFileParser
      *
      * @param array $messages The messages array being collected from the file
      * @param array $item The current item being inspected
-     * @return void
      */
     protected function _addMessage(array &$messages, array $item): void
     {

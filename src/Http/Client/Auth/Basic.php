@@ -45,8 +45,6 @@ class Basic
     }
 
     /**
-     * Proxy Authentication
-     *
      * @param \Cake\Http\Client\Request $request Request instance.
      * @param array $credentials Credentials.
      * @return \Cake\Http\Client\Request The updated request.
@@ -67,7 +65,6 @@ class Basic
      *
      * @param string $user Username.
      * @param string $pass Password.
-     * @return string
      */
     protected function _generateHeader(string $user, #[SensitiveParameter] string $pass): string
     {

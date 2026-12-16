@@ -143,7 +143,6 @@ class Xml
      *
      * @param string $input The input to load.
      * @param array<string, mixed> $options The options to use. See Xml::build()
-     * @return \SimpleXMLElement|\DOMDocument
      * @throws \Cake\Utility\Exception\XmlException
      */
     protected static function _loadXml(string $input, array $options): SimpleXMLElement|DOMDocument
@@ -170,7 +169,6 @@ class Xml
      *
      * @param string $input The input html string to load.
      * @param array<string, mixed> $options The options to use. See Xml::build()
-     * @return \SimpleXMLElement|\DOMDocument
      * @throws \Cake\Utility\Exception\XmlException
      */
     public static function loadHtml(string $input, array $options = []): SimpleXMLElement|DOMDocument
@@ -203,7 +201,6 @@ class Xml
      * @param string $input The input to load.
      * @param array<string, mixed> $options The options to use. See Xml::build()
      * @param \Closure $callable Closure that should return SimpleXMLElement or DOMDocument instance.
-     * @return \SimpleXMLElement|\DOMDocument
      * @throws \Cake\Utility\Exception\XmlException
      */
     protected static function load(string $input, array $options, Closure $callable): SimpleXMLElement|DOMDocument
@@ -334,7 +331,6 @@ class Xml
      * @param \DOMDocument|\DOMElement $node Handler to DOMElement (child)
      * @param mixed $data Array of data to append to the $node.
      * @param string $format Either 'attributes' or 'tags'. This determines where nested keys go.
-     * @return void
      * @throws \Cake\Utility\Exception\XmlException
      */
     protected static function _fromArray(
@@ -415,7 +411,6 @@ class Xml
      * Helper to _fromArray(). It will create children of arrays
      *
      * @param array{dom: \DOMDocument, node: \DOMNode, key: string, format: string, value?: mixed} $data Array with information to create children
-     * @return void
      */
     protected static function _createChild(array $data): void
     {
@@ -442,8 +437,13 @@ class Xml
                 $childNS = $value['xmlns:'];
                 unset($value['xmlns:']);
             }
-        } elseif ($value || $value === 0 || $value === '0') {
-            $childValue = (string)$value;
+        } elseif ($value !== null && $value !== '') {
+            $childValue = match (true) {
+                $value instanceof BackedEnum => (string)$value->value,
+                $value instanceof UnitEnum => $value->name,
+                is_bool($value) => (string)(int)$value,
+                default => (string)$value,
+            };
         }
 
         $child = $dom->createElement($key);
@@ -489,7 +489,6 @@ class Xml
      * @param array<string, mixed> $parentData Parent array with data
      * @param string $ns Namespace of current child
      * @param array<string> $namespaces List of namespaces in XML
-     * @return void
      */
     protected static function _toArray(SimpleXMLElement $xml, array &$parentData, string $ns, array $namespaces): void
     {

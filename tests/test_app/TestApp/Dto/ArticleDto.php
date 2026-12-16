@@ -11,10 +11,6 @@ use Cake\ORM\Attribute\CollectionOf;
 readonly class ArticleDto
 {
     /**
-     * @param int $id
-     * @param string $title
-     * @param string|null $body
-     * @param \TestApp\Dto\AuthorDto|null $author
      * @param array<\TestApp\Dto\CommentDto> $comments
      */
     public function __construct(

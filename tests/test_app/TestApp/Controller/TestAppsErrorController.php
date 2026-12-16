@@ -9,7 +9,7 @@ use TestApp\Error\Exception\MissingWidgetThingException;
 
 class TestAppsErrorController extends ErrorController
 {
-    protected function missingWidgetThing(MissingWidgetThingException $exception)
+    protected function missingWidgetThing(MissingWidgetThingException $exception): void
     {
         assert($this->viewBuilder()->getVar('error') === $exception);
 

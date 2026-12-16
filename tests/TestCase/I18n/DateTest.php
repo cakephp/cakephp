@@ -197,8 +197,6 @@ class DateTest extends TestCase
 
     /**
      * provider for timeAgoInWords() tests
-     *
-     * @return array
      */
     public static function timeAgoProvider(): array
     {
@@ -225,7 +223,7 @@ class DateTest extends TestCase
     {
         $date = new Date($input);
         $result = $date->timeAgoInWords();
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**
@@ -246,8 +244,6 @@ class DateTest extends TestCase
 
     /**
      * provider for timeAgo with an end date.
-     *
-     * @return array
      */
     public static function timeAgoEndProvider(): array
     {
@@ -298,7 +294,7 @@ class DateTest extends TestCase
     {
         $time = new Date($input);
         $result = $time->timeAgoInWords(['end' => $end]);
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**

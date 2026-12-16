@@ -145,7 +145,6 @@ class FileLockEngine extends LockEngine
      *
      * @param string $file The lock file path.
      * @param int $ttl TTL in seconds.
-     * @return void
      */
     protected function cleanupStaleLock(string $file, int $ttl): void
     {

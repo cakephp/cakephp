@@ -36,8 +36,6 @@ class FormContext implements ContextInterface
 
     /**
      * Validator name.
-     *
-     * @var string|null
      */
     protected ?string $_validator = null;
 
@@ -112,7 +110,6 @@ class FormContext implements ContextInterface
      * Get default value from form schema for given field.
      *
      * @param string $field Field name.
-     * @return mixed
      */
     protected function _schemaDefault(string $field): mixed
     {

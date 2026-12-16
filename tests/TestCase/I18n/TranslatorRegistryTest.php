@@ -25,9 +25,13 @@ use Cake\I18n\Translator;
 use Cake\I18n\TranslatorRegistry;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use TestApp\Cache\Engine\RecordingCacheEngine;
 use TestApp\Cache\Engine\TestAppCacheEngine;
 
+/**
+ * Tests translator loading and cache key isolation.
+ */
 class TranslatorRegistryTest extends TestCase
 {
     /**
@@ -182,28 +186,44 @@ class TranslatorRegistryTest extends TestCase
     }
 
     /**
+     * Supplies cache key prefixes containing invalid characters.
+     *
+     * @return array<string, array{string}>
+     */
+    public static function invalidPrefixProvider(): array
+    {
+        return [
+            'slash' => ['tenant/one'],
+            'space' => ['bad key'],
+            'trailing line feed' => ["tenant_a\n"],
+        ];
+    }
+
+    /**
      * Invalid characters in a static prefix throw immediately.
      */
-    public function testInvalidStringPrefixThrows(): void
+    #[DataProvider('invalidPrefixProvider')]
+    public function testInvalidStringPrefixThrows(string $prefix): void
     {
         [$registry] = $this->buildRegistryWithRecordingCacher('en_CA');
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('tenant/one');
-        $registry->setCacheKeyPrefix('tenant/one');
+        $this->expectExceptionMessage($prefix);
+        $registry->setCacheKeyPrefix($prefix);
     }
 
     /**
      * Invalid characters returned by a Closure prefix throw at resolution time.
      */
-    public function testInvalidClosurePrefixThrowsOnGet(): void
+    #[DataProvider('invalidPrefixProvider')]
+    public function testInvalidClosurePrefixThrowsOnGet(string $prefix): void
     {
         [$registry] = $this->buildRegistryWithRecordingCacher('en_CA');
 
-        $registry->setCacheKeyPrefix(fn(): string => 'bad key');
+        $registry->setCacheKeyPrefix(fn(): string => $prefix);
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('bad key');
+        $this->expectExceptionMessage($prefix);
         $registry->get('default');
     }
 

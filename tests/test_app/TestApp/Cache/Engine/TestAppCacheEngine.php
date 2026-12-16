@@ -84,7 +84,6 @@ class TestAppCacheEngine extends CacheEngine
      * Return duration method result.
      *
      * @param mixed $ttl
-     * @return int
      */
     public function getDuration($ttl): int
     {

@@ -12,7 +12,6 @@ class ProtectedRoute extends Route
 {
     /**
      * @param string $url
-     * @return array
      */
     public function parseExtension($url): array
     {

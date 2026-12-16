@@ -21,14 +21,8 @@ namespace Cake\Error\Debug;
  */
 class ClassNode implements NodeInterface
 {
-    /**
-     * @var string
-     */
     private string $class;
 
-    /**
-     * @var int
-     */
     private int $id;
 
     /**
@@ -49,10 +43,7 @@ class ClassNode implements NodeInterface
     }
 
     /**
-     * Add a property
-     *
      * @param \Cake\Error\Debug\PropertyNode $node The property to add.
-     * @return void
      */
     public function addProperty(PropertyNode $node): void
     {
@@ -61,8 +52,6 @@ class ClassNode implements NodeInterface
 
     /**
      * Get the class name
-     *
-     * @return string
      */
     public function getValue(): string
     {
@@ -71,8 +60,6 @@ class ClassNode implements NodeInterface
 
     /**
      * Get the reference id
-     *
-     * @return int
      */
     public function getId(): int
     {

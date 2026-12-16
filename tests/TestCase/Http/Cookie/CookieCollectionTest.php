@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Http\Cookie;
 
 use Cake\Http\Client\Request as ClientRequest;
+use Cake\Http\Client\Response as ClientResponse;
 use Cake\Http\Cookie\Cookie;
 use Cake\Http\Cookie\CookieCollection;
 use Cake\Http\Response;
@@ -23,6 +24,7 @@ use Cake\TestSuite\TestCase;
 use Cake\Utility\Security;
 use DateTime;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Cookie collection test.
@@ -99,7 +101,7 @@ class CookieCollectionTest extends TestCase
     {
         $remember = new Cookie('remember_me', 'yes');
         $rememberNo = new Cookie('remember_me', 'no', null, '/path2');
-        $this->assertNotEquals($remember->getId(), $rememberNo->getId(), 'Cookies should have different ids');
+        $this->assertNotSame($remember->getId(), $rememberNo->getId(), 'Cookies should have different ids');
 
         $collection = new CookieCollection([]);
         $new = $collection->add($remember)->add($rememberNo);
@@ -229,7 +231,7 @@ class CookieCollectionTest extends TestCase
         $this->assertSame('soon', $new->get('expiring')->getValue());
         $this->assertSame('value', $new->get('maxage')->getValue());
 
-        $this->assertSame('/app', $new->get('test')->getPath(), 'cookies should inherit request path');
+        $this->assertSame('/', $new->get('test')->getPath(), 'cookies should inherit the directory of the request path');
         $this->assertSame('/', $new->get('expiring')->getPath(), 'path attribute should be used.');
 
         $this->assertNull($new->get('test')->getExpiry(), 'No expiry');
@@ -248,6 +250,78 @@ class CookieCollectionTest extends TestCase
             $maxage->getExpiry()->format('Y-m-d H:i:s'),
             'Has max age',
         );
+    }
+
+    /**
+     * @return array<array<string>>
+     */
+    public static function defaultPathProvider(): array
+    {
+        return [
+            ['', '/'],
+            ['/', '/'],
+            ['/login', '/'],
+            ['/users/login', '/users'],
+            ['/users/login/', '/users/login'],
+        ];
+    }
+
+    /**
+     * Test the path of cookies without a path attribute
+     *
+     * @link https://datatracker.ietf.org/doc/html/rfc6265#section-5.1.4
+     */
+    #[DataProvider('defaultPathProvider')]
+    public function testAddFromResponseDefaultPath(string $requestPath, string $expected): void
+    {
+        $response = new ClientResponse(['Set-Cookie: test=value']);
+        $collection = (new CookieCollection())->addFromResponse($response, new ClientRequest('http://example.com' . $requestPath));
+
+        $this->assertSame($expected, $collection->get('test')->getPath());
+    }
+
+    /**
+     * Test that a cookie set on login is sent to the other pages
+     */
+    public function testAddFromResponseThenAddToRequest(): void
+    {
+        $response = new ClientResponse(['Set-Cookie: session=abc']);
+        $collection = (new CookieCollection())->addFromResponse($response, new ClientRequest('http://example.com/users/login'));
+
+        $request = $collection->addToRequest(new ClientRequest('http://example.com/users/profile'));
+        $this->assertSame('session=abc', $request->getHeaderLine('Cookie'));
+
+        $request = $collection->addToRequest(new ClientRequest('http://example.com/'));
+        $this->assertFalse($request->hasHeader('Cookie'));
+    }
+
+    /**
+     * @return array<array<mixed>>
+     */
+    public static function pathMatchProvider(): array
+    {
+        return [
+            ['/app', '/app', true],
+            ['/app', '/app/', true],
+            ['/app', '/app/articles', true],
+            ['/app/', '/app/articles', true],
+            ['/', '/app', true],
+            ['/app', '/application', false],
+            ['/app/', '/app', false],
+            ['/app', '/', false],
+        ];
+    }
+
+    /**
+     * Test that cookies are only sent to their path and the paths below it
+     */
+    #[DataProvider('pathMatchProvider')]
+    public function testAddToRequestPathMatch(string $cookiePath, string $requestPath, bool $expected): void
+    {
+        $collection = new CookieCollection([new Cookie('test', 'value', null, $cookiePath, 'example.com')]);
+        $request = $collection->addToRequest(new ClientRequest('http://example.com' . $requestPath));
+
+        $this->assertSame($expected, $request->hasHeader('Cookie'));
     }
 
     /**
@@ -539,16 +613,17 @@ class CookieCollectionTest extends TestCase
             'http=name; HttpOnly; Secure;',
             'expires=expiring; Expires=Mon, 17-Apr-2023 10:22:22; Path=/api; HttpOnly; Secure;',
             'expired=expired; version=1; Expires=Wed, 15-Jun-2015 10:22:22;',
-            'invalid=invalid-secure; Expires=Mon, 17-Apr-2023 10:22:22; Secure=true; SameSite=none',
+            'secure=value; Expires=Mon, 17-Apr-2023 10:22:22; Secure=true; SameSite=none',
+            '=invalid-name; Path=/',
             '7=numeric',
         ];
         $cookies = CookieCollection::createFromHeader($header);
-        $this->assertCount(4, $cookies);
+        $this->assertCount(5, $cookies, 'Cookies with an invalid name should not be present');
         $this->assertTrue($cookies->has('http'));
         $this->assertTrue($cookies->has('expires'));
         $this->assertFalse($cookies->has('version'));
         $this->assertTrue($cookies->has('expired'), 'Expired cookies should be present');
-        $this->assertFalse($cookies->has('invalid'), 'Invalid cookies should not be present');
+        $this->assertTrue($cookies->get('secure')->isSecure());
         $this->assertTrue($cookies->has('7'));
     }
 

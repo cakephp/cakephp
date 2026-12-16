@@ -187,8 +187,6 @@ class CheckboxWidgetTest extends TestCase
 
     /**
      * Data provider for checkbox values
-     *
-     * @return array
      */
     public static function checkedProvider(): array
     {
@@ -228,8 +226,6 @@ class CheckboxWidgetTest extends TestCase
 
     /**
      * Data provider for checkbox values
-     *
-     * @return array
      */
     public static function uncheckedProvider(): array
     {

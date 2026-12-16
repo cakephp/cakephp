@@ -49,15 +49,11 @@ class CommonTableExpression implements ExpressionInterface
 
     /**
      * Whether the CTE is materialized or not materialized.
-     *
-     * @var string|null
      */
     protected ?string $materialized = null;
 
     /**
      * Whether the CTE is recursive.
-     *
-     * @var bool
      */
     protected bool $recursive = false;
 
@@ -160,8 +156,6 @@ class CommonTableExpression implements ExpressionInterface
 
     /**
      * Gets whether this CTE is recursive.
-     *
-     * @return bool
      */
     public function isRecursive(): bool
     {

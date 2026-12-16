@@ -27,14 +27,8 @@ use UnexpectedValueException;
  */
 class TableHelperTest extends TestCase
 {
-    /**
-     * @var \Cake\Console\TestSuite\StubConsoleOutput
-     */
     protected StubConsoleOutput $stub;
 
-    /**
-     * @var \Cake\Console\ConsoleIo
-     */
     protected ConsoleIo $io;
 
     /**

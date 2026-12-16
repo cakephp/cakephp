@@ -54,8 +54,6 @@ class BreadcrumbsHelper extends Helper
 
     /**
      * The crumb list.
-     *
-     * @var array
      */
     protected array $crumbs = [];
 
@@ -289,8 +287,6 @@ class BreadcrumbsHelper extends Helper
 
     /**
      * Returns the crumb list.
-     *
-     * @return array
      */
     public function getCrumbs(): array
     {

@@ -51,15 +51,11 @@ class EncryptedCookieMiddleware implements MiddlewareInterface
 
     /**
      * Encryption key to use.
-     *
-     * @var string
      */
     protected string $key;
 
     /**
      * Encryption type.
-     *
-     * @var string
      */
     protected string $cipherType;
 
@@ -105,8 +101,6 @@ class EncryptedCookieMiddleware implements MiddlewareInterface
      * Fetch the cookie encryption key.
      *
      * Part of the CookieCryptTrait implementation.
-     *
-     * @return string
      */
     protected function _getCookieEncryptionKey(): string
     {

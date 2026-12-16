@@ -23,7 +23,6 @@ interface CommandFactoryInterface
      * The factory method for creating Command  instances.
      *
      * @param class-string<\Cake\Console\CommandInterface> $className Command class name.
-     * @return \Cake\Console\CommandInterface
      */
     public function create(string $className): CommandInterface;
 }

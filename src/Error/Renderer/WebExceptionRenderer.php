@@ -80,15 +80,11 @@ class WebExceptionRenderer implements ExceptionRendererInterface
 
     /**
      * Template to render for {@link \Cake\Core\Exception\CakeException}
-     *
-     * @var string
      */
     protected string $template = '';
 
     /**
      * The method corresponding to the Exception this object is for.
-     *
-     * @var string
      */
     protected string $method = '';
 
@@ -132,7 +128,6 @@ class WebExceptionRenderer implements ExceptionRendererInterface
      * This method returns the built in `ErrorController` normally, or if an error is repeated
      * a bare controller will be used.
      *
-     * @return \Cake\Controller\Controller
      * @triggers Controller.startup $controller
      */
     protected function _getController(): Controller
@@ -193,8 +188,6 @@ class WebExceptionRenderer implements ExceptionRendererInterface
 
     /**
      * Clear output buffers so error pages display properly.
-     *
-     * @return void
      */
     protected function clearOutput(): void
     {
@@ -282,7 +275,6 @@ class WebExceptionRenderer implements ExceptionRendererInterface
      * Emit the response content
      *
      * @param \Psr\Http\Message\ResponseInterface|string $output The response to output.
-     * @return void
      */
     public function write(ResponseInterface|string $output): void
     {
@@ -318,7 +310,6 @@ class WebExceptionRenderer implements ExceptionRendererInterface
      * Get method name
      *
      * @param \Throwable $exception Exception instance.
-     * @return string
      */
     protected function _method(Throwable $exception): string
     {

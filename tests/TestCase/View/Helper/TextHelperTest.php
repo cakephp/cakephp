@@ -58,8 +58,6 @@ class TextHelperTest extends TestCase
 
     /**
      * Provider for method proxying.
-     *
-     * @return array
      */
     public static function methodProvider(): array
     {
@@ -202,8 +200,6 @@ class TextHelperTest extends TestCase
 
     /**
      * Data provider for autoLinking
-     *
-     * @return array
      */
     public static function autoLinkProvider(): array
     {
@@ -425,8 +421,6 @@ class TextHelperTest extends TestCase
 
     /**
      * Data provider for autoLinkEmail.
-     *
-     * @return array
      */
     public static function autoLinkEmailProvider(): array
     {

@@ -67,7 +67,6 @@ class CookieCollection implements IteratorAggregate, Countable
      *
      * @param array<string> $header The array of set-cookie header values.
      * @param array<string, mixed> $defaults The defaults attributes.
-     * @return static
      */
     public static function createFromHeader(array $header, array $defaults = []): static
     {
@@ -100,7 +99,6 @@ class CookieCollection implements IteratorAggregate, Countable
      * Create a new collection from the cookies in a ServerRequest
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request to extract cookie data from
-     * @return static
      */
     public static function createFromServerRequest(ServerRequestInterface $request): static
     {
@@ -115,8 +113,6 @@ class CookieCollection implements IteratorAggregate, Countable
 
     /**
      * Get the number of cookies in the collection.
-     *
-     * @return int
      */
     public function count(): int
     {
@@ -131,7 +127,6 @@ class CookieCollection implements IteratorAggregate, Countable
      * domains. This can impact how get(), has() and remove() behave.
      *
      * @param \Cake\Http\Cookie\CookieInterface $cookie Cookie instance to add.
-     * @return static
      */
     public function add(CookieInterface $cookie): static
     {
@@ -145,7 +140,6 @@ class CookieCollection implements IteratorAggregate, Countable
      * Get the first cookie by name.
      *
      * @param string $name The name of the cookie.
-     * @return \Cake\Http\Cookie\CookieInterface
      * @throws \InvalidArgumentException If cookie not found.
      */
     public function get(string $name): CookieInterface
@@ -179,7 +173,6 @@ class CookieCollection implements IteratorAggregate, Countable
      * Get the first cookie by name if cookie with provided name exists
      *
      * @param string $name The name of the cookie.
-     * @return \Cake\Http\Cookie\CookieInterface|null
      */
     public function __get(string $name): ?CookieInterface
     {
@@ -210,7 +203,6 @@ class CookieCollection implements IteratorAggregate, Countable
      * If the cookie is not in the collection, this method will do nothing.
      *
      * @param string $name The name of the cookie to remove.
-     * @return static
      */
     public function remove(string $name): static
     {
@@ -229,7 +221,6 @@ class CookieCollection implements IteratorAggregate, Countable
      * Checks if only valid cookie objects are in the array
      *
      * @param array<\Cake\Http\Cookie\CookieInterface> $cookies Array of cookie objects
-     * @return void
      * @throws \InvalidArgumentException
      */
     protected function checkCookies(array $cookies): void
@@ -249,8 +240,6 @@ class CookieCollection implements IteratorAggregate, Countable
     }
 
     /**
-     * Gets the iterator
-     *
      * @return \Traversable<string, \Cake\Http\Cookie\CookieInterface>
      */
     public function getIterator(): Traversable
@@ -315,7 +304,7 @@ class CookieCollection implements IteratorAggregate, Countable
             if ($scheme === 'http' && $cookie->isSecure()) {
                 continue;
             }
-            if (!str_starts_with($path, $cookie->getPath())) {
+            if (!$this->pathMatches($path, $cookie->getPath())) {
                 continue;
             }
             if ($cookie->isExpired($now)) {
@@ -338,11 +327,22 @@ class CookieCollection implements IteratorAggregate, Countable
     }
 
     /**
+     * Check whether a request path is the path of the cookie or is below it.
+     *
+     * @param string $path The request path.
+     * @param string $cookiePath The path of the cookie.
+     * @link https://datatracker.ietf.org/doc/html/rfc6265#section-5.1.4
+     */
+    protected function pathMatches(string $path, string $cookiePath): bool
+    {
+        return $path === $cookiePath || str_starts_with($path, rtrim($cookiePath, '/') . '/');
+    }
+
+    /**
      * Create a new collection that includes cookies from the response.
      *
      * @param \Psr\Http\Message\ResponseInterface $response Response to extract cookies from.
      * @param \Psr\Http\Message\RequestInterface $request Request to get cookie context from.
-     * @return static
      */
     public function addFromResponse(ResponseInterface $response, RequestInterface $request): static
     {
@@ -350,9 +350,13 @@ class CookieCollection implements IteratorAggregate, Countable
         $host = $uri->getHost();
         $path = $uri->getPath() ?: '/';
 
+        // The default is the directory of the request path.
+        // https://datatracker.ietf.org/doc/html/rfc6265#section-5.1.4
+        $defaultPath = substr($path, 0, (int)strrpos($path, '/')) ?: '/';
+
         $cookies = static::createFromHeader(
             $response->getHeader('Set-Cookie'),
-            ['domain' => $host, 'path' => $path],
+            ['domain' => $host, 'path' => $defaultPath],
         );
         $new = clone $this;
         foreach ($cookies as $cookie) {
@@ -368,7 +372,6 @@ class CookieCollection implements IteratorAggregate, Countable
      *
      * @param string $host The host to check for expired cookies on.
      * @param string $path The path to check for expired cookies on.
-     * @return void
      */
     protected function removeExpiredCookies(string $host, string $path): void
     {
@@ -379,7 +382,7 @@ class CookieCollection implements IteratorAggregate, Countable
             if (!$cookie->isExpired($time)) {
                 continue;
             }
-            $pathMatches = str_starts_with($path, $cookie->getPath());
+            $pathMatches = $this->pathMatches($path, $cookie->getPath());
             $hostMatches = preg_match($hostPattern, $cookie->getDomain());
             if ($pathMatches && $hostMatches) {
                 unset($this->cookies[$i]);

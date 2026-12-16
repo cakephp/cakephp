@@ -517,13 +517,13 @@ class RouteBuilderTest extends TestCase
     {
         $routes = new RouteBuilder($this->collection, '/b', ['key' => 'value']);
         $routes->plugin('Contacts', ['_namePrefix' => 'contacts.'], function (RouteBuilder $r): void {
-            $this->assertEquals('contacts.', $r->namePrefix());
+            $this->assertSame('contacts.', $r->namePrefix());
         });
 
         $routes = new RouteBuilder($this->collection, '/b', ['key' => 'value']);
         $routes->namePrefix('default.');
         $routes->plugin('Blog', ['_namePrefix' => 'blog.'], function (RouteBuilder $r): void {
-            $this->assertEquals('default.blog.', $r->namePrefix(), 'Should combine nameprefix');
+            $this->assertSame('default.blog.', $r->namePrefix(), 'Should combine nameprefix');
         });
     }
 
@@ -999,7 +999,7 @@ class RouteBuilderTest extends TestCase
      */
     public function testScopeMiddlewarePathMatch(): void
     {
-        $gate = function () {
+        $gate = function (): Response {
             return new Response(['body' => 'no', 'status' => 403]);
         };
 
@@ -1038,7 +1038,7 @@ class RouteBuilderTest extends TestCase
      */
     public function testScopeMiddlewarePathMatchWithFallbackRoutes(): void
     {
-        $gate = function () {
+        $gate = function (): Response {
             return new Response(['body' => 'no', 'status' => 403]);
         };
 
@@ -1201,9 +1201,6 @@ class RouteBuilderTest extends TestCase
         $this->assertSame(['test', 'test2'], $route->getMiddleware());
     }
 
-    /**
-     * @return array
-     */
     public static function httpMethodProvider(): array
     {
         return [

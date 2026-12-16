@@ -1,5 +1,9 @@
+includes:
+	- phpstan-baseline.neon
+
 parameters:
 	level: 8
+	phpVersion: 80200
 	treatPhpDocTypesAsCertain: false
 	bootstrapFiles:
 		- tests/phpstan-bootstrap.php
@@ -7,6 +11,8 @@ parameters:
 		- ./
 	excludePaths:
 		- vendor/
+		# These extend, implement or use a type from a package that is not required.
+		- Log/QueryLogger.php
 	ignoreErrors:
 		-
 			identifier: missingType.iterableValue

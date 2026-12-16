@@ -29,43 +29,31 @@ class ConsoleInputOption
 {
     /**
      * Name of the option
-     *
-     * @var string
      */
     protected string $_name;
 
     /**
      * Short (1 character) alias for the option.
-     *
-     * @var string
      */
     protected string $_short;
 
     /**
      * Help text for the option.
-     *
-     * @var string
      */
     protected string $_help;
 
     /**
      * Is the option a boolean option. Boolean options do not consume a parameter.
-     *
-     * @var bool
      */
     protected bool $_boolean;
 
     /**
      * Default value for the option
-     *
-     * @var string|bool|null
      */
     protected string|bool|null $_default = null;
 
     /**
      * Can the option accept multiple value definition.
-     *
-     * @var bool
      */
     protected bool $_multiple;
 
@@ -77,23 +65,7 @@ class ConsoleInputOption
     protected array $_choices;
 
     /**
-     * The prompt string
-     *
-     * @var string|null
-     */
-    protected ?string $prompt = null;
-
-    /**
-     * Is the option required.
-     *
-     * @var bool
-     */
-    protected bool $required;
-
-    /**
      * The multiple separator.
-     *
-     * @var string|null
      */
     protected ?string $_separator = null;
 
@@ -109,6 +81,7 @@ class ConsoleInputOption
      * @param bool $multiple Whether this option can accept multiple value definition.
      * @param bool $required Whether this option is required or not.
      * @param string|null $prompt The prompt string.
+     * @param string|null $separator The separator to split multiple values of the option, must not contain spaces.
      * @throws \Cake\Console\Exception\ConsoleException
      */
     public function __construct(
@@ -119,8 +92,8 @@ class ConsoleInputOption
         string|bool|null $default = null,
         array $choices = [],
         bool $multiple = false,
-        bool $required = false,
-        ?string $prompt = null,
+        protected bool $required = false,
+        protected ?string $prompt = null,
         ?string $separator = null,
     ) {
         $this->_name = $name;
@@ -129,8 +102,6 @@ class ConsoleInputOption
         $this->_boolean = $isBoolean;
         $this->_choices = $choices;
         $this->_multiple = $multiple;
-        $this->required = $required;
-        $this->prompt = $prompt;
         $this->_separator = $separator;
 
         if ($isBoolean) {
@@ -185,7 +156,6 @@ class ConsoleInputOption
      * Generate the help for this option.
      *
      * @param int $width The width to make the name of the option.
-     * @return string
      */
     public function help(int $width = 0): string
     {
@@ -218,8 +188,6 @@ class ConsoleInputOption
 
     /**
      * Get the usage value for this option
-     *
-     * @return string
      */
     public function usage(): string
     {
@@ -241,8 +209,6 @@ class ConsoleInputOption
 
     /**
      * Get the default value for this option
-     *
-     * @return string|bool|null
      */
     public function defaultValue(): string|bool|null
     {
@@ -251,8 +217,6 @@ class ConsoleInputOption
 
     /**
      * Check if this option is required
-     *
-     * @return bool
      */
     public function isRequired(): bool
     {
@@ -261,8 +225,6 @@ class ConsoleInputOption
 
     /**
      * Check if this option is a boolean option
-     *
-     * @return bool
      */
     public function isBoolean(): bool
     {
@@ -271,8 +233,6 @@ class ConsoleInputOption
 
     /**
      * Check if this option accepts multiple values.
-     *
-     * @return bool
      */
     public function acceptsMultiple(): bool
     {
@@ -300,7 +260,7 @@ class ConsoleInputOption
             $values = array_map('boolval', $values);
         }
 
-        $unwanted = array_filter($values, fn(bool|string $value) => !in_array($value, $this->_choices, true));
+        $unwanted = array_filter($values, fn(bool|string $value): bool => !in_array($value, $this->_choices, true));
         if ($unwanted) {
             throw new ConsoleException(
                 sprintf(
@@ -327,8 +287,6 @@ class ConsoleInputOption
 
     /**
      * Get the prompt string
-     *
-     * @return string
      */
     public function prompt(): string
     {

@@ -41,8 +41,6 @@ class StringAggExpression extends AggregateExpression
 
     /**
      * SQL syntax variant to render.
-     *
-     * @var string
      */
     protected string $syntax = self::SYNTAX_STANDARD;
 
@@ -195,7 +193,6 @@ class StringAggExpression extends AggregateExpression
      *
      * @param mixed $part Function argument.
      * @param \Cake\Database\ValueBinder $binder Value binder.
-     * @return string
      */
     protected function stringifyPart(mixed $part, ValueBinder $binder): string
     {

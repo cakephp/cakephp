@@ -81,8 +81,6 @@ class DateTimeTest extends TestCase
 
     /**
      * provider for timeAgoInWords() tests
-     *
-     * @return array
      */
     public static function timeAgoProvider(): array
     {
@@ -111,13 +109,11 @@ class DateTimeTest extends TestCase
     {
         $time = new DateTime($input);
         $result = $time->timeAgoInWords();
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**
      * provider for timeAgo with an end date.
-     *
-     * @return array
      */
     public static function timeAgoEndProvider(): array
     {
@@ -184,7 +180,7 @@ class DateTimeTest extends TestCase
     {
         $time = new DateTime($input);
         $result = $time->timeAgoInWords(['end' => $end]);
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**
@@ -273,6 +269,37 @@ class DateTimeTest extends TestCase
         $time = new DateTime('+20 days');
         $result = $time->timeAgoInWords(['accuracy' => 'month']);
         $this->assertSame('in about a month', $result);
+    }
+
+    /**
+     * Data provider for testTimeAgoInWordsCalendar
+     *
+     * @return array<string, array<string>>
+     */
+    public static function timeAgoCalendarProvider(): array
+    {
+        return [
+            'one day less than 10 years' => ['2016-12-14', '2026-12-13', '9 years, 11 months, 4 weeks, 1 day'],
+            'one day less than a year' => ['2025-12-14', '2026-12-13', '11 months, 4 weeks, 1 day'],
+            'exactly a year' => ['2025-12-14', '2026-12-14', '1 year'],
+            'days after February' => ['2021-12-20', '2023-03-12', '1 year, 2 months, 2 weeks, 6 days'],
+            'less than a month in March' => ['2021-01-30', '2021-03-01', '4 weeks, 2 days'],
+        ];
+    }
+
+    /**
+     * Tests that the difference in years, months and days is the one of the calendar in both directions.
+     */
+    #[DataProvider('timeAgoCalendarProvider')]
+    public function testTimeAgoInWordsCalendar(string $past, string $future, string $expected): void
+    {
+        $options = ['accuracy' => 'day', 'end' => '+20 years'];
+
+        DateTime::setTestNow($future);
+        $this->assertSame($expected . ' ago', (new DateTime($past))->timeAgoInWords($options));
+
+        DateTime::setTestNow($past);
+        $this->assertSame($expected, (new DateTime($future))->timeAgoInWords($options));
     }
 
     /**
@@ -536,8 +563,6 @@ class DateTimeTest extends TestCase
 
     /**
      * Data provider for invalid values.
-     *
-     * @return array
      */
     public static function invalidDataProvider(): array
     {
@@ -713,37 +738,37 @@ class DateTimeTest extends TestCase
     public function testParseDateTime(): void
     {
         $time = DateTime::parseDateTime('01/01/1970 00:00am');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('1970-01-01 00:00', $time->format('Y-m-d H:i'));
         $this->assertSame(date_default_timezone_get(), $time->tzName);
 
         $time = DateTime::parseDateTime('10/13/2013 12:54am');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-13 00:54', $time->format('Y-m-d H:i'));
         $this->assertSame(date_default_timezone_get(), $time->tzName);
 
         // Default format does not include time zone in time string
         // Time zone is ignored and is interpreted as default time zone
         $time = DateTime::parseDateTime('10/13/2013 12:54am GMT+08:00');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-13 00:54', $time->format('Y-m-d H:i'));
         $this->assertSame(date_default_timezone_get(), $time->tzName);
 
         // Unlike DateTime constructor, the instance is not created with the time zone
         // in time string but converted to default time zone.
         $time = DateTime::parseDateTime('10/13/2013 12:54:00am GMT+08:00', [IntlDateFormatter::SHORT, IntlDateFormatter::FULL]);
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-12 16:54', $time->format('Y-m-d H:i'));
         $this->assertSame(date_default_timezone_get(), $time->tzName);
 
         $time = DateTime::parseDateTime('10/13/2013 12:54am', null, 'Europe/London');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-13 00:54', $time->format('Y-m-d H:i'));
         $this->assertSame('Europe/London', $time->tzName);
 
         DateTime::setDefaultLocale('fr-FR');
         $time = DateTime::parseDateTime('13 10, 2013 12:54');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-13 12:54', $time->format('Y-m-d H:i'));
 
         $time = DateTime::parseDateTime('13 foo 10 2013 12:54');
@@ -756,23 +781,23 @@ class DateTimeTest extends TestCase
     public function testParseDate(): void
     {
         $time = DateTime::parseDate('10/13/2013 12:54am');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-13 00:00', $time->format('Y-m-d H:i'));
 
         $time = DateTime::parseDate('10/13/2013');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-13 00:00', $time->format('Y-m-d H:i'));
 
         DateTime::setDefaultLocale('fr-FR');
         $time = DateTime::parseDate('13 10, 2013 12:54');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-13 00:00', $time->format('Y-m-d H:i'));
 
         $time = DateTime::parseDate('13 foo 10 2013 12:54');
         $this->assertNull($time);
 
         $time = DateTime::parseDate('13 10, 2013', 'dd M, y');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('2013-10-13', $time->format('Y-m-d'));
     }
 
@@ -782,12 +807,12 @@ class DateTimeTest extends TestCase
     public function testParseTime(): void
     {
         $time = DateTime::parseTime('12:54am');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('00:54:00', $time->format('H:i:s'));
 
         DateTime::setDefaultLocale('fr-FR');
         $time = DateTime::parseTime('23:54');
-        $this->assertNotNull($time);
+        $this->assertInstanceOf(DateTime::class, $time);
         $this->assertSame('23:54:00', $time->format('H:i:s'));
 
         $time = DateTime::parseTime('31c2:54');

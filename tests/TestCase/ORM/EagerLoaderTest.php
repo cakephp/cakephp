@@ -600,7 +600,6 @@ class EagerLoaderTest extends TestCase
      * the test suite is running with auto quoting enabled
      *
      * @param array $elements
-     * @return array
      */
     protected function _quoteArray($elements): array
     {

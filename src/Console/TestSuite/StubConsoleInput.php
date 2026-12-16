@@ -27,16 +27,7 @@ use NumberFormatter;
 class StubConsoleInput extends ConsoleInput
 {
     /**
-     * Reply values for ask() and askChoice()
-     *
-     * @var array<string>
-     */
-    protected array $replies = [];
-
-    /**
      * Current message index
-     *
-     * @var int
      */
     protected int $currentIndex = -1;
 
@@ -45,11 +36,10 @@ class StubConsoleInput extends ConsoleInput
      *
      * @param array<string> $replies A list of replies for read()
      */
-    public function __construct(array $replies)
+    public function __construct(protected array $replies)
     {
         // Don't call parent on purpose as it opens php://stdin which doesn't
         // always exist in RunInSeparateProcess tests.
-        $this->replies = $replies;
         $this->_canReadline = false;
     }
 
@@ -90,7 +80,7 @@ class StubConsoleInput extends ConsoleInput
 
 // phpcs:disable
 class_alias(
-    'Cake\Console\TestSuite\StubConsoleInput',
+    \Cake\Console\TestSuite\StubConsoleInput::class,
     'Cake\TestSuite\Stub\ConsoleInput'
 );
 // phpcs:enable

@@ -243,8 +243,6 @@ class EntityContextTest extends TestCase
 
     /**
      * Data provider for testing collections.
-     *
-     * @return array
      */
     public static function collectionProvider(): array
     {

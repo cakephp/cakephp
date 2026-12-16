@@ -16,9 +16,6 @@ class ServiceProviderAggregate implements ServiceProviderAggregateInterface
      */
     protected array $providers = [];
 
-    /**
-     * @var array
-     */
     protected array $registered = [];
 
     /**

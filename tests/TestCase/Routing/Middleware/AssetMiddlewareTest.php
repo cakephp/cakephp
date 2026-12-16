@@ -83,8 +83,6 @@ class AssetMiddlewareTest extends TestCase
 
     /**
      * Data provider for assets.
-     *
-     * @return array
      */
     public static function assetProvider(): array
     {

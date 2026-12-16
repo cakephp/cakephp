@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Command;
 
 use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
+use Cake\Console\TestSuite\StubConsoleOutput;
 use Cake\Core\Configure;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\Filesystem;
@@ -324,7 +325,7 @@ class I18nExtractCommandTest extends TestCase
             '--paths=' . TEST_APP . 'TestApp/ ' .
             '--output=' . $this->path . DS,
         );
-        $this->assertNotNull($this->_err);
+        $this->assertInstanceOf(StubConsoleOutput::class, $this->_err);
         $this->assertEmpty($this->_err->messages(), 'Should not have output to stderr');
         $this->assertExitSuccess();
 

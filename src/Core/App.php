@@ -149,13 +149,10 @@ class App
     }
 
     /**
-     * _classExistsInBase
-     *
      * Test isolation wrapper
      *
      * @param string $name Class name.
      * @param string $namespace Namespace.
-     * @return bool
      */
     protected static function _classExistsInBase(string $name, string $namespace): bool
     {

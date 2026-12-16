@@ -21,8 +21,6 @@ class ViewPostsController extends Controller
 {
     /**
      * name property
-     *
-     * @var string
      */
     protected string $name = 'Posts';
 

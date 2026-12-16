@@ -33,8 +33,6 @@ class ContainerFactory
 {
     /**
      * Create a new container instance based on configuration.
-     *
-     * @return \Cake\Core\ContainerInterface
      */
     public static function create(): ContainerInterface
     {

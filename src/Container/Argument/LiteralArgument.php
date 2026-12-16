@@ -18,9 +18,6 @@ class LiteralArgument implements LiteralArgumentInterface
     public const TYPE_OBJECT = 'object';
     public const TYPE_STRING = 'string';
 
-    /**
-     * @var mixed
-     */
     protected mixed $value;
 
     /**

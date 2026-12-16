@@ -68,7 +68,6 @@ class UriFactory implements UriFactoryInterface
      *
      * @param string $base The base path to remove.
      * @param \Psr\Http\Message\UriInterface $uri The uri to update.
-     * @return \Psr\Http\Message\UriInterface
      */
     protected static function updatePath(string $base, UriInterface $uri): UriInterface
     {

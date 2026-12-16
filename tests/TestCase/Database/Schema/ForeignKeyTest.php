@@ -90,7 +90,7 @@ class ForeignKeyTest extends TestCase
         $key = new ForeignKey('title_idx', ['title'], 'users', ['id']);
 
         $key->setUpdate(ForeignKey::CASCADE);
-        $this->assertEquals(ForeignKey::CASCADE, $key->getUpdate());
+        $this->assertSame(ForeignKey::CASCADE, $key->getUpdate());
 
         $this->expectException(InvalidArgumentException::class);
         $key->setUpdate('invalid');
@@ -110,13 +110,13 @@ class ForeignKeyTest extends TestCase
         $this->assertNull($key->getDeferrable());
 
         $key->setDeferrable(ForeignKey::DEFERRED);
-        $this->assertEquals(ForeignKey::DEFERRED, $key->getDeferrable());
+        $this->assertSame(ForeignKey::DEFERRED, $key->getDeferrable());
 
         $key->setDeferrable(ForeignKey::IMMEDIATE);
-        $this->assertEquals(ForeignKey::IMMEDIATE, $key->getDeferrable());
+        $this->assertSame(ForeignKey::IMMEDIATE, $key->getDeferrable());
 
         $key->setDeferrable(ForeignKey::NOT_DEFERRED);
-        $this->assertEquals(ForeignKey::NOT_DEFERRED, $key->getDeferrable());
+        $this->assertSame(ForeignKey::NOT_DEFERRED, $key->getDeferrable());
     }
 
     public function testSetDeferrableInvalid(): void

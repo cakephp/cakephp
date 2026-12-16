@@ -15,9 +15,6 @@ class TestTable extends Table
     public array $variadic;
     public array $variadicOptions;
 
-    /**
-     * @param array $config
-     */
     public function initialize(array $config): void
     {
         $this->setSchema(['id' => ['type' => 'integer']]);

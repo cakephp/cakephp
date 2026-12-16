@@ -42,7 +42,7 @@ trait EngineEventsTrait
         $manager = Cache::pool($this->engine)->getEventManager();
         $manager->on(CacheBeforeGetEvent::NAME, function (CacheBeforeGetEvent $event) use (&$beforeEventIsCalled): void {
             $this->assertSame('cake_test', $event->getKey());
-            $this->assertSame(null, $event->getDefault());
+            $this->assertNull($event->getDefault());
             $beforeEventIsCalled = true;
         });
         $manager->on(CacheAfterGetEvent::NAME, function (CacheAfterGetEvent $event) use (&$afterEventIsCalled): void {
@@ -123,17 +123,17 @@ trait EngineEventsTrait
         $manager = Cache::pool($this->engine)->getEventManager();
         $manager->on(CacheBeforeIncrementEvent::NAME, function (CacheBeforeIncrementEvent $event) use (&$beforeIncEventIsCalled): void {
             $this->assertSame('cake_test', $event->getKey());
-            $this->assertEquals(1234, $event->getOffset());
+            $this->assertSame(1234, $event->getOffset());
             $beforeIncEventIsCalled = true;
         });
         $manager->on(CacheBeforeDecrementEvent::NAME, function (CacheBeforeDecrementEvent $event) use (&$beforeDecEventIsCalled): void {
             $this->assertSame('cake_test', $event->getKey());
-            $this->assertEquals(234, $event->getOffset());
+            $this->assertSame(234, $event->getOffset());
             $beforeDecEventIsCalled = true;
         });
         $manager->on(CacheAfterIncrementEvent::NAME, function (CacheAfterIncrementEvent $event) use (&$afterIncEventIsCalled): void {
             $this->assertSame('cake_test', $event->getKey());
-            $this->assertEquals(1234, $event->getOffset());
+            $this->assertSame(1234, $event->getOffset());
             if ($this->engine !== 'memcached') {
                 // No idea why memcached doesn't work in CI
                 $this->assertTrue($event->getResult());
@@ -143,7 +143,7 @@ trait EngineEventsTrait
         });
         $manager->on(CacheAfterDecrementEvent::NAME, function (CacheAfterDecrementEvent $event) use (&$afterDecEventIsCalled): void {
             $this->assertSame('cake_test', $event->getKey());
-            $this->assertEquals(234, $event->getOffset());
+            $this->assertSame(234, $event->getOffset());
             if ($this->engine !== 'memcached') {
                 // No idea why memcached doesn't work in CI
                 $this->assertTrue($event->getResult());

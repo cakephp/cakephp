@@ -25,15 +25,11 @@ class EventFiredWith extends Constraint
 
     /**
      * Event data key
-     *
-     * @var string
      */
     protected string $_dataKey;
 
     /**
      * Event data value
-     *
-     * @var mixed
      */
     protected mixed $_dataValue;
 
@@ -61,7 +57,6 @@ class EventFiredWith extends Constraint
      * Checks if event is in fired array
      *
      * @param mixed $other Constraint check
-     * @return bool
      * @throws \PHPUnit\Framework\AssertionFailedError
      */
     public function matches(mixed $other): bool
@@ -102,8 +97,6 @@ class EventFiredWith extends Constraint
 
     /**
      * Assertion message string
-     *
-     * @return string
      */
     public function toString(): string
     {

@@ -66,10 +66,7 @@ class TupleComparison extends ComparisonExpression
     }
 
     /**
-     * Sets the value
-     *
      * @param mixed $value The value to compare
-     * @return void
      */
     public function setValue(mixed $value): void
     {
@@ -117,7 +114,6 @@ class TupleComparison extends ComparisonExpression
      * for the SQL version of this expression
      *
      * @param \Cake\Database\ValueBinder $binder The value binder to convert expressions with.
-     * @return string
      */
     protected function _stringifyValues(ValueBinder $binder): string
     {
@@ -208,7 +204,6 @@ class TupleComparison extends ComparisonExpression
      *
      * @param mixed $value The value to traverse
      * @param \Closure $callback The callback to use when traversing
-     * @return void
      */
     protected function _traverseValue(mixed $value, Closure $callback): void
     {
@@ -221,8 +216,6 @@ class TupleComparison extends ComparisonExpression
     /**
      * Determines if each of the values in this expressions is a tuple in
      * itself
-     *
-     * @return bool
      */
     public function isMulti(): bool
     {

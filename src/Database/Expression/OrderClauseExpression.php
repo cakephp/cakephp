@@ -30,8 +30,6 @@ class OrderClauseExpression implements ExpressionInterface, FieldInterface
 
     /**
      * The direction of sorting.
-     *
-     * @var string
      */
     protected string $_direction;
 

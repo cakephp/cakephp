@@ -31,29 +31,21 @@ class BetweenExpression implements ExpressionInterface, FieldInterface
 
     /**
      * The first value in the expression
-     *
-     * @var mixed
      */
     protected mixed $_from;
 
     /**
      * The second value in the expression
-     *
-     * @var mixed
      */
     protected mixed $_to;
 
     /**
      * The data type for the from and to arguments
-     *
-     * @var mixed
      */
     protected mixed $_type;
 
     /**
      * Whether this is a NOT BETWEEN expression
-     *
-     * @var bool
      */
     protected bool $_not = false;
 

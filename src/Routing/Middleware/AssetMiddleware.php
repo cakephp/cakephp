@@ -40,8 +40,6 @@ class AssetMiddleware implements MiddlewareInterface
 {
     /**
      * The amount of time to cache the asset.
-     *
-     * @var string
      */
     protected string $cacheTime = '+1 day';
 
@@ -100,7 +98,6 @@ class AssetMiddleware implements MiddlewareInterface
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request to check.
      * @param \SplFileInfo $file The file object to compare.
-     * @return bool
      */
     protected function isNotModified(ServerRequestInterface $request, SplFileInfo $file): bool
     {

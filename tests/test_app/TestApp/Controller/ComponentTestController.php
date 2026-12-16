@@ -16,6 +16,7 @@ declare(strict_types=1);
 namespace TestApp\Controller;
 
 use Cake\Controller\Controller;
+use Cake\Http\Response;
 
 /**
  * ComponentTestController class
@@ -29,7 +30,7 @@ class ComponentTestController extends Controller
         $this->loadComponent('Flash');
     }
 
-    public function flash()
+    public function flash(): Response
     {
         return $this->response->withStringBody(json_encode([
             'flashKey' => $this->Flash->getConfig('key'),

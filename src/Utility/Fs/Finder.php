@@ -123,15 +123,11 @@ class Finder
 
     /**
      * Whether to ignore hidden files
-     *
-     * @var bool
      */
     protected bool $ignoreHiddenFiles = true;
 
     /**
      * Whether to search recursively
-     *
-     * @var bool
      */
     protected bool $recursive = true;
 

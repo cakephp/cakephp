@@ -218,7 +218,6 @@ class MemcachedEngine extends CacheEngine
     /**
      * Set the memcached instance options
      *
-     * @return void
      * @throws \Cake\Cache\Exception\InvalidArgumentException When the Memcached extension is not built
      *   with the desired serializer engine.
      */
@@ -296,7 +295,6 @@ class MemcachedEngine extends CacheEngine
      * Read an option value from the memcached connection.
      *
      * @param int $name The option name to read.
-     * @return string|int|bool|null
      * @see https://secure.php.net/manual/en/memcached.getoption.php
      */
     public function getOption(int $name): string|int|bool|null

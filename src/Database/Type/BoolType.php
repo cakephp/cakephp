@@ -32,7 +32,6 @@ class BoolType extends BaseType implements BatchCastingInterface
      *
      * @param mixed $value The value to convert.
      * @param \Cake\Database\Driver $driver The driver instance to convert with.
-     * @return bool|null
      */
     public function toDatabase(mixed $value, Driver $driver): ?bool
     {
@@ -56,7 +55,6 @@ class BoolType extends BaseType implements BatchCastingInterface
      *
      * @param mixed $value The value to convert.
      * @param \Cake\Database\Driver $driver The driver instance to convert with.
-     * @return bool|null
      */
     public function toPHP(mixed $value, Driver $driver): ?bool
     {

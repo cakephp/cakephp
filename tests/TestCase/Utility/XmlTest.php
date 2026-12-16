@@ -31,6 +31,7 @@ use SimpleXMLElement;
 use TestApp\Model\Enum\ArticleStatus;
 use TestApp\Model\Enum\NonBacked;
 use TestApp\Model\Enum\Priority;
+use Throwable;
 use TypeError;
 
 /**
@@ -55,7 +56,7 @@ class XmlTest extends TestCase
             $this->fail('This line should not be executed because of exception above.');
         } catch (XmlException $exception) {
             $cause = $exception->getPrevious();
-            $this->assertNotNull($cause);
+            $this->assertInstanceOf(Throwable::class, $cause);
             $this->assertInstanceOf(Exception::class, $cause);
         }
     }
@@ -170,8 +171,6 @@ class XmlTest extends TestCase
 
     /**
      * data provider function for testBuildInvalidData
-     *
-     * @return array
      */
     public static function invalidDataProvider(): array
     {
@@ -258,6 +257,21 @@ close to 5 million globally.
     {
         $this->expectException(TypeError::class);
         Xml::loadHtml(null);
+    }
+
+    /**
+     * Tests that values in a list are converted like other values.
+     */
+    public function testFromArrayListOfValues(): void
+    {
+        $obj = Xml::fromArray(['prices' => ['price' => [0.0, 1.5, 0, '0', '', null]]]);
+        $this->assertSame(['0', '1.5', '0', '0', '', ''], array_map(strval(...), iterator_to_array($obj->price, false)));
+
+        $obj = Xml::fromArray(['flags' => ['flag' => [true, false]]]);
+        $this->assertSame(['1', '0'], array_map(strval(...), iterator_to_array($obj->flag, false)));
+
+        $obj = Xml::fromArray(['articles' => ['status' => [ArticleStatus::Published, ArticleStatus::Unpublished]]]);
+        $this->assertSame(['Y', 'N'], array_map(strval(...), iterator_to_array($obj->status, false)));
     }
 
     /**
@@ -564,8 +578,6 @@ XML;
 
     /**
      * data provider for fromArray() failures
-     *
-     * @return array
      */
     public static function invalidArrayDataProvider(): array
     {
@@ -1236,7 +1248,6 @@ XML;
      * Needed function for testClassnameInValueRegressionTest.
      *
      * @ignore
-     * @return array
      */
     public function toArray(): array
     {

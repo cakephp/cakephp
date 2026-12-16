@@ -52,7 +52,6 @@ class ContextFactory
      *
      * @param array $providers Array of provider callables. Each element should
      *   be of form `['type' => 'a-string', 'callable' => ..]`
-     * @return static
      */
     public static function createWithDefaults(array $providers = []): static
     {

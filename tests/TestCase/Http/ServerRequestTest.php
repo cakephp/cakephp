@@ -44,7 +44,7 @@ class ServerRequestTest extends TestCase
     public function testCustomArgsDetector(): void
     {
         $request = new ServerRequest();
-        $request->addDetector('controller', function ($request, $name) {
+        $request->addDetector('controller', function ($request, $name): bool {
             return $request->getParam('controller') === $name;
         });
 
@@ -398,6 +398,64 @@ class ServerRequestTest extends TestCase
     }
 
     /**
+     * test clientIp method with an incorrectly built x-forwarded-for
+     */
+    public function testClientIpWithTrustedProxiesIncorrectOrder(): void
+    {
+        // remote addr is from a trusted proxy, clientIp reads right most
+        // address that isn't a known proxy.
+        $request = new ServerRequest(['environment' => [
+            'HTTP_X_FORWARDED_FOR' => '127.0.0.1, 6.6.6.6',
+            'REMOTE_ADDR' => '127.0.0.1',
+        ]]);
+        $request->setTrustedProxies(['127.0.0.1']);
+        $this->assertSame('6.6.6.6', $request->clientIp(), 'right most untrusted ip used');
+        $this->assertTrue($request->trustProxy);
+
+        // Proxy is incorrectly first, use right most untrusted IP
+        $request = new ServerRequest(['environment' => [
+            'HTTP_X_FORWARDED_FOR' => '127.0.0.1, 1.2.3.4, 7.7.7.7',
+            'REMOTE_ADDR' => '127.0.0.1',
+        ]]);
+        $request->setTrustedProxies(['127.0.0.1']);
+        $this->assertSame('7.7.7.7', $request->clientIp(), 'right most untrusted ip is used.');
+        $this->assertTrue($request->trustProxy);
+
+        // remote_addr is not from a trusted proxy
+        $request = new ServerRequest(['environment' => [
+            'HTTP_X_FORWARDED_FOR' => '9.9.9.9, 6.6.6.7, 127.0.0.1',
+            'REMOTE_ADDR' => '6.6.6.6',
+        ]]);
+        $request->setTrustedProxies(['9.9.9.9', '127.0.0.1']);
+        $this->assertSame('6.6.6.6', $request->clientIp(), 'right most untrusted ip is used');
+        $this->assertFalse($request->trustProxy);
+
+        $request = new ServerRequest(['environment' => [
+            'HTTP_X_FORWARDED_FOR' => '9.9.9.9, 6.6.6.6, 127.0.0.1, 5.4.3.2',
+            'REMOTE_ADDR' => '9.9.9.9',
+        ]]);
+        $request->setTrustedProxies(['9.9.9.9', '127.0.0.1']);
+        $this->assertSame('5.4.3.2', $request->clientIp(), 'right most untrusted ip used');
+        $this->assertTrue($request->trustProxy);
+
+        $request = new ServerRequest(['environment' => [
+            'HTTP_X_FORWARDED_FOR' => '192.168.0.1, 10.0.0.1, 172.17.0.1, 127.0.0.1, 10.0.0.2, 10.9.9.9',
+            'REMOTE_ADDR' => '127.0.0.1',
+        ]]);
+        $request->setTrustedProxies(['127.0.0.1']);
+        $this->assertSame('10.9.9.9', $request->clientIp(), 'remote_addr used directly');
+        $this->assertTrue($request->trustProxy);
+
+        $request = new ServerRequest(['environment' => [
+            'HTTP_X_FORWARDED_FOR' => '127.0.0.1',
+            'REMOTE_ADDR' => '127.0.0.1',
+        ]]);
+        $request->setTrustedProxies(['127.0.0.1']);
+        $this->assertSame('127.0.0.1', $request->clientIp(), 'remote_addr used, no errors');
+        $this->assertTrue($request->trustProxy);
+    }
+
+    /**
      * test clientIp method with trusted proxies but an untrusted remote_addr
      */
     public function testClientIpWithTrustedProxiesUntrustedRemoteAddr(): void
@@ -607,7 +665,17 @@ class ServerRequestTest extends TestCase
     }
 
     /**
-     * Test getProtocolVersion()
+     * Tests that a method token with a trailing line feed is invalid.
+     */
+    public function testWithMethodRejectsTrailingLineFeed(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        (new ServerRequest())->withMethod("PUT\n");
+    }
+
+    /**
+     * Tests protocol extraction and the default for a missing or invalid server value.
      */
     public function testGetProtocolVersion(): void
     {
@@ -619,6 +687,11 @@ class ServerRequestTest extends TestCase
             'environment' => ['SERVER_PROTOCOL' => 'HTTP/1.0'],
         ]);
         $this->assertSame('1.0', $request->getProtocolVersion());
+
+        $request = new ServerRequest([
+            'environment' => ['SERVER_PROTOCOL' => "HTTP/1.0\n"],
+        ]);
+        $this->assertSame('1.1', $request->getProtocolVersion());
     }
 
     /**
@@ -835,12 +908,12 @@ class ServerRequestTest extends TestCase
     {
         $request = new ServerRequest();
 
-        ServerRequest::addDetector('closure', function ($request) {
+        ServerRequest::addDetector('closure', function ($request): bool {
             return true;
         });
         $this->assertTrue($request->is('closure'));
 
-        ServerRequest::addDetector('get', function ($request) {
+        ServerRequest::addDetector('get', function ($request): bool {
             return $request->getEnv('REQUEST_METHOD') === 'GET';
         });
         $request = $request->withEnv('REQUEST_METHOD', 'GET');
@@ -887,7 +960,7 @@ class ServerRequestTest extends TestCase
         $request->clearDetectorCache();
         $this->assertFalse($request->isIndex());
 
-        ServerRequest::addDetector('withParams', function ($request, array $params) {
+        ServerRequest::addDetector('withParams', function ($request, array $params): bool {
             foreach ($params as $name => $value) {
                 if ($request->getParam($name) != $value) {
                     return false;
@@ -1378,8 +1451,6 @@ class ServerRequestTest extends TestCase
 
     /**
      * Data provider for testing reading values with ServerRequest::getParam()
-     *
-     * @return array
      */
     public static function paramReadingDataProvider(): array
     {
@@ -2062,8 +2133,6 @@ class ServerRequestTest extends TestCase
 
     /**
      * Data provider for emulated property tests.
-     *
-     * @return array
      */
     public static function emulatedPropertyProvider(): array
     {

@@ -278,8 +278,6 @@ interface TableSchemaInterface extends SchemaInterface
 
     /**
      * Check whether a table has an autoIncrement column defined.
-     *
-     * @return bool
      */
     public function hasAutoincrement(): bool;
 
@@ -307,8 +305,6 @@ interface TableSchemaInterface extends SchemaInterface
     public function getPrimaryKey(): array;
 
     /**
-     * Add an index.
-     *
      * Used to add indexes, and full text indexes in platforms that support
      * them.
      *
@@ -341,8 +337,6 @@ interface TableSchemaInterface extends SchemaInterface
     public function indexes(): array;
 
     /**
-     * Add a constraint.
-     *
      * Used to add constraints to a table. For example primary keys, unique
      * keys, check constraints and foreign keys.
      *

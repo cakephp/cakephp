@@ -14,12 +14,12 @@ declare(strict_types=1);
  * @since         5.4.5
  * @license       https://opensource.org/licenses/mit-license.php MIT License
  */
-namespace Cake\Http\RateLimit;
+namespace Cake\Http;
 
 use Cake\I18n\DateTime;
 
 /**
- * Reads the current time for rate limiting.
+ * Reads the current time.
  *
  * With the `cakephp/i18n` package installed the time comes from
  * `DateTime::now()`, so `DateTime::setTestNow()` applies. Without it

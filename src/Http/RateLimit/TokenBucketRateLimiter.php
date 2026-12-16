@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 namespace Cake\Http\RateLimit;
 
+use Cake\Http\ClockTrait;
 use Psr\SimpleCache\CacheInterface;
 
 /**

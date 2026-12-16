@@ -22,8 +22,6 @@ interface ConsoleHelpHeaderProviderInterface
 {
     /**
      * Get the header line to render at the top of console help output.
-     *
-     * @return string
      */
     public function getConsoleHelpHeader(): string;
 }

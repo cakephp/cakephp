@@ -66,8 +66,6 @@ class TableLocator extends AbstractLocator implements LocatorInterface
 
     /**
      * Whether fallback class should be used if a table class could not be found.
-     *
-     * @var bool
      */
     protected bool $allowFallbackClass = true;
 
@@ -111,8 +109,6 @@ class TableLocator extends AbstractLocator implements LocatorInterface
     }
 
     /**
-     * Set fallback class name.
-     *
      * The class that should be used to create a table instance if a concrete
      * class for alias used in `get()` could not be found. Defaults to
      * `Cake\ORM\Table`.
@@ -195,7 +191,6 @@ class TableLocator extends AbstractLocator implements LocatorInterface
      * @param string $alias The alias name you want to get. Should be in CamelCase format.
      * @param array<string, mixed> $options The options you want to build the table with.
      *   If a table has already been loaded the options will be ignored.
-     * @return \Cake\ORM\Table
      * @throws \RuntimeException When you try to configure an alias that already exists.
      */
     public function get(string $alias, array $options = []): Table
@@ -275,7 +270,6 @@ class TableLocator extends AbstractLocator implements LocatorInterface
      *
      * @param string $alias The alias name you want to get. Should be in CamelCase format.
      * @param array<string, mixed> $options Table options array.
-     * @return string|null
      */
     protected function _getClassName(string $alias, array $options = []): ?string
     {
@@ -301,7 +295,6 @@ class TableLocator extends AbstractLocator implements LocatorInterface
      * Wrapper for creating table instances
      *
      * @param array<string, mixed> $options The alias to check for.
-     * @return \Cake\ORM\Table
      */
     protected function _create(array $options): Table
     {
@@ -316,7 +309,6 @@ class TableLocator extends AbstractLocator implements LocatorInterface
      *
      * @param string $alias The alias to set.
      * @param \Cake\ORM\Table $repository The Table to set.
-     * @return \Cake\ORM\Table
      */
     public function set(string $alias, RepositoryInterface $repository): Table
     {

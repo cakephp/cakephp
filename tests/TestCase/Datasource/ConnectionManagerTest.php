@@ -46,8 +46,6 @@ class ConnectionManagerTest extends TestCase
 
     /**
      * Data provider for valid config data sets.
-     *
-     * @return array
      */
     public static function configProvider(): array
     {
@@ -215,8 +213,6 @@ class ConnectionManagerTest extends TestCase
 
     /**
      * provider for DSN strings.
-     *
-     * @return array
      */
     public static function dsnProvider(): array
     {
