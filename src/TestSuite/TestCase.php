@@ -85,11 +85,6 @@ abstract class TestCase extends BaseTestCase
     private array $pluginsBeforeTest = [];
 
     /**
-     * @var \Cake\Error\PhpError|null
-     */
-    private ?PhpError $_capturedError = null;
-
-    /**
      * Overrides SimpleTestCase::skipIf to provide a boolean return value
      *
      * @param bool $shouldSkip Whether the test should be skipped.
@@ -137,12 +132,12 @@ abstract class TestCase extends BaseTestCase
         $default = error_reporting();
         error_reporting($errorLevel);
 
-        $this->_capturedError = null;
+        $capturedError = null;
         set_error_handler(
-            function (int $code, string $description, string $file, int $line): bool {
+            function (int $code, string $description, string $file, int $line) use (&$capturedError): bool {
                 $trace = Debugger::trace(['start' => 1, 'format' => 'points']);
                 assert(is_array($trace));
-                $this->_capturedError = new PhpError($code, $description, $file, $line, $trace);
+                $capturedError = new PhpError($code, $description, $file, $line, $trace);
 
                 return true;
             },
@@ -155,11 +150,11 @@ abstract class TestCase extends BaseTestCase
             restore_error_handler();
             error_reporting($default);
         }
-        if ($this->_capturedError === null) {
+        if (!$capturedError instanceof PhpError) {
             $this->fail('No error was captured');
         }
-        /** @var \Cake\Error\PhpError $this->_capturedError */
-        return $this->_capturedError;
+
+        return $capturedError;
     }
 
     /**
@@ -887,7 +882,7 @@ abstract class TestCase extends BaseTestCase
             $matches = false;
             if (isset($assertion['attrs'])) {
                 /**
-                 * @var array<string, mixed> $assertion
+                 * @var array{explains: list<string>, attrs: non-empty-list<non-empty-string>} $assertion
                  * @var string $string
                  */
                 $string = $this->_assertAttributes($assertion, $string, $fullDebug, $regex);
@@ -900,7 +895,7 @@ abstract class TestCase extends BaseTestCase
 
             // If 'attrs' is not present then the array is just a regular int-offset one
             /**
-             * @var array<int, mixed> $assertion
+             * @var array{string, string, int<1, max>} $assertion
              */
             [$description, $expressions, $itemNum] = $assertion;
             $expression = '';
@@ -1078,7 +1073,7 @@ abstract class TestCase extends BaseTestCase
             return $method->name;
         }, $reflection->getMethods());
 
-        $existingMethods = array_intersect($classMethods, $methods);
+        $existingMethods = array_values(array_intersect($classMethods, $methods));
         /** @var list<non-empty-string> $nonExistingMethods */
         $nonExistingMethods = array_diff($methods, $existingMethods);
 
