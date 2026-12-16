@@ -226,6 +226,179 @@ class FinderTest extends TestCase
         $this->assertStringContainsString('Model', implode(',', $paths));
     }
 
+    public function testRegexNotPathDoesNotPruneDirectoryContents(): void
+    {
+        $files = (new Finder())
+            ->in(FsFixture::path('root/src'))
+            ->notPath('#/Controller$#')
+            ->files();
+
+        $filenames = [];
+        foreach ($files as $file) {
+            $filenames[] = $file->getFilename();
+        }
+
+        $this->assertCount(5, $filenames);
+        $this->assertContains('AppController.php', $filenames);
+        $this->assertContains('UsersController.php', $filenames);
+    }
+
+    public function testNotPathStillListsMatchingDirectories(): void
+    {
+        $directories = [];
+        foreach ((new Finder())->in(FsFixture::path('root'))->notPath('Controller')->directories() as $dir) {
+            $directories[] = $dir->getFilename();
+        }
+
+        $this->assertContains('Controller', $directories);
+        $this->assertContains('Model', $directories);
+
+        $filenames = [];
+        foreach ((new Finder())->in(FsFixture::path('root'))->notPath('Controller')->all() as $item) {
+            $filenames[] = $item->getFilename();
+        }
+
+        $this->assertContains('Controller', $filenames);
+        $this->assertContains('Model', $filenames);
+        $this->assertNotContains('AppController.php', $filenames);
+        $this->assertNotContains('UsersController.php', $filenames);
+    }
+
+    public function testRegexNotPathStillListsMatchingDirectories(): void
+    {
+        $directories = [];
+        foreach ((new Finder())->in(FsFixture::path('root'))->notPath('#Controller#')->directories() as $dir) {
+            $directories[] = $dir->getFilename();
+        }
+
+        $this->assertContains('Controller', $directories);
+        $this->assertContains('Model', $directories);
+    }
+
+    public function testDirectoriesWithDepthLessThanOrEqualReturnsFoldersAtLimit(): void
+    {
+        $directories = [];
+        $finder = (new Finder())->in(FsFixture::path('root/src'))
+            ->depth(1, DepthOperator::LESS_THAN_OR_EQUAL)
+            ->directories();
+        foreach ($finder as $dir) {
+            $directories[] = $dir->getFilename();
+        }
+
+        $this->assertContains('Controller', $directories);
+        $this->assertContains('Model', $directories);
+        $this->assertContains('Entity', $directories);
+        $this->assertContains('Table', $directories);
+    }
+
+    public function testPathKeepsDirectoriesForTraversal(): void
+    {
+        $directories = [];
+        foreach ((new Finder())->in(FsFixture::path('root/src'))->path('Controller')->directories() as $dir) {
+            $directories[] = $dir->getFilename();
+        }
+
+        // Inclusion patterns must not prune directories: children may match.
+        $this->assertContains('Controller', $directories);
+        $this->assertContains('Model', $directories);
+    }
+
+    public function testNotPathWithBackslashPatternExcludesNestedDirectories(): void
+    {
+        FsFixture::setup('prune_backslash', [
+            'top.php' => '<?php',
+            'outer' => [
+                'keep.php' => '<?php',
+                'sub' => [
+                    'deep.php' => '<?php',
+                ],
+            ],
+        ]);
+
+        $filenames = [];
+        foreach ((new Finder())->in(FsFixture::path('prune_backslash'))->notPath('\\sub')->files() as $file) {
+            $filenames[] = $file->getFilename();
+        }
+
+        $this->assertContains('top.php', $filenames);
+        $this->assertContains('keep.php', $filenames);
+        $this->assertNotContains('deep.php', $filenames);
+    }
+
+    public function testMultipleInPathsWithDepthAndNotPath(): void
+    {
+        $finder = (new Finder())
+            ->in(FsFixture::path('root/src'))
+            ->in(FsFixture::path('root/tests'))
+            ->depth(1)
+            ->notPath('Controller')
+            ->files();
+
+        $filenames = [];
+        foreach ($finder as $file) {
+            $filenames[] = $file->getFilename();
+        }
+
+        $this->assertSame(['layout.php'], $filenames);
+    }
+
+    public function testNameDoesNotMatchAcrossBackslashInFilename(): void
+    {
+        if (DS === '\\') {
+            $this->markTestSkipped('Backslash is not a legal filename character on Windows.');
+        }
+
+        FsFixture::setup('backslash_name', ['ok.php' => '<?php']);
+        file_put_contents(FsFixture::path('backslash_name/a\\b.php'), '<?php');
+        file_put_contents(FsFixture::path('backslash_name/foo\\'), '<?php');
+        file_put_contents(FsFixture::path('backslash_name/x\\\\y.php'), '<?php');
+
+        $filenames = [];
+        foreach ((new Finder())->in(FsFixture::path('backslash_name'))->name('*.php')->files() as $file) {
+            $filenames[] = $file->getFilename();
+        }
+
+        $this->assertContains('ok.php', $filenames);
+        $this->assertNotContains('a\\b.php', $filenames);
+
+        // Normalization trims a trailing backslash and collapses repeated separators.
+        $filenames = [];
+        foreach ((new Finder())->in(FsFixture::path('backslash_name'))->name('foo')->files() as $file) {
+            $filenames[] = $file->getFilename();
+        }
+
+        $this->assertContains('foo\\', $filenames);
+
+        $filenames = [];
+        foreach ((new Finder())->in(FsFixture::path('backslash_name'))->name('x/*.php')->files() as $file) {
+            $filenames[] = $file->getFilename();
+        }
+
+        $this->assertContains('x\\\\y.php', $filenames);
+    }
+
+    public function testFollowLinksWithNotPath(): void
+    {
+        if (!is_link(FsFixture::path('root/webroot/model'))) {
+            $this->markTestSkipped('Cannot create directory symlinks.');
+        }
+
+        $finder = (new Finder())
+            ->in(FsFixture::path('root/webroot'))
+            ->followLinks()
+            ->notPath('Entity')
+            ->files();
+
+        $filenames = [];
+        foreach ($finder as $file) {
+            $filenames[] = $file->getFilename();
+        }
+
+        $this->assertContains('index.php', $filenames);
+        $this->assertContains('UsersTable.php', $filenames);
+        $this->assertNotContains('User.php', $filenames);
+    }
+
     public function testIgnoreHiddenFiles(): void
     {
         $finder = new Finder();
@@ -1209,6 +1382,117 @@ class FinderTest extends TestCase
         $this->assertContains('layout.php', $paths); // depth 1
         $this->assertContains('AppController.php', $paths); // depth 1
         $this->assertNotContains('User.php', $paths); // depth 2
+    }
+
+    public function testDepthLessThanZeroReturnsNoFiles(): void
+    {
+        $files = (new Finder())
+            ->in(FsFixture::path('root/src'))
+            ->depth(0, DepthOperator::LESS_THAN)
+            ->files();
+
+        $count = 0;
+        foreach ($files as $file) {
+            $count++;
+        }
+
+        $this->assertSame(0, $count);
+    }
+
+    public function testRecursiveFalseWithDepthReturnsNoFiles(): void
+    {
+        $files = (new Finder())
+            ->in(FsFixture::path('root/src'))
+            ->recursive(false)
+            ->depth(2)
+            ->files();
+
+        $count = 0;
+        foreach ($files as $file) {
+            $count++;
+        }
+
+        $this->assertSame(0, $count);
+    }
+
+    public function testDepthDoesNotDescendIntoUnreadableDirectory(): void
+    {
+        if (DS === '\\') {
+            $this->markTestSkipped('File permission testing does not work on Windows.');
+        }
+
+        FsFixture::setup('prune_depth', [
+            'top.php' => '<?php',
+            'locked' => [
+                'deep.php' => '<?php',
+            ],
+        ]);
+        $locked = FsFixture::path('prune_depth/locked');
+        chmod($locked, 0o000);
+
+        try {
+            $files = (new Finder())
+                ->in(FsFixture::path('prune_depth'))
+                ->depth(0)
+                ->files();
+
+            $filenames = [];
+            foreach ($files as $file) {
+                $filenames[] = $file->getFilename();
+            }
+            $this->assertContains('top.php', $filenames);
+            $this->assertNotContains('deep.php', $filenames);
+
+            $files = (new Finder())
+                ->in(FsFixture::path('prune_depth'))
+                ->recursive(false)
+                ->files();
+
+            $filenames = [];
+            foreach ($files as $file) {
+                $filenames[] = $file->getFilename();
+            }
+            $this->assertContains('top.php', $filenames);
+            $this->assertNotContains('deep.php', $filenames);
+        } finally {
+            chmod($locked, 0o755);
+        }
+    }
+
+    public function testNotPathDoesNotDescendIntoUnreadableDirectory(): void
+    {
+        if (DS === '\\') {
+            $this->markTestSkipped('File permission testing does not work on Windows.');
+        }
+
+        FsFixture::setup('prune_not_path', [
+            'top.php' => '<?php',
+            'visible' => [
+                'nested.php' => '<?php',
+            ],
+            'locked' => [
+                'deep.php' => '<?php',
+            ],
+        ]);
+        $locked = FsFixture::path('prune_not_path/locked');
+        chmod($locked, 0o000);
+
+        try {
+            $files = (new Finder())
+                ->in(FsFixture::path('prune_not_path'))
+                ->notPath('locked')
+                ->files();
+
+            $filenames = [];
+            foreach ($files as $file) {
+                $filenames[] = $file->getFilename();
+            }
+            $this->assertContains('top.php', $filenames);
+            $this->assertContains('nested.php', $filenames);
+            $this->assertNotContains('deep.php', $filenames);
+        } finally {
+            chmod($locked, 0o755);
+        }
     }
 
     public function testIgnoreHiddenFilesFalse(): void

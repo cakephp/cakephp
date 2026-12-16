@@ -49,10 +49,9 @@ final class CallbackFilterIterator extends FilterIterator
         /** @var \SplFileInfo $file */
         $file = $this->current();
 
-        // Calculate relative path
         $relativePath = Path::makeRelative(
-            Path::normalize($file->getPathname()),
-            Path::normalize($this->basePath),
+            $file->getPathname(),
+            $this->basePath,
         );
 
         return ($this->callback)($file, $relativePath);

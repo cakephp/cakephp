@@ -37,16 +37,25 @@ use Iterator;
 final class FilenameFilterIterator extends FilterIterator
 {
     /**
+     * Compiled glob regexes for the patterns
+     *
+     * @var array<string>
+     */
+    protected array $regexes;
+
+    /**
      * @param \Iterator<mixed, \SplFileInfo> $iterator The iterator to filter
      * @param array<string> $patterns Glob patterns to match against
      * @param bool $negate When true, inverts the filter (excludes matching files)
      */
     public function __construct(
         Iterator $iterator,
-        protected readonly array $patterns,
+        array $patterns,
         protected readonly bool $negate = false,
     ) {
         parent::__construct($iterator);
+
+        $this->regexes = array_map(Path::globToRegex(...), $patterns);
     }
 
     /**
@@ -56,9 +65,14 @@ final class FilenameFilterIterator extends FilterIterator
     {
         $filename = $this->current()->getFilename();
 
+        // A backslash in a filename (legal on Unix) acts as a separator.
+        if (str_contains($filename, '\\')) {
+            $filename = Path::normalize($filename);
+        }
+
         $matches = false;
-        foreach ($this->patterns as $pattern) {
-            if (Path::matches($pattern, $filename)) {
+        foreach ($this->regexes as $regex) {
+            if (preg_match($regex, $filename) === 1) {
                 $matches = true;
                 break;
             }
