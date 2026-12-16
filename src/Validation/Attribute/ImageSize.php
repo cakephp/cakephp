@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see \Cake\Validation\Validation::imageSize()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class ImageSize implements ValidationAttributeInterface
+readonly class ImageSize implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

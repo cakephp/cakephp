@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::minLengthBytes()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class MinLengthBytes implements ValidationAttributeInterface
+readonly class MinLengthBytes implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

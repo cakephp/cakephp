@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::latitude()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class Latitude implements ValidationAttributeInterface
+readonly class Latitude implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

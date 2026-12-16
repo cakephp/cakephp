@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::notBlank()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class NotBlank implements ValidationAttributeInterface
+readonly class NotBlank implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

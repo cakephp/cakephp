@@ -25,7 +25,7 @@ use Closure;
  * Configure the {@see Validator::requirePresence()} setting on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class RequirePresence implements ValidationAttributeInterface
+readonly class RequirePresence implements ValidationAttributeInterface
 {
     /**
      * Set the options for this setting.

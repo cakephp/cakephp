@@ -25,7 +25,7 @@ use Closure;
  * Configure the {@see Validator::allowEmptyDateTime()} setting on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class AllowEmptyDateTime implements ValidationAttributeInterface
+readonly class AllowEmptyDateTime implements ValidationAttributeInterface
 {
     /**
      * Set the options for this setting.

@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::range()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class Range implements ValidationAttributeInterface
+readonly class Range implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

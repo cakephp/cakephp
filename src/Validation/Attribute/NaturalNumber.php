@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::naturalNumber()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class NaturalNumber implements ValidationAttributeInterface
+readonly class NaturalNumber implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

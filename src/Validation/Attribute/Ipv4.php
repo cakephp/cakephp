@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::ipv4()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class Ipv4 implements ValidationAttributeInterface
+readonly class Ipv4 implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

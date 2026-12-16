@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::hexColor()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class HexColor implements ValidationAttributeInterface
+readonly class HexColor implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

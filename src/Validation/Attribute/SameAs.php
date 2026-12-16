@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::sameAs()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class SameAs implements ValidationAttributeInterface
+readonly class SameAs implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

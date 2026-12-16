@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::urlWithProtocol()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class UrlWithProtocol implements ValidationAttributeInterface
+readonly class UrlWithProtocol implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

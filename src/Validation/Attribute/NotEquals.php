@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::notEquals()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class NotEquals implements ValidationAttributeInterface
+readonly class NotEquals implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

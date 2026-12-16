@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::regex()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class Regex implements ValidationAttributeInterface
+readonly class Regex implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

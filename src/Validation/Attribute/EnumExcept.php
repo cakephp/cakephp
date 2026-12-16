@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see \Cake\Validation\Validation::enumExcept()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class EnumExcept implements ValidationAttributeInterface
+readonly class EnumExcept implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

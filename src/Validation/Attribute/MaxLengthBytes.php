@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::maxLengthBytes()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class MaxLengthBytes implements ValidationAttributeInterface
+readonly class MaxLengthBytes implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

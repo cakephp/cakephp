@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::enum()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class Enum implements ValidationAttributeInterface
+readonly class Enum implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

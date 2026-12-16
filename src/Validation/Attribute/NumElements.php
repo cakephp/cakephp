@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see \Cake\Validation\Validation::numElements()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class NumElements implements ValidationAttributeInterface
+readonly class NumElements implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

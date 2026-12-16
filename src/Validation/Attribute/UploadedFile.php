@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::uploadedFile()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class UploadedFile implements ValidationAttributeInterface
+readonly class UploadedFile implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

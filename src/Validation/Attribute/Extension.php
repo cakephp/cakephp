@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see \Cake\Validation\Validation::extension()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class Extension implements ValidationAttributeInterface
+readonly class Extension implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

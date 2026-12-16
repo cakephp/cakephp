@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::multipleOptions()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class MultipleOptions implements ValidationAttributeInterface
+readonly class MultipleOptions implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

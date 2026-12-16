@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see \Cake\Validation\Validation::imageWidth()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class ImageWidth implements ValidationAttributeInterface
+readonly class ImageWidth implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

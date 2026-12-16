@@ -27,7 +27,7 @@ use InvalidArgumentException;
  * Adds a named rule using the same options as {@see Validator::add()}.
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
-final readonly class Rule implements ValidationAttributeInterface
+readonly class Rule implements ValidationAttributeInterface
 {
     /**
      * The configured rule to register with the validator.

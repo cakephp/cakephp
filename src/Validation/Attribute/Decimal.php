@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::decimal()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class Decimal implements ValidationAttributeInterface
+readonly class Decimal implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

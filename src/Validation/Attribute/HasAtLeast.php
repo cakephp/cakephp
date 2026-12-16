@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::hasAtLeast()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class HasAtLeast implements ValidationAttributeInterface
+readonly class HasAtLeast implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

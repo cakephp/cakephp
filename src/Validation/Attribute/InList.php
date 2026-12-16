@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::inList()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class InList implements ValidationAttributeInterface
+readonly class InList implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

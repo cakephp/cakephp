@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::asciiAlphaNumeric()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class AsciiAlphaNumeric implements ValidationAttributeInterface
+readonly class AsciiAlphaNumeric implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see Validator::localizedTime()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class LocalizedTime implements ValidationAttributeInterface
+readonly class LocalizedTime implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

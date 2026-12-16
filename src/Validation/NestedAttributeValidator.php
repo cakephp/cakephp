@@ -29,7 +29,7 @@ final class NestedAttributeValidator extends Validator
     private ?Validator $validator = null;
 
     /**
-     * Store the attribute source and the validator supplying its providers.
+     * Store the attribute source and the validator that creates the child validator.
      *
      * @param class-string $class The class containing the attributes.
      * @param \Cake\Validation\Validator $parent The enclosing validator.
@@ -45,7 +45,7 @@ final class NestedAttributeValidator extends Validator
     public function validate(array $data, bool $newRecord = true, array $context = []): array
     {
         if ($this->validator === null) {
-            $validator = new Validator();
+            $validator = $this->parent->createNestedValidator();
             foreach ($this->parent->providers() as $name) {
                 $provider = $this->parent->getProvider($name);
                 if ($provider !== null) {

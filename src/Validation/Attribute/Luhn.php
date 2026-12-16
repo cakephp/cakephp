@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see \Cake\Validation\Validation::luhn()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class Luhn implements ValidationAttributeInterface
+readonly class Luhn implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

@@ -25,7 +25,7 @@ use Closure;
  * Add the {@see \Cake\Validation\Validation::falsey()} rule on an annotated property.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
-final readonly class Falsey implements ValidationAttributeInterface
+readonly class Falsey implements ValidationAttributeInterface
 {
     /**
      * Set the options for this rule.

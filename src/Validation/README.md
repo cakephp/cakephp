@@ -87,7 +87,22 @@ public string $username;
 
 Use `#[Validate\Nested(Address::class)]` for a nested input array or
 `#[Validate\NestedMany(Address::class)]` for a list of input arrays. Both also accept
-a configured `Validator` object. To add your own attribute, implement
+a configured `Validator` object for a field that needs its own validator.
+
+The class-name form creates a child validator on demand and copies the parent's
+rule providers before loading the nested class's attributes. Override
+`createNestedValidator()` in a `Validator` subclass to pass application settings
+to a fresh child validator. An `AppValidator` can pass its configured email
+message to the child.
+
+```php
+protected function createNestedValidator(): Validator
+{
+    return new self($this->emailMessage);
+}
+```
+
+To add your own attribute, implement
 `Cake\Validation\Attribute\ValidationAttributeInterface`.
 
 Use `When` with fluent validator methods too, for example
