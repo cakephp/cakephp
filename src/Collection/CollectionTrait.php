@@ -549,7 +549,7 @@ trait CollectionTrait
 
         $iterator = $this->optimizeUnwrap();
         if (is_array($iterator)) {
-            return $this->newCollection(array_slice($iterator, $length * -1));
+            return $this->newCollection(array_slice($iterator, $length * -1, null, true));
         }
 
         if ($iterator instanceof Countable) {
