@@ -17,15 +17,15 @@ declare(strict_types=1);
 namespace Cake\Lock\Engine;
 
 use Cake\Database\Connection;
-use Cake\Database\Driver\Mysql;
-use Cake\Database\Driver\Postgres;
-use Cake\Database\Driver\Sqlserver;
+use Cake\Database\DriverFeatureEnum;
 use Cake\Database\Exception\DatabaseException;
+use Cake\Database\Schema\SchemaDialect;
 use Cake\Datasource\ConnectionManager;
 use Cake\Lock\AcquiredLock;
 use Cake\Lock\Exception\LockException;
 use Cake\Lock\LockEngine;
 use PDOException;
+use WeakMap;
 
 /**
  * Lock engine using the named (advisory) locks of the database server.
@@ -33,22 +33,20 @@ use PDOException;
  * Named locks are not bound to tables or rows. They only block other
  * sessions asking for a lock with the same name.
  *
- * Supported databases and the functions used:
- *
- * - MySQL / MariaDB: `GET_LOCK()`, `RELEASE_LOCK()` and `IS_FREE_LOCK()`.
- * - PostgreSQL: `pg_try_advisory_lock()`, `pg_advisory_unlock()` and the `pg_locks` view.
- * - SQL Server: `sp_getapplock`, `sp_releaseapplock` and `APPLOCK_TEST()`.
- *
- * SQLite has no named locks and is not supported. As SQLite databases are
- * local files, use the `FileLockEngine` instead.
+ * The connection's driver must support `DriverFeatureEnum::NAMED_LOCKS`. The SQL
+ * comes from its schema dialect: `GET_LOCK()` on MySQL / MariaDB, advisory locks
+ * on PostgreSQL and `sp_getapplock` on SQL Server. SQLite has no named locks;
+ * as SQLite databases are local files, use the `FileLockEngine` instead.
  *
  * Locks are bound to the database session (connection) that acquired them.
  * They are released when they are explicitly released, when the acquired lock
  * is destroyed, or when the database connection is closed. Because of this:
  *
  * - The `ttl` is not enforced by the database. Locks do not expire on their own,
- *   but they can never outlive the process holding them. `refresh()` is a no-op.
+ *   but they can never outlive the session holding them. `refresh()` only checks
+ *   that the lock is still held.
  * - If the connection is lost (and reconnected), all locks held by it are lost.
+ *   The engine notices this the next time it checks the lock.
  * - With persistent connections (`'persistent' => true`) or driver level
  *   connection pooling (e.g. ODBC pooling of `pdo_sqlsrv` on Windows), closing
  *   the connection in PHP does not end the database session. A lock that is
@@ -57,13 +55,9 @@ use PDOException;
  * - `forceRelease()` can only release locks held by this engine's connection.
  *   Locks held by other sessions cannot be released without ending that session.
  *
- * MySQL lock names are global to the server, so the database name is part of
- * the lock name. `acquireBlocking()` waits on the server for MySQL and SQL Server,
- * and retries for PostgreSQL.
- *
- * Database named locks are re-entrant for the session holding them. This
- * engine tracks the locks it holds so a resource cannot be acquired twice
- * through the same engine instance, matching the behavior of the other engines.
+ * Database named locks are re-entrant for the session holding them. The locks
+ * acquired through a connection are tracked per connection, so a resource cannot
+ * be acquired twice through it, even by two engines sharing the connection.
  *
  * ### Configuration options:
  *
@@ -75,18 +69,25 @@ use PDOException;
 class DatabaseLockEngine extends LockEngine
 {
     /**
-     * Maximum lock name length supported by MySQL / MariaDB.
+     * Lock status: nobody holds the lock.
      *
      * @var int
      */
-    protected const MYSQL_MAX_NAME_LENGTH = 64;
+    protected const STATUS_FREE = 0;
 
     /**
-     * Maximum lock resource length supported by SQL Server.
+     * Lock status: this engine's connection holds the lock.
      *
      * @var int
      */
-    protected const SQLSERVER_MAX_NAME_LENGTH = 255;
+    protected const STATUS_HELD = 1;
+
+    /**
+     * Lock status: another session holds the lock.
+     *
+     * @var int
+     */
+    protected const STATUS_HELD_BY_OTHER = 2;
 
     /**
      * Default configuration.
@@ -107,18 +108,18 @@ class DatabaseLockEngine extends LockEngine
     protected Connection $connection;
 
     /**
-     * Tokens of the locks currently held by this engine, keyed by resource.
+     * Tokens of the locks held through each connection, keyed by lock name.
      *
-     * @var array<string, string>
+     * @var \WeakMap<\Cake\Database\Connection, array<string, string>>|null
      */
-    protected array $held = [];
+    protected static ?WeakMap $heldLocks = null;
 
     /**
      * Initialize the database lock engine.
      *
      * @param array<string, mixed> $config Configuration options.
      * @return bool True if initialization was successful.
-     * @throws \Cake\Lock\Exception\LockException When the connection is invalid or the driver is not supported.
+     * @throws \Cake\Lock\Exception\LockException When the connection is invalid or has no named locks.
      */
     public function init(array $config = []): bool
     {
@@ -137,14 +138,10 @@ class DatabaseLockEngine extends LockEngine
         }
 
         $driver = $connection->getDriver();
-        if (
-            !$driver instanceof Mysql &&
-            !$driver instanceof Postgres &&
-            !$driver instanceof Sqlserver
-        ) {
+        if (!$driver->supports(DriverFeatureEnum::NAMED_LOCKS)) {
             throw new LockException(sprintf(
-                'DatabaseLockEngine does not support the `%s` driver. '
-                . 'Supported drivers are MySQL, MariaDB, PostgreSQL and SQL Server.',
+                'DatabaseLockEngine requires a database with named locks, '
+                . 'which the `%s` driver does not support.',
                 $driver::class,
             ));
         }
@@ -179,15 +176,15 @@ class DatabaseLockEngine extends LockEngine
     /**
      * Acquire a lock, waiting up to $timeout seconds if necessary.
      *
-     * MySQL and SQL Server wait for the lock on the server, so the lock is
-     * granted as soon as it is free and waiting sessions are served in order.
-     * PostgreSQL has no advisory lock function with a timeout and retries
-     * every $retryInterval milliseconds instead.
+     * Databases that can wait for a lock (MySQL, SQL Server) wait on the server,
+     * so the lock is granted as soon as it is free and waiting sessions are served
+     * in order. For the others (PostgreSQL), the engine retries every
+     * $retryInterval milliseconds.
      *
      * @param string $resource The resource identifier to lock.
      * @param int $ttl Time-to-live in seconds. Not enforced by the database.
      * @param int $timeout Maximum time in seconds to wait for the lock.
-     * @param int $retryInterval Milliseconds to wait between retry attempts. PostgreSQL only.
+     * @param int $retryInterval Milliseconds to wait between retry attempts.
      * @return \Cake\Lock\AcquiredLock|null Returns an AcquiredLock on success, null on timeout.
      */
     public function acquireBlocking(
@@ -196,16 +193,22 @@ class DatabaseLockEngine extends LockEngine
         int $timeout = 10,
         int $retryInterval = 100,
     ): ?AcquiredLock {
-        // Only this process could release it, so waiting is pointless.
-        if (isset($this->held[$resource])) {
-            return null;
-        }
+        $deadline = microtime(true) + $timeout;
 
-        if ($this->isPostgres()) {
-            return parent::acquireBlocking($resource, $ttl, $timeout, $retryInterval);
-        }
+        while (true) {
+            $wait = max(0, (int)round($deadline - microtime(true)));
+            $lock = $this->acquireWithTimeout($resource, $ttl, $wait);
+            if ($lock !== null) {
+                return $lock;
+            }
 
-        return $this->acquireWithTimeout($resource, $ttl, max(0, $timeout));
+            // Only this process could release it, so waiting is pointless.
+            if ($this->heldToken($this->key($resource)) !== null || microtime(true) >= $deadline) {
+                return null;
+            }
+
+            usleep($retryInterval * 1000);
+        }
     }
 
     /**
@@ -213,36 +216,22 @@ class DatabaseLockEngine extends LockEngine
      *
      * @param string $resource The resource identifier to lock.
      * @param int $ttl Time-to-live in seconds. Not enforced by the database.
-     * @param int $timeout Seconds to wait. Ignored by PostgreSQL, which never waits.
+     * @param int $timeout Seconds the server waits. Ignored by databases that cannot wait.
      * @return \Cake\Lock\AcquiredLock|null Returns an AcquiredLock on success, null on failure.
      */
     protected function acquireWithTimeout(string $resource, int $ttl, int $timeout): ?AcquiredLock
     {
-        $key = $this->key($resource);
-        if (isset($this->held[$resource])) {
-            return null;
+        $name = $this->key($resource);
+        if ($this->heldToken($name) !== null) {
+            if ($this->status($name) !== static::STATUS_FREE) {
+                return null;
+            }
+            // The lock was lost, e.g. because the connection was re-established.
+            $this->forget($name);
         }
 
         try {
-            $acquired = match (true) {
-                $this->isMysql() => $this->fetchInt(
-                    'SELECT GET_LOCK(?, ?)',
-                    [$this->mysqlName($key), $timeout],
-                    ['string', 'integer'],
-                ) === 1,
-                $this->isPostgres() => $this->fetchBool(
-                    'SELECT pg_try_advisory_lock(CAST(? AS BIGINT))',
-                    [$this->postgresKey($key)],
-                ),
-                default => $this->fetchInt(
-                    'SET NOCOUNT ON; DECLARE @result INT; '
-                    . "EXEC @result = sp_getapplock @Resource = ?, @LockMode = 'Exclusive', "
-                    . "@LockOwner = 'Session', @LockTimeout = ?; "
-                    . 'SELECT @result',
-                    [$this->sqlserverName($key), $timeout * 1000],
-                    ['string', 'integer'],
-                ) >= 0,
-            };
+            $acquired = $this->fetchInt($this->dialect()->acquireLockSql($name, $timeout)) === 1;
         } catch (PDOException | DatabaseException) {
             return null;
         }
@@ -252,7 +241,7 @@ class DatabaseLockEngine extends LockEngine
         }
 
         $token = $this->generateToken();
-        $this->held[$resource] = $token;
+        $this->track($name, $token);
 
         return new AcquiredLock($resource, $token, $ttl, microtime(true), $this);
     }
@@ -265,12 +254,12 @@ class DatabaseLockEngine extends LockEngine
      */
     public function release(AcquiredLock $lock): bool
     {
-        $resource = $lock->getResource();
-        if (($this->held[$resource] ?? null) !== $lock->getToken()) {
+        $name = $this->key($lock->getResource());
+        if ($this->heldToken($name) !== $lock->getToken()) {
             return false;
         }
 
-        return $this->releaseHeld($resource);
+        return $this->releaseHeld($name);
     }
 
     /**
@@ -281,45 +270,16 @@ class DatabaseLockEngine extends LockEngine
      */
     public function isLocked(string $resource): bool
     {
-        $key = $this->key($resource);
-        if (isset($this->held[$resource])) {
-            return true;
-        }
+        $status = $this->status($this->key($resource));
 
-        try {
-            if ($this->isMysql()) {
-                return $this->fetchInt('SELECT IS_FREE_LOCK(?)', [$this->mysqlName($key)]) === 0;
-            }
-
-            if ($this->isPostgres()) {
-                $id = $this->postgresKey($key);
-
-                // Session level advisory locks on a bigint key are listed with the
-                // upper 32 bits in classid, the lower 32 bits in objid and objsubid = 1.
-                return $this->fetchInt(
-                    'SELECT COUNT(*) FROM pg_locks '
-                    . "WHERE locktype = 'advisory' AND granted "
-                    . 'AND database = (SELECT oid FROM pg_database WHERE datname = current_database()) '
-                    . 'AND classid::BIGINT = CAST(? AS BIGINT) AND objid::BIGINT = CAST(? AS BIGINT) '
-                    . 'AND objsubid = 1',
-                    [($id >> 32) & 0xFFFFFFFF, $id & 0xFFFFFFFF],
-                ) > 0;
-            }
-
-            return $this->fetchInt(
-                "SELECT APPLOCK_TEST('public', ?, 'Exclusive', 'Session')",
-                [$this->sqlserverName($key)],
-            ) === 0;
-        } catch (PDOException | DatabaseException) {
-            return false;
-        }
+        return $status !== null && $status !== static::STATUS_FREE;
     }
 
     /**
      * Refresh a lock's TTL.
      *
-     * Database named locks do not expire, so this only verifies
-     * that the lock is still held by this engine.
+     * Database named locks do not expire, so this only checks that the lock
+     * is still held by this engine's connection.
      *
      * @param \Cake\Lock\AcquiredLock $lock The lock instance to refresh.
      * @param int|null $ttl Unused.
@@ -327,7 +287,12 @@ class DatabaseLockEngine extends LockEngine
      */
     public function refresh(AcquiredLock $lock, ?int $ttl = null): bool
     {
-        return ($this->held[$lock->getResource()] ?? null) === $lock->getToken();
+        $name = $this->key($lock->getResource());
+        if ($this->heldToken($name) !== $lock->getToken()) {
+            return false;
+        }
+
+        return $this->status($name) === static::STATUS_HELD;
     }
 
     /**
@@ -342,144 +307,130 @@ class DatabaseLockEngine extends LockEngine
      */
     public function forceRelease(string $resource): bool
     {
-        if (isset($this->held[$resource])) {
-            return $this->releaseHeld($resource);
-        }
+        $name = $this->key($resource);
 
-        return !$this->isLocked($resource);
+        return match ($this->status($name)) {
+            static::STATUS_FREE => true,
+            static::STATUS_HELD => $this->releaseHeld($name),
+            default => false,
+        };
     }
 
     /**
-     * Release a lock held by this engine.
+     * Release a lock held by this engine's connection.
      *
-     * @param string $resource The resource identifier.
+     * When the release query fails, the lock stays tracked so it can be
+     * released again later, e.g. after an aborted transaction is rolled back.
+     *
+     * @param string $name The lock name.
      * @return bool True if the lock was released, false otherwise.
      */
-    protected function releaseHeld(string $resource): bool
+    protected function releaseHeld(string $name): bool
     {
-        $key = $this->key($resource);
-        unset($this->held[$resource]);
-
         try {
-            return match (true) {
-                $this->isMysql() => $this->fetchInt(
-                    'SELECT RELEASE_LOCK(?)',
-                    [$this->mysqlName($key)],
-                ) === 1,
-                $this->isPostgres() => $this->fetchBool(
-                    'SELECT pg_advisory_unlock(CAST(? AS BIGINT))',
-                    [$this->postgresKey($key)],
-                ),
-                default => $this->fetchInt(
-                    'SET NOCOUNT ON; DECLARE @result INT; '
-                    . "EXEC @result = sp_releaseapplock @Resource = ?, @LockOwner = 'Session'; "
-                    . 'SELECT @result',
-                    [$this->sqlserverName($key)],
-                ) >= 0,
-            };
+            $released = $this->fetchInt($this->dialect()->releaseLockSql($name)) === 1;
         } catch (PDOException | DatabaseException) {
             return false;
         }
+
+        // Either released, or the session didn't hold it anymore.
+        $this->forget($name);
+
+        return $released;
     }
 
     /**
-     * Get the MySQL lock name for a key.
+     * Get the status of a lock, and stop tracking it when it was lost.
      *
-     * The name contains the database name, so applications sharing a
-     * MySQL server do not block each other. Names longer than the
-     * supported maximum are hashed.
-     *
-     * @param string $key The prefixed lock key.
-     * @return string
+     * @param string $name The lock name.
+     * @return int|null One of the STATUS_* constants, null if the query failed.
      */
-    protected function mysqlName(string $key): string
+    protected function status(string $name): ?int
     {
-        // MySQL lock names are server-wide, PostgreSQL and SQL Server locks are per database.
-        $key = ($this->connection->config()['database'] ?? '') . ':' . $key;
-        if (strlen($key) <= static::MYSQL_MAX_NAME_LENGTH) {
-            return $key;
+        try {
+            $status = $this->fetchInt($this->dialect()->lockStatusSql($name));
+        } catch (PDOException | DatabaseException) {
+            return null;
         }
 
-        return substr($key, 0, static::MYSQL_MAX_NAME_LENGTH - 41) . '_' . sha1($key);
-    }
-
-    /**
-     * Get the SQL Server lock resource name for a key.
-     *
-     * Names longer than the supported maximum are hashed.
-     *
-     * @param string $key The prefixed lock key.
-     * @return string
-     */
-    protected function sqlserverName(string $key): string
-    {
-        if (strlen($key) <= static::SQLSERVER_MAX_NAME_LENGTH) {
-            return $key;
+        if ($status !== static::STATUS_HELD) {
+            $this->forget($name);
         }
 
-        return substr($key, 0, static::SQLSERVER_MAX_NAME_LENGTH - 41) . '_' . sha1($key);
+        return $status;
     }
 
     /**
-     * Get the 64 bit PostgreSQL advisory lock key for a lock key.
+     * Get the schema dialect generating the lock SQL.
      *
-     * @param string $key The prefixed lock key.
-     * @return int
+     * @return \Cake\Database\Schema\SchemaDialect
      */
-    protected function postgresKey(string $key): int
+    protected function dialect(): SchemaDialect
     {
-        $unpacked = unpack('J', substr(sha1($key, true), 0, 8));
-        assert($unpacked !== false);
-
-        return (int)$unpacked[1];
-    }
-
-    /**
-     * Check whether the connection uses MySQL or MariaDB.
-     *
-     * @return bool
-     */
-    protected function isMysql(): bool
-    {
-        return $this->connection->getDriver() instanceof Mysql;
-    }
-
-    /**
-     * Check whether the connection uses PostgreSQL.
-     *
-     * @return bool
-     */
-    protected function isPostgres(): bool
-    {
-        return $this->connection->getDriver() instanceof Postgres;
+        return $this->connection->getDriver()->schemaDialect();
     }
 
     /**
      * Execute a query and return the first column of the first row as an integer.
      *
-     * @param string $sql The SQL to execute.
-     * @param array<int, mixed> $params The query parameters.
-     * @param array<int, string> $types The parameter types.
-     * @return int|null Null if the database returned NULL.
+     * @param array<mixed> $query An array of (sql, params).
+     * @return int
      */
-    protected function fetchInt(string $sql, array $params, array $types = []): ?int
+    protected function fetchInt(array $query): int
     {
-        $value = $this->connection->execute($sql, $params, $types)->fetchColumn(0);
+        [$sql, $params] = $query;
 
-        return $value === null || $value === false ? null : (int)$value;
+        return (int)$this->connection->execute($sql, $params)->fetchColumn(0);
     }
 
     /**
-     * Execute a query and return the first column of the first row as a boolean.
+     * Get the token of a lock held through this engine's connection.
      *
-     * @param string $sql The SQL to execute.
-     * @param array<int, mixed> $params The query parameters.
-     * @return bool
+     * @param string $name The lock name.
+     * @return string|null
      */
-    protected function fetchBool(string $sql, array $params): bool
+    protected function heldToken(string $name): ?string
     {
-        $value = $this->connection->execute($sql, $params)->fetchColumn(0);
+        return static::heldLocks()[$this->connection][$name] ?? null;
+    }
 
-        return in_array($value, [true, 't', 1, '1'], true);
+    /**
+     * Track a lock held through this engine's connection.
+     *
+     * @param string $name The lock name.
+     * @param string $token The lock token.
+     * @return void
+     */
+    protected function track(string $name, string $token): void
+    {
+        $held = static::heldLocks();
+        $held[$this->connection] = [$name => $token] + ($held[$this->connection] ?? []);
+    }
+
+    /**
+     * Stop tracking a lock.
+     *
+     * @param string $name The lock name.
+     * @return void
+     */
+    protected function forget(string $name): void
+    {
+        $held = static::heldLocks();
+        if (isset($held[$this->connection][$name])) {
+            $locks = $held[$this->connection];
+            unset($locks[$name]);
+            $held[$this->connection] = $locks;
+        }
+    }
+
+    /**
+     * Get the map of held locks per connection.
+     *
+     * @return \WeakMap<\Cake\Database\Connection, array<string, string>>
+     */
+    protected static function heldLocks(): WeakMap
+    {
+        /** @var \WeakMap<\Cake\Database\Connection, array<string, string>> */
+        return static::$heldLocks ??= new WeakMap();
     }
 }

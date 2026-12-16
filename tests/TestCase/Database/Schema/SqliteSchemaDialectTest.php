@@ -19,6 +19,7 @@ namespace Cake\Test\TestCase\Database\Schema;
 use Cake\Database\Connection;
 use Cake\Database\Driver;
 use Cake\Database\Driver\Sqlite;
+use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\Schema\CheckConstraint;
 use Cake\Database\Schema\Collection as SchemaCollection;
@@ -38,6 +39,19 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class SqliteSchemaDialectTest extends TestCase
 {
+    /**
+     * Test SQLite has no named locks.
+     */
+    public function testNamedLocksNotSupported(): void
+    {
+        $dialect = new SqliteSchemaDialect($this->createStub(Sqlite::class));
+
+        $this->expectException(DatabaseException::class);
+        $this->expectExceptionMessage('Named locks are not supported by `Cake\Database\Schema\SqliteSchemaDialect`.');
+
+        $dialect->acquireLockSql('name');
+    }
+
     protected PDO $pdo;
 
     protected function tearDown(): void

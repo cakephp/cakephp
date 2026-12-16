@@ -18,6 +18,7 @@ namespace Cake\Test\TestCase\Lock\Engine;
 
 use Cake\Database\Connection;
 use Cake\Database\Driver\Mysql;
+use Cake\Database\Driver\Postgres;
 use Cake\Database\Driver\Sqlite;
 use Cake\Database\Driver\Sqlserver;
 use Cake\Datasource\ConnectionManager;
@@ -26,6 +27,7 @@ use Cake\Lock\Engine\DatabaseLockEngine;
 use Cake\Lock\Exception\LockException;
 use Cake\Lock\Lock;
 use Cake\TestSuite\TestCase;
+use PDOException;
 use stdClass;
 
 /**
@@ -33,6 +35,11 @@ use stdClass;
  */
 class DatabaseLockEngineTest extends TestCase
 {
+    /**
+     * @var list<string>
+     */
+    protected array $fixtures = ['core.Articles'];
+
     /**
      * @var \Cake\Lock\Engine\DatabaseLockEngine
      */
@@ -108,7 +115,7 @@ class DatabaseLockEngineTest extends TestCase
         $connection->method('getDriver')->willReturn($this->createStub(Sqlite::class));
 
         $this->expectException(LockException::class);
-        $this->expectExceptionMessage('Supported drivers are MySQL, MariaDB, PostgreSQL and SQL Server.');
+        $this->expectExceptionMessage('DatabaseLockEngine requires a database with named locks');
 
         $engine = new DatabaseLockEngine();
         $engine->init(['connection' => $connection]);
@@ -349,6 +356,99 @@ class DatabaseLockEngineTest extends TestCase
         $this->assertSame(1, (int)$connection->execute('SELECT IS_FREE_LOCK(?)', ['cake_test_lock_test-resource'])->fetchColumn(0));
 
         $lock->release();
+    }
+
+    /**
+     * Test two engines on the same connection don't both get the lock.
+     */
+    public function testEnginesSharingConnection(): void
+    {
+        $engine = new DatabaseLockEngine();
+        $engine->init(['connection' => 'test', 'prefix' => 'cake_test_lock_']);
+
+        $lock = $this->engine->acquire('test-resource', 60);
+        $this->assertInstanceOf(AcquiredLock::class, $lock);
+
+        $this->assertNull($engine->acquire('test-resource', 60));
+        $this->assertFalse($engine->release(new AcquiredLock('test-resource', 'wrong-token', 60, microtime(true))));
+
+        $this->assertTrue($lock->release());
+        $this->assertFalse($this->otherEngine->isLocked('test-resource'));
+    }
+
+    /**
+     * Test a lost connection is noticed, as the database released its locks.
+     */
+    public function testLockLostOnReconnect(): void
+    {
+        $this->skipIf(
+            ConnectionManager::get('test')->getDriver() instanceof Sqlserver,
+            'SQL Server keeps the session open in the connection pool.',
+        );
+
+        $lock = $this->otherEngine->acquire('test-resource', 60);
+        $this->assertInstanceOf(AcquiredLock::class, $lock);
+
+        // The next query reconnects with a new session.
+        $this->otherEngine->getConnection()->getDriver()->disconnect();
+
+        $deadline = microtime(true) + 5;
+        while ($this->engine->isLocked('test-resource') && microtime(true) < $deadline) {
+            usleep(50000);
+        }
+
+        $this->assertFalse($this->otherEngine->refresh($lock));
+        $this->assertFalse($this->otherEngine->isLocked('test-resource'));
+        $this->assertFalse($lock->release());
+
+        $again = $this->otherEngine->acquire('test-resource', 60);
+        $this->assertInstanceOf(AcquiredLock::class, $again);
+        $this->assertTrue($again->release());
+    }
+
+    /**
+     * Test a failed release keeps the lock tracked, so it can be released later.
+     */
+    public function testFailedReleaseKeepsLock(): void
+    {
+        $connection = ConnectionManager::get('test');
+        $this->skipIf(!$connection->getDriver() instanceof Postgres, 'Needs aborted transactions (PostgreSQL).');
+
+        $lock = $this->engine->acquire('test-resource', 60);
+        $this->assertInstanceOf(AcquiredLock::class, $lock);
+
+        $connection->begin();
+        try {
+            $connection->execute('SELECT * FROM table_that_does_not_exist');
+        } catch (PDOException) {
+        }
+
+        // Every query fails until the aborted transaction is rolled back.
+        $this->assertFalse($lock->release());
+        $this->assertTrue($this->otherEngine->isLocked('test-resource'));
+
+        $connection->rollback();
+        $this->assertTrue($lock->release());
+        $this->assertFalse($this->otherEngine->isLocked('test-resource'));
+    }
+
+    /**
+     * Test lock queries don't change how the connection reports affected rows.
+     */
+    public function testLockQueriesKeepRowCounts(): void
+    {
+        $connection = ConnectionManager::get('test');
+
+        $lock = $this->engine->acquire('test-resource', 60);
+        $this->assertInstanceOf(AcquiredLock::class, $lock);
+        $this->assertTrue($this->engine->isLocked('test-resource'));
+        $this->assertTrue($lock->release());
+
+        $statement = $connection->updateQuery('articles')
+            ->set(['title' => 'Locked'])
+            ->where(['id' => 1])
+            ->execute();
+        $this->assertSame(1, $statement->rowCount());
     }
 
     /**
