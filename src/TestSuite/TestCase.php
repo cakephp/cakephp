@@ -85,11 +85,6 @@ abstract class TestCase extends BaseTestCase
     private array $pluginsBeforeTest = [];
 
     /**
-     * @var \Cake\Error\PhpError|null
-     */
-    private ?PhpError $_capturedError = null;
-
-    /**
      * Overrides SimpleTestCase::skipIf to provide a boolean return value
      *
      * @param bool $shouldSkip Whether the test should be skipped.
@@ -137,12 +132,12 @@ abstract class TestCase extends BaseTestCase
         $default = error_reporting();
         error_reporting($errorLevel);
 
-        $this->_capturedError = null;
+        $capturedError = null;
         set_error_handler(
-            function (int $code, string $description, string $file, int $line): bool {
+            function (int $code, string $description, string $file, int $line) use (&$capturedError): bool {
                 $trace = Debugger::trace(['start' => 1, 'format' => 'points']);
                 assert(is_array($trace));
-                $this->_capturedError = new PhpError($code, $description, $file, $line, $trace);
+                $capturedError = new PhpError($code, $description, $file, $line, $trace);
 
                 return true;
             },
@@ -155,11 +150,11 @@ abstract class TestCase extends BaseTestCase
             restore_error_handler();
             error_reporting($default);
         }
-        if ($this->_capturedError === null) {
+        if (!$capturedError instanceof PhpError) {
             $this->fail('No error was captured');
         }
-        /** @var \Cake\Error\PhpError $this->_capturedError */
-        return $this->_capturedError;
+
+        return $capturedError;
     }
 
     /**
