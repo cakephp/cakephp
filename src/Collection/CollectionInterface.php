@@ -1087,7 +1087,7 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * @param callable $callback The function to use for zipping the elements together.
      * @return \Cake\Collection\CollectionInterface<mixed, mixed>
      */
-    public function zipWith(iterable $items, $callback): CollectionInterface;
+    public function zipWith(iterable $items, $callback): self;
     // phpcs:enable
 
     /**
