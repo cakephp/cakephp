@@ -4167,7 +4167,7 @@ class FormHelperTest extends TestCase
         ];
         $this->assertHtml($expected, $result);
 
-        //Check that magic types still work for plural/singular vars
+        // Check that magic types still work for plural/singular vars
         $this->View->set('types', ['value' => 'good', 'other' => 'bad']);
         $result = $this->Form->control('Model.type');
         $expected = [

@@ -44,9 +44,9 @@ $config['roles'] = [
     'User/db_manager_2' => 'Role/database_manager',
 ];
 
-//-------------------------------------
+// -------------------------------------
 // Rules
-//-------------------------------------
+// -------------------------------------
 $config['rules']['allow'] = [
     '/*' => 'Role/admin',
     '/controllers/*/manager_*' => 'Role/manager',

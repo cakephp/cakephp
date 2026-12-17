@@ -142,7 +142,7 @@ class InsertQueryTest extends TestCase
         $result = $query->execute();
         $result->closeCursor();
 
-        //PDO_SQLSRV returns -1 for successful inserts when using INSERT ... OUTPUT
+        // PDO_SQLSRV returns -1 for successful inserts when using INSERT ... OUTPUT
         if (!$this->connection->getDriver() instanceof Sqlserver) {
             $this->assertSame(1, $result->rowCount(), '1 row should be inserted');
         }
@@ -202,7 +202,7 @@ class InsertQueryTest extends TestCase
         $result = $query->execute();
         $result->closeCursor();
 
-        //PDO_SQLSRV returns -1 for successful inserts when using INSERT ... OUTPUT
+        // PDO_SQLSRV returns -1 for successful inserts when using INSERT ... OUTPUT
         if (!$this->connection->getDriver() instanceof Sqlserver) {
             $this->assertSame(1, $result->rowCount(), '1 row should be inserted');
         }
@@ -237,7 +237,7 @@ class InsertQueryTest extends TestCase
         $result = $query->execute();
         $result->closeCursor();
 
-        //PDO_SQLSRV returns -1 for successful inserts when using INSERT ... OUTPUT
+        // PDO_SQLSRV returns -1 for successful inserts when using INSERT ... OUTPUT
         if (!$this->connection->getDriver() instanceof Sqlserver) {
             $this->assertSame(2, $result->rowCount(), '2 rows should be inserted');
         }
@@ -292,7 +292,7 @@ class InsertQueryTest extends TestCase
         $result = $query->execute();
         $result->closeCursor();
 
-        //PDO_SQLSRV returns -1 for successful inserts when using INSERT ... OUTPUT
+        // PDO_SQLSRV returns -1 for successful inserts when using INSERT ... OUTPUT
         if (!$this->connection->getDriver() instanceof Sqlserver) {
             $this->assertSame(1, $result->rowCount());
         }
@@ -352,7 +352,7 @@ class InsertQueryTest extends TestCase
         $result = $query->execute();
         $result->closeCursor();
 
-        //PDO_SQLSRV returns -1 for successful inserts when using INSERT ... OUTPUT
+        // PDO_SQLSRV returns -1 for successful inserts when using INSERT ... OUTPUT
         if (!$this->connection->getDriver() instanceof Sqlserver) {
             $this->assertSame(1, $result->rowCount());
         }
@@ -382,7 +382,7 @@ class InsertQueryTest extends TestCase
             ->into('articles')
             ->values(['title' => $subquery, 'author_id' => 100]);
         $result = $query->execute();
-        //PDO_SQLSRV returns -1 for successful inserts when using INSERT ... OUTPUT
+        // PDO_SQLSRV returns -1 for successful inserts when using INSERT ... OUTPUT
         if (!$this->connection->getDriver() instanceof Sqlserver) {
             $this->assertSame(1, $result->rowCount());
         }

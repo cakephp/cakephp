@@ -3646,7 +3646,7 @@ class MarshallerTest extends TestCase
             },
         );
 
-        //test when $options['fields'] is empty
+        // test when $options['fields'] is empty
         $entity = $this->articles->newEmptyEntity();
         $marshall->merge($entity, $data, []);
 
@@ -3657,7 +3657,7 @@ class MarshallerTest extends TestCase
         $this->assertSame('Robert', $entity->user['name']);
         $this->assertSame('rob', $entity->user['username']);
 
-        //test when $options['fields'] is set
+        // test when $options['fields'] is set
         $entity = $this->articles->newEmptyEntity();
         $marshall->merge($entity, $data, ['fields' => ['title', 'body']]);
 

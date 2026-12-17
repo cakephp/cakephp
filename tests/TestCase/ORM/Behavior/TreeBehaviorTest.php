@@ -831,7 +831,7 @@ class TreeBehaviorTest extends TestCase
     {
         $table = $this->table;
 
-        //First add a child to the empty root element
+        // First add a child to the empty root element
         $alien = $table->find()->where(['name' => 'alien hardware'])->first();
         $entity = new Entity(['name' => 'plasma rifle', 'parent_id' => $alien->id], ['markNew' => true]);
         $table->save($entity);

@@ -99,7 +99,7 @@ class NumericPaginatorSortFieldTest extends TestCase
             ],
         ];
 
-        //On desc
+        // On desc
         $result = $this->paginator->paginate($this->table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
@@ -113,7 +113,7 @@ class NumericPaginatorSortFieldTest extends TestCase
         $this->assertEquals('desc', $pagingParams['direction']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
 
-        //On asc
+        // On asc
         $params = [
             'sort' => 'newest',
             'direction' => 'asc',
@@ -151,7 +151,7 @@ class NumericPaginatorSortFieldTest extends TestCase
             ],
         ];
 
-        //On asc
+        // On asc
         $result = $this->paginator->paginate($this->table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
@@ -165,7 +165,7 @@ class NumericPaginatorSortFieldTest extends TestCase
         $this->assertEquals('asc', $pagingParams['direction']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
 
-        //On Desc
+        // On Desc
         $params = [
             'sort' => 'popular',
             'direction' => 'desc',
@@ -203,7 +203,7 @@ class NumericPaginatorSortFieldTest extends TestCase
                 ],
             ],
         ];
-        //On desc
+        // On desc
         $result = $this->paginator->paginate($this->table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
@@ -215,7 +215,7 @@ class NumericPaginatorSortFieldTest extends TestCase
 
         $this->assertEquals($expected, $pagingParams['completeSort']);
 
-        //On asc
+        // On asc
         $params = [
             'sort' => 'mixed',
             'direction' => 'asc',
@@ -389,7 +389,7 @@ class NumericPaginatorSortFieldTest extends TestCase
         $this->assertEquals('asc', $pagingParams['direction']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
 
-        //Reverse on desc
+        // Reverse on desc
         $params = [
             'sort' => 'custom',
             'direction' => 'desc',
@@ -500,7 +500,7 @@ class NumericPaginatorSortFieldTest extends TestCase
 
         $expected = [
             'Articles.published' => 'desc',
-            'Articles.author_id' => 'asc',//Reverse on direction desc
+            'Articles.author_id' => 'asc',// Reverse on direction desc
         ];
 
         $this->assertEquals('popular', $pagingParams['sort']);
