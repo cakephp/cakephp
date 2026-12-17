@@ -48,7 +48,7 @@ class StubConsoleInput extends ConsoleInput
      */
     public function read(): string
     {
-        $this->currentIndex += 1;
+        ++$this->currentIndex;
 
         if (!isset($this->replies[$this->currentIndex])) {
             $total = count($this->replies);

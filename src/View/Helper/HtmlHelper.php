@@ -862,7 +862,7 @@ class HtmlHelper extends Helper
             }
 
             if ($useCount) {
-                $i += 1;
+                ++$i;
                 if (isset($cellOptions['class'])) {
                     $cellOptions['class'] .= ' column-' . $i;
                 } else {

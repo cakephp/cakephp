@@ -236,7 +236,7 @@ class ArrayEngine extends CacheEngine
     {
         $key = $this->config['prefix'] . $group;
         if (isset($this->data[$key])) {
-            $this->data[$key]['val'] += 1;
+            ++$this->data[$key]['val'];
         }
         $this->eventClass = CacheGroupClearEvent::class;
         $this->dispatchEvent(CacheGroupClearEvent::NAME, ['group' => $group]);

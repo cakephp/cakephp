@@ -51,7 +51,7 @@ class DebugContext
     public function withAddedDepth(): static
     {
         $new = clone $this;
-        $new->depth += 1;
+        ++$new->depth;
 
         return $new;
     }
