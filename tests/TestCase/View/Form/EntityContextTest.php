@@ -1327,9 +1327,9 @@ class EntityContextTest extends TestCase
         $validator->add('title', 'minlength', [
             'rule' => ['minlength', 10],
         ])
-        ->add('body', 'maxlength', [
-            'rule' => ['maxlength', 1000],
-        ])->allowEmptyString('body');
+            ->add('body', 'maxlength', [
+                'rule' => ['maxlength', 1000],
+            ])->allowEmptyString('body');
         $articles->setValidator('create', $validator);
 
         $validator = new Validator();

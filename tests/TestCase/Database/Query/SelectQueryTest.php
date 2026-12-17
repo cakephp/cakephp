@@ -4031,11 +4031,11 @@ class SelectQueryTest extends TestCase
             ->from('comments')
             ->limit(1)
             ->getSelectTypeMap()
-                ->setTypes([
-                    'id' => 'integer',
-                    'the_date' => 'datetime',
-                    'updated' => 'custom_datetime',
-                ]);
+            ->setTypes([
+                'id' => 'integer',
+                'the_date' => 'datetime',
+                'updated' => 'custom_datetime',
+            ]);
 
         $result = $query->execute()->fetchAll('assoc');
         $this->assertIsInt($result[0]['id']);

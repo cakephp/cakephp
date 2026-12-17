@@ -1017,8 +1017,8 @@ class ControllerFactoryTest extends TestCase
         $this->container->add(FlashComponent::class, function (ComponentRegistry $registry, array $config): FlashComponent {
             return new FlashComponent($registry, $config);
         })
-        ->addArgument(ComponentRegistry::class)
-        ->addArgument(['key' => 'customFlash']);
+            ->addArgument(ComponentRegistry::class)
+            ->addArgument(['key' => 'customFlash']);
 
         $request = new ServerRequest([
             'url' => 'test_plugin_three/component-test/flash',

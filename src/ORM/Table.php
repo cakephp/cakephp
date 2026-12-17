@@ -1953,10 +1953,10 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
     {
         return (bool)count(
             $this->unhydratedFind()
-            ->select(['existing' => 1])
-            ->where($conditions)
-            ->limit(1)
-            ->toArray(),
+                ->select(['existing' => 1])
+                ->where($conditions)
+                ->limit(1)
+                ->toArray(),
         );
     }
 
