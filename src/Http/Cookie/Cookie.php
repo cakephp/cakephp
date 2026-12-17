@@ -267,9 +267,9 @@ class Cookie implements CookieInterface
         $value = array_shift($nameValue) ?? '';
 
         $data = [
-                'name' => urldecode(trim($name)),
-                'value' => urldecode(trim($value)),
-            ] + $defaults;
+            'name' => urldecode(trim($name)),
+            'value' => urldecode(trim($value)),
+        ] + $defaults;
 
         // Attributes with an invalid value are ignored.
         // https://datatracker.ietf.org/doc/html/rfc6265#section-5.2

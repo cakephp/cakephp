@@ -1239,9 +1239,9 @@ SQL;
             ->andReturn($driver);
 
         $table = (new TableSchema('schema_articles'))->addColumn('id', [
-                'type' => 'integer',
-                'null' => false,
-            ])
+            'type' => 'integer',
+            'null' => false,
+        ])
             ->addColumn('title', [
                 'type' => 'string',
                 'null' => false,

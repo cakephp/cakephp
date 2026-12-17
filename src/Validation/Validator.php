@@ -2819,8 +2819,8 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         $extra = array_filter(['on' => $when, 'message' => $message]);
 
         return $this->add($field, 'scalar', $extra + [
-                'rule' => 'isScalar',
-            ]);
+            'rule' => 'isScalar',
+        ]);
     }
 
     /**
