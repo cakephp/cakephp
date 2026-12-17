@@ -234,6 +234,14 @@ SQL;
                 ['type' => 'string', 'length' => 255, 'default' => null, 'collate' => 'ja_JP.utf8'],
             ],
             [
+                ['type' => 'CHARACTER VARYING(255)', 'default' => "'it''s'::character varying"],
+                ['type' => 'string', 'length' => 255, 'default' => "it's", 'collate' => 'ja_JP.utf8'],
+            ],
+            [
+                ['type' => 'CHARACTER VARYING(255)', 'default' => "'''quoted'''::character varying"],
+                ['type' => 'string', 'length' => 255, 'default' => "'quoted'", 'collate' => 'ja_JP.utf8'],
+            ],
+            [
                 ['type' => 'CHAR(10)'],
                 ['type' => 'char', 'length' => 10, 'collate' => 'ja_JP.utf8'],
             ],
@@ -258,6 +266,10 @@ SQL;
             [
                 ['type' => 'TEXT'],
                 ['type' => 'text', 'length' => null, 'collate' => 'ja_JP.utf8'],
+            ],
+            [
+                ['type' => 'TEXT', 'default' => "'first line\nsecond line'::text"],
+                ['type' => 'text', 'length' => null, 'default' => "first line\nsecond line", 'collate' => 'ja_JP.utf8'],
             ],
             // Blob
             [

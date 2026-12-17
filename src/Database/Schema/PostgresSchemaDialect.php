@@ -391,11 +391,11 @@ class PostgresSchemaDialect extends SchemaDialect
         }
 
         // Remove quotes and postgres casts
-        return preg_replace(
-            "/^'(.*)'(?:::.*)$/",
-            '$1',
-            $default,
-        );
+        if (preg_match("/^'(.*)'(?:::.*)$/s", $default, $matches)) {
+            return str_replace("''", "'", $matches[1]);
+        }
+
+        return $default;
     }
 
     /**
