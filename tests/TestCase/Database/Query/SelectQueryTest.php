@@ -66,10 +66,12 @@ class SelectQueryTest extends TestCase
      * @var int
      */
     public const ARTICLE_COUNT = 3;
+
     /**
      * @var int
      */
     public const AUTHOR_COUNT = 4;
+
     /**
      * @var int
      */

@@ -29,7 +29,9 @@ use InvalidArgumentException;
 class StringAggExpression extends AggregateExpression
 {
     public const SYNTAX_STANDARD = 'standard';
+
     public const SYNTAX_WITHIN_GROUP = 'within-group';
+
     public const SYNTAX_GROUP_CONCAT = 'group-concat';
 
     /**

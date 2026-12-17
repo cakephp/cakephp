@@ -90,6 +90,7 @@ class InflectorTest extends TestCase
 
         $foo = new class {
             public $bar;
+
             public function setBar($bar): void
             {
                 $this->bar = $bar;
@@ -104,6 +105,7 @@ class InflectorTest extends TestCase
     {
         $foo = new class {
             public $bar;
+
             public function setBar($bar): void
             {
                 $this->bar = $bar;

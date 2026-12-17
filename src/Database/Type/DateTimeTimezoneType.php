@@ -31,7 +31,6 @@ class DateTimeTimezoneType extends DateTimeType
      *
      * @var array<string>
      */
-
     protected array $_marshalFormats = [
         'Y-m-d H:i',
         'Y-m-d H:i:s',

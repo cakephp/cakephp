@@ -78,7 +78,9 @@ class ComponentTest extends TestCase
         $eventManager = new class extends EventManager
         {
             public bool $isCalled = false;
+
             public bool $isCorrectType = false;
+
             public function on($eventKey, $options = null, $callable = []): void
             {
                 $this->isCalled = true;
@@ -234,7 +236,9 @@ class ComponentTest extends TestCase
         $eventManager = new class extends EventManager
         {
             public bool $isCalled = false;
+
             public bool $isCorrectType = false;
+
             public function on($eventKey, $options = null, $callable = []): void
             {
                 $this->isCalled = true;

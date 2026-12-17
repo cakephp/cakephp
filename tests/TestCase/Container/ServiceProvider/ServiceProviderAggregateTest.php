@@ -17,6 +17,7 @@ class ServiceProviderAggregateTest extends TestCase
     {
         return new class extends AbstractServiceProvider implements BootableServiceProviderInterface {
             public $booted = 0;
+
             public $registered = 0;
 
             public function provides(string $id): bool
