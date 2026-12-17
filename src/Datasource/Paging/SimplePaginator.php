@@ -50,7 +50,7 @@ class SimplePaginator extends NumericPaginator
         $hasNextPage = false;
         if ($this->pagingParams['count'] > $data['options']['limit']) {
             $hasNextPage = true;
-            $this->pagingParams['count'] -= 1;
+            --$this->pagingParams['count'];
         }
 
         parent::buildParams($data);

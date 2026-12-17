@@ -345,7 +345,7 @@ class PluginCollection implements Iterator, Countable
     public function rewind(): void
     {
         $this->positions[] = 0;
-        $this->loopDepth += 1;
+        ++$this->loopDepth;
     }
 
     /**
@@ -356,7 +356,7 @@ class PluginCollection implements Iterator, Countable
         $valid = isset($this->names[$this->positions[$this->loopDepth]]);
         if (!$valid) {
             array_pop($this->positions);
-            $this->loopDepth -= 1;
+            --$this->loopDepth;
         }
 
         return $valid;
