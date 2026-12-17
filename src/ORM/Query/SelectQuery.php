@@ -481,7 +481,7 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
      *         ];
      *
      *         if ($query->isHydrationEnabled()) {
-     *             $row['foo'] = new Foo($data)
+     *             $row['foo'] = new Foo($data);
      *         } else {
      *             $row['foo'] = $data;
      *         }
@@ -601,7 +601,7 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
      * ### Example:
      *
      * ```
-     *  $query->applyOptions(['doABarrelRoll' => true, 'fields' => ['id', 'name']);
+     *  $query->applyOptions(['doABarrelRoll' => true, 'fields' => ['id', 'name']]);
      *  $query->getOptions(); // Returns ['doABarrelRoll' => true]
      * ```
      *
@@ -905,7 +905,7 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
      *
      * ```
      * // Eager load the product info, and for each product load other 2 associations
-     * $query->contain(['Product' => ['Manufacturer', 'Distributor']);
+     * $query->contain(['Product' => ['Manufacturer', 'Distributor']]);
      *
      * // Which is equivalent to calling
      * $query->contain(['Products.Manufactures', 'Products.Distributors']);
