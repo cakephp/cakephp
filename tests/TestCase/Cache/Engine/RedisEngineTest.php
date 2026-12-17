@@ -211,7 +211,7 @@ class RedisEngineTest extends TestCase
             ->andReturn(true);
 
         $Redis->shouldAllowMockingProtectedMethods();
-        $Redis->shouldReceive('_createRedisInstance')
+        $Redis->shouldReceive('createRedisInstance')
             ->once()
             ->andReturn($phpredis);
 
@@ -264,7 +264,7 @@ class RedisEngineTest extends TestCase
             ->andReturn(true);
 
         $Redis->shouldAllowMockingProtectedMethods();
-        $Redis->shouldReceive('_createRedisInstance')
+        $Redis->shouldReceive('createRedisInstance')
             ->once()
             ->andReturn($phpredis);
 
@@ -623,7 +623,7 @@ class RedisEngineTest extends TestCase
             ->once()
             ->andReturn(true);
 
-        $Redis->shouldReceive('_createRedisInstance')
+        $Redis->shouldReceive('createRedisInstance')
             ->once()
             ->andReturn($phpredis);
 
