@@ -129,7 +129,7 @@ trait ValidatorAwareTrait
             $this->dispatchEvent($event, compact('validator', 'name'));
         }
 
-        $validator = $this->$method($validator);
+        $validator = $this->{$method}($validator);
 
         assert(
             $validator instanceof Validator,

@@ -64,7 +64,7 @@ class ConsoleInputOptionTest extends TestCase
     public function testProperties(array $args, string $method, mixed $expected): void
     {
         $input = new ConsoleInputOption(...$args);
-        $result = $input->$method();
+        $result = $input->{$method}();
         $this->assertSame($expected, $result);
     }
 

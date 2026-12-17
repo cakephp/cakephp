@@ -1158,7 +1158,7 @@ abstract class Association
      */
     public function __call(string $method, array $argument): mixed
     {
-        return $this->getTarget()->$method(...$argument);
+        return $this->getTarget()->{$method}(...$argument);
     }
 
     /**

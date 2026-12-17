@@ -281,7 +281,7 @@ class QueryExpressionTest extends TestCase
     {
         foreach ([null, 'float'] as $type) {
             $expr = new QueryExpression([], ['score' => 'integer']);
-            $this->assertSame($expr, $expr->$method('score', 7, $type));
+            $this->assertSame($expr, $expr->{$method}('score', 7, $type));
 
             $binder = new ValueBinder();
             $this->assertSame('score ' . $operator . ' :c0', $expr->sql($binder));
@@ -290,7 +290,7 @@ class QueryExpressionTest extends TestCase
         }
 
         $expr = new QueryExpression();
-        $expr->$method(new IdentifierExpression('score'), new IdentifierExpression('other_score'));
+        $expr->{$method}(new IdentifierExpression('score'), new IdentifierExpression('other_score'));
         $binder = new ValueBinder();
         $this->assertSame('score ' . $operator . ' other_score', $expr->sql($binder));
         $this->assertSame([], $binder->bindings());
@@ -303,7 +303,7 @@ class QueryExpressionTest extends TestCase
     {
         foreach (['equals' => '=', 'notEquals' => '!='] as $method => $operator) {
             $expr = new QueryExpression([], ['id' => 'integer[]']);
-            $expr->$method('id', [1, 2]);
+            $expr->{$method}('id', [1, 2]);
             $binder = new ValueBinder();
             $this->assertSame('id ' . $operator . ' (:c0,:c1)', $expr->sql($binder));
             $this->assertSame([1, 2], array_column($binder->bindings(), 'value'));

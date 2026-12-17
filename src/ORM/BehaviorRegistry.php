@@ -286,7 +286,7 @@ class BehaviorRegistry extends ObjectRegistry implements EventDispatcherInterfac
         if ($this->hasFinder($type)) {
             [$behavior, $callMethod] = $this->finderMap[$type];
 
-            return $this->loaded[$behavior]->$callMethod(...);
+            return $this->loaded[$behavior]->{$callMethod}(...);
         }
 
         throw new BadMethodCallException(

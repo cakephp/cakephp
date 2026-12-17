@@ -33,7 +33,7 @@ class SmtpTestTransport extends SmtpTransport
      */
     public function __call(string $method, array $args)
     {
-        return $this->$method(...$args);
+        return $this->{$method}(...$args);
     }
 
     /**
