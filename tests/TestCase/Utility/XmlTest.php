@@ -422,7 +422,7 @@ XML;
             ],
         ];
         $obj = Xml::fromArray($xml, ['format' => 'attributes']);
-        $xmlText = '<' . '?xml version="1.0" encoding="UTF-8"?><tags><tag id="1">defect</tag></tags>';
+        $xmlText = '<?xml version="1.0" encoding="UTF-8"?><tags><tag id="1">defect</tag></tags>';
         $this->assertXmlStringEqualsXmlString($xmlText, $obj->asXML());
     }
 
@@ -1077,7 +1077,7 @@ XML;
                 ],
             ],
         ];
-        $expected = '<' . '?xml version="1.0" encoding="UTF-8"?><root><ns:attr xmlns:ns="http://cakephp.org">1</ns:attr></root>';
+        $expected = '<?xml version="1.0" encoding="UTF-8"?><root><ns:attr xmlns:ns="http://cakephp.org">1</ns:attr></root>';
         $xmlResponse = Xml::fromArray($xml);
         $this->assertSame($expected, str_replace(["\r", "\n"], '', $xmlResponse->asXML()));
 
@@ -1111,7 +1111,7 @@ XML;
                 ],
             ],
         ];
-        $expected = '<' . '?xml version="1.0" encoding="UTF-8"?><root><tag xmlns="http://cakephp.org"/></root>';
+        $expected = '<?xml version="1.0" encoding="UTF-8"?><root><tag xmlns="http://cakephp.org"/></root>';
         $xmlResponse = Xml::fromArray($xml);
         $this->assertXmlStringEqualsXmlString($expected, $xmlResponse->asXML());
 
@@ -1120,7 +1120,7 @@ XML;
                 'xmlns:' => 'http://cakephp.org',
             ],
         ];
-        $expected = '<' . '?xml version="1.0" encoding="UTF-8"?><root xmlns="http://cakephp.org"/>';
+        $expected = '<?xml version="1.0" encoding="UTF-8"?><root xmlns="http://cakephp.org"/>';
         $xmlResponse = Xml::fromArray($xml);
         $this->assertXmlStringEqualsXmlString($expected, $xmlResponse->asXML());
 
@@ -1129,7 +1129,7 @@ XML;
                 'xmlns:ns' => 'http://cakephp.org',
             ],
         ];
-        $expected = '<' . '?xml version="1.0" encoding="UTF-8"?><root xmlns:ns="http://cakephp.org"/>';
+        $expected = '<?xml version="1.0" encoding="UTF-8"?><root xmlns:ns="http://cakephp.org"/>';
         $xmlResponse = Xml::fromArray($xml);
         $this->assertXmlStringEqualsXmlString($expected, $xmlResponse->asXML());
     }
@@ -1168,7 +1168,7 @@ XML;
      */
     public function testCdata(): void
     {
-        $xml = '<' . '?xml version="1.0" encoding="UTF-8"?>' .
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' .
             '<people><name><![CDATA[ Mark ]]></name></people>';
 
         $result = Xml::build($xml);
