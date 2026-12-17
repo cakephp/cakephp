@@ -33,8 +33,6 @@ use Cake\Database\Query\UpdateQuery;
 class IdentifierQuoter
 {
     /**
-     * Constructor
-     *
      * @param string $startQuote String used to start a database identifier quoting to make it safe.
      * @param string $endQuote String used to end a database identifier quoting to make it safe.
      */

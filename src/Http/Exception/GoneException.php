@@ -27,8 +27,6 @@ class GoneException extends HttpException
     protected int $_defaultCode = 410;
 
     /**
-     * Constructor
-     *
      * @param string|null $message If no message is given 'Gone' will be the message
      * @param int|null $code Status code, defaults to 410
      * @param \Throwable|null $previous The previous exception.

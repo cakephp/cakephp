@@ -22,8 +22,6 @@ use Throwable;
 class InternalErrorException extends HttpException
 {
     /**
-     * Constructor
-     *
      * @param string|null $message If no message is given 'Internal Server Error' will be the message
      * @param int|null $code Status code, defaults to 500
      * @param \Throwable|null $previous The previous exception.

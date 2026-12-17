@@ -91,8 +91,6 @@ class Form implements EventListenerInterface, EventDispatcherInterface, Validato
     protected array $_data = [];
 
     /**
-     * Constructor
-     *
      * @param \Cake\Event\EventManager|null $eventManager The event manager.
      *  Defaults to a new instance.
      */

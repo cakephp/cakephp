@@ -136,8 +136,6 @@ abstract class Driver implements LoggerAwareInterface
     protected SchemaDialect $_schemaDialect;
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed> $config The configuration for the driver.
      * @throws \InvalidArgumentException
      */

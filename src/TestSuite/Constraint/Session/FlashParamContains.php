@@ -21,8 +21,6 @@ use PHPUnit\Framework\AssertionFailedError;
 use PHPUnit\Framework\Constraint\Constraint;
 
 /**
- * FlashParamContains
- *
  * @internal
  */
 class FlashParamContains extends Constraint
@@ -33,8 +31,6 @@ class FlashParamContains extends Constraint
     protected Session $session;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Http\Session|null $session Session
      * @param string $key Flash key
      * @param string $param Param to check

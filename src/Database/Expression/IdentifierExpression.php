@@ -38,8 +38,6 @@ class IdentifierExpression implements ExpressionInterface
     protected ?string $collation = null;
 
     /**
-     * Constructor
-     *
      * @param string $identifier The identifier this expression represents
      * @param string|null $collation The identifier collation
      */

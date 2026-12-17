@@ -58,8 +58,6 @@ class CommonTableExpression implements ExpressionInterface
     protected bool $recursive = false;
 
     /**
-     * Constructor.
-     *
      * @param string $name The CTE name.
      * @param \Cake\Database\ExpressionInterface|\Closure|null $query CTE query
      */

@@ -49,8 +49,6 @@ class RuleInvoker
     protected $rule;
 
     /**
-     * Constructor
-     *
      * ### Options
      *
      * - `errorField` The field errors should be set onto.

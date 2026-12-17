@@ -18,9 +18,6 @@ namespace Cake\Database\Exception;
 
 use Cake\Core\Exception\CakeException;
 
-/**
- * Class MissingDriverException
- */
 class MissingDriverException extends CakeException
 {
     /**

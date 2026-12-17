@@ -32,8 +32,6 @@ class StubConsoleInput extends ConsoleInput
     protected int $currentIndex = -1;
 
     /**
-     * Constructor
-     *
      * @param array<string> $replies A list of replies for read()
      */
     public function __construct(protected array $replies)

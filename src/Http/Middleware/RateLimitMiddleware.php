@@ -138,8 +138,6 @@ class RateLimitMiddleware implements MiddlewareInterface
     protected array $config;
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed> $config Configuration options
      */
     public function __construct(array $config = [])

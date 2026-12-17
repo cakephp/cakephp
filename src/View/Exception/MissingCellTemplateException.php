@@ -24,8 +24,6 @@ class MissingCellTemplateException extends MissingTemplateException
     protected string $type = 'Cell template';
 
     /**
-     * Constructor
-     *
      * @param string $name The Cell name that is missing a view.
      * @param string $file The view filename.
      * @param array<string> $paths The path list that template could not be found in.

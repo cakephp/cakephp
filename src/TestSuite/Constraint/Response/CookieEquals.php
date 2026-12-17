@@ -19,8 +19,6 @@ use Cake\Http\Response;
 use Psr\Http\Message\ResponseInterface;
 
 /**
- * CookieEquals
- *
  * @internal
  */
 class CookieEquals extends ResponseBase
@@ -31,8 +29,6 @@ class CookieEquals extends ResponseBase
     protected ResponseInterface $response;
 
     /**
-     * Constructor.
-     *
      * @param \Cake\Http\Response|null $response A response instance.
      * @param string $cookieName Cookie name
      */

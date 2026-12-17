@@ -63,8 +63,6 @@ class ComponentRegistry extends ObjectRegistry implements EventDispatcherInterfa
     protected ?ContainerInterface $container = null;
 
     /**
-     * Constructor.
-     *
      * @param \Cake\Controller\Controller|null $controller Controller instance.
      * @param \Cake\Core\ContainerInterface|null $container Container instance.
      */

@@ -13,8 +13,6 @@ use TestApp\Service\TestService;
 class InjectedServiceComponent extends Component
 {
     /**
-     * Constructor
-     *
      * @param \Cake\Controller\ComponentRegistry $registry A ComponentRegistry
      * @param \TestApp\Service\TestService $service The injected service
      * @param array $config Array of configuration settings

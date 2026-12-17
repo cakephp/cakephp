@@ -20,9 +20,6 @@ use Cake\Core\Configure\Engine\JsonConfig;
 use Cake\Core\Exception\CakeException;
 use Cake\TestSuite\TestCase;
 
-/**
- * JsonConfigTest
- */
 class JsonConfigTest extends TestCase
 {
     /**

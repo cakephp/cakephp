@@ -22,9 +22,6 @@ use Cake\Core\Configure;
 use Cake\Routing\Router;
 use Cake\TestSuite\TestCase;
 
-/**
- * CompletionCommandTest
- */
 class CompletionCommandTest extends TestCase
 {
     use ConsoleIntegrationTestTrait;

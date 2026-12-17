@@ -18,9 +18,6 @@ namespace Company\TestPluginThree\Model\Table;
 
 use Cake\ORM\Table;
 
-/**
- * TestPluginThreeCommentsTable
- */
 class TestPluginThreeCommentsTable extends Table
 {
     protected ?string $_table = 'test_plugin_three_comments';

@@ -45,9 +45,6 @@ use TestPlugin\Model\Table\AuthorsTable;
 use TestPlugin\Model\Table\TestPluginCommentsTable;
 use function Cake\Core\deprecationWarning;
 
-/**
- * TestCaseTest
- */
 #[AllowMockObjectsWithoutExpectations]
 class TestCaseTest extends TestCase
 {

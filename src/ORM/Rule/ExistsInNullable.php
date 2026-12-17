@@ -27,8 +27,6 @@ use Cake\ORM\Table;
 class ExistsInNullable extends ExistsIn
 {
     /**
-     * Constructor.
-     *
      * @param array<string>|string $fields The field or fields to check existence as primary key.
      * @param \Cake\ORM\Table|\Cake\ORM\Association|string $repository The repository where the
      * field will be looked for, or the association name for the repository.

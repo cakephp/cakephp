@@ -18,9 +18,6 @@ namespace Cake\Error;
 
 use Psr\Http\Message\ResponseInterface;
 
-/**
- * Interface ExceptionRendererInterface
- */
 interface ExceptionRendererInterface
 {
     /**

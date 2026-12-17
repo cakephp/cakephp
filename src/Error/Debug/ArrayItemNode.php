@@ -32,8 +32,6 @@ class ArrayItemNode implements NodeInterface
     private NodeInterface $value;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Error\Debug\NodeInterface $key The node for the item key
      * @param \Cake\Error\Debug\NodeInterface $value The node for the array value
      */

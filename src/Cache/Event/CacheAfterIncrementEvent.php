@@ -37,8 +37,6 @@ class CacheAfterIncrementEvent extends Event
     protected mixed $value;
 
     /**
-     * Constructor
-     *
      * @param string $name Name of the event
      * @param TEngine $subject The Cache engine instance this event applies to.
      * @param array $data Any value you wish to be transported with this event to it can be read by listeners.

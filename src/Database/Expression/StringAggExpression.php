@@ -45,8 +45,6 @@ class StringAggExpression extends AggregateExpression
     protected string $syntax = self::SYNTAX_STANDARD;
 
     /**
-     * Constructor.
-     *
      * @param array $params Function arguments, value first and separator second.
      * @param array<string, string>|array<string|null> $types Types for function arguments.
      * @param \Cake\Database\ExpressionInterface|array|string|null $orderBy Aggregate-local ordering.

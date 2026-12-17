@@ -340,8 +340,6 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
     public const ACTION_SET_DEFAULT = ForeignKey::SET_DEFAULT;
 
     /**
-     * Constructor.
-     *
      * @param string $table The table name.
      * @param array<string, array|string> $columns The list of columns for the schema.
      */

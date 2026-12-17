@@ -66,8 +66,6 @@ class ValidationRule
     protected array $_pass = [];
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed> $validator The validator properties
      */
     public function __construct(array $validator)

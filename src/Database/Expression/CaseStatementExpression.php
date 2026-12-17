@@ -93,8 +93,6 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
     protected ?string $returnType = null;
 
     /**
-     * Constructor.
-     *
      * When a value is set, the syntax generated is
      * `CASE case_value WHEN when_value ... END` (simple case),
      * where the `when_value`'s are compared against the

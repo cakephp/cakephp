@@ -103,8 +103,6 @@ abstract class Cell implements EventDispatcherInterface, Stringable
     protected array|bool $_cache = false;
 
     /**
-     * Constructor.
-     *
      * @param \Cake\Http\ServerRequest $request The request to use in the cell.
      * @param \Cake\Http\Response $response The response to use in the cell.
      * @param \Cake\Event\EventManagerInterface|null $eventManager The eventManager to bind events to.

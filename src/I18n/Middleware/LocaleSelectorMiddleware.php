@@ -35,8 +35,6 @@ class LocaleSelectorMiddleware implements MiddlewareInterface
     protected array $locales = [];
 
     /**
-     * Constructor.
-     *
      * @param array $locales A list of accepted locales, or ['*'] to accept any
      *   locale header value.
      */

@@ -25,9 +25,6 @@ use TestApp\Console\Helper\CommandHelper;
 use TestApp\Console\Helper\SimpleHelper;
 use TestPlugin\Console\Helper\ExampleHelper;
 
-/**
- * HelperRegistryTest
- */
 class HelperRegistryTest extends TestCase
 {
     protected HelperRegistry $helpers;

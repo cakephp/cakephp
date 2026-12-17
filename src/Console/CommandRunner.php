@@ -55,8 +55,6 @@ class CommandRunner implements EventDispatcherInterface
     ];
 
     /**
-     * Constructor
-     *
      * @param \Cake\Core\ConsoleApplicationInterface $app The application to run CLI commands for.
      * @param string $root The root command name to be removed from argv.
      * @param \Cake\Console\CommandFactoryInterface|null $factory Command factory instance.

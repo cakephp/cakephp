@@ -52,8 +52,6 @@ class RoutingMiddleware implements MiddlewareInterface
     protected RoutingApplicationInterface $app;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Routing\RoutingApplicationInterface $app The application instance that routes are defined on.
      */
     public function __construct(RoutingApplicationInterface $app)

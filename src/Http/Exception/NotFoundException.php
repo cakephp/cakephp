@@ -27,8 +27,6 @@ class NotFoundException extends HttpException
     protected int $_defaultCode = 404;
 
     /**
-     * Constructor
-     *
      * @param string|null $message If no message is given 'Not Found' will be the message
      * @param int|null $code Status code, defaults to 404
      * @param \Throwable|null $previous The previous exception.

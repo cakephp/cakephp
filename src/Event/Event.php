@@ -19,8 +19,6 @@ namespace Cake\Event;
 use Cake\Core\Exception\CakeException;
 
 /**
- * Class Event
- *
  * @template TSubject of object
  * @implements \Cake\Event\EventInterface<TSubject>
  */
@@ -56,8 +54,6 @@ class Event implements EventInterface
     protected bool $_stopped = false;
 
     /**
-     * Constructor
-     *
      * ### Examples of usage:
      *
      * ```

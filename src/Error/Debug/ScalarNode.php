@@ -29,8 +29,6 @@ class ScalarNode implements NodeInterface
     private $value;
 
     /**
-     * Constructor
-     *
      * @param string $type The type of scalar value.
      * @param resource|string|float|int|bool|null $value The wrapped value.
      */

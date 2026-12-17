@@ -48,8 +48,6 @@ abstract class SchemaDialect
     protected Driver $_driver;
 
     /**
-     * Constructor
-     *
      * This constructor will connect the driver so that methods like columnSql() and others
      * will fail when the driver has not been connected.
      *

@@ -195,8 +195,6 @@ class Mailer implements EventListenerInterface
     protected ?array $logConfig = null;
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed>|string|null $config Array of configs, or string to load configs from app.php
      */
     public function __construct(array|string|null $config = null)

@@ -17,9 +17,6 @@ declare(strict_types=1);
  * @license       https://opensource.org/licenses/mit-license.php MIT License
  */
 
-/**
- * TestPluginOtherLibrary
- */
 namespace TestPlugin\Lib;
 
 class TestPluginOtherLibrary

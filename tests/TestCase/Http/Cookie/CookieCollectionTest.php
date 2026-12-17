@@ -31,9 +31,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class CookieCollectionTest extends TestCase
 {
-    /**
-     * Test constructor
-     */
     public function testConstructorWithEmptyArray(): void
     {
         $collection = new CookieCollection([]);

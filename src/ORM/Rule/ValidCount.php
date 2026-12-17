@@ -31,8 +31,6 @@ class ValidCount
     protected string $_field;
 
     /**
-     * Constructor.
-     *
      * @param string $field The field to check the count on.
      */
     public function __construct(string $field)

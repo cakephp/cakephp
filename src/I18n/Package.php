@@ -41,8 +41,6 @@ class Package
     protected string $formatter;
 
     /**
-     * Constructor.
-     *
      * @param string $formatter The name of the formatter to use.
      * @param string|null $fallback The name of the fallback package to use.
      * @param array<array|string> $messages The messages in this package.

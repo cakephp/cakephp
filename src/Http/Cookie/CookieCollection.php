@@ -47,8 +47,6 @@ class CookieCollection implements IteratorAggregate, Countable
     protected array $cookies = [];
 
     /**
-     * Constructor
-     *
      * @param array<\Cake\Http\Cookie\CookieInterface> $cookies Array of cookie objects
      */
     public function __construct(array $cookies = [])

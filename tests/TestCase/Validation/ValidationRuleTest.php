@@ -22,9 +22,6 @@ use Cake\Validation\ValidationRule;
 use Cake\Validation\ValidationSet;
 use Error;
 
-/**
- * ValidationRuleTest
- */
 class ValidationRuleTest extends TestCase
 {
     /**

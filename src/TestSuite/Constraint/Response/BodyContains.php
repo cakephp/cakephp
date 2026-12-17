@@ -18,15 +18,11 @@ namespace Cake\TestSuite\Constraint\Response;
 use Psr\Http\Message\ResponseInterface;
 
 /**
- * BodyContains
- *
  * @internal
  */
 class BodyContains extends ResponseBase
 {
     /**
-     * Constructor.
-     *
      * @param \Psr\Http\Message\ResponseInterface $response A response instance.
      * @param bool $ignoreCase Ignore case
      */

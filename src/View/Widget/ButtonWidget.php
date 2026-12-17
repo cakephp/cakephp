@@ -37,8 +37,6 @@ class ButtonWidget implements WidgetInterface
     protected StringTemplate $_templates;
 
     /**
-     * Constructor.
-     *
      * @param \Cake\View\StringTemplate $templates Templates list.
      */
     public function __construct(StringTemplate $templates)

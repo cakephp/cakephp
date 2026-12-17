@@ -58,8 +58,6 @@ class RadioWidget extends BasicWidget
     protected LabelWidget $_label;
 
     /**
-     * Constructor
-     *
      * This class uses a few templates:
      *
      * - `radio` Used to generate the input for a radio button.

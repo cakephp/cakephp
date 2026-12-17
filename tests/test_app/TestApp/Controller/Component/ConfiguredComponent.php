@@ -29,8 +29,6 @@ class ConfiguredComponent extends Component
     public $configCopy;
 
     /**
-     * Constructor
-     *
      * @param ComponentRegistry $registry A ComponentRegistry this component can use to lazy load its components
      * @param array $config Array of configuration settings.
      * @param array $components Array of child components.

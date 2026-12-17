@@ -114,8 +114,6 @@ class Response extends Message implements ResponseInterface
     protected mixed $_json = null;
 
     /**
-     * Constructor
-     *
      * @param array<string> $headers Unparsed headers.
      * @param string $body The response body.
      */

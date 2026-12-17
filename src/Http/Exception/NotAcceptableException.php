@@ -27,8 +27,6 @@ class NotAcceptableException extends HttpException
     protected int $_defaultCode = 406;
 
     /**
-     * Constructor
-     *
      * @param string|null $message If no message is given 'Not Acceptable' will be the message
      * @param int|null $code Status code, defaults to 406
      * @param \Throwable|null $previous The previous exception.

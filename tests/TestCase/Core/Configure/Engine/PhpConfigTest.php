@@ -20,9 +20,6 @@ use Cake\Core\Configure\Engine\PhpConfig;
 use Cake\Core\Exception\CakeException;
 use Cake\TestSuite\TestCase;
 
-/**
- * PhpConfigTest
- */
 class PhpConfigTest extends TestCase
 {
     /**

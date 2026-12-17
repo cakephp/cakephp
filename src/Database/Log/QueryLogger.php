@@ -29,8 +29,6 @@ use Stringable;
 class QueryLogger extends BaseLog
 {
     /**
-     * Constructor.
-     *
      * @param array<string, mixed> $config Configuration array
      */
     public function __construct(array $config = [])

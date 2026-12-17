@@ -75,8 +75,6 @@ abstract class AbstractStreamResponse extends Response
     ];
 
     /**
-     * Constructor.
-     *
      * @param iterable $data The iterable data to stream (array, generator, ResultSet, etc.).
      * @param array<string, mixed> $options Streaming options. The base accepts
      *   `flushEvery` (int >= 1) controlling how many items are buffered before

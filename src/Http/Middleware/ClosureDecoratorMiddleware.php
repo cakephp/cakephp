@@ -46,8 +46,6 @@ class ClosureDecoratorMiddleware implements MiddlewareInterface
     protected Closure $callable;
 
     /**
-     * Constructor
-     *
      * @param \Closure $callable A closure.
      */
     public function __construct(Closure $callable)

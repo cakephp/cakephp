@@ -45,8 +45,6 @@ class ConsoleExceptionRenderer implements ExceptionRendererInterface
     private bool $trace;
 
     /**
-     * Constructor.
-     *
      * @param \Throwable $error The error to render.
      * @param \Psr\Http\Message\ServerRequestInterface|null $request Not used.
      * @param array $config Error handling configuration.

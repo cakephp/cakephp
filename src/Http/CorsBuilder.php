@@ -57,8 +57,6 @@ class CorsBuilder
     protected array $_headers = [];
 
     /**
-     * Constructor.
-     *
      * @param \Psr\Http\Message\ResponseInterface $response The response object to add headers onto.
      * @param string $origin The request's Origin header.
      * @param bool $isSsl Whether the request was over SSL.

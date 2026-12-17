@@ -28,8 +28,6 @@ class InsertQuery extends DbInsertQuery
     use CommonQueryTrait;
 
     /**
-     * Constructor
-     *
      * @param \Cake\ORM\Table $table The table this query is starting on
      */
     public function __construct(Table $table)

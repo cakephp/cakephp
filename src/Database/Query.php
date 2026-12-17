@@ -156,8 +156,6 @@ abstract class Query implements ExpressionInterface, Stringable
     protected ?WeakMap $visitedExpressions = null;
 
     /**
-     * Constructor.
-     *
      * @param \Cake\Database\Connection $connection The connection
      * object to be used for transforming and executing this query
      */

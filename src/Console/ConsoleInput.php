@@ -41,8 +41,6 @@ class ConsoleInput
     protected bool $_canReadline;
 
     /**
-     * Constructor
-     *
      * @param string $handle The location of the stream to use as input.
      */
     public function __construct(string $handle = 'php://stdin')
