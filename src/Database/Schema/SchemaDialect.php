@@ -100,6 +100,9 @@ abstract class SchemaDialect
         if ($clause === 'NO ACTION') {
             return TableSchema::ACTION_NO_ACTION;
         }
+        if ($clause === 'SET DEFAULT') {
+            return TableSchema::ACTION_SET_DEFAULT;
+        }
 
         return TableSchema::ACTION_SET_NULL;
     }

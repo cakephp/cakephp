@@ -687,6 +687,9 @@ class PostgresSchemaDialect extends SchemaDialect
         if ($clause === 'c') {
             return TableSchema::ACTION_CASCADE;
         }
+        if ($clause === 'd') {
+            return TableSchema::ACTION_SET_DEFAULT;
+        }
 
         return TableSchema::ACTION_SET_NULL;
     }
