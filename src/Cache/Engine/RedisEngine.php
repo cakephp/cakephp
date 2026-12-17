@@ -299,8 +299,6 @@ class RedisEngine extends CacheEngine
      *
      * Returns `[username, password]` when a username is configured. Otherwise
      * the password is returned as-is.
-     *
-     * @return mixed
      */
     protected function authCredentials(): mixed
     {

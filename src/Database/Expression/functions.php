@@ -23,8 +23,6 @@ use Cake\Database\TypeMap;
 
 /**
  * Creates a SQL functions builder without requiring a query instance.
- *
- * @return \Cake\Database\FunctionsBuilder
  */
 function func(): FunctionsBuilder
 {
@@ -39,7 +37,6 @@ function func(): FunctionsBuilder
  *
  * @param string $identifier The identifier, including any table alias.
  * @param string|null $collation The optional identifier collation.
- * @return \Cake\Database\Expression\IdentifierExpression
  */
 function identifier(string $identifier, ?string $collation = null): IdentifierExpression
 {
@@ -55,7 +52,6 @@ function identifier(string $identifier, ?string $collation = null): IdentifierEx
  * @param \Cake\Database\ExpressionInterface|array|string $conditions The conditions to add to the expression.
  * @param \Cake\Database\TypeMap|array $types The field types used to bind condition values.
  * @param string $conjunction The conjunction used to join conditions.
- * @return \Cake\Database\Expression\QueryExpression
  */
 function expr(
     ExpressionInterface|array|string $conditions = [],
@@ -70,7 +66,6 @@ function expr(
  *
  * @param \Cake\Database\Expression\Predicate $predicate The first predicate to combine with AND.
  * @param \Cake\Database\Expression\Predicate ...$predicates Additional predicates for the same field.
- * @return \Cake\Database\Expression\Predicate
  */
 function allOf(Predicate $predicate, Predicate ...$predicates): Predicate
 {
@@ -82,7 +77,6 @@ function allOf(Predicate $predicate, Predicate ...$predicates): Predicate
  *
  * @param \Cake\Database\Expression\Predicate $predicate The first predicate to combine with OR.
  * @param \Cake\Database\Expression\Predicate ...$predicates Additional predicates for the same field.
- * @return \Cake\Database\Expression\Predicate
  */
 function anyOf(Predicate $predicate, Predicate ...$predicates): Predicate
 {
@@ -93,7 +87,6 @@ function anyOf(Predicate $predicate, Predicate ...$predicates): Predicate
  * Creates a predicate negating a single predicate or group for the same field.
  *
  * @param \Cake\Database\Expression\Predicate $predicate The predicate to negate.
- * @return \Cake\Database\Expression\Predicate
  */
 function not(Predicate $predicate): Predicate
 {
