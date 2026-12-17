@@ -2731,10 +2731,10 @@ class Table implements
     protected function doDeleteMany(iterable $entities, array $options = []): ?EntityInterface
     {
         $options = new ArrayObject($options + [
-                'atomic' => true,
-                'checkRules' => true,
-                '_primary' => true,
-            ]);
+            'atomic' => true,
+            'checkRules' => true,
+            '_primary' => true,
+        ]);
 
         /** @var \Cake\Datasource\EntityInterface|null $failed */
         $failed = null;

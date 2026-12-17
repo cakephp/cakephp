@@ -2347,9 +2347,9 @@ class RouterTest extends TestCase
                     'action' => 'view',
                     'organization' => 'cakephp',
                     'repository' => 'debug_kit',],
-                ],
+            ],
             [
-            'Bookmarks::view/organization=cakephp/bake',
+                'Bookmarks::view/organization=cakephp/bake',
                 [
                     'controller' => 'Bookmarks',
                     'action' => 'view',

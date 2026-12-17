@@ -746,7 +746,7 @@ class HtmlHelperTest extends TestCase
 
         $result = $this->Html->css('app');
         $expected = [
-           'link' => ['rel' => 'stylesheet', 'href' => 'css/app.css', 'nonce' => $nonce],
+            'link' => ['rel' => 'stylesheet', 'href' => 'css/app.css', 'nonce' => $nonce],
         ];
         $this->assertHtml($expected, $result);
     }

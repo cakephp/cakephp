@@ -379,11 +379,11 @@ XML;
         $parser = new BodyParserMiddleware();
 
         $request = new ServerRequest([
-                'environment' => [
-                    'REQUEST_METHOD' => 'POST',
+            'environment' => [
+                'REQUEST_METHOD' => 'POST',
                 'CONTENT_TYPE' => 'application/json',
-                ],
-                'input' => $body,
+            ],
+            'input' => $body,
         ]);
         $handler = new TestRequestHandler(function ($req) use ($expected): Response {
             $this->assertSame($expected, $req->getParsedBody());
