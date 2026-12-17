@@ -184,6 +184,6 @@ class PaginatedResultSet implements IteratorAggregate, JsonSerializable, Paginat
             ),
         );
 
-        return $this->results->$name(...$arguments);
+        return $this->results->{$name}(...$arguments);
     }
 }

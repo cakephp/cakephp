@@ -118,7 +118,7 @@ trait ValidatorAwareTrait
         }
 
         $validator = new $this->_validatorClass();
-        $validator = $this->$method($validator);
+        $validator = $this->{$method}($validator);
         if ($this instanceof EventDispatcherInterface) {
             $event = defined(static::class . '::BUILD_VALIDATOR_EVENT')
                 ? static::BUILD_VALIDATOR_EVENT

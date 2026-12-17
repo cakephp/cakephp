@@ -138,7 +138,7 @@ class CounterCacheBehavior extends Behavior
                 $registryAlias = $assoc->getTarget()->getRegistryAlias();
                 $entityAlias = $assoc->getProperty();
                 /** @var \Cake\Datasource\EntityInterface $assocEntity */
-                $assocEntity = $entity->$entityAlias;
+                $assocEntity = $entity->{$entityAlias};
 
                 if (
                     !is_callable($config) &&

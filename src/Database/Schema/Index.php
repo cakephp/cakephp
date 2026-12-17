@@ -299,7 +299,7 @@ class Index
                 throw new RuntimeException(sprintf('"%s" is not a valid index option.', $attr));
             }
             $method = 'set' . ucfirst($attr);
-            $this->$method($value);
+            $this->{$method}($value);
         }
 
         return $this;

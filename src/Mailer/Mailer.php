@@ -274,7 +274,7 @@ class Mailer implements EventListenerInterface
      */
     public function __call(string $method, array $args)
     {
-        $result = $this->message->$method(...$args);
+        $result = $this->message->{$method}(...$args);
         if (str_starts_with($method, 'get')) {
             return $result;
         }
@@ -331,7 +331,7 @@ class Mailer implements EventListenerInterface
         }
 
         try {
-            $this->$action(...$args);
+            $this->{$action}(...$args);
 
             $result = $this->deliver();
         } finally {
