@@ -191,7 +191,7 @@ class TreeBehavior extends Behavior
             fields: [$this->getPrimaryKey(), $config['parent'], $config['level']],
             order: $config['left'],
         )
-        ->all();
+            ->all();
 
         foreach ($children as $node) {
             $parentIdValue = $node->get($config['parent']);

@@ -154,7 +154,7 @@ class TableSchemaTest extends TestCase
             'length' => 25,
             'null' => false,
         ])->removeColumn('title')
-        ->removeColumn('unknown');
+            ->removeColumn('unknown');
 
         $this->assertSame($table, $result);
         $this->assertEquals([], $table->columns());

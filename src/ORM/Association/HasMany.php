@@ -491,12 +491,12 @@ class HasMany extends Association
                 return $ent->extract($primaryKey);
             },
         )
-        ->filter(
-            function ($v): bool {
-                return !in_array(null, $v, true);
-            },
-        )
-        ->toList();
+            ->filter(
+                function ($v): bool {
+                    return !in_array(null, $v, true);
+                },
+            )
+            ->toList();
 
         $conditions = $foreignKeyReference;
 

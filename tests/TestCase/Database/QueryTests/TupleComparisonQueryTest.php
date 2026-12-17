@@ -99,7 +99,7 @@ class TupleComparisonQueryTest extends TestCase
                         ['ArticlesAlias.id', 'ArticlesAlias.author_id'],
                         ['ArticlesAlias' => 'articles'],
                     )
-                    ->where(['ArticlesAlias.author_id' => 1]),
+                        ->where(['ArticlesAlias.author_id' => 1]),
                     [],
                     'NOT IN',
                 ),
@@ -125,7 +125,7 @@ class TupleComparisonQueryTest extends TestCase
                         ['ArticlesAlias.id', 'ArticlesAlias.author_id'],
                         ['ArticlesAlias' => 'articles'],
                     )
-                    ->where(['ArticlesAlias.author_id' => 1]),
+                        ->where(['ArticlesAlias.author_id' => 1]),
                     [],
                     'IN',
                 ),
@@ -163,7 +163,7 @@ class TupleComparisonQueryTest extends TestCase
                         ['ArticlesAlias.id', 'ArticlesAlias.author_id'],
                         ['ArticlesAlias' => 'articles'],
                     )
-                    ->where(['ArticlesAlias.id' => 1]),
+                        ->where(['ArticlesAlias.id' => 1]),
                     [],
                     'IN',
                 ),
@@ -240,7 +240,7 @@ class TupleComparisonQueryTest extends TestCase
                         ['ArticlesAlias.id', 'ArticlesAlias.author_id'],
                         ['ArticlesAlias' => 'articles'],
                     )
-                    ->where(['ArticlesAlias.author_id' => 1]),
+                        ->where(['ArticlesAlias.author_id' => 1]),
                     [],
                     '=',
                 ),
@@ -266,7 +266,7 @@ class TupleComparisonQueryTest extends TestCase
                         fields: ['ArticlesAlias.id', 'ArticlesAlias.author_id'],
                         table: ['ArticlesAlias' => 'articles'],
                     )
-                    ->where(['ArticlesAlias.id' => 1]),
+                        ->where(['ArticlesAlias.id' => 1]),
                     [],
                     '=',
                 ),

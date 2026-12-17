@@ -1006,8 +1006,8 @@ class ControllerTest extends TestCase
         $container->add(FlashComponent::class, function (ComponentRegistry $registry, array $config): FlashComponent {
             return new FlashComponent($registry, $config);
         })
-        ->addArgument(ComponentRegistry::class)
-        ->addArgument(['key' => 'customFlash']);
+            ->addArgument(ComponentRegistry::class)
+            ->addArgument(['key' => 'customFlash']);
 
         $request = new ServerRequest(['url' => '/']);
 

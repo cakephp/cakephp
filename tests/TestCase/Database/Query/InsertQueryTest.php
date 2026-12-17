@@ -275,8 +275,8 @@ class InsertQueryTest extends TestCase
             ['title', 'body', 'author_id'],
             ['title' => 'string', 'body' => 'string', 'author_id' => 'integer'],
         )
-        ->into('articles')
-        ->values($select);
+            ->into('articles')
+            ->values($select);
 
         $result = $query->sql();
         $this->assertQuotedQuery(
