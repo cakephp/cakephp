@@ -21,6 +21,8 @@ use Cake\Datasource\EntityInterface;
 use Cake\Datasource\Exception\RecordNotFoundException;
 use Cake\Event\EventInterface;
 use Cake\ORM\Entity;
+use Cake\ORM\Query\SelectQuery;
+use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -1287,6 +1289,32 @@ class TreeBehaviorTest extends TestCase
             '15:16 - 11:alien hardware',
         ];
         $this->assertMpttValues($expected, $table);
+    }
+
+    /**
+     * Tests deleting a node that the default finder of the table doesn't return
+     */
+    public function testDeleteNodeHiddenByDefaultFinder(): void
+    {
+        $table = new class (['alias' => 'NumberTrees', 'table' => 'number_trees', 'connection' => $this->table->getConnection()]) extends Table {
+            public function findAll(SelectQuery $query): SelectQuery
+            {
+                return $query->where([$this->aliasField('name') . ' !=' => 'portable']);
+            }
+        };
+        $table->addBehavior('Tree');
+
+        $this->assertTrue($table->delete($this->table->get(6)));
+
+        $expected = [
+            ' 1:10 -  1:electronics',
+            '_ 2: 9 -  2:televisions',
+            '__ 3: 4 -  3:tube',
+            '__ 5: 6 -  4:lcd',
+            '__ 7: 8 -  5:plasma',
+            '11:12 - 11:alien hardware',
+        ];
+        $this->assertMpttValues($expected, $this->table);
     }
 
     /**

@@ -963,7 +963,8 @@ class TreeBehavior extends Behavior
         }
         $primaryKey = $this->_getPrimaryKey();
 
-        $fresh = $this->_table->find()
+        // Not find(), the default finder may leave out rows that are still part of the tree
+        $fresh = $this->_table->selectQuery()
             ->select($fields)
             ->where([$this->_table->aliasField($primaryKey) => $entity->get($primaryKey)])
             ->firstOrFail();
