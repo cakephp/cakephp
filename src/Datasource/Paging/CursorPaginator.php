@@ -260,7 +260,6 @@ class CursorPaginator extends NumericPaginator
      * @param array $values The cursor values, in order.
      * @param array<string, string> $types Field types.
      * @param bool $inclusive Whether to include the row matching the cursor values.
-     * @return array
      */
     protected function buildConditions(array $order, array $values, array $types, bool $inclusive = false): array
     {
@@ -317,7 +316,6 @@ class CursorPaginator extends NumericPaginator
      * @param mixed $row Entity or array.
      * @param array<string, string> $order The order.
      * @param string $direction Either `CursorPaginator::NEXT` or `CursorPaginator::PREV`.
-     * @return string
      */
     protected function encodeCursor(mixed $row, array $order, string $direction): string
     {
@@ -336,7 +334,6 @@ class CursorPaginator extends NumericPaginator
      * @param array<string, string> $order The order.
      * @param string $direction Either `CursorPaginator::NEXT` or `CursorPaginator::PREV`.
      * @param bool $inclusive Whether the row matching the values is part of the page.
-     * @return string
      */
     protected function encodePayload(array $values, array $order, string $direction, bool $inclusive = false): string
     {
@@ -366,7 +363,6 @@ class CursorPaginator extends NumericPaginator
      * Encode a string using URL safe base64 without padding.
      *
      * @param string $value The value to encode.
-     * @return string
      */
     protected function base64UrlEncode(string $value): string
     {
@@ -448,7 +444,6 @@ class CursorPaginator extends NumericPaginator
      * This is not a security measure, cursors are signed. It only needs to be fast and short.
      *
      * @param array<string, string> $order The order.
-     * @return string
      */
     protected function orderKey(array $order): string
     {
@@ -460,7 +455,6 @@ class CursorPaginator extends NumericPaginator
      *
      * @param mixed $row Entity or array.
      * @param string $field Field name, prefixed with the table alias.
-     * @return mixed
      */
     protected function extractValue(mixed $row, string $field): mixed
     {
@@ -497,7 +491,6 @@ class CursorPaginator extends NumericPaginator
      *
      * @param string $field Field name.
      * @param mixed $value The value.
-     * @return string|float|int|bool
      */
     protected function serializeValue(string $field, mixed $value): string|int|float|bool
     {
