@@ -855,6 +855,27 @@ SQL;
         }
     }
 
+    public function testDescribeForeignKeyActions(): void
+    {
+        $this->_needsConnection();
+        $connection = ConnectionManager::get('test');
+        $connection->execute('CREATE TABLE fk_parents (id INTEGER PRIMARY KEY)');
+        $connection->execute(
+            'CREATE TABLE fk_children (id INTEGER PRIMARY KEY, ' .
+            'parent_id INTEGER DEFAULT 1 REFERENCES fk_parents (id) ON UPDATE SET NULL ON DELETE SET DEFAULT)',
+        );
+
+        $schema = new SchemaCollection($connection);
+        $result = $schema->describe('fk_children');
+        $connection->execute('DROP TABLE fk_children');
+        $connection->execute('DROP TABLE fk_parents');
+
+        $key = $result->constraint('parent_id_0_fk');
+        $this->assertInstanceOf(ForeignKey::class, $key);
+        $this->assertSame(ForeignKey::SET_NULL, $key->getUpdate());
+        $this->assertSame(ForeignKey::SET_DEFAULT, $key->getDelete());
+    }
+
     public function testDescribeColumns(): void
     {
         $connection = ConnectionManager::get('test');
