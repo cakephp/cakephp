@@ -36,9 +36,6 @@ use Uri\WhatWg\Url;
  */
 class Router
 {
-    /**
-     * Default route class.
-     */
     protected static string $defaultRouteClass = Route::class;
 
     /**

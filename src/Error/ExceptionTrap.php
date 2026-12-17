@@ -330,8 +330,6 @@ class ExceptionTrap
     }
 
     /**
-     * Log an exception.
-     *
      * Primarily a public function to ensure consistency between global exception handling
      * and the ErrorHandlerMiddleware. This method will apply the `skipLog` filter
      * skipping logging if the exception should not be logged.

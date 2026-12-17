@@ -137,8 +137,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
     public const string UNIX_TIMESTAMP_FORMAT = 'unixTimestampFormat';
 
     /**
-     * Gets the default locale.
-     *
      * @return string|null The default locale string to be used or null.
      */
     public static function getDefaultLocale(): ?string
@@ -147,8 +145,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
     }
 
     /**
-     * Sets the default locale.
-     *
      * Set to null to use IntlDateFormatter default.
      *
      * @param string|null $locale The default locale string to be used.

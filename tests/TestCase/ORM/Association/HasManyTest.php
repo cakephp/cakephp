@@ -1269,7 +1269,7 @@ class HasManyTest extends TestCase
      * @param mixed $value Empty value.
      */
     #[DataProvider('emptySetDataProvider')]
-    public function testSaveAssociatedEmptySetWithAppendStrategyDoesNotAffectAssociatedRecordsOnCreate($value): void
+    public function testSaveAssociatedEmptySetWithAppendStrategyDoesNotAffectAssociatedRecordsOnCreate(mixed $value): void
     {
         $articles = $this->getTableLocator()->get('Articles');
         $association = $articles->hasMany('Comments', [
@@ -1294,7 +1294,7 @@ class HasManyTest extends TestCase
      * @param mixed $value Empty value.
      */
     #[DataProvider('emptySetDataProvider')]
-    public function testSaveAssociatedEmptySetWithAppendStrategyDoesNotAffectAssociatedRecordsOnUpdate($value): void
+    public function testSaveAssociatedEmptySetWithAppendStrategyDoesNotAffectAssociatedRecordsOnUpdate(mixed $value): void
     {
         $articles = $this->getTableLocator()->get('Articles');
         $association = $articles->hasMany('Comments', [
@@ -1324,7 +1324,7 @@ class HasManyTest extends TestCase
      * @param mixed $value Empty value.
      */
     #[DataProvider('emptySetDataProvider')]
-    public function testSaveAssociatedEmptySetWithReplaceStrategyDoesNotAffectAssociatedRecordsOnCreate($value): void
+    public function testSaveAssociatedEmptySetWithReplaceStrategyDoesNotAffectAssociatedRecordsOnCreate(mixed $value): void
     {
         $articles = $this->getTableLocator()->get('Articles');
         $association = $articles->hasMany('Comments', [
@@ -1349,7 +1349,7 @@ class HasManyTest extends TestCase
      * @param mixed $value Empty value.
      */
     #[DataProvider('emptySetDataProvider')]
-    public function testSaveAssociatedEmptySetWithReplaceStrategyRemovesAssociatedRecordsOnUpdate($value): void
+    public function testSaveAssociatedEmptySetWithReplaceStrategyRemovesAssociatedRecordsOnUpdate(mixed $value): void
     {
         $articles = $this->getTableLocator()->get('Articles');
         $association = $articles->hasMany('Comments', [

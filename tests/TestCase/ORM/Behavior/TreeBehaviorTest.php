@@ -1332,6 +1332,42 @@ class TreeBehaviorTest extends TestCase
     }
 
     /**
+     * Tests that removing the last root with children leaves no gap
+     */
+    public function testRemoveLastRootFromTree(): void
+    {
+        $table = $this->table;
+        $table->saveOrFail(new Entity(['parent_id' => 11, 'name' => 'ufo']));
+
+        $entity = $table->get(11);
+        $this->assertSame($entity, $table->getBehavior('Tree')->removeFromTree($entity));
+        $this->assertSame(23, $entity->lft);
+        $this->assertSame(24, $entity->rght);
+
+        $child = $table->get(12);
+        $this->assertNull($child->parent_id);
+        $this->assertSame(21, $child->lft);
+        $this->assertSame(22, $child->rght);
+    }
+
+    /**
+     * Tests that removing a node from the tree updates the level of its descendants
+     */
+    public function testRemoveFromTreeLevel(): void
+    {
+        $table = $this->table;
+        $table->getBehavior('Tree')->setConfig('level', 'depth');
+
+        $entity = $table->get(6);
+        $table->getBehavior('Tree')->removeFromTree($entity);
+        $this->assertSame(0, $entity->depth);
+        $this->assertFalse($entity->isDirty('depth'));
+
+        $expected = [1 => 0, 2 => 1, 3 => 2, 4 => 2, 5 => 2, 6 => 0, 7 => 1, 8 => 2, 9 => 1, 10 => 1, 11 => 0];
+        $this->assertSame($expected, $table->find('list', valueField: 'depth')->orderBy(['id' => 'ASC'])->toArray());
+    }
+
+    /**
      * Tests that using associations having tree fields in the schema
      * does not generate SQL errors
      */
@@ -1426,6 +1462,22 @@ class TreeBehaviorTest extends TestCase
         $this->table->save($entity);
         $entity = $this->table->get(8);
         $this->assertSame(1, $entity->depth);
+    }
+
+    /**
+     * Test that the level of descendants is not changed when the parent stays the same
+     */
+    public function testSetLevelSameParent(): void
+    {
+        $this->table->behaviors()->Tree->setConfig('level', 'depth');
+
+        $entity = $this->table->get(6, select: ['id', 'name']);
+        $entity->name = 'mobile';
+        $this->table->saveOrFail($entity);
+
+        $this->assertSame(1, $this->table->get(6)->depth);
+        $this->assertSame(2, $this->table->get(7)->depth);
+        $this->assertSame(3, $this->table->get(8)->depth);
     }
 
     /**

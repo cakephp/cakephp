@@ -61,6 +61,7 @@ function url(UriInterface|array|string|null $url = null, bool $full = false): st
 /**
  * urldecode all of the segments in a path, but skip over %2f
  * because applications can use %2f in a segment.
+ * A plus sign is kept, as it only stands for a space in query strings.
  *
  * @internal
  */
@@ -68,7 +69,7 @@ function urldecodeSegments(string $url): string
 {
     $parts = explode('/', $url);
     $parts = array_map(
-        fn(string $part) => str_replace('/', '%2f', urldecode($part)),
+        fn(string $part) => str_replace('/', '%2f', rawurldecode($part)),
         $parts,
     );
 

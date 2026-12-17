@@ -193,7 +193,7 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
             $server['HTTP_AUTHORIZATION'] = $server['REDIRECT_HTTP_AUTHORIZATION'];
         }
         if (!isset($server['HTTP_AUTHORIZATION']) && function_exists('apache_request_headers')) {
-            $headers = array_change_key_case((array)apache_request_headers());
+            $headers = array_change_key_case(apache_request_headers());
             if (isset($headers['authorization'])) {
                 $server['HTTP_AUTHORIZATION'] = $headers['authorization'];
             }

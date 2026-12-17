@@ -287,11 +287,9 @@ class RouteTest extends TestCase
 
     /**
      * Expects _parseExtension to match extensions in URLs
-     *
-     * @param string $url
      */
     #[DataProvider('provideMatchParseExtension')]
-    public function testMatchParseExtension($url, array $expected, array $ext): void
+    public function testMatchParseExtension(string $url, array $expected, array $ext): void
     {
         $route = new ProtectedRoute('/{controller}/{action}/*', [], ['_ext' => $ext]);
         $result = $route->innerParseExtension($url);
@@ -312,11 +310,9 @@ class RouteTest extends TestCase
 
     /**
      * Expects _parseExtension to not match extensions in URLs
-     *
-     * @param string $url
      */
     #[DataProvider('provideNoMatchParseExtension')]
-    public function testNoMatchParseExtension($url, array $ext): void
+    public function testNoMatchParseExtension(string $url, array $ext): void
     {
         $route = new ProtectedRoute('/{controller}/{action}/*', [], ['_ext' => $ext]);
         [$outUrl, $outExt] = $route->innerParseExtension($url);
@@ -1187,6 +1183,12 @@ class RouteTest extends TestCase
 
         $result = $route->parse('/posts/foo%20bar', 'GET');
         $this->assertSame('foo bar', $result['slug']);
+
+        $result = $route->parse('/posts/c++', 'GET');
+        $this->assertSame('c++', $result['slug']);
+
+        $result = $route->parse('/posts/c++%20notes', 'GET');
+        $this->assertSame('c++ notes', $result['slug']);
 
         $result = $route->parse('/posts%2ffoo', 'GET');
         $this->assertNull($result, 'encoded / should not count as real / ');

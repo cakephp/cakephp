@@ -264,20 +264,42 @@ class Cookie implements CookieInterface
         $value = array_shift($nameValue) ?? '';
 
         $data = [
-                'name' => urldecode($name),
-                'value' => urldecode($value),
+                'name' => urldecode(trim($name)),
+                'value' => urldecode(trim($value)),
             ] + $defaults;
 
+        // Attributes with an invalid value are ignored.
+        // https://datatracker.ietf.org/doc/html/rfc6265#section-5.2
         foreach ($parts as $part) {
-            if (str_contains($part, '=')) {
-                [$key, $value] = explode('=', $part);
-            } else {
-                $key = $part;
-                $value = true;
-            }
+            $attribute = explode('=', $part, 2);
+            $key = strtolower(trim($attribute[0]));
+            $value = trim($attribute[1] ?? '');
 
-            $key = strtolower($key);
-            $data[$key] = $value;
+            switch ($key) {
+                case 'secure':
+                case 'httponly':
+                    $data[$key] = true;
+                    break;
+                case 'path':
+                    if (str_starts_with($value, '/')) {
+                        $data[$key] = $value;
+                    }
+                    break;
+                case 'domain':
+                    if ($value !== '') {
+                        $data[$key] = strtolower($value);
+                    }
+                    break;
+                case 'max-age':
+                    if (preg_match('/^-?\d+$/', $value)) {
+                        $data[$key] = $value;
+                    }
+                    break;
+                case 'expires':
+                case 'samesite':
+                    $data[$key] = $value;
+                    break;
+            }
         }
 
         if (isset($data['max-age'])) {

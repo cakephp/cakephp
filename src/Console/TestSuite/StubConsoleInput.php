@@ -38,6 +38,8 @@ class StubConsoleInput extends ConsoleInput
      */
     public function __construct(protected array $replies)
     {
+        // Don't call parent on purpose as it opens php://stdin which doesn't
+        // always exist in RunInSeparateProcess tests.
         $this->canReadline = false;
     }
 

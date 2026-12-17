@@ -227,8 +227,6 @@ class Behavior implements EventListenerInterface
     }
 
     /**
-     * verifyConfig
-     *
      * Checks that implemented keys contain values pointing at callable.
      *
      * @throws \Cake\Core\Exception\CakeException if config are invalid
@@ -303,8 +301,6 @@ class Behavior implements EventListenerInterface
     }
 
     /**
-     * implementedFinders
-     *
      * Provides an alias->methodname map of which finders a behavior implements. Example:
      *
      * ```

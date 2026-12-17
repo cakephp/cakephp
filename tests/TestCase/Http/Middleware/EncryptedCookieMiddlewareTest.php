@@ -82,11 +82,9 @@ class EncryptedCookieMiddlewareTest extends TestCase
 
     /**
      * Test decoding malformed cookies
-     *
-     * @param string $cookie
      */
     #[DataProvider('malformedCookies')]
-    public function testDecodeMalformedCookies($cookie): void
+    public function testDecodeMalformedCookies(string $cookie): void
     {
         $request = new ServerRequest(['url' => '/cookies/nom']);
         $request = $request->withCookieParams(['secret' => $cookie]);

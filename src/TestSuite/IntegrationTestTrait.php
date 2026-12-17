@@ -1083,8 +1083,6 @@ trait IntegrationTestTrait
     }
 
     /**
-     * Asserts content type
-     *
      * @param string $type The content-type to check for.
      * @param string $message The failure message that will be appended to the generated message.
      */
@@ -1435,8 +1433,6 @@ trait IntegrationTestTrait
     }
 
     /**
-     * Disable the error handler middleware.
-     *
      * By using this function, exceptions are no longer caught by the ErrorHandlerMiddleware
      * and are instead re-thrown by the TestExceptionRenderer. This can be helpful
      * when trying to diagnose/debug unexpected failures in test cases.

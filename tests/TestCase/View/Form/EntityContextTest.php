@@ -126,11 +126,9 @@ class EntityContextTest extends TestCase
 
     /**
      * Test isCreate on a collection.
-     *
-     * @param mixed $collection
      */
     #[DataProvider('collectionProvider')]
-    public function testIsCreateCollection($collection): void
+    public function testIsCreateCollection(mixed $collection): void
     {
         $context = new EntityContext([
             'entity' => $collection,
@@ -222,11 +220,9 @@ class EntityContextTest extends TestCase
 
     /**
      * Test collection operations that lack a table argument.
-     *
-     * @param mixed $collection
      */
     #[DataProvider('collectionProvider')]
-    public function testCollectionOperationsNoTableArg($collection): void
+    public function testCollectionOperationsNoTableArg(mixed $collection): void
     {
         $context = new EntityContext([
             'entity' => $collection,
@@ -270,11 +266,9 @@ class EntityContextTest extends TestCase
 
     /**
      * Test operations on a collection of entities.
-     *
-     * @param mixed $collection
      */
     #[DataProvider('collectionProvider')]
-    public function testValOnCollections($collection): void
+    public function testValOnCollections(mixed $collection): void
     {
         $context = new EntityContext([
             'entity' => $collection,
@@ -300,11 +294,9 @@ class EntityContextTest extends TestCase
     /**
      * Test operations on a collection of entities when prefixing with the
      * table name
-     *
-     * @param mixed $collection
      */
     #[DataProvider('collectionProvider')]
-    public function testValOnCollectionsWithRootName($collection): void
+    public function testValOnCollectionsWithRootName(mixed $collection): void
     {
         $context = new EntityContext([
             'entity' => $collection,
@@ -328,11 +320,9 @@ class EntityContextTest extends TestCase
 
     /**
      * Test error operations on a collection of entities.
-     *
-     * @param mixed $collection
      */
     #[DataProvider('collectionProvider')]
-    public function testErrorsOnCollections($collection): void
+    public function testErrorsOnCollections(mixed $collection): void
     {
         $context = new EntityContext([
             'entity' => $collection,
@@ -353,11 +343,9 @@ class EntityContextTest extends TestCase
 
     /**
      * Test schema operations on a collection of entities.
-     *
-     * @param mixed $collection
      */
     #[DataProvider('collectionProvider')]
-    public function testSchemaOnCollections($collection): void
+    public function testSchemaOnCollections(mixed $collection): void
     {
         $this->setupTables();
         $context = new EntityContext([
@@ -381,11 +369,9 @@ class EntityContextTest extends TestCase
 
     /**
      * Test validation operations on a collection of entities.
-     *
-     * @param mixed $collection
      */
     #[DataProvider('collectionProvider')]
-    public function testValidatorsOnCollections($collection): void
+    public function testValidatorsOnCollections(mixed $collection): void
     {
         $this->setupTables();
 

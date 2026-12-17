@@ -59,8 +59,6 @@ class TupleComparison extends ComparisonExpression
     }
 
     /**
-     * Sets the value
-     *
      * @param mixed $value The value to compare
      */
     public function setValue(mixed $value): void

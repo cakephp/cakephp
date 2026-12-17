@@ -927,7 +927,7 @@ class NumericPaginator implements PaginatorInterface
 
             // Report the applied direction, which differs from the requested one
             // for sortable fields with default or locked directions.
-            $sorts[$sortKey] = (string)reset($resolved);
+            $sorts[$sortKey] = reset($resolved);
             $requested[$sortKey] = $sortParams['direction'];
             foreach ($resolved as $field => $direction) {
                 $order[$field] ??= $direction;
@@ -946,7 +946,7 @@ class NumericPaginator implements PaginatorInterface
         }
 
         $options['order'] = $this->mergeOrder($object, $order, $options['order'] ?? null);
-        $options['sort'] = (string)array_key_first($sorts);
+        $options['sort'] = array_key_first($sorts);
         $options['sortDirection'] = $requested[$options['sort']];
         $options['sorts'] = $sorts;
         $options['sortQuery'] = implode(',', $sortQuery);

@@ -64,7 +64,7 @@ count = 4
 file = "src/Collection/CollectionInterface.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
-count = 3
+count = 4
 
 [[issues]]
 file = "src/Collection/CollectionTrait.php"
@@ -505,6 +505,12 @@ message = "TODO should be tagged with (@username) or (#issue)."
 count = 1
 
 [[issues]]
+file = "src/Database/Schema/MariadbSchemaDialect.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
 file = "src/Database/Schema/MysqlSchemaDialect.php"
 code = "no-sprintf-concat"
 message = "String concatenation with `sprintf` can be simplified."
@@ -655,6 +661,12 @@ message = "Avoid boolean flag parameters."
 count = 1
 
 [[issues]]
+file = "src/Datasource/Paging/NumericPaginator.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
 file = "src/Datasource/Paging/SortField.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
@@ -731,6 +743,12 @@ file = "src/Form/FormProtector.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
 count = 1
+
+[[issues]]
+file = "src/Form/FormProtector.php"
+code = "no-redundant-math"
+message = "Redundant multiplication by `-1`: multiplication by -1 is equivalent to negation."
+count = 3
 
 [[issues]]
 file = "src/Form/FormProtector.php"
@@ -892,7 +910,7 @@ count = 22
 file = "src/I18n/RelativeTimeFormatter.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
-count = 2
+count = 1
 
 [[issues]]
 file = "src/I18n/TranslatorRegistry.php"
@@ -923,6 +941,12 @@ file = "src/Lock/Engine/MemcachedLockEngine.php"
 code = "no-insecure-comparison"
 message = "Insecure comparison of sensitive data."
 count = 2
+
+[[issues]]
+file = "src/Mailer/Message.php"
+code = "no-boolean-flag-parameter"
+message = "Avoid boolean flag parameters."
+count = 1
 
 [[issues]]
 file = "src/Mailer/Message.php"
@@ -970,7 +994,7 @@ count = 1
 file = "src/ORM/Association.php"
 code = "prefer-static-closure"
 message = "This arrow function does not use `$this` and should be declared static."
-count = 1
+count = 2
 
 [[issues]]
 file = "src/ORM/Association.php"
@@ -1090,7 +1114,7 @@ count = 3
 file = "src/ORM/Behavior/TreeBehavior.php"
 code = "prefer-static-closure"
 message = "This arrow function does not use `$this` and should be declared static."
-count = 7
+count = 8
 
 [[issues]]
 file = "src/ORM/Behavior/TreeBehavior.php"
@@ -1541,6 +1565,12 @@ file = "src/View/Helper/TreeHelper.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
 count = 3
+
+[[issues]]
+file = "src/View/Helper/TreeHelper.php"
+code = "no-negated-ternary"
+message = "Negated ternary condition."
+count = 1
 
 [[issues]]
 file = "src/View/StringTemplate.php"

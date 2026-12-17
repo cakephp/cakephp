@@ -69,7 +69,7 @@ class XmlTest extends TestCase
         $xml = '<tag>value</tag>';
         $obj = Xml::build($xml);
         $this->assertInstanceOf(SimpleXMLElement::class, $obj);
-        $this->assertSame('tag', (string)$obj->getName());
+        $this->assertSame('tag', $obj->getName());
         $this->assertSame('value', (string)$obj);
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?><tag>value</tag>';
@@ -182,11 +182,9 @@ class XmlTest extends TestCase
 
     /**
      * testBuildInvalidData
-     *
-     * @param mixed $value
      */
     #[DataProvider('invalidDataProvider')]
-    public function testBuildInvalidData($value): void
+    public function testBuildInvalidData(string $value): void
     {
         $this->expectException(CakeException::class);
         Xml::build($value);
@@ -257,6 +255,21 @@ close to 5 million globally.
     {
         $this->expectException(TypeError::class);
         Xml::loadHtml(null);
+    }
+
+    /**
+     * Tests that values in a list are converted like other values.
+     */
+    public function testFromArrayListOfValues(): void
+    {
+        $obj = Xml::fromArray(['prices' => ['price' => [0.0, 1.5, 0, '0', '', null]]]);
+        $this->assertSame(['0', '1.5', '0', '0', '', ''], array_map(strval(...), iterator_to_array($obj->price, false)));
+
+        $obj = Xml::fromArray(['flags' => ['flag' => [true, false]]]);
+        $this->assertSame(['1', '0'], array_map(strval(...), iterator_to_array($obj->flag, false)));
+
+        $obj = Xml::fromArray(['articles' => ['status' => [ArticleStatus::Published, ArticleStatus::Unpublished]]]);
+        $this->assertSame(['Y', 'N'], array_map(strval(...), iterator_to_array($obj->status, false)));
     }
 
     /**
@@ -602,11 +615,9 @@ XML;
 
     /**
      * testFromArrayFail method
-     *
-     * @param mixed $value
      */
     #[DataProvider('invalidArrayDataProvider')]
-    public function testFromArrayFail($value): void
+    public function testFromArrayFail(array|DateTime $value): void
     {
         $this->expectException(Exception::class);
         Xml::fromArray($value);

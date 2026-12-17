@@ -71,11 +71,9 @@ class DateTimeWidgetTest extends TestCase
 
     /**
      * test rendering selected values.
-     *
-     * @param mixed $selected
      */
     #[DataProvider('selectedValuesProvider')]
-    public function testRenderValid($selected): void
+    public function testRenderValid(DateTime|string|int $selected): void
     {
         $result = $this->DateTime->render(['val' => $selected], $this->context);
         $expected = [

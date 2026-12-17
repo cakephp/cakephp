@@ -23,6 +23,7 @@ use Cake\Log\Log;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Stringable;
 use TestApp\Log\Engine\ReentrantLog;
@@ -183,11 +184,9 @@ class LogTest extends TestCase
 
     /**
      * Test the various config call signatures.
-     *
-     * @param mixed $settings
      */
     #[DataProvider('configProvider')]
-    public function testConfigVariants($settings): void
+    public function testConfigVariants(array|LoggerInterface $settings): void
     {
         Log::setConfig('test', $settings);
         $this->assertContains('test', Log::configured());
@@ -197,11 +196,9 @@ class LogTest extends TestCase
 
     /**
      * Test the various setConfig call signatures.
-     *
-     * @param mixed $settings
      */
     #[DataProvider('configProvider')]
-    public function testSetConfigVariants($settings): void
+    public function testSetConfigVariants(array|LoggerInterface $settings): void
     {
         Log::setConfig('test', $settings);
         $this->assertContains('test', Log::configured());

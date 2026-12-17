@@ -99,7 +99,7 @@ class AttributesInspectCommand extends Command
         $collection = AttributeResolver::collection($configName);
 
         if ($attributeName) {
-            $collection = $collection->withAttributeContains((string)$attributeName);
+            $collection = $collection->withAttributeContains($attributeName);
         } elseif ($className) {
             $collection = $collection->withClassNameContains((string)$className);
         }

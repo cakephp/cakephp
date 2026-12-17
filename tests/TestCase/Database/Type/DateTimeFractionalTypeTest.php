@@ -294,12 +294,9 @@ class DateTimeFractionalTypeTest extends TestCase
 
     /**
      * test marshalling data.
-     *
-     * @param mixed $value
-     * @param mixed $expected
      */
     #[DataProvider('marshalProvider')]
-    public function testMarshal($value, $expected): void
+    public function testMarshal(mixed $value, ?DateTime $expected): void
     {
         $result = $this->type->marshal($value);
         if (is_object($expected)) {
@@ -398,12 +395,9 @@ class DateTimeFractionalTypeTest extends TestCase
 
     /**
      * test marshalling data.
-     *
-     * @param mixed $value
-     * @param mixed $expected
      */
     #[DataProvider('marshalProvider')]
-    public function testMarshalWithoutMicroseconds($value, $expected): void
+    public function testMarshalWithoutMicroseconds(mixed $value, ?DateTime $expected): void
     {
         $result = $this->type->marshal($value);
         if (is_object($expected)) {

@@ -1969,12 +1969,9 @@ class HtmlHelperTest extends TestCase
 
     /**
      * test canonical and pagination meta links
-     *
-     * @param string $type
-     * @param string $expectedUrl
      */
     #[DataProvider('dataMetaLinksProvider')]
-    public function testMetaLinks($type, array $url, $expectedUrl): void
+    public function testMetaLinks(string $type, array $url, string $expectedUrl): void
     {
         $result = $this->Html->meta($type, $url);
         $expected = ['link' => ['href' => $expectedUrl, 'rel' => $type]];

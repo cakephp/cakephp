@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\Utility;
 
+use ArrayAccess;
 use ArrayObject;
 use Cake\I18n\DateTime;
 use Cake\ORM\Entity;
@@ -898,11 +899,9 @@ class HashTest extends TestCase
 
     /**
      * Test the extraction of a single value filtered by another field.
-     *
-     * @param \ArrayAccess|array $data
      */
     #[DataProvider('articleDataSets')]
-    public function testExtractSingleValueWithFilteringByAnotherField($data): void
+    public function testExtractSingleValueWithFilteringByAnotherField(array|ArrayAccess $data): void
     {
         $result = Hash::extract($data, '{*}.Article[id=1].title');
         $this->assertSame([0 => 'First Article'], $result);
@@ -913,11 +912,9 @@ class HashTest extends TestCase
 
     /**
      * Test simple paths.
-     *
-     * @param \ArrayAccess|array $data
      */
     #[DataProvider('articleDataSets')]
-    public function testExtractBasic($data): void
+    public function testExtractBasic(array|ArrayAccess $data): void
     {
         $result = Hash::extract($data, '');
         $this->assertSame($data, $result);
@@ -947,11 +944,9 @@ class HashTest extends TestCase
 
     /**
      * Test the {n} selector
-     *
-     * @param \ArrayAccess|array $data
      */
     #[DataProvider('articleDataSets')]
-    public function testExtractNumericKey($data): void
+    public function testExtractNumericKey(array|ArrayAccess $data): void
     {
         $result = Hash::extract($data, '{n}.Article.title');
         $expected = [
@@ -1080,11 +1075,9 @@ class HashTest extends TestCase
 
     /**
      * Test the {s} selector.
-     *
-     * @param \ArrayAccess|array $data
      */
     #[DataProvider('articleDataSets')]
-    public function testExtractStringKey($data): void
+    public function testExtractStringKey(array|ArrayAccess $data): void
     {
         $result = Hash::extract($data, '{n}.{s}.user');
         $expected = [
@@ -1146,11 +1139,9 @@ class HashTest extends TestCase
 
     /**
      * Test the attribute presence selector.
-     *
-     * @param \ArrayAccess|array $data
      */
     #[DataProvider('articleDataSets')]
-    public function testExtractAttributePresence($data): void
+    public function testExtractAttributePresence(array|ArrayAccess $data): void
     {
         $result = Hash::extract($data, '{n}.Article[published]');
         $expected = [$data[1]['Article']];
@@ -1163,11 +1154,9 @@ class HashTest extends TestCase
 
     /**
      * Test = and != operators.
-     *
-     * @param \ArrayAccess|array $data
      */
     #[DataProvider('articleDataSets')]
-    public function testExtractAttributeEquality($data): void
+    public function testExtractAttributeEquality(array|ArrayAccess $data): void
     {
         $result = Hash::extract($data, '{n}.Article[id=3]');
         $expected = [$data[2]['Article']];
@@ -1276,11 +1265,9 @@ class HashTest extends TestCase
 
     /**
      * Test comparison operators.
-     *
-     * @param \ArrayAccess|array $data
      */
     #[DataProvider('articleDataSets')]
-    public function testExtractAttributeComparison($data): void
+    public function testExtractAttributeComparison(array|ArrayAccess $data): void
     {
         $result = Hash::extract($data, '{n}.Comment.{n}[user_id > 2]');
         $expected = [$data[0]['Comment'][1]];
@@ -1305,11 +1292,9 @@ class HashTest extends TestCase
 
     /**
      * Test multiple attributes with conditions.
-     *
-     * @param \ArrayAccess|array $data
      */
     #[DataProvider('articleDataSets')]
-    public function testExtractAttributeMultiple($data): void
+    public function testExtractAttributeMultiple(array|ArrayAccess $data): void
     {
         $result = Hash::extract($data, '{n}.Comment.{n}[user_id > 2][id=1]');
         $this->assertEmpty($result);
@@ -1322,11 +1307,9 @@ class HashTest extends TestCase
 
     /**
      * Test attribute pattern matching.
-     *
-     * @param \ArrayAccess|array $data
      */
     #[DataProvider('articleDataSets')]
-    public function testExtractAttributePattern($data): void
+    public function testExtractAttributePattern(array|ArrayAccess $data): void
     {
         $result = Hash::extract($data, '{n}.Article[title=/^First/]');
         $expected = [$data[0]['Article']];

@@ -345,7 +345,7 @@ class ServerRequest implements ServerRequestInterface
     public function clientIp(): string
     {
         if ($this->trustProxy && $this->getEnv('HTTP_X_FORWARDED_FOR')) {
-            $addresses = array_map('trim', explode(',', (string)$this->getEnv('HTTP_X_FORWARDED_FOR')));
+            $addresses = array_map('trim', explode(',', $this->getEnv('HTTP_X_FORWARDED_FOR')));
             $n = count($addresses);
             if (count($this->trustedProxies) > 0) {
                 // Skip trusted proxies and use the right-most IP that isn't
@@ -390,8 +390,6 @@ class ServerRequest implements ServerRequestInterface
     }
 
     /**
-     * Get trusted proxies
-     *
      * @return array<string>
      */
     public function getTrustedProxies(): array
@@ -1032,7 +1030,7 @@ class ServerRequest implements ServerRequestInterface
     public function scheme(): string
     {
         if ($this->trustProxy && $this->getEnv('HTTP_X_FORWARDED_PROTO')) {
-            return (string)$this->getEnv('HTTP_X_FORWARDED_PROTO');
+            return $this->getEnv('HTTP_X_FORWARDED_PROTO');
         }
 
         return $this->getEnv('HTTPS') ? 'https' : 'http';
