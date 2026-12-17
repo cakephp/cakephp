@@ -337,7 +337,7 @@ class TreeBehavior extends Behavior
         $diff = $right - $left;
 
         if ($right - $left > 1) {
-            //Correcting internal subtree
+            // Correcting internal subtree
             $internalLeft = $left + 1;
             $internalRight = $right - 1;
             $this->_sync($edge - $diff - $left, '+', "BETWEEN {$internalLeft} AND {$internalRight}", true);

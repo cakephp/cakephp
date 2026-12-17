@@ -432,7 +432,7 @@ class ConnectionManagerTest extends TestCase
      */
     public function testSetConfigName(): void
     {
-        //Set with explicit name
+        // Set with explicit name
         ConnectionManager::setConfig('test_variant', [
             'className' => FakeConnection::class,
             'database' => ':memory:',

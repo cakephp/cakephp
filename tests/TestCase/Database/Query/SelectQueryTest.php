@@ -111,13 +111,13 @@ class SelectQueryTest extends TestCase
         $this->assertEquals([2], $result->fetch());
         $result->closeCursor();
 
-        //This new field should be appended
+        // This new field should be appended
         $result = $query->select(['1 + 3'])->execute();
         $this->assertInstanceOf(StatementInterface::class, $result);
         $this->assertEquals([2, 4], $result->fetch());
         $result->closeCursor();
 
-        //This should now overwrite all previous fields
+        // This should now overwrite all previous fields
         $result = $query->select(['1 + 2', '1 + 5'], true)->execute();
         $this->assertEquals([3, 6], $result->fetch());
         $result->closeCursor();
@@ -150,7 +150,7 @@ class SelectQueryTest extends TestCase
         $this->assertEquals(['body' => 'Second Article Body', 'author_id' => 3], $result->fetch('assoc'));
         $result->closeCursor();
 
-        //Append more tables to next execution
+        // Append more tables to next execution
         $result = $query->select('name')->from(['authors'])->orderBy(['name' => 'desc', 'articles.id' => 'asc'])->execute();
         $this->assertEquals(['body' => 'First Article Body', 'author_id' => 1, 'name' => 'nate'], $result->fetch('assoc'));
         $this->assertEquals(['body' => 'Second Article Body', 'author_id' => 3, 'name' => 'nate'], $result->fetch('assoc'));

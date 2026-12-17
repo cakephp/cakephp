@@ -703,7 +703,7 @@ class ConnectionTest extends TestCase
      */
     public function testVirtualNestedTransaction(): void
     {
-        //starting 3 virtual transaction
+        // starting 3 virtual transaction
         $this->connection->begin();
         $this->connection->begin();
         $this->connection->begin();
@@ -728,7 +728,7 @@ class ConnectionTest extends TestCase
      */
     public function testVirtualNestedTransaction2(): void
     {
-        //starting 3 virtual transaction
+        // starting 3 virtual transaction
         $this->connection->begin();
         $this->connection->begin();
         $this->connection->begin();
@@ -749,7 +749,7 @@ class ConnectionTest extends TestCase
 
     public function testVirtualNestedTransaction3(): void
     {
-        //starting 3 virtual transaction
+        // starting 3 virtual transaction
         $this->connection->begin();
         $this->connection->begin();
         $this->connection->begin();

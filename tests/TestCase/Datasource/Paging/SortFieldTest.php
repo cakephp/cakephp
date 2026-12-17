@@ -67,7 +67,7 @@ class SortFieldTest extends TestCase
         $this->assertSame(SortField::DESC, $field->getDirection(SortField::ASC, false));
         $this->assertSame(SortField::DESC, $field->getDirection(SortField::ASC, true));
 
-        //Should reverse direction because defaultDirection (initial) is DESC
+        // Should reverse direction because defaultDirection (initial) is DESC
         $this->assertSame(SortField::ASC, $field->getDirection(SortField::DESC, true));
     }
 
@@ -138,7 +138,7 @@ class SortFieldTest extends TestCase
         // Should use default when direction not specified
         $this->assertSame(SortField::DESC, $field->getDirection(SortField::ASC, false));
 
-        //Should reverse direction because defaultDirection (initial) is DESC
+        // Should reverse direction because defaultDirection (initial) is DESC
         $this->assertSame(SortField::DESC, $field->getDirection(SortField::ASC, true));
         $this->assertSame(SortField::ASC, $field->getDirection(SortField::DESC, true));
     }
@@ -182,7 +182,7 @@ class SortFieldTest extends TestCase
         $this->assertSame('created', $createdField->getField());
         $this->assertSame(SortField::DESC, $createdField->getDirection(SortField::ASC, false));
         $this->assertSame(SortField::DESC, $createdField->getDirection(SortField::ASC, true));
-        //Should reverse direction because defaultDirection (initial) is DESC
+        // Should reverse direction because defaultDirection (initial) is DESC
         $this->assertSame(SortField::ASC, $createdField->getDirection(SortField::DESC, true));
 
         $titleField = $newestFields[1];

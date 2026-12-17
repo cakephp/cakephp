@@ -104,7 +104,7 @@ if (!function_exists('Cake\Core\h')) {
     function h(mixed $text, bool $double = true, ?string $charset = null): mixed
     {
         if (is_string($text)) {
-            //optimize for strings
+            // optimize for strings
         } elseif (is_array($text)) {
             $texts = [];
             foreach ($text as $k => $t) {
