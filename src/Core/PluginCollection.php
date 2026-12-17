@@ -276,7 +276,7 @@ class PluginCollection implements Iterator, Countable
 
         if (!class_exists($className)) {
             // Check for [Vendor/]Foo/Plugin class
-            $className = $namespace . '\\' . 'Plugin';
+            $className = $namespace . '\\Plugin';
 
             if (class_exists($className)) {
                 deprecationWarning(

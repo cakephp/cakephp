@@ -1133,7 +1133,7 @@ class FormHelperTest extends TestCase
         $result = $this->Form->secure($fields);
 
         $hash = hash_hmac('sha1', $this->url . serialize($fields) . session_id(), Security::getSalt());
-        $hash .= ':' . 'Model.valid';
+        $hash .= ':Model.valid';
         $hash = urlencode($hash);
         $tokenDebug = urlencode(json_encode([
             $this->url,
@@ -1183,7 +1183,7 @@ class FormHelperTest extends TestCase
         $result = $this->Form->secure($fields);
 
         $hash = hash_hmac('sha1', $this->url . serialize($fields) . session_id(), Security::getSalt());
-        $hash .= ':' . 'Model.valid';
+        $hash .= ':Model.valid';
         $hash = urlencode($hash);
         $expected = [
             'div' => ['hidden' => 'hidden'],
