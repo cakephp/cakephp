@@ -511,6 +511,26 @@ SQL;
         }
     }
 
+    public function testDescribeTableQuotedDefaults(): void
+    {
+        $this->_needsConnection();
+        $connection = ConnectionManager::get('test');
+        $connection->execute(
+            "CREATE TABLE quoted_defaults (id INTEGER PRIMARY KEY, active BOOLEAN DEFAULT '1', " .
+            "confirmed BOOLEAN DEFAULT 'true', archived BOOLEAN DEFAULT '0', " .
+            "notes TEXT DEFAULT 'first line\nsecond line')",
+        );
+
+        $schema = new SchemaCollection($connection);
+        $result = $schema->describe('quoted_defaults');
+        $connection->execute('DROP TABLE quoted_defaults');
+
+        $this->assertSame(1, $result->getColumn('active')['default']);
+        $this->assertSame(1, $result->getColumn('confirmed')['default']);
+        $this->assertSame(0, $result->getColumn('archived')['default']);
+        $this->assertSame("first line\nsecond line", $result->getColumn('notes')['default']);
+    }
+
     /**
      * Tests SQLite views
      */
