@@ -340,8 +340,7 @@ class FormProtector
             ),
         );
 
-        // Both lists come from request data and are checked before the token is, so look fields
-        // up in indexes instead of scanning the lists for every posted key, which is quadratic.
+        // Create an index of the unlocked fields. The index avoids quadratic runtime.
         $lockedIndex = array_flip($locked);
         [$unlockedChildren, $unlockedEnds] = $this->indexUnlockedFields($unlockedFields);
 
@@ -354,12 +353,15 @@ class FormProtector
             // Historically, unlocks matched *anywhere* but that been restricted.
             // Walk the key's segments from the end through the index of reversed unlocked names.
             $isUnlocked = false;
+
+            // Start at the 'tail' part in $key
             $node = 0;
             for ($j = count($keyParts) - 1; $j >= 0; $j--) {
                 if (!isset($unlockedChildren[$node][$keyParts[$j]])) {
                     break;
                 }
                 $node = $unlockedChildren[$node][$keyParts[$j]];
+                // If the parent node is an 'end' check the unlocked end map
                 if (isset($unlockedEnds[$node])) {
                     $isUnlocked = true;
                     break;
@@ -387,6 +389,13 @@ class FormProtector
      * of an unlocked name: that is an exact match or a tail-suffix match. Nodes are stored in
      * flat arrays so a name with many segments does not create deeply nested arrays.
      *
+     * This method builds an index of the unlocked fields. The 0'th element contains a map of all
+     * the 'tail' segments. The values of each segment is an index into the child links array or
+     * the 'end' map. Each unlocked field path will be present in the 'end' map with `true` to indicate
+     * that the field is unlocked.
+     *
+     * This index is used to detect which fields are unlocked in ~= constant time.
+     *
      * @param array<string> $unlockedFields Unlocked field names.
      * @return array{0: array<int, array<string|int, int>>, 1: array<int, true>} Child links and end nodes.
      */
@@ -399,7 +408,6 @@ class FormProtector
             foreach (array_reverse(explode('.', (string)$name)) as $part) {
                 if (!isset($children[$node][$part])) {
                     $children[$node][$part] = count($children);
-                    $children[] = [];
                 }
                 $node = $children[$node][$part];
             }
