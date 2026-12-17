@@ -59,6 +59,7 @@ class RedisEngine extends CacheEngine
      * - `duration` Specify how long items in this cache configuration last.
      * - `groups` List of groups or 'tags' associated to every key stored in this config.
      *    handy for deleting a complete group from cache.
+     * - `username` Redis ACL username (Redis 6+). Used together with `password`.
      * - `password` Redis server password.
      * - `persistent` Connect to the Redis server with a persistent connection
      * - `port` port number to the Redis server.
@@ -96,6 +97,7 @@ class RedisEngine extends CacheEngine
         'database' => 0,
         'duration' => 3600,
         'groups' => [],
+        'username' => null,
         'password' => false,
         'persistent' => true,
         'port' => 6379,
@@ -132,6 +134,11 @@ class RedisEngine extends CacheEngine
         }
 
         parent::init($config);
+
+        // A password-only DSN such as `redis://:secret@host` is parsed with an empty username.
+        if ($this->config['username'] === '') {
+            $this->config['username'] = null;
+        }
 
         return $this->connect();
     }
@@ -196,7 +203,7 @@ class RedisEngine extends CacheEngine
                 (float)$this->config['timeout'],
                 (float)$this->config['readTimeout'],
                 $this->config['persistent'],
-                $this->config['password'],
+                $this->authCredentials(),
                 $this->config['tls'] ? ['ssl' => $ssl] : null, // @codeCoverageIgnore
             );
 
@@ -278,13 +285,31 @@ class RedisEngine extends CacheEngine
         }
 
         if ($return && $this->config['password']) {
-            $return = $this->Redis->auth($this->config['password']);
+            $return = $this->Redis->auth($this->authCredentials());
         }
         if ($return) {
             return $this->Redis->select((int)$this->config['database']);
         }
 
         return $return;
+    }
+
+    /**
+     * Get the credentials to authenticate with.
+     *
+     * Returns `[username, password]` when a username is configured. Otherwise
+     * the password is returned as-is.
+     *
+     * @return mixed
+     */
+    protected function authCredentials(): mixed
+    {
+        $username = $this->config['username'];
+        $password = $this->config['password'];
+
+        return $username !== null
+            ? [$username, $password]
+            : $password;
     }
 
     /**
@@ -328,6 +353,11 @@ class RedisEngine extends CacheEngine
     {
         $persistentId = $this->config['port'] . $this->config['timeout'] . $this->config['database'];
 
+        // Keep connections for different ACL users apart so they are not reused across identities.
+        if ($this->config['username'] !== null) {
+            $persistentId .= ':' . $this->config['username'];
+        }
+
         if ($ssl === []) {
             return $this->Redis->pconnect(
                 $server,
@@ -368,7 +398,7 @@ class RedisEngine extends CacheEngine
 
         $this->eventClass = CacheAfterSetEvent::class;
         if ($duration === 0) {
-            $success = $this->Redis->set($key, $value);
+            $success = $this->Redis->set($key, $value) === true;
             $this->dispatchEvent(CacheAfterSetEvent::NAME, [
                 'key' => $key, 'value' => $value, 'success' => $success, 'ttl' => $duration,
             ]);
@@ -376,7 +406,7 @@ class RedisEngine extends CacheEngine
             return $success;
         }
 
-        $success = $this->Redis->setEx($key, $duration, $value);
+        $success = $this->Redis->setEx($key, $duration, $value) === true;
         $this->dispatchEvent(CacheAfterSetEvent::NAME, [
             'key' => $key, 'value' => $value, 'success' => $success, 'ttl' => $duration,
         ]);
@@ -448,7 +478,7 @@ class RedisEngine extends CacheEngine
             $this->Redis->expire($key, $duration);
         }
 
-        return $value;
+        return is_int($value) ? $value : false;
     }
 
     /**
@@ -475,7 +505,7 @@ class RedisEngine extends CacheEngine
             $this->Redis->expire($key, $duration);
         }
 
-        return $value;
+        return is_int($value) ? $value : false;
     }
 
     /**
