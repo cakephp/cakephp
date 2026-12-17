@@ -1746,8 +1746,8 @@ HTML;
     /**
      * testTransliterate method
      *
-     * @param string $string String
-     * @param \Transliterator|string|null $transliterator Transliterator
+     * @param string $string
+     * @param \Transliterator|string|null $transliterator
      * @param String $expected Expected string
      */
     #[DataProvider('transliterateInputProvider')]
@@ -1862,8 +1862,8 @@ HTML;
     /**
      * testSlug method
      *
-     * @param string $string String
-     * @param array $options Options
+     * @param string $string
+     * @param array $options
      * @param String $expected Expected string
      */
     #[DataProvider('slugInputProvider')]
@@ -1998,7 +1998,7 @@ HTML;
      * @param string $string Input String
      * @param int $offset Start position
      * @param int|null $length Length of the masked portion
-     * @param string $maskCharacter Mask character
+     * @param string $maskCharacter
      * @param string $expected Expected string
      */
     #[DataProvider('maskProvider')]
@@ -2027,7 +2027,7 @@ HTML;
      * @param string $string Input String
      * @param int $offset Start position
      * @param int|null $length Length of the masked portion
-     * @param string $maskCharacter Mask character
+     * @param string $maskCharacter
      */
     #[DataProvider('maskInvalidCharacterProvider')]
     public function testMaskThrowsOnInvalidMaskCharacter(string $string, int $offset, ?int $length, string $maskCharacter): void
@@ -2064,7 +2064,7 @@ HTML;
      *
      * @param string $string Input string
      * @param array $needles Needles to mask
-     * @param string $maskCharacter Mask character
+     * @param string $maskCharacter
      * @param string $expected Expected output
      */
     #[DataProvider('maskValueProvider')]
@@ -2124,7 +2124,7 @@ HTML;
      *
      * @param string $string Input string
      * @param array|string $patterns Regex patterns
-     * @param string $maskCharacter Mask character
+     * @param string $maskCharacter
      * @param string $expected Expected output
      */
     #[DataProvider('maskRegexProvider')]
@@ -2189,7 +2189,7 @@ HTML;
      * @param array|string $patterns Regex patterns
      * @param int $showLeading Number of leading chars to leave unmasked
      * @param int $showTrailing Number of trailing chars to leave unmasked
-     * @param string $maskCharacter Mask character
+     * @param string $maskCharacter
      * @param string $expected Expected output
      */
     #[DataProvider('maskPartialRegexProvider')]

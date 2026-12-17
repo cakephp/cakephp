@@ -632,7 +632,7 @@ class EagerLoader
      *
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query The query for which to eager load external.
      * associations.
-     * @param iterable $results Results.
+     * @param iterable $results
      * @throws \RuntimeException
      */
     public function loadExternal(SelectQuery $query, iterable $results): iterable

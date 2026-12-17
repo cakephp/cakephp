@@ -120,7 +120,7 @@ class ShadowTableStrategy implements TranslateStrategyInterface
      * and adding a formatter to copy the values into the main table records.
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event The beforeFind event that was fired.
-     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query Query.
+     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query
      * @param \ArrayObject<string, mixed> $options The options for the query.
      */
     public function beforeFind(EventInterface $event, SelectQuery $query, ArrayObject $options): void
@@ -156,7 +156,7 @@ class ShadowTableStrategy implements TranslateStrategyInterface
     /**
      * Create a hasOne association for record with required locale.
      *
-     * @param string $locale Locale
+     * @param string $locale
      * @param \ArrayObject<string, mixed> $options Find options
      */
     protected function setupHasOneAssociation(string $locale, ArrayObject $options): void
@@ -582,7 +582,7 @@ class ShadowTableStrategy implements TranslateStrategyInterface
      * out of the data found in the `_translations` property in the passed
      * entity. The result will be put into its `_i18n` property.
      *
-     * @param \Cake\Datasource\EntityInterface $entity Entity.
+     * @param \Cake\Datasource\EntityInterface $entity
      */
     protected function bundleTranslatedFields(EntityInterface $entity): void
     {

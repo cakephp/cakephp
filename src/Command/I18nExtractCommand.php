@@ -648,7 +648,7 @@ class I18nExtractCommand extends Command
     /**
      * Build the translation template header
      *
-     * @param string $domain Domain
+     * @param string $domain
      * @return string Translation template header
      */
     protected function _writeHeader(string $domain): string
@@ -769,7 +769,7 @@ class I18nExtractCommand extends Command
      * @param string $file File where invalid marker resides
      * @param int $line Line number
      * @param string $marker Marker found
-     * @param int $count Count
+     * @param int $count
      */
     protected function _markerError(ConsoleIo $io, string $file, int $line, string $marker, int $count): void
     {

@@ -27,7 +27,7 @@ class ExitCode extends Constraint
     /**
      * Constructor
      *
-     * @param int|null $exitCode Exit code
+     * @param int|null $exitCode
      * @param array $out stdout stream
      * @param array $err stderr stream
      */

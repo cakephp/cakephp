@@ -522,7 +522,7 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * Register middleware for the controller.
      *
-     * @param \Psr\Http\Server\MiddlewareInterface|\Closure|string $middleware Middleware.
+     * @param \Psr\Http\Server\MiddlewareInterface|\Closure|string $middleware
      * @param array{only?: array|string, except?: array|string} $options Valid options:
      *  - `only`: (array|string) Only run the middleware for specified actions.
      *  - `except`: (array|string) Run the middleware for all actions except the specified ones.

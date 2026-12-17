@@ -563,7 +563,7 @@ class HtmlHelper extends Helper
      * Get import paths for the importmap.
      *
      * @param array $map Import map.
-     * @param array<string, mixed> $options Options.
+     * @param array<string, mixed> $options
      */
     protected function getImportPaths(array $map, array $options): array
     {

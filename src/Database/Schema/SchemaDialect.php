@@ -234,7 +234,7 @@ abstract class SchemaDialect
     /**
      * Generate the SQL to describe table options
      *
-     * @param string $tableName Table name.
+     * @param string $tableName
      * @param array<string, mixed> $config The connection configuration.
      * @return array SQL statements to get options for a table.
      * @deprecated 5.2.0 Use `describeOptions()` instead.

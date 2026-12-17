@@ -64,7 +64,7 @@ trait EmailTrait
      * Asserts an expected number of emails were sent
      *
      * @param int $count Email count
-     * @param string $message Message
+     * @param string $message
      */
     public function assertMailCount(int $count, string $message = ''): void
     {
@@ -74,7 +74,7 @@ trait EmailTrait
     /**
      * Asserts that no emails were sent
      *
-     * @param string $message Message
+     * @param string $message
      */
     public function assertNoMailSent(string $message = ''): void
     {
@@ -86,7 +86,7 @@ trait EmailTrait
      *
      * @param int $at Email index
      * @param string $address Email address
-     * @param string $message Message
+     * @param string $message
      */
     public function assertMailSentToAt(int $at, string $address, string $message = ''): void
     {
@@ -98,7 +98,7 @@ trait EmailTrait
      *
      * @param int $at Email index
      * @param string $address Email address
-     * @param string $message Message
+     * @param string $message
      */
     public function assertMailSentFromAt(int $at, string $address, string $message = ''): void
     {
@@ -109,8 +109,8 @@ trait EmailTrait
      * Asserts an email at a specific index contains expected contents
      *
      * @param int $at Email index
-     * @param string $contents Contents
-     * @param string $message Message
+     * @param string $contents
+     * @param string $message
      */
     public function assertMailContainsAt(int $at, string $contents, string $message = ''): void
     {
@@ -121,8 +121,8 @@ trait EmailTrait
      * Asserts an email at a specific index contains expected html contents
      *
      * @param int $at Email index
-     * @param string $contents Contents
-     * @param string $message Message
+     * @param string $contents
+     * @param string $message
      */
     public function assertMailContainsHtmlAt(int $at, string $contents, string $message = ''): void
     {
@@ -133,8 +133,8 @@ trait EmailTrait
      * Asserts an email at a specific index contains expected text contents
      *
      * @param int $at Email index
-     * @param string $contents Contents
-     * @param string $message Message
+     * @param string $contents
+     * @param string $message
      */
     public function assertMailContainsTextAt(int $at, string $contents, string $message = ''): void
     {
@@ -147,7 +147,7 @@ trait EmailTrait
      * @param int $at Email index
      * @param string $expected Contents
      * @param string $parameter Email getter parameter (e.g. "cc", "bcc")
-     * @param string $message Message
+     * @param string $message
      */
     public function assertMailSentWithAt(int $at, string $expected, string $parameter, string $message = ''): void
     {
@@ -158,7 +158,7 @@ trait EmailTrait
      * Asserts an email was sent to an address
      *
      * @param string $address Email address
-     * @param string $message Message
+     * @param string $message
      */
     public function assertMailSentTo(string $address, string $message = ''): void
     {
@@ -169,7 +169,7 @@ trait EmailTrait
      * Asserts an email was sent from an address
      *
      * @param array<string>|string $address Email address
-     * @param string $message Message
+     * @param string $message
      */
     public function assertMailSentFrom(array|string $address, string $message = ''): void
     {
@@ -179,8 +179,8 @@ trait EmailTrait
     /**
      * Asserts an email contains expected contents
      *
-     * @param string $contents Contents
-     * @param string $message Message
+     * @param string $contents
+     * @param string $message
      */
     public function assertMailContains(string $contents, string $message = ''): void
     {
@@ -190,9 +190,9 @@ trait EmailTrait
     /**
      * Asserts an email contains expected attachment
      *
-     * @param string $filename Filename
+     * @param string $filename
      * @param array $file Additional file properties
-     * @param string $message Message
+     * @param string $message
      */
     public function assertMailContainsAttachment(string $filename, array $file = [], string $message = ''): void
     {
@@ -202,8 +202,8 @@ trait EmailTrait
     /**
      * Asserts an email contains expected html contents
      *
-     * @param string $contents Contents
-     * @param string $message Message
+     * @param string $contents
+     * @param string $message
      */
     public function assertMailContainsHtml(string $contents, string $message = ''): void
     {
@@ -226,7 +226,7 @@ trait EmailTrait
      *
      * @param string $expected Contents
      * @param string $parameter Email getter parameter (e.g. "cc", "subject")
-     * @param string $message Message
+     * @param string $message
      */
     public function assertMailSentWith(string $expected, string $parameter, string $message = ''): void
     {
@@ -236,8 +236,8 @@ trait EmailTrait
     /**
      * Asserts an email subject contains expected contents
      *
-     * @param string $contents Contents
-     * @param string $message Message
+     * @param string $contents
+     * @param string $message
      */
     public function assertMailSubjectContains(string $contents, string $message = ''): void
     {
@@ -248,8 +248,8 @@ trait EmailTrait
      * Asserts an email at a specific index contains expected html contents
      *
      * @param int $at Email index
-     * @param string $contents Contents
-     * @param string $message Message
+     * @param string $contents
+     * @param string $message
      */
     public function assertMailSubjectContainsAt(int $at, string $contents, string $message = ''): void
     {

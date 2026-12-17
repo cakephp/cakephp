@@ -28,7 +28,7 @@ class BodyContains extends ResponseBase
      * Constructor.
      *
      * @param \Psr\Http\Message\ResponseInterface $response A response instance.
-     * @param bool $ignoreCase Ignore case
+     * @param bool $ignoreCase
      */
     public function __construct(ResponseInterface $response, protected bool $ignoreCase = false)
     {

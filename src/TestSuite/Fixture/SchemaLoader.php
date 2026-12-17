@@ -39,7 +39,7 @@ class SchemaLoader
      * Load and apply schema sql file, or an array of files.
      *
      * @param array<string>|string $paths Schema files to load
-     * @param string $connectionName Connection name
+     * @param string $connectionName
      * @param bool $dropTables Drop all tables prior to loading schema files
      * @param bool $truncateTables Truncate all tables after loading schema files
      */
@@ -132,7 +132,7 @@ class SchemaLoader
      * A more complete example can be found in `tests/schema.php`.
      *
      * @param string $file Schema file
-     * @param string $connectionName Connection name
+     * @param string $connectionName
      * @throws \InvalidArgumentException For missing table name(s).
      */
     public function loadInternalFile(string $file, string $connectionName = 'test'): void

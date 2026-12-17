@@ -113,7 +113,7 @@ interface EventManagerInterface
     /**
      * Returns a list of all listeners for an eventKey in the order they should be called
      *
-     * @param string $eventKey Event key.
+     * @param string $eventKey
      */
     public function listeners(string $eventKey): array;
 }

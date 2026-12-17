@@ -24,8 +24,8 @@ class AssociationTableMixinClassReflectionExtension implements PropertiesClassRe
     }
 
     /**
-     * @param ClassReflection $classReflection Class reflection
-     * @param string $methodName Method name
+     * @param ClassReflection $classReflection
+     * @param string $methodName
      */
     public function hasMethod(ClassReflection $classReflection, string $methodName): bool
     {
@@ -42,8 +42,8 @@ class AssociationTableMixinClassReflectionExtension implements PropertiesClassRe
     }
 
     /**
-     * @param ClassReflection $classReflection Class reflection
-     * @param string $methodName Method name
+     * @param ClassReflection $classReflection
+     * @param string $methodName
      */
     public function getMethod(ClassReflection $classReflection, string $methodName): MethodReflection
     {
@@ -56,7 +56,7 @@ class AssociationTableMixinClassReflectionExtension implements PropertiesClassRe
     }
 
     /**
-     * @param ClassReflection $classReflection Class reflection
+     * @param ClassReflection $classReflection
      * @param string $propertyName Method name
      */
     public function hasProperty(ClassReflection $classReflection, string $propertyName): bool
@@ -69,7 +69,7 @@ class AssociationTableMixinClassReflectionExtension implements PropertiesClassRe
     }
 
     /**
-     * @param ClassReflection $classReflection Class reflection
+     * @param ClassReflection $classReflection
      * @param string $propertyName Method name
      */
     public function getProperty(ClassReflection $classReflection, string $propertyName): PropertyReflection

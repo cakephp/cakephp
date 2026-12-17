@@ -146,7 +146,7 @@ class Number
      *
      * @param string|float|int $value A floating point number
      * @param int $precision The precision of the returned number
-     * @param array<string, mixed> $options Options
+     * @param array<string, mixed> $options
      * @return string Percentage string
      * @link https://book.cakephp.org/5/en/core-libraries/number.html#formatting-percentages
      */

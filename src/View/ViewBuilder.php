@@ -133,7 +133,7 @@ class ViewBuilder implements JsonSerializable
      * Saves a variable for use inside a template.
      *
      * @param string $name A string or an array of data.
-     * @param mixed $value Value.
+     * @param mixed $value
      * @return $this
      */
     public function setVar(string $name, mixed $value = null)
@@ -299,7 +299,7 @@ class ViewBuilder implements JsonSerializable
      * Adds a helper to use, overwriting any existing one with that name.
      *
      * @param string $helper Helper to use.
-     * @param array<string, mixed> $options Options.
+     * @param array<string, mixed> $options
      * @return $this
      * @since 4.1.0
      */

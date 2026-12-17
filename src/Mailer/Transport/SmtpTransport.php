@@ -376,8 +376,8 @@ class SmtpTransport extends AbstractTransport
     /**
      * Authenticate using AUTH PLAIN mechanism.
      *
-     * @param string $username Username.
-     * @param string $password Password.
+     * @param string $username
+     * @param string $password
      * @return string|null Response code for the command.
      */
     protected function _authPlain(string $username, #[SensitiveParameter] string $password): ?string
@@ -394,8 +394,8 @@ class SmtpTransport extends AbstractTransport
     /**
      * Authenticate using AUTH LOGIN mechanism.
      *
-     * @param string $username Username.
-     * @param string $password Password.
+     * @param string $username
+     * @param string $password
      */
     protected function _authLogin(string $username, #[SensitiveParameter] string $password): void
     {
@@ -423,8 +423,8 @@ class SmtpTransport extends AbstractTransport
     /**
      * Authenticate using AUTH XOAUTH2 mechanism.
      *
-     * @param string $username Username.
-     * @param string $token Token.
+     * @param string $username
+     * @param string $token
      * @see https://learn.microsoft.com/en-us/exchange/client-developer/legacy-protocols/how-to-authenticate-an-imap-pop-smtp-application-by-using-oauth#smtp-protocol-exchange
      * @see https://developers.google.com/gmail/imap/xoauth2-protocol#smtp_protocol_exchange
      */
