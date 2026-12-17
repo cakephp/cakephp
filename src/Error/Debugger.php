@@ -126,7 +126,7 @@ class Debugger
             $instance[0] = new $class();
         }
         if (!$instance) {
-            $instance[0] = new Debugger();
+            $instance[0] = new self();
         }
 
         /** @var static */

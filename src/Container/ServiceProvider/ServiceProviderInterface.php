@@ -25,5 +25,5 @@ interface ServiceProviderInterface extends ContainerAwareInterface
     /**
      * @return $this
      */
-    public function setIdentifier(string $id): ServiceProviderInterface;
+    public function setIdentifier(string $id): self;
 }

@@ -406,7 +406,7 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
         DateTimeZone|string|null $timezone = null,
         ?string $locale = null,
     ): string|int {
-        if ($format === DateTime::UNIX_TIMESTAMP_FORMAT) {
+        if ($format === self::UNIX_TIMESTAMP_FORMAT) {
             return $this->getTimestamp();
         }
 

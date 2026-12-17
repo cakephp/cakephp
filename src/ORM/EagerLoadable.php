@@ -138,7 +138,7 @@ class EagerLoadable
      * @param string $name The association name.
      * @param \Cake\ORM\EagerLoadable $association The association to load.
      */
-    public function addAssociation(string $name, EagerLoadable $association): void
+    public function addAssociation(string $name, self $association): void
     {
         $this->_associations[$name] = $association;
     }

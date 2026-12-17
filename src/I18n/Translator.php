@@ -66,7 +66,7 @@ class Translator
         string $locale,
         Package $package,
         FormatterInterface $formatter,
-        ?Translator $fallback = null,
+        ?self $fallback = null,
     ) {
         $this->locale = $locale;
         $this->package = $package;

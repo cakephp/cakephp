@@ -14,7 +14,7 @@ interface ServiceProviderAggregateInterface extends ContainerAwareInterface, Ite
     /**
      * @return $this
      */
-    public function add(ServiceProviderInterface $provider): ServiceProviderAggregateInterface;
+    public function add(ServiceProviderInterface $provider): self;
 
     /**
      * @return bool
