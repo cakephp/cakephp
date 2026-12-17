@@ -39,9 +39,6 @@ class InstanceConfigTraitTest extends TestCase
         $this->object = new TestInstanceConfig();
     }
 
-    /**
-     * testDefaultsAreSet
-     */
     public function testDefaultsAreSet(): void
     {
         $this->assertSame(
@@ -57,9 +54,6 @@ class InstanceConfigTraitTest extends TestCase
         );
     }
 
-    /**
-     * testGetSimple
-     */
     public function testGetSimple(): void
     {
         $this->assertSame(
@@ -75,9 +69,6 @@ class InstanceConfigTraitTest extends TestCase
         );
     }
 
-    /**
-     * testGetDot
-     */
     public function testGetDot(): void
     {
         $this->assertSame(
@@ -87,9 +78,6 @@ class InstanceConfigTraitTest extends TestCase
         );
     }
 
-    /**
-     * testGetDefault
-     */
     public function testGetDefault(): void
     {
         $this->assertSame(
@@ -103,9 +91,6 @@ class InstanceConfigTraitTest extends TestCase
         );
     }
 
-    /**
-     * testSetSimple
-     */
     public function testSetSimple(): void
     {
         $this->object->setConfig('foo', 'bar');
@@ -138,9 +123,6 @@ class InstanceConfigTraitTest extends TestCase
         );
     }
 
-    /**
-     * testSetNested
-     */
     public function testSetNested(): void
     {
         $this->object->setConfig('new.foo', 'bar');
@@ -259,9 +241,6 @@ class InstanceConfigTraitTest extends TestCase
         );
     }
 
-    /**
-     * testSetClobber
-     */
     public function testSetClobber(): void
     {
         $this->expectException(CakeException::class);
@@ -270,9 +249,6 @@ class InstanceConfigTraitTest extends TestCase
         $this->object->getConfig();
     }
 
-    /**
-     * testMerge
-     */
     public function testMerge(): void
     {
         $this->object->setConfig(['a' => ['nother' => 'value']]);
@@ -291,9 +267,6 @@ class InstanceConfigTraitTest extends TestCase
         );
     }
 
-    /**
-     * testMergeDotKey
-     */
     public function testMergeDotKey(): void
     {
         $this->object->setConfig('a.nother', 'value');
@@ -328,9 +301,6 @@ class InstanceConfigTraitTest extends TestCase
         );
     }
 
-    /**
-     * testSetDefaultsMerge
-     */
     public function testSetDefaultsMerge(): void
     {
         $this->object->setConfig(['a' => ['nother' => 'value']]);
@@ -349,9 +319,6 @@ class InstanceConfigTraitTest extends TestCase
         );
     }
 
-    /**
-     * testSetDefaultsNoMerge
-     */
     public function testSetDefaultsNoMerge(): void
     {
         $this->object->setConfig(['a' => ['nother' => 'value']], null, false);
@@ -369,8 +336,6 @@ class InstanceConfigTraitTest extends TestCase
     }
 
     /**
-     * testSetMergeNoClobber
-     *
      * Merging offers no such protection of clobbering a value whilst implemented
      * using the Hash class
      */
@@ -393,9 +358,6 @@ class InstanceConfigTraitTest extends TestCase
         );
     }
 
-    /**
-     * testReadOnlyConfig
-     */
     public function testReadOnlyConfig(): void
     {
         $this->expectException(Exception::class);
@@ -439,9 +401,6 @@ class InstanceConfigTraitTest extends TestCase
         );
     }
 
-    /**
-     * testDeleteSimple
-     */
     public function testDeleteSimple(): void
     {
         $this->object->deleteConfig('foo');
@@ -465,9 +424,6 @@ class InstanceConfigTraitTest extends TestCase
         );
     }
 
-    /**
-     * testDeleteNested
-     */
     public function testDeleteNested(): void
     {
         $this->object->deleteConfig('new.foo');
@@ -507,9 +463,6 @@ class InstanceConfigTraitTest extends TestCase
         );
     }
 
-    /**
-     * testDeleteArray
-     */
     public function testDeleteArray(): void
     {
         $this->object->deleteConfig('a');
@@ -526,9 +479,6 @@ class InstanceConfigTraitTest extends TestCase
         );
     }
 
-    /**
-     * testDeleteClobber
-     */
     public function testDeleteClobber(): void
     {
         $this->expectException(Exception::class);

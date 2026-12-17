@@ -40,18 +40,12 @@ class AssociationCollectionTest extends TestCase
      */
     protected $associations;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
         $this->associations = new AssociationCollection();
     }
 
-    /**
-     * Test the constructor.
-     */
     public function testConstructor(): void
     {
         $this->assertSame($this->getTableLocator(), $this->associations->getTableLocator());

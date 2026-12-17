@@ -64,9 +64,6 @@ class BehaviorRegistryTest extends TestCase
         static::setAppNamespace();
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         $this->clearPlugins();
@@ -277,8 +274,6 @@ class BehaviorRegistryTest extends TestCase
     }
 
     /**
-     * test call
-     *
      * Setup a behavior, then replace it with a mock to verify methods are called.
      * use dummy return values to verify the return value makes it back
      */
@@ -306,8 +301,6 @@ class BehaviorRegistryTest extends TestCase
     }
 
     /**
-     * test call finder
-     *
      * Setup a behavior, then replace it with a mock to verify methods are called.
      * use dummy return values to verify the return value makes it back
      */

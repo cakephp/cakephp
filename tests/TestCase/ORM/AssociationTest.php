@@ -43,9 +43,6 @@ class AssociationTest extends TestCase
      */
     protected $association;
 
-    /**
-     * Set up
-     */
     protected function setUp(): void
     {
         parent::setUp();

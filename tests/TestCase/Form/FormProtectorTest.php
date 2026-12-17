@@ -178,8 +178,6 @@ class FormProtectorTest extends TestCase
     }
 
     /**
-     * testValidateObjectDeserialize
-     *
      * Test that objects can't be passed into the serialized string. This was a vector for RFI and LFI
      * attacks. Thanks to Felix Wilhelm
      */

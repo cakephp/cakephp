@@ -83,9 +83,6 @@ class HasManyTest extends TestCase
      */
     protected $autoQuote;
 
-    /**
-     * Set up
-     */
     protected function setUp(): void
     {
         parent::setUp();

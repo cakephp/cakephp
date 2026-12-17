@@ -74,9 +74,6 @@ class CounterCacheBehaviorTest extends TestCase
         'core.CounterCacheUserCategoryPosts',
     ];
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -111,9 +108,6 @@ class CounterCacheBehaviorTest extends TestCase
         ]);
     }
 
-    /**
-     * teardown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

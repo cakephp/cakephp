@@ -204,9 +204,6 @@ class ServerRequestFactoryTest extends TestCase
         $this->assertSame('/clients/PewterReport/', $request->getAttribute('webroot'));
     }
 
-    /**
-     * Test baseUrl with ModRewrite alias
-     */
     public function testBaseUrlwithModRewriteAlias(): void
     {
         Configure::write('App.base', '/control');
@@ -415,9 +412,6 @@ class ServerRequestFactoryTest extends TestCase
         $this->assertSame('/webrootable/webroot/', $request->getAttribute('webroot'));
     }
 
-    /**
-     * Test baseUrl and webroot with baseUrl
-     */
     public function testBaseUrlAndWebrootWithBaseUrl(): void
     {
         Configure::write('App.dir', 'App');
@@ -904,8 +898,6 @@ class ServerRequestFactoryTest extends TestCase
     }
 
     /**
-     * Test environment detection
-     *
      * @param string $name
      * @param array $data
      * @param array $expected
@@ -1000,9 +992,6 @@ class ServerRequestFactoryTest extends TestCase
         $this->assertSame('POST', $request->getEnv('ORIGINAL_REQUEST_METHOD'));
     }
 
-    /**
-     * Test getServerParams
-     */
     public function testGetServerParams(): void
     {
         $vars = [

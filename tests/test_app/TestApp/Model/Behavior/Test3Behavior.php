@@ -29,8 +29,6 @@ class Test3Behavior extends Behavior
     }
 
     /**
-     * implementedEvents
-     *
      * This class does pretend to implement beforeFind
      *
      * @return array<string, mixed>
@@ -40,16 +38,10 @@ class Test3Behavior extends Behavior
         return ['Model.beforeFind' => 'beforeFind'];
     }
 
-    /**
-     * implementedFinders
-     */
     public function implementedFinders(): array
     {
     }
 
-    /**
-     * implementedMethods
-     */
     public function implementedMethods(): array
     {
     }

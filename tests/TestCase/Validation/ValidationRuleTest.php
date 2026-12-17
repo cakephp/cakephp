@@ -161,9 +161,6 @@ class ValidationRuleTest extends TestCase
         $this->assertTrue($Rule->process($data, $providers, ['newRecord' => true]));
     }
 
-    /**
-     * testGet
-     */
     public function testGet(): void
     {
         $Rule = new ValidationRule(['rule' => 'willFail', 'message' => 'foo']);

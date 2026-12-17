@@ -48,18 +48,12 @@ class ResponseTest extends TestCase
      */
     protected $server = [];
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
         $this->server = $_SERVER;
     }
 
-    /**
-     * teardown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -1357,9 +1351,6 @@ class ResponseTest extends TestCase
         $this->assertSame('1.1', $version);
     }
 
-    /**
-     * Test with protocol.
-     */
     public function testWithProtocol(): void
     {
         $response = new Response();
@@ -1373,9 +1364,6 @@ class ResponseTest extends TestCase
         $this->assertNotEquals($response, $response2);
     }
 
-    /**
-     * Test with status code.
-     */
     public function testWithStatusCode(): void
     {
         $response = new Response();
@@ -1406,9 +1394,6 @@ class ResponseTest extends TestCase
         $response->withStatus(1001);
     }
 
-    /**
-     * Test get reason phrase.
-     */
     public function testGetReasonPhrase(): void
     {
         $response = new Response();
@@ -1419,9 +1404,6 @@ class ResponseTest extends TestCase
         $this->assertSame('Not Found', $reasonPhrase);
     }
 
-    /**
-     * Test with body.
-     */
     public function testWithBody(): void
     {
         $response = new Response();
@@ -1445,9 +1427,6 @@ class ResponseTest extends TestCase
         $this->assertSame('', $result);
     }
 
-    /**
-     * Test with string body.
-     */
     public function testWithStringBody(): void
     {
         $response = new Response();
@@ -1475,9 +1454,6 @@ class ResponseTest extends TestCase
         $this->assertNotSame($response, $newResponse);
     }
 
-    /**
-     * Test get Body.
-     */
     public function testGetBody(): void
     {
         $response = new Response();
@@ -1485,9 +1461,6 @@ class ResponseTest extends TestCase
         $this->assertInstanceOf(StreamInterface::class, $stream);
     }
 
-    /**
-     * Test with header.
-     */
     public function testWithHeader(): void
     {
         $response = new Response();
@@ -1502,9 +1475,6 @@ class ResponseTest extends TestCase
         $this->assertFalse($response->hasHeader('Accept'));
     }
 
-    /**
-     * Test get headers.
-     */
     public function testGetHeaders(): void
     {
         $response = new Response();
@@ -1523,9 +1493,6 @@ class ResponseTest extends TestCase
         $this->assertEquals($expected, $headers);
     }
 
-    /**
-     * Test without header.
-     */
     public function testWithoutHeader(): void
     {
         $response = new Response();
@@ -1543,9 +1510,6 @@ class ResponseTest extends TestCase
         $this->assertEquals($expected, $headers);
     }
 
-    /**
-     * Test get header.
-     */
     public function testGetHeader(): void
     {
         $response = new Response();
@@ -1561,9 +1525,6 @@ class ResponseTest extends TestCase
         $this->assertEquals([], $result);
     }
 
-    /**
-     * Test get header line.
-     */
     public function testGetHeaderLine(): void
     {
         $response = new Response();
@@ -1580,9 +1541,6 @@ class ResponseTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * Test has header.
-     */
     public function testHasHeader(): void
     {
         $response = new Response();

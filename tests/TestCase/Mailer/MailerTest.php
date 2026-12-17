@@ -42,9 +42,6 @@ class MailerTest extends TestCase
      */
     protected $mailer;
 
-    /**
-     * setUp
-     */
     protected function setUp(): void
     {
         parent::setUp();

@@ -725,9 +725,6 @@ class CacheTest extends TestCase
         $this->assertSame('keepMe', $read['App.keepTest']);
     }
 
-    /**
-     * testDeleteMany partial failure
-     */
     public function testDeleteManyPartialFailure(): void
     {
         $this->_configCache();

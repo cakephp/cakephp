@@ -1177,9 +1177,6 @@ class RouterTest extends TestCase
         throw new RuntimeException('nope');
     }
 
-    /**
-     * Test url param persistence.
-     */
     public function testUrlParamPersistence(): void
     {
         $routes = Router::createRouteBuilder('/');
@@ -1549,9 +1546,6 @@ class RouterTest extends TestCase
         $this->assertEquals($expected, $result);
     }
 
-    /**
-     * test parseRequest
-     */
     public function testParseRequest(): void
     {
         $routes = Router::createRouteBuilder('/');
@@ -3000,9 +2994,6 @@ class RouterTest extends TestCase
         $this->assertEquals($expected, $actual);
     }
 
-    /**
-     * test get request.
-     */
     public function testGetRequest(): void
     {
         $requestA = new ServerRequest(['url' => '/']);

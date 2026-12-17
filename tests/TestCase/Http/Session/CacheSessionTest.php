@@ -35,9 +35,6 @@ class CacheSessionTest extends TestCase
      */
     protected $storage;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -45,9 +42,6 @@ class CacheSessionTest extends TestCase
         $this->storage = new CacheSession(['config' => 'session_test']);
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -56,9 +50,6 @@ class CacheSessionTest extends TestCase
         unset($this->storage);
     }
 
-    /**
-     * test open
-     */
     public function testOpen(): void
     {
         $this->assertTrue($this->storage->open('', ''));
@@ -82,9 +73,6 @@ class CacheSessionTest extends TestCase
         $this->assertSame('Some other value', $this->storage->read('test_one'), 'Incorrect value.');
     }
 
-    /**
-     * test destroy
-     */
     public function testDestroy(): void
     {
         $this->storage->write('test_one', 'Some other value');

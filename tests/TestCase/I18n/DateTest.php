@@ -37,9 +37,6 @@ class DateTest extends TestCase
      */
     protected Closure|string|int $jsonEncodeFormat;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -57,9 +54,6 @@ class DateTest extends TestCase
         }, 'fr_FR');
     }
 
-    /**
-     * Teardown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

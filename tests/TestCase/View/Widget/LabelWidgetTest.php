@@ -49,9 +49,6 @@ class LabelWidgetTest extends TestCase
         $this->context = new NullContext([]);
     }
 
-    /**
-     * test render
-     */
     public function testRender(): void
     {
         $label = new LabelWidget($this->templates);
@@ -67,9 +64,6 @@ class LabelWidgetTest extends TestCase
         $this->assertHtml($expected, $result);
     }
 
-    /**
-     * test render escape
-     */
     public function testRenderEscape(): void
     {
         $label = new LabelWidget($this->templates);

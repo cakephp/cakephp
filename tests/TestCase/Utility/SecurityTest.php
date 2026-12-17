@@ -83,9 +83,6 @@ class SecurityTest extends TestCase
         Security::setHash($_hashType);
     }
 
-    /**
-     * testInvalidHashTypeException
-     */
     public function testInvalidHashTypeException(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -286,9 +283,6 @@ class SecurityTest extends TestCase
         $this->assertMatchesRegularExpression('/[^0-9a-f]/', $value, 'should return a binary string');
     }
 
-    /**
-     * test constantEquals
-     */
     public function testConstantEquals(): void
     {
         $this->assertFalse(Security::constantEquals('abcde', null));

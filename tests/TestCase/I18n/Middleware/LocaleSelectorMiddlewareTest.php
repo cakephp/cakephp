@@ -33,9 +33,6 @@ class LocaleSelectorMiddlewareTest extends TestCase
      */
     protected $locale;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

@@ -207,9 +207,6 @@ class TableHelperTest extends TestCase
         $this->assertEquals($expected, $this->stub->messages());
     }
 
-    /**
-     * Test output with different header style
-     */
     public function testOutputWithDifferentHeaderStyle(): void
     {
         $data = [
@@ -250,9 +247,6 @@ class TableHelperTest extends TestCase
         $this->assertEquals($expected, $this->stub->messages());
     }
 
-    /**
-     * Test output with formatted cells
-     */
     public function testOutputWithFormattedCells(): void
     {
         $data = [
@@ -270,9 +264,6 @@ class TableHelperTest extends TestCase
         $this->assertEquals($expected, $this->stub->messages());
     }
 
-    /**
-     * Test output with row separator
-     */
     public function testOutputWithRowSeparator(): void
     {
         $data = [

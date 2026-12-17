@@ -36,9 +36,6 @@ class TableUuidTest extends TestCase
         'core.UuidItems',
     ];
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

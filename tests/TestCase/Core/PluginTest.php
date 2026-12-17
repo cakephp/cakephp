@@ -26,9 +26,6 @@ use TestPlugin\TestPluginPlugin as TestPlugin;
  */
 class PluginTest extends TestCase
 {
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

@@ -89,9 +89,6 @@ class DateTimeWidgetTest extends TestCase
         $this->assertHtml($expected, $result);
     }
 
-    /**
-     * testTimezoneOption
-     */
     public function testTimezoneOption(): void
     {
         $result = $this->DateTime->render([
@@ -216,9 +213,6 @@ class DateTimeWidgetTest extends TestCase
         $this->assertStringContainsString('<span>some help</span>', $result);
     }
 
-    /**
-     * testRenderInvalidTypeException
-     */
     public function testRenderInvalidTypeException(): void
     {
         $this->expectException('InvalidArgumentException');

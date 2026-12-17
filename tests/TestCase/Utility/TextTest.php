@@ -280,9 +280,6 @@ class TextTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * test Clean Insert
-     */
     public function testCleanInsert(): void
     {
         $result = Text::cleanInsert(':incomplete', [
@@ -1602,8 +1599,6 @@ HTML;
     }
 
     /**
-     * testparseFileSize
-     *
      * @param mixed $expected
      */
     #[DataProvider('filesizes')]
@@ -1613,9 +1608,6 @@ HTML;
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * testparseFileSizeException
-     */
     public function testParseFileSizeException(): void
     {
         $this->expectException(InvalidArgumentException::class);

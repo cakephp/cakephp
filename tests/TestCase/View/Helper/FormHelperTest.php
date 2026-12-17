@@ -1405,8 +1405,6 @@ class FormHelperTest extends TestCase
     }
 
     /**
-     * testFormSecurityMultipleSubmitButtons
-     *
      * test form submit generation and ensure that _Token is only created on end()
      */
     public function testFormSecurityMultipleSubmitButtons(): void
@@ -2547,8 +2545,6 @@ class FormHelperTest extends TestCase
 
     /**
      * testErrorMessageDisplay method
-     *
-     * Test error message display.
      */
     public function testErrorMessageDisplay(): void
     {

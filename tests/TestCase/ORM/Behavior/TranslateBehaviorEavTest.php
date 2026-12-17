@@ -53,9 +53,6 @@ class TranslateBehaviorEavTest extends TestCase
         'core.Translates',
     ];
 
-    /**
-     * setUpBeforeClass
-     */
     public static function setUpBeforeClass(): void
     {
         TranslateBehavior::setDefaultStrategyClass(EavStrategy::class);
@@ -63,9 +60,6 @@ class TranslateBehaviorEavTest extends TestCase
         parent::setUpBeforeClass();
     }
 
-    /**
-     * tearDownAfterClass
-     */
     public static function tearDownAfterClass(): void
     {
         TranslateBehavior::setDefaultStrategyClass(ShadowTableStrategy::class);

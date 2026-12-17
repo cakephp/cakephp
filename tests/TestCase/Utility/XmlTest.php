@@ -181,8 +181,6 @@ class XmlTest extends TestCase
     }
 
     /**
-     * testBuildInvalidData
-     *
      * @param mixed $value
      */
     #[DataProvider('invalidDataProvider')]
@@ -822,9 +820,6 @@ XML;
         $this->assertSame($expected, Xml::toArray($obj));
     }
 
-    /**
-     * testRss
-     */
     public function testRss(): void
     {
         $rss = file_get_contents(CORE_TESTS . 'Fixture/rss.xml');
@@ -896,9 +891,6 @@ XML;
         $this->assertXmlStringEqualsXmlString($xmlText, $rssAsSimpleXML->asXML());
     }
 
-    /**
-     * testXmlRpc
-     */
     public function testXmlRpc(): void
     {
         $xml = Xml::build('<methodCall><methodName>test</methodName><params /></methodCall>');
@@ -980,9 +972,6 @@ XML;
         $this->assertXmlStringEqualsXmlString($xmlText, $xml->asXML());
     }
 
-    /**
-     * testSoap
-     */
     public function testSoap(): void
     {
         $xmlRequest = Xml::build(CORE_TESTS . 'Fixture/soap_request.xml', ['readFile' => true]);
@@ -1037,9 +1026,6 @@ XML;
         $this->assertXmlStringEqualsXmlString($xmlText, $xmlRequest->asXML());
     }
 
-    /**
-     * testNamespace
-     */
     public function testNamespace(): void
     {
         $xml = <<<XML

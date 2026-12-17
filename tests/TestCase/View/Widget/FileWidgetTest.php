@@ -36,9 +36,6 @@ class FileWidgetTest extends TestCase
      */
     protected $templates;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -101,9 +98,6 @@ class FileWidgetTest extends TestCase
         $this->assertHtml($expected, $result);
     }
 
-    /**
-     * Test secureFields
-     */
     public function testSecureFields(): void
     {
         $input = new FileWidget($this->templates);

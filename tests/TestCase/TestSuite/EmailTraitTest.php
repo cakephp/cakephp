@@ -35,9 +35,6 @@ class EmailTraitTest extends TestCase
 {
     use EmailTrait;
 
-    /**
-     * setUp
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -58,9 +55,6 @@ class EmailTraitTest extends TestCase
         ]);
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

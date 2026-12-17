@@ -400,9 +400,6 @@ class HashTest extends TestCase
         $this->assertSame($data[''], $result);
     }
 
-    /**
-     * Test dimensions.
-     */
     public function testDimensions(): void
     {
         $result = Hash::dimensions([]);
@@ -429,9 +426,6 @@ class HashTest extends TestCase
         $this->assertSame(2, $result);
     }
 
-    /**
-     * Test maxDimensions
-     */
     public function testMaxDimensions(): void
     {
         $data = [];
@@ -2665,9 +2659,6 @@ class HashTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * testApply
-     */
     public function testApply(): void
     {
         $data = static::articleData();

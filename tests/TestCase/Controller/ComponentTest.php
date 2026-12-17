@@ -172,9 +172,6 @@ class ComponentTest extends TestCase
         $this->assertNull($Component->ShouldBeNull);
     }
 
-    /**
-     * Tests config via constructor
-     */
     public function testConfigViaConstructor(): void
     {
         $Component = new ConfiguredComponent(

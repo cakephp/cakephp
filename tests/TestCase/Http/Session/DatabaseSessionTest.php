@@ -42,9 +42,6 @@ class DatabaseSessionTest extends TestCase
      */
     protected $testNow;
 
-    /**
-     * setUp
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -53,9 +50,6 @@ class DatabaseSessionTest extends TestCase
         $this->storage = new DatabaseSession();
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         unset($this->storage);

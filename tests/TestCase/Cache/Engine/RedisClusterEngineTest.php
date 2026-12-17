@@ -95,8 +95,6 @@ class RedisClusterEngineTest extends TestCase
     }
 
     /**
-     * Redis cluster nodes
-     *
      * @return string[]
      */
     protected function redisClusterNodes(): array
@@ -533,9 +531,6 @@ class RedisClusterEngineTest extends TestCase
         $this->assertNull(Cache::read('test_groups', 'redis_groups'));
     }
 
-    /**
-     * Test add
-     */
     public function testAdd(): void
     {
         Cache::delete('test_add_key', 'redis');
@@ -551,9 +546,6 @@ class RedisClusterEngineTest extends TestCase
         $this->assertFalse($result);
     }
 
-    /**
-     * Test has
-     */
     public function testHas(): void
     {
         $redis = Cache::pool('redis');

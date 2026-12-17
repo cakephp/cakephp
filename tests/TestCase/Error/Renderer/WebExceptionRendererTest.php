@@ -91,9 +91,6 @@ class WebExceptionRendererTest extends TestCase
         Configure::write('debug', true);
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -146,9 +143,6 @@ class WebExceptionRendererTest extends TestCase
         );
     }
 
-    /**
-     * testTemplatePath
-     */
     public function testTemplatePath(): void
     {
         $request = (new ServerRequest())

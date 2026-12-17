@@ -52,9 +52,6 @@ class RunnerTest extends TestCase
      */
     protected $fail;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

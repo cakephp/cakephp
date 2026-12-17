@@ -61,8 +61,6 @@ class SecurityException extends BadRequestException
     }
 
     /**
-     * Set Message
-     *
      * @param string $message Exception message
      */
     public function setMessage(string $message): void
@@ -71,8 +69,6 @@ class SecurityException extends BadRequestException
     }
 
     /**
-     * Set Reason
-     *
      * @param string|null $reason Reason details
      * @return $this
      */

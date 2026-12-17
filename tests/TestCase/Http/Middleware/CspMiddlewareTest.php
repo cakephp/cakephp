@@ -110,9 +110,6 @@ class CspMiddlewareTest extends TestCase
         }
     }
 
-    /**
-     * testPassingACSPBuilderInstance
-     */
     public function testPassingACSPBuilderInstance(): void
     {
         $request = new ServerRequest();

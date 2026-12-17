@@ -43,9 +43,6 @@ class TimeTypeTest extends TestCase
      */
     protected $driver;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -53,26 +50,17 @@ class TimeTypeTest extends TestCase
         $this->driver = $this->createStub(Driver::class);
     }
 
-    /**
-     * Teardown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
         I18n::setLocale(I18n::getDefaultLocale());
     }
 
-    /**
-     * Test getTimeClassName
-     */
     public function testGetTimeClassName(): void
     {
         $this->assertSame(Time::class, $this->type->getTimeClassName());
     }
 
-    /**
-     * Test toPHP
-     */
     public function testToPHP(): void
     {
         $this->assertNull($this->type->toPHP(null, $this->driver));

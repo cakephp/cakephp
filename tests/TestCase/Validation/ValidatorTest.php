@@ -61,9 +61,6 @@ class ValidatorTest extends TestCase
         }
     }
 
-    /**
-     * tests getRequiredMessage
-     */
     public function testGetRequiredMessage(): void
     {
         $validator = new Validator();
@@ -82,9 +79,6 @@ class ValidatorTest extends TestCase
         $this->assertSame('Custom message', $validator->getRequiredMessage('field'));
     }
 
-    /**
-     * tests getNotEmptyMessage
-     */
     public function testGetNotEmptyMessage(): void
     {
         $validator = new Validator();

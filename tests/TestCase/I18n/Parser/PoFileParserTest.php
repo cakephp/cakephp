@@ -38,9 +38,6 @@ class PoFileParserTest extends TestCase
      */
     protected $path;
 
-    /**
-     * Set Up
-     */
     protected function setUp(): void
     {
         parent::setUp();
