@@ -82,7 +82,7 @@ class CursorPaginator extends NumericPaginator
      *
      * @var array<string, mixed>
      */
-    protected array $_defaultConfig = [
+    protected array $defaultConfig = [
         'page' => 1,
         'limit' => 20,
         'maxLimit' => 100,
