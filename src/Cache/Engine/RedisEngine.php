@@ -400,7 +400,7 @@ class RedisEngine extends CacheEngine
 
         $this->_eventClass = CacheAfterSetEvent::class;
         if ($duration === 0) {
-            $success = $this->_Redis->set($key, $value);
+            $success = $this->_Redis->set($key, $value) === true;
             $this->dispatchEvent(CacheAfterSetEvent::NAME, [
                 'key' => $key, 'value' => $value, 'success' => $success, 'ttl' => $duration,
             ]);
@@ -408,7 +408,7 @@ class RedisEngine extends CacheEngine
             return $success;
         }
 
-        $success = $this->_Redis->setEx($key, $duration, $value);
+        $success = $this->_Redis->setEx($key, $duration, $value) === true;
         $this->dispatchEvent(CacheAfterSetEvent::NAME, [
             'key' => $key, 'value' => $value, 'success' => $success, 'ttl' => $duration,
         ]);
@@ -480,7 +480,7 @@ class RedisEngine extends CacheEngine
             $this->_Redis->expire($key, $duration);
         }
 
-        return $value;
+        return is_int($value) ? $value : false;
     }
 
     /**
@@ -507,7 +507,7 @@ class RedisEngine extends CacheEngine
             $this->_Redis->expire($key, $duration);
         }
 
-        return $value;
+        return is_int($value) ? $value : false;
     }
 
     /**

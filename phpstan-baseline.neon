@@ -13,30 +13,6 @@ parameters:
 			path: src/Cache/Engine/RedisEngine.php
 
 		-
-			message: '#^Method Cake\\Cache\\Engine\\RedisEngine\:\:decrement\(\) should return int\|false but returns int\|Redis\|RedisCluster\|false\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Cache/Engine/RedisEngine.php
-
-		-
-			message: '#^Method Cake\\Cache\\Engine\\RedisEngine\:\:increment\(\) should return int\|false but returns int\|Redis\|RedisCluster\|false\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Cache/Engine/RedisEngine.php
-
-		-
-			message: '#^Method Cake\\Cache\\Engine\\RedisEngine\:\:set\(\) should return bool but returns bool\|Redis\|RedisCluster\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Cache/Engine/RedisEngine.php
-
-		-
-			message: '#^Method Cake\\Cache\\Engine\\RedisEngine\:\:set\(\) should return bool but returns bool\|Redis\|RedisCluster\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Cache/Engine/RedisEngine.php
-
-		-
 			message: '#^Unsafe usage of new static\(\)\.$#'
 			identifier: new.static
 			count: 1
@@ -251,18 +227,6 @@ parameters:
 			identifier: constructor.unusedParameter
 			count: 1
 			path: src/View/Form/NullContext.php
-
-		-
-			message: '#^Call to an undefined method DateTimeInterface\:\:setTimezone\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/View/Helper/TimeHelper.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between array and false will always evaluate to false\.$#'
-			identifier: identical.alwaysFalse
-			count: 1
-			path: src/View/View.php
 
 		-
 			message: '#^Cannot access constant class on Closure\|PDO\|resource\.$#'
