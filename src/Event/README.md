@@ -34,10 +34,9 @@ class Orders
 }
 
 $orders = new Orders();
-$orders->getEventManager()->on(function ($event) {
+$orders->getEventManager()->on('Orders.afterPlace', function ($event) {
 	// Do something after the order was placed
-	...
-}, 'Orders.afterPlace');
+});
 
 $orders->placeOrder($order);
 ```
