@@ -406,9 +406,7 @@ class FormProtector
         foreach ($unlockedFields as $name) {
             $node = 0;
             foreach (array_reverse(explode('.', (string)$name)) as $part) {
-                if (!isset($children[$node][$part])) {
-                    $children[$node][$part] = count($children);
-                }
+                $children[$node][$part] ??= count($children);
                 $node = $children[$node][$part];
             }
             $ends[$node] = true;

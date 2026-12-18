@@ -2316,7 +2316,7 @@ class CollectionTest extends TestCase
      * @param iterable $data The data to test with.
      */
     #[DataProvider('integerKeysProvider')]
-    public function testLastNPreservesIntegerKeys($data): void
+    public function testLastNPreservesIntegerKeys(iterable $data): void
     {
         $collection = new Collection($data);
         $this->assertSame([11 => 'b', 12 => 'c'], $collection->takeLast(2)->toArray());
@@ -2328,7 +2328,7 @@ class CollectionTest extends TestCase
      * @param iterable $data The data to test with.
      */
     #[DataProvider('integerKeysProvider')]
-    public function testLastNPreservesIntegerKeysWithOverflow($data): void
+    public function testLastNPreservesIntegerKeysWithOverflow(iterable $data): void
     {
         $collection = new Collection($data);
         $this->assertSame([10 => 'a', 11 => 'b', 12 => 'c'], $collection->takeLast(5)->toArray());
