@@ -106,4 +106,12 @@ enum DriverFeatureEnum: string
      * MariaDB needs this to work around an optimization flaw.
      */
     case SUBQUERY_FILTER_DISTINCT = 'subquery-filter-distinct';
+
+    /**
+     * Named (advisory) locks held by the database session.
+     *
+     * Used by `Cake\Lock\Engine\DatabaseLockEngine`. The SQL comes from the
+     * schema dialect's `acquireLockSql()`, `releaseLockSql()` and `lockStatusSql()`.
+     */
+    case NAMED_LOCKS = 'named-locks';
 }

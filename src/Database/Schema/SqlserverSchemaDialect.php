@@ -977,4 +977,82 @@ class SqlserverSchemaDialect extends SchemaDialect
 
         return $queries;
     }
+
+    /**
+     * @inheritDoc
+     */
+    public function acquireLockSql(string $name, int $timeout = 0): array
+    {
+        return [
+            $this->withoutRowCounts(
+                'DECLARE @result INT; '
+                . "EXEC @result = sp_getapplock @Resource = ?, @LockMode = 'Exclusive', "
+                . "@LockOwner = 'Session', @LockTimeout = ?;",
+                'SELECT CASE WHEN @result >= 0 THEN 1 ELSE 0 END',
+            ),
+            [$this->lockName($name), $timeout * 1000],
+        ];
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function releaseLockSql(string $name): array
+    {
+        $name = $this->lockName($name);
+
+        // Check first, sp_releaseapplock raises an error for locks the session doesn't hold.
+        return [
+            $this->withoutRowCounts(
+                'DECLARE @result INT = -1; '
+                . "IF APPLOCK_MODE('public', ?, 'Session') <> 'NoLock' "
+                . "EXEC @result = sp_releaseapplock @Resource = ?, @LockOwner = 'Session';",
+                'SELECT CASE WHEN @result >= 0 THEN 1 ELSE 0 END',
+            ),
+            [$name, $name],
+        ];
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function lockStatusSql(string $name): array
+    {
+        $name = $this->lockName($name);
+
+        return [
+            "SELECT CASE WHEN APPLOCK_MODE('public', ?, 'Session') <> 'NoLock' THEN 1 "
+            . "WHEN APPLOCK_TEST('public', ?, 'Exclusive', 'Session') = 0 THEN 2 ELSE 0 END",
+            [$name, $name],
+        ];
+    }
+
+    /**
+     * Get the server side name of a lock, limited to 255 characters.
+     *
+     * @param string $name The lock name.
+     * @return string
+     */
+    protected function lockName(string $name): string
+    {
+        return $this->shortenLockName($name, 255);
+    }
+
+    /**
+     * Wrap statements in a batch that suppresses row count messages.
+     *
+     * The previous `NOCOUNT` setting is restored before the final `SELECT`,
+     * so the batch doesn't change it for the rest of the session.
+     *
+     * @param string $statements The statements to run without row counts.
+     * @param string $select The final select returning the result.
+     * @return string
+     */
+    protected function withoutRowCounts(string $statements, string $select): string
+    {
+        return 'DECLARE @nocount INT = @@OPTIONS & 512; SET NOCOUNT ON; '
+            . $statements
+            . ' IF @nocount = 0 SET NOCOUNT OFF; '
+            . $select;
+    }
 }

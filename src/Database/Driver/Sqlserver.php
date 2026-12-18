@@ -292,6 +292,7 @@ class Sqlserver extends Driver
             DriverFeatureEnum::CHECK_CONSTRAINTS => false,
             DriverFeatureEnum::CASE_SENSITIVE_QUOTED_IDENTIFIERS => false,
             DriverFeatureEnum::SUBQUERY_FILTER_DISTINCT => false,
+            DriverFeatureEnum::NAMED_LOCKS => true,
         };
     }
 
