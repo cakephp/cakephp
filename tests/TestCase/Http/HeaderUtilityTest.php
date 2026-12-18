@@ -125,4 +125,18 @@ class HeaderUtilityTest extends TestCase
         ];
         $this->assertEquals($expected, $result);
     }
+
+    /**
+     * Tests that parameterToString() adds the extended parameter only when it has a charset
+     */
+    public function testParameterToString(): void
+    {
+        $this->assertSame('name="plain"', HeaderUtility::parameterToString('name', 'plain', 'UTF-8'));
+        $this->assertSame('name="cafe"', HeaderUtility::parameterToString('name', 'café'));
+        $this->assertSame(
+            "name=\"cafe\"; name*=utf-8''caf%C3%A9",
+            HeaderUtility::parameterToString('name', 'café', 'UTF-8'),
+        );
+        $this->assertSame('name="ab"', HeaderUtility::parameterToString('name', "a\"\r\nb"));
+    }
 }
