@@ -144,6 +144,42 @@ class FormProtectorTest extends TestCase
     }
 
     /**
+     * Test that validate fails cleanly when `_Token.unlocked` is not a string.
+     */
+    public function testValidateInvalidUnlocked(): void
+    {
+        $data = [
+            '_Token' => [
+                'debug' => '',
+                'unlocked' => ['x'],
+                'fields' => 'a5475372b40f6e3ccbf9f8af191f20e1642fd877%3A',
+            ],
+        ];
+        $this->validate($data, '`_Token.unlocked` is invalid.');
+    }
+
+    /**
+     * Test that many posted fields and unlocked names are checked in linear time.
+     */
+    public function testValidateManyUnlockedFieldsIsFast(): void
+    {
+        $data = [];
+        $unlocked = [];
+        for ($i = 0; $i < 20000; $i++) {
+            $data['f' . $i] = 'x';
+            $unlocked[] = 'u' . $i;
+        }
+        $data['_Token'] = [
+            'debug' => '',
+            'unlocked' => implode('|', $unlocked),
+            'fields' => 'deadbeef:',
+        ];
+        $start = microtime(true);
+        (new FormProtector())->validate($data, $this->url, $this->sessionId);
+        $this->assertLessThan(2.0, microtime(true) - $start);
+    }
+
+    /**
      * testValidateObjectDeserialize
      *
      * Test that objects can't be passed into the serialized string. This was a vector for RFI and LFI
