@@ -748,7 +748,7 @@ count = 1
 file = "src/Form/FormProtector.php"
 code = "no-redundant-math"
 message = "Redundant multiplication by `-1`: multiplication by -1 is equivalent to negation."
-count = 3
+count = 2
 
 [[issues]]
 file = "src/Form/FormProtector.php"
