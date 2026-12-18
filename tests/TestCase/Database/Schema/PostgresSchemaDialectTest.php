@@ -234,16 +234,16 @@ SQL;
                 ['type' => 'string', 'length' => 255, 'default' => null],
             ],
             [
-                ['type' => 'CHARACTER VARYING(255)', 'default' => "'it''s'::character varying"],
-                ['type' => 'string', 'length' => 255, 'default' => "it's", 'collate' => 'ja_JP.utf8'],
+                "CHARACTER VARYING(255) DEFAULT 'it''s'::character varying",
+                ['type' => 'string', 'length' => 255, 'default' => "it's"],
             ],
             [
-                ['type' => 'CHARACTER VARYING(255)', 'default' => "'''quoted'''::character varying"],
-                ['type' => 'string', 'length' => 255, 'default' => "'quoted'", 'collate' => 'ja_JP.utf8'],
+                "CHARACTER VARYING(255) DEFAULT '''quoted'''::character varying",
+                ['type' => 'string', 'length' => 255, 'default' => "'quoted'"],
             ],
             [
-                ['type' => 'CHAR(10)'],
-                ['type' => 'char', 'length' => 10, 'collate' => 'ja_JP.utf8'],
+                'CHAR(10)',
+                ['type' => 'string', 'length' => 10],
             ],
             [
                 'CHAR(36)',
@@ -268,8 +268,8 @@ SQL;
                 ['type' => 'text', 'length' => null],
             ],
             [
-                ['type' => 'TEXT', 'default' => "'first line\nsecond line'::text"],
-                ['type' => 'text', 'length' => null, 'default' => "first line\nsecond line", 'collate' => 'ja_JP.utf8'],
+                "TEXT DEFAULT 'first line\nsecond line'::text",
+                ['type' => 'text', 'length' => null, 'default' => "first line\nsecond line"],
             ],
             // Blob
             [
@@ -883,7 +883,7 @@ SQL;
 
     public function testDescribeForeignKeyActions(): void
     {
-        $this->_needsConnection();
+        $this->needsConnection();
         $connection = ConnectionManager::get('test');
         $connection->execute('CREATE TABLE fk_parents (id INTEGER PRIMARY KEY)');
         $connection->execute(

@@ -485,7 +485,7 @@ SQL;
 
     public function testDescribeTableQuotedDefaults(): void
     {
-        $this->_needsConnection();
+        $this->needsConnection();
         $connection = ConnectionManager::get('test');
         $connection->execute(
             "CREATE TABLE quoted_defaults (id INTEGER PRIMARY KEY, active BOOLEAN DEFAULT '1', " .
@@ -852,7 +852,7 @@ SQL;
 
     public function testDescribeForeignKeyActions(): void
     {
-        $this->_needsConnection();
+        $this->needsConnection();
         $connection = ConnectionManager::get('test');
         $connection->execute('CREATE TABLE fk_parents (id INTEGER PRIMARY KEY)');
         $connection->execute(
