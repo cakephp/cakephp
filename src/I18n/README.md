@@ -38,12 +38,11 @@ about expected folder structure and file naming.
 
 ```php
 echo __(
-    'Hi {0,string}, your balance on the {1,date} is {2,number,currency}',
-    ['Charles', '2014-01-13 11:12:00', 1354.37]
+    'Hi {0}, your balance on the {1,date} is {2,number,currency}',
+    ['Charles', new DateTime('2014-01-13 11:12:00'), 1354.37]
 );
 
-// Returns
-Hi Charles, your balance on the Jan 13, 2014, 11:12 AM is $ 1,354.37
+// Outputs: Hi Charles, your balance on the Jan 13, 2014 is $1,354.37
 ```
 
 ### Creating Your Own Translators
@@ -52,7 +51,7 @@ Hi Charles, your balance on the Jan 13, 2014, 11:12 AM is $ 1,354.37
 use Cake\I18n\I18n;
 use Cake\I18n\Package;
 
-I18n::translator('animals', 'fr_FR', function () {
+I18n::setTranslator('animals', function () {
     $package = new Package(
         'default', // The formatting strategy (ICU)
         'default', // The fallback domain
@@ -60,21 +59,23 @@ I18n::translator('animals', 'fr_FR', function () {
     $package->setMessages([
         'Dog' => 'Chien',
         'Cat' => 'Chat',
-        'Bird' => 'Oiseau'
-        ...
+        'Bird' => 'Oiseau',
+        // ...
     ]);
 
     return $package;
-});
+}, 'fr_FR');
 
-I18n::getLocale('fr_FR');
+I18n::setLocale('fr_FR');
 __d('animals', 'Dog'); // Returns "Chien"
 ```
 
 ### Formatting Time
 
 ```php
-$time = Time::now();
+use Cake\I18n\DateTime;
+
+$time = DateTime::now();
 echo $time; // shows '4/20/14, 10:10 PM' for the en-US locale
 ```
 
