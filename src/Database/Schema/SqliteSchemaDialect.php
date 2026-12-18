@@ -264,17 +264,17 @@ class SqliteSchemaDialect extends SchemaDialect
             return null;
         }
 
+        // Remove quotes
+        if (is_string($default) && preg_match("/^'(.*)'$/s", $default, $matches)) {
+            $default = str_replace("''", "'", $matches[1]);
+        }
+
         if ($type !== null && strtolower($type) === TableSchemaInterface::TYPE_BOOLEAN) {
             if ($default === '0' || $default === '1') {
                 return (int)$default;
             }
 
             return (int)filter_var($default, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
-        }
-
-        // Remove quotes
-        if (is_string($default) && preg_match("/^'(.*)'$/", $default, $matches)) {
-            return str_replace("''", "'", $matches[1]);
         }
 
         return $default;

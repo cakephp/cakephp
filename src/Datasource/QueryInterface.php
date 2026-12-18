@@ -341,7 +341,7 @@ interface QueryInterface
      *      'author_id' => notEquals(1),
      *      'OR' => ['published' => true, 'posted' => lessThan(new DateTime('now'))],
      *      'NOT' => ['title' => 'Hello']
-     *  ], ['published' => boolean, 'posted' => 'datetime']
+     *  ], ['published' => 'boolean', 'posted' => 'datetime']);
      * ```
      *
      * The previous example produces:

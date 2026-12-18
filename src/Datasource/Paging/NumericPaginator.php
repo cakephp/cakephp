@@ -245,7 +245,7 @@ class NumericPaginator implements PaginatorInterface
      *
      * ```
      * $query = $this->Articles->find('popular')->matching('Tags', function ($q) {
-     *   return $q->where(['name' => 'CakePHP'])
+     *   return $q->where(['name' => 'CakePHP']);
      * });
      * $results = $paginator->paginate($query);
      * ```

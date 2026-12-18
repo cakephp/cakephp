@@ -266,8 +266,8 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      *
      * ```
      *  $items = [
-     *      ['comment' => ['votes' => [['value' => 1], ['value' => 2], ['value' => 3]]],
-     *      ['comment' => ['votes' => [['value' => 4]],
+     *      ['comment' => ['votes' => [['value' => 1], ['value' => 2], ['value' => 3]]]],
+     *      ['comment' => ['votes' => [['value' => 4]]]],
      * ];
      * $extracted = (new Collection($items))->extract('comment.votes.{*}.value');
      *
@@ -371,9 +371,9 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * ```
      * $items = [
      *  ['invoice' => ['total' => 400]],
-     *  ['invoice' => ['total' => 500]]
-     *  ['invoice' => ['total' => 100]]
-     *  ['invoice' => ['total' => 333]]
+     *  ['invoice' => ['total' => 500]],
+     *  ['invoice' => ['total' => 100]],
+     *  ['invoice' => ['total' => 333]],
      *  ['invoice' => ['total' => 200]]
      * ];
      *
@@ -507,8 +507,8 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * // Result will look like this when converted to array
      * [
      *  1 => ['id' => 1, 'name' => 'foo'],
-     *  3 => ['id' => 3, 'name' => 'baz'],
      *  2 => ['id' => 2, 'name' => 'bar'],
+     *  3 => ['id' => 3, 'name' => 'baz'],
      * ];
      * ```
      *
@@ -652,7 +652,7 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      *     ['comment' => ['body' => 'very cool', 'user' => ['name' => 'Renan']]],
      * ];
      *
-     * $extracted = (new Collection($items))->match(['user.name' => 'Renan']);
+     * $extracted = (new Collection($items))->match(['comment.user.name' => 'Renan']);
      *
      * // Result will look like this when converted to array
      * [
@@ -1010,14 +1010,14 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * ### Example:
      *
      * ```
-     * $items [[1, 2, 3], [4, 5]];
+     * $items = [[1, 2, 3], [4, 5]];
      * $unfold = (new Collection($items))->unfold(); // Returns [1, 2, 3, 4, 5]
      * ```
      *
      * Using a transformer
      *
      * ```
-     * $items [1, 2, 3];
+     * $items = [1, 2, 3];
      * $allItems = (new Collection($items))->unfold(function ($page) {
      *  return $service->fetchPage($page)->toArray();
      * });
@@ -1096,7 +1096,7 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * ### Example:
      *
      * ```
-     * $items [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+     * $items = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
      * $chunked = (new Collection($items))->chunk(3)->toList();
      * // Returns [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11]]
      * ```
@@ -1112,7 +1112,7 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * ### Example:
      *
      * ```
-     * $items ['a' => 1, 'b' => 2, 'c' => 3, 'd' => 4, 'e' => 5, 'f' => 6];
+     * $items = ['a' => 1, 'b' => 2, 'c' => 3, 'd' => 4, 'e' => 5, 'f' => 6];
      * $chunked = (new Collection($items))->chunkWithKeys(3)->toList();
      * // Returns [['a' => 1, 'b' => 2, 'c' => 3], ['d' => 4, 'e' => 5, 'f' => 6]]
      * ```
@@ -1129,7 +1129,7 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      * ### Example:
      *
      * ```
-     * $items [1, 2, 3];
+     * $items = [1, 2, 3];
      * (new Collection($items))->isEmpty(); // false
      * ```
      *
@@ -1157,7 +1157,7 @@ interface CollectionInterface extends Iterator, JsonSerializable, Countable
      *       ['Product A', '200', '100', '50'],
      *       ['Product B', '300', '200', '100'],
      *       ['Product C', '400', '300', '200'],
-     * ]
+     * ];
      *
      * $transpose = (new Collection($items))->transpose()->toList();
      *

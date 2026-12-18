@@ -123,7 +123,7 @@ class FlashMessage
      * The following options will be set by default if unset:
      * ```
      * 'element' => 'error',
-     * `params' => ['code' => $exception->getCode()]
+     * 'params' => ['code' => $exception->getCode()]
      * ```
      *
      * @param \Throwable $exception Exception instance.
