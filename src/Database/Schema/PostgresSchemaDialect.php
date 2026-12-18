@@ -396,11 +396,11 @@ class PostgresSchemaDialect extends SchemaDialect
         }
 
         // Remove quotes and postgres casts
-        return preg_replace(
-            "/^'(.*)'(?:::.*)$/",
-            '$1',
-            $default,
-        );
+        if (preg_match("/^'(.*)'(?:::.*)$/s", $default, $matches)) {
+            return str_replace("''", "'", $matches[1]);
+        }
+
+        return $default;
     }
 
     /**
@@ -691,6 +691,9 @@ class PostgresSchemaDialect extends SchemaDialect
         }
         if ($clause === 'c') {
             return TableSchema::ACTION_CASCADE;
+        }
+        if ($clause === 'd') {
+            return TableSchema::ACTION_SET_DEFAULT;
         }
 
         return TableSchema::ACTION_SET_NULL;

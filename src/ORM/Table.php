@@ -1448,7 +1448,7 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      *  'group_1' => [
      *      1 => 'value for id 1',
      *      2 => 'value for id 2',
-     *  ]
+     *  ],
      *  'group_2' => [
      *      4 => 'value for id 4'
      *  ]
