@@ -268,9 +268,10 @@ class Sqlite extends Driver
                 $expression->setName('DATETIME')->add(["'now'" => 'literal']);
                 break;
             case 'RAND':
+                // RANDOM() returns a 64-bit integer, its lower 53 bits give a float in [0, 1)
                 $expression
-                    ->setName('ABS')
-                    ->add(['RANDOM() % 1' => 'literal'], [], true);
+                    ->setName('')
+                    ->add(['(RANDOM() & 9007199254740991) / 9007199254740992.0' => 'literal'], [], true);
                 break;
             case 'CURRENT_DATE':
                 $expression->setName('DATE')->add(["'now'" => 'literal']);
