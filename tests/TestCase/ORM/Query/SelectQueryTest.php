@@ -1494,7 +1494,7 @@ class SelectQueryTest extends TestCase
     public function testHydrateCustomObject(): void
     {
         // phpcs:ignore
-        $class = (new class extends Entity {})::class;
+        $class = (new class () extends Entity {})::class;
         $table = $this->getTableLocator()->get('articles', [
             'table' => 'articles',
             'entityClass' => '\\' . $class,
@@ -1520,8 +1520,8 @@ class SelectQueryTest extends TestCase
     public function testHydrateHasManyCustomEntity(): void
     {
         // phpcs:disable
-        $authorEntity = (new class extends Entity {})::class;
-        $articleEntity = (new class extends Entity {})::class;
+        $authorEntity = (new class () extends Entity {})::class;
+        $articleEntity = (new class () extends Entity {})::class;
         // phpcs:enable
         $table = $this->getTableLocator()->get('authors', [
             'entityClass' => '\\' . $authorEntity,
@@ -1558,7 +1558,7 @@ class SelectQueryTest extends TestCase
     public function testHydrateBelongsToCustomEntity(): void
     {
         // phpcs:ignore
-        $authorEntity = (new class extends Entity {})::class;
+        $authorEntity = (new class () extends Entity {})::class;
         $table = $this->getTableLocator()->get('articles');
         $this->getTableLocator()->get('authors', [
             'entityClass' => '\\' . $authorEntity,
@@ -4246,10 +4246,10 @@ class SelectQueryTest extends TestCase
         );
         $this->skipIf(
             (
-                $this->connection->getDriver() instanceof Mysql ||
-                $this->connection->getDriver() instanceof Sqlite
-            ) &&
-            !$this->connection->getDriver()->supports(DriverFeature::WINDOW),
+                $this->connection->getDriver() instanceof Mysql
+                || $this->connection->getDriver() instanceof Sqlite
+            )
+            && !$this->connection->getDriver()->supports(DriverFeature::WINDOW),
             'The current driver does not support window functions.',
         );
 

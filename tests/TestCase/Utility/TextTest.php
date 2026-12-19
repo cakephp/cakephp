@@ -498,12 +498,12 @@ TEXT;
         $this->assertTextEquals($expected, $result, 'Text not wrapped.');
 
         $result = Text::wrap($text, ['width' => 20, 'wordWrap' => false]);
-        $expected = 'This is the song th' . "\n" .
-            'at never ends. This' . "\n" .
-            ' is the song that n' . "\n" .
-            'ever ends. This is ' . "\n" .
-            'the song that never' . "\n" .
-            ' ends.';
+        $expected = 'This is the song th' . "\n"
+            . 'at never ends. This' . "\n"
+            . ' is the song that n' . "\n"
+            . 'ever ends. This is ' . "\n"
+            . 'the song that never' . "\n"
+            . ' ends.';
         $this->assertTextEquals($expected, $result, 'Text not wrapped.');
     }
 

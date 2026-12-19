@@ -1695,32 +1695,32 @@ SQL;
             [
                 'author_id_idx',
                 ['type' => 'foreign', 'columns' => ['author_id'], 'references' => ['authors', 'id']],
-                'CONSTRAINT `author_id_idx` FOREIGN KEY (`author_id`) ' .
-                'REFERENCES `authors` (`id`) ON UPDATE RESTRICT ON DELETE RESTRICT',
+                'CONSTRAINT `author_id_idx` FOREIGN KEY (`author_id`) '
+                . 'REFERENCES `authors` (`id`) ON UPDATE RESTRICT ON DELETE RESTRICT',
             ],
             [
                 'author_id_idx',
                 ['type' => 'foreign', 'columns' => ['author_id'], 'references' => ['authors', 'id'], 'update' => 'cascade'],
-                'CONSTRAINT `author_id_idx` FOREIGN KEY (`author_id`) ' .
-                'REFERENCES `authors` (`id`) ON UPDATE CASCADE ON DELETE RESTRICT',
+                'CONSTRAINT `author_id_idx` FOREIGN KEY (`author_id`) '
+                . 'REFERENCES `authors` (`id`) ON UPDATE CASCADE ON DELETE RESTRICT',
             ],
             [
                 'author_id_idx',
                 ['type' => 'foreign', 'columns' => ['author_id'], 'references' => ['authors', 'id'], 'update' => 'restrict'],
-                'CONSTRAINT `author_id_idx` FOREIGN KEY (`author_id`) ' .
-                'REFERENCES `authors` (`id`) ON UPDATE RESTRICT ON DELETE RESTRICT',
+                'CONSTRAINT `author_id_idx` FOREIGN KEY (`author_id`) '
+                . 'REFERENCES `authors` (`id`) ON UPDATE RESTRICT ON DELETE RESTRICT',
             ],
             [
                 'author_id_idx',
                 ['type' => 'foreign', 'columns' => ['author_id'], 'references' => ['authors', 'id'], 'update' => 'setNull'],
-                'CONSTRAINT `author_id_idx` FOREIGN KEY (`author_id`) ' .
-                'REFERENCES `authors` (`id`) ON UPDATE SET NULL ON DELETE RESTRICT',
+                'CONSTRAINT `author_id_idx` FOREIGN KEY (`author_id`) '
+                . 'REFERENCES `authors` (`id`) ON UPDATE SET NULL ON DELETE RESTRICT',
             ],
             [
                 'author_id_idx',
                 ['type' => 'foreign', 'columns' => ['author_id'], 'references' => ['authors', 'id'], 'update' => 'noAction'],
-                'CONSTRAINT `author_id_idx` FOREIGN KEY (`author_id`) ' .
-                'REFERENCES `authors` (`id`) ON UPDATE NO ACTION ON DELETE RESTRICT',
+                'CONSTRAINT `author_id_idx` FOREIGN KEY (`author_id`) '
+                . 'REFERENCES `authors` (`id`) ON UPDATE NO ACTION ON DELETE RESTRICT',
             ],
             [
                 'author_id_check',
@@ -2203,6 +2203,8 @@ SQL;
 // phpcs:disable
 class PDOMocked extends PDO
 {
-    public function quoteIdentifier(): void {}
+    public function quoteIdentifier(): void
+    {
+    }
 }
 // phpcs:enable

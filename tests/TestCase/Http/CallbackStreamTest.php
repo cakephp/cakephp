@@ -226,7 +226,7 @@ class CallbackStreamTest extends TestCase
     public static function phpCallbacksForStreams(): array
     {
         $class = self::class;
-        $instance = new class {
+        $instance = new class () {
             public function sampleCallback(): string
             {
                 return 'instance';
@@ -238,7 +238,7 @@ class CallbackStreamTest extends TestCase
             'static-method' => [[$class, 'sampleStaticCallback'], $class . '::sampleStaticCallback'],
             'static-string' => [$class . '::sampleStaticCallback', $class . '::sampleStaticCallback'],
             'function-name' => ['phpversion', PHP_VERSION],
-            'invokable' => [new class {
+            'invokable' => [new class () {
                 public function __invoke(): string
                 {
                     return 'invoked';

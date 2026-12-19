@@ -630,8 +630,8 @@ class Text
                 if ($truncate === '') {
                     if (
                         !preg_match(
-                            '/^(area|base|basefont|br|col|embed|frame|hr|img|input|isindex|link|meta|param' .
-                                '|source|track|wbr)$/i',
+                            '/^(area|base|basefont|br|col|embed|frame|hr|img|input|isindex|link|meta|param'
+                                . '|source|track|wbr)$/i',
                             $tag[2],
                         )
                     ) {

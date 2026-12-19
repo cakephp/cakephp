@@ -37,7 +37,7 @@ class EventDispatcherTraitTest extends TestCase
     {
         parent::setUp();
 
-        $this->subject = new class {
+        $this->subject = new class () {
             use EventDispatcherTrait;
         };
     }

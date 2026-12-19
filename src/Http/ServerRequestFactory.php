@@ -108,8 +108,8 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
         $override = false;
 
         if (
-            in_array($method, ['PUT', 'DELETE', 'PATCH'], true) &&
-            str_starts_with((string)$request->contentType(), 'application/x-www-form-urlencoded')
+            in_array($method, ['PUT', 'DELETE', 'PATCH'], true)
+            && str_starts_with((string)$request->contentType(), 'application/x-www-form-urlencoded')
         ) {
             $data = (string)$request->getBody();
             parse_str($data, $parsedBody);
@@ -127,8 +127,8 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
         }
 
         if (
-            $override &&
-            !in_array($request->getMethod(), ['PUT', 'POST', 'DELETE', 'PATCH'], true)
+            $override
+            && !in_array($request->getMethod(), ['PUT', 'POST', 'DELETE', 'PATCH'], true)
         ) {
             $parsedBody = [];
         }
@@ -255,8 +255,8 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
      */
     protected static function isFileSpecification(array $files): bool
     {
-        return isset($files['tmp_name'], $files['size'], $files['error']) &&
-            static::isFileAttributeTree($files['tmp_name'], $files['size'], $files['error']);
+        return isset($files['tmp_name'], $files['size'], $files['error'])
+            && static::isFileAttributeTree($files['tmp_name'], $files['size'], $files['error']);
     }
 
     /**
@@ -269,9 +269,9 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
     protected static function isFileAttributeTree(mixed $tmpName, mixed $size, mixed $error): bool
     {
         if (!is_array($tmpName)) {
-            return is_string($tmpName) &&
-                (is_int($size) || (is_string($size) && ctype_digit($size))) &&
-                (is_int($error) || (is_string($error) && ctype_digit($error)));
+            return is_string($tmpName)
+                && (is_int($size) || (is_string($size) && ctype_digit($size)))
+                && (is_int($error) || (is_string($error) && ctype_digit($error)));
         }
         if (!is_array($size) || !is_array($error)) {
             return false;
@@ -279,8 +279,8 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
 
         return array_all(
             $tmpName,
-            static fn($value, $key): bool => array_key_exists($key, $size) && array_key_exists($key, $error) &&
-                static::isFileAttributeTree($value, $size[$key], $error[$key]),
+            static fn($value, $key): bool => array_key_exists($key, $size) && array_key_exists($key, $error)
+                && static::isFileAttributeTree($value, $size[$key], $error[$key]),
         );
     }
 

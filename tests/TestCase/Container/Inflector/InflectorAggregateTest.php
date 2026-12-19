@@ -36,7 +36,7 @@ class InflectorAggregateTest extends TestCase
     public function testAggregateIteratesAndInflectsOnObject(): void
     {
         $aggregate = new InflectorAggregate();
-        $containerAware = new class implements ContainerAwareInterface {
+        $containerAware = new class () implements ContainerAwareInterface {
             public ?ContainerInterface $container = null;
 
             public function getContainer(): ContainerInterface
