@@ -45,9 +45,6 @@ class RedirectRouteTest extends TestCase
         $this->builder->connect('/{controller}/{action}/*');
     }
 
-    /**
-     * test match
-     */
     public function testMatch(): void
     {
         $route = new RedirectRoute('/home', ['controller' => 'Posts']);

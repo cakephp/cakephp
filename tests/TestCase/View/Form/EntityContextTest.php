@@ -42,9 +42,6 @@ class EntityContextTest extends TestCase
      */
     protected array $fixtures = ['core.Articles', 'core.Comments', 'core.Tags', 'core.ArticlesTags'];
 
-    /**
-     * tests getRequiredMessage
-     */
     public function testGetRequiredMessage(): void
     {
         $this->_setupTables();
@@ -83,9 +80,6 @@ class EntityContextTest extends TestCase
         $this->assertEquals(['id'], $context->getPrimaryKey());
     }
 
-    /**
-     * Test isPrimaryKey
-     */
     public function testIsPrimaryKey(): void
     {
         $this->_setupTables();
@@ -1095,9 +1089,6 @@ class EntityContextTest extends TestCase
         $this->assertEquals($expected, $context->attributes('tags.0._joinData.article_id'));
     }
 
-    /**
-     * Test hasError
-     */
     public function testHasError(): void
     {
         $this->_setupTables();
@@ -1144,9 +1135,6 @@ class EntityContextTest extends TestCase
         $this->assertFalse($context->hasError('no.nope'));
     }
 
-    /**
-     * Test error
-     */
     public function testError(): void
     {
         $this->_setupTables();

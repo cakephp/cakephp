@@ -26,9 +26,6 @@ use Cake\TestSuite\TestCase;
  */
 class SubjectFilterDecoratorTest extends TestCase
 {
-    /**
-     * testCanTrigger
-     */
     public function testCanTrigger(): void
     {
         $event = new Event('decorator.test', $this);

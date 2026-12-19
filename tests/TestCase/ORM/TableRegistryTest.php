@@ -44,9 +44,6 @@ class TableRegistryTest extends TestCase
         $this->_originalLocator = TableRegistry::getTableLocator();
     }
 
-    /**
-     * tear down
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

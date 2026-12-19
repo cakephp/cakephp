@@ -112,9 +112,6 @@ class TimeTest extends TestCase
         $this->assertTimeFormat('13:59:28', $time->i18nFormat(IntlDateFormatter::MEDIUM));
     }
 
-    /**
-     * testI18nFormatUsingSystemLocale
-     */
     public function testI18nFormatUsingSystemLocale(): void
     {
         $time = new Time('12:00:00');

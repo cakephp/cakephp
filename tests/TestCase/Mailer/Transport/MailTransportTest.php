@@ -35,9 +35,6 @@ class MailTransportTest extends TestCase
      */
     protected $MailTransport;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

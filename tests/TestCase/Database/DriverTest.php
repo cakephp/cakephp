@@ -48,9 +48,6 @@ class DriverTest extends TestCase
      */
     protected $driver;
 
-    /**
-     * Setup.
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -88,9 +85,6 @@ class DriverTest extends TestCase
         }
     }
 
-    /**
-     * Test the constructor.
-     */
     public function testConstructor(): void
     {
         $driver = new StubDriver(['quoteIdentifiers' => true]);

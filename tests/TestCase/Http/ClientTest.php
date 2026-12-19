@@ -797,9 +797,6 @@ class ClientTest extends TestCase
         $this->assertSame($result, $response);
     }
 
-    /**
-     * test redirects
-     */
     public function testRedirects(): void
     {
         $url = 'http://cakephp.org';
@@ -1020,9 +1017,6 @@ class ClientTest extends TestCase
         $this->assertTrue($cookies->has('target'));
     }
 
-    /**
-     * testSendRequest
-     */
     public function testSendRequest(): void
     {
         $response = new Response();

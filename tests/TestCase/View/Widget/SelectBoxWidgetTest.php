@@ -54,9 +54,6 @@ class SelectBoxWidgetTest extends TestCase
         $this->templates = new StringTemplate($templates);
     }
 
-    /**
-     * test render no options
-     */
     public function testRenderNoOptions(): void
     {
         $select = new SelectBoxWidget($this->templates);

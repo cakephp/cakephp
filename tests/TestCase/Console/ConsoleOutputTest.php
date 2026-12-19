@@ -34,9 +34,6 @@ class ConsoleOutputTest extends TestCase
      */
     protected $output;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -46,9 +43,6 @@ class ConsoleOutputTest extends TestCase
         $this->output->setOutputAs(ConsoleOutput::COLOR);
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

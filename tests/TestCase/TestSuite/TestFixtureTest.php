@@ -46,18 +46,12 @@ class TestFixtureTest extends TestCase
      */
     protected array $fixtures = ['core.Articles', 'core.Posts'];
 
-    /**
-     * Set up
-     */
     protected function setUp(): void
     {
         parent::setUp();
         Log::reset();
     }
 
-    /**
-     * Tear down
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

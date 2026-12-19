@@ -36,9 +36,6 @@ class UuidTypeTest extends TestCase
      */
     protected $driver;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -46,9 +43,6 @@ class UuidTypeTest extends TestCase
         $this->driver = $this->createStub(Driver::class);
     }
 
-    /**
-     * Test toPHP
-     */
     public function testToPHP(): void
     {
         $this->assertNull($this->type->toPHP(null, $this->driver));

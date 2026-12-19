@@ -92,8 +92,6 @@ class ClientEvent extends Event
     }
 
     /**
-     * Set the adapter options.
-     *
      * @return $this
      */
     public function setAdapterOptions(array $options = [])

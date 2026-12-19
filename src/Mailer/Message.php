@@ -398,8 +398,6 @@ class Message implements JsonSerializable
     }
 
     /**
-     * Sets return path.
-     *
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
      * @param string|null $name Name
@@ -626,8 +624,6 @@ class Message implements JsonSerializable
     }
 
     /**
-     * Set email
-     *
      * @param string $varName Property name
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
@@ -710,8 +706,6 @@ class Message implements JsonSerializable
     }
 
     /**
-     * Add email
-     *
      * @param string $varName Property name
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
@@ -742,8 +736,6 @@ class Message implements JsonSerializable
     }
 
     /**
-     * Sets subject.
-     *
      * @param string $subject Subject string.
      * @return $this
      */
@@ -979,8 +971,6 @@ class Message implements JsonSerializable
     }
 
     /**
-     * Sets email format.
-     *
      * @param string $format Formatting string.
      * @return $this
      * @throws \InvalidArgumentException
@@ -1018,8 +1008,6 @@ class Message implements JsonSerializable
     }
 
     /**
-     * Sets message ID.
-     *
      * @param string|bool $message True to generate a new Message-ID, False to ignore (not send in email),
      *   String to set as Message-ID.
      * @return $this
@@ -1050,8 +1038,6 @@ class Message implements JsonSerializable
     }
 
     /**
-     * Sets domain.
-     *
      * Domain as top level (the part after @).
      *
      * @param string $domain Manually set the domain for CLI mailing.
@@ -1179,8 +1165,6 @@ class Message implements JsonSerializable
     }
 
     /**
-     * Add attachment.
-     *
      * @param \Psr\Http\Message\UploadedFileInterface|string $path Path to the file or UploadedFileInterface instance.
      * @param string|null $name Overrides the attachment name.
      * @param string|null $mimetype Mimetype of the file.
@@ -1208,8 +1192,6 @@ class Message implements JsonSerializable
     }
 
     /**
-     * Add attachments
-     *
      * @param array $attachments Array of filenames.
      * @return $this
      * @throws \InvalidArgumentException
@@ -1426,8 +1408,6 @@ class Message implements JsonSerializable
     }
 
     /**
-     * Sets priority.
-     *
      * @param int|null $priority 1 (highest) to 5 (lowest)
      * @return $this
      */

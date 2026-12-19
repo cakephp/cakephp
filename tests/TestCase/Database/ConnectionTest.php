@@ -407,9 +407,6 @@ class ConnectionTest extends TestCase
         $this->assertEquals($data, $rows[0]);
     }
 
-    /**
-     * Tests insertQuery
-     */
     public function testInsertQuery(): void
     {
         $data = ['id' => '3', 'title' => 'a title', 'body' => 'a body'];

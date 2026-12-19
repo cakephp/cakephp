@@ -29,9 +29,6 @@ class StringTemplateTest extends TestCase
      */
     protected $template;
 
-    /**
-     * setUp
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -81,9 +78,6 @@ class StringTemplateTest extends TestCase
         $this->template->add($templates);
     }
 
-    /**
-     * Test remove.
-     */
     public function testRemove(): void
     {
         $templates = [

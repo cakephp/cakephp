@@ -54,9 +54,6 @@ class CookieCollectionTest extends TestCase
         $this->assertCount(2, $collection);
     }
 
-    /**
-     * Test iteration
-     */
     public function testIteration(): void
     {
         $cookies = [

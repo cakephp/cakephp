@@ -584,9 +584,6 @@ class NumericPaginatorTest extends TestCase
         $this->assertSame([], $pagingParams['completeSort']);
     }
 
-    /**
-     * Test combined sort format with sortableFields
-     */
     public function testCombinedSortFormatWithSortableFields(): void
     {
         $table = $this->getTableLocator()->get('PaginatorPosts');

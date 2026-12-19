@@ -72,9 +72,6 @@ class EnumTypeTest extends TestCase
      */
     protected $FeaturedTags;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

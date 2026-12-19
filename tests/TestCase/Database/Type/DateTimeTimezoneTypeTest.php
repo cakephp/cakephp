@@ -38,9 +38,6 @@ class DateTimeTimezoneTypeTest extends TestCase
      */
     protected $driver;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

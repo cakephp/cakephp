@@ -38,8 +38,6 @@ trait LocatorAwareTrait
     protected ?LocatorInterface $_tableLocator = null;
 
     /**
-     * Sets the table locator.
-     *
      * @param \Cake\ORM\Locator\LocatorInterface $tableLocator LocatorInterface instance.
      * @return $this
      */

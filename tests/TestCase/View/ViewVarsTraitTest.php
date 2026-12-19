@@ -31,9 +31,6 @@ class ViewVarsTraitTest extends TestCase
      */
     protected $subject;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

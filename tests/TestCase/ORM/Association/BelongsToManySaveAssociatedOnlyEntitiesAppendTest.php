@@ -38,9 +38,6 @@ class BelongsToManySaveAssociatedOnlyEntitiesAppendTest extends TestCase
      */
     protected $article;
 
-    /**
-     * Set up
-     */
     protected function setUp(): void
     {
         parent::setUp();

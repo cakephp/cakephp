@@ -25,9 +25,6 @@ use Cake\TestSuite\TestCase;
  */
 class InsertIteratorTest extends TestCase
 {
-    /**
-     * Test insert simple path
-     */
     public function testInsertSimplePath(): void
     {
         $items = [
@@ -44,9 +41,6 @@ class InsertIteratorTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * Test insert deep path
-     */
     public function testInsertDeepPath(): void
     {
         $items = [

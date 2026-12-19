@@ -163,9 +163,6 @@ class TestCaseTest extends TestCase
         $this->assertSame($plugin, Plugin::getCollection()->get('TestPluginTwo'));
     }
 
-    /**
-     * testSkipIf
-     */
     #[WithoutErrorHandler]
     public function testSkipIf(): void
     {
@@ -180,9 +177,6 @@ class TestCaseTest extends TestCase
         $this->assertInstanceOf(Success::class, $result);
     }
 
-    /**
-     * test withErrorReporting
-     */
     public function testWithErrorReporting(): void
     {
         $errorLevel = error_reporting();
@@ -234,9 +228,6 @@ class TestCaseTest extends TestCase
         }
     }
 
-    /**
-     * test deprecated
-     */
     public function testDeprecated(): void
     {
         $this->deprecated(function (): void {
@@ -244,9 +235,6 @@ class TestCaseTest extends TestCase
         });
     }
 
-    /**
-     * test deprecated with assert after trigger warning
-     */
     public function testDeprecatedWithAssertAfterTriggerWarning(): void
     {
         try {
@@ -481,9 +469,6 @@ class TestCaseTest extends TestCase
         $this->clearPlugins();
     }
 
-    /**
-     * testGetMockForModelTable
-     */
     public function testGetMockForModelTable(): void
     {
         $Mock = $this->getMockForModel(

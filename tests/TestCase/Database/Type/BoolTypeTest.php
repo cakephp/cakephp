@@ -37,9 +37,6 @@ class BoolTypeTest extends TestCase
      */
     protected $driver;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

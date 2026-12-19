@@ -28,9 +28,6 @@ use TestApp\Http\TestRequestHandler;
  */
 class SecurityHeadersMiddlewareTest extends TestCase
 {
-    /**
-     * Test adding the security headers
-     */
     public function testAddingSecurityHeaders(): void
     {
         $request = ServerRequestFactory::fromGlobals([

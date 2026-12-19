@@ -70,9 +70,6 @@ class MarshallerTest extends TestCase
      */
     protected $articleTags;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -98,9 +95,6 @@ class MarshallerTest extends TestCase
         $this->articleTags->setEntityClass(OpenArticleEntity::class);
     }
 
-    /**
-     * Teardown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

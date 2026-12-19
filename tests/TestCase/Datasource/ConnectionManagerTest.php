@@ -390,9 +390,6 @@ class ConnectionManagerTest extends TestCase
         $this->assertEquals($expected, $result);
     }
 
-    /**
-     * Test parseDsn invalid.
-     */
     public function testParseDsnInvalid(): void
     {
         $this->expectException(InvalidArgumentException::class);

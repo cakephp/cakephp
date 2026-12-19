@@ -26,9 +26,6 @@ use TestApp\Mailer\TestMailer;
  */
 class MailerAwareTraitTest extends TestCase
 {
-    /**
-     * Test getMailer
-     */
     public function testGetMailer(): void
     {
         $originalAppNamespace = Configure::read('App.namespace');

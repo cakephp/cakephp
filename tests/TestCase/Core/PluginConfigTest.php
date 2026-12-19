@@ -28,9 +28,6 @@ class PluginConfigTest extends TestCase
 
     protected string $originalPluginsConfigContent = '';
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

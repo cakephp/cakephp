@@ -63,9 +63,6 @@ class HelperTest extends TestCase
         unset($this->View);
     }
 
-    /**
-     * Test settings merging
-     */
     public function testSettingsMerging(): void
     {
         $Helper = new TestHelper($this->View, [

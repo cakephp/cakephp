@@ -71,9 +71,6 @@ class ConsoleInputArgumentTest extends TestCase
         );
     }
 
-    /**
-     * Test help.
-     */
     public function testHelp(): void
     {
         $input = new ConsoleInputArgument(
@@ -92,9 +89,6 @@ class ConsoleInputArgumentTest extends TestCase
         $this->assertStringContainsString(' <comment>(separator: ";")</comment>', $output);
     }
 
-    /**
-     * Test usage.
-     */
     public function testUsage(): void
     {
         $input = new ConsoleInputArgument(
@@ -124,9 +118,6 @@ class ConsoleInputArgumentTest extends TestCase
         $this->assertSame('<red|blue>', $output);
     }
 
-    /**
-     * Test valid choice empty.
-     */
     public function testValidChoiceEmpty(): void
     {
         $input = new ConsoleInputArgument(
@@ -223,9 +214,6 @@ class ConsoleInputArgumentTest extends TestCase
         $input->validChoice($value);
     }
 
-    /**
-     * Test xml.
-     */
     public function testXml(): void
     {
         $input = new ConsoleInputArgument(

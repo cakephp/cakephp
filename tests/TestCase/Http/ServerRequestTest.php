@@ -55,9 +55,6 @@ class ServerRequestTest extends TestCase
         $this->assertFalse($request->isController('nonExistingController'));
     }
 
-    /**
-     * Test the header detector.
-     */
     public function testHeaderDetector(): void
     {
         $request = new ServerRequest();
@@ -84,9 +81,6 @@ class ServerRequestTest extends TestCase
         $this->assertFalse($request->is('json'));
     }
 
-    /**
-     * Test the accept header detector.
-     */
     public function testAcceptHeaderDetector(): void
     {
         $request = new ServerRequest();
@@ -1038,9 +1032,6 @@ class ServerRequestTest extends TestCase
         $this->assertEquals($expected, $headers);
     }
 
-    /**
-     * Test hasHeader
-     */
     public function testHasHeader(): void
     {
         $request = new ServerRequest(['environment' => [
@@ -1253,9 +1244,6 @@ class ServerRequestTest extends TestCase
         $this->assertSame('default', $request->getQuery('test.2', 'default'));
     }
 
-    /**
-     * Test getQueryParams
-     */
     public function testGetQueryParams(): void
     {
         $get = [
@@ -1521,9 +1509,6 @@ class ServerRequestTest extends TestCase
         $this->assertSame('edit', $request->getParam('action'));
     }
 
-    /**
-     * Test accept language
-     */
     public function testAcceptLanguage(): void
     {
         $request = new ServerRequest();
@@ -1564,9 +1549,6 @@ class ServerRequestTest extends TestCase
         $this->assertFalse($result);
     }
 
-    /**
-     * Test getBody
-     */
     public function testGetBody(): void
     {
         $request = new ServerRequest([
@@ -1577,9 +1559,6 @@ class ServerRequestTest extends TestCase
         $this->assertSame('key=val&some=data', $result->getContents());
     }
 
-    /**
-     * Test withBody
-     */
     public function testWithBody(): void
     {
         $request = new ServerRequest([
@@ -1592,9 +1571,6 @@ class ServerRequestTest extends TestCase
         $this->assertSame($body, $new->getBody());
     }
 
-    /**
-     * Test getUri
-     */
     public function testGetUri(): void
     {
         $request = new ServerRequest(['url' => 'articles/view/3']);
@@ -1603,9 +1579,6 @@ class ServerRequestTest extends TestCase
         $this->assertSame('/articles/view/3', $result->getPath());
     }
 
-    /**
-     * Test withUri
-     */
     public function testWithUri(): void
     {
         $request = new ServerRequest([
@@ -1745,9 +1718,6 @@ class ServerRequestTest extends TestCase
         $this->assertSame('red', $cookies->get('color')->getValue());
     }
 
-    /**
-     * TestAllowMethod
-     */
     public function testAllowMethod(): void
     {
         $request = new ServerRequest(['environment' => [

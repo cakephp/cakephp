@@ -56,9 +56,6 @@ class HasOneTest extends TestCase
      */
     protected $listenerCalled = false;
 
-    /**
-     * Set up
-     */
     protected function setUp(): void
     {
         parent::setUp();

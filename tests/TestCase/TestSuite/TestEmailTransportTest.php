@@ -24,9 +24,6 @@ use Cake\TestSuite\TestEmailTransport;
 
 class TestEmailTransportTest extends TestCase
 {
-    /**
-     * setUp
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -53,9 +50,6 @@ class TestEmailTransportTest extends TestCase
         ]);
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -66,9 +60,6 @@ class TestEmailTransportTest extends TestCase
         TransportFactory::drop('transport_alternate');
     }
 
-    /**
-     * tests replaceAllTransports
-     */
     public function testReplaceAllTransports(): void
     {
         TestEmailTransport::replaceAllTransports();

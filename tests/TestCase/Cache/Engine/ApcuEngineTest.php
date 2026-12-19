@@ -327,9 +327,6 @@ class ApcuEngineTest extends TestCase
         $this->assertNull(Cache::read('test_groups', 'apcu_groups'));
     }
 
-    /**
-     * Test add
-     */
     public function testAdd(): void
     {
         Cache::delete('test_add_key', 'apcu');
