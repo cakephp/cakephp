@@ -60,7 +60,7 @@ class Mariadb extends Mysql
      */
     public function supports(DriverFeature $feature): bool
     {
-        $versionCompare = fn() => version_compare(
+        $versionCompare = fn(): bool => version_compare(
             $this->version(),
             $this->featureVersions[$feature->value],
             '>=',

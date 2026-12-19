@@ -1074,7 +1074,7 @@ class Validation
 
         $extension = strtolower(pathinfo($check, PATHINFO_EXTENSION));
 
-        return array_any($extensions, fn(string $value) => $extension === strtolower($value));
+        return array_any($extensions, fn(string $value): bool => $extension === strtolower($value));
     }
 
     /**

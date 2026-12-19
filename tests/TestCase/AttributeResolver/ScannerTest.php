@@ -208,7 +208,7 @@ class ScannerTest extends TestCase
         $results = iterator_to_array($scanner->scanAll(), false);
 
         // Find results from TestPlugin
-        $pluginResults = array_filter($results, fn(AttributeInfo $r) => $r->pluginName === 'TestPlugin');
+        $pluginResults = array_filter($results, fn(AttributeInfo $r): bool => $r->pluginName === 'TestPlugin');
 
         foreach ($pluginResults as $result) {
             $this->assertSame('TestPlugin', $result->pluginName);
@@ -229,7 +229,7 @@ class ScannerTest extends TestCase
 
         $results = iterator_to_array($scanner->scanAll(), false);
 
-        $files = array_unique(array_map(fn(AttributeInfo $r) => basename($r->filePath), $results));
+        $files = array_unique(array_map(fn(AttributeInfo $r): string => basename($r->filePath), $results));
         $this->assertContains('TestController.php', $files);
         $this->assertContains('TestEntity.php', $files);
     }

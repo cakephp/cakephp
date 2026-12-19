@@ -290,7 +290,7 @@ class HasMany extends Association
 
                         return array_any(
                             $currentEntities,
-                            fn($cEntity) => $entity->extract($pkFields) === $cEntity->extract($pkFields),
+                            fn($cEntity): bool => $entity->extract($pkFields) === $cEntity->extract($pkFields),
                         );
                     },
                 )

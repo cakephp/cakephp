@@ -288,7 +288,7 @@ class ResultSetFactoryTest extends TestCase
         $this->assertCount(3, $results);
         $this->assertContainsOnlyInstancesOf(SimpleArticleDto::class, $results->toArray());
         $this->assertSame(1, $results->first()->id);
-        $this->assertSame([1, 2, 3], $results->map(fn(SimpleArticleDto $dto) => $dto->id)->toList());
+        $this->assertSame([1, 2, 3], $results->map(fn(SimpleArticleDto $dto): int => $dto->id)->toList());
     }
 
     /**
