@@ -155,9 +155,11 @@ trait EntityTrait
     protected static array $entityFieldMetadata = [];
 
     /**
-     * Whether guarded writes use a wildcard explicitly set on this instance.
+     * Attribute defaults overridden at runtime on this entity.
+     *
+     * @var array{patchableWildcard?: true}
      */
-    protected bool $patchableWildcardOverridden = false;
+    private array $overriddenDefaults = [];
 
     /**
      * The alias of the repository this entity came from
@@ -197,7 +199,7 @@ trait EntityTrait
         'invalid' => true,
         'patchable' => true,
         'entityFieldMetadata' => true,
-        'patchableWildcardOverridden' => true,
+        'overriddenDefaults' => true,
         'registryAlias' => true,
         'hasBeenVisited' => true,
         'requireFieldPresence' => true,
@@ -1398,14 +1400,14 @@ trait EntityTrait
     }
 
     /**
-     * Stores whether a field value can be changed or set in this entity.
-     * The special field `*` can also be marked as patchable or protected, meaning
-     * that any other field specified before will take its value. For example
-     * `$entity->setPatchable('*', true)` means that any field not specified already
-     * will be patchable by default.
+     * Overrides patchability for this entity, including defaults set by attributes.
      *
-     * You can also call this method with an array of fields, in which case they
-     * will each take the accessibility value specified in the second argument.
+     * Explicit field entries in `$patchable` take precedence over attributes.
+     * Guarded takes precedence over Patchable. A Patchable attribute disables
+     * the inherited wildcard unless the entity declares its own wildcard.
+     *
+     * Passing `'*'` resets all fields, including guarded fields, and the fallback.
+     * Passing `['*']` changes only the fallback for fields without an explicit rule.
      *
      * ### Example:
      *
@@ -1425,7 +1427,7 @@ trait EntityTrait
     {
         $fields = (array)$field;
         if (in_array('*', $fields, true) && static::getEntityFieldMetadata()['suppressDefaultWildcard']) {
-            $this->patchableWildcardOverridden = true;
+            $this->overriddenDefaults['patchableWildcard'] = true;
         }
 
         if ($field === '*') {
@@ -1501,7 +1503,7 @@ trait EntityTrait
     protected function getPatchableWildcard(bool $suppressDefaultWildcard): ?bool
     {
         $wildcard = $this->patchable['*'] ?? null;
-        if ($wildcard === true && $suppressDefaultWildcard && !$this->patchableWildcardOverridden) {
+        if ($wildcard === true && $suppressDefaultWildcard && !isset($this->overriddenDefaults['patchableWildcard'])) {
             return null;
         }
 
