@@ -53,8 +53,8 @@ $text = 'This is the song that never ends.';
 $result = Text::wrap($text, 22);
 
 // Returns
-This is the song
-that never ends.
+// This is the song that
+// never ends.
 ```
 
 Check the [official Text class documentation](https://book.cakephp.org/5/en/core-libraries/text.html)
