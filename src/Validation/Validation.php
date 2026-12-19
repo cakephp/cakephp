@@ -1093,12 +1093,15 @@ class Validation
         }
 
         [$ip, $mask] = explode('/', $check, 2);
+        if (!preg_match('/^[0-9]+$/D', $mask)) {
+            return false;
+        }
 
         if (in_array($type, ['both', 'ipv4'], true) && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
-            return is_numeric($mask) && $mask >= 0 && $mask <= 32;
+            return $mask <= 32;
         }
         if (in_array($type, ['both', 'ipv6'], true) && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
-            return is_numeric($mask) && $mask >= 0 && $mask <= 128;
+            return $mask <= 128;
         }
 
         return false;
