@@ -129,7 +129,7 @@ class CommonTableExpressionQueryTest extends TestCase
     public function testWithRecursiveCte(): void
     {
         $query = $this->connection->selectQuery()
-            ->with(function (CommonTableExpression $cte, SelectQuery $query) {
+            ->with(function (CommonTableExpression $cte, SelectQuery $query): CommonTableExpression {
                 $anchorQuery = $query->select(1);
 
                 $recursiveQuery = $query->getConnection()
@@ -206,7 +206,7 @@ class CommonTableExpressionQueryTest extends TestCase
 
         $query = $this->connection
             ->insertQuery()
-            ->with(function (CommonTableExpression $cte, SelectQuery $query) {
+            ->with(function (CommonTableExpression $cte, SelectQuery $query): CommonTableExpression {
                 return $cte
                     ->name('cte')
                     ->field(['title', 'body'])
@@ -259,7 +259,7 @@ class CommonTableExpressionQueryTest extends TestCase
             ->insert(['title', 'body'])
             ->values(
                 $this->connection->selectQuery()
-                    ->with(function (CommonTableExpression $cte, SelectQuery $query) {
+                    ->with(function (CommonTableExpression $cte, SelectQuery $query): CommonTableExpression {
                         return $cte
                             ->name('cte')
                             ->field(['title', 'body'])
@@ -314,7 +314,7 @@ class CommonTableExpressionQueryTest extends TestCase
         $result->closeCursor();
 
         $query = $this->connection->updateQuery()
-            ->with(function (CommonTableExpression $cte, SelectQuery $query) {
+            ->with(function (CommonTableExpression $cte, SelectQuery $query): CommonTableExpression {
                 $cteQuery = $query
                     ->select('articles.id')
                     ->from('articles')
@@ -326,7 +326,7 @@ class CommonTableExpressionQueryTest extends TestCase
             })
             ->update('articles')
             ->set('published', 'N')
-            ->where(function (QueryExpression $exp, Query $query) {
+            ->where(function (QueryExpression $exp, Query $query): QueryExpression {
                 return $exp->in(
                     'articles.id',
                     $query
@@ -371,7 +371,7 @@ class CommonTableExpressionQueryTest extends TestCase
         $result->closeCursor();
 
         $query = $this->connection->deleteQuery()
-            ->with(function (CommonTableExpression $cte, SelectQuery $query) {
+            ->with(function (CommonTableExpression $cte, SelectQuery $query): CommonTableExpression {
                 $query->select('articles.id')
                     ->from('articles')
                     ->where(['articles.id' => notEquals(1)]);
@@ -381,7 +381,7 @@ class CommonTableExpressionQueryTest extends TestCase
                     ->query($query);
             })
             ->from(['a' => 'articles'])
-            ->where(function (QueryExpression $exp, Query $query) {
+            ->where(function (QueryExpression $exp, Query $query): QueryExpression {
                 return $exp->in(
                     'a.id',
                     $query

@@ -66,7 +66,7 @@ class WindowExpressionTest extends TestCase
             $w->sql(new ValueBinder()),
         );
 
-        $w = new WindowExpression()->partition(function (QueryExpression $expr) {
+        $w = new WindowExpression()->partition(function (QueryExpression $expr): QueryExpression {
             return $expr->add(new AggregateExpression('MyAggregate', ['param']));
         });
         $this->assertEqualsSql(

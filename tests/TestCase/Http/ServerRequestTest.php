@@ -961,7 +961,7 @@ class ServerRequestTest extends TestCase
         $request->clearDetectorCache();
         $this->assertFalse($request->isIndex());
 
-        ServerRequest::addDetector('withParams', function ($request, array $params) {
+        ServerRequest::addDetector('withParams', function ($request, array $params): bool {
             return array_all($params, fn($value, $name): bool => $request->getParam($name) == $value);
         });
 

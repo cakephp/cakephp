@@ -608,12 +608,12 @@ class LinkConstraintTest extends TestCase
         $Articles = $this->getTableLocator()->get('Articles');
         $Articles->hasOne('Comments', [
             'foreignKey' => false,
-            'conditions' => function (QueryExpression $exp, SelectQuery $query) {
+            'conditions' => function (QueryExpression $exp, SelectQuery $query): QueryExpression {
                 $connection = $query->getConnection();
                 $subQuery = $connection
                     ->selectQuery(['RecentComments.id'])
                     ->from(['RecentComments' => 'comments'])
-                    ->where(function (QueryExpression $exp) {
+                    ->where(function (QueryExpression $exp): QueryExpression {
                         return $exp->equals(
                             new IdentifierExpression('Articles.id'),
                             new IdentifierExpression('RecentComments.article_id'),
@@ -644,12 +644,12 @@ class LinkConstraintTest extends TestCase
         $Articles = $this->getTableLocator()->get('Articles');
         $Articles->hasOne('Comments', [
             'foreignKey' => false,
-            'conditions' => function (QueryExpression $exp, SelectQuery $query) {
+            'conditions' => function (QueryExpression $exp, SelectQuery $query): QueryExpression {
                 $connection = $query->getConnection();
                 $subQuery = $connection
                     ->selectQuery(['RecentComments.id'])
                     ->from(['RecentComments' => 'comments'])
-                    ->where(function (QueryExpression $exp) {
+                    ->where(function (QueryExpression $exp): QueryExpression {
                         return $exp->equals(
                             new IdentifierExpression('Articles.id'),
                             new IdentifierExpression('RecentComments.article_id'),
@@ -743,7 +743,7 @@ class LinkConstraintTest extends TestCase
     {
         $Articles = $this->getTableLocator()->get('Articles');
         $Articles->hasOne('Comments', [
-            'conditions' => function (QueryExpression $exp) {
+            'conditions' => function (QueryExpression $exp): QueryExpression {
                 return $exp->notEquals(
                     new IdentifierExpression('Comments.published'),
                     new IdentifierExpression('Articles.published'),
@@ -779,7 +779,7 @@ class LinkConstraintTest extends TestCase
     {
         $Articles = $this->getTableLocator()->get('Articles');
         $Articles->hasOne('Comments', [
-            'conditions' => function (QueryExpression $exp) {
+            'conditions' => function (QueryExpression $exp): QueryExpression {
                 return $exp->equals(
                     new IdentifierExpression('Comments.published'),
                     new IdentifierExpression('Articles.published'),

@@ -55,7 +55,7 @@ class AppTest extends TestCase
     {
         static::setAppNamespace();
         $i = 0;
-        TestApp::$existsInBaseCallback = function ($name, $namespace) use ($existsInBase, $class, $expected, &$i) {
+        TestApp::$existsInBaseCallback = function ($name, $namespace) use ($existsInBase, $class, $expected, &$i): bool {
             if ($i++ === 0) {
                 return $existsInBase;
             }

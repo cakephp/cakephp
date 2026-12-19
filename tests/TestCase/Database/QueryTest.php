@@ -157,7 +157,7 @@ class QueryTest extends TestCase
                     $this->newQuery(),
                 ),
             )
-            ->with(function (CommonTableExpression $cte, Query $query) {
+            ->with(function (CommonTableExpression $cte, Query $query): CommonTableExpression {
                 return $cte
                     ->name('cte2')
                     ->query($query);

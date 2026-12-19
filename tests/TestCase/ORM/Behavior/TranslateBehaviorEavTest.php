@@ -750,7 +750,7 @@ class TranslateBehaviorEavTest extends TestCase
         $results = $table->find()
             ->select(['title', 'body'])
             ->orderBy(['title' => 'asc'])
-            ->contain(['Authors' => function (SelectQuery $q) {
+            ->contain(['Authors' => function (SelectQuery $q): SelectQuery {
                 return $q->select(['id', 'name']);
             }]);
 
