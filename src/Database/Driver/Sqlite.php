@@ -295,10 +295,15 @@ class Sqlite extends Driver
                 break;
             case 'DATE_ADD':
                 $expression
-                    ->setName('DATE')
+                    ->setName('DATETIME')
                     ->setConjunction(',')
                     ->iterateParts(function ($p, $key) {
                         if ($key === 1) {
+                            // SQLite has no modifier for weeks
+                            if (is_string($p) && preg_match('/^(-?[0-9.]+) weeks?$/i', $p, $matches)) {
+                                $p = (float)$matches[1] * 7 . ' days';
+                            }
+
                             return ['value' => $p, 'type' => null];
                         }
 
