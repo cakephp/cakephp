@@ -19,6 +19,8 @@ return RectorConfig::configure()
         cacheDirectory: $cacheDir,
     )
 
+    ->reportUnusedSkips()
+
     ->withPhpSets()
     ->withAttributesSets()
 
@@ -40,12 +42,14 @@ return RectorConfig::configure()
         \Rector\CodeQuality\Rector\Isset_\IssetOnPropertyObjectToPropertyExistsRector::class,
         \Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector::class,
         \Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector::class => [
-            __DIR__ . '/tests/test_app',
+            __DIR__ . '/tests/test_app/TestApp/Controller/TestController.php',
+            __DIR__ . '/tests/test_app/TestApp/Attribute/Resolver/Fixture/TestController.php',
         ],
         \Rector\DeadCode\Rector\ClassMethod\RemoveNullTagValueNodeRector::class,
         \Rector\DeadCode\Rector\ClassMethod\RemoveUnusedConstructorParamRector::class,
         \Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector::class => [
-            __DIR__ . '/tests/test_app',
+            __DIR__ . '/tests/test_app/TestApp/Controller/TestController.php',
+            __DIR__ . '/tests/test_app/TestApp/Attribute/Resolver/Fixture/TestController.php',
         ],
         \Rector\DeadCode\Rector\Node\RemoveNonExistingVarAnnotationRector::class,
         \Rector\Php56\Rector\FuncCall\PowToExpRector::class,
@@ -59,7 +63,12 @@ return RectorConfig::configure()
 
         // Manual - only appliable for part of the code
         \Rector\CodeQuality\Rector\Equal\UseIdenticalOverEqualWithSameTypeRector::class,
-        \Rector\DeadCode\Rector\Expression\RemoveDeadStmtRector::class,
+        \Rector\DeadCode\Rector\Expression\RemoveDeadStmtRector::class => [
+            __DIR__ . '/tests/TestCase/View/CellTest.php',
+            __DIR__ . '/tests/TestCase/Http/ServerRequestTest.php',
+            __DIR__ . '/tests/TestCase/Http/MessageTraitTest.php',
+            __DIR__ . '/tests/TestCase/ORM/EntityTest.php',
+        ],
         \Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class => [
             // tests of class names and callables given as strings
             __DIR__ . '/tests/TestCase/Container/Definition/DefinitionAggregateTest.php',
@@ -82,6 +91,9 @@ return RectorConfig::configure()
         // New in rector 2.8
         \Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector::class,
         \Rector\TypeDeclaration\Rector\ClassLike\AddVoidReturnTypeWhereNoReturnRector::class => [
-            __DIR__ . '/*/Controller/*',
+            __DIR__ . '/tests/test_app/TestApp/Controller/CakesController.php',
+            __DIR__ . '/tests/test_app/TestApp/Controller/PostsController.php',
+            __DIR__ . '/tests/test_app/TestApp/Controller/ThemePostsController.php',
+            __DIR__ . '/tests/test_app/TestApp/Controller/ViewPostsController.php',
         ],
     ]);

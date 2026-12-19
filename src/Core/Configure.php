@@ -356,7 +356,7 @@ class Configure
      * Save only the error handling configuration:
      *
      * ```
-     * Configure::dump('error', 'default', ['Error', 'Exception'];
+     * Configure::dump('error', 'default', ['Error', 'Exception']);
      * ```
      *
      * @param string $key The identifier to create in the config adapter.

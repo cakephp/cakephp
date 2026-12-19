@@ -234,6 +234,14 @@ SQL;
                 ['type' => 'string', 'length' => 255, 'default' => null],
             ],
             [
+                "CHARACTER VARYING(255) DEFAULT 'it''s'::character varying",
+                ['type' => 'string', 'length' => 255, 'default' => "it's"],
+            ],
+            [
+                "CHARACTER VARYING(255) DEFAULT '''quoted'''::character varying",
+                ['type' => 'string', 'length' => 255, 'default' => "'quoted'"],
+            ],
+            [
                 'CHAR(10)',
                 ['type' => 'string', 'length' => 10],
             ],
@@ -258,6 +266,10 @@ SQL;
             [
                 'TEXT',
                 ['type' => 'text', 'length' => null],
+            ],
+            [
+                "TEXT DEFAULT 'first line\nsecond line'::text",
+                ['type' => 'text', 'length' => null, 'default' => "first line\nsecond line"],
             ],
             // Blob
             [
@@ -867,6 +879,28 @@ SQL;
         $this->assertSame(['field2', 'ref_table_id'], $constraint['columns']);
         $this->assertSame(['ref_table', ['field2', 'id']], $constraint['references']);
         $this->assertConstraint($constraint, 'reverse_constraint', $result);
+    }
+
+    public function testDescribeForeignKeyActions(): void
+    {
+        $this->needsConnection();
+        $connection = ConnectionManager::get('test');
+        $connection->execute('CREATE TABLE fk_parents (id INTEGER PRIMARY KEY)');
+        $connection->execute(
+            'CREATE TABLE fk_children (id INTEGER PRIMARY KEY, parent_id INTEGER DEFAULT 1, ' .
+            'CONSTRAINT parent_fk FOREIGN KEY (parent_id) REFERENCES fk_parents (id) ' .
+            'ON UPDATE SET NULL ON DELETE SET DEFAULT)',
+        );
+
+        $schema = new SchemaCollection($connection);
+        $result = $schema->describe('fk_children');
+        $connection->execute('DROP TABLE fk_children');
+        $connection->execute('DROP TABLE fk_parents');
+
+        $key = $result->constraint('parent_fk');
+        $this->assertInstanceOf(ForeignKey::class, $key);
+        $this->assertSame(ForeignKey::SET_NULL, $key->getUpdate());
+        $this->assertSame(ForeignKey::SET_DEFAULT, $key->getDelete());
     }
 
     public function testDescribeTableCheckConstraints(): void

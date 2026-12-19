@@ -2311,6 +2311,49 @@ class CollectionTest extends TestCase
     }
 
     /**
+     * Tests that takeLast() keeps integer keys, like it does for string keys
+     *
+     * @param iterable $data The data to test with.
+     */
+    #[DataProvider('integerKeysProvider')]
+    public function testLastNPreservesIntegerKeys(iterable $data): void
+    {
+        $collection = new Collection($data);
+        $this->assertSame([11 => 'b', 12 => 'c'], $collection->takeLast(2)->toArray());
+    }
+
+    /**
+     * Tests that takeLast() keeps integer keys when $length exceeds the count
+     *
+     * @param iterable $data The data to test with.
+     */
+    #[DataProvider('integerKeysProvider')]
+    public function testLastNPreservesIntegerKeysWithOverflow(iterable $data): void
+    {
+        $collection = new Collection($data);
+        $this->assertSame([10 => 'a', 11 => 'b', 12 => 'c'], $collection->takeLast(5)->toArray());
+    }
+
+    public static function integerKeysProvider(): array
+    {
+        $items = [10 => 'a', 11 => 'b', 12 => 'c'];
+
+        return [
+            'array' => [$items],
+            'iterator' => [self::yieldItems($items)],
+            'countable' => [new class ($items) extends ArrayIterator {
+            }],
+        ];
+    }
+
+    public function testLastNAfterIndexBy(): void
+    {
+        $users = [['id' => 7], ['id' => 8], ['id' => 9]];
+        $result = (new Collection($users))->indexBy('id')->takeLast(2)->toArray();
+        $this->assertSame([8 => ['id' => 8], 9 => ['id' => 9]], $result);
+    }
+
+    /**
      * Tests the takeLast() with countable collection
      *
      * @param iterable $data The data to test with.

@@ -2226,8 +2226,10 @@ class ValidationTest extends TestCase
 
         $this->assertFalse(Validation::ipOrRange('192.168.1'));
         $this->assertFalse(Validation::ipOrRange('192.168.1.0/33'));
+        $this->assertFalse(Validation::ipOrRange('192.168.1.0/24.5'));
         $this->assertFalse(Validation::ipOrRange('2001:db8'));
         $this->assertFalse(Validation::ipOrRange('2001:db8::/1111'));
+        $this->assertFalse(Validation::ipOrRange('2001:db8::/1e2'));
     }
 
     /**

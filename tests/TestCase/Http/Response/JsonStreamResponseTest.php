@@ -88,7 +88,7 @@ class JsonStreamResponseTest extends TestCase
         ob_start();
         try {
             // Trigger the stream by converting to string (calls __toString -> getContents -> callback)
-            (string)$response->getBody();
+            $response->getBody()->__toString();
         } catch (Throwable $exception) {
             ob_end_clean();
 
@@ -245,7 +245,7 @@ class JsonStreamResponseTest extends TestCase
         try {
             ob_start();
             try {
-                (string)$response->getBody();
+                $response->getBody()->__toString();
                 $this->fail('Expected JsonException was not thrown.');
             } catch (JsonException) {
                 $this->assertSame('', ob_get_contents());
