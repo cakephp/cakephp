@@ -347,7 +347,7 @@ class TreeBehavior extends Behavior
     {
         $config = $this->getConfig();
         $this->table->updateAll(
-            function (QueryExpression $exp) use ($config) {
+            function (QueryExpression $exp) use ($config): QueryExpression {
                 $leftInverse = clone $exp;
                 $leftInverse->setConjunction('*')->add('-1');
                 $rightInverse = clone $leftInverse;

@@ -1587,7 +1587,7 @@ class QueryRegressionTest extends TestCase
                             ->getAssociation('Authors')
                             ->find()
                             ->select(['Authors.name'])
-                            ->where(function (QueryExpression $exp) {
+                            ->where(function (QueryExpression $exp): QueryExpression {
                                 return $exp->equalFields('Authors.id', 'Articles.author_id');
                             }),
                     ]),
@@ -1650,7 +1650,7 @@ class QueryRegressionTest extends TestCase
                             ->getAssociation('Authors')
                             ->find()
                             ->select(['Authors.name'])
-                            ->where(function (QueryExpression $exp) {
+                            ->where(function (QueryExpression $exp): QueryExpression {
                                 return $exp->equalFields('Authors.id', 'Articles.author_id');
                             }),
                         '1',
@@ -1706,7 +1706,7 @@ class QueryRegressionTest extends TestCase
                             ->getAssociation('Authors')
                             ->find()
                             ->select(['Authors.name'])
-                            ->where(function (QueryExpression $exp) {
+                            ->where(function (QueryExpression $exp): QueryExpression {
                                 return $exp->equalFields('Authors.id', 'Articles.author_id');
                             }),
                         ' appended',
