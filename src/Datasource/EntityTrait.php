@@ -77,11 +77,6 @@ trait EntityTrait
     protected array $hidden = [];
 
     /**
-     * Whether the instance's hidden list already represents its effective configuration.
-     */
-    protected bool $hiddenFieldsOverridden = false;
-
-    /**
      * List of computed or virtual fields that **should** be included in JSON or array
      * representations of this Entity. If a field is present in both _hidden and _virtual
      * the field will **not** be in the array/JSON versions of the entity.
@@ -157,7 +152,7 @@ trait EntityTrait
     /**
      * Attribute defaults overridden at runtime on this entity.
      *
-     * @var array{patchableWildcard?: true}
+     * @var array{patchableWildcard?: true, hidden?: true}
      */
     private array $overriddenDefaults = [];
 
@@ -190,7 +185,6 @@ trait EntityTrait
         'original' => true,
         'originalFields' => true,
         'hidden' => true,
-        'hiddenFieldsOverridden' => true,
         'virtual' => true,
         'dirty' => true,
         'accessors' => true,
@@ -669,7 +663,9 @@ trait EntityTrait
         }
 
         $this->hidden = $fields;
-        $this->hiddenFieldsOverridden = static::getEntityFieldMetadata()['hidden'] !== [];
+        if (static::getEntityFieldMetadata()['hidden'] !== []) {
+            $this->overriddenDefaults['hidden'] = true;
+        }
 
         return $this;
     }
@@ -691,7 +687,7 @@ trait EntityTrait
      */
     private function resolveHiddenFields(): array
     {
-        if ($this->hiddenFieldsOverridden) {
+        if (isset($this->overriddenDefaults['hidden'])) {
             return $this->hidden;
         }
 

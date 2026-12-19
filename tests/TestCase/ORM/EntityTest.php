@@ -1142,6 +1142,27 @@ class EntityTest extends TestCase
     }
 
     /**
+     * Overriding one attribute default preserves the other on each instance.
+     */
+    public function testHiddenAndPatchableOverridesAreIndependent(): void
+    {
+        $article = new PatchableArticle(['internalNote' => 'Internal']);
+        $article->setPatchable(['*'], true);
+        $copy = clone $article;
+        $copy->setHidden([]);
+
+        $this->assertTrue($copy->isPatchable('body'));
+        $this->assertFalse($copy->isPatchable('id'));
+        $this->assertSame(['internalNote' => 'Internal'], $copy->toArray());
+        $this->assertSame([], $article->toArray());
+
+        $copy->setPatchable('*', false);
+        $this->assertSame([], $copy->getHidden());
+        $this->assertFalse($copy->isPatchable('body'));
+        $this->assertTrue($article->isPatchable('body'));
+    }
+
+    /**
      * Tests setting hidden properties.
      */
     public function testSetHidden(): void
