@@ -1409,6 +1409,34 @@ class ValidationTest extends TestCase
     }
 
     /**
+     * Test that a century year is a leap year only when it is divisible by 400
+     */
+    public function testDateLeapYearCenturies(): void
+    {
+        foreach (['0400', '0800', '1200', '1600', '2000', '2400', '2800'] as $year) {
+            $this->assertTrue(Validation::date("{$year}-02-29", ['ymd']), $year);
+            $this->assertTrue(Validation::date("29-02-{$year}", ['dmy']), $year);
+            $this->assertTrue(Validation::date("02-29-{$year}", ['mdy']), $year);
+            $this->assertTrue(Validation::date("29 February {$year}", ['dMy']), $year);
+            $this->assertTrue(Validation::date("February 29, {$year}", ['Mdy']), $year);
+        }
+        foreach (['0100', '0200', '0300', '1300', '1900', '2100', '2900'] as $year) {
+            $this->assertFalse(Validation::date("{$year}-02-29", ['ymd']), $year);
+            $this->assertFalse(Validation::date("29-02-{$year}", ['dmy']), $year);
+            $this->assertFalse(Validation::date("02-29-{$year}", ['mdy']), $year);
+            $this->assertFalse(Validation::date("29 February {$year}", ['dMy']), $year);
+            $this->assertFalse(Validation::date("February 29, {$year}", ['Mdy']), $year);
+        }
+
+        // Years after 2999 are out of range, February 29 included
+        $this->assertFalse(Validation::date('3200-02-28', ['ymd']));
+        $this->assertFalse(Validation::date('3200-02-29', ['ymd']));
+        $this->assertFalse(Validation::date('29-02-3200', ['dmy']));
+        $this->assertFalse(Validation::date('02-29-3200', ['mdy']));
+        $this->assertFalse(Validation::datetime('3200-02-29 10:00:00'));
+    }
+
+    /**
      * testDateMy method
      */
     public function testDateMy(): void
