@@ -1898,6 +1898,24 @@ class SelectQueryTest extends TestCase
     }
 
     /**
+     * Test that RAND() returns a different value for each row.
+     */
+    public function testSelectRandomIsNotConstant(): void
+    {
+        $table = $this->getTableLocator()->get('articles');
+        $query = $table->selectQuery();
+
+        $values = $query
+            ->select(['s' => $query->func()->rand()])
+            ->all()
+            ->extract('s')
+            ->toList();
+
+        $this->assertCount(3, $values);
+        $this->assertGreaterThan(1, count(array_unique($values)));
+    }
+
+    /**
      * Test update method.
      */
     public function testUpdate(): void
