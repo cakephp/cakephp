@@ -2779,7 +2779,7 @@ class SelectQueryTest extends TestCase
         $table->belongsTo('Authors');
 
         $result = $table->find()
-            ->contain(['Authors' => function (SelectQuery $q) {
+            ->contain(['Authors' => function (SelectQuery $q): SelectQuery {
                 return $q->select([
                     'author' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
                 ]);
@@ -2800,7 +2800,7 @@ class SelectQueryTest extends TestCase
 
         $result = $table->find()
             ->select(['Articles.id', 'Articles.author_id', 'Authors.name'])
-            ->contain(['Authors' => function (SelectQuery $q) {
+            ->contain(['Authors' => function (SelectQuery $q): SelectQuery {
                 return $q->select([
                     'author_label' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
                 ]);
@@ -2825,7 +2825,7 @@ class SelectQueryTest extends TestCase
 
         $result = $table->find()
             ->contain([
-                'Articles' => function (SelectQuery $q) {
+                'Articles' => function (SelectQuery $q): SelectQuery {
                     return $q->select([
                         'article_label' => $q->func()->concat(['Articles.title' => 'identifier', '!']),
                     ]);
@@ -2852,7 +2852,7 @@ class SelectQueryTest extends TestCase
 
         $result = $table->find()
             ->contain([
-                'Articles' => function (SelectQuery $q) {
+                'Articles' => function (SelectQuery $q): SelectQuery {
                     return $q
                         ->select([
                             'article_label' => $q->func()->concat(['Articles.title' => 'identifier', '!']),
@@ -2877,7 +2877,7 @@ class SelectQueryTest extends TestCase
         $table->belongsTo('Authors');
 
         $result = $table->find()
-            ->contain(['Authors' => function (SelectQuery $q) {
+            ->contain(['Authors' => function (SelectQuery $q): SelectQuery {
                 return $q
                     ->select([
                         'author_label' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
@@ -2907,7 +2907,7 @@ class SelectQueryTest extends TestCase
         $table->belongsTo('Authors');
 
         $result = $table->find()
-            ->matching('Authors', function (SelectQuery $q) {
+            ->matching('Authors', function (SelectQuery $q): SelectQuery {
                 return $q->select([
                     'author_label' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
                 ]);
@@ -2928,7 +2928,7 @@ class SelectQueryTest extends TestCase
         $table->belongsTo('Authors');
 
         $result = $table->find()
-            ->contain(['Authors' => function (SelectQuery $q) {
+            ->contain(['Authors' => function (SelectQuery $q): SelectQuery {
                 return $q->select([
                     'Authors__full_name' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
                 ]);
@@ -3505,7 +3505,7 @@ class SelectQueryTest extends TestCase
     {
         $table = $this->getTableLocator()->get('Articles');
         $query = $table->find()->where(['id' => greaterThan(1)]);
-        $query->where(function (QueryExpression $exp) {
+        $query->where(function (QueryExpression $exp): QueryExpression {
             return $exp->add('author_id = :author');
         });
         $query->bind(':author', 1, 'integer');
@@ -3984,7 +3984,7 @@ class SelectQueryTest extends TestCase
         $this->expectException(DatabaseException::class);
         $this->expectExceptionMessage('`Articles` association cannot contain() associations when using JOIN strategy');
         $comments->find()
-            ->innerJoinWith('Articles', function (SelectQuery $q) {
+            ->innerJoinWith('Articles', function (SelectQuery $q): SelectQuery {
                 return $q
                     ->contain('ArticlesTranslations')
                     ->where(['ArticlesTranslations.title' => 'Titel #1']);
@@ -4104,8 +4104,8 @@ class SelectQueryTest extends TestCase
 
         $results = $table->find()
             ->enableHydration(false)
-            ->matching('articles', function (SelectQuery $q) {
-                return $q->notMatching('tags', function (SelectQuery $q) {
+            ->matching('articles', function (SelectQuery $q): SelectQuery {
+                return $q->notMatching('tags', function (SelectQuery $q): SelectQuery {
                     return $q->where(['tags.name' => 'tag3']);
                 });
             })
@@ -4159,7 +4159,7 @@ class SelectQueryTest extends TestCase
         $result = $table
             ->find()
             ->contain([
-                'Comments' => function (SelectQuery $query) use ($table) {
+                'Comments' => function (SelectQuery $query) use ($table): SelectQuery {
                     return $query->selectAllExcept($table->Comments, ['published']);
                 },
             ])
@@ -4286,7 +4286,7 @@ class SelectQueryTest extends TestCase
 
         $query = $table
             ->unhydratedFind()
-            ->with(function (CommonTableExpression $cte) use ($cteQuery) {
+            ->with(function (CommonTableExpression $cte) use ($cteQuery): CommonTableExpression {
                 return $cte
                     ->name('cte')
                     ->query($cteQuery);
@@ -4349,7 +4349,7 @@ class SelectQueryTest extends TestCase
 
                 return $query;
             })
-            ->contain('Comments.Articles.Tags', function (SelectQuery $query) {
+            ->contain('Comments.Articles.Tags', function (SelectQuery $query): SelectQuery {
                 $this->assertFalse($query->isHydrationEnabled());
                 $this->assertFalse($query->isResultsCastingEnabled());
 
@@ -4407,7 +4407,7 @@ class SelectQueryTest extends TestCase
 
         $result = $comments->unhydratedFind()
             ->contain('Authors')
-            ->contain('Articles', function (SelectQuery $q) {
+            ->contain('Articles', function (SelectQuery $q): SelectQuery {
                 return $q->contain('Authors');
             })
             ->where(['Comments.id' => 1])

@@ -24,6 +24,7 @@ use Cake\Database\Driver\Sqlite;
 use Cake\Database\Driver\Sqlserver;
 use Cake\Database\Enum\DriverFeature;
 use Cake\Database\Exception\DatabaseException;
+use Cake\Database\Expression\CaseStatementExpression;
 use Cake\Database\Expression\CommonTableExpression;
 use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Expression\QueryExpression;
@@ -1905,7 +1906,7 @@ class SelectQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $query->select(['id'])
             ->from('articles')
-            ->orderByAsc(function (QueryExpression $exp, Query $query) {
+            ->orderByAsc(function (QueryExpression $exp, Query $query): CaseStatementExpression {
                 return $exp
                     ->case()
                     ->when(['author_id' => 1])
@@ -1967,7 +1968,7 @@ class SelectQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $query->select(['id'])
             ->from('articles')
-            ->orderByDesc(function (QueryExpression $exp, Query $query) {
+            ->orderByDesc(function (QueryExpression $exp, Query $query): CaseStatementExpression {
                 return $exp
                     ->case()
                     ->when(['author_id' => 1])
@@ -3689,7 +3690,7 @@ class SelectQueryTest extends TestCase
                     new SelectQuery($this->connection),
                 ),
             )
-            ->with(function (CommonTableExpression $cte, Query $query) {
+            ->with(function (CommonTableExpression $cte, Query $query): CommonTableExpression {
                 return $cte
                     ->name('cte2')
                     ->query($query);

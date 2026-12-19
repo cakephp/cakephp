@@ -732,7 +732,7 @@ TEXT;
                         'children' => [],
                     ],
                     [
-                        'name' => function () {
+                        'name' => function (): string {
                             return 'Foo Bar';
                         },
                         'children' => [],

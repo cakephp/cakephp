@@ -404,9 +404,9 @@ class ResultSetFactoryTest extends TestCase
         $articles->belongsTo('Authors');
 
         $query = $articles->find()
-            ->contain(['Authors' => function (SelectQuery $q) {
-                return $q->formatResults(function (CollectionInterface $authors) {
-                    return $authors->map(function (array $author) {
+            ->contain(['Authors' => function (SelectQuery $q): SelectQuery {
+                return $q->formatResults(function (CollectionInterface $authors): CollectionInterface {
+                    return $authors->map(function (array $author): array {
                         $author['name'] = strtoupper($author['name']);
 
                         return $author;

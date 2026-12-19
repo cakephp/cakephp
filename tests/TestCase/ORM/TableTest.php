@@ -6762,7 +6762,7 @@ class TableTest extends TestCase
 
         $entity = $table->get(2);
         $result = $table->loadInto($entity, [
-            'Articles' => function (SelectQuery $q) {
+            'Articles' => function (SelectQuery $q): SelectQuery {
                 return $q->innerJoinWith('Authors', function ($q) {
                     return $q->where(['Authors.name' => 'mariano']);
                 });
