@@ -1898,20 +1898,25 @@ class SelectQueryTest extends TestCase
     }
 
     /**
-     * Test that RAND() returns a different value for each row.
+     * Test that RAND() does not always return the same value.
+     *
+     * Each value comes from its own query, as SQL Server evaluates RAND() once per query.
      */
     public function testSelectRandomIsNotConstant(): void
     {
         $table = $this->getTableLocator()->get('articles');
-        $query = $table->selectQuery();
 
-        $values = $query
-            ->select(['s' => $query->func()->rand()])
-            ->all()
-            ->extract('s')
-            ->toList();
+        $values = [];
+        for ($i = 0; $i < 3; $i++) {
+            $query = $table->selectQuery();
+            $values[] = $query
+                ->select(['s' => $query->func()->rand()])
+                ->limit(1)
+                ->all()
+                ->extract('s')
+                ->first();
+        }
 
-        $this->assertCount(3, $values);
         $this->assertGreaterThan(1, count(array_unique($values)));
     }
 
