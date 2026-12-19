@@ -93,6 +93,15 @@ mechanical rules (4-space indent, braces, spacing, line length of 120 hard / ~10
 - A fluent method declares `: static` and documents `@return $this`.
 - Casts use the cast syntax: `(int)$var`, `(float)$var`, `(bool)$var`, `(string)$var`.
 
+### Extensibility
+
+- Keep framework classes open for extension by default. Use `final` only when there is a clear
+  reason to prevent inheritance.
+- Prefer `protected` for methods that applications or plugins may reasonably need to override or
+  reuse. Reserve `private` for implementation details that should remain isolated from subclasses.
+- Avoid marking methods as `final` unless overriding them would break an essential invariant.
+- Preserve existing extension points when refactoring.
+
 ### Naming
 
 - Methods and variables: camelBack (`$userTable`, `getConfig()`); descriptive but short.
@@ -108,7 +117,9 @@ mechanical rules (4-space indent, braces, spacing, line length of 120 hard / ~10
 
 ### Docblocks and comments
 
-- Comments are in English and describe intent.
+- Write comments in English. Explain non-obvious decisions, constraints and edge cases.
+  Avoid repeating what the code does.
+- Keep docblocks concise and meaningful. Describe the behavior without rephrasing the method name.
 - Leave a blank line before every comment block except the first in a file.
 - Use only these phpDocumentor tags besides type tags: `@deprecated`, `@example`, `@ignore`,
   `@internal`, `@link`, `@see`, `@since`, `@version`.
@@ -156,7 +167,11 @@ to check its Composer constraints against the root manifest.
 - One logical change per commit, message explaining what changed and why, referencing the issue
   (`#1234`) when there is one.
 - Run `git diff --check` to catch whitespace errors before committing.
-- Rebase onto the target branch before opening the PR; describe the reason for the change in the
-  PR body.
+- Rebase onto the target branch before opening the PR.
+- Write for human reviewers. Explain the problem the PR solves or the feature it introduces
+  and why it matters. A few sentences are usually enough.
+- When helpful, show one or two short examples of how to use the feature or how behavior changed.
+- Skip file-by-file summaries, implementation walkthroughs, redundant checklists and generic
+  introductions or closing statements. Let the diff speak for itself.
 - Document new public APIs and user-facing changes in the [CakePHP Book](https://github.com/cakephp/docs).
   Link the companion documentation PR from the core PR when available.
