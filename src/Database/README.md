@@ -96,8 +96,9 @@ no types are passed, all arguments will be interpreted as a string.
 Alternatively you can construct a statement manually and then fetch rows from it:
 
 ```php
-$statement = $connection->prepare('SELECT * from articles WHERE id != :id');
+$statement = $connection->getDriver()->prepare('SELECT * from articles WHERE id != :id');
 $statement->bind(['id' => 1], ['id' => 'integer']);
+$statement->execute();
 $results = $statement->fetchAll(\PDO::FETCH_ASSOC);
 ```
 
@@ -120,11 +121,13 @@ More types can be added dynamically in a bit.
 Statements can be reused by binding new values to the parameters in the query:
 
 ```php
-$statement = $connection->prepare('SELECT * from articles WHERE id = :id');
+$statement = $connection->getDriver()->prepare('SELECT * from articles WHERE id = :id');
 $statement->bind(['id' => 1], ['id' => 'integer']);
+$statement->execute();
 $results = $statement->fetchAll(\PDO::FETCH_ASSOC);
 
-$statement->bind(['id' => 1], ['id' => 'integer']);
+$statement->bind(['id' => 2], ['id' => 'integer']);
+$statement->execute();
 $results = $statement->fetchAll(\PDO::FETCH_ASSOC);
 ```
 
@@ -162,7 +165,7 @@ More on creating complex where conditions or more complex update queries later.
 Similarly, the `delete()` method is used to delete rows from the database:
 
 ```php
-$connection->delete('articles', ['created <' => DateTime('now')], ['created' => 'date']);
+$connection->delete('articles', ['created <' => new DateTime('now')], ['created' => 'date']);
 ```
 
 Will generate the following SQL
