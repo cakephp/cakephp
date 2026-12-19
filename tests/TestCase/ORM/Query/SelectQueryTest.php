@@ -1835,7 +1835,7 @@ class SelectQueryTest extends TestCase
                     'intersect' => $query->select(['grp'])
                         ->intersect($table->find()->select(['grp'])->where(['id' => 3])),
                     'expression field' => $query->select(['next' => $query->expr('grp + 1')]),
-                    'nested order' => $query->orderBy(fn(QueryExpression $exp) => $exp->add(['grp' => 1])),
+                    'nested order' => $query->orderBy(fn(QueryExpression $exp): QueryExpression => $exp->add(['grp' => 1])),
                 };
                 if ($type === 'nested order') {
                     // A compiled query with a nested order expression is counted
@@ -4427,7 +4427,7 @@ class SelectQueryTest extends TestCase
         $this->expectExceptionMessage('You cannot join with `Articles.Authors` because it conflicts with the existing `Authors` join.');
         $comments->unhydratedFind()
             ->leftJoinWith('Authors')
-            ->leftJoinWith('Articles', fn(SelectQuery $q) => $q->leftJoinWith('Authors'))
+            ->leftJoinWith('Articles', fn(SelectQuery $q): SelectQuery => $q->leftJoinWith('Authors'))
             ->where(['Comments.id' => 1])
             ->all();
     }
@@ -4456,7 +4456,7 @@ class SelectQueryTest extends TestCase
         $this->expectExceptionMessage('You cannot join with `Articles.Authors` because it conflicts with the existing `Authors` join.');
         $comments->unhydratedFind()
             ->leftJoinWith('Authors')
-            ->matching('Articles', fn(SelectQuery $q) => $q->leftJoinWith('Authors'))
+            ->matching('Articles', fn(SelectQuery $q): SelectQuery => $q->leftJoinWith('Authors'))
             ->where(['Comments.id' => 1])
             ->all();
     }

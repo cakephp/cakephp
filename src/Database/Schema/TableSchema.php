@@ -768,7 +768,7 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
      */
     public function hasAutoincrement(): bool
     {
-        return array_any($this->columns, fn(Column $column) => $column->getIdentity());
+        return array_any($this->columns, fn(Column $column): bool => $column->getIdentity());
     }
 
     /**

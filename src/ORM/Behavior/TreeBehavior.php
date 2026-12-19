@@ -242,7 +242,7 @@ class TreeBehavior extends Behavior
             } else {
                 $this->scope($this->table->deleteQuery())
                     ->where(
-                        fn(QueryExpression $exp) => $exp
+                        fn(QueryExpression $exp): QueryExpression => $exp
                             ->greaterThanOrEquals($config['leftField'], $left + 1)
                             ->lessThanOrEquals($config['leftField'], $right - 1),
                     )
@@ -365,7 +365,7 @@ class TreeBehavior extends Behavior
                     ->equals($config['leftField'], $leftInverse->add($config['leftField']))
                     ->equals($config['rightField'], $rightInverse->add($config['rightField']));
             },
-            fn(QueryExpression $exp) => $exp->lessThan($config['leftField'], 0),
+            fn(QueryExpression $exp): QueryExpression => $exp->lessThan($config['leftField'], 0),
         );
     }
 
@@ -572,7 +572,7 @@ class TreeBehavior extends Behavior
             $query
                 ->set($query->expr()->equals($levelField, $query->expr([$levelField, '1'])->setConjunction('-')))
                 ->where(
-                    fn(QueryExpression $exp) => $exp
+                    fn(QueryExpression $exp): QueryExpression => $exp
                         ->greaterThan($config['leftField'], $left)
                         ->lessThan($config['rightField'], $right),
                 )
@@ -641,7 +641,7 @@ class TreeBehavior extends Behavior
             $targetNode = $this->scope($this->table->find())
                 ->select([$left, $right])
                 ->where(["{$parent}" => equals($nodeParent)])
-                ->where(fn(QueryExpression $exp) => $exp->lessThan($config['rightField'], $nodeLeft))
+                ->where(fn(QueryExpression $exp): QueryExpression => $exp->lessThan($config['rightField'], $nodeLeft))
                 ->orderByDesc($config['leftField'])
                 ->offset($number - 1)
                 ->limit(1)
@@ -652,7 +652,7 @@ class TreeBehavior extends Behavior
             $targetNode = $this->scope($this->table->find())
                 ->select([$left, $right])
                 ->where(["{$parent}" => equals($nodeParent)])
-                ->where(fn(QueryExpression $exp) => $exp->lessThan($config['rightField'], $nodeLeft))
+                ->where(fn(QueryExpression $exp): QueryExpression => $exp->lessThan($config['rightField'], $nodeLeft))
                 ->orderByAsc($config['leftField'])
                 ->limit(1)
                 ->first();
@@ -730,7 +730,9 @@ class TreeBehavior extends Behavior
             $targetNode = $this->scope($this->table->find())
                 ->select([$left, $right])
                 ->where(["{$parent}" => equals($nodeParent)])
-                ->where(fn(QueryExpression $exp) => $exp->greaterThan($config['leftField'], $nodeRight))
+                ->where(
+                    fn(QueryExpression $exp): QueryExpression => $exp->greaterThan($config['leftField'], $nodeRight),
+                )
                 ->orderByAsc($config['leftField'])
                 ->offset($number - 1)
                 ->limit(1)
@@ -741,7 +743,9 @@ class TreeBehavior extends Behavior
             $targetNode = $this->scope($this->table->find())
                 ->select([$left, $right])
                 ->where(["{$parent}" => equals($nodeParent)])
-                ->where(fn(QueryExpression $exp) => $exp->greaterThan($config['leftField'], $nodeRight))
+                ->where(
+                    fn(QueryExpression $exp): QueryExpression => $exp->greaterThan($config['leftField'], $nodeRight),
+                )
                 ->orderByDesc($config['leftField'])
                 ->limit(1)
                 ->first();
