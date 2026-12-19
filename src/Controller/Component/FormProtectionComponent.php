@@ -192,7 +192,7 @@ class FormProtectionComponent extends Component
     }
 
     /**
-     * @param \Closure $callback Callback
+     * @param \Closure $callback
      * @param \Cake\Controller\Exception\FormProtectionException $exception Exception instance.
      */
     protected function executeCallback(Closure $callback, FormProtectionException $exception): ?Response

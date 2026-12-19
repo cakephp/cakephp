@@ -34,7 +34,7 @@ class TestEmailTransport extends DebugTransport
     /**
      * Stores email for later assertions
      *
-     * @param \Cake\Mailer\Message $message Message
+     * @param \Cake\Mailer\Message $message
      * @return array{headers: string, message: string, ...} Contains 'headers' and 'message' keys. Additional keys allowed.
      */
     public function send(Message $message): array

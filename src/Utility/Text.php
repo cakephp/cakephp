@@ -990,7 +990,7 @@ class Text
      * Converts the decimal value of a multibyte character string
      * to a string
      *
-     * @param array<int> $array Array
+     * @param array<int> $array
      */
     public static function ascii(array $array): string
     {

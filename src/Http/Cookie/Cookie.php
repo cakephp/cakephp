@@ -126,11 +126,11 @@ class Cookie implements CookieInterface
      * @param string $name Cookie name
      * @param array|string|float|int|bool $value Value of the cookie
      * @param \DateTimeInterface|null $expiresAt Expiration time and date
-     * @param string|null $path Path
-     * @param string|null $domain Domain
+     * @param string|null $path
+     * @param string|null $domain
      * @param bool|null $secure Is secure
-     * @param bool|null $httpOnly HTTP Only
-     * @param \Cake\Http\Cookie\SameSiteEnum|string|null $sameSite Samesite
+     * @param bool|null $httpOnly
+     * @param \Cake\Http\Cookie\SameSiteEnum|string|null $sameSite
      */
     public function __construct(
         string $name,

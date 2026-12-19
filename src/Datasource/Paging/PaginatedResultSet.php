@@ -169,7 +169,7 @@ class PaginatedResultSet implements IteratorAggregate, JsonSerializable, Paginat
      * Proxies method calls to internal result set instance.
      *
      * @param string $name Method name
-     * @param array $arguments Arguments
+     * @param array $arguments
      */
     public function __call(string $name, array $arguments): mixed
     {

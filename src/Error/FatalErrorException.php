@@ -26,7 +26,7 @@ class FatalErrorException extends CakeException
      * Constructor
      *
      * @param string $message Message string.
-     * @param int|null $code Code.
+     * @param int|null $code
      * @param string|null $file File name.
      * @param int|null $line Line number.
      * @param \Throwable|null $previous The previous exception.

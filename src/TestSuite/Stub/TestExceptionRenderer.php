@@ -36,7 +36,7 @@ class TestExceptionRenderer implements ExceptionRendererInterface
     /**
      * Simply rethrow the given exception
      *
-     * @param \Throwable $exception Exception.
+     * @param \Throwable $exception
      * @throws \Throwable $exception Rethrows the passed exception.
      */
     public function __construct(Throwable $exception)

@@ -37,8 +37,8 @@ class EventFiredWith extends Constraint
      * Constructor
      *
      * @param \Cake\Event\EventManager $eventManager Event manager to check
-     * @param string $dataKey Data key
-     * @param mixed $dataValue Data value
+     * @param string $dataKey
+     * @param mixed $dataValue
      */
     public function __construct(EventManager $eventManager, string $dataKey, mixed $dataValue)
     {

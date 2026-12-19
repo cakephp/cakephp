@@ -51,7 +51,7 @@ if (!function_exists('__n')) {
      *
      * @param string $singular Singular text to translate.
      * @param string $plural Plural text.
-     * @param int $count Count.
+     * @param int $count
      * @param mixed ...$args Array with arguments or multiple arguments in function.
      * @return string Plural form of translated string.
      * @link https://book.cakephp.org/5/en/core-libraries/global-constants-and-functions.html#n
@@ -66,7 +66,7 @@ if (!function_exists('__d')) {
     /**
      * Allows you to override the current domain for a single message lookup.
      *
-     * @param string $domain Domain.
+     * @param string $domain
      * @param string $msg String to translate.
      * @param mixed ...$args Array with arguments or multiple arguments in function.
      * @return string Translated string.
@@ -84,10 +84,10 @@ if (!function_exists('__dn')) {
      * Returns correct plural form of message identified by $singular and $plural for count $count
      * from domain $domain.
      *
-     * @param string $domain Domain.
+     * @param string $domain
      * @param string $singular Singular string to translate.
-     * @param string $plural Plural.
-     * @param int $count Count.
+     * @param string $plural
+     * @param int $count
      * @param mixed ...$args Array with arguments or multiple arguments in function.
      * @return string Plural form of translated string.
      * @link https://book.cakephp.org/5/en/core-libraries/global-constants-and-functions.html#dn
@@ -126,7 +126,7 @@ if (!function_exists('__xn')) {
      * @param string $context Context of the text.
      * @param string $singular Singular text to translate.
      * @param string $plural Plural text.
-     * @param int $count Count.
+     * @param int $count
      * @param mixed ...$args Array with arguments or multiple arguments in function.
      * @return string Plural form of translated string.
      * @link https://book.cakephp.org/5/en/core-libraries/global-constants-and-functions.html#xn
@@ -143,7 +143,7 @@ if (!function_exists('__dx')) {
      * The context is a unique identifier for the translations string that makes it unique
      * within the same domain.
      *
-     * @param string $domain Domain.
+     * @param string $domain
      * @param string $context Context of the text.
      * @param string $msg String to translate.
      * @param mixed ...$args Array with arguments or multiple arguments in function.
@@ -163,11 +163,11 @@ if (!function_exists('__dxn')) {
      * The context is a unique identifier for the translations string that makes it unique
      * within the same domain.
      *
-     * @param string $domain Domain.
+     * @param string $domain
      * @param string $context Context of the text.
      * @param string $singular Singular text to translate.
      * @param string $plural Plural text.
-     * @param int $count Count.
+     * @param int $count
      * @param mixed ...$args Array with arguments or multiple arguments in function.
      * @return string Plural form of translated string.
      * @link https://book.cakephp.org/5/en/core-libraries/global-constants-and-functions.html#dxn

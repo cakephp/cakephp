@@ -28,7 +28,7 @@ class HeaderSet extends ResponseBase
      * Constructor.
      *
      * @param \Psr\Http\Message\ResponseInterface|null $response A response instance.
-     * @param string $headerName Header name
+     * @param string $headerName
      */
     public function __construct(?ResponseInterface $response, protected string $headerName)
     {

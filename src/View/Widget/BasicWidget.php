@@ -132,7 +132,7 @@ class BasicWidget implements WidgetInterface
      *
      * @param array<string, mixed> $data Data array
      * @param \Cake\View\Form\ContextInterface $context Context instance.
-     * @param string $fieldName Field name.
+     * @param string $fieldName
      * @return array<string, mixed> Updated data array.
      */
     protected function setRequired(array $data, ContextInterface $context, string $fieldName): array
@@ -158,7 +158,7 @@ class BasicWidget implements WidgetInterface
      *
      * @param array<string, mixed> $data Data array
      * @param \Cake\View\Form\ContextInterface $context Context instance.
-     * @param string $fieldName Field name.
+     * @param string $fieldName
      * @return array<string, mixed> Updated data array.
      */
     protected function setMaxLength(array $data, ContextInterface $context, string $fieldName): array
@@ -176,7 +176,7 @@ class BasicWidget implements WidgetInterface
      *
      * @param array<string, mixed> $data Data array
      * @param \Cake\View\Form\ContextInterface $context Context instance.
-     * @param string $fieldName Field name.
+     * @param string $fieldName
      * @return array<string, mixed> Updated data array.
      */
     protected function setStep(array $data, ContextInterface $context, string $fieldName): array

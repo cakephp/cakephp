@@ -29,7 +29,7 @@ abstract class MailConstraintBase extends Constraint
     /**
      * Constructor
      *
-     * @param int|null $at At
+     * @param int|null $at
      */
     public function __construct(protected ?int $at = null)
     {
