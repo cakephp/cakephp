@@ -1,37 +1,47 @@
 # AGENTS.md
 
-This repository is the CakePHP framework core (`cakephp/cakephp`). Changes here ship to every
-CakePHP application, so the backwards-compatibility promise below decides what is allowed.
+This repository contains the CakePHP framework core (`cakephp/cakephp`). Consider how each
+change affects applications and plugins that use or extend the framework.
 
-Sources this file condenses (read them when a case is not covered here):
-
-- Coding conventions: https://book.cakephp.org/latest/contributing/cakephp-coding-conventions.html
-- Contributing code / target branch: https://book.cakephp.org/latest/contributing/code.html#choosing-where-your-changes-will-be-merged-into
-- Backwards compatibility: https://book.cakephp.org/latest/contributing/backwards-compatibility.html
+See the CakePHP Book for [coding conventions](https://book.cakephp.org/latest/contributing/cakephp-coding-conventions.html),
+[contributing code](https://book.cakephp.org/latest/contributing/code.html) and
+[backwards compatibility](https://book.cakephp.org/latest/contributing/backwards-compatibility.html).
 
 ## Choose the target branch first
 
-The base branch of a PR cannot be changed after it is opened, so decide it before writing code.
-Branches follow a fixed scheme relative to the current major `N`; the examples show it while
-5.x is current.
+For new work, determine the stable major `N` from the upstream repository's default branch.
+For an existing PR, check its base branch.
 
-| Change | Branch | Currently |
-|---|---|---|
-| Bugfix: corrects behaviour of the current release, adds no functionality | `N.x` (default branch) | `5.x` |
-| New feature or addition, fully backwards compatible | `N.next` | `5.next` |
-| Breaking change to existing behaviour or API | `(N+1).x` | `6.x` |
+| Change | Target branch |
+|---|---|
+| Bugfix or performance improvement | Current stable branch (`N.x`) |
+| Backwards-compatible feature | Next minor branch (`N.next`) |
+| Intentional breaking change | Next major branch (`(N+1).x`) |
 
-Branch your work from the same branch you will target. When a change mixes a fix and a
-feature, split it into separate PRs per branch. Check the target branch's PHP requirement in
-`composer.json` before using a newer language feature or built-in API.
+Branch from the intended target. Split fixes and features that target different branches
+into separate PRs.
+
+## Branch-specific requirements
+
+- Check the target branch's `composer.json` for dependencies, scripts and the minimum PHP
+  version. Use modern language features and built-in APIs supported by that minimum.
+- Follow the branch's `phpcs.xml`, `phpstan.neon.dist`, `tests/phpstan.neon` and `rector.php`.
+  Check `.github/workflows/ci.yml` for tool setup, additional checks and database drivers.
+- Verify that the APIs you plan to use exist on the target branch.
+
+## Upward merges
+
+- Preserve the behavior of incoming fixes and adapt the implementation to the destination
+  branch. Check whether the affected code has moved or the bug is already fixed there.
+- Do not restore APIs or compatibility layers the destination branch deliberately removed.
+  Resolve conflicts using the intended behavior and tests from both branches.
+- Run the destination branch's tests and quality checks. Keep this file version-independent.
 
 ## Backwards compatibility
 
-Breaking changes land only in a major release. Minor releases (`N.next`) add features without
-breaking compatibility; patch releases (`N.x`) fix bugs or improve performance and add nothing new.
+Patch releases fix bugs or improve performance. Minor releases add compatible features.
+Reserve breaking changes for a major release and follow its migration plan.
 Classes, methods and properties marked `@internal` or `@experimental` carry no BC promise.
-
-What a minor release may do to existing code:
 
 | Allowed in a minor | Major only |
 |---|---|
@@ -41,57 +51,60 @@ What a minor release may do to existing code:
 | Add a new argument **with a default value** | Add a new required argument |
 | Change a return type to `void` | Remove a default value from an argument |
 | Rename a class or method, keeping the old name working | Remove a class, interface or trait |
-| Remove a protected property/method (avoid; document in the migration guide) | Make a class `final` or `abstract` |
+| Remove a protected member (avoid when possible) | Make a class `final` or `abstract` |
 
-Interfaces keep their existing method signatures outside a major; new methods may be added in a
-minor. Configuration that applications already use keeps working unchanged.
+- Keep existing interface signatures unchanged outside a major. Minor releases may add methods.
+- Keep public parameter names stable for callers using named arguments. Preserve parameter
+  order, defaults and return behavior. Consider subclass overrides before changing a signature.
+- Document new optional arguments and any protected member removals in the migration guide.
+- Preserve configuration keys, event names, callback signatures and argument order.
 
-To retire an API, deprecate it in a minor release and remove it in the next major. A deprecation
-has two parts, both required:
+### Deprecations
 
-```php
-/**
- * @deprecated 5.3.0 Use hasValue() instead.
- */
-public function isEmpty(string $field): bool
-{
-    deprecationWarning('5.3.0', 'isEmpty() is deprecated. Use hasValue() instead.');
-    ...
-}
-```
+- Deprecate APIs in a minor release and remove them in the next major. Include the release
+  introducing the deprecation and a replacement, when available, in `@deprecated`.
+- Follow the component's existing pattern. Where runtime detection is possible, call
+  `Cake\Core\deprecationWarning()` with the same version and explain how to migrate.
+- Document deprecations in the migration guide. When moving or renaming classes, check
+  compatibility aliases with `php contrib/validate-deprecation-aliases.php`.
 
-The version is the release that introduces the deprecation, i.e. the upcoming minor on `N.next` (e.g. `5.3.0` in the example above).
+## Scope and simplicity
+
+- Follow the surrounding code and check for existing framework functionality before adding APIs.
+- Choose the simplest change that solves the problem. Add abstractions, interfaces or options
+  only for a concrete use case. Avoid pass-through methods and splitting methods solely for length.
+- Keep unrelated cleanup, renaming and formatting out of the diff.
 
 ## Coding conventions
 
-The base is PSR-12 plus the CakePHP ruleset in `phpcs.xml`. `composer cs-check` enforces the
-mechanical rules (4-space indent, braces, spacing, line length of 120 hard / ~100 soft);
-`composer cs-fix` repairs most of them. The rules below are the ones a sniffer cannot judge.
+Use the CakePHP ruleset for formatting. Run `composer cs-fix` on affected files as needed.
+In templates, use `<?= $name ?>` for output and alternative syntax (`if (...):` / `endif;`) for
+control structures.
 
 ### Control flow
 
-- Bail early: return or throw on the failure case at the top, keeping the happy path unindented.
-- Assign before testing: `$value = $this->compute();` then `if ($value) {`.
-- Ternaries fit on one line and are never nested; anything longer becomes `if`/`else`.
+- Return or throw early on failure to keep the happy path unindented.
+- Assign values before testing them in a condition.
+- Keep ternaries on one line and avoid nesting them. Use `if`/`else` for longer expressions.
 - Always use braces, even for one-statement bodies.
 
 ### Comparisons and emptiness
 
-- Compare strictly (`===`, `!==`). A deliberate loose comparison gets a comment saying why.
-- Null checks keep the checked value on the left: `$this->foo() === null`.
-- Variables: rely on boolean coercion (`if ($var)`, `!$var`).
-- Declared properties: compare against `null` (`$this->config === null`).
-- Arrays with optional keys: merge defaults first (`$options += ['key' => null];`), then
-  `$options['key'] !== null`.
-- Reserve `empty()` for genuinely possibly-undefined values; on defined values it hides `'0'` and `0`.
+- Compare strictly (`===`, `!==`). Explain deliberate loose comparisons in a comment.
+- Keep the checked value on the left (`$this->config === null`).
+- Use boolean coercion only when all falsy values mean the same thing. Compare explicitly
+  when `null`, `false`, `0`, `'0'`, `''` or `[]` have distinct meanings. Avoid `empty()` when zero is valid.
+- Merge option defaults with `$options += $defaults`. Use `array_key_exists()` before merging
+  when a missing key and an explicit `null` have different meanings.
 
 ### Types and signatures
 
-- Every parameter, property and return carries a native type; parameters with defaults go last.
-- Docblock types use fully qualified class names (`@param \Cake\ORM\Table $table`).
-- Union types use `|`; accept both arrays and `\ArrayObject` as `array|\ArrayObject`.
-- A fluent method declares `: static` and documents `@return $this`.
-- Casts use the cast syntax: `(int)$var`, `(float)$var`, `(bool)$var`, `(string)$var`.
+- Start new PHP source files with `<?php` followed by `declare(strict_types=1);` on the next line.
+- Use native parameter, property and return types where compatible with inherited contracts
+  and existing callers. Keep optional parameters last. Avoid narrowing an API to satisfy a tool.
+- Prefer constructor property promotion and `readonly` properties where the lifecycle permits.
+- Use `static` for fluent returns where compatible. Document `@return $this` only when returning
+  the same instance. Preserve immutability in `with*()` methods that return a modified copy.
 
 ### Extensibility
 
@@ -104,68 +117,74 @@ mechanical rules (4-space indent, braces, spacing, line length of 120 hard / ~10
 
 ### Naming
 
-- Methods and variables: camelBack (`$userTable`, `getConfig()`); descriptive but short.
+- Use short, descriptive camelBack names for methods and variables (`$userTable`, `getConfig()`).
 - Classes, interfaces, traits, enums and enum cases use CamelCase.
 - End new interface names with `Interface` and new trait names with `Trait`, as in
   `EventDispatcherInterface` and `EventDispatcherTrait`.
 - Place new enums in an `Enum` subnamespace and omit the `Enum` suffix, as in
-  `Cake\Utility\Fs\Enum\FinderMode`. Preserve existing public enum names on `5.x`.
-- Constants: `UPPER_SNAKE_CASE`.
+  `Cake\Utility\Fs\Enum\FinderMode`. Preserve existing public enum names outside major releases.
+- Use `UPPER_SNAKE_CASE` for constants and `lower_snake_case.php` for files without classes.
 - Always declare visibility explicitly (`public`, `protected`, `private`).
-- Class-less files: `lower_snake_case.php`.
 - Example hosts and emails use `example.com`, `example.org` or `example.net`.
 
 ### Docblocks and comments
 
 - Write comments in English. Explain non-obvious decisions, constraints and edge cases.
   Avoid repeating what the code does.
-- Keep docblocks concise and meaningful. Describe the behavior without rephrasing the method name.
-- Leave a blank line before every comment block except the first in a file.
-- Use only these phpDocumentor tags besides type tags: `@deprecated`, `@example`, `@ignore`,
-  `@internal`, `@link`, `@see`, `@since`, `@version`.
-
-### Formatting details
-
-- Multi-line calls: open parenthesis ends the line, one argument per line, closing parenthesis on
-  its own line.
-- Method chains: one call per line, indented one level.
-- Closures: `function ($a) use ($b) {` with spaces around `use`.
-- `require_once 'file.php';` without parentheses.
-- Templates use long tags `<?php ?>`, short echo as `<?= $name ?>`, and the alternative syntax
-  (`if (...):` / `endif;`) for control structures.
+- Keep class and method docblocks concise. Describe behavior and document relevant exceptions
+  with `@throws`. Use `@inheritDoc` when the inherited description applies.
+- Use fully qualified class names in docblocks. Preserve PHPStan and Psalm type information,
+  including generics, array shapes and `class-string`. Avoid repeating native types without
+  adding information.
 
 ## Tests and checks
 
-Every bugfix comes with a test that fails before the fix; every feature comes with tests covering
-it. Before handing work back, run and get green:
+### Writing tests
+
+- Reproduce each bug with a failing test before fixing it. Cover new features, relevant edge
+  cases, failure paths and existing behavior that must remain compatible.
+- Test observable behavior through public APIs. Avoid reflection when a public entry point
+  exercises the behavior. Do not weaken existing assertions to make a change pass.
+- Extend nearby test cases and reuse CakePHP fixtures, helpers and data providers. Prefer
+  Mockery when a test double is needed.
+- Use `$this->deprecated()` to exercise deprecated code and assert its behavior.
+
+### Running checks
+
+Install static analysis tools with `composer stan-setup` if needed. Run the affected tests
+first, then the full suite and checks for the target branch.
 
 ```bash
-composer cs-check                                  # coding standard
-vendor/bin/phpunit tests/TestCase/<Area>/<File>Test.php   # the tests you touched, then `composer test`
-composer stan                                      # PHPStan, Psalm and StructArmed
+vendor/bin/phpunit tests/TestCase/ORM/EntityTest.php  # Replace with the affected test file
+composer test
+composer cs-check
+composer stan
 ```
 
-Install the static analysis tools with `composer stan-setup`. Use `composer stan-tests` for
-test changes. It uses `tests/phpstan.neon` and the PHPStan PHPUnit extension installed in CI.
-For PHP source changes, run `composer rector-check` after `composer rector-setup` to review
-Rector's changes in dry-run mode.
+- For test changes, install the PHPStan PHPUnit extension as in CI and run `composer stan-tests`
+  to analyze tests with `tests/phpstan.neon`.
+- For PHP changes, run `composer rector-setup` if needed, then `composer rector-check`.
+  Review the dry run before applying fixes. Keep temporary tool dependencies out of commits.
+- Run additional lint and validation steps enabled in the target branch's CI workflow.
 
 Tests run against in-memory SQLite by default. When changing database or ORM behavior, use
 `DB_URL` (see `phpunit.xml.dist`) to run the affected tests against each driver whose behavior
 changes. Record the drivers you tested in the PR.
 
-Regenerate static analysis baselines only when the task calls for it, using the PHP version
-that runs the corresponding analysis in CI.
+Fix analysis errors at their source. Avoid unnecessary casts and ignore rules. If a tool
+limitation requires a suppression, scope it narrowly and explain why. Only update baselines
+when explicitly requested, using the PHP version that runs the corresponding analysis in CI.
 
-`src/<Package>/` directories are split into standalone packages (`cakephp/orm`, `cakephp/database`,
-...). Code in a split package depends only on the packages listed in its own `composer.json`.
-When changing a split package's dependencies, run `php contrib/validate-split-packages.php`
-to check its Composer constraints against the root manifest.
+### Split packages
+
+Components with their own `src/<Package>/composer.json` ship independently. Check runtime
+dependencies against that manifest. When changing constraints, follow the branch's split
+package checks, including `php contrib/validate-split-packages.php` where enabled.
 
 ## Commits and PRs
 
-- One logical change per commit, message explaining what changed and why, referencing the issue
-  (`#1234`) when there is one.
+- Make one logical change per commit. Explain what changed and why, and reference any issue.
+- Keep AI tools out of commit author and co-author fields and omit tool session trailers.
 - Run `git diff --check` to catch whitespace errors before committing.
 - Rebase onto the target branch before opening the PR.
 - Write for human reviewers. Explain the problem the PR solves or the feature it introduces
