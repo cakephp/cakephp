@@ -36,8 +36,6 @@ class SecurityException extends BadRequestException
     protected ?string $_reason = null;
 
     /**
-     * Constructor
-     *
      * @param string|null $message If no message is given 'Bad Request' will be the message
      * @param int|null $code Status code, defaults to 400
      * @param \Throwable|null $previous The previous exception.

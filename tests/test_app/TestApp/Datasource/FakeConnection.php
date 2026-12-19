@@ -13,8 +13,6 @@ class FakeConnection implements ConnectionInterface
     protected $_config = [];
 
     /**
-     * Constructor.
-     *
      * @param array $config configuration for connecting to database
      */
     public function __construct($config = [])

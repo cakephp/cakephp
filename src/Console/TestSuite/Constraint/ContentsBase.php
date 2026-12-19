@@ -27,8 +27,6 @@ abstract class ContentsBase extends Constraint
     protected string $contents;
 
     /**
-     * Constructor
-     *
      * @param array<string> $contents Contents
      * @param string $output Output type
      */

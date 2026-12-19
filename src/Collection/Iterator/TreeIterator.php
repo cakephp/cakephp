@@ -43,8 +43,6 @@ class TreeIterator extends RecursiveIteratorIterator implements CollectionInterf
     protected int $_mode;
 
     /**
-     * Constructor
-     *
      * @param \RecursiveIterator<mixed, mixed> $items The iterator to flatten.
      * @param \RecursiveIteratorIterator::LEAVES_ONLY|\RecursiveIteratorIterator::SELF_FIRST|\RecursiveIteratorIterator::CHILD_FIRST $mode Iterator mode.
      * @param \RecursiveIteratorIterator::LEAVES_ONLY|\RecursiveIteratorIterator::CATCH_GET_CHILD $flags Iterator flags.

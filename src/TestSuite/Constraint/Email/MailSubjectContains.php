@@ -19,8 +19,6 @@ namespace Cake\TestSuite\Constraint\Email;
 use InvalidArgumentException;
 
 /**
- * MailSubjectContains
- *
  * @internal
  */
 class MailSubjectContains extends MailConstraintBase

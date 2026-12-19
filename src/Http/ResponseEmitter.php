@@ -37,8 +37,6 @@ class ResponseEmitter
     protected int $maxBufferLength;
 
     /**
-     * Constructor
-     *
      * @param int $maxBufferLength Maximum output buffering size for each iteration.
      */
     public function __construct(int $maxBufferLength = 8192)

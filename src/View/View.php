@@ -302,8 +302,6 @@ class View implements EventDispatcherInterface
     public const TYPE_MATCH_ALL = '_match_all_';
 
     /**
-     * Constructor
-     *
      * @param \Cake\Http\ServerRequest|null $request Request instance.
      * @param \Cake\Http\Response|null $response Response instance.
      * @param \Cake\Event\EventManagerInterface|null $eventManager Event manager instance.

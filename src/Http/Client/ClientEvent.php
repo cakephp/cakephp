@@ -29,8 +29,6 @@ use Psr\Http\Message\RequestInterface;
 class ClientEvent extends Event
 {
     /**
-     * Constructor
-     *
      * @param string $name Name of the event
      * @param \Cake\Http\Client $subject The Http Client instance this event applies to.
      * @param array $data Any value you wish to be transported

@@ -17,8 +17,6 @@ declare(strict_types=1);
 namespace Cake\TestSuite\Constraint\Email;
 
 /**
- * MailSentWith
- *
  * @internal
  */
 class MailSentWith extends MailConstraintBase
@@ -26,8 +24,6 @@ class MailSentWith extends MailConstraintBase
     protected string $method;
 
     /**
-     * Constructor
-     *
      * @param int|null $at At
      * @param string|null $method Method
      */

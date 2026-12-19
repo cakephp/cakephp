@@ -24,9 +24,6 @@ use DateTimeInterface;
 use Exception;
 use InvalidArgumentException;
 
-/**
- * Class DateType
- */
 class DateType extends BaseType implements BatchCastingInterface
 {
     protected string $_format = 'Y-m-d';

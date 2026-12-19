@@ -26,9 +26,6 @@ use Cake\Console\TestSuite\StubConsoleOutput;
 use Cake\TestSuite\TestCase;
 use LogicException;
 
-/**
- * ConsoleOptionParserTest
- */
 class ConsoleOptionParserTest extends TestCase
 {
     private ConsoleIo $io;

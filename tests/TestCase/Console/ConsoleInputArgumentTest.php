@@ -22,9 +22,6 @@ use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use SimpleXMLElement;
 
-/**
- * ConsoleInputArgumentTest
- */
 class ConsoleInputArgumentTest extends TestCase
 {
     public static function dataProperties(): array

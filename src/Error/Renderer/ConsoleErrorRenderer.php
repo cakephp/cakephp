@@ -35,8 +35,6 @@ class ConsoleErrorRenderer implements ErrorRendererInterface
     protected bool $trace = false;
 
     /**
-     * Constructor.
-     *
      * ### Options
      *
      * - `stderr` - The ConsoleOutput instance to use. Defaults to `php://stderr`

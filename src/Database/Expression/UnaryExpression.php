@@ -55,8 +55,6 @@ class UnaryExpression implements ExpressionInterface
     protected int $position;
 
     /**
-     * Constructor
-     *
      * @param string $operator The operator to used for the expression
      * @param mixed $value the value to use as the operand for the expression
      * @param int $position either UnaryExpression::PREFIX or UnaryExpression::POSTFIX

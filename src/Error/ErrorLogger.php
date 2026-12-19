@@ -47,8 +47,6 @@ class ErrorLogger implements ErrorLoggerInterface
     ];
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed> $config Config array.
      */
     public function __construct(array $config = [])

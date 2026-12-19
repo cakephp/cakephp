@@ -88,8 +88,6 @@ class EntityContext implements ContextInterface
     protected array $_validator = [];
 
     /**
-     * Constructor.
-     *
      * @param array<string, mixed> $context Context info.
      */
     public function __construct(array $context)

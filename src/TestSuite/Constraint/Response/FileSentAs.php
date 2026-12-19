@@ -18,8 +18,6 @@ namespace Cake\TestSuite\Constraint\Response;
 use Psr\Http\Message\ResponseInterface;
 
 /**
- * FileSentAs
- *
  * @internal
  */
 class FileSentAs extends ResponseBase

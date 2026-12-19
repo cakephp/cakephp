@@ -55,8 +55,6 @@ class CspMiddleware implements MiddlewareInterface
     ];
 
     /**
-     * Constructor
-     *
      * @param \ParagonIE\CSPBuilder\CSPBuilder|array $csp CSP object or config array
      * @param array<string, mixed> $config Configuration options.
      */

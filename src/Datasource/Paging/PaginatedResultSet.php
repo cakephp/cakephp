@@ -44,8 +44,6 @@ class PaginatedResultSet implements IteratorAggregate, JsonSerializable, Paginat
     protected array $params = [];
 
     /**
-     * Constructor
-     *
      * @param \Traversable<TKey, TValue> $results Resultset instance.
      * @param array $params Paging params.
      */

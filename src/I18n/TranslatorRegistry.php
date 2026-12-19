@@ -119,8 +119,6 @@ class TranslatorRegistry
     protected $_cacher;
 
     /**
-     * Constructor.
-     *
      * @param \Cake\I18n\PackageLocator $packages The package locator.
      * @param \Cake\I18n\FormatterLocator $formatters The formatter locator.
      * @param string $locale The default locale code to use.

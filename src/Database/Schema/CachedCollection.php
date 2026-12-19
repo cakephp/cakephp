@@ -43,8 +43,6 @@ class CachedCollection implements CollectionInterface
     protected string $prefix;
 
     /**
-     * Constructor.
-     *
      * @param \Cake\Database\Schema\CollectionInterface $collection The collection to wrap.
      * @param string $prefix The cache key prefix to use. Typically the connection name.
      * @param \Psr\SimpleCache\CacheInterface $cacher Cacher instance.

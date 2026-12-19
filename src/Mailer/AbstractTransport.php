@@ -42,8 +42,6 @@ abstract class AbstractTransport
     abstract public function send(Message $message): array;
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed> $config Configuration options.
      */
     public function __construct(array $config = [])

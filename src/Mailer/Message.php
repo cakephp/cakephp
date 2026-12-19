@@ -268,8 +268,6 @@ class Message implements JsonSerializable
     ];
 
     /**
-     * Constructor
-     *
      * @param array<string,mixed>|null $config Array of configs, or string to load configs from app.php
      */
     public function __construct(?array $config = null)

@@ -40,8 +40,6 @@ class FormContext implements ContextInterface
     protected ?string $_validator = null;
 
     /**
-     * Constructor.
-     *
      * @param array $context Context info.
      *
      * Keys:

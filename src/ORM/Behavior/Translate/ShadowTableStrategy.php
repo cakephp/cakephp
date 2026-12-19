@@ -58,8 +58,6 @@ class ShadowTableStrategy implements TranslateStrategyInterface
     ];
 
     /**
-     * Constructor
-     *
      * @param \Cake\ORM\Table $table Table instance.
      * @param array<string, mixed> $config Configuration.
      */

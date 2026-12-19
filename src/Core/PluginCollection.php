@@ -68,8 +68,6 @@ class PluginCollection implements Iterator, Countable
     protected int $loopDepth = -1;
 
     /**
-     * Constructor
-     *
      * @param array<\Cake\Core\PluginInterface> $plugins The map of plugins to add to the collection.
      */
     public function __construct(array $plugins = [])

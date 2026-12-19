@@ -99,8 +99,6 @@ class ConsoleIo
     protected bool $interactive = true;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Console\ConsoleOutput|null $out A ConsoleOutput object for stdout.
      * @param \Cake\Console\ConsoleOutput|null $err A ConsoleOutput object for stderr.
      * @param \Cake\Console\ConsoleInput|null $in A ConsoleInput object for stdin.

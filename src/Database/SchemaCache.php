@@ -38,8 +38,6 @@ class SchemaCache
     protected CachedCollection $_schema;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Database\Connection $connection Connection name to get the schema for or a connection instance
      */
     public function __construct(Connection $connection)

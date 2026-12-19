@@ -25,9 +25,6 @@ use Cake\ORM\Behavior;
 use DateTimeInterface;
 use UnexpectedValueException;
 
-/**
- * Class TimestampBehavior
- */
 class TimestampBehavior extends Behavior
 {
     /**

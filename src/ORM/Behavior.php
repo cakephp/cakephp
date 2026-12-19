@@ -143,8 +143,6 @@ class Behavior implements EventListenerInterface
     protected array $_defaultConfig = [];
 
     /**
-     * Constructor
-     *
      * Merges config with the default and store in the config property
      *
      * @param \Cake\ORM\Table $table The table this behavior is attached to.

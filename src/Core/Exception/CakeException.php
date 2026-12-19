@@ -39,8 +39,6 @@ class CakeException extends RuntimeException
     protected int $_defaultCode = 0;
 
     /**
-     * Constructor.
-     *
      * Allows you to create exceptions that are treated as framework errors and disabled
      * when debug mode is off.
      *

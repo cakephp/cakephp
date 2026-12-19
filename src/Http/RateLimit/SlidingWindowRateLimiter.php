@@ -42,8 +42,6 @@ class SlidingWindowRateLimiter implements RateLimiterInterface
     protected CacheInterface $cache;
 
     /**
-     * Constructor
-     *
      * @param \Psr\SimpleCache\CacheInterface $cache Cache instance
      */
     public function __construct(CacheInterface $cache)

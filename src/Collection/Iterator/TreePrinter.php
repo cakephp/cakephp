@@ -60,8 +60,6 @@ class TreePrinter extends RecursiveIteratorIterator implements CollectionInterfa
     protected string $_spacer;
 
     /**
-     * Constructor
-     *
      * @param \RecursiveIterator<mixed, mixed> $items The iterator to flatten.
      * @param callable|string $valuePath The property to extract or a callable to return
      * the display value.

@@ -34,8 +34,6 @@ class EventFired extends Constraint
     protected EventManager $_eventManager;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Event\EventManager $eventManager Event manager to check
      */
     public function __construct(EventManager $eventManager)

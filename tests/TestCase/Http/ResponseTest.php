@@ -36,9 +36,6 @@ use Laminas\Diactoros\Stream;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\StreamInterface;
 
-/**
- * ResponseTest
- */
 class ResponseTest extends TestCase
 {
     /**

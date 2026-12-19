@@ -28,8 +28,6 @@ class CheckConstraint extends Constraint
     protected string $type = self::CHECK;
 
     /**
-     * Constructor
-     *
      * @param string $name Constraint name.
      * @param string $expression The check constraint expression (e.g., "age >= 18")
      */

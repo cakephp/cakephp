@@ -59,8 +59,6 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
     protected ConsoleIo $io;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Console\CommandFactoryInterface|null $factory Command factory instance.
      */
     public function __construct(protected ?CommandFactoryInterface $factory = null)

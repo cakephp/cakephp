@@ -35,8 +35,6 @@ class ContextFactory
     protected array $providers = [];
 
     /**
-     * Constructor.
-     *
      * @param array $providers Array of provider callables. Each element should
      *   be of form `['type' => 'a-string', 'callable' => ..]`
      */

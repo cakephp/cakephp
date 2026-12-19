@@ -19,8 +19,6 @@ namespace Cake\TestSuite\Constraint\Email;
 use Cake\Mailer\Message;
 
 /**
- * MailContainsHtml
- *
  * @internal
  */
 class MailContainsHtml extends MailContains

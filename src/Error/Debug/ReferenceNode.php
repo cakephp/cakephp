@@ -30,8 +30,6 @@ class ReferenceNode implements NodeInterface
     private int $id;
 
     /**
-     * Constructor
-     *
      * @param string $class The class name
      * @param int $id The id of the referenced class.
      */

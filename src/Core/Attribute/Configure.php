@@ -33,7 +33,6 @@ use League\Container\Attribute\AttributeInterface;
  * namespace App\Model\WebService;
  * use Cake\Core\Attribute\Configure;
  *
- * class CustomClient
  * {
  *     public function __construct(
  *         #[Configure('CustomService.apiKey')] protected string $apiKey,

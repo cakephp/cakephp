@@ -19,8 +19,6 @@ use Cake\Http\MimeType;
 use Psr\Http\Message\ResponseInterface;
 
 /**
- * ContentType
- *
  * @internal
  */
 class ContentType extends ResponseBase

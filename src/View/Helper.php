@@ -75,8 +75,6 @@ class Helper implements EventListenerInterface
     protected View $_View;
 
     /**
-     * Default Constructor
-     *
      * @param TView $view The View this helper is being attached to.
      * @param array<string, mixed> $config Configuration settings for the helper.
      */

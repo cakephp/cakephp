@@ -25,8 +25,6 @@ use Cake\Core\ContainerInterface;
 class CommandFactory implements CommandFactoryInterface
 {
     /**
-     * Constructor
-     *
      * @param \Cake\Core\ContainerInterface|null $container The container to use if available.
      */
     public function __construct(protected ?ContainerInterface $container = null)

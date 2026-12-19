@@ -25,9 +25,6 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
 
-/**
- * HashTest
- */
 class HashTest extends TestCase
 {
     /**

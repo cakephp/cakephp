@@ -41,8 +41,6 @@ class Server implements EventDispatcherInterface
     protected HttpApplicationInterface $app;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Core\HttpApplicationInterface $app The application to use.
      * @param \Cake\Http\Runner $runner Application runner.
      */

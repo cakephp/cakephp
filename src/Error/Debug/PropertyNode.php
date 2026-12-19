@@ -31,8 +31,6 @@ class PropertyNode implements NodeInterface
     private NodeInterface $value;
 
     /**
-     * Constructor
-     *
      * @param string $name The property name
      * @param string|null $visibility The visibility of the property.
      * @param \Cake\Error\Debug\NodeInterface $value The property value node.

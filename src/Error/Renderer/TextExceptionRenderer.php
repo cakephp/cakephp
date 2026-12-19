@@ -33,8 +33,6 @@ class TextExceptionRenderer implements ExceptionRendererInterface
     protected Throwable $error;
 
     /**
-     * Constructor.
-     *
      * @param \Throwable $error The error to render.
      */
     public function __construct(Throwable $error)

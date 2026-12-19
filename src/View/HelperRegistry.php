@@ -40,8 +40,6 @@ class HelperRegistry extends ObjectRegistry implements EventDispatcherInterface
     protected View $_View;
 
     /**
-     * Constructor
-     *
      * @param \Cake\View\View $view View object.
      */
     public function __construct(View $view)

@@ -43,8 +43,6 @@ class Collection implements CollectionInterface
     protected ?SchemaDialect $_dialect = null;
 
     /**
-     * Constructor.
-     *
      * @param \Cake\Database\Connection $connection The connection instance.
      */
     public function __construct(Connection $connection)

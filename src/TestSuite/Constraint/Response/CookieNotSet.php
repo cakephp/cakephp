@@ -16,8 +16,6 @@ declare(strict_types=1);
 namespace Cake\TestSuite\Constraint\Response;
 
 /**
- * CookieNotSet
- *
  * @internal
  */
 class CookieNotSet extends CookieSet

@@ -24,8 +24,6 @@ class SpecialNode implements NodeInterface
     private string $value;
 
     /**
-     * Constructor
-     *
      * @param string $value The message/value to include in dump results.
      */
     public function __construct(string $value)

@@ -79,8 +79,6 @@ class ArrayContext implements ContextInterface
     protected array $_context;
 
     /**
-     * Constructor.
-     *
      * @param array $context Context info.
      */
     public function __construct(array $context)

@@ -22,9 +22,6 @@ use LogicException;
 use TestApp\ServiceProvider\EmptyServiceProvider;
 use TestApp\ServiceProvider\PersonServiceProvider;
 
-/**
- * ServiceProviderTest
- */
 class ServiceProviderTest extends TestCase
 {
     public function testBootstrapHook(): void

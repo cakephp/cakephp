@@ -53,8 +53,6 @@ class MiddlewareQueue implements Countable, SeekableIterator
     protected ?ContainerInterface $container;
 
     /**
-     * Constructor
-     *
      * @param array $middleware The list of middleware to append.
      * @param \Cake\Core\ContainerInterface|null $container Container instance.
      */

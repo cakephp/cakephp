@@ -75,8 +75,6 @@ class ErrorHandlerMiddleware implements MiddlewareInterface
     protected ?RoutingApplicationInterface $app = null;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Error\ExceptionTrap|array $config The error handler instance
      *  or config array.
      * @param \Cake\Routing\RoutingApplicationInterface|null $app Application instance.

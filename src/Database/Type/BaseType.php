@@ -31,8 +31,6 @@ abstract class BaseType implements TypeInterface
     protected ?string $_name = null;
 
     /**
-     * Constructor
-     *
      * @param string|null $name The name identifying this type
      */
     public function __construct(?string $name = null)

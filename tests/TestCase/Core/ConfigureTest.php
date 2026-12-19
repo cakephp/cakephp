@@ -23,9 +23,6 @@ use Cake\Core\Exception\CakeException;
 use Cake\TestSuite\TestCase;
 use Exception;
 
-/**
- * ConfigureTest
- */
 class ConfigureTest extends TestCase
 {
     /**

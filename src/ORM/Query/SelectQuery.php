@@ -178,8 +178,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
     protected array $_options = [];
 
     /**
-     * Constructor
-     *
      * @param \Cake\ORM\Table $table The table this query is starting on
      */
     public function __construct(Table $table)

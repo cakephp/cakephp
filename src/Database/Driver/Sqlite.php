@@ -27,9 +27,6 @@ use Cake\Database\Statement\SqliteStatement;
 use InvalidArgumentException;
 use PDO;
 
-/**
- * Class Sqlite
- */
 class Sqlite extends Driver
 {
     use TupleComparisonTranslatorTrait;

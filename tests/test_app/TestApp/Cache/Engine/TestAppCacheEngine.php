@@ -17,9 +17,6 @@ declare(strict_types=1);
  * @license       https://opensource.org/licenses/mit-license.php MIT License
  */
 
-/**
- * TestAppCacheEngine
- */
 namespace TestApp\Cache\Engine;
 
 use Cake\Cache\CacheEngine;

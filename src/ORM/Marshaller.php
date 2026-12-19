@@ -50,8 +50,6 @@ class Marshaller
     protected Table $_table;
 
     /**
-     * Constructor.
-     *
      * @param \Cake\ORM\Table<array<string, \Cake\ORM\Behavior>, TEntity> $table The table this marshaller is for.
      */
     public function __construct(Table $table)

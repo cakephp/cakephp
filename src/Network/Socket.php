@@ -99,8 +99,6 @@ class Socket
     protected array $_connectionErrors = [];
 
     /**
-     * Constructor.
-     *
      * @param array<string, mixed> $config Socket configuration, which will be merged with the base configuration
      * @see \Cake\Network\Socket::$_defaultConfig
      */

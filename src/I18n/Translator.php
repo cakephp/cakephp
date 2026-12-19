@@ -55,8 +55,6 @@ class Translator
     protected Package $package;
 
     /**
-     * Constructor
-     *
      * @param string $locale The locale being used.
      * @param \Cake\I18n\Package $package The Package containing keys and translations.
      * @param \Cake\I18n\FormatterInterface $formatter A message formatter.

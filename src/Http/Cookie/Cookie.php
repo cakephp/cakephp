@@ -116,8 +116,6 @@ class Cookie implements CookieInterface
     ];
 
     /**
-     * Constructor
-     *
      * The constructors args are similar to the native PHP `setcookie()` method.
      * The only difference is the 3rd argument which excepts null or an
      * DateTime or DateTimeImmutable object instead an integer.

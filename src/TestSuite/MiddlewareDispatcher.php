@@ -35,8 +35,6 @@ use function Cake\Core\deprecationWarning;
 class MiddlewareDispatcher
 {
     /**
-     * Constructor
-     *
      * @param \Cake\Core\HttpApplicationInterface $app The test case to run.
      */
     public function __construct(
