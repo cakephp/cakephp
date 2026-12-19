@@ -16,6 +16,8 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\ORM;
 
+use Cake\Datasource\Attribute\Guarded;
+use Cake\Datasource\Attribute\Patchable;
 use Cake\Datasource\Exception\MissingPropertyException;
 use Cake\ORM\Entity;
 use Cake\TestSuite\TestCase;
@@ -25,6 +27,7 @@ use Mockery;
 use stdClass;
 use TestApp\Model\Entity\Extending;
 use TestApp\Model\Entity\NonExtending;
+use TestApp\Model\Entity\PatchableArticle;
 use TestApp\Model\Entity\VirtualUser;
 
 /**
@@ -1401,6 +1404,149 @@ class EntityTest extends TestCase
         $entity->setError('a', 'is not good');
         $entity->clean();
         $this->assertEmpty($entity->getErrors());
+    }
+
+    /**
+     * Guarded writes respect inherited patchability even with a custom constructor.
+     */
+    public function testPatchableAttributesApplyToGuardedWrites(): void
+    {
+        $article = new class extends PatchableArticle {
+            /**
+             * Construct an entity without calling the parent constructor.
+             */
+            public function __construct()
+            {
+            }
+        };
+
+        $article->patch(['title' => 'Allowed', 'id' => 1, 'body' => 'Guarded']);
+
+        $this->assertSame(['title' => 'Allowed'], $article->toArray());
+        $this->assertEquals(['id' => false, 'title' => true], $article->getPatchable());
+    }
+
+    /**
+     * A subclass can guard inherited fields while keeping an explicit wildcard.
+     */
+    public function testGuardedAttributeAppliesToAnInheritedPatchableField(): void
+    {
+        $article = new class extends PatchableArticle {
+            protected array $patchable = ['*' => true];
+
+            public protected(set) int $id;
+
+            #[Guarded]
+            public protected(set) string $title;
+        };
+
+        $this->assertFalse($article->isPatchable('id'));
+        $this->assertFalse($article->isPatchable('title'));
+        $this->assertTrue($article->isPatchable('body'));
+    }
+
+    /**
+     * Guarded fields are excluded while other fields keep the inherited fallback.
+     */
+    public function testGuardedAttributeKeepsTheInheritedWildcard(): void
+    {
+        $article = new class extends Entity {
+            #[Guarded]
+            public protected(set) int $id;
+
+            public protected(set) string $title;
+        };
+
+        $article->patch(['id' => 1, 'title' => 'Allowed']);
+
+        $this->assertSame(['title' => 'Allowed'], $article->toArray());
+        $this->assertSame(['*' => true, 'id' => false], $article->getPatchable());
+    }
+
+    /**
+     * The entity trait applies attributes for entities that use it directly.
+     */
+    public function testPatchableAttributesApplyToEntitiesUsingTheTraitDirectly(): void
+    {
+        $entity = new class extends NonExtending {
+            #[Patchable]
+            public protected(set) string $title;
+        };
+
+        $entity->patch(['title' => 'Allowed', 'body' => 'Guarded']);
+
+        $this->assertSame(['title' => 'Allowed'], $entity->toArray());
+    }
+
+    /**
+     * Explicit map entries take precedence over property defaults.
+     */
+    public function testPatchableAttributesCoexistWithTheConfigurationMap(): void
+    {
+        $entity = new class extends Entity {
+            protected array $patchable = ['*' => true, 'title' => false];
+
+            #[Patchable]
+            public protected(set) string $title;
+
+            #[Guarded]
+            public protected(set) int $id;
+        };
+
+        $this->assertFalse($entity->isPatchable('title'));
+        $this->assertFalse($entity->isPatchable('id'));
+        $this->assertTrue($entity->isPatchable('body'));
+    }
+
+    /**
+     * Runtime overrides affect only the instance, even before its first guarded write.
+     */
+    public function testPatchableAttributesSupportRuntimeOverrides(): void
+    {
+        $article = new PatchableArticle();
+        $article->setPatchable('*', true);
+        $article->setPatchable('title', false);
+
+        $article->patch(['id' => 1, 'title' => 'Guarded', 'body' => 'Allowed']);
+
+        $this->assertSame(['body' => 'Allowed', 'id' => 1], $article->toArray());
+        $anotherArticle = new PatchableArticle();
+        $this->assertTrue($anotherArticle->isPatchable('title'));
+        $this->assertFalse($anotherArticle->isPatchable('body'));
+
+        $anotherArticle->setPatchable(['*'], true);
+        $this->assertTrue($anotherArticle->isPatchable('body'));
+        $this->assertFalse($anotherArticle->isPatchable('id'));
+    }
+
+    /**
+     * Reading an attributed entity's patchable map preserves entity equality.
+     */
+    public function testReadingPatchableAttributesPreservesEntityEquality(): void
+    {
+        $article = new PatchableArticle();
+        $untouched = clone $article;
+
+        $this->assertTrue($article->isPatchable('title'));
+        $this->assertEquals($untouched, $article);
+    }
+
+    /**
+     * Guarded declarations take precedence over Patchable declarations across the hierarchy.
+     */
+    public function testGuardedAttributeTakesPrecedenceAcrossDeclarations(): void
+    {
+        $entity = new class extends PatchableArticle {
+            #[Patchable]
+            public protected(set) int $id;
+
+            public protected(set) string $title;
+        };
+
+        $this->assertFalse($entity->isPatchable('id'));
+        $this->assertTrue($entity->isPatchable('title'));
+        $this->assertFalse($entity->isPatchable('*'));
+        $this->assertSame(['id' => false, 'title' => true], $entity->getPatchable());
     }
 
     /**
