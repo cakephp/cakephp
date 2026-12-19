@@ -171,7 +171,7 @@ class StringAggExpression extends AggregateExpression
     {
         $count = parent::count();
         if ($this->aggregateOrderBy !== null) {
-            $count += 1;
+            ++$count;
         }
 
         return $count;

@@ -1826,7 +1826,7 @@ class IntegrationTestTraitTest extends TestCase
 
         $this->get($url);
 
-        $this->$assertion(...$rest);
+        $this->{$assertion}(...$rest);
     }
 
     /**
@@ -1989,7 +1989,7 @@ class IntegrationTestTraitTest extends TestCase
         $this->expectExceptionMessage('Possibly related to `OutOfBoundsException`: "oh no!"');
         $this->get('/posts/throw_exception');
         $this->_requestSession = new Session();
-        $this->$assertMethod(...$rest);
+        $this->{$assertMethod}(...$rest);
     }
 
     /**

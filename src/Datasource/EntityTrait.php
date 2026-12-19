@@ -1437,7 +1437,7 @@ trait EntityTrait
     {
         $fields = $this->_fields;
         foreach ($this->_virtual as $field) {
-            $fields[$field] = $this->$field;
+            $fields[$field] = $this->{$field};
         }
 
         return $fields + [

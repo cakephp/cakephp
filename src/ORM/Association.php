@@ -1169,7 +1169,7 @@ abstract class Association
      * @return self
      * @throws \RuntimeException if no association with such a name exists
      */
-    public function __get(string $property): Association
+    public function __get(string $property): self
     {
         return $this->getTarget()->{$property};
     }
@@ -1195,7 +1195,7 @@ abstract class Association
      */
     public function __call(string $method, array $argument): mixed
     {
-        return $this->getTarget()->$method(...$argument);
+        return $this->getTarget()->{$method}(...$argument);
     }
 
     /**

@@ -490,7 +490,7 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
             ]);
         }
 
-        return $this->$action(...);
+        return $this->{$action}(...);
     }
 
     /**

@@ -35,7 +35,7 @@ class SmtpTestTransport extends SmtpTransport
     {
         $method = '_' . $method;
 
-        return $this->$method(...$args);
+        return $this->{$method}(...$args);
     }
 
     /**

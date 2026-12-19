@@ -75,13 +75,13 @@ class EventManager implements EventManagerInterface
      * @param \Cake\Event\EventManager|null $manager Event manager instance.
      * @return \Cake\Event\EventManager The global event manager
      */
-    public static function instance(?EventManager $manager = null): EventManager
+    public static function instance(?self $manager = null): self
     {
         if ($manager === null && static::$_generalManager) {
             return static::$_generalManager;
         }
 
-        if ($manager instanceof EventManager) {
+        if ($manager instanceof self) {
             static::$_generalManager = $manager;
         }
         static::$_generalManager ??= new static();
@@ -267,7 +267,7 @@ class EventManager implements EventManagerInterface
         }
 
         if (is_string($callable)) {
-            $callable = $subscriber->$callable(...);
+            $callable = $subscriber->{$callable}(...);
         }
 
         return ['callable' => $callable, 'settings' => $settings];

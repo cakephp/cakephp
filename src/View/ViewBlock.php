@@ -83,7 +83,7 @@ class ViewBlock
      *   If ViewBlock::PREPEND it will be prepended.
      * @throws \Cake\Core\Exception\CakeException When starting a block twice
      */
-    public function start(string $name, string $mode = ViewBlock::OVERRIDE): void
+    public function start(string $name, string $mode = self::OVERRIDE): void
     {
         if (array_key_exists($name, $this->_active)) {
             throw new CakeException(sprintf('A view block with the name `%s` is already/still open.', $name));
@@ -113,7 +113,7 @@ class ViewBlock
         $mode = end($this->_active);
         $active = key($this->_active);
         $content = (string)ob_get_clean();
-        if ($mode === ViewBlock::OVERRIDE) {
+        if ($mode === self::OVERRIDE) {
             $this->_blocks[$active] = $content;
         } else {
             $this->concat($active, $content, $mode);
@@ -135,7 +135,7 @@ class ViewBlock
      * @param string $mode If ViewBlock::APPEND content will be appended to existing content.
      *   If ViewBlock::PREPEND it will be prepended.
      */
-    public function concat(string $name, mixed $value = null, string $mode = ViewBlock::APPEND): void
+    public function concat(string $name, mixed $value = null, string $mode = self::APPEND): void
     {
         if ($value === null) {
             $this->start($name, $mode);
@@ -146,7 +146,7 @@ class ViewBlock
         if (!isset($this->_blocks[$name])) {
             $this->_blocks[$name] = '';
         }
-        if ($mode === ViewBlock::PREPEND) {
+        if ($mode === self::PREPEND) {
             $this->_blocks[$name] = $value . $this->_blocks[$name];
         } else {
             $this->_blocks[$name] .= $value;

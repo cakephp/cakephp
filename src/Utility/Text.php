@@ -174,7 +174,7 @@ class Text
                         $open = false;
                     }
                 }
-                $tmpOffset += 1;
+                ++$tmpOffset;
                 $offset = $tmpOffset;
             } else {
                 $results[] = $buffer . mb_substr($data, $offset);
