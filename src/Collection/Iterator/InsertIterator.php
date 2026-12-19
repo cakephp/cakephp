@@ -115,6 +115,7 @@ class InsertIterator extends Collection
 
         $pointer[$this->target] = $this->values->current();
 
+        /** @var TValue $row */
         return $row;
     }
 

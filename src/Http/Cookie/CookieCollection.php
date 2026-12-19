@@ -104,7 +104,7 @@ class CookieCollection implements IteratorAggregate, Countable
                 }
                 if ($domainMatch) {
                     $cookies[] = $cookie;
-                    if ($hostOnly) {
+                    if ($hostOnly && $sourceDomain !== null) {
                         $hostOnlyDomains[$cookie->getId()] = $sourceDomain;
                     } else {
                         unset($hostOnlyDomains[$cookie->getId()]);

@@ -342,6 +342,7 @@ class Hash
             }
         }
 
+        /** @var ($data is array ? array : \ArrayAccess<array-key, mixed>&iterable) $data */
         return $data;
     }
 
@@ -461,6 +462,7 @@ class Hash
             }
         }
 
+        /** @var ($data is array ? array : \ArrayAccess<array-key, mixed>&iterable) $data */
         return $data;
     }
 

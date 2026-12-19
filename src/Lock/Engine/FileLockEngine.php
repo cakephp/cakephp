@@ -41,7 +41,7 @@ class FileLockEngine extends LockEngine
     /**
      * Active lock file handles.
      *
-     * @var array<string, resource>
+     * @var array<string, closed-resource|resource>
      */
     protected array $handles = [];
 
