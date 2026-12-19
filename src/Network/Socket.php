@@ -49,7 +49,7 @@ class Socket
     /**
      * Reference to socket connection resource
      *
-     * @var resource|null
+     * @var closed-resource|resource|null
      */
     protected $connection;
 

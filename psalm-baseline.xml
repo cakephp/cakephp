@@ -1,3 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <files psalm-version="7.44.0@810b702c46c6ea83f85d37235b687ac99ddddbec">
+  <file src="src/View/StringTemplate.php">
+    <InvalidArgument>
+      <code><![CDATA[$replace]]></code>
+    </InvalidArgument>
+  </file>
 </files>

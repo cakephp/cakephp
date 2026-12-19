@@ -97,7 +97,7 @@ class SortIterator extends Collection
         foreach (array_keys($results) as $key) {
             $results[$key] = $items[$key];
         }
-        /** @phpstan-ignore argument.type (sorted array keys may differ from TKey) */
+        /** @var array<TKey, TValue> $results */
         parent::__construct($results);
     }
 

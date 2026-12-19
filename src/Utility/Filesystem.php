@@ -87,6 +87,7 @@ class Filesystem
             | FilesystemIterator::CURRENT_AS_FILEINFO
             | FilesystemIterator::SKIP_DOTS;
 
+        /** @var \RecursiveIterator<string, \SplFileInfo> $directory */
         $directory = new RecursiveDirectoryIterator($path, $flags);
 
         // Filter out hidden directories

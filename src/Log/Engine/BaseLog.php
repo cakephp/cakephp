@@ -152,7 +152,7 @@ abstract class BaseLog extends AbstractLogger
             }
 
             if ($value instanceof Serializable) {
-                $replacements['{' . $key . '}'] = $value->serialize();
+                $replacements['{' . $key . '}'] = $value->serialize() ?? '';
                 continue;
             }
 

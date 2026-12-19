@@ -758,6 +758,7 @@ abstract class Driver implements LoggerAwareInterface
                 $value === '0'
             ) ||
             (
+                is_string($value) &&
                 is_numeric($value) &&
                 !str_contains($value, ',') &&
                 !str_starts_with($value, '0') &&
