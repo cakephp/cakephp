@@ -58,18 +58,6 @@ message = "Call to __construct() on an existing object is not allowed."
 count = 1
 
 [[issues]]
-file = "src/Command/AttributesInspectCommand.php"
-code = "lint/dead-code/no-useless-cast"
-message = "This cast does not change the value's type; remove it."
-count = 1
-
-[[issues]]
-file = "src/Command/AttributesListCommand.php"
-code = "lint/dead-code/no-useless-cast"
-message = "This cast does not change the value's type; remove it."
-count = 1
-
-[[issues]]
 file = "src/Command/CompletionCommand.php"
 code = "lint/control-flow/no-loop-variable-overwrite"
 message = "Foreach overwrites $name with its key variable."
@@ -97,12 +85,6 @@ count = 1
 file = "src/Console/ConsoleOptionParser.php"
 code = "lint/security/no-insecure-comparison"
 message = "Insecure comparison of sensitive data."
-count = 1
-
-[[issues]]
-file = "src/Console/Helper/BannerHelper.php"
-code = "lint/dead-code/no-useless-cast"
-message = "This cast does not change the value's type; remove it."
 count = 1
 
 [[issues]]
@@ -184,12 +166,6 @@ message = "Remove the `@var` tag of a variable the statement does not have."
 count = 1
 
 [[issues]]
-file = "src/Database/Expression/ComparisonExpression.php"
-code = "lint/dead-code/no-useless-cast"
-message = "This cast does not change the value's type; remove it."
-count = 1
-
-[[issues]]
 file = "src/Database/Retry/ReconnectStrategy.php"
 code = "lint/control-flow/no-empty-catch"
 message = "Do not use empty `catch` blocks."
@@ -238,12 +214,6 @@ message = "Call to function array_filter() requires parameter #2 to be passed to
 count = 1
 
 [[issues]]
-file = "src/Database/Schema/TableSchema.php"
-code = "lint/dead-code/no-useless-cast"
-message = "This cast does not change the value's type; remove it."
-count = 1
-
-[[issues]]
 file = "src/Database/Type/ExpressionTypeCasterTrait.php"
 code = "lint/functions/require-array-filter-callback"
 message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
@@ -263,6 +233,12 @@ count = 1
 
 [[issues]]
 file = "src/Datasource/EntityTrait.php"
+code = "lint/functions/require-array-filter-callback"
+message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
+count = 1
+
+[[issues]]
+file = "src/Datasource/EntityTrait.php"
 code = "lint/operators/no-loose-equality"
 message = 'Loose comparison via "==" is not allowed.'
 count = 1
@@ -272,12 +248,6 @@ file = "src/Datasource/EntityTrait.php"
 code = "lint/types/no-loose-comparison"
 message = "the rule's fix changes this file"
 count = 1
-
-[[issues]]
-file = "src/Datasource/Paging/NumericPaginator.php"
-code = "lint/dead-code/no-useless-cast"
-message = "This cast does not change the value's type; remove it."
-count = 2
 
 [[issues]]
 file = "src/Error/Debugger.php"
@@ -391,12 +361,6 @@ count = 1
 file = "src/Http/MiddlewareQueue.php"
 code = "lint/control-flow/no-loop-variable-overwrite"
 message = "Foreach overwrites $i with its key variable."
-count = 2
-
-[[issues]]
-file = "src/Http/ServerRequest.php"
-code = "lint/dead-code/no-useless-cast"
-message = "This cast does not change the value's type; remove it."
 count = 2
 
 [[issues]]
@@ -550,18 +514,6 @@ message = "Remove the `@var` tag of a variable the statement does not have."
 count = 1
 
 [[issues]]
-file = "src/ORM/Table.php"
-code = "lint/dead-code/no-useless-cast"
-message = "This cast does not change the value's type; remove it."
-count = 2
-
-[[issues]]
-file = "src/Routing/AttributeRouteConnector.php"
-code = "lint/dead-code/no-useless-cast"
-message = "This cast does not change the value's type; remove it."
-count = 1
-
-[[issues]]
 file = "src/Routing/Route/Route.php"
 code = "lint/operators/no-loose-equality"
 message = 'Loose comparison via "!=" is not allowed.'
@@ -670,12 +622,6 @@ message = "This condition is always true."
 count = 1
 
 [[issues]]
-file = "src/Utility/Text.php"
-code = "lint/dead-code/no-useless-cast"
-message = "This cast does not change the value's type; remove it."
-count = 3
-
-[[issues]]
 file = "src/Validation/Validation.php"
 code = "lint/control-flow/no-empty-catch"
 message = "Do not use empty `catch` blocks."
@@ -769,12 +715,6 @@ count = 1
 file = "src/View/ViewBuilder.php"
 code = "lint/dead-code/no-invalid-var-tag"
 message = "Remove the `@var` tag of a variable the statement does not have."
-count = 1
-
-[[issues]]
-file = "src/View/Widget/MultiCheckboxWidget.php"
-code = "lint/dead-code/no-useless-cast"
-message = "This cast does not change the value's type; remove it."
 count = 1
 
 [[issues]]
