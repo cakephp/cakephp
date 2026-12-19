@@ -18,6 +18,7 @@ namespace Cake\ORM\Behavior;
 
 use Cake\Collection\CollectionInterface;
 use Cake\Collection\Iterator\TreeIterator;
+use Cake\Collection\Iterator\TreePrinter;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Expression\QueryExpression;
@@ -241,7 +242,7 @@ class TreeBehavior extends Behavior
             } else {
                 $this->scope($this->table->deleteQuery())
                     ->where(
-                        fn(QueryExpression $exp) => $exp
+                        fn(QueryExpression $exp): QueryExpression => $exp
                             ->greaterThanOrEquals($config['leftField'], $left + 1)
                             ->lessThanOrEquals($config['leftField'], $right - 1),
                     )
@@ -355,7 +356,7 @@ class TreeBehavior extends Behavior
     {
         $config = $this->getConfig();
         $this->table->updateAll(
-            function (QueryExpression $exp) use ($config) {
+            function (QueryExpression $exp) use ($config): QueryExpression {
                 $leftInverse = clone $exp;
                 $leftInverse->setConjunction('*')->add('-1');
                 $rightInverse = clone $leftInverse;
@@ -364,7 +365,7 @@ class TreeBehavior extends Behavior
                     ->equals($config['leftField'], $leftInverse->add($config['leftField']))
                     ->equals($config['rightField'], $rightInverse->add($config['rightField']));
             },
-            fn(QueryExpression $exp) => $exp->lessThan($config['leftField'], 0),
+            fn(QueryExpression $exp): QueryExpression => $exp->lessThan($config['leftField'], 0),
         );
     }
 
@@ -504,7 +505,7 @@ class TreeBehavior extends Behavior
         ?string $spacer = null,
     ): SelectQuery {
         return $query->formatResults(
-            function (CollectionInterface $results) use ($keyPath, $valuePath, $spacer) {
+            function (CollectionInterface $results) use ($keyPath, $valuePath, $spacer): TreePrinter {
                 $keyPath ??= $this->getPrimaryKey();
                 $valuePath ??= $this->table->getDisplayField();
                 $spacer ??= '_';
@@ -531,7 +532,7 @@ class TreeBehavior extends Behavior
      */
     public function removeFromTree(EntityInterface $node): EntityInterface|false
     {
-        return $this->table->getConnection()->transactional(function () use ($node) {
+        return $this->table->getConnection()->transactional(function () use ($node): EntityInterface|false {
             $this->refreshFields($node);
 
             return $this->doRemoveFromTree($node);
@@ -571,7 +572,7 @@ class TreeBehavior extends Behavior
             $query
                 ->set($query->expr()->equals($levelField, $query->expr([$levelField, '1'])->setConjunction('-')))
                 ->where(
-                    fn(QueryExpression $exp) => $exp
+                    fn(QueryExpression $exp): QueryExpression => $exp
                         ->greaterThan($config['leftField'], $left)
                         ->lessThan($config['rightField'], $right),
                 )
@@ -613,7 +614,7 @@ class TreeBehavior extends Behavior
             return false;
         }
 
-        return $this->table->getConnection()->transactional(function () use ($node, $number) {
+        return $this->table->getConnection()->transactional(function () use ($node, $number): EntityInterface {
             $this->refreshFields($node);
 
             return $this->doMoveUp($node, $number);
@@ -640,7 +641,7 @@ class TreeBehavior extends Behavior
             $targetNode = $this->scope($this->table->find())
                 ->select([$left, $right])
                 ->where(["{$parent}" => equals($nodeParent)])
-                ->where(fn(QueryExpression $exp) => $exp->lessThan($config['rightField'], $nodeLeft))
+                ->where(fn(QueryExpression $exp): QueryExpression => $exp->lessThan($config['rightField'], $nodeLeft))
                 ->orderByDesc($config['leftField'])
                 ->offset($number - 1)
                 ->limit(1)
@@ -651,7 +652,7 @@ class TreeBehavior extends Behavior
             $targetNode = $this->scope($this->table->find())
                 ->select([$left, $right])
                 ->where(["{$parent}" => equals($nodeParent)])
-                ->where(fn(QueryExpression $exp) => $exp->lessThan($config['rightField'], $nodeLeft))
+                ->where(fn(QueryExpression $exp): QueryExpression => $exp->lessThan($config['rightField'], $nodeLeft))
                 ->orderByAsc($config['leftField'])
                 ->limit(1)
                 ->first();
@@ -701,7 +702,7 @@ class TreeBehavior extends Behavior
             return false;
         }
 
-        return $this->table->getConnection()->transactional(function () use ($node, $number) {
+        return $this->table->getConnection()->transactional(function () use ($node, $number): EntityInterface {
             $this->refreshFields($node);
 
             return $this->doMoveDown($node, $number);
@@ -729,7 +730,9 @@ class TreeBehavior extends Behavior
             $targetNode = $this->scope($this->table->find())
                 ->select([$left, $right])
                 ->where(["{$parent}" => equals($nodeParent)])
-                ->where(fn(QueryExpression $exp) => $exp->greaterThan($config['leftField'], $nodeRight))
+                ->where(
+                    fn(QueryExpression $exp): QueryExpression => $exp->greaterThan($config['leftField'], $nodeRight),
+                )
                 ->orderByAsc($config['leftField'])
                 ->offset($number - 1)
                 ->limit(1)
@@ -740,7 +743,9 @@ class TreeBehavior extends Behavior
             $targetNode = $this->scope($this->table->find())
                 ->select([$left, $right])
                 ->where(["{$parent}" => equals($nodeParent)])
-                ->where(fn(QueryExpression $exp) => $exp->greaterThan($config['leftField'], $nodeRight))
+                ->where(
+                    fn(QueryExpression $exp): QueryExpression => $exp->greaterThan($config['leftField'], $nodeRight),
+                )
                 ->orderByDesc($config['leftField'])
                 ->limit(1)
                 ->first();

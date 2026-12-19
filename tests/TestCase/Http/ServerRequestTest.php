@@ -961,8 +961,8 @@ class ServerRequestTest extends TestCase
         $request->clearDetectorCache();
         $this->assertFalse($request->isIndex());
 
-        ServerRequest::addDetector('withParams', function ($request, array $params) {
-            return array_all($params, fn($value, $name) => $request->getParam($name) == $value);
+        ServerRequest::addDetector('withParams', function ($request, array $params): bool {
+            return array_all($params, fn($value, $name): bool => $request->getParam($name) == $value);
         });
 
         $request = $request->withParam('controller', 'Pages')->withParam('action', 'index');

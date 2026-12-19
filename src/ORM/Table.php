@@ -1474,7 +1474,7 @@ class Table implements
             ['keyField', 'valueField', 'groupField'],
         );
 
-        return $query->formatResults(fn(CollectionInterface $results) => $results->combine(
+        return $query->formatResults(fn(CollectionInterface $results): CollectionInterface => $results->combine(
             $options['keyField'],
             $options['valueField'],
             $options['groupField'],
@@ -1513,7 +1513,7 @@ class Table implements
 
         $options = $this->setFieldMatchers(compact('keyField', 'parentField'), ['keyField', 'parentField']);
 
-        return $query->formatResults(fn(CollectionInterface $results) => $results->nest(
+        return $query->formatResults(fn(CollectionInterface $results): CollectionInterface => $results->nest(
             $options['keyField'],
             $options['parentField'],
             $nestingKey,
@@ -1769,7 +1769,7 @@ class Table implements
         }
         if (count($key) !== count($primaryKey)) {
             $primaryKey = $primaryKey ?: [null];
-            $primaryKey = array_map(function ($key) {
+            $primaryKey = array_map(function ($key): string {
                 return var_export($key, true);
             }, $primaryKey);
 
@@ -1873,7 +1873,7 @@ class Table implements
         ]);
 
         $entity = $this->executeTransaction(
-            fn() => $this->processFindOrCreate($search, $callback, $options->getArrayCopy()),
+            fn(): array|EntityInterface => $this->processFindOrCreate($search, $callback, $options->getArrayCopy()),
             $options['atomic'],
         );
 
@@ -2198,7 +2198,7 @@ class Table implements
         }
 
         $success = $this->executeTransaction(
-            fn() => $this->processSave($entity, $options),
+            fn(): EntityInterface|false => $this->processSave($entity, $options),
             $options['atomic'],
         );
 
@@ -2669,7 +2669,7 @@ class Table implements
         ]);
 
         $success = $this->executeTransaction(
-            fn() => $this->processDelete($entity, $options),
+            fn(): bool => $this->processDelete($entity, $options),
             $options['atomic'],
         );
 

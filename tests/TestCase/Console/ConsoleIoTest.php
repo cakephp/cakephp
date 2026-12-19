@@ -231,7 +231,7 @@ class ConsoleIoTest extends TestCase
     public function testError(string|array $message, int $newLines = 1): void
     {
         if (is_array($message)) {
-            $expected = array_map(fn($value) => "<error>{$value}</error>", $message);
+            $expected = array_map(fn($value): string => "<error>{$value}</error>", $message);
         } else {
             $expected = "<error>{$message}</error>";
         }

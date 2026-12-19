@@ -566,7 +566,7 @@ trait EntityTrait
      */
     public function has(array|string $field): bool
     {
-        return array_all((array)$field, function ($prop) {
+        return array_all((array)$field, function ($prop): bool {
             if (array_key_exists($prop, $this->dynamicFields) || isset($this->assignedProps[$prop])) {
                 return true;
             }
@@ -1385,7 +1385,7 @@ trait EntityTrait
     public function setPatchable(array|string $field, bool $set): static
     {
         if ($field === '*') {
-            $this->patchable = array_map(fn() => $set, $this->patchable);
+            $this->patchable = array_map(fn(): bool => $set, $this->patchable);
             $this->patchable['*'] = $set;
 
             return $this;

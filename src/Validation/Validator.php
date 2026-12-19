@@ -560,7 +560,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         $validationSet = $this->field($field);
         $validationSet->add(
             static::NESTED,
-            $extra + ['callable' => function ($value, $context) use ($validator, $message) {
+            $extra + ['callable' => function ($value, $context) use ($validator, $message): bool|array {
                 if (!is_array($value)) {
                     return false;
                 }
@@ -611,7 +611,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         $validationSet = $this->field($field);
         $validationSet->add(
             static::NESTED,
-            $extra + ['callable' => function ($value, $context) use ($validator, $message) {
+            $extra + ['callable' => function ($value, $context) use ($validator, $message): bool|array {
                 if (!is_array($value)) {
                     return false;
                 }
@@ -2160,7 +2160,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         }
 
         if ($message === null) {
-            $cases = array_map(fn(BackedEnum $case) => $case->value, $enumClassName::cases());
+            $cases = array_map(fn(BackedEnum $case): int|string => $case->value, $enumClassName::cases());
             $caseOptions = implode('`, `', $cases);
             if (!$this->useI18n) {
                 $message = sprintf('The provided value must be one of `%s`', $caseOptions);
@@ -3237,7 +3237,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         }
 
         if (is_array($data)) {
-            $allFieldsAreEmpty = array_all($data, fn($field) => $field === null || $field === '');
+            $allFieldsAreEmpty = array_all($data, fn($field): bool => $field === null || $field === '');
             if ($allFieldsAreEmpty) {
                 if (($flags & self::EMPTY_DATE) && isset($data['year'])) {
                     return true;

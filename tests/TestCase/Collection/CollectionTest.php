@@ -460,7 +460,7 @@ class CollectionTest extends TestCase
     public function testMap(iterable $items): void
     {
         $collection = new Collection($items);
-        $map = $collection->map(function ($v, $k, $it) use ($collection) {
+        $map = $collection->map(function (int $v, string $k, $it) use ($collection): int {
             $this->assertSame($collection->getInnerIterator(), $it);
 
             return $v * $v;
@@ -476,7 +476,7 @@ class CollectionTest extends TestCase
     public function testReduceWithInitialValue(iterable $items): void
     {
         $collection = new Collection($items);
-        $this->assertSame(20, $collection->reduce(function ($reduction, $value, $key) {
+        $this->assertSame(20, $collection->reduce(function ($reduction, $value, $key): float|int|array {
             return $value + $reduction;
         }, 10));
     }
@@ -488,7 +488,7 @@ class CollectionTest extends TestCase
     public function testReduceWithoutInitialValue(iterable $items): void
     {
         $collection = new Collection($items);
-        $this->assertSame(10, $collection->reduce(function ($reduction, $value, $key) {
+        $this->assertSame(10, $collection->reduce(function ($reduction, $value, $key): float|int|array {
             return $value + $reduction;
         }));
     }
@@ -569,7 +569,7 @@ class CollectionTest extends TestCase
     public function testMaxCallback(iterable $items): void
     {
         $collection = new Collection($items);
-        $callback = function ($e) {
+        $callback = function (array $e): int {
             return $e['a']['b']['c'] * -1;
         };
         $this->assertEquals(['a' => ['b' => ['c' => 4]]], $collection->max($callback));
@@ -582,7 +582,7 @@ class CollectionTest extends TestCase
     public function testMaxCallable(iterable $items): void
     {
         $collection = new Collection($items);
-        $this->assertEquals(['a' => ['b' => ['c' => 4]]], $collection->max(function ($e) {
+        $this->assertEquals(['a' => ['b' => ['c' => 4]]], $collection->max(function (array $e): int {
             return $e['a']['b']['c'] * -1;
         }));
     }
@@ -951,7 +951,7 @@ class CollectionTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Cannot index by path that does not exist or contains a null value');
 
-        $collection->indexBy(function ($e) {
+        $collection->indexBy(function ($e): null {
             return null;
         });
     }
@@ -1299,7 +1299,7 @@ class CollectionTest extends TestCase
 
         $results = [];
         $compiled = $collection
-            ->map(function ($value, $key) use (&$results) {
+            ->map(function (int $value, string $key) use (&$results): int {
                 $results[] = [$key => $value];
 
                 return $value + 3;
@@ -1974,7 +1974,7 @@ class CollectionTest extends TestCase
     public function testUnfoldWithCallable(): void
     {
         $items = [1, 2, 3];
-        $collection = new Collection($items)->unfold(function ($item) {
+        $collection = new Collection($items)->unfold(function ($item): array {
             return range($item, $item * 2);
         });
         $expected = [1, 2, 2, 3, 4, 3, 4, 5, 6];
@@ -2000,7 +2000,7 @@ class CollectionTest extends TestCase
     public function testThroughReturnArray(): void
     {
         $items = [1, 2, 3];
-        $collection = new Collection($items)->through(function ($collection) {
+        $collection = new Collection($items)->through(function ($collection): array {
             $list = $collection->toList();
 
             return array_merge($list, $list);
@@ -2081,7 +2081,7 @@ class CollectionTest extends TestCase
         $collection = new Collection([1, 2, 3]);
         $this->assertFalse($collection->isEmpty());
 
-        $collection = $collection->map(function () {
+        $collection = $collection->map(function (): null {
             return null;
         });
         $this->assertFalse($collection->isEmpty());
@@ -2130,12 +2130,12 @@ class CollectionTest extends TestCase
     public function testZipWith(): void
     {
         $collection = new Collection([1, 2]);
-        $zipped = $collection->zipWith([3, 4], function ($a, $b) {
+        $zipped = $collection->zipWith([3, 4], function (int $a, int $b): int {
             return $a * $b;
         });
         $this->assertEquals([3, 8], $zipped->toList());
 
-        $zipped = $collection->zipWith([3, 4], [5, 6, 7], function (...$args) {
+        $zipped = $collection->zipWith([3, 4], [5, 6, 7], function (int ...$args): int {
             return array_sum($args);
         });
         $this->assertEquals([9, 12], $zipped->toList());
@@ -2198,7 +2198,7 @@ class CollectionTest extends TestCase
         $collection = new Collection([1, 2, 3]);
         $this->assertSame(3, $collection->last());
 
-        $collection = $collection->map(function ($e) {
+        $collection = $collection->map(function (int $e): int {
             return $e * 2;
         });
         $this->assertSame(6, $collection->last());
@@ -2463,11 +2463,11 @@ class CollectionTest extends TestCase
     public function testSerializeWithNestedIterators(): void
     {
         $collection = new Collection([1, 2, 3]);
-        $collection = $collection->map(function ($e) {
+        $collection = $collection->map(function (int $e): int {
             return $e * 3;
         });
 
-        $collection = $collection->groupBy(function ($e) {
+        $collection = $collection->groupBy(function ($e): int {
             return $e % 2;
         });
 
@@ -2959,7 +2959,7 @@ class CollectionTest extends TestCase
     {
         $items = [1, 2, 3];
         $collection = new Collection($items);
-        $result = $collection->implode(', ', fn($v) => $v * 2);
+        $result = $collection->implode(', ', fn(int $v): int => $v * 2);
 
         $this->assertSame('2, 4, 6', $result);
     }

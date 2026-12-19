@@ -785,7 +785,7 @@ class Route
         $defaults = (array)$this->defaults['_method'];
         $methods = (array)$this->normalizeAndValidateMethods($url['_method']);
 
-        return array_any($methods, fn(string $value) => in_array($value, $defaults, true));
+        return array_any($methods, fn(string $value): bool => in_array($value, $defaults, true));
     }
 
     /**
@@ -801,7 +801,7 @@ class Route
      */
     protected function writeUrl(array $params, array $pass = [], array $query = []): string
     {
-        $pass = array_map(function ($value) {
+        $pass = array_map(function ($value): string {
             return rawurlencode((string)$value);
         }, $pass);
         $pass = implode('/', $pass);

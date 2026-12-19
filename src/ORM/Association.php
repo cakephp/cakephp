@@ -902,7 +902,8 @@ abstract class Association
             foreach ($primaryKeyFields as $pkField) {
                 $found = array_any(
                     $fields,
-                    fn($field) => is_string($field) && ($field === $pkField || str_ends_with($field, '.' . $pkField)),
+                    fn($field): bool => is_string($field)
+                        && ($field === $pkField || str_ends_with($field, '.' . $pkField)),
                 );
                 if (!$found) {
                     $fieldsToAdd[] = $pkField;
@@ -949,7 +950,7 @@ abstract class Association
 
         return array_any(
             $aliases,
-            fn(int|string $alias) => is_string($alias) && str_starts_with($alias, $prefix),
+            fn(int|string $alias): bool => is_string($alias) && str_starts_with($alias, $prefix),
         );
     }
 
@@ -976,7 +977,14 @@ abstract class Association
         $property = $options['propertyPath'];
         $propertyPath = explode('.', $property);
         $query->formatResults(
-            function (CollectionInterface $results, SelectQuery $query) use ($formatters, $property, $propertyPath) {
+            function (
+                CollectionInterface $results,
+                SelectQuery $query,
+            ) use (
+                $formatters,
+                $property,
+                $propertyPath,
+            ): CollectionInterface {
                 $extracted = [];
                 foreach ($results as $result) {
                     foreach ($propertyPath as $propertyPathItem) {
@@ -999,7 +1007,7 @@ abstract class Association
 
                 $results = $results->insert($property, $extracted);
                 if ($query->isHydrationEnabled()) {
-                    return $results->map(function (EntityInterface $result) {
+                    return $results->map(function (EntityInterface $result): EntityInterface {
                         $result->clean();
 
                         return $result;

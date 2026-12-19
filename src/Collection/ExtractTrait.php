@@ -136,8 +136,8 @@ trait ExtractTrait
             };
         }
 
-        return function ($value) use ($matchers) {
-            return array_all($matchers, fn(Closure $match) => $match($value));
+        return function ($value) use ($matchers): bool {
+            return array_all($matchers, fn(Closure $match): bool => $match($value));
         };
     }
 }
