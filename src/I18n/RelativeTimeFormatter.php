@@ -267,8 +267,8 @@ class RelativeTimeFormatter implements DifferenceFormatterInterface
         return [
             $fNum,
             $fWord,
-            (int)$years,
-            (int)$months,
+            $years,
+            $months,
             (int)$weeks,
             (int)$days,
             (int)$hours,
