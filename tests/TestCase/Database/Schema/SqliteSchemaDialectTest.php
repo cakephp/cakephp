@@ -488,9 +488,9 @@ SQL;
         $this->needsConnection();
         $connection = ConnectionManager::get('test');
         $connection->execute(
-            "CREATE TABLE quoted_defaults (id INTEGER PRIMARY KEY, active BOOLEAN DEFAULT '1', " .
-            "confirmed BOOLEAN DEFAULT 'true', archived BOOLEAN DEFAULT '0', " .
-            "notes TEXT DEFAULT 'first line\nsecond line')",
+            "CREATE TABLE quoted_defaults (id INTEGER PRIMARY KEY, active BOOLEAN DEFAULT '1', "
+            . "confirmed BOOLEAN DEFAULT 'true', archived BOOLEAN DEFAULT '0', "
+            . "notes TEXT DEFAULT 'first line\nsecond line')",
         );
 
         $schema = new SchemaCollection($connection);
@@ -856,8 +856,8 @@ SQL;
         $connection = ConnectionManager::get('test');
         $connection->execute('CREATE TABLE fk_parents (id INTEGER PRIMARY KEY)');
         $connection->execute(
-            'CREATE TABLE fk_children (id INTEGER PRIMARY KEY, ' .
-            'parent_id INTEGER DEFAULT 1 REFERENCES fk_parents (id) ON UPDATE SET NULL ON DELETE SET DEFAULT)',
+            'CREATE TABLE fk_children (id INTEGER PRIMARY KEY, '
+            . 'parent_id INTEGER DEFAULT 1 REFERENCES fk_parents (id) ON UPDATE SET NULL ON DELETE SET DEFAULT)',
         );
 
         $schema = new SchemaCollection($connection);

@@ -887,9 +887,9 @@ SQL;
         $connection = ConnectionManager::get('test');
         $connection->execute('CREATE TABLE fk_parents (id INTEGER PRIMARY KEY)');
         $connection->execute(
-            'CREATE TABLE fk_children (id INTEGER PRIMARY KEY, parent_id INTEGER DEFAULT 1, ' .
-            'CONSTRAINT parent_fk FOREIGN KEY (parent_id) REFERENCES fk_parents (id) ' .
-            'ON UPDATE SET NULL ON DELETE SET DEFAULT)',
+            'CREATE TABLE fk_children (id INTEGER PRIMARY KEY, parent_id INTEGER DEFAULT 1, '
+            . 'CONSTRAINT parent_fk FOREIGN KEY (parent_id) REFERENCES fk_parents (id) '
+            . 'ON UPDATE SET NULL ON DELETE SET DEFAULT)',
         );
 
         $schema = new SchemaCollection($connection);
