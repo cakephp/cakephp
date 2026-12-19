@@ -692,6 +692,7 @@ class CommandRunnerTest extends TestCase
         $output = new StubConsoleOutput();
         $app = new class ($this->config) extends Application {
             public bool $customEventFired = false;
+
             public bool $pluginEventFired = false;
 
             public function events(EventManagerInterface $eventManager): EventManagerInterface

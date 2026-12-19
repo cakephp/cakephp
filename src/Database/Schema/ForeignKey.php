@@ -28,12 +28,19 @@ use InvalidArgumentException;
 class ForeignKey extends Constraint
 {
     public const CASCADE = 'cascade';
+
     public const RESTRICT = 'restrict';
+
     public const SET_NULL = 'setNull';
+
     public const NO_ACTION = 'noAction';
+
     public const SET_DEFAULT = 'setDefault';
+
     public const DEFERRED = 'DEFERRABLE INITIALLY DEFERRED';
+
     public const IMMEDIATE = 'DEFERRABLE INITIALLY IMMEDIATE';
+
     public const NOT_DEFERRED = 'NOT DEFERRABLE';
 
     /**

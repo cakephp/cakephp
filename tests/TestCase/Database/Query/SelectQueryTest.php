@@ -66,10 +66,12 @@ class SelectQueryTest extends TestCase
      * @var int
      */
     public const ARTICLE_COUNT = 3;
+
     /**
      * @var int
      */
     public const AUTHOR_COUNT = 4;
+
     /**
      * @var int
      */
@@ -111,13 +113,13 @@ class SelectQueryTest extends TestCase
         $this->assertEquals([2], $result->fetch());
         $result->closeCursor();
 
-        //This new field should be appended
+        // This new field should be appended
         $result = $query->select(['1 + 3'])->execute();
         $this->assertInstanceOf(StatementInterface::class, $result);
         $this->assertEquals([2, 4], $result->fetch());
         $result->closeCursor();
 
-        //This should now overwrite all previous fields
+        // This should now overwrite all previous fields
         $result = $query->select(['1 + 2', '1 + 5'], true)->execute();
         $this->assertEquals([3, 6], $result->fetch());
         $result->closeCursor();
@@ -150,7 +152,7 @@ class SelectQueryTest extends TestCase
         $this->assertEquals(['body' => 'Second Article Body', 'author_id' => 3], $result->fetch('assoc'));
         $result->closeCursor();
 
-        //Append more tables to next execution
+        // Append more tables to next execution
         $result = $query->select('name')->from(['authors'])->orderBy(['name' => 'desc', 'articles.id' => 'asc'])->execute();
         $this->assertEquals(['body' => 'First Article Body', 'author_id' => 1, 'name' => 'nate'], $result->fetch('assoc'));
         $this->assertEquals(['body' => 'Second Article Body', 'author_id' => 3, 'name' => 'nate'], $result->fetch('assoc'));
@@ -3135,8 +3137,8 @@ class SelectQueryTest extends TestCase
 
         $query = new SelectQuery($this->connection);
         $result = $query->select([
-                'c' => $query->func()->concat(['comment' => 'literal', ' is appended']),
-            ])
+            'c' => $query->func()->concat(['comment' => 'literal', ' is appended']),
+        ])
             ->from('comments')
             ->orderBy(['c' => 'ASC'])
             ->limit(1)
@@ -4031,11 +4033,11 @@ class SelectQueryTest extends TestCase
             ->from('comments')
             ->limit(1)
             ->getSelectTypeMap()
-                ->setTypes([
-                    'id' => 'integer',
-                    'the_date' => 'datetime',
-                    'updated' => 'custom_datetime',
-                ]);
+            ->setTypes([
+                'id' => 'integer',
+                'the_date' => 'datetime',
+                'updated' => 'custom_datetime',
+            ]);
 
         $result = $query->execute()->fetchAll('assoc');
         $this->assertIsInt($result[0]['id']);
@@ -4213,10 +4215,10 @@ class SelectQueryTest extends TestCase
     {
         $query = new SelectQuery($this->connection);
         $stmt = $query->select([
-                'id',
-                'user_id',
-                'is_active',
-            ])
+            'id',
+            'user_id',
+            'is_active',
+        ])
             ->from('profiles')
             ->limit(1)
             ->execute();

@@ -1953,10 +1953,10 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
     {
         return (bool)count(
             $this->unhydratedFind()
-            ->select(['existing' => 1])
-            ->where($conditions)
-            ->limit(1)
-            ->toArray(),
+                ->select(['existing' => 1])
+                ->where($conditions)
+                ->limit(1)
+                ->toArray(),
         );
     }
 
@@ -2619,10 +2619,10 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
     protected function _deleteMany(iterable $entities, array $options = []): ?EntityInterface
     {
         $options = new ArrayObject($options + [
-                'atomic' => true,
-                'checkRules' => true,
-                '_primary' => true,
-            ]);
+            'atomic' => true,
+            'checkRules' => true,
+            '_primary' => true,
+        ]);
 
         /** @var \Cake\Datasource\EntityInterface|null $failed */
         $failed = null;

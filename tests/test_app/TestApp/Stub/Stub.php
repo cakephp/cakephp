@@ -13,9 +13,13 @@ class Stub
     use ModelAwareTrait;
 
     public $Articles;
+
     public $Comments;
+
     public $Foo;
+
     public $Magic;
+
     public $PaginatorPosts;
 
     public function setProps(string $name): void

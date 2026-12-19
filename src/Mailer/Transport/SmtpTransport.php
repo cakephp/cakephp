@@ -32,7 +32,9 @@ use function Cake\Core\env;
 class SmtpTransport extends AbstractTransport
 {
     public const AUTH_PLAIN = 'PLAIN';
+
     public const AUTH_LOGIN = 'LOGIN';
+
     public const AUTH_XOAUTH2 = 'XOAUTH2';
 
     public const SUPPORTED_AUTH_TYPES = [

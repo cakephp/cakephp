@@ -45,9 +45,7 @@ use RuntimeException;
 class ComponentRegistry extends ObjectRegistry implements EventDispatcherInterface
 {
     use EventDispatcherTrait;
-
     use ArgumentResolverTrait;
-
     use ArgumentReflectorTrait;
 
     /**

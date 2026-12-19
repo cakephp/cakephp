@@ -414,14 +414,14 @@ class FunctionsTest extends TestCase
             // input like int
             '(int) number' => [55, '55'],
             '(int) negative number' => [-5, '-5'],
-            '(int) PHP_INT_MAX + 2' => [9223372036854775809, '9223372036854775808'], //is float: see IEEE 754
-            '(int) PHP_INT_MAX + 1' => [9223372036854775808, '9223372036854775808'], //is float: see IEEE 754
+            '(int) PHP_INT_MAX + 2' => [9223372036854775809, '9223372036854775808'], // is float: see IEEE 754
+            '(int) PHP_INT_MAX + 1' => [9223372036854775808, '9223372036854775808'], // is float: see IEEE 754
             '(int) PHP_INT_MAX + 0' => [9223372036854775807, '9223372036854775807'],
             '(int) PHP_INT_MAX - 1' => [9223372036854775806, '9223372036854775806'],
             '(int) PHP_INT_MIN + 1' => [-9223372036854775807, '-9223372036854775807'],
             '(int) PHP_INT_MIN + 0' => [-9223372036854775808, '-9223372036854775808'],
-            '(int) PHP_INT_MIN - 1' => [-9223372036854775809, '-9223372036854775808'], //is float: see IEEE 754
-            '(int) PHP_INT_MIN - 2' => [-9223372036854775810, '-9223372036854775808'], //is float: see IEEE 754
+            '(int) PHP_INT_MIN - 1' => [-9223372036854775809, '-9223372036854775808'], // is float: see IEEE 754
+            '(int) PHP_INT_MIN - 2' => [-9223372036854775810, '-9223372036854775808'], // is float: see IEEE 754
             // input like float
             '(float) zero' => [0.0, '0'],
             '(float) positive' => [5.5, '5.5'],
@@ -430,7 +430,7 @@ class FunctionsTest extends TestCase
             '(float) round negative' => [-5.0, '-5'],
             '(float) small' => [0.000000000003, '0.000000000003'],
             '(float) small2' => [64321.0000003, '64321.0000003'],
-            '(float) fractions' => [-9223372036778.2233, '-9223372036778.223'], //is float: see IEEE 754
+            '(float) fractions' => [-9223372036778.2233, '-9223372036778.223'], // is float: see IEEE 754
             '(float) NaN' => [acos(8), null],
             '(float) INF' => [INF, null],
             '(float) -INF' => [-INF, null],

@@ -703,7 +703,7 @@ class ConnectionTest extends TestCase
      */
     public function testVirtualNestedTransaction(): void
     {
-        //starting 3 virtual transaction
+        // starting 3 virtual transaction
         $this->connection->begin();
         $this->connection->begin();
         $this->connection->begin();
@@ -728,7 +728,7 @@ class ConnectionTest extends TestCase
      */
     public function testVirtualNestedTransaction2(): void
     {
-        //starting 3 virtual transaction
+        // starting 3 virtual transaction
         $this->connection->begin();
         $this->connection->begin();
         $this->connection->begin();
@@ -746,10 +746,9 @@ class ConnectionTest extends TestCase
      * Tests that it is possible to use virtualized nested transaction
      * with early rollback algorithm
      */
-
     public function testVirtualNestedTransaction3(): void
     {
-        //starting 3 virtual transaction
+        // starting 3 virtual transaction
         $this->connection->begin();
         $this->connection->begin();
         $this->connection->begin();
@@ -796,7 +795,6 @@ class ConnectionTest extends TestCase
     /**
      * Tests that it is possible to real use  nested transactions
      */
-
     public function testSavePoints2(): void
     {
         $this->connection->enableSavePoints(true);
@@ -908,6 +906,7 @@ class ConnectionTest extends TestCase
         $driver = $this->getDriver();
         $connection = new class (['driver' => $driver]) extends Connection {
             public bool $beginIsCalled = false;
+
             public bool $commitIsCalled = false;
 
             public function begin(): void
@@ -941,6 +940,7 @@ class ConnectionTest extends TestCase
         $driver = $this->getDriver();
         $connection = new class (['driver' => $driver]) extends Connection {
             public bool $beginIsCalled = false;
+
             public bool $rollbackIsCalled = false;
 
             public function commit(): bool
@@ -981,6 +981,7 @@ class ConnectionTest extends TestCase
         $driver = $this->getDriver();
         $connection = new class (['driver' => $driver]) extends Connection {
             public bool $beginIsCalled = false;
+
             public bool $rollbackIsCalled = false;
 
             public function commit(): bool

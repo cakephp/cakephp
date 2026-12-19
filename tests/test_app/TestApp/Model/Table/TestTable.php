@@ -12,7 +12,9 @@ use Cake\ORM\Table;
 class TestTable extends Table
 {
     public mixed $first;
+
     public array $variadic;
+
     public array $variadicOptions;
 
     public function initialize(array $config): void

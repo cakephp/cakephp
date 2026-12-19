@@ -1118,7 +1118,7 @@ class FormHelper extends Helper
                 str_contains($templater->get('inputContainerError'), '{{error}}')
             ) {
                 $options += [
-                   'aria-describedby' => $isFieldError ? $this->_domId($fieldName) . '-error' : null,
+                    'aria-describedby' => $isFieldError ? $this->_domId($fieldName) . '-error' : null,
                 ];
             }
             if (isset($options['placeholder']) && $options['label'] === false) {

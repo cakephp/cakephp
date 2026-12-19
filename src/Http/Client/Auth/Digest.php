@@ -34,16 +34,22 @@ class Digest
      * Algorithms
      */
     public const ALGO_MD5 = 'MD5';
+
     public const ALGO_SHA_256 = 'SHA-256';
+
     public const ALGO_SHA_512_256 = 'SHA-512-256';
+
     public const ALGO_MD5_SESS = 'MD5-sess';
+
     public const ALGO_SHA_256_SESS = 'SHA-256-sess';
+
     public const ALGO_SHA_512_256_SESS = 'SHA-512-256-sess';
 
     /**
      * QOP
      */
     public const QOP_AUTH = 'auth';
+
     public const QOP_AUTH_INT = 'auth-int';
 
     /**
@@ -57,6 +63,7 @@ class Digest
         self::ALGO_SHA_256_SESS => 'sha256',
         self::ALGO_SHA_512_256_SESS => 'sha512/256',
     ];
+
     /**
      * Instance of Cake\Http\Client
      *

@@ -400,12 +400,12 @@ class HasMany extends Association
             $sourceEntity->set(
                 $property,
                 (new Collection($sourceEntity->get($property)))
-                ->reject(
-                    function ($assoc) use ($targetEntities): bool {
-                        return in_array($assoc, $targetEntities, true);
-                    },
-                )
-                ->toList(),
+                    ->reject(
+                        function ($assoc) use ($targetEntities): bool {
+                            return in_array($assoc, $targetEntities, true);
+                        },
+                    )
+                    ->toList(),
             );
         }
 
@@ -501,12 +501,12 @@ class HasMany extends Association
                 return $ent->extract($primaryKey);
             },
         )
-        ->filter(
-            function ($v): bool {
-                return !in_array(null, $v, true);
-            },
-        )
-        ->toList();
+            ->filter(
+                function ($v): bool {
+                    return !in_array(null, $v, true);
+                },
+            )
+            ->toList();
 
         $conditions = $foreignKeyReference;
 

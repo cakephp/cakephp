@@ -1601,8 +1601,8 @@ class MarshallerTest extends TestCase
             ],
         ];
         $article = new Entity([
-           'title' => 'title for post',
-           'body' => 'body',
+            'title' => 'title for post',
+            'body' => 'body',
         ]);
         $marshall = new Marshaller($this->articles);
         $marshall->merge($article, $data, [
@@ -1616,12 +1616,12 @@ class MarshallerTest extends TestCase
     public function testMergeWithSingleAssociationAndFields(): void
     {
         $user = new Entity([
-           'username' => 'user',
+            'username' => 'user',
         ]);
         $article = new Entity([
-           'title' => 'title for post',
-           'body' => 'body',
-           'user' => $user,
+            'title' => 'title for post',
+            'body' => 'body',
+            'user' => $user,
         ]);
 
         $user->setAccess('*', true);
@@ -1767,9 +1767,9 @@ class MarshallerTest extends TestCase
             'username' => 'user',
         ]);
         $article = new Entity([
-           'title' => 'title for post',
-           'user_id' => 1,
-           'user' => $user,
+            'title' => 'title for post',
+            'user_id' => 1,
+            'user' => $user,
         ]);
 
         $user->setAccess('*', true);
@@ -3598,7 +3598,7 @@ class MarshallerTest extends TestCase
             },
         );
 
-        //test when $options['fields'] is empty
+        // test when $options['fields'] is empty
         $entity = $this->articles->newEmptyEntity();
         $marshall->merge($entity, $data, []);
 
@@ -3609,7 +3609,7 @@ class MarshallerTest extends TestCase
         $this->assertSame('Robert', $entity->user['name']);
         $this->assertSame('rob', $entity->user['username']);
 
-        //test when $options['fields'] is set
+        // test when $options['fields'] is set
         $entity = $this->articles->newEmptyEntity();
         $marshall->merge($entity, $data, ['fields' => ['title', 'body']]);
 

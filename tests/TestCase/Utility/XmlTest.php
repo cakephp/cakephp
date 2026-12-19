@@ -542,18 +542,18 @@ XML;
         $this->assertTextEquals($expected, $xmlResponse->asXML());
 
                 $xml = [
-            'tags' => [
-                'tag' => [
-                    [
-                        'id' => '1',
-                        'name' => 'defect',
+                    'tags' => [
+                        'tag' => [
+                            [
+                                'id' => '1',
+                                'name' => 'defect',
+                            ],
+                            [
+                                'id' => '2',
+                                'name' => 'enhancement',
+                            ],
+                        ],
                     ],
-                    [
-                        'id' => '2',
-                        'name' => 'enhancement',
-                    ],
-                ],
-            ],
                 ];
 
                 $expected = <<<XML

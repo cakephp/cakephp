@@ -44,9 +44,13 @@ class Index
      * @var string
      */
     public const GIN = 'gin';
+
     public const GIST = 'gist';
+
     public const SPGIST = 'spgist';
+
     public const BRIN = 'brin';
+
     public const HASH = 'hash';
 
     /**

@@ -503,8 +503,8 @@ class MailerTest extends TestCase
         $this->mailer->setEmailFormat('text');
         $data = file_get_contents(TEST_APP . 'webroot/img/cake.power.gif');
         $this->mailer->setAttachments(['cake.icon.gif' => [
-                'data' => $data,
-                'mimetype' => 'image/gif',
+            'data' => $data,
+            'mimetype' => 'image/gif',
         ]]);
         $result = $this->mailer->deliver('Hello');
 
