@@ -236,7 +236,7 @@ class EagerLoader
      */
     public function setMatching(string $associationPath, ?Closure $builder = null, array $options = [])
     {
-        $this->_matching ??= new static();
+        $this->_matching ??= new self();
 
         $options += ['joinType' => SelectQuery::JOIN_TYPE_INNER];
         $sharedOptions = ['negateMatch' => false, 'matching' => true] + $options;
@@ -267,7 +267,7 @@ class EagerLoader
      */
     public function getMatching(): array
     {
-        $this->_matching ??= new static();
+        $this->_matching ??= new self();
 
         return $this->_matching->getContain();
     }

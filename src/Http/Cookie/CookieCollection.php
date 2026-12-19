@@ -36,6 +36,7 @@ use function Cake\Core\triggerWarning;
  * to a collection returns a *new* collection that you must retain.
  *
  * @template-implements \IteratorAggregate<string, \Cake\Http\Cookie\CookieInterface>
+ * @phpstan-consistent-constructor
  */
 class CookieCollection implements IteratorAggregate, Countable
 {

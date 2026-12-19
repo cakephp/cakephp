@@ -24,6 +24,8 @@ use Cake\Http\ServerRequest;
 
 /**
  * Factory for getting form context instance based on provided data.
+ *
+ * @phpstan-consistent-constructor
  */
 class ContextFactory
 {

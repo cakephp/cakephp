@@ -46,6 +46,6 @@ class NoChildrenIterator extends Collection implements RecursiveIterator
      */
     public function getChildren(): RecursiveIterator
     {
-        return new static([]);
+        return new self([]);
     }
 }
