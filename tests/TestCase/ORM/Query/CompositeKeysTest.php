@@ -328,6 +328,38 @@ class CompositeKeysTest extends TestCase
     }
 
     /**
+     * Tests loading belongsTo with composite keys when a part of the foreign key is null
+     */
+    #[DataProvider('strategiesProviderBelongsTo')]
+    public function testBelongsToEagerWithNullForeignKeyPart(string $strategy): void
+    {
+        $table = $this->getTableLocator()->get('SiteArticles');
+        $table->belongsTo('SiteAuthors', [
+            'propertyName' => 'author',
+            'strategy' => $strategy,
+            'foreignKey' => ['author_id', 'site_id'],
+        ]);
+        $table->updateAll(['author_id' => null], ['id' => 2]);
+
+        $results = $table->find()
+            ->where(['SiteArticles.id IN' => [1, 2]])
+            ->contain('SiteAuthors')
+            ->orderBy(['SiteArticles.id' => 'ASC'])
+            ->all()
+            ->combine('id', 'author.name')
+            ->toArray();
+        $this->assertSame([1 => 'mark', 2 => null], $results);
+
+        $results = $table->find()
+            ->where(['SiteArticles.id' => 2])
+            ->contain('SiteAuthors')
+            ->all()
+            ->combine('id', 'author')
+            ->toArray();
+        $this->assertSame([2 => null], $results);
+    }
+
+    /**
      * Tests subquery eager loading with composite keys when the source query
      * preserves an ORDER BY alias in the reduced subquery select list.
      *
