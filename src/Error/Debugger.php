@@ -85,9 +85,6 @@ class Debugger
         'vscodium' => 'vscodium://file/{file}:{line}',
     ];
 
-    /**
-     * Constructor.
-     */
     public function __construct()
     {
         $docRef = ini_get('docref_root');

@@ -73,8 +73,6 @@ class TableLocator extends AbstractLocator implements LocatorInterface
     protected QueryFactory $queryFactory;
 
     /**
-     * Constructor.
-     *
      * @param array<string>|null $locations Locations where tables should be looked for.
      *   If none provided, the default `Model\Table` under your app's namespace is used.
      */

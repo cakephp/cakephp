@@ -48,8 +48,6 @@ class Stream implements StreamInterface, Stringable
     protected ?bool $seekable = null;
 
     /**
-     * Constructor
-     *
      * @param resource|string $stream A stream resource or a filename/stream URI to open.
      * @param string $mode The mode to open the stream with when a string is given.
      * @throws \InvalidArgumentException When the provided value is not a valid stream resource.

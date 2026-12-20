@@ -19,9 +19,6 @@ namespace Cake\Datasource;
 use Cake\Datasource\Locator\LocatorInterface;
 use InvalidArgumentException;
 
-/**
- * Class FactoryLocator
- */
 class FactoryLocator
 {
     /**

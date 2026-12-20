@@ -37,8 +37,6 @@ class PaginatedResultSet implements JsonSerializable, PaginatedInterface
     protected Traversable $results;
 
     /**
-     * Constructor
-     *
      * @param iterable<TKey, TValue> $results Resultset instance.
      * @param array $params Paging params.
      */

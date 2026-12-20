@@ -71,8 +71,6 @@ class Uri implements UriInterface, Stringable
     protected string $path = '';
 
     /**
-     * Constructor
-     *
      * @param \Uri\Rfc3986\Uri|\Uri\WhatWg\Url|string $uri The URI to parse or adapt to PSR-7.
      * @throws \InvalidArgumentException When the URI cannot be parsed.
      */

@@ -43,8 +43,6 @@ class LinkConstraint
     protected string $requiredLinkState;
 
     /**
-     * Constructor.
-     *
      * @param \Cake\ORM\Association|string $association The alias of the association that should be checked.
      * @param string $requiredLinkStatus The link status that is required to be present in order for the check to
      *  succeed.

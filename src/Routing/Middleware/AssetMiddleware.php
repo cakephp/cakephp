@@ -44,8 +44,6 @@ class AssetMiddleware implements MiddlewareInterface
     protected string $cacheTime = '+1 day';
 
     /**
-     * Constructor.
-     *
      * @param array<string, mixed> $options The options to use
      */
     public function __construct(array $options = [])

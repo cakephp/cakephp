@@ -66,8 +66,6 @@ class MapReduce implements IteratorAggregate
     protected int $counter = 0;
 
     /**
-     * Constructor
-     *
      * ### Example:
      *
      * Separate all unique odd and even numbers in an array

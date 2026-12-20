@@ -21,8 +21,6 @@ use Cake\Mailer\Transport\DebugTransport;
 use Cake\Mailer\TransportFactory;
 
 /**
- * TestEmailTransport
- *
  * Set this as the email transport to capture emails for later assertions
  *
  * @see \Cake\TestSuite\EmailTrait

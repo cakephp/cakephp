@@ -18,8 +18,6 @@ namespace Cake\TestSuite\Constraint\Response;
 use InvalidArgumentException;
 
 /**
- * StatusCodeBase
- *
  * @internal
  */
 abstract class StatusCodeBase extends ResponseBase

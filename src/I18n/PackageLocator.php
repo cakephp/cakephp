@@ -46,8 +46,6 @@ class PackageLocator
     protected array $converted = [];
 
     /**
-     * Constructor.
-     *
      * @param array<string, array<string, \Cake\I18n\Package|callable>> $registry A registry of packages.
      * @see PackageLocator::$registry
      */

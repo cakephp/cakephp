@@ -33,8 +33,6 @@ class CastExpression implements ExpressionInterface, TypedResultInterface
     use TypedResultTrait;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Database\ExpressionInterface|string $value The value or expression to cast
      * @param string $type The SQL data type to cast to (e.g., 'INTEGER', 'VARCHAR', 'DATE')
      * @param string $returnType The abstract return type. Defaults to 'string'.

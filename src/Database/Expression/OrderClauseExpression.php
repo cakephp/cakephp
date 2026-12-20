@@ -34,8 +34,6 @@ class OrderClauseExpression implements ExpressionInterface, FieldInterface
     protected string $direction;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Database\ExpressionInterface|string $field The field to order on.
      * @param string $direction The direction to sort on.
      */

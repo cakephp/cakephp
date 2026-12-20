@@ -15,9 +15,6 @@ declare(strict_types=1);
  * @license       https://opensource.org/licenses/mit-license.php MIT License
  */
 
-/**
- * TestsController
- */
 namespace TestPlugin\Controller;
 
 use Cake\Http\Response;

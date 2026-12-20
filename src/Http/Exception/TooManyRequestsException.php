@@ -29,8 +29,6 @@ class TooManyRequestsException extends HttpException
     protected int $defaultCode = 429;
 
     /**
-     * Constructor
-     *
      * @param string $message The error message
      * @param int|null $code The error code
      * @param \Throwable|null $previous The previous exception

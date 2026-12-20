@@ -26,8 +26,6 @@ use PDO;
 abstract class BaseType implements TypeInterface
 {
     /**
-     * Constructor
-     *
      * @param string|null $name The name identifying this type
      */
     public function __construct(protected ?string $name = null)

@@ -16,8 +16,6 @@ declare(strict_types=1);
 namespace Cake\Console\TestSuite\Constraint;
 
 /**
- * ContentsEmpty
- *
  * @internal
  */
 class ContentsEmpty extends ContentsBase

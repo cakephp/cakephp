@@ -57,8 +57,6 @@ class BehaviorRegistry extends ObjectRegistry implements EventDispatcherInterfac
     protected array $finderMap = [];
 
     /**
-     * Constructor
-     *
      * @param \Cake\ORM\Table|null $table The table this registry is attached to.
      */
     public function __construct(?Table $table = null)

@@ -147,8 +147,6 @@ class Behavior implements EventListenerInterface
     private ?array $implementedMethods = null;
 
     /**
-     * Constructor
-     *
      * Merges config with the default and store in the config property
      *
      * @param \Cake\ORM\Table $table The table this behavior is attached to.

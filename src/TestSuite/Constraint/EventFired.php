@@ -27,8 +27,6 @@ use PHPUnit\Framework\Constraint\Constraint;
 class EventFired extends Constraint
 {
     /**
-     * Constructor
-     *
      * @param \Cake\Event\EventManager $eventManager Event manager to check
      */
     public function __construct(protected EventManager $eventManager)

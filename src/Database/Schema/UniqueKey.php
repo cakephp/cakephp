@@ -26,8 +26,6 @@ namespace Cake\Database\Schema;
 class UniqueKey extends Constraint
 {
     /**
-     * Constructor
-     *
      * @param string $name The name of the constraint.
      * @param array<string> $columns The columns to constraint.
      * @param array<string, int>|null $length The length of the columns, if applicable.

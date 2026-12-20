@@ -48,8 +48,6 @@ class LinkProvider implements EvolvableLinkProviderInterface
     private array $links;
 
     /**
-     * Constructor.
-     *
      * @param iterable<\Psr\Link\LinkInterface> $links Initial links.
      */
     public function __construct(iterable $links = [])

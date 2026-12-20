@@ -29,9 +29,6 @@ use ReflectionFunction;
  */
 class ValidationRule
 {
-    /**
-     * Constructor
-     */
     public function __construct(
         public readonly Closure $callable,
         public readonly ?string $name = null,

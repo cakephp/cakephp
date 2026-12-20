@@ -55,8 +55,6 @@ class TimeType extends BaseType implements BatchCastingInterface
     protected string $className;
 
     /**
-     * Constructor
-     *
      * @param string|null $name The name identifying this type.
      * @param class-string<\Cake\Chronos\ChronosTime>|null $className Class name for time representation.
      */

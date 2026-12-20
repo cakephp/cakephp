@@ -79,8 +79,6 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
     protected ?TranslateStrategyInterface $strategy = null;
 
     /**
-     * Constructor
-     *
      * ### Options
      *
      * - `fields`: List of fields which need to be translated. Providing this fields

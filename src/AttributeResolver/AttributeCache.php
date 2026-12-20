@@ -35,8 +35,6 @@ class AttributeCache
     protected CacheInterface $cache;
 
     /**
-     * Constructor.
-     *
      * @param string $cacheConfig Name of the cache configuration to use
      * @param bool $validateFiles Whether to validate source file modification times
      */

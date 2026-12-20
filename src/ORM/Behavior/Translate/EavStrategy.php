@@ -65,8 +65,6 @@ class EavStrategy implements TranslateStrategyInterface
     ];
 
     /**
-     * Constructor
-     *
      * @param \Cake\ORM\Table $table The table this strategy is attached to.
      * @param array<string, mixed> $config The config for this strategy.
      */

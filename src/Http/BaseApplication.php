@@ -81,8 +81,6 @@ abstract class BaseApplication implements
     protected ?ContainerInterface $container = null;
 
     /**
-     * Constructor
-     *
      * @param string $configDir The directory the bootstrap configuration is held in.
      * @param \Cake\Event\EventManagerInterface|null $eventManager Application event manager instance.
      * @param \Cake\Http\ControllerFactoryInterface<\Cake\Controller\Controller>|null $controllerFactory Controller factory.

@@ -20,9 +20,6 @@ use Cake\Core\Configure;
 use Cake\Core\ServiceConfig;
 use Cake\TestSuite\TestCase;
 
-/**
- * ServiceConfigTest
- */
 class ServiceConfigTest extends TestCase
 {
     public function testGet(): void

@@ -62,8 +62,6 @@ class ForeignKey extends Constraint
     protected ?string $deferrable = null;
 
     /**
-     * Constructor
-     *
      * @param string $name The name of the index.
      * @param array<string> $columns The columns to index.
      * @param ?string $referencedTable The columns to index.

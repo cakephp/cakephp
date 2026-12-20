@@ -18,9 +18,6 @@ namespace TestPlugin\Model\Table;
 
 use Cake\ORM\Table;
 
-/**
- * AuthorsTable
- */
 class AuthorsTable extends Table
 {
 }

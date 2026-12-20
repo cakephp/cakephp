@@ -20,9 +20,6 @@ use Cake\TestSuite\TestCase;
 use Cake\Validation\ValidationRule;
 use Closure;
 
-/**
- * ValidationRuleTest
- */
 class ValidationRuleTest extends TestCase
 {
     /**

@@ -60,8 +60,6 @@ class HttpsEnforcerMiddleware implements MiddlewareInterface
     ];
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed> $config The options to use.
      * @see \Cake\Http\Middleware\HttpsEnforcerMiddleware::$config
      */

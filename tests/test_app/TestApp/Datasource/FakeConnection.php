@@ -11,8 +11,6 @@ use RuntimeException;
 class FakeConnection implements ConnectionInterface
 {
     /**
-     * Constructor.
-     *
      * @param array $config configuration for connecting to database
      */
     public function __construct(protected $config = [])

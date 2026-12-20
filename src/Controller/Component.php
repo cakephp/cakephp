@@ -87,8 +87,6 @@ class Component implements EventListenerInterface
     protected array $componentInstances = [];
 
     /**
-     * Constructor
-     *
      * @param \Cake\Controller\ComponentRegistry $registry A component registry
      *  this component can use to lazy load its components.
      * @param array<string, mixed> $config Array of configuration settings.

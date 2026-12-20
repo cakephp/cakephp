@@ -51,8 +51,6 @@ class PhpError
     ];
 
     /**
-     * Constructor
-     *
      * @param int $code The PHP error code constant
      * @param string $message The error message.
      * @param string|null $file The filename of the error.
