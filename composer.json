@@ -85,8 +85,7 @@
         "process-timeout": 900,
         "sort-packages": true,
         "allow-plugins": {
-            "dealerdirect/phpcodesniffer-composer-installer": true,
-            "phpstan/extension-installer": true
+            "dealerdirect/phpcodesniffer-composer-installer": true
         }
     },
     "autoload": {
@@ -129,21 +128,22 @@
         ],
         "cs-check": "phpcs",
         "cs-fix": "phpcbf",
+        "tools-setup": "@composer install --working-dir=tools",
         "stan": [
             "tools/phpstan analyse",
-            "tools/psalm",
+            "tools/psalm.phar",
             "@structarmed"
         ],
         "structarmed": "vendor/bin/structarmed analyze src",
         "stan-tests": "tools/phpstan analyze -c tests/phpstan.neon",
         "stan-baseline": "tools/phpstan --generate-baseline",
-        "stan-setup": "phive install",
-        "psalm-baseline": "tools/psalm --set-baseline=psalm-baseline.xml",
+        "stan-setup": "@tools-setup",
+        "psalm-baseline": "tools/psalm.phar --set-baseline=psalm-baseline.xml",
         "lowest": "validate-prefer-lowest",
         "lowest-setup": "composer update --prefer-lowest --prefer-stable --prefer-dist --no-interaction && cp composer.json composer.backup && composer require --dev dereuromark/composer-prefer-lowest && mv composer.backup composer.json",
-        "rector-setup": "cp composer.json composer.backup && composer require --dev rector/rector:\"~2.9.6\" && mv composer.backup composer.json",
-        "rector-check": "vendor/bin/rector process --dry-run",
-        "rector-fix": "vendor/bin/rector process",
+        "rector-setup": "@tools-setup",
+        "rector-check": "tools/rector process --dry-run",
+        "rector-fix": "tools/rector process",
         "test": "phpunit",
         "test-coverage": "phpunit --coverage-clover=clover.xml"
     },

@@ -6,7 +6,9 @@
 /composer.lock
 /phpunit.xml
 /phpstan.neon
-/tools
+/tools/*
+!/tools/composer.json
+!/tools/composer.lock
 /vendor
 /composer.phar
 *.mo
