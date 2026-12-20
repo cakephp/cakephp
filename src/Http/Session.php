@@ -95,7 +95,7 @@ class Session
      * - timeout: The 'idle timeout' in minutes. If not request is received for `timeout`
      *   minutes the session will be regenerated.
      *
-     * @param array $sessionConfig Session config.
+     * @param array $sessionConfig
      * @see \Cake\Http\Session::__construct()
      */
     public static function create(array $sessionConfig = []): static

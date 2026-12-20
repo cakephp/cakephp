@@ -42,7 +42,7 @@ class ResultSetFactory
     /**
      * Create a result set instance.
      *
-     * @param iterable $results Results.
+     * @param iterable $results
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array>|null $query Query from where results came.
      * @return \Cake\Datasource\ResultSetInterface<array-key, mixed>
      */

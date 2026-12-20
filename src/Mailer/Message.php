@@ -271,7 +271,7 @@ class Message implements JsonSerializable
      *
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
-     * @param string|null $name Name
+     * @param string|null $name
      * @return $this
      * @throws \InvalidArgumentException
      */
@@ -293,7 +293,7 @@ class Message implements JsonSerializable
      *
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
-     * @param string|null $name Name
+     * @param string|null $name
      * @return $this
      * @throws \InvalidArgumentException
      * @link https://tools.ietf.org/html/rfc2822.html#section-3.6.2
@@ -318,7 +318,7 @@ class Message implements JsonSerializable
      *
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
-     * @param string|null $name Name
+     * @param string|null $name
      * @return $this
      * @throws \InvalidArgumentException
      */
@@ -340,7 +340,7 @@ class Message implements JsonSerializable
      *
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
-     * @param string|null $name Name
+     * @param string|null $name
      * @return $this
      */
     public function addReplyTo(array|string $email, ?string $name = null): static
@@ -353,7 +353,7 @@ class Message implements JsonSerializable
      *
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
-     * @param string|null $name Name
+     * @param string|null $name
      * @return $this
      * @throws \InvalidArgumentException
      */
@@ -378,7 +378,7 @@ class Message implements JsonSerializable
     /**
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
-     * @param string|null $name Name
+     * @param string|null $name
      * @return $this
      * @throws \InvalidArgumentException
      */
@@ -397,7 +397,7 @@ class Message implements JsonSerializable
      *
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
-     * @param string|null $name Name
+     * @param string|null $name
      * @return $this
      */
     public function setTo(array|string $email, ?string $name = null): static
@@ -418,7 +418,7 @@ class Message implements JsonSerializable
      *
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
-     * @param string|null $name Name
+     * @param string|null $name
      * @return $this
      */
     public function addTo(array|string $email, ?string $name = null): static
@@ -431,7 +431,7 @@ class Message implements JsonSerializable
      *
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
-     * @param string|null $name Name
+     * @param string|null $name
      * @return $this
      */
     public function setCc(array|string $email, ?string $name = null): static
@@ -452,7 +452,7 @@ class Message implements JsonSerializable
      *
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
-     * @param string|null $name Name
+     * @param string|null $name
      * @return $this
      */
     public function addCc(array|string $email, ?string $name = null): static
@@ -465,7 +465,7 @@ class Message implements JsonSerializable
      *
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
-     * @param string|null $name Name
+     * @param string|null $name
      * @return $this
      */
     public function setBcc(array|string $email, ?string $name = null): static
@@ -486,7 +486,7 @@ class Message implements JsonSerializable
      *
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
-     * @param string|null $name Name
+     * @param string|null $name
      * @return $this
      */
     public function addBcc(array|string $email, ?string $name = null): static
@@ -602,7 +602,7 @@ class Message implements JsonSerializable
      * @param string $varName Property name
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
-     * @param string|null $name Name
+     * @param string|null $name
      * @return $this
      * @throws \InvalidArgumentException
      */
@@ -657,7 +657,7 @@ class Message implements JsonSerializable
      * @param string $varName Property name
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
-     * @param string|null $name Name
+     * @param string|null $name
      * @param string $throwMessage Exception message
      * @return $this
      * @throws \InvalidArgumentException
@@ -684,7 +684,7 @@ class Message implements JsonSerializable
      * @param string $varName Property name
      * @param array|string $email String with email,
      *   Array with email as key, name as value or email as value (without name)
-     * @param string|null $name Name
+     * @param string|null $name
      * @return $this
      * @throws \InvalidArgumentException
      */

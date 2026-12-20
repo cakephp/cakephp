@@ -270,9 +270,9 @@ class Parser
      * Parse attributes from a class and its members.
      *
      * @param \ReflectionClass<object> $reflection Class reflection
-     * @param string $filePath File path
+     * @param string $filePath
      * @param int $fileTime File modification time
-     * @param string|null $pluginName Plugin name
+     * @param string|null $pluginName
      * @return \Generator<\Cake\AttributeResolver\ValueObject\AttributeInfo>
      */
     protected function parseClass(
@@ -367,12 +367,12 @@ class Parser
      * Parse method attributes.
      *
      * @param \ReflectionMethod $method Method reflection
-     * @param string $filePath File path
+     * @param string $filePath
      * @param int $fileTime File modification time
      * @param string $className Declaring class name
      * @param bool $isDeclaringClassAbstract Whether the declaring class is abstract
      * @param \Cake\AttributeResolver\Enum\DeclaringClassType $declaringClassType Declaring class kind
-     * @param string|null $pluginName Plugin name
+     * @param string|null $pluginName
      * @return \Generator<\Cake\AttributeResolver\ValueObject\AttributeInfo>
      */
     protected function parseMethod(
@@ -442,12 +442,12 @@ class Parser
      * Parse property attributes.
      *
      * @param \ReflectionProperty $property Property reflection
-     * @param string $filePath File path
+     * @param string $filePath
      * @param int $fileTime File modification time
      * @param string $className Declaring class name
      * @param bool $isDeclaringClassAbstract Whether the declaring class is abstract
      * @param \Cake\AttributeResolver\Enum\DeclaringClassType $declaringClassType Declaring class kind
-     * @param string|null $pluginName Plugin name
+     * @param string|null $pluginName
      * @return \Generator<\Cake\AttributeResolver\ValueObject\AttributeInfo>
      */
     protected function parseProperty(
@@ -482,14 +482,14 @@ class Parser
      * Parse parameter attributes.
      *
      * @param \ReflectionParameter $parameter Parameter reflection
-     * @param string $filePath File path
+     * @param string $filePath
      * @param int $fileTime File modification time
      * @param string $className Declaring class name
-     * @param string $methodName Method name
+     * @param string $methodName
      * @param bool $isDeclaringClassAbstract Whether the declaring class is abstract
      * @param \Cake\AttributeResolver\Enum\DeclaringClassType $declaringClassType Declaring class kind
-     * @param \Cake\AttributeResolver\Enum\MethodVisibility $methodVisibility Method visibility
-     * @param string|null $pluginName Plugin name
+     * @param \Cake\AttributeResolver\Enum\MethodVisibility $methodVisibility
+     * @param string|null $pluginName
      * @return \Generator<\Cake\AttributeResolver\ValueObject\AttributeInfo>
      */
     protected function parseParameter(
@@ -530,12 +530,12 @@ class Parser
      * Parse class constant attributes.
      *
      * @param \ReflectionClassConstant $constant Constant reflection
-     * @param string $filePath File path
+     * @param string $filePath
      * @param int $fileTime File modification time
      * @param string $className Declaring class name
      * @param bool $isDeclaringClassAbstract Whether the declaring class is abstract
      * @param \Cake\AttributeResolver\Enum\DeclaringClassType $declaringClassType Declaring class kind
-     * @param string|null $pluginName Plugin name
+     * @param string|null $pluginName
      * @return \Generator<\Cake\AttributeResolver\ValueObject\AttributeInfo>
      */
     protected function parseConstant(
@@ -570,12 +570,12 @@ class Parser
      * Parse reflection attributes and convert to AttributeInfo.
      *
      * @param array<\ReflectionAttribute<object>> $attributes Reflection attributes
-     * @param string $className Class name
-     * @param string $filePath File path
-     * @param int $lineNumber Line number
+     * @param string $className
+     * @param string $filePath
+     * @param int $lineNumber
      * @param int $fileTime File modification time
      * @param \Cake\AttributeResolver\ValueObject\AttributeTarget $target Attribute target
-     * @param string|null $pluginName Plugin name
+     * @param string|null $pluginName
      * @return \Generator<\Cake\AttributeResolver\ValueObject\AttributeInfo>
      */
     protected function parseAttributes(
@@ -672,7 +672,7 @@ class Parser
     /**
      * Check if an attribute should be excluded.
      *
-     * @param string $attributeName Attribute name
+     * @param string $attributeName
      * @return bool True if should be excluded
      */
     protected function shouldExclude(string $attributeName): bool

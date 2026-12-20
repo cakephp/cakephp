@@ -114,7 +114,7 @@ class TreeHelper extends Helper
      *        and optionally set the splitDepth to get parallel lists. Each list of siblings is split on its own.
      *
      * @param iterable $data Data to loop over
-     * @param array<string, mixed> $config Config
+     * @param array<string, mixed> $config
      * @throws \Exception
      * @return string HTML representation of the passed data
      */
@@ -483,9 +483,9 @@ class TreeHelper extends Helper
      * Called to modify the attributes of the next <item> to be processed
      * Note that the content of a 'node' is processed before generating its wrapping <item> tag
      *
-     * @param string $id Id
-     * @param string $key Key
-     * @param mixed $value Value
+     * @param string $id
+     * @param string $key
+     * @param mixed $value
      */
     public function addItemAttribute(string $id = '', string $key = '', mixed $value = null): void
     {
@@ -518,10 +518,10 @@ class TreeHelper extends Helper
      * // give top level type (1) a class
      * $tree->addTypeAttribute('class', 'hasHiddenGrandChildren', null, 'previous');
      *
-     * @param string $id ID
-     * @param string $key Key
-     * @param mixed|null $value Value
-     * @param string $previousOrNext Previous or next
+     * @param string $id
+     * @param string $key
+     * @param mixed|null $value
+     * @param string $previousOrNext
      */
     public function addTypeAttribute(
         string $id = '',
@@ -546,9 +546,9 @@ class TreeHelper extends Helper
      *
      * Logic to apply styles to tags.
      *
-     * @param string $rType rType
-     * @param array $elementData Element data
-     * @param bool $clear Clear
+     * @param string $rType
+     * @param array $elementData
+     * @param bool $clear
      * @param bool $isItem is this an item or type call
      */
     protected function attributes(
@@ -605,7 +605,7 @@ class TreeHelper extends Helper
     /**
      * Whether the nodes are a flat MPTT result instead of nested `children`.
      *
-     * @param array $nodes Nodes
+     * @param array $nodes
      */
     protected function isFlat(array $nodes): bool
     {
@@ -617,7 +617,7 @@ class TreeHelper extends Helper
     /**
      * Find the parent (`-1` for roots) and level of each row of a flat MPTT result.
      *
-     * @param array $nodes Nodes
+     * @param array $nodes
      * @return array{parents: array<int, int>, levels: array<int, int>}
      */
     protected function flatParents(array $nodes): array
@@ -651,7 +651,7 @@ class TreeHelper extends Helper
      * This leaves the nodes untouched, the result is only used to skip nodes while rendering.
      * It is keyed like `$nodes` and, for threaded data, nested through `children`.
      *
-     * @param array $nodes Nodes
+     * @param array $nodes
      * @param bool $flat Whether the nodes are a flat MPTT result
      * @return array<int, array{show: bool, hide: bool, children?: array}>
      */
@@ -665,8 +665,8 @@ class TreeHelper extends Helper
     }
 
     /**
-     * @param array $nodes Nodes
-     * @param int $level Level
+     * @param array $nodes
+     * @param int $level
      * @param bool $parentShown Whether the parent is part of the tree path
      * @return array<int, array{show: bool, hide: bool, children: array}>
      */
@@ -700,7 +700,7 @@ class TreeHelper extends Helper
     }
 
     /**
-     * @param array $nodes Nodes
+     * @param array $nodes
      * @return array<int, array{show: bool, hide: bool}>
      */
     protected function flatVisibility(array $nodes): array

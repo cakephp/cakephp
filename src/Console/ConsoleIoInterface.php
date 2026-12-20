@@ -28,7 +28,7 @@ interface ConsoleIoInterface
     public const int QUIET = 0;
 
     /**
-     * @param bool $value Value
+     * @param bool $value
      */
     public function setInteractive(bool $value): void;
 

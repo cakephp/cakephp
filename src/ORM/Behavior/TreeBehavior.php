@@ -426,7 +426,7 @@ class TreeBehavior extends Behavior
      * If the direct option is set to true, only the direct children are returned
      * (based upon the parent_id field).
      *
-     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query Query.
+     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query
      * @param string|int $for The id of the record to read. Can also be an array of options.
      * @param bool $direct Whether to return only the direct (true) or all children (false).
      * @return \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array>
@@ -462,7 +462,7 @@ class TreeBehavior extends Behavior
      * the primary key for the table and the values are the display field for the table.
      * Values are prefixed to visually indicate relative depth in the tree.
      *
-     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query Query.
+     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query
      * @param \Closure|string|null $keyPath A dot separated path to fetch the field to use for the array key, or a closure to
      *   return the key out of the provided row.
      * @param \Closure|string|null $valuePath A dot separated path to fetch the field to use for the array value, or a closure to

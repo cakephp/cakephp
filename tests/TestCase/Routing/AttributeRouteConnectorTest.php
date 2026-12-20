@@ -745,7 +745,7 @@ class AttributeRouteConnectorTest extends TestCase
         $helper = new class ($routes) extends AttributeRouteConnector {
             /**
              * @param string $className Controller class name.
-             * @param string|null $pluginName Plugin name.
+             * @param string|null $pluginName
              * @return array{plugin: string|null, controller: string, prefix: string|null, prefixPath: string}|null
              */
             public function callExtractControllerMetadata(string $className, ?string $pluginName): ?array

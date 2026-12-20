@@ -58,8 +58,8 @@ interface ContextInterface
      *     context's schema should be used if it's not explicitly provided.
      *
      * @param string $field A dot separated path to the field a value
-     * @param array<string, mixed> $options Options.
      *   is needed for.
+     * @param array<string, mixed> $options
      */
     public function val(string $field, array $options = []): mixed;
 

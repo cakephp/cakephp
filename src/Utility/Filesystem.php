@@ -248,7 +248,7 @@ class Filesystem
     /**
      * Check whether the given path is a stream path.
      *
-     * @param string $path Path.
+     * @param string $path
      */
     public function isStream(string $path): bool
     {

@@ -77,7 +77,7 @@ class ConnectionHelper
     /**
      * Drops all tables.
      *
-     * @param string $connectionName Connection name
+     * @param string $connectionName
      * @param array<string>|null $tables List of tables names or null for all.
      */
     public static function dropTables(string $connectionName, ?array $tables = null): void
@@ -112,7 +112,7 @@ class ConnectionHelper
     /**
      * Truncates all tables.
      *
-     * @param string $connectionName Connection name
+     * @param string $connectionName
      * @param array<string>|null $tables List of tables names or null for all.
      */
     public static function truncateTables(string $connectionName, ?array $tables = null): void
@@ -140,7 +140,7 @@ class ConnectionHelper
      * Runs callback with constraints disabled correctly per-database
      *
      * @param \Cake\Database\Connection $connection Database connection
-     * @param \Closure $callback callback
+     * @param \Closure $callback
      */
     public static function runWithoutConstraints(Connection $connection, Closure $callback): void
     {

@@ -108,7 +108,7 @@ class Date extends ChronosDate implements JsonSerializable, Stringable
      * described in (https://secure.php.net/manual/en/class.intldateformatter.php) or a pattern
      * as specified in (https://unicode-org.github.io/icu-docs/apidoc/released/icu4c/classSimpleDateFormat.html#details)
      *
-     * @param string|int $format Format.
+     * @param string|int $format
      */
     public static function setToStringFormat(string|int $format): void
     {
@@ -126,7 +126,7 @@ class Date extends ChronosDate implements JsonSerializable, Stringable
      * can receive this object and return a formatted string.
      *
      * @see \Cake\I18n\Date::i18nFormat()
-     * @param \Closure|string|int $format Format.
+     * @param \Closure|string|int $format
      */
     public static function setJsonEncodeFormat(Closure|string|int $format): void
     {

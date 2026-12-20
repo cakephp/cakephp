@@ -35,7 +35,7 @@ readonly class Route
      * @param array<string>|array<string, string>|null $pass Passed arguments. When null, pass names are inferred from placeholders.
      * @param array<string> $persist Persistent parameters.
      * @param string|null $host Host pattern.
-     * @param string|null $routeClass Route class.
+     * @param string|null $routeClass
      */
     public function __construct(
         public string $path = '',
