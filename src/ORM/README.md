@@ -130,7 +130,7 @@ $article = $articles->newEntity($data, [
 ]);
 $articles->save($article, [
 	'associated' => ['Tags', 'Comments']
-])
+]);
 ```
 
 The above shows how you can easily marshal and save an entity and its
@@ -153,6 +153,7 @@ It is recommended to enable metadata cache for production systems to avoid perfo
 For e.g. file system strategy your bootstrap file could look like this:
 
 ```php
+use Cake\Cache\Cache;
 use Cake\Cache\Engine\FileEngine;
 
 $cacheConfig = [
@@ -164,7 +165,7 @@ $cacheConfig = [
 Cache::setConfig('_cake_model_', $cacheConfig);
 ```
 
-Cache configs are optional, so you must require ``cachephp/cache`` to add one.
+Cache configs are optional, so you must require ``cakephp/cache`` to add one.
 
 ## Creating Custom Table and Entity Classes
 
@@ -187,7 +188,7 @@ use Cake\ORM\Table;
 
 class ArticlesTable extends Table
 {
-    public function initialize()
+    public function initialize(array $config): void
     {
         $this->setEntityClass(Article::class);
         $this->belongsTo('Users', ['className' => UsersTable::class]);
