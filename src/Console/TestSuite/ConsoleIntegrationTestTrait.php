@@ -29,6 +29,7 @@ use Cake\Console\TestSuite\Constraint\ExitCode;
 use Cake\Core\ConsoleApplicationInterface;
 use Cake\Core\TestSuite\ContainerStubTrait;
 use Cake\Error\Debugger;
+use Closure;
 use PHPUnit\Framework\Attributes\After;
 
 /**
@@ -71,6 +72,13 @@ trait ConsoleIntegrationTestTrait
     protected ?StubConsoleInput $_in = null;
 
     /**
+     * Factory used to create the ConsoleIo instance passed to commands.
+     *
+     * @var \Closure|null
+     */
+    protected ?Closure $_consoleIoFactory = null;
+
+    /**
      * Runs CLI integration test
      *
      * @param string $command Command to run
@@ -91,7 +99,11 @@ trait ConsoleIntegrationTestTrait
         $this->_err->clear();
 
         $args = $this->commandStringToArgs("cake {$command}");
-        $io = $this->createConsoleIo($this->_out, $this->_err, $this->_in);
+        if ($this->_consoleIoFactory !== null) {
+            $io = ($this->_consoleIoFactory)($this->_out, $this->_err, $this->_in);
+        } else {
+            $io = new ConsoleIo($this->_out, $this->_err, $this->_in);
+        }
 
         try {
             $this->_exitCode = $runner->run($args, $io);
@@ -107,18 +119,14 @@ trait ConsoleIntegrationTestTrait
     }
 
     /**
-     * Creates the ConsoleIo instance passed to the command runner by `exec()`.
+     * Replace the ConsoleIo instance used by `exec()` with a custom one.
      *
-     * Override this method in your test case to customize the ConsoleIo
-     * used when running commands. For example, to prevent commands from
-     * writing files to disk:
+     * The factory receives the output, error output and input stubs and
+     * must return a ConsoleIo instance. This can be used to mock methods
+     * like `createFile()` so commands do not write files to disk:
      *
      * ```
-     * protected function createConsoleIo(
-     *     StubConsoleOutput $out,
-     *     StubConsoleOutput $err,
-     *     StubConsoleInput $in,
-     * ): ConsoleIo {
+     * $this->mockConsoleIo(function ($out, $err, $in) {
      *     $io = $this->getMockBuilder(ConsoleIo::class)
      *         ->setConstructorArgs([$out, $err, $in])
      *         ->onlyMethods(['createFile'])
@@ -126,24 +134,22 @@ trait ConsoleIntegrationTestTrait
      *     $io->method('createFile')->willReturn(true);
      *
      *     return $io;
-     * }
+     * });
+     * $this->exec('generate');
      * ```
      *
      * The returned instance should use the provided output and input stubs,
      * otherwise output assertions and interactive input will not work.
+     * The factory is reset after each test.
      *
-     * @param \Cake\Console\TestSuite\StubConsoleOutput $out Output stub
-     * @param \Cake\Console\TestSuite\StubConsoleOutput $err Error output stub
-     * @param \Cake\Console\TestSuite\StubConsoleInput $in Input stub
-     * @return \Cake\Console\ConsoleIo
+     * @param \Closure(\Cake\Console\TestSuite\StubConsoleOutput, \Cake\Console\TestSuite\StubConsoleOutput, \Cake\Console\TestSuite\StubConsoleInput): \Cake\Console\ConsoleIo $factory
+     *   ConsoleIo factory.
+     * @return void
      * @since 5.5.0
      */
-    protected function createConsoleIo(
-        StubConsoleOutput $out,
-        StubConsoleOutput $err,
-        StubConsoleInput $in,
-    ): ConsoleIo {
-        return new ConsoleIo($out, $err, $in);
+    public function mockConsoleIo(Closure $factory): void
+    {
+        $this->_consoleIoFactory = $factory;
     }
 
     /**
@@ -158,6 +164,7 @@ trait ConsoleIntegrationTestTrait
         $this->_out = null;
         $this->_err = null;
         $this->_in = null;
+        $this->_consoleIoFactory = null;
     }
 
     /**

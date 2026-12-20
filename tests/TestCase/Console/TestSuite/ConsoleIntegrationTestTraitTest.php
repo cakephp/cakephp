@@ -22,36 +22,13 @@ use Cake\Console\TestSuite\MissingConsoleInputException;
 use Cake\Console\TestSuite\StubConsoleInput;
 use Cake\Console\TestSuite\StubConsoleOutput;
 use Cake\TestSuite\TestCase;
-use Closure;
 use PHPUnit\Framework\AssertionFailedError;
 use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
 
 class ConsoleIntegrationTestTraitTest extends TestCase
 {
-    use ConsoleIntegrationTestTrait {
-        createConsoleIo as protected traitCreateConsoleIo;
-    }
-
-    /**
-     * Optional factory used by createConsoleIo() in individual tests.
-     */
-    protected ?Closure $consoleIoFactory = null;
-
-    /**
-     * @inheritDoc
-     */
-    protected function createConsoleIo(
-        StubConsoleOutput $out,
-        StubConsoleOutput $err,
-        StubConsoleInput $in,
-    ): ConsoleIo {
-        if ($this->consoleIoFactory !== null) {
-            return ($this->consoleIoFactory)($out, $err, $in);
-        }
-
-        return $this->traitCreateConsoleIo($out, $err, $in);
-    }
+    use ConsoleIntegrationTestTrait;
 
     /**
      * setUp
@@ -226,11 +203,11 @@ class ConsoleIntegrationTestTraitTest extends TestCase
     }
 
     /**
-     * tests that exec() uses the ConsoleIo returned by createConsoleIo()
+     * tests that exec() uses the ConsoleIo created by the mockConsoleIo() factory
      */
     public function testExecWithCustomConsoleIo(): void
     {
-        $this->consoleIoFactory = function (
+        $this->mockConsoleIo(function (
             StubConsoleOutput $out,
             StubConsoleOutput $err,
             StubConsoleInput $in,
@@ -245,12 +222,28 @@ class ConsoleIntegrationTestTraitTest extends TestCase
                 ->willReturn(0);
 
             return $io;
-        };
+        });
 
         $this->exec('sample');
 
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
         $this->assertOutputEmpty();
+    }
+
+    /**
+     * tests that the mockConsoleIo() factory is reset by cleanupConsoleTrait()
+     */
+    public function testMockConsoleIoIsResetOnCleanup(): void
+    {
+        $this->mockConsoleIo(function (): ConsoleIo {
+            $this->fail('Factory should have been reset.');
+        });
+        $this->cleanupConsoleTrait();
+
+        $this->exec('sample');
+
+        $this->assertOutputContains('SampleCommand');
+        $this->assertExitCode(CommandInterface::CODE_SUCCESS);
     }
 
     /**
