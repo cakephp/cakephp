@@ -63,6 +63,7 @@ class PotWriter implements WriterInterface
             if ($location) {
                 $occurrences = [];
                 foreach ($message->getReferences() as $file => $lines) {
+                    $file = '.' . str_replace(ROOT, '', $file);
                     foreach ($lines as $line) {
                         $occurrences[] = $file . ':' . $line;
                     }
