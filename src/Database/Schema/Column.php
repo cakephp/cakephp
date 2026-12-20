@@ -121,7 +121,7 @@ class Column
     /**
      * Sets the column name.
      *
-     * @param string $name Name
+     * @param string $name
      * @return $this
      */
     public function setName(string $name): static
@@ -162,7 +162,7 @@ class Column
      *
      * Used to set the base type of a column when the column type is a complex/custom type.
      *
-     * @param string|null $baseType Base type
+     * @param string|null $baseType
      * @return $this
      */
     public function setBaseType(?string $baseType): static
@@ -201,7 +201,7 @@ class Column
     /**
      * Sets the column length.
      *
-     * @param int|null $length Length
+     * @param int|null $length
      * @return $this
      */
     public function setLength(?int $length): static
@@ -222,7 +222,7 @@ class Column
     /**
      * Sets whether the column allows nulls.
      *
-     * @param bool $null Null
+     * @param bool $null
      * @return $this
      */
     public function setNull(bool $null): static
@@ -251,7 +251,7 @@ class Column
     /**
      * Sets the default column value.
      *
-     * @param mixed $default Default
+     * @param mixed $default
      * @return $this
      */
     public function setDefault(mixed $default): static
@@ -293,7 +293,7 @@ class Column
     /**
      * Sets whether the column is an identity column.
      *
-     * @param bool $identity Identity
+     * @param bool $identity
      * @return $this
      */
     public function setIdentity(bool $identity): static
@@ -322,7 +322,7 @@ class Column
     /**
      * Sets the name of the column to add this column after.
      *
-     * @param string $after After
+     * @param string $after
      * @return $this
      */
     public function setAfter(string $after): static
@@ -416,7 +416,7 @@ class Column
     /**
      * Sets the column comment.
      *
-     * @param string|null $comment Comment
+     * @param string|null $comment
      * @return $this
      */
     public function setComment(?string $comment): static
@@ -474,7 +474,7 @@ class Column
     /**
      * Sets the column collation.
      *
-     * @param string $collation Collation
+     * @param string $collation
      * @return $this
      */
     public function setCollate(string $collation): static
@@ -516,7 +516,7 @@ class Column
     /**
      * Sets the column SRID for geometry fields.
      *
-     * @param int $srid SRID
+     * @param int $srid
      * @return $this
      */
     public function setSrid(int $srid): static
@@ -560,7 +560,7 @@ class Column
      *
      * Used for binary columns to distinguish between BINARY and VARBINARY.
      *
-     * @param bool $fixed Fixed
+     * @param bool $fixed
      * @return $this
      */
     public function setFixed(bool $fixed): static
@@ -617,7 +617,7 @@ class Column
     /**
      * Utility method that maps an array of column attributes to this object's methods.
      *
-     * @param array<string, mixed> $attributes Attributes
+     * @param array<string, mixed> $attributes
      * @throws \RuntimeException
      * @return $this
      */

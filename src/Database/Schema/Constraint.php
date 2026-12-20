@@ -60,7 +60,7 @@ class Constraint
     /**
      * Sets the constraint columns.
      *
-     * @param array<string>|string $columns Columns
+     * @param array<string>|string $columns
      * @return $this
      */
     public function setColumns(string|array $columns): static
@@ -83,7 +83,7 @@ class Constraint
     /**
      * Sets the constraint type.
      *
-     * @param string $type Type
+     * @param string $type
      * @return $this
      */
     public function setType(string $type): static
@@ -104,7 +104,7 @@ class Constraint
     /**
      * Sets the constraint name.
      *
-     * @param string $name Name
+     * @param string $name
      * @return $this
      */
     public function setName(string $name): static

@@ -114,7 +114,7 @@ class Index
     /**
      * Sets the index columns.
      *
-     * @param array<string>|string $columns Columns
+     * @param array<string>|string $columns
      * @return $this
      */
     public function setColumns(string|array $columns): static
@@ -137,7 +137,7 @@ class Index
     /**
      * Sets the index type.
      *
-     * @param string $type Type
+     * @param string $type
      * @return $this
      */
     public function setType(string $type): static
@@ -158,7 +158,7 @@ class Index
     /**
      * Sets the index name.
      *
-     * @param string $name Name
+     * @param string $name
      * @return $this
      */
     public function setName(string $name): static

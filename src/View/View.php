@@ -1141,8 +1141,8 @@ class View implements EventDispatcherInterface
     /**
      * Adds a helper from within `initialize()` method.
      *
-     * @param string $helper Helper.
-     * @param array<string, mixed> $config Config.
+     * @param string $helper
+     * @param array<string, mixed> $config
      */
     protected function addHelper(string $helper, array $config = []): void
     {
@@ -1562,7 +1562,7 @@ class View implements EventDispatcherInterface
      * Generate the cache configuration options for an element.
      *
      * @param string $name Element name
-     * @param array $data Data
+     * @param array $data
      * @param array<string, mixed> $options Element options
      * @return array{key:string, config:string} Element Cache configuration.
      */

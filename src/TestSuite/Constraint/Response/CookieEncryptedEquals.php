@@ -27,9 +27,9 @@ class CookieEncryptedEquals extends CookieEquals
 
     /**
      * @param \Cake\Http\Response|null $response A response instance.
-     * @param string $cookieName Cookie name
-     * @param string $mode Mode
-     * @param string $key Key
+     * @param string $cookieName
+     * @param string $mode
+     * @param string $key
      */
     public function __construct(?Response $response, string $cookieName, protected string $mode, protected string $key)
     {

@@ -44,7 +44,7 @@ readonly class AttributeTarget implements JsonSerializable
      * @param string|null $declaringClass Class name that declares this target
      * @param bool $isDeclaringClassAbstract Whether the declaring class is abstract
      * @param \Cake\AttributeResolver\Enum\DeclaringClassType $declaringClassType Declaring class kind
-     * @param \Cake\AttributeResolver\Enum\MethodVisibility|null $methodVisibility Method visibility
+     * @param \Cake\AttributeResolver\Enum\MethodVisibility|null $methodVisibility
      */
     public function __construct(
         public AttributeTargetType $type,

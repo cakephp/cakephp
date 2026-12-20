@@ -486,7 +486,7 @@ class PaginatorHelper extends Helper
      * - `fullBase`: If true, the full base URL will be prepended to the result
      *
      * @param array<string, mixed> $options Pagination options.
-     * @param array $url URL.
+     * @param array $url
      * @param array<string, mixed> $urlOptions Array of options
      * @return string By default, returns a full pagination URL string for use
      *   in non-standard contexts (i.e. JavaScript)
@@ -509,7 +509,7 @@ class PaginatorHelper extends Helper
      * Merges passed URL options with current pagination state to generate a pagination URL.
      *
      * @param array<string, mixed> $options Pagination/URL options array
-     * @param array $url URL.
+     * @param array $url
      * @return array An array of URL parameters
      */
     public function generateUrlParams(array $options = [], array $url = []): array

@@ -37,7 +37,7 @@ trait ConventionsTrait
     /**
      * Creates the proper entity name (singular) for the specified name
      *
-     * @param string $name Name
+     * @param string $name
      * @return string Camelized and plural model name
      */
     protected function entityName(string $name): string
@@ -109,7 +109,7 @@ trait ConventionsTrait
     /**
      * Creates a camelized version of $name
      *
-     * @param string $name name
+     * @param string $name
      * @return string Camelized name
      */
     protected function camelize(string $name): string
@@ -146,7 +146,7 @@ trait ConventionsTrait
     /**
      * Return plugin's namespace
      *
-     * @param string $pluginName Plugin name
+     * @param string $pluginName
      * @return string Plugin's namespace
      */
     protected function pluginNamespace(string $pluginName): string

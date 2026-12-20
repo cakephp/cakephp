@@ -33,7 +33,7 @@ interface QueryInterface
      * If `true` is passed in the second argument, any previous selections will
      * be overwritten with the list passed in the first argument.
      *
-     * @param \Closure|array|string|float|int $fields Fields.
+     * @param \Closure|array|string|float|int $fields
      * @param bool $overwrite whether to reset fields with passed list or not
      * @return $this
      */

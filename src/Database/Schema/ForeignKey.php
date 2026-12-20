@@ -117,7 +117,7 @@ class ForeignKey extends Constraint
     /**
      * Sets the foreign key referenced columns.
      *
-     * @param array<string>|string $referencedColumns Referenced columns
+     * @param array<string>|string $referencedColumns
      * @return $this
      */
     public function setReferencedColumns(array|string $referencedColumns): static
@@ -203,7 +203,7 @@ class ForeignKey extends Constraint
     /**
      * From passed value checks if it's correct and fixes if needed
      *
-     * @param string $action Action
+     * @param string $action
      * @throws \InvalidArgumentException
      */
     protected function normalizeAction(string $action): string
@@ -238,7 +238,7 @@ class ForeignKey extends Constraint
     /**
      * From passed value checks if it's correct and fixes if needed
      *
-     * @param string $deferrable Deferrable
+     * @param string $deferrable
      * @throws \InvalidArgumentException
      */
     protected function normalizeDeferrable(string $deferrable): string

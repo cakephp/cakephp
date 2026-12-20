@@ -496,8 +496,8 @@ abstract class TestCase extends BaseTestCase
      * If a third argument is passed, that value is used to compare with the value in $dataKey
      *
      * @param string $name Event name
-     * @param string $dataKey Data key
-     * @param mixed $dataValue Data value
+     * @param string $dataKey
+     * @param mixed $dataValue
      * @param \Cake\Event\EventManager|null $eventManager Event manager to check, defaults to global event manager
      * @param string $message Assertion failure message
      */
@@ -1142,7 +1142,7 @@ abstract class TestCase extends BaseTestCase
      * Use this method inside your test cases' {@link getFixtures()} method
      * to build up the fixture list.
      *
-     * @param string $fixture Fixture
+     * @param string $fixture
      * @return $this
      */
     protected function addFixture(string $fixture): static

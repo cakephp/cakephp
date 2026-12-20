@@ -86,7 +86,7 @@ interface TranslateStrategyInterface extends PropertyMarshalInterface
      * and adding a formatter to copy the values into the main table records.
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event The beforeFind event that was fired.
-     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query Query
+     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query
      * @param \ArrayObject<string, mixed> $options The options for the query
      */
     public function beforeFind(EventInterface $event, SelectQuery $query, ArrayObject $options): void;

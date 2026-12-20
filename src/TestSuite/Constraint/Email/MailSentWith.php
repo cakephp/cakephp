@@ -24,8 +24,8 @@ class MailSentWith extends MailConstraintBase
     protected string $method;
 
     /**
-     * @param int|null $at At
-     * @param string|null $method Method
+     * @param int|null $at
+     * @param string|null $method
      */
     public function __construct(?int $at = null, ?string $method = null)
     {

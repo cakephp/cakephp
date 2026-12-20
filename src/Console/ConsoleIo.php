@@ -89,7 +89,7 @@ class ConsoleIo implements ConsoleIoInterface
     }
 
     /**
-     * @param bool $value Value
+     * @param bool $value
      */
     public function setInteractive(bool $value): void
     {

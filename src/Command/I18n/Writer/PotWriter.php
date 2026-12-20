@@ -179,7 +179,7 @@ class PotWriter implements ConsoleIoAwareWriterInterface
     /**
      * Build the translation template header
      *
-     * @param string $domain Domain
+     * @param string $domain
      * @return string Translation template header
      */
     protected function writeHeader(string $domain): string

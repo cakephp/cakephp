@@ -335,7 +335,7 @@ class ResponseEmitter
     /**
      * Helper methods to set cookie.
      *
-     * @param \Cake\Http\Cookie\CookieInterface|string $cookie Cookie.
+     * @param \Cake\Http\Cookie\CookieInterface|string $cookie
      */
     protected function setCookie(CookieInterface|string $cookie): bool
     {
