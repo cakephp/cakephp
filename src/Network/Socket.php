@@ -188,7 +188,6 @@ class Socket
      * @param string $remoteSocketTarget remote socket
      * @param int|null $errNum error number
      * @param string|null $errStr error string
-     * @param int $timeout
      * @param int<0, 7> $connectAs flags
      * @param resource $context
      * @return resource|null
@@ -255,7 +254,6 @@ class Socket
      * Instead, we need to handle those errors manually.
      *
      * @param int $code Code number.
-     * @param string $message
      */
     protected function connectionErrorHandler(int $code, string $message): void
     {

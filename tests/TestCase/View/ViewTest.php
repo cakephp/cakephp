@@ -1507,8 +1507,6 @@ class ViewTest extends TestCase
 
     /**
      * Test appending to a block with append.
-     *
-     * @param mixed $value
      */
     #[DataProvider('blockValueProvider')]
     public function testBlockAppend(string|float|Stringable $value): void
@@ -1536,8 +1534,6 @@ class ViewTest extends TestCase
 
     /**
      * Test prepending to a block with prepend.
-     *
-     * @param mixed $value
      */
     #[DataProvider('blockValueProvider')]
     public function testBlockPrepend(string|float|Stringable $value): void

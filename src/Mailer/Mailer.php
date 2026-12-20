@@ -303,7 +303,6 @@ class Mailer implements EventListenerInterface
     /**
      * Render content and set message body.
      *
-     * @param string $content
      * @return $this
      */
     public function render(string $content = ''): static
@@ -321,7 +320,6 @@ class Mailer implements EventListenerInterface
     /**
      * Render content and send email using configured transport.
      *
-     * @param string $content
      * @return array{headers: string, message: string, ...} Contains 'headers' and 'message' keys. Additional keys allowed.
      */
     public function deliver(string $content = ''): array

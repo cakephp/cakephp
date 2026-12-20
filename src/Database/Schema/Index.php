@@ -137,7 +137,6 @@ class Index
     /**
      * Sets the index type.
      *
-     * @param string $type
      * @return $this
      */
     public function setType(string $type): static
@@ -158,7 +157,6 @@ class Index
     /**
      * Sets the index name.
      *
-     * @param string $name
      * @return $this
      */
     public function setName(string $name): static

@@ -220,7 +220,6 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
      * can receive this datetime object and return a formatted string.
      *
      * @see \Cake\I18n\DateTime::i18nFormat()
-     * @param \Closure|array|string|int $format
      */
     public static function setJsonEncodeFormat(Closure|array|string|int $format): void
     {

@@ -299,7 +299,6 @@ class WebExceptionRenderer implements ExceptionRendererInterface
     /**
      * Get error message.
      *
-     * @param \Throwable $exception
      * @param int $code Error code.
      * @return string Error message
      */
@@ -345,7 +344,6 @@ class WebExceptionRenderer implements ExceptionRendererInterface
     /**
      * Gets the appropriate http status code for exception.
      *
-     * @param \Throwable $exception
      * @return int A valid HTTP status code.
      */
     protected function getHttpCode(Throwable $exception): int

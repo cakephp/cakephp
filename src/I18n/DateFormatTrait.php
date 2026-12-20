@@ -40,7 +40,6 @@ trait DateFormatTrait
      * Returns a translated and localized date string.
      * Implements what IntlDateFormatter::formatObject() is in PHP 5.5+
      *
-     * @param \DateTimeInterface $date
      * @param array<int>|string $format
      * @param string|null $locale The locale name in which the date should be displayed.
      */

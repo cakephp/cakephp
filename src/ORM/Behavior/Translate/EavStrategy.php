@@ -451,8 +451,6 @@ class EavStrategy implements TranslateStrategyInterface
      * Helper method used to generated multiple translated field entities
      * out of the data found in the `_translations` property in the passed
      * entity. The result will be put into its `_i18n` property.
-     *
-     * @param \Cake\Datasource\EntityInterface $entity
      */
     protected function bundleTranslatedFields(EntityInterface $entity): void
     {

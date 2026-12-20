@@ -99,7 +99,6 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
      * Request body of content type "application/x-www-form-urlencoded" is parsed
      * into array for PUT/PATCH/DELETE requests.
      *
-     * @param array $parsedBody
      * @param \Cake\Http\ServerRequest $request Request instance.
      */
     protected static function marshalBodyAndRequestMethod(array $parsedBody, ServerRequest $request): ServerRequest

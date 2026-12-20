@@ -203,7 +203,6 @@ class ForeignKey extends Constraint
     /**
      * From passed value checks if it's correct and fixes if needed
      *
-     * @param string $action
      * @throws \InvalidArgumentException
      */
     protected function normalizeAction(string $action): string
@@ -238,7 +237,6 @@ class ForeignKey extends Constraint
     /**
      * From passed value checks if it's correct and fixes if needed
      *
-     * @param string $deferrable
      * @throws \InvalidArgumentException
      */
     protected function normalizeDeferrable(string $deferrable): string

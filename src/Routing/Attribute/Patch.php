@@ -34,7 +34,6 @@ readonly class Patch extends Route
      * @param array<string>|null $pass Passed arguments. When null, pass names are inferred.
      * @param array<string> $persist Persistent parameters.
      * @param string|null $host Host pattern.
-     * @param string|null $routeClass
      */
     public function __construct(
         string $path = '',

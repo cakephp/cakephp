@@ -23,10 +23,6 @@ class AssociationTableMixinClassReflectionExtension implements PropertiesClassRe
         return $this->reflectionProvider->getClass(Table::class);
     }
 
-    /**
-     * @param ClassReflection $classReflection
-     * @param string $methodName
-     */
     public function hasMethod(ClassReflection $classReflection, string $methodName): bool
     {
         // magic findBy* method
@@ -41,10 +37,6 @@ class AssociationTableMixinClassReflectionExtension implements PropertiesClassRe
         return $this->getTableReflection()->hasMethod($methodName);
     }
 
-    /**
-     * @param ClassReflection $classReflection
-     * @param string $methodName
-     */
     public function getMethod(ClassReflection $classReflection, string $methodName): MethodReflection
     {
         // magic findBy* method
@@ -56,7 +48,6 @@ class AssociationTableMixinClassReflectionExtension implements PropertiesClassRe
     }
 
     /**
-     * @param ClassReflection $classReflection
      * @param string $propertyName Method name
      */
     public function hasProperty(ClassReflection $classReflection, string $propertyName): bool
@@ -69,7 +60,6 @@ class AssociationTableMixinClassReflectionExtension implements PropertiesClassRe
     }
 
     /**
-     * @param ClassReflection $classReflection
      * @param string $propertyName Method name
      */
     public function getProperty(ClassReflection $classReflection, string $propertyName): PropertyReflection

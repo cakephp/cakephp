@@ -27,7 +27,6 @@ abstract class AbstractDecorator
     protected mixed $callable;
 
     /**
-     * @param callable $callable
      * @param array<string, mixed> $options Decorator options.
      */
     public function __construct(callable $callable, protected array $options = [])
