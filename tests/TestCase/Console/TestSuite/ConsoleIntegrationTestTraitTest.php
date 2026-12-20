@@ -16,16 +16,42 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Console\TestSuite;
 
 use Cake\Console\CommandInterface;
+use Cake\Console\ConsoleIo;
 use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
 use Cake\Console\TestSuite\MissingConsoleInputException;
+use Cake\Console\TestSuite\StubConsoleInput;
+use Cake\Console\TestSuite\StubConsoleOutput;
 use Cake\TestSuite\TestCase;
+use Closure;
 use PHPUnit\Framework\AssertionFailedError;
 use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
 
 class ConsoleIntegrationTestTraitTest extends TestCase
 {
-    use ConsoleIntegrationTestTrait;
+    use ConsoleIntegrationTestTrait {
+        createConsoleIo as protected traitCreateConsoleIo;
+    }
+
+    /**
+     * Optional factory used by createConsoleIo() in individual tests.
+     */
+    protected ?Closure $consoleIoFactory = null;
+
+    /**
+     * @inheritDoc
+     */
+    protected function createConsoleIo(
+        StubConsoleOutput $out,
+        StubConsoleOutput $err,
+        StubConsoleInput $in,
+    ): ConsoleIo {
+        if ($this->consoleIoFactory !== null) {
+            return ($this->consoleIoFactory)($out, $err, $in);
+        }
+
+        return $this->traitCreateConsoleIo($out, $err, $in);
+    }
 
     /**
      * setUp
@@ -197,6 +223,34 @@ class ConsoleIntegrationTestTraitTest extends TestCase
 
         $this->assertOutputContains('constructor inject: {"console-mock":true}');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
+    }
+
+    /**
+     * tests that exec() uses the ConsoleIo returned by createConsoleIo()
+     */
+    public function testExecWithCustomConsoleIo(): void
+    {
+        $this->consoleIoFactory = function (
+            StubConsoleOutput $out,
+            StubConsoleOutput $err,
+            StubConsoleInput $in,
+        ): ConsoleIo {
+            $io = $this->getMockBuilder(ConsoleIo::class)
+                ->setConstructorArgs([$out, $err, $in])
+                ->onlyMethods(['out'])
+                ->getMock();
+            $io->expects($this->once())
+                ->method('out')
+                ->with('This is the main method called from SampleCommand')
+                ->willReturn(0);
+
+            return $io;
+        };
+
+        $this->exec('sample');
+
+        $this->assertExitCode(CommandInterface::CODE_SUCCESS);
+        $this->assertOutputEmpty();
     }
 
     /**

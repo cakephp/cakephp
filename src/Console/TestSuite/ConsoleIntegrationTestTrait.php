@@ -91,7 +91,7 @@ trait ConsoleIntegrationTestTrait
         $this->_err->clear();
 
         $args = $this->commandStringToArgs("cake {$command}");
-        $io = new ConsoleIo($this->_out, $this->_err, $this->_in);
+        $io = $this->createConsoleIo($this->_out, $this->_err, $this->_in);
 
         try {
             $this->_exitCode = $runner->run($args, $io);
@@ -104,6 +104,46 @@ trait ConsoleIntegrationTestTrait
         } catch (StopException $exception) {
             $this->_exitCode = $exception->getCode();
         }
+    }
+
+    /**
+     * Creates the ConsoleIo instance passed to the command runner by `exec()`.
+     *
+     * Override this method in your test case to customize the ConsoleIo
+     * used when running commands. For example, to prevent commands from
+     * writing files to disk:
+     *
+     * ```
+     * protected function createConsoleIo(
+     *     StubConsoleOutput $out,
+     *     StubConsoleOutput $err,
+     *     StubConsoleInput $in,
+     * ): ConsoleIo {
+     *     $io = $this->getMockBuilder(ConsoleIo::class)
+     *         ->setConstructorArgs([$out, $err, $in])
+     *         ->onlyMethods(['createFile'])
+     *         ->getMock();
+     *     $io->method('createFile')->willReturn(true);
+     *
+     *     return $io;
+     * }
+     * ```
+     *
+     * The returned instance should use the provided output and input stubs,
+     * otherwise output assertions and interactive input will not work.
+     *
+     * @param \Cake\Console\TestSuite\StubConsoleOutput $out Output stub
+     * @param \Cake\Console\TestSuite\StubConsoleOutput $err Error output stub
+     * @param \Cake\Console\TestSuite\StubConsoleInput $in Input stub
+     * @return \Cake\Console\ConsoleIo
+     * @since 5.5.0
+     */
+    protected function createConsoleIo(
+        StubConsoleOutput $out,
+        StubConsoleOutput $err,
+        StubConsoleInput $in,
+    ): ConsoleIo {
+        return new ConsoleIo($out, $err, $in);
     }
 
     /**
