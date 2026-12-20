@@ -1,18 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
-			count: 1
-			path: Iterator/NestIterator.php
-
-		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
-			count: 1
-			path: Iterator/NoChildrenIterator.php
-
-		-
 			message: '#^Call to method format\(\) on an unknown class Cake\\Chronos\\ChronosDate\.$#'
 			identifier: class.notFound
 			count: 1
