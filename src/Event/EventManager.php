@@ -343,8 +343,6 @@ class EventManager implements EventManagerInterface
 
     /**
      * Returns the listeners for the specified event key indexed by priority
-     *
-     * @param string $eventKey
      */
     public function prioritisedListeners(string $eventKey): array
     {

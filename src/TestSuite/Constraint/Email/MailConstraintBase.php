@@ -26,9 +26,6 @@ use PHPUnit\Framework\Constraint\Constraint;
  */
 abstract class MailConstraintBase extends Constraint
 {
-    /**
-     * @param int|null $at
-     */
     public function __construct(protected ?int $at = null)
     {
     }

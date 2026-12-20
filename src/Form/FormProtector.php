@@ -52,7 +52,6 @@ class FormProtector
     /**
      * Validate submitted form data.
      *
-     * @param mixed $formData
      * @param string $url URL form was POSTed to.
      * @param string $sessionId Session id for hash generation.
      */
@@ -438,7 +437,6 @@ class FormProtector
      * Generate the token data.
      *
      * @param string $url Form URL.
-     * @param string $sessionId
      * @return array{fields: string, unlocked: string, debug: string, ...} The token data. Contains 'fields', 'unlocked', and 'debug' keys. Additional keys allowed.
      */
     public function buildTokenData(string $url = '', string $sessionId = ''): array
@@ -487,7 +485,6 @@ class FormProtector
      * @param array $fields Fields list.
      * @param array<string> $unlockedFields
      * @param string $url Form URL.
-     * @param string $sessionId
      */
     protected function generateHash(array $fields, array $unlockedFields, string $url, string $sessionId): string
     {
@@ -615,7 +612,6 @@ class FormProtector
     /**
      * Generate debug message for the expected fields
      *
-     * @param array $expectedFields
      * @param string $missingMessage Message template
      * @return string|null Error message about expected fields
      */

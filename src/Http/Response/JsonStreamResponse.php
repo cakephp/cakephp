@@ -282,7 +282,6 @@ class JsonStreamResponse extends AbstractStreamResponse
      * @param bool $hasWrapper Whether wrapper output is needed.
      * @param array<string, mixed> $envelope Envelope data.
      * @param string|null $root Root key.
-     * @param string $dataKey
      * @param int $flags JSON encode flags.
      */
     protected function outputJsonPrefix(

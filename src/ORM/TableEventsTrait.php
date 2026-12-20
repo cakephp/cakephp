@@ -63,8 +63,6 @@ trait TableEventsTrait
      * Behaviors, can use this hook to add in validation methods.
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
-     * @param \Cake\Validation\Validator $validator
-     * @param string $name
      */
     public function buildValidator(EventInterface $event, Validator $validator, string $name): void
     {
@@ -74,7 +72,6 @@ trait TableEventsTrait
      * The Model.beforeFind event is fired before each find operation.
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
-     * @param \Cake\ORM\Query\SelectQuery $query
      * @param \ArrayObject<string, mixed> $options
      * @param bool $primary `true` if it is the root query, `false` if it is the associated query.
      */
@@ -165,7 +162,6 @@ trait TableEventsTrait
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity The entity to be saved.
      * @param \ArrayObject<string, mixed> $options
-     * @param string $operation
      */
     public function beforeRules(
         EventInterface $event,
@@ -182,8 +178,6 @@ trait TableEventsTrait
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity The entity to be saved.
      * @param \ArrayObject<string, mixed> $options
-     * @param bool $result
-     * @param string $operation
      */
     public function afterRules(
         EventInterface $event,

@@ -736,8 +736,6 @@ class Router
 
     /**
      * Set the RouteCollection inside the Router
-     *
-     * @param \Cake\Routing\RouteCollection $routeCollection
      */
     public static function setRouteCollection(RouteCollection $routeCollection): void
     {

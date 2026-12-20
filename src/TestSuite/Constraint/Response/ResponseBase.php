@@ -30,9 +30,6 @@ abstract class ResponseBase extends Constraint
 {
     protected ResponseInterface $response;
 
-    /**
-     * @param \Psr\Http\Message\ResponseInterface|null $response
-     */
     public function __construct(?ResponseInterface $response)
     {
         if (!$response) {

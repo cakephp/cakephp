@@ -24,7 +24,6 @@ class BodyContains extends ResponseBase
 {
     /**
      * @param \Psr\Http\Message\ResponseInterface $response A response instance.
-     * @param bool $ignoreCase
      */
     public function __construct(ResponseInterface $response, protected bool $ignoreCase = false)
     {

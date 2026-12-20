@@ -78,7 +78,6 @@ class TextHelper extends Helper
      * - `maxLength` The maximum length of the link label. Default off.
      * - `ellipsis` The string to append to the end of the link label. Defaults to UTF8 version.
      *
-     * @param string $text
      * @param array<string, mixed> $options Array of HTML options, and options listed above.
      * @return string The text with links
      * @link https://book.cakephp.org/5/en/views/helpers/text.html#linking-urls
@@ -233,7 +232,6 @@ class TextHelper extends Helper
      *
      * - `escape` Control HTML escaping of input. Defaults to true.
      *
-     * @param string $text
      * @param array<string, mixed> $options Array of HTML options, and options listed above.
      * @return string The text with links
      * @link https://book.cakephp.org/5/en/views/helpers/text.html#linking-email-addresses
@@ -263,7 +261,6 @@ class TextHelper extends Helper
      *
      * - `escape` Control HTML escaping of input. Defaults to true.
      *
-     * @param string $text
      * @param array<string, mixed> $options Array of HTML options, and options listed above.
      * @return string The text with links
      * @link https://book.cakephp.org/5/en/views/helpers/text.html#linking-both-urls-and-email-addresses
@@ -296,7 +293,6 @@ class TextHelper extends Helper
      *  <br> added for single line return
      *  <p> added for double line return
      *
-     * @param string|null $text
      * @return string The text with proper <p> and <br> tags
      * @link https://book.cakephp.org/5/en/views/helpers/text.html#converting-text-into-paragraphs
      */

@@ -152,7 +152,6 @@ class App
      * Test isolation wrapper
      *
      * @param string $name Class name.
-     * @param string $namespace
      */
     protected static function classExistsInBase(string $name, string $namespace): bool
     {
