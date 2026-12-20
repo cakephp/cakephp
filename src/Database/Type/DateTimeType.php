@@ -205,12 +205,11 @@ class DateTimeType extends BaseType implements BatchCastingInterface
             $instance = new $this->_className($value, $this->dbTimezone);
         }
 
-        if (
-            !$this->keepDatabaseTimezone
-            && $instance->getTimezone()
-            && $instance->getTimezone()->getName() !== $this->defaultTimezone->getName()
-        ) {
-            return $instance->setTimezone($this->defaultTimezone);
+        if (!$this->keepDatabaseTimezone) {
+            $timezone = $instance->getTimezone();
+            if ($timezone && $timezone->getName() !== $this->defaultTimezone->getName()) {
+                return $instance->setTimezone($this->defaultTimezone);
+            }
         }
 
         return $instance;
@@ -259,12 +258,11 @@ class DateTimeType extends BaseType implements BatchCastingInterface
                 $instance = new $class($value, $this->dbTimezone);
             }
 
-            if (
-                !$this->keepDatabaseTimezone
-                && $instance->getTimezone()
-                && $instance->getTimezone()->getName() !== $this->defaultTimezone->getName()
-            ) {
-                $instance = $instance->setTimezone($this->defaultTimezone);
+            if (!$this->keepDatabaseTimezone) {
+                $timezone = $instance->getTimezone();
+                if ($timezone && $timezone->getName() !== $this->defaultTimezone->getName()) {
+                    $instance = $instance->setTimezone($this->defaultTimezone);
+                }
             }
 
             $values[$field] = $instance;
