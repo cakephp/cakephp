@@ -94,6 +94,19 @@ class IntegerTypeTest extends TestCase
     }
 
     /**
+     * Test that values that are already integers are returned as is.
+     */
+    public function testManyToPHPWithIntegers(): void
+    {
+        $values = ['a' => 0, 'b' => -3, 'c' => PHP_INT_MAX, 'd' => '7'];
+        $expected = ['a' => 0, 'b' => -3, 'c' => PHP_INT_MAX, 'd' => 7];
+        $this->assertSame(
+            $expected,
+            $this->type->manyToPHP($values, array_keys($values), $this->driver),
+        );
+    }
+
+    /**
      * Test to make sure the method throws an exception for invalid integer values.
      */
     public function testInvalidManyToPHP(): void
