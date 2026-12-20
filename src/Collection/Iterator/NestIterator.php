@@ -56,7 +56,7 @@ class NestIterator extends Collection implements RecursiveIterator
     {
         $property = $this->propertyExtractor($this->nestKey);
 
-        return new static($property($this->current()), $this->nestKey);
+        return new self($property($this->current()), $this->nestKey);
     }
 
     /**
