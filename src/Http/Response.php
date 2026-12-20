@@ -291,8 +291,6 @@ class Response implements ResponseInterface, Stringable
     }
 
     /**
-     * Sets a header.
-     *
      * @param non-empty-string $header Header key.
      * @param string $value Header value.
      */
@@ -304,8 +302,6 @@ class Response implements ResponseInterface, Stringable
     }
 
     /**
-     * Clear header
-     *
      * @param non-empty-string $header Header key.
      */
     protected function clearHeader(string $header): void

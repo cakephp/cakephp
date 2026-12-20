@@ -302,9 +302,6 @@ class TableTest extends TestCase
         $this->assertEquals(2, $results[0]->total_articles);
     }
 
-    /**
-     * Tests the table method
-     */
     public function testTableMethod(): void
     {
         $table = new Table(['table' => 'users']);
@@ -881,9 +878,6 @@ class TableTest extends TestCase
         $this->assertSame('TestPlugin.Comments', $hasOne->getRegistryAlias());
     }
 
-    /**
-     * testNoneUniqueAssociationsSameClass
-     */
     public function testNoneUniqueAssociationsSameClass(): void
     {
         $Users = new Table(['table' => 'users']);
@@ -974,9 +968,6 @@ class TableTest extends TestCase
         $this->assertSame($table, $hasMany->getSource());
     }
 
-    /**
-     * testHasManyWithClassName
-     */
     public function testHasManyWithClassName(): void
     {
         $table = $this->getTableLocator()->get('Articles');
@@ -2177,9 +2168,6 @@ class TableTest extends TestCase
         $this->assertNotEmpty($query->clause('where'));
     }
 
-    /**
-     * testCallBehaviorAliasedFinder
-     */
     public function testCallBehaviorAliasedFinder(): void
     {
         $table = $this->getTableLocator()->get('articles');
@@ -3458,9 +3446,6 @@ class TableTest extends TestCase
         $this->assertCount(1, $section->members);
     }
 
-    /**
-     * Test delete callbacks
-     */
     public function testDeleteCallbacks(): void
     {
         $entity = new Entity(['id' => 1, 'name' => 'mark']);
@@ -3581,9 +3566,6 @@ class TableTest extends TestCase
         $this->assertFalse($result);
     }
 
-    /**
-     * Test delete beforeDelete return result
-     */
     public function testDeleteBeforeDeleteReturnResult(): void
     {
         $entity = new Entity(['id' => 1, 'name' => 'mark']);

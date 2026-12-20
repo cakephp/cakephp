@@ -39,9 +39,6 @@ class CompletionCommandTest extends TestCase
         Configure::write('Plugins.autoload', ['TestPlugin', 'TestPluginTwo']);
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

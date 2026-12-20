@@ -46,9 +46,6 @@ class ResultSetTest extends TestCase
      */
     protected $connection;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

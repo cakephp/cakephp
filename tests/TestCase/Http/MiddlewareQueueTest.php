@@ -35,9 +35,6 @@ class MiddlewareQueueTest extends TestCase
      */
     protected $previousNamespace;
 
-    /**
-     * setUp
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -45,9 +42,6 @@ class MiddlewareQueueTest extends TestCase
         $this->previousNamespace = static::setAppNamespace('TestApp');
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -260,9 +254,6 @@ class MiddlewareQueueTest extends TestCase
         $this->assertSame($one, $queue->current()->getCallable());
     }
 
-    /**
-     * Test insertBefore
-     */
     public function testInsertBefore(): void
     {
         $one = function (): void {
@@ -315,9 +306,6 @@ class MiddlewareQueueTest extends TestCase
         $queue->add($one)->add($two)->insertBefore('InvalidClassName', $three);
     }
 
-    /**
-     * Test insertAfter
-     */
     public function testInsertAfter(): void
     {
         $one = new SampleMiddleware();

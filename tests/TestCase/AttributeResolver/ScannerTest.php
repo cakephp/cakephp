@@ -345,9 +345,6 @@ class ScannerTest extends TestCase
         }
     }
 
-    /**
-     * Test getLoadedPlugins includes dynamically loaded plugins
-     */
     public function testGetLoadedPluginsIncludesDynamicallyLoadedPlugins(): void
     {
         $this->loadPlugins(['TestPlugin' => []]);

@@ -1265,9 +1265,6 @@ SQL;
         );
     }
 
-    /**
-     * test dropSql
-     */
     public function testDropSql(): void
     {
         $driver = $this->getMockedDriver();

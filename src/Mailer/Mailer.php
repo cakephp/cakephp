@@ -403,8 +403,6 @@ class Mailer implements EventListenerInterface
     }
 
     /**
-     * Sets the transport.
-     *
      * When setting the transport you can either use the name
      * of a configured transport or supply a constructed transport.
      *
@@ -424,9 +422,6 @@ class Mailer implements EventListenerInterface
         return $this;
     }
 
-    /**
-     * Gets the transport.
-     */
     public function getTransport(): AbstractTransport
     {
         if ($this->transport === null) {
@@ -545,8 +540,6 @@ class Mailer implements EventListenerInterface
     }
 
     /**
-     * Implemented events.
-     *
      * @return array<string, mixed>
      */
     public function implementedEvents(): array

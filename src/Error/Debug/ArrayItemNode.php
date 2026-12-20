@@ -31,17 +31,11 @@ class ArrayItemNode implements NodeInterface
     {
     }
 
-    /**
-     * Get the value
-     */
     public function getValue(): NodeInterface
     {
         return $this->value;
     }
 
-    /**
-     * Get the key
-     */
     public function getKey(): NodeInterface
     {
         return $this->key;

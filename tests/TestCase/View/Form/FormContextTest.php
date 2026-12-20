@@ -26,9 +26,6 @@ use Cake\View\Form\FormContext;
  */
 class FormContextTest extends TestCase
 {
-    /**
-     * tests getRequiredMessage
-     */
     public function testGetRequiredMessage(): void
     {
         $validator = new Validator();
@@ -54,9 +51,6 @@ class FormContextTest extends TestCase
         $this->assertEquals([], $context->getPrimaryKey());
     }
 
-    /**
-     * Test isPrimaryKey.
-     */
     public function testIsPrimaryKey(): void
     {
         $context = new FormContext(['entity' => new Form()]);
@@ -119,9 +113,6 @@ class FormContextTest extends TestCase
         $this->assertNull($result);
     }
 
-    /**
-     * Test isRequired
-     */
     public function testIsRequired(): void
     {
         $form = new Form();

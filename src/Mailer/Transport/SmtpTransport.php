@@ -525,8 +525,6 @@ class SmtpTransport extends AbstractTransport
     }
 
     /**
-     * Send Data
-     *
      * @param \Cake\Mailer\Message $message Message instance
      * @throws \Cake\Network\Exception\SocketException
      */

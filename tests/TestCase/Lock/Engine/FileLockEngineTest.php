@@ -121,9 +121,6 @@ class FileLockEngineTest extends TestCase
         $this->assertInstanceOf(AcquiredLock::class, $lock2);
     }
 
-    /**
-     * Test acquired lock destructor releases the resource.
-     */
     public function testAcquiredLockDestructorReleasesResource(): void
     {
         $lock = $this->engine->acquire('test-resource', 60);
@@ -224,9 +221,6 @@ class FileLockEngineTest extends TestCase
         $this->assertLessThan(1.5, $elapsed);
     }
 
-    /**
-     * Test stale lock cleanup
-     */
     public function testStaleLockCleanup(): void
     {
         // Manually create a stale lock file

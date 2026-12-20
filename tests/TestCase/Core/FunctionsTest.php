@@ -316,9 +316,6 @@ class FunctionsTest extends TestCase
         $this->assertSame(['Blog', 'Post'], $result);
     }
 
-    /**
-     * test namespaceSplit
-     */
     public function testNamespaceSplit(): void
     {
         $result = namespaceSplit('Something');

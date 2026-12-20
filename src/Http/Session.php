@@ -678,9 +678,6 @@ class Session
         $this->configureSessionLifetime($lifetime);
     }
 
-    /**
-     * Configure session lifetime
-     */
     protected function configureSessionLifetime(int $lifetime): void
     {
         if ($lifetime !== 0) {

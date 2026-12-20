@@ -383,8 +383,6 @@ class CursorPaginator extends NumericPaginator
     }
 
     /**
-     * Decode a cursor.
-     *
      * Invalid cursors, cursors with an invalid signature and cursors generated
      * for a different order are ignored.
      *

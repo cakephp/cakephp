@@ -180,8 +180,6 @@ class TextHelper extends Helper
     }
 
     /**
-     * Prepares the link label.
-     *
      * @param string $name Link label.
      * @param array<string, mixed> $options The options for the generated link label.
      * @return string Modified link label.

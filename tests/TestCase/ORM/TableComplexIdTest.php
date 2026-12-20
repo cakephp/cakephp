@@ -34,18 +34,12 @@ class TableComplexIdTest extends TestCase
         'core.DateKeys',
     ];
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
         static::setAppNamespace();
     }
 
-    /**
-     * teardown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

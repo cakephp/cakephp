@@ -1564,8 +1564,6 @@ trait EntityTrait
     }
 
     /**
-     * Clear the reflection cache.
-     *
      * Useful for testing where entity classes may be dynamically defined.
      */
     public static function clearReflectionCache(): void

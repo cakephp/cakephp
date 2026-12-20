@@ -748,9 +748,6 @@ class EventManagerTest extends TestCase
         $this->assertTrue($globalList->hasEvent('LocalEvent'));
     }
 
-    /**
-     * Test isTrackingEvents
-     */
     public function testIsTrackingEvents(): void
     {
         $this->assertFalse(EventManager::instance()->isTrackingEvents());

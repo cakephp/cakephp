@@ -103,9 +103,6 @@ class ButtonWidgetTest extends TestCase
         $this->assertHtml($expected, $result);
     }
 
-    /**
-     * Test render with a text
-     */
     public function testRenderWithText(): void
     {
         $button = new ButtonWidget($this->templates);

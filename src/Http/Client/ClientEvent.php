@@ -92,8 +92,6 @@ class ClientEvent extends Event
     }
 
     /**
-     * Set the adapter options.
-     *
      * @param array<string, mixed> $options Options for the adapter.
      * @return $this
      */
@@ -105,8 +103,6 @@ class ClientEvent extends Event
     }
 
     /**
-     * Get the adapter options.
-     *
      * @return array<string, mixed>
      */
     public function getAdapterOptions(): array

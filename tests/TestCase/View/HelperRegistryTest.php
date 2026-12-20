@@ -47,9 +47,6 @@ class HelperRegistryTest extends TestCase
      */
     protected $View;
 
-    /**
-     * setUp
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -58,9 +55,6 @@ class HelperRegistryTest extends TestCase
         $this->Helpers = new HelperRegistry($this->View);
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         $this->clearPlugins();
@@ -204,9 +198,6 @@ class HelperRegistryTest extends TestCase
         $this->assertFalse($this->Helpers->has('thing.helper'), 'Should be gone now.');
     }
 
-    /**
-     * Test reset.
-     */
     public function testReset(): void
     {
         static::setAppNamespace();

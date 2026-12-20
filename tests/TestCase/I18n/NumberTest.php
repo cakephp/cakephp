@@ -328,17 +328,11 @@ class NumberTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * Test get default currency
-     */
     public function testGetDefaultCurrency(): void
     {
         $this->assertSame('USD', $this->Number->getDefaultCurrency());
     }
 
-    /**
-     * Test set default currency
-     */
     public function testSetDefaultCurrency(): void
     {
         $this->Number->setDefaultCurrency();
@@ -349,17 +343,11 @@ class NumberTest extends TestCase
         $this->assertSame('JPY', $this->Number->getDefaultCurrency());
     }
 
-    /**
-     * Test get default currency format
-     */
     public function testGetDefaultCurrencyFormat(): void
     {
         $this->assertSame('currency', $this->Number->getDefaultCurrencyFormat());
     }
 
-    /**
-     * Test set default currency format
-     */
     public function testSetDefaultCurrencyFormat(): void
     {
         $this->Number->setDefaultCurrencyFormat(Number::FORMAT_CURRENCY_ACCOUNTING);

@@ -434,9 +434,6 @@ class UrlHelperTest extends TestCase
         $this->assertSame('img/cake.icon.png', $result);
     }
 
-    /**
-     * test css
-     */
     public function testCss(): void
     {
         $result = $this->Helper->css('style');

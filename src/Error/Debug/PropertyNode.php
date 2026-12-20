@@ -32,9 +32,6 @@ class PropertyNode implements NodeInterface
     {
     }
 
-    /**
-     * Get the value
-     */
     public function getValue(): NodeInterface
     {
         return $this->value;

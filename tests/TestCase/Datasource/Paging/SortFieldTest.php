@@ -24,9 +24,6 @@ use Cake\TestSuite\TestCase;
  */
 class SortFieldTest extends TestCase
 {
-    /**
-     * Test constructor and getters
-     */
     public function testConstructorAndGetters(): void
     {
         $field = new SortField('created', SortField::DESC, false);
@@ -143,9 +140,6 @@ class SortFieldTest extends TestCase
         $this->assertSame(SortField::ASC, $field->getDirection(SortField::DESC, true));
     }
 
-    /**
-     * Test locked field behavior
-     */
     public function testLockedFieldBehavior(): void
     {
         $field = new SortField('priority', SortField::ASC, true);
