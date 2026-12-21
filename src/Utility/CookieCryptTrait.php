@@ -47,8 +47,12 @@ trait CookieCryptTrait
      * @param string|null $name The cookie name used to prevent swapping opaque cookies.
      * @return string Encoded values
      */
-    protected function _encrypt(array|string $value, string|false $encrypt, ?string $key = null, ?string $name = null): string
-    {
+    protected function _encrypt(
+        array|string $value,
+        string|false $encrypt,
+        ?string $key = null,
+        ?string $name = null,
+    ): string {
         if (is_array($value)) {
             $value = $this->_implode($value);
         }
@@ -110,8 +114,12 @@ trait CookieCryptTrait
      * @params string|null $name The name of the cookie.
      * @return array|string Decrypted values
      */
-    protected function _decrypt(array|string $values, string|false $mode, ?string $key = null, ?string $name = null): array|string
-    {
+    protected function _decrypt(
+        array|string $values,
+        string|false $mode,
+        ?string $key = null,
+        ?string $name = null,
+    ): array|string {
         if (is_string($values)) {
             return $this->_decode($values, $mode, $key, $name);
         }
