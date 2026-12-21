@@ -32,7 +32,7 @@ class CakeStreamWrapper implements ArrayAccess
         }
 
         $this->_stream = fopen('php://memory', 'rb+');
-        fwrite($this->_stream, str_repeat('x', 20000));
+        fwrite($this->_stream, str_repeat('x', 20_000));
         rewind($this->_stream);
 
         return true;
