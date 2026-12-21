@@ -43,8 +43,6 @@ class EncryptedCookieMiddleware implements MiddlewareInterface
     use CookieCryptTrait;
 
     /**
-     * Constructor
-     *
      * @param array<string> $cookieNames The list of cookie names that should have their values encrypted.
      * @param string $key The encryption key to use.
      * @param string $cipherType The cipher type to use. Defaults to 'aes'.

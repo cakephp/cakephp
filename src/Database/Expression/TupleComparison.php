@@ -28,8 +28,6 @@ use InvalidArgumentException;
 class TupleComparison extends ComparisonExpression
 {
     /**
-     * Constructor
-     *
      * @param \Cake\Database\ExpressionInterface|array|string $fields the fields to use to form a tuple
      * @param \Cake\Database\ExpressionInterface|array $values the values to use to form a tuple
      * @param array<string|null> $types the types names to use for casting each of the values, only

@@ -27,9 +27,6 @@ use Cake\View\View;
 use TestApp\View\Helper\HtmlAliasHelper;
 use TestPlugin\View\Helper\OtherHelperHelper;
 
-/**
- * HelperRegistryTest
- */
 class HelperRegistryTest extends TestCase
 {
     /**

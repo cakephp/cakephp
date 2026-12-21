@@ -185,8 +185,6 @@ class Response implements ResponseInterface, Stringable
     protected $streamTarget = 'php://memory';
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed> $options list of parameters to setup the response. Possible values are:
      *
      *  - body: the response text that should be sent to the client

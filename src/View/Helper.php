@@ -68,8 +68,6 @@ class Helper implements EventListenerInterface
     protected array $helperInstances = [];
 
     /**
-     * Default Constructor
-     *
      * @param TView $View The View this helper is being attached to.
      * @param array<string, mixed> $config Configuration settings for the helper.
      */

@@ -16,9 +16,6 @@ namespace Cake\Test\Fixture;
 
 use Cake\TestSuite\Fixture\TestFixture;
 
-/**
- * SectionsFixture
- */
 class SectionsFixture extends TestFixture
 {
     /**

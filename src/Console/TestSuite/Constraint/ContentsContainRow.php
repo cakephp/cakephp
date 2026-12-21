@@ -18,8 +18,6 @@ namespace Cake\Console\TestSuite\Constraint;
 use SebastianBergmann\Exporter\Exporter;
 
 /**
- * ContentsContainRow
- *
  * @internal
  */
 class ContentsContainRow extends ContentsRegExp

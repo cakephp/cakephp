@@ -37,8 +37,6 @@ abstract class Helper
     protected array $defaultConfig = [];
 
     /**
-     * Constructor.
-     *
      * @param \Cake\Console\ConsoleIoInterface $io The ConsoleIo instance to use.
      * @param array<string, mixed> $config The settings for this helper.
      */

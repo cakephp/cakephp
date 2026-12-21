@@ -25,8 +25,6 @@ use Cake\Console\Exception\ConsoleException;
 class Arguments
 {
     /**
-     * Constructor
-     *
      * @param array<int, array<string>|string> $args Positional arguments
      * @param array<string, array<string>|string|bool|null> $options Named arguments
      * @param array<int, string> $argNames List of argument names. Order is expected to be

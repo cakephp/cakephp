@@ -36,8 +36,6 @@ class Server implements EventDispatcherInterface
     use EventDispatcherTrait;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Core\HttpApplicationInterface $app The application to use.
      * @param \Cake\Http\Runner $runner Application runner.
      */

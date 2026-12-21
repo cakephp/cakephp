@@ -27,8 +27,6 @@ class ClassNode implements NodeInterface
     private array $properties = [];
 
     /**
-     * Constructor
-     *
      * @param string $class The class name
      * @param int $id The reference id of this object in the DumpContext
      */

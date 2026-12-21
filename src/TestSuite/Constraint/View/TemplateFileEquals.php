@@ -18,15 +18,11 @@ namespace Cake\TestSuite\Constraint\View;
 use PHPUnit\Framework\Constraint\Constraint;
 
 /**
- * TemplateFileEquals
- *
  * @internal
  */
 class TemplateFileEquals extends Constraint
 {
     /**
-     * Constructor
-     *
      * @param string $filename Template file name
      */
     public function __construct(protected string $filename)

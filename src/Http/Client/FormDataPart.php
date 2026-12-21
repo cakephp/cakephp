@@ -50,8 +50,6 @@ class FormDataPart implements Stringable
     protected ?string $contentId = null;
 
     /**
-     * Constructor
-     *
      * @param string $name The name of the data.
      * @param string $value The value of the data.
      * @param string $disposition The type of disposition to use, defaults to form-data.

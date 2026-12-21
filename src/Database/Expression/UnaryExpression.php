@@ -36,8 +36,6 @@ class UnaryExpression implements ExpressionInterface
     public const int POSTFIX = 1;
 
     /**
-     * Constructor
-     *
      * @param string $operator The operator this unary expression represents
      * @param mixed $value Holds the value which the unary expression operates
      * @param int $position either UnaryExpression::PREFIX or UnaryExpression::POSTFIX

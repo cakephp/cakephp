@@ -18,9 +18,6 @@ namespace TestPlugin\View\Helper;
 
 use Cake\View\Helper;
 
-/**
- * OtherHelperHelper
- */
 class OtherHelperHelper extends Helper
 {
     public function hello(): string

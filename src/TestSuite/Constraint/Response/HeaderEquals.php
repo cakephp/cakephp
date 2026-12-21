@@ -18,15 +18,11 @@ namespace Cake\TestSuite\Constraint\Response;
 use Psr\Http\Message\ResponseInterface;
 
 /**
- * HeaderEquals
- *
  * @internal
  */
 class HeaderEquals extends ResponseBase
 {
     /**
-     * Constructor.
-     *
      * @param \Psr\Http\Message\ResponseInterface $response A response instance.
      * @param string $headerName Header name
      */

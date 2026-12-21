@@ -2,8 +2,6 @@
 declare(strict_types=1);
 
 /**
- * CacheSessionTest
- *
  * CakePHP(tm) : Rapid Development Framework (https://cakephp.org)
  * Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
  *
@@ -23,9 +21,6 @@ use Cake\Http\Session\CacheSession;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 
-/**
- * CacheSessionTest
- */
 class CacheSessionTest extends TestCase
 {
     protected static $sessionBackup;

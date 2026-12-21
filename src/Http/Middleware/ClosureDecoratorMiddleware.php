@@ -39,8 +39,6 @@ use Psr\Http\Server\RequestHandlerInterface;
 class ClosureDecoratorMiddleware implements MiddlewareInterface
 {
     /**
-     * Constructor
-     *
      * @param \Closure $callable A closure.
      */
     public function __construct(protected Closure $callable)

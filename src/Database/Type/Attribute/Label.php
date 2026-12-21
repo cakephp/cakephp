@@ -29,8 +29,6 @@ use Attribute;
 readonly class Label
 {
     /**
-     * Constructor.
-     *
      * @param string $label The label to use for the enum case.
      * @param string $context The translation context for the label.
      * @param string $domain The translation domain for the label.

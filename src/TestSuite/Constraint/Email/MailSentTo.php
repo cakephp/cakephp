@@ -17,8 +17,6 @@ declare(strict_types=1);
 namespace Cake\TestSuite\Constraint\Email;
 
 /**
- * MailSentTo
- *
  * @internal
  */
 class MailSentTo extends MailSentWith

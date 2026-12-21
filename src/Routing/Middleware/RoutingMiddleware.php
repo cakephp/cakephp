@@ -37,8 +37,6 @@ use Psr\Http\Server\RequestHandlerInterface;
 class RoutingMiddleware implements MiddlewareInterface
 {
     /**
-     * Constructor
-     *
      * @param \Cake\Routing\RoutingApplicationInterface $app The application instance that routes are defined on.
      */
     public function __construct(protected RoutingApplicationInterface $app)

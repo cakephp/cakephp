@@ -73,8 +73,6 @@ class WhenThenExpression implements ExpressionInterface
     protected ?string $thenType = null;
 
     /**
-     * Constructor.
-     *
      * @param \Cake\Database\TypeMap $typeMap The type map to use when using an array of conditions for the `WHEN`
      *  value.
      */

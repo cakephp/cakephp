@@ -192,8 +192,6 @@ class Session
     }
 
     /**
-     * Constructor.
-     *
      * ### Configuration:
      *
      * - timeout: The time in minutes that a session can be idle and remain valid.

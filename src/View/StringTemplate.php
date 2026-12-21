@@ -107,8 +107,6 @@ class StringTemplate
     protected array $compiled = [];
 
     /**
-     * Constructor.
-     *
      * @param array<string, mixed> $config A set of templates to add.
      */
     public function __construct(array $config = [])

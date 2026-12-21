@@ -311,8 +311,6 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
     ];
 
     /**
-     * Constructor.
-     *
      * @param string $table The table name.
      * @param array<string, array|string> $columns The list of columns for the schema.
      */

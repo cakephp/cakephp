@@ -43,8 +43,6 @@ class BetweenExpression implements ExpressionInterface, FieldInterface, TypedRes
     protected mixed $to;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Database\ExpressionInterface|string $field The field name to compare for values in between the range.
      * @param mixed $from The initial value of the range.
      * @param mixed $to The ending value in the comparison range.

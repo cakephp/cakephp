@@ -42,8 +42,6 @@ class BasicWidget implements WidgetInterface
     ];
 
     /**
-     * Constructor.
-     *
      * @param \Cake\View\StringTemplate $templates Templates list.
      */
     public function __construct(protected StringTemplate $templates)

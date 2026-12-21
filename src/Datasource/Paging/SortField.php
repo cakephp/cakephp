@@ -36,8 +36,6 @@ class SortField
     public const DESC = 'desc';
 
     /**
-     * Constructor.
-     *
      * @param string $field The field name to sort by
      * @param string|null $defaultDirection The default sort direction
      * @param bool $locked Whether the sort direction is locked

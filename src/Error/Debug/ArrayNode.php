@@ -27,8 +27,6 @@ class ArrayNode implements NodeInterface
     private array $items = [];
 
     /**
-     * Constructor
-     *
      * @param array<\Cake\Error\Debug\ArrayItemNode> $items The items for the array
      */
     public function __construct(array $items = [])

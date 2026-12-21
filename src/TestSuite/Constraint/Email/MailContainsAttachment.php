@@ -17,8 +17,6 @@ declare(strict_types=1);
 namespace Cake\TestSuite\Constraint\Email;
 
 /**
- * MailContainsAttachment
- *
  * @internal
  */
 class MailContainsAttachment extends MailContains

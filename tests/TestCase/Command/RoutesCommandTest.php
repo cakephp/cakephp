@@ -23,9 +23,6 @@ use Cake\Routing\Route\Route;
 use Cake\Routing\Router;
 use Cake\TestSuite\TestCase;
 
-/**
- * RoutesCommandTest
- */
 class RoutesCommandTest extends TestCase
 {
     use ConsoleIntegrationTestTrait;

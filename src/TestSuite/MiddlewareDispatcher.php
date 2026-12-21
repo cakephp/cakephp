@@ -31,8 +31,6 @@ use Psr\Http\Message\ResponseInterface;
 class MiddlewareDispatcher
 {
     /**
-     * Constructor
-     *
      * @param \Cake\Core\HttpApplicationInterface $app The application that is being dispatched.
      */
     public function __construct(protected HttpApplicationInterface $app)

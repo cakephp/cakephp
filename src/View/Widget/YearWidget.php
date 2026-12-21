@@ -45,8 +45,6 @@ class YearWidget extends BasicWidget
     ];
 
     /**
-     * Constructor
-     *
      * @param \Cake\View\StringTemplate $templates Templates list.
      * @param \Cake\View\Widget\SelectBoxWidget $select Selectbox widget instance.
      */

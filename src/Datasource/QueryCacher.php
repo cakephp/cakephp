@@ -30,8 +30,6 @@ use Traversable;
 class QueryCacher
 {
     /**
-     * Constructor.
-     *
      * @param \Closure|string $key The key or function to generate a key.
      * @param \Psr\SimpleCache\CacheInterface|string $config The cache config name or cache engine instance.
      */

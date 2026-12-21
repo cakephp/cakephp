@@ -95,8 +95,6 @@ class ExceptionTrap
     protected bool $disabled = false;
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed> $options An options array. See $defaultConfig.
      */
     public function __construct(array $options = [])

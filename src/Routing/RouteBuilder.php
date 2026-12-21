@@ -91,8 +91,6 @@ class RouteBuilder
     protected array $defaultOptions = [];
 
     /**
-     * Constructor
-     *
      * ### Options
      *
      * - `routeClass` - The default route class to use when adding routes.

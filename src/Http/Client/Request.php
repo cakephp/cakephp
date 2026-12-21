@@ -50,8 +50,6 @@ class Request extends Message implements RequestInterface
     protected UriInterface $uri;
 
     /**
-     * Constructor
-     *
      * Provides backwards compatible defaults for some properties.
      *
      * @param \Psr\Http\Message\UriInterface|string $url The request URL

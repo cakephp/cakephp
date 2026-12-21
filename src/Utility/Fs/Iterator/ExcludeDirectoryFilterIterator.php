@@ -31,8 +31,6 @@ use RecursiveIterator;
 final class ExcludeDirectoryFilterIterator extends RecursiveFilterIterator
 {
     /**
-     * Constructor.
-     *
      * @param \RecursiveIterator<string, \SplFileInfo> $iterator The iterator to filter
      * @param array<string> $excludeDirs Array of directory names to exclude
      */

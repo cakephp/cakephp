@@ -20,9 +20,6 @@ use Cake\Core\Configure\Engine\IniConfig;
 use Cake\Core\Exception\CakeException;
 use Cake\TestSuite\TestCase;
 
-/**
- * IniConfigTest
- */
 class IniConfigTest extends TestCase
 {
     /**

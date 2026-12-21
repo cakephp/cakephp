@@ -39,8 +39,6 @@ trait RedirectTrait
     protected array|string $redirect;
 
     /**
-     * Constructor
-     *
      * @param string $template Template string with parameter placeholders
      * @param array $defaults Defaults for the route. Either a CakePHP array URL
      *   or an array with '_redirect' key containing the string URL to redirect to.

@@ -98,8 +98,6 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
     public const int TOKEN_WITH_CHECKSUM_LENGTH = 56;
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed> $config Config options. See $config for valid keys.
      */
     public function __construct(array $config = [])
