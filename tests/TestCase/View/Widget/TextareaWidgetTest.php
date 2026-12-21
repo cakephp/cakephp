@@ -36,9 +36,6 @@ class TextareaWidgetTest extends TestCase
      */
     protected $templates;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -63,9 +60,6 @@ class TextareaWidgetTest extends TestCase
         $this->assertHtml($expected, $result);
     }
 
-    /**
-     * Test render with a value
-     */
     public function testRenderWithValue(): void
     {
         $input = new TextareaWidget($this->templates);

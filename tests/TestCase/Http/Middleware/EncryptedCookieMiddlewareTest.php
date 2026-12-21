@@ -42,9 +42,6 @@ class EncryptedCookieMiddlewareTest extends TestCase
         return 'super secret key that no one can guess';
     }
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setup();

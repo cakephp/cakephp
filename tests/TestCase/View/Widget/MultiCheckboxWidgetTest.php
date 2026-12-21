@@ -319,9 +319,6 @@ class MultiCheckboxWidgetTest extends TestCase
         $this->assertHtml($expected, $result);
     }
 
-    /**
-     * Test render templateVars
-     */
     public function testRenderTemplateVars(): void
     {
         $templates = [

@@ -55,9 +55,6 @@ class SmtpTransportTest extends TestCase
      */
     protected $credentialsEncoded;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

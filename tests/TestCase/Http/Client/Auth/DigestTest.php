@@ -39,9 +39,6 @@ class DigestTest extends TestCase
      */
     protected $auth;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

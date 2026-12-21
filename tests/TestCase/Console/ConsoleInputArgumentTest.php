@@ -68,9 +68,6 @@ class ConsoleInputArgumentTest extends TestCase
         );
     }
 
-    /**
-     * Test help.
-     */
     public function testHelp(): void
     {
         $input = new ConsoleInputArgument(
@@ -89,9 +86,6 @@ class ConsoleInputArgumentTest extends TestCase
         $this->assertStringContainsString(' <comment>(separator: ";")</comment>', $output);
     }
 
-    /**
-     * Test usage.
-     */
     public function testUsage(): void
     {
         $input = new ConsoleInputArgument(
@@ -222,9 +216,6 @@ class ConsoleInputArgumentTest extends TestCase
         $input->validateChoice($value);
     }
 
-    /**
-     * Test xml.
-     */
     public function testXml(): void
     {
         $input = new ConsoleInputArgument(

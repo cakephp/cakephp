@@ -36,9 +36,6 @@ class RoutesCommandTest extends TestCase
         $this->setAppNamespace();
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

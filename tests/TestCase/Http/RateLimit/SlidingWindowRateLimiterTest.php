@@ -79,9 +79,6 @@ class SlidingWindowRateLimiterTest extends TestCase
         $this->assertGreaterThan(DateTime::now()->getTimestamp(), $result['reset']);
     }
 
-    /**
-     * Test rate limit exceeded
-     */
     public function testRateLimitExceeded(): void
     {
         $identifier = 'test_user_limit';
@@ -281,9 +278,6 @@ class SlidingWindowRateLimiterTest extends TestCase
         $this->assertFalse($result['allowed']);
     }
 
-    /**
-     * Test window expiration
-     */
     public function testWindowExpiration(): void
     {
         $identifier = 'test_expiration';

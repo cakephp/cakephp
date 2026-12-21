@@ -421,9 +421,6 @@ xml;
         $this->assertXmlStringEqualsXmlString($expected, $result, 'Help does not match');
     }
 
-    /**
-     * Test XML help as object
-     */
     public function testXmlHelpAsObject(): void
     {
         $parser = new ConsoleOptionParser('mycommand', false);

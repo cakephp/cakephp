@@ -118,8 +118,6 @@ class ServerCommand extends Command
     }
 
     /**
-     * Execute.
-     *
      * @return int The exit code
      */
     public function execute(): int

@@ -39,9 +39,6 @@ class CacheCommandsTest extends TestCase
         $this->setAppNamespace();
     }
 
-    /**
-     * Teardown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

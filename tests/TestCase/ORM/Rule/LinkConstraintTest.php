@@ -52,18 +52,12 @@ class LinkConstraintTest extends TestCase
         'core.Comments',
     ];
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
         Configure::write('App.namespace', 'TestApp');
     }
 
-    /**
-     * Tear down.
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

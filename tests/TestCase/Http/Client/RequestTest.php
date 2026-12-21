@@ -262,9 +262,6 @@ class RequestTest extends TestCase
         $this->assertSame($data, $request->getBody()->__toString());
     }
 
-    /**
-     * Test the default headers
-     */
     public function testDefaultHeaders(): void
     {
         $request = new Request();

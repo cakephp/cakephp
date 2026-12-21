@@ -446,9 +446,6 @@ class DateTimeTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * testI18nFormatUsingSystemLocale
-     */
     public function testI18nFormatUsingSystemLocale(): void
     {
         $time = new DateTime(1556864870);
@@ -491,9 +488,6 @@ class DateTimeTest extends TestCase
         $this->assertTimeFormat($expected, $result);
     }
 
-    /**
-     * testListTimezones
-     */
     public function testListTimezones(): void
     {
         $return = DateTime::listTimezones();
@@ -610,9 +604,6 @@ class DateTimeTest extends TestCase
         $this->assertNotEmpty((string)$time);
     }
 
-    /**
-     * Tests diffForHumans
-     */
     public function testDiffForHumans(): void
     {
         $time = new DateTime('2014-04-20 10:10:10');
@@ -648,9 +639,6 @@ class DateTimeTest extends TestCase
         $this->assertSame('2 seconds after', $time->diffForHumans($other));
     }
 
-    /**
-     * Tests diffForHumans absolute
-     */
     public function testDiffForHumansAbsolute(): void
     {
         DateTime::setTestNow(new DateTime('2015-12-12 10:10:10'));

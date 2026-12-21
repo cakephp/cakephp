@@ -57,9 +57,6 @@ class BelongsToTest extends TestCase
      */
     protected $companiesTypeMap;
 
-    /**
-     * Set up
-     */
     protected function setUp(): void
     {
         parent::setUp();

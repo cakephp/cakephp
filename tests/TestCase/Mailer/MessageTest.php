@@ -732,9 +732,6 @@ HTML;
         );
     }
 
-    /**
-     * testFormatAddressJapanese
-     */
     public function testFormatAddressJapanese(): void
     {
         $this->message->setHeaderCharset('ISO-2022-JP');
@@ -938,9 +935,6 @@ HTML;
         $this->assertSame($input, $this->message->getOriginalSubject());
     }
 
-    /**
-     * testSubjectJapanese
-     */
     public function testSubjectJapanese(): void
     {
         mb_internal_encoding('UTF-8');
@@ -1082,9 +1076,6 @@ HTML;
         $this->assertSame(Message::EMAIL_PATTERN, $this->message->getEmailPattern());
     }
 
-    /**
-     * testReset with charset
-     */
     public function testResetWithCharset(): void
     {
         $this->message->setCharset('ISO-2022-JP');
@@ -1450,9 +1441,6 @@ HTML;
         new Message(['transferEncoding' => 'invalid']);
     }
 
-    /**
-     * Test transferEncoding
-     */
     public function testTransferEncoding(): void
     {
         // Test new transfer encoding

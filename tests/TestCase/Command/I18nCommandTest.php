@@ -43,9 +43,6 @@ class I18nCommandTest extends TestCase
         $this->setAppNamespace();
     }
 
-    /**
-     * Teardown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

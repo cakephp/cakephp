@@ -250,9 +250,6 @@ class PhpEngineTest extends TestCase
         $this->assertFalse($result);
     }
 
-    /**
-     * Test increment throws exception
-     */
     public function testIncrementThrowsException(): void
     {
         $this->expectException(LogicException::class);
@@ -263,9 +260,6 @@ class PhpEngineTest extends TestCase
         $engine->increment('key');
     }
 
-    /**
-     * Test decrement throws exception
-     */
     public function testDecrementThrowsException(): void
     {
         $this->expectException(LogicException::class);

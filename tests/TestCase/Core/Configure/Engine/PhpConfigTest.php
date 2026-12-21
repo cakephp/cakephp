@@ -47,9 +47,6 @@ class PhpConfigTest extends TestCase
         ],
     ];
 
-    /**
-     * Setup.
-     */
     protected function setUp(): void
     {
         parent::setUp();

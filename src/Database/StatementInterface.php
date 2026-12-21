@@ -187,8 +187,5 @@ interface StatementInterface extends IteratorAggregate
      */
     public function queryString(): string;
 
-    /**
-     * Get the bound params.
-     */
     public function getBoundParams(): array;
 }

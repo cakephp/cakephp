@@ -47,18 +47,12 @@ class IniConfigTest extends TestCase
      */
     protected $path;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
         $this->path = CONFIG;
     }
 
-    /**
-     * test construct
-     */
     public function testConstruct(): void
     {
         $engine = new IniConfig($this->path);
@@ -124,9 +118,6 @@ class IniConfigTest extends TestCase
         $this->assertFalse(isset($config['database']['db.username']));
     }
 
-    /**
-     * Test boolean reading.
-     */
     public function testBooleanReading(): void
     {
         $engine = new IniConfig($this->path);

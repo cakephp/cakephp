@@ -121,9 +121,6 @@ class BehaviorTest extends TestCase
         $this->assertEquals($expected, $behavior->implementedEvents());
     }
 
-    /**
-     * testImplementedMethods
-     */
     public function testImplementedMethods(): void
     {
         $table = Mockery::mock(Table::class);
@@ -134,9 +131,6 @@ class BehaviorTest extends TestCase
         $this->assertEquals($expected, $behavior->implementedMethods());
     }
 
-    /**
-     * testImplementedMethodsAliased
-     */
     public function testImplementedMethodsAliased(): void
     {
         $table = Mockery::mock(Table::class);
@@ -151,9 +145,6 @@ class BehaviorTest extends TestCase
         $this->assertEquals($expected, $behavior->implementedMethods());
     }
 
-    /**
-     * testImplementedMethodsDisabled
-     */
     public function testImplementedMethodsDisabled(): void
     {
         $table = Mockery::mock(Table::class);
@@ -255,9 +246,6 @@ class BehaviorTest extends TestCase
         $this->assertSame(['doalias' => 'dosomething'], $behavior->implementedMethods());
     }
 
-    /**
-     * testImplementedFinders
-     */
     public function testImplementedFinders(): void
     {
         $table = Mockery::mock(Table::class);
@@ -268,9 +256,6 @@ class BehaviorTest extends TestCase
         $this->assertEquals($expected, $behavior->implementedFinders());
     }
 
-    /**
-     * testImplementedFindersAliased
-     */
     public function testImplementedFindersAliased(): void
     {
         $table = Mockery::mock(Table::class);
@@ -285,9 +270,6 @@ class BehaviorTest extends TestCase
         $this->assertEquals($expected, $behavior->implementedFinders());
     }
 
-    /**
-     * testImplementedFindersDisabled
-     */
     public function testImplementedFindersDisabled(): void
     {
         $table = Mockery::mock(Table::class);
@@ -298,8 +280,6 @@ class BehaviorTest extends TestCase
     }
 
     /**
-     * testVerifyConfig
-     *
      * Don't expect an exception to be thrown
      */
     public function testVerifyConfig(): void
@@ -311,8 +291,6 @@ class BehaviorTest extends TestCase
     }
 
     /**
-     * testVerifyConfigImplementedFindersOverridden
-     *
      * Simply don't expect an exception to be thrown
      */
     public function testVerifyConfigImplementedFindersOverridden(): void
@@ -327,9 +305,6 @@ class BehaviorTest extends TestCase
         $this->assertTrue(true, 'No exception thrown');
     }
 
-    /**
-     * testVerifyImplementedFindersInvalid
-     */
     public function testVerifyImplementedFindersInvalid(): void
     {
         $this->expectException(CakeException::class);
@@ -344,8 +319,6 @@ class BehaviorTest extends TestCase
     }
 
     /**
-     * testVerifyConfigImplementedMethodsOverridden
-     *
      * Don't expect an exception to be thrown
      */
     public function testVerifyConfigImplementedMethodsOverridden(): void
@@ -375,9 +348,6 @@ class BehaviorTest extends TestCase
         $this->assertTrue(true, 'No exception thrown');
     }
 
-    /**
-     * testVerifyImplementedMethodsInvalid
-     */
     public function testVerifyImplementedMethodsInvalid(): void
     {
         $this->expectException(CakeException::class);

@@ -28,9 +28,6 @@ use Stringable;
  */
 class QueryLoggerTest extends TestCase
 {
-    /**
-     * Tear down
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

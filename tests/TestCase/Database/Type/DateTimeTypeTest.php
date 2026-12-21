@@ -56,9 +56,6 @@ class DateTimeTypeTest extends TestCase
      */
     protected $originalTimeZone;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -77,9 +74,6 @@ class DateTimeTypeTest extends TestCase
         date_default_timezone_set($this->originalTimeZone);
     }
 
-    /**
-     * Test getDateTimeClassName
-     */
     public function testGetDateTimeClassName(): void
     {
         $this->assertSame(DateTime::class, $this->type->getDateTimeClassName());

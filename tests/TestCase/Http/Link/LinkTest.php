@@ -36,9 +36,6 @@ class LinkTest extends TestCase
         $this->assertInstanceOf(EvolvableLinkInterface::class, $link);
     }
 
-    /**
-     * Test getHref.
-     */
     public function testGetHref(): void
     {
         $link = new Link('/api/users');
@@ -63,9 +60,6 @@ class LinkTest extends TestCase
         $this->assertSame(['self', 'collection'], $link->getRels());
     }
 
-    /**
-     * Test getAttributes.
-     */
     public function testGetAttributes(): void
     {
         $link = new Link('/api/users', 'self', ['type' => 'application/json']);

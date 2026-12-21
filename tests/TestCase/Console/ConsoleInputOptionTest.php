@@ -89,9 +89,6 @@ class ConsoleInputOptionTest extends TestCase
         );
     }
 
-    /**
-     * Test short option too long.
-     */
     public function testShortOptionTooLong(): void
     {
         $this->expectException(ConsoleException::class);
@@ -109,9 +106,6 @@ class ConsoleInputOptionTest extends TestCase
         new ConsoleInputOption('color', '', '', false, 'red', [], false, false, 'color ?');
     }
 
-    /**
-     * Test help.
-     */
     public function testHelp(): void
     {
         $input = new ConsoleInputOption(
@@ -134,9 +128,6 @@ class ConsoleInputOptionTest extends TestCase
         $this->assertStringEndsWith(' <comment>(required)</comment>', $output);
     }
 
-    /**
-     * Test usage.
-     */
     public function testUsage(): void
     {
         $input = new ConsoleInputOption(
@@ -170,9 +161,6 @@ class ConsoleInputOptionTest extends TestCase
         $this->assertSame('--color', $output);
     }
 
-    /**
-     * Test validate choice empty.
-     */
     public function testValidateChoiceEmpty(): void
     {
         $this->expectNotToPerformAssertions();
@@ -222,9 +210,6 @@ class ConsoleInputOptionTest extends TestCase
         $input->validateChoice('red');
     }
 
-    /**
-     * Test validate choice strict.
-     */
     public function testValidateChoiceStrict(): void
     {
         $input = new ConsoleInputOption(
@@ -306,9 +291,6 @@ class ConsoleInputOptionTest extends TestCase
         $input->validateChoice($value);
     }
 
-    /**
-     * Test xml.
-     */
     public function testXml(): void
     {
         $input = new ConsoleInputOption(

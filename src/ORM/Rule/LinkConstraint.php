@@ -99,8 +99,6 @@ class LinkConstraint
     }
 
     /**
-     * Alias fields.
-     *
      * @param array<string> $fields The fields that should be aliased.
      * @param \Cake\ORM\Table $source The object to use for aliasing.
      * @return array<string> The aliased fields
@@ -115,8 +113,6 @@ class LinkConstraint
     }
 
     /**
-     * Build conditions.
-     *
      * @param array<string> $fields The condition fields.
      * @param array $values The condition values.
      * @return array<string, string> A conditions array combined from the passed fields and values.
@@ -135,8 +131,6 @@ class LinkConstraint
     }
 
     /**
-     * Count links.
-     *
      * @param \Cake\ORM\Association $association The association for which to count links.
      * @param \Cake\Datasource\EntityInterface $entity The entity involved in the operation.
      * @return int The number of links.

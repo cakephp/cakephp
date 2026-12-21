@@ -91,9 +91,6 @@ class BetweenExpressionTest extends TestCase
         );
     }
 
-    /**
-     * Tests BETWEEN with expression values
-     */
     public function testBetweenWithExpressionValues(): void
     {
         $from = new QueryExpression('MIN(age)');

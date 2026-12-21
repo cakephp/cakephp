@@ -276,8 +276,6 @@ class IntegrationTestTraitTest extends TestCase
     }
 
     /**
-     * Test cookie encrypted
-     *
      * @see CookieComponentControllerTest
      */
     public function testCookieEncrypted(): void
@@ -632,9 +630,6 @@ class IntegrationTestTraitTest extends TestCase
         $this->assertResponseContains('cellcontent');
     }
 
-    /**
-     * Test array URLs
-     */
     public function testArrayUrls(): void
     {
         $this->post(['controller' => 'Posts', 'action' => 'index', '_method' => 'POST']);
@@ -642,9 +637,6 @@ class IntegrationTestTraitTest extends TestCase
         $this->assertSame('value', $this->viewVariable('test'));
     }
 
-    /**
-     * Test array URL with host
-     */
     public function testArrayUrlWithHost(): void
     {
         $this->get([

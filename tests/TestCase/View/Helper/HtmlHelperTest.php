@@ -611,9 +611,6 @@ class HtmlHelperTest extends TestCase
         @unlink($testfile);
     }
 
-    /**
-     * test theme assets in main webroot path
-     */
     public function testThemeAssetsInMainWebrootPath(): void
     {
         Configure::write('App.wwwRoot', TEST_APP . 'webroot/');
