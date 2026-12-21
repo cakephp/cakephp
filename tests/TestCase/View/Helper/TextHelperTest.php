@@ -308,6 +308,46 @@ class TextHelperTest extends TestCase
                 'This is text https://fakedomain.ext/path/#!topic/path!',
                 'This is text <a href="https://fakedomain.ext/path/#!topic/path">https://fakedomain.ext/path/#!topic/path</a>!',
             ],
+            [
+                'Read "https://example.com/docs" first',
+                'Read &quot;<a href="https://example.com/docs">https://example.com/docs</a>&quot; first',
+            ],
+            [
+                "Read 'https://example.com/docs' first",
+                'Read &#039;<a href="https://example.com/docs">https://example.com/docs</a>&#039; first',
+            ],
+            [
+                'Read "www.example.com/docs" first',
+                'Read &quot;<a href="http://www.example.com/docs">www.example.com/docs</a>&quot; first',
+            ],
+            [
+                'Docs (see https://example.com/docs) here',
+                'Docs (see <a href="https://example.com/docs">https://example.com/docs</a>) here',
+            ],
+            [
+                'Docs {https://example.com/docs} here',
+                'Docs {<a href="https://example.com/docs">https://example.com/docs</a>} here',
+            ],
+            [
+                'See (https://en.wikipedia.org/wiki/Kanton_(Schweiz)) here',
+                'See (<a href="https://en.wikipedia.org/wiki/Kanton_(Schweiz)">https://en.wikipedia.org/wiki/Kanton_(Schweiz)</a>) here',
+            ],
+            [
+                'Short paths https://go.dev/s and https://example.com/a.',
+                'Short paths <a href="https://go.dev/s">https://go.dev/s</a> and <a href="https://example.com/a">https://example.com/a</a>.',
+            ],
+            [
+                "An apostrophe https://example.com/it's here",
+                'An apostrophe <a href="https://example.com/it&#039;s">https://example.com/it&#039;s</a> here',
+            ],
+            [
+                'See (https://example.com/docs) and https://example.com/docs',
+                'See (<a href="https://example.com/docs">https://example.com/docs</a>) and <a href="https://example.com/docs">https://example.com/docs</a>',
+            ],
+            [
+                'See https://example.com/docs and [https://example.com/docs]',
+                'See <a href="https://example.com/docs">https://example.com/docs</a> and [<a href="https://example.com/docs">https://example.com/docs</a>]',
+            ],
         ];
     }
 

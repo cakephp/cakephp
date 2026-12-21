@@ -95,7 +95,7 @@ class TextHelper extends Helper
                     (?<left>[\[<(]) # left paren,brace
                     (?>
                         # Lax match URL
-                        (?<url>(?:https?|ftp|nntp):\/\/[\p{L}0-9.\-_:]+(?:[\/?][\p{L}0-9.\-_:\/?=&>\[\]\(\)\#\@\+~!;,%]+[^-_:?>\[\(\@\+~!;<,.%\s])?)
+                        (?<url>(?:https?|ftp|nntp):\/\/[\p{L}0-9.\-_:]+(?:[\/?][\p{L}0-9.\-_:\/?=&>\[\]\(\)\#\@\+~!;,%\']*[^-_:?>\[\(\@\+~!;<,.%\s"\'}])?)
                         (?<right>[\])>]) # right paren,brace
                     )
                 )
@@ -112,7 +112,7 @@ class TextHelper extends Helper
         );
         // phpcs:disable Generic.Files.LineLength
         $text = preg_replace_callback(
-            '#(?<!href="|">)(?<!\b[[:punct:]])(?<!http://|https://|ftp://|nntp://)www\.[^\s\n\%\ <]+[^\s<\n\%\,\.\ ](?<!\))#i',
+            '#(?<!href="|">)(?<!\b[[:punct:]])(?<!http://|https://|ftp://|nntp://)www\.[^\s\n\%\ <]+[^\s<\n\%\,\.\ "\'}](?<!\))#i',
             $this->insertPlaceHolder(...),
             $text,
         );
@@ -135,20 +135,26 @@ class TextHelper extends Helper
     {
         $match = $matches[0];
         $envelope = ['', ''];
+        $after = '';
         if (isset($matches['url'])) {
             $match = $matches['url'];
             $envelope = [$matches['left'], $matches['right']];
         }
         if (isset($matches['url_bare'])) {
             $match = $matches['url_bare'];
+            // A closing parenthesis that the URL did not open belongs to the text around it.
+            while (str_ends_with($match, ')') && substr_count($match, ')') > substr_count($match, '(')) {
+                $match = substr($match, 0, -1);
+                $after .= ')';
+            }
         }
-        $key = hash_hmac('sha1', $match, Security::getSalt());
+        $key = hash_hmac('sha1', $envelope[0] . $match . $envelope[1], Security::getSalt());
         $this->placeholders[$key] = [
             'content' => $match,
             'envelope' => $envelope,
         ];
 
-        return $key;
+        return $key . $after;
     }
 
     /**
