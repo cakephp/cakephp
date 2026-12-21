@@ -1,6 +1,6 @@
 <p align="center">
-  <a href="https://cakephp.org/" target="_blank" >
-    <img alt="CakePHP" src="https://cakephp.org/v2/img/logos/CakePHP_Logo.svg" width="400" />
+  <a href="https://cakephp.org/" target="_blank">
+    <img alt="CakePHP" src=".github/cakephp-logo.svg" width="373" />
   </a>
 </p>
 <p align="center">
@@ -13,8 +13,8 @@
     <a href="https://phpstan.org/" target="_blank">
         <img alt="PHPStan" src="https://img.shields.io/badge/PHPStan-level%208-brightgreen.svg?style=flat">
     </a>
-    <a href="https://squizlabs.github.io/PHP_CodeSniffer/analysis/cakephp/cakephp/" target="_blank">
-        <img alt="Code Consistency" src="https://squizlabs.github.io/PHP_CodeSniffer/analysis/cakephp/cakephp/grade.svg">
+    <a href="https://insights.linuxfoundation.org/project/cakephp" target="_blank">
+        <img alt="LFX Health Score" src="https://insights.linuxfoundation.org/api/badge/health-score?project=cakephp">
     </a>
     <a href="https://packagist.org/packages/cakephp/cakephp" target="_blank">
         <img alt="Total Downloads" src="https://img.shields.io/packagist/dt/cakephp/cakephp.svg?style=flat-square">
