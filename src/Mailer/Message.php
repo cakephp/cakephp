@@ -1446,7 +1446,7 @@ class Message implements JsonSerializable
             $text = rtrim($text, "\n");
 
             $property = "{$type}Message";
-            $this->$property = $text;
+            $this->{$property} = $text;
         }
 
         $this->boundary = null;

@@ -937,7 +937,7 @@ class Route
         $class = static::class;
         $obj = new $class('');
         foreach ($fields as $field => $value) {
-            $obj->$field = $value;
+            $obj->{$field} = $value;
         }
 
         return $obj;

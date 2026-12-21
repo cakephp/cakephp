@@ -209,7 +209,7 @@ class FunctionsTest extends TestCase
         $predicate = $function(...$arguments);
         $actual = new QueryExpression(['Articles.id' => $predicate], ['Articles.id' => 'integer']);
         $expected = new QueryExpression([], ['Articles.id' => 'integer']);
-        $expected->$method('Articles.id', ...$arguments);
+        $expected->{$method}('Articles.id', ...$arguments);
         $actualBinder = new ValueBinder();
         $expectedBinder = new ValueBinder();
 

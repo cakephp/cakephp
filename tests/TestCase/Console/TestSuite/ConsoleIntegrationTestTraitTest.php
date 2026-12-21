@@ -232,7 +232,7 @@ class ConsoleIntegrationTestTraitTest extends TestCase
 
         $this->exec($command);
 
-        $this->$assertion(...$rest);
+        $this->{$assertion}(...$rest);
     }
 
     /**

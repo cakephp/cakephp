@@ -198,7 +198,7 @@ class EmailTraitTest extends TestCase
         $this->expectException(AssertionFailedError::class);
         $this->expectExceptionMessage($expectedMessage);
 
-        $this->$assertion(...$params);
+        $this->{$assertion}(...$params);
     }
 
     /**
