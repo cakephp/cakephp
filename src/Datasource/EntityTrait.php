@@ -351,7 +351,8 @@ trait EntityTrait
             if (
                 $this->isOriginalField($name)
                 && !array_key_exists($name, $this->original)
-                && ($isDynamic || isset($this->assignedProps[$name]))
+                && ($isDynamic
+                || isset($this->assignedProps[$name]))
             ) {
                 /** @phpstan-ignore-next-line method.nonObject */
                 $existing = $isDynamic ? $this->dynamicFields[$name] : $ref->getRawValue($this);

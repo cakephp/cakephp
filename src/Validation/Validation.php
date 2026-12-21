@@ -322,7 +322,8 @@ class Validation
     public static function comparison(mixed $check1, string $operator, mixed $check2): bool
     {
         if (
-            (!is_numeric($check1) || !is_numeric($check2))
+            (!is_numeric($check1)
+            || !is_numeric($check2))
             && !in_array($operator, static::COMPARE_STRING, true)
         ) {
             return false;

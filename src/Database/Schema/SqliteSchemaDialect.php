@@ -660,7 +660,8 @@ class SqliteSchemaDialect extends SchemaDialect
         $autoIncrement = (bool)($column['autoIncrement'] ?? false);
         if (
             !$autoIncrement
-            && isset($column['unsigned']) && $column['unsigned'] === true
+            && isset($column['unsigned'])
+            && $column['unsigned'] === true
             && in_array($column['type'], $hasUnsigned, true)
         ) {
             $out .= ' UNSIGNED';

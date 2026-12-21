@@ -174,7 +174,8 @@ class Scanner
             // Skip plugins that shouldn't be included
             if (
                 ($config['isUnknown'] ?? false)
-                || (($config['onlyDebug'] ?? false) && !$debugMode)
+                || (($config['onlyDebug'] ?? false)
+                && !$debugMode)
                 || !isset($config['path'])
             ) {
                 continue;

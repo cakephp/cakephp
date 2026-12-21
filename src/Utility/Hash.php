@@ -334,7 +334,10 @@ class Hash
         foreach ($data as $k => $v) {
             if (
                 static::matchToken($k, $token)
-                && (!$conditions || ((is_array($v) || $v instanceof ArrayAccess) && static::matches($v, $conditions)))
+                && (!$conditions
+                || ((is_array($v)
+                || $v instanceof ArrayAccess)
+                && static::matches($v, $conditions)))
             ) {
                 $data[$k] = $nextPath
                     ? static::insert($v, $nextPath, $values)
