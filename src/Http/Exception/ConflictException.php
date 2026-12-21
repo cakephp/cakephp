@@ -27,8 +27,6 @@ class ConflictException extends HttpException
     protected int $defaultCode = 409;
 
     /**
-     * Constructor
-     *
      * @param string|null $message If no message is given 'Conflict' will be the message
      * @param int|null $code Status code, defaults to 409
      * @param \Throwable|null $previous The previous exception.

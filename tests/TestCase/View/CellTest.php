@@ -413,9 +413,6 @@ class CellTest extends TestCase
         Cache::drop('default');
     }
 
-    /**
-     * Test read cached cell.
-     */
     public function testReadCachedCell(): void
     {
         Cache::setConfig('default', ['className' => 'Array']);
@@ -427,9 +424,6 @@ class CellTest extends TestCase
         Cache::drop('default');
     }
 
-    /**
-     * Test cached render array config
-     */
     public function testCachedRenderArrayConfig(): void
     {
         Cache::setConfig('cell', ['className' => 'Array']);

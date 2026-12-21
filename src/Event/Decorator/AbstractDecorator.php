@@ -29,8 +29,6 @@ abstract class AbstractDecorator
     protected mixed $callable;
 
     /**
-     * Constructor.
-     *
      * @param callable $callable Callable.
      * @param array<string, mixed> $options Decorator options.
      */

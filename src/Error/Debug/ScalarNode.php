@@ -22,8 +22,6 @@ namespace Cake\Error\Debug;
 class ScalarNode implements NodeInterface
 {
     /**
-     * Constructor
-     *
      * @param string $type The type of scalar value.
      * @param resource|string|float|int|bool|null $value The wrapped value.
      */

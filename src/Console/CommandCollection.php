@@ -41,8 +41,6 @@ class CommandCollection implements IteratorAggregate, Countable
     protected array $commands = [];
 
     /**
-     * Constructor
-     *
      * @param array<string, \Cake\Console\CommandInterface|class-string<\Cake\Console\CommandInterface>> $commands The map of commands to add to the collection.
      */
     public function __construct(array $commands = [])

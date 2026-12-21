@@ -27,9 +27,6 @@ use Cake\Error\Debug\SpecialNode;
 use Cake\TestSuite\TestCase;
 use DomDocument;
 
-/**
- * HtmlFormatterTest
- */
 class HtmlFormatterTest extends TestCase
 {
     /**

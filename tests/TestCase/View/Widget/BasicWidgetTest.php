@@ -76,9 +76,6 @@ class BasicWidgetTest extends TestCase
         $this->assertHtml($expected, $result);
     }
 
-    /**
-     * Test render with a value
-     */
     public function testRenderWithValue(): void
     {
         $text = new BasicWidget($this->templates);

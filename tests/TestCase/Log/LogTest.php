@@ -154,9 +154,6 @@ class LogTest extends TestCase
         $this->assertNotContains('file', $result);
     }
 
-    /**
-     * test invalid level
-     */
     public function testInvalidLevel(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -385,9 +382,6 @@ class LogTest extends TestCase
         }
     }
 
-    /**
-     * test scoped logging
-     */
     public function testScopedLogging(): void
     {
         $this->deleteLogs();
@@ -572,9 +566,6 @@ class LogTest extends TestCase
         $this->assertFalse($result);
     }
 
-    /**
-     * test convenience methods
-     */
     public function testConvenienceMethods(): void
     {
         $this->deleteLogs();

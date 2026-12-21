@@ -59,7 +59,7 @@ class Stream implements AdapterInterface
     /**
      * The stream resource.
      *
-     * @var resource|null
+     * @var closed-resource|resource|null
      */
     protected $stream;
 

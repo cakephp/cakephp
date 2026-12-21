@@ -53,8 +53,6 @@ class ValuesExpression implements ExpressionInterface
     protected bool $castedExpressions = false;
 
     /**
-     * Constructor
-     *
      * @param array $columns The list of columns that are going to be part of the values.
      * @param \Cake\Database\TypeMap $typeMap A dictionary of column -> type names
      */

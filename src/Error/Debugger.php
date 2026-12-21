@@ -85,9 +85,6 @@ class Debugger
         'vscodium' => 'vscodium://file/{file}:{line}',
     ];
 
-    /**
-     * Constructor.
-     */
     public function __construct()
     {
         $docRef = ini_get('docref_root');
@@ -343,6 +340,7 @@ class Debugger
 
         $count = count($backtrace) + 1;
         $back = [];
+        $text = [];
 
         for ($i = $options['start']; $i < $count && $i < $options['depth']; $i++) {
             $frame = ['file' => '[main]', 'line' => ''];
@@ -383,7 +381,7 @@ class Debugger
                 $back[] = $frame;
             } elseif ($format === 'text') {
                 $path = static::trimPath($frame['file']);
-                $back[] = sprintf('%s - %s, line %d', $reference, $path, $frame['line']);
+                $text[] = sprintf('%s - %s, line %d', $reference, $path, $frame['line']);
             } else {
                 throw new InvalidArgumentException(
                     "Invalid trace format of `{$format}` chosen. Must be one of `array`, `points` or `text`.",
@@ -394,10 +392,7 @@ class Debugger
             return $back;
         }
 
-        /**
-         * @phpstan-ignore-next-line
-         */
-        return implode("\n", $back);
+        return implode("\n", $text);
     }
 
     /**

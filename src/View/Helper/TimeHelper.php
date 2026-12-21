@@ -47,8 +47,6 @@ class TimeHelper extends Helper
     ];
 
     /**
-     * Get a timezone.
-     *
      * Will use the provided timezone, or default output timezone if defined.
      *
      * @param \DateTimeZone|string|null $timezone The override timezone if applicable.

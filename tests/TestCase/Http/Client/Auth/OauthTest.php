@@ -29,9 +29,6 @@ class OauthTest extends TestCase
 
     private string $privateKeyStringEnc;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

@@ -124,8 +124,6 @@ class Response extends Message implements ResponseInterface
     protected ?JsonException $jsonError = null;
 
     /**
-     * Constructor
-     *
      * @param list<string> $headers Unparsed headers.
      * @param \Psr\Http\Message\StreamInterface|string $body The response body. Stream bodies are used as-is.
      */

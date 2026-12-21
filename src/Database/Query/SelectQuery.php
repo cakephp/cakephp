@@ -929,9 +929,6 @@ class SelectQuery extends Query implements IteratorAggregate
         return $this;
     }
 
-    /**
-     * Get result decorators.
-     */
     public function getResultDecorators(): array
     {
         return $this->resultDecorators;

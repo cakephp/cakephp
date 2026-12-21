@@ -58,9 +58,6 @@ class AttributesListCommandTest extends TestCase
         AttributeResolver::drop('default');
     }
 
-    /**
-     * Test defaultName
-     */
     public function testDefaultName(): void
     {
         $this->exec('attributes list --help');
@@ -68,9 +65,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('attributes list');
     }
 
-    /**
-     * Test getDescription
-     */
     public function testGetDescription(): void
     {
         $this->exec('attributes list --help');
@@ -90,18 +84,12 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('class');
     }
 
-    /**
-     * Test basic execution
-     */
     public function testBasicExecution(): void
     {
         $this->exec('attributes list');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
     }
 
-    /**
-     * Test outputs attribute count
-     */
     public function testOutputsAttributeCount(): void
     {
         $this->exec('attributes list');
@@ -109,9 +97,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('attributes');
     }
 
-    /**
-     * Test outputs table headers
-     */
     public function testOutputsTableHeaders(): void
     {
         $this->exec('attributes list');
@@ -122,9 +107,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('Target');
     }
 
-    /**
-     * Test lists all attributes
-     */
     public function testListsAllAttributes(): void
     {
         $this->exec('attributes list');
@@ -132,18 +114,12 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('TestRoute');
     }
 
-    /**
-     * Test returns success code
-     */
     public function testReturnsSuccessCode(): void
     {
         $this->exec('attributes list');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
     }
 
-    /**
-     * Test empty results shows warning
-     */
     public function testEmptyResultsShowsWarning(): void
     {
         $emptyDir = TMP . 'empty_list_test_' . uniqid() . DS;
@@ -165,9 +141,6 @@ class AttributesListCommandTest extends TestCase
         rmdir($emptyDir);
     }
 
-    /**
-     * Test empty results returns success
-     */
     public function testEmptyResultsReturnsSuccess(): void
     {
         $emptyDir = TMP . 'empty_list_test_' . uniqid() . DS;
@@ -188,9 +161,6 @@ class AttributesListCommandTest extends TestCase
         rmdir($emptyDir);
     }
 
-    /**
-     * Test filter by attribute name
-     */
     public function testFilterByAttributeName(): void
     {
         $this->exec('attributes list --attribute TestRoute');
@@ -198,9 +168,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('TestRoute');
     }
 
-    /**
-     * Test filter by attribute short option
-     */
     public function testFilterByAttributeShortOption(): void
     {
         $this->exec('attributes list -a TestRoute');
@@ -208,9 +175,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('TestRoute');
     }
 
-    /**
-     * Test filter by attribute partial match
-     */
     public function testFilterByAttributePartialMatch(): void
     {
         $this->exec('attributes list --attribute Route');
@@ -218,9 +182,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('TestRoute');
     }
 
-    /**
-     * Test filter by class name
-     */
     public function testFilterByClassName(): void
     {
         $this->exec('attributes list --class TestController');
@@ -228,9 +189,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('TestController');
     }
 
-    /**
-     * Test filter by class short option
-     */
     public function testFilterByClassShortOption(): void
     {
         $this->exec('attributes list -c TestController');
@@ -238,9 +196,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('TestController');
     }
 
-    /**
-     * Test filter by class partial match
-     */
     public function testFilterByClassPartialMatch(): void
     {
         $this->exec('attributes list --class Controller');
@@ -248,36 +203,24 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('TestController');
     }
 
-    /**
-     * Test filter by namespace
-     */
     public function testFilterByNamespace(): void
     {
         $this->exec('attributes list --namespace TestApp');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
     }
 
-    /**
-     * Test filter by namespace with wildcard
-     */
     public function testFilterByNamespaceWithWildcard(): void
     {
         $this->exec('attributes list --namespace "TestApp\\\\Attribute\\\\*"');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
     }
 
-    /**
-     * Test filter by namespace short option
-     */
     public function testFilterByNamespaceShortOption(): void
     {
         $this->exec('attributes list -n TestApp');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
     }
 
-    /**
-     * Test filter by type
-     */
     public function testFilterByType(): void
     {
         $this->exec('attributes list --type method');
@@ -285,9 +228,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('method');
     }
 
-    /**
-     * Test filter by type short option
-     */
     public function testFilterByTypeShortOption(): void
     {
         $this->exec('attributes list -t method');
@@ -318,36 +258,24 @@ class AttributesListCommandTest extends TestCase
         $this->assertErrorContains('No attributes found');
     }
 
-    /**
-     * Test filter by plugin
-     */
     public function testFilterByPlugin(): void
     {
         $this->exec('attributes list --plugin TestPlugin');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
     }
 
-    /**
-     * Test filter by plugin short option
-     */
     public function testFilterByPluginShortOption(): void
     {
         $this->exec('attributes list -p TestPlugin');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
     }
 
-    /**
-     * Test multiple filters
-     */
     public function testMultipleFilters(): void
     {
         $this->exec('attributes list --type method --class TestController');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
     }
 
-    /**
-     * Test config option
-     */
     public function testConfigOption(): void
     {
         AttributeResolver::setConfig('custom', [
@@ -361,18 +289,12 @@ class AttributesListCommandTest extends TestCase
         AttributeResolver::drop('custom');
     }
 
-    /**
-     * Test plugin column shows dash
-     */
     public function testPluginColumnShowsDash(): void
     {
         $this->exec('attributes list');
         $this->assertOutputContains('-');
     }
 
-    /**
-     * Test option parser has all options
-     */
     public function testOptionParserHasAllOptions(): void
     {
         $this->exec('attributes list --help');
@@ -384,9 +306,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('config');
     }
 
-    /**
-     * Test table output formats correctly
-     */
     public function testTableOutputFormatsCorrectly(): void
     {
         $this->exec('attributes list');
@@ -395,9 +314,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('|');
     }
 
-    /**
-     * Test attribute column shows FQDN
-     */
     public function testAttributeColumnShowsFqdn(): void
     {
         $this->exec('attributes list --attribute TestRoute');
@@ -405,9 +321,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains(TestRoute::class);
     }
 
-    /**
-     * Test class column shows FQDN
-     */
     public function testClassColumnShowsFqdn(): void
     {
         $this->exec('attributes list --verbose --class TestController');
@@ -415,9 +328,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains(TestController::class);
     }
 
-    /**
-     * Test target column shows FQDN for class targets
-     */
     public function testTargetColumnShowsFqdnForClassTargets(): void
     {
         $this->exec('attributes list --verbose --type class --class TestController');
@@ -447,9 +357,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('...');
     }
 
-    /**
-     * Test verbose option disables truncation
-     */
     public function testVerboseOptionDisablesTruncation(): void
     {
         $this->exec('attributes list --verbose --class TestAnonymousClass');
@@ -458,9 +365,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains(TestAnonymousClass::class);
     }
 
-    /**
-     * Test verbose option shows full names
-     */
     public function testVerboseOptionShowsFullNames(): void
     {
         $this->exec('attributes list --verbose --attribute TestRoute --type class');
@@ -483,9 +387,6 @@ class AttributesListCommandTest extends TestCase
         }
     }
 
-    /**
-     * Test verbose option help text
-     */
     public function testVerboseOptionHelpText(): void
     {
         $this->exec('attributes list --help');
@@ -505,9 +406,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('json');
     }
 
-    /**
-     * Test default format is text
-     */
     public function testDefaultFormatIsText(): void
     {
         $this->exec('attributes list');
@@ -518,9 +416,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputContains('Plugin');
     }
 
-    /**
-     * Test JSON format output
-     */
     public function testJsonFormatOutput(): void
     {
         $this->exec('attributes list --format json');
@@ -533,9 +428,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertNotEmpty($decoded);
     }
 
-    /**
-     * Test JSON format output structure
-     */
     public function testJsonFormatOutputStructure(): void
     {
         $this->exec('attributes list --format json');
@@ -565,9 +457,6 @@ class AttributesListCommandTest extends TestCase
         }
     }
 
-    /**
-     * Test JSON format with short option
-     */
     public function testJsonFormatWithShortOption(): void
     {
         $this->exec('attributes list -f json');
@@ -652,9 +541,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertSame(JSON_ERROR_NONE, json_last_error());
     }
 
-    /**
-     * Test invalid format option
-     */
     public function testInvalidFormatOption(): void
     {
         $this->exec('attributes list --format invalid');

@@ -69,9 +69,6 @@ class AttributesWarmCommandTest extends TestCase
         Cache::drop($this->cacheConfig);
     }
 
-    /**
-     * Test defaultName
-     */
     public function testDefaultName(): void
     {
         $this->exec('attributes warm --help');
@@ -79,9 +76,6 @@ class AttributesWarmCommandTest extends TestCase
         $this->assertOutputContains('attributes warm');
     }
 
-    /**
-     * Test getDescription
-     */
     public function testGetDescription(): void
     {
         $this->exec('attributes warm --help');
@@ -100,27 +94,18 @@ class AttributesWarmCommandTest extends TestCase
         $this->assertOutputContains('config');
     }
 
-    /**
-     * Test basic execution
-     */
     public function testBasicExecution(): void
     {
         $this->exec('attributes warm');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
     }
 
-    /**
-     * Test outputs warming message
-     */
     public function testOutputsWarmingMessage(): void
     {
         $this->exec('attributes warm');
         $this->assertOutputContains('Warming attribute cache');
     }
 
-    /**
-     * Test outputs success with count
-     */
     public function testOutputsSuccessWithCount(): void
     {
         $this->exec('attributes warm');
@@ -128,27 +113,18 @@ class AttributesWarmCommandTest extends TestCase
         $this->assertOutputContains('attributes');
     }
 
-    /**
-     * Test outputs elapsed time
-     */
     public function testOutputsElapsedTime(): void
     {
         $this->exec('attributes warm');
         $this->assertOutputRegExp('/\d+\.?\d*s/');
     }
 
-    /**
-     * Test returns success code
-     */
     public function testReturnsSuccessCode(): void
     {
         $this->exec('attributes warm');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
     }
 
-    /**
-     * Test creates cache entry
-     */
     public function testCreatesCacheEntry(): void
     {
         $this->exec('attributes warm');
@@ -156,9 +132,6 @@ class AttributesWarmCommandTest extends TestCase
         $this->assertNotNull($cached);
     }
 
-    /**
-     * Test cache contains attributes
-     */
     public function testCacheContainsAttributes(): void
     {
         $this->exec('attributes warm');
@@ -168,9 +141,6 @@ class AttributesWarmCommandTest extends TestCase
         $this->assertNotEmpty($cached);
     }
 
-    /**
-     * Test error when cache disabled
-     */
     public function testErrorWhenCacheDisabled(): void
     {
         AttributeResolver::setConfig('disabled', [
@@ -186,9 +156,6 @@ class AttributesWarmCommandTest extends TestCase
         AttributeResolver::drop('disabled');
     }
 
-    /**
-     * Test uses default config
-     */
     public function testUsesDefaultConfig(): void
     {
         $this->exec('attributes warm');
@@ -196,9 +163,6 @@ class AttributesWarmCommandTest extends TestCase
         $this->assertNotNull(Cache::read('attribute_resolver_default', $this->cacheConfig));
     }
 
-    /**
-     * Test config option
-     */
     public function testConfigOption(): void
     {
         $customCacheConfig = '_cake_attributes_custom_test_';
@@ -223,9 +187,6 @@ class AttributesWarmCommandTest extends TestCase
         Cache::drop($customCacheConfig);
     }
 
-    /**
-     * Test invalid config shows error
-     */
     public function testInvalidConfigShowsError(): void
     {
         $this->exec('attributes warm --config nonexistent');
@@ -233,9 +194,6 @@ class AttributesWarmCommandTest extends TestCase
         $this->assertErrorContains('Configuration');
     }
 
-    /**
-     * Test empty results shows zero count
-     */
     public function testEmptyResultsShowsZeroCount(): void
     {
         $emptyDir = TMP . 'empty_test_' . uniqid() . DS;
@@ -264,9 +222,6 @@ class AttributesWarmCommandTest extends TestCase
         $fs->deleteDir($emptyDir);
     }
 
-    /**
-     * Test option parser has config option
-     */
     public function testOptionParserHasConfigOption(): void
     {
         $this->exec('attributes warm --help');

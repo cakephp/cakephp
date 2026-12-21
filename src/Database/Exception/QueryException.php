@@ -21,9 +21,6 @@ use PDOException;
 
 class QueryException extends PDOException
 {
-    /**
-     * Constructor
-     */
     public function __construct(protected LoggedQuery|string $query, PDOException $previous)
     {
         $message = $previous->getMessage();

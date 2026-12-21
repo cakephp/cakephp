@@ -826,7 +826,6 @@ class I18nExtractCommand extends Command
                 continue;
             }
 
-            /** @var \Cake\Database\Type\Attribute\Label $label */
             $label = $labelAttributes[0]->newInstance();
             $details = [
                 'file' => $relativeFile,

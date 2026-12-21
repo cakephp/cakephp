@@ -31,9 +31,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class CookieCollectionTest extends TestCase
 {
-    /**
-     * Test constructor
-     */
     public function testConstructorWithEmptyArray(): void
     {
         $collection = new CookieCollection([]);
@@ -54,9 +51,6 @@ class CookieCollectionTest extends TestCase
         $this->assertCount(2, $collection);
     }
 
-    /**
-     * Test iteration
-     */
     public function testIteration(): void
     {
         $cookies = [

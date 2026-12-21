@@ -176,8 +176,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     protected array $viewClasses = [];
 
     /**
-     * Constructor.
-     *
      * Sets a number of properties based on conventions if they are empty. To override the
      * conventions CakePHP uses you can define properties in your class declaration.
      *

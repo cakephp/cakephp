@@ -69,9 +69,6 @@ class ResultSetFactoryTest extends TestCase
      */
     protected $factory;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

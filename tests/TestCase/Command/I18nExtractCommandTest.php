@@ -22,9 +22,6 @@ use Cake\Core\Configure;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\Filesystem;
 
-/**
- * I18nExtractCommandTest
- */
 class I18nExtractCommandTest extends TestCase
 {
     use ConsoleIntegrationTestTrait;

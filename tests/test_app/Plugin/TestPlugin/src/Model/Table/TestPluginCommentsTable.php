@@ -18,9 +18,6 @@ namespace TestPlugin\Model\Table;
 
 use Cake\ORM\Table;
 
-/**
- * TestPluginCommentsTable
- */
 class TestPluginCommentsTable extends Table
 {
     public function initialize(array $config): void

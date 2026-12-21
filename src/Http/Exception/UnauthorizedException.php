@@ -27,8 +27,6 @@ class UnauthorizedException extends HttpException
     protected int $defaultCode = 401;
 
     /**
-     * Constructor
-     *
      * @param string|null $message If no message is given 'Unauthorized' will be the message
      * @param int|null $code Status code, defaults to 401
      * @param \Throwable|null $previous The previous exception.

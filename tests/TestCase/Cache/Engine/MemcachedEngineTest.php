@@ -948,9 +948,6 @@ class MemcachedEngineTest extends TestCase
         $this->assertNull(Cache::read('test_groups', 'memcached_groups'));
     }
 
-    /**
-     * Test add
-     */
     public function testAdd(): void
     {
         Cache::delete('test_add_key', 'memcached');

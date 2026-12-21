@@ -32,9 +32,6 @@ class MoFileParserTest extends TestCase
      */
     protected $path;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

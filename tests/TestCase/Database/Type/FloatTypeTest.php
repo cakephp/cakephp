@@ -45,9 +45,6 @@ class FloatTypeTest extends TestCase
      */
     protected $numberClass;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -66,9 +63,6 @@ class FloatTypeTest extends TestCase
         FloatType::$numberClass = $this->numberClass;
     }
 
-    /**
-     * Test toPHP
-     */
     public function testToPHP(): void
     {
         $this->assertNull($this->type->toPHP(null, $this->driver));

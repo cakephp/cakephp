@@ -283,9 +283,6 @@ class ConsoleIoTest extends TestCase
         $this->io->abort('Some error', 99);
     }
 
-    /**
-     * testNl
-     */
     public function testNl(): void
     {
         $newLine = "\n";
@@ -297,9 +294,6 @@ class ConsoleIoTest extends TestCase
         $this->assertSame($this->io->nl(1), $newLine);
     }
 
-    /**
-     * testHr
-     */
     #[TestWith([0])]
     #[TestWith([2])]
     public function testHr(int $newlines): void

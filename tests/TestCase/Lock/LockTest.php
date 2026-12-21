@@ -112,9 +112,6 @@ class LockTest extends TestCase
         $this->assertTrue(Lock::release($lock));
     }
 
-    /**
-     * Test acquired lock can release itself
-     */
     public function testAcquiredLockCanReleaseItself(): void
     {
         $this->configLock();

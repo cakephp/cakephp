@@ -52,9 +52,6 @@ class TableLocatorTest extends TestCase
      */
     protected $locator;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -63,9 +60,6 @@ class TableLocatorTest extends TestCase
         $this->locator = new TableLocator();
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         $this->clearPlugins();
@@ -507,9 +501,6 @@ class TableLocatorTest extends TestCase
         $this->assertSame($mock, $this->locator->get('TestPlugin.Comments'));
     }
 
-    /**
-     * Tests genericInstances
-     */
     public function testGenericInstances(): void
     {
         $foos = $this->locator->get('Foos');
@@ -538,8 +529,6 @@ class TableLocatorTest extends TestCase
     }
 
     /**
-     * testRemovePlugin
-     *
      * Removing a plugin-prefixed model should not affect any other
      * plugin-prefixed model, or app model.
      * Removing an app model should not affect any other
@@ -581,8 +570,6 @@ class TableLocatorTest extends TestCase
     }
 
     /**
-     * testCustomLocation
-     *
      * Tests that the correct table is returned when non-standard namespace is defined.
      */
     public function testCustomLocation(): void
@@ -594,8 +581,6 @@ class TableLocatorTest extends TestCase
     }
 
     /**
-     * testCustomLocationPlugin
-     *
      * Tests that the correct plugin table is returned when non-standard namespace is defined.
      */
     public function testCustomLocationPlugin(): void
@@ -607,8 +592,6 @@ class TableLocatorTest extends TestCase
     }
 
     /**
-     * testCustomLocationDefaultWhenNone
-     *
      * Tests that the default table is returned when no namespace is defined.
      */
     public function testCustomLocationDefaultWhenNone(): void
@@ -620,8 +603,6 @@ class TableLocatorTest extends TestCase
     }
 
     /**
-     * testCustomLocationDefaultWhenMissing
-     *
      * Tests that the default table is returned when the class cannot be found in a non-standard namespace.
      */
     public function testCustomLocationDefaultWhenMissing(): void
@@ -633,8 +614,6 @@ class TableLocatorTest extends TestCase
     }
 
     /**
-     * testCustomLocationMultiple
-     *
      * Tests that the correct table is returned when multiple namespaces are defined.
      */
     public function testCustomLocationMultiple(): void
@@ -649,8 +628,6 @@ class TableLocatorTest extends TestCase
     }
 
     /**
-     * testAddLocation
-     *
      * Tests that adding a namespace takes effect.
      */
     public function testAddLocation(): void
@@ -676,8 +653,6 @@ class TableLocatorTest extends TestCase
     }
 
     /**
-     * testInstanceSetButNotOptions
-     *
      * Tests that mock model will not throw an exception if model fetched with options.
      */
     public function testInstanceSetButNotOptions(): void

@@ -7,7 +7,6 @@ use Cake\Log\Engine\BaseLog;
 use Stringable;
 
 /**
- * Class BaseLogImpl
  * Implementation of abstract class {@see \Cake\Log\Engine\BaseLog},
  * required by test case {@see \Cake\Test\TestCase\Log\Engine\BaseLogTest}.
  */

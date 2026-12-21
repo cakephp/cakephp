@@ -40,9 +40,6 @@ class StubConsoleOutput extends ConsoleOutput
      */
     protected array $out = [];
 
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         // Don't call parent on purpose as it opens php://stdin which doesn't

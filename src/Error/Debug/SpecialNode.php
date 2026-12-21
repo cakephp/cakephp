@@ -22,8 +22,6 @@ namespace Cake\Error\Debug;
 class SpecialNode implements NodeInterface
 {
     /**
-     * Constructor
-     *
      * @param string $value The message/value to include in dump results.
      */
     public function __construct(private string $value)

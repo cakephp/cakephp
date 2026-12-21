@@ -191,8 +191,6 @@ trait PluginAssetsTrait
     }
 
     /**
-     * Create directory
-     *
      * @param string $dir Directory name
      */
     protected function createDirectory(string $dir): bool
@@ -213,8 +211,6 @@ trait PluginAssetsTrait
     }
 
     /**
-     * Create symlink
-     *
      * @param string $target Target directory
      * @param string $link Link name
      * @param bool $relative Relative (true) or Absolute (false)
@@ -290,8 +286,6 @@ trait PluginAssetsTrait
     }
 
     /**
-     * Copy directory
-     *
      * @param string $source Source directory
      * @param string $destination Destination directory
      */

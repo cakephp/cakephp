@@ -166,8 +166,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
     protected array $options = [];
 
     /**
-     * Constructor
-     *
      * @param \Cake\ORM\Table $table The table this query is starting on
      */
     public function __construct(Table $table)
@@ -348,11 +346,16 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
                 $this->results = $this->ormDecorateResults($this->results);
             }
 
-            return $this->results;
+            /** @var \Cake\Datasource\ResultSetInterface<array-key, TSubject> $results */
+            $results = $this->results;
+
+            return $results;
         }
 
+        /** @var \Cake\Datasource\ResultSetInterface<array-key, TSubject>|null $results */
         $results = $this->cache?->fetch($this);
         if ($results === null) {
+            /** @var \Cake\Datasource\ResultSetInterface<array-key, TSubject> $results */
             $results = $this->ormDecorateResults($this->ormExecute());
             $this->cache?->store($this, $results);
         }

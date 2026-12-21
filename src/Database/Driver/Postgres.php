@@ -31,9 +31,6 @@ use Cake\Database\Schema\PostgresSchemaDialect;
 use Cake\Database\Schema\SchemaDialect;
 use PDO;
 
-/**
- * Class Postgres
- */
 class Postgres extends Driver
 {
     protected const int MAX_ALIAS_LENGTH = 63;

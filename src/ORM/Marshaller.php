@@ -45,8 +45,6 @@ class Marshaller
     use AssociationsNormalizerTrait;
 
     /**
-     * Constructor.
-     *
      * @param \Cake\ORM\Table<array<string, \Cake\ORM\Behavior>, TEntity> $table The table this marshaller is for.
      */
     public function __construct(protected Table $table)

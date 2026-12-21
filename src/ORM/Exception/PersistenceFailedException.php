@@ -30,8 +30,6 @@ class PersistenceFailedException extends CakeException
     protected string $messageTemplate = 'Entity %s failure.';
 
     /**
-     * Constructor.
-     *
      * @param \Cake\Datasource\EntityInterface $entity The entity on which the persistence operation failed
      * @param array<string>|string $message Either the string of the error message, or an array of attributes
      *   that are made available in the view, and sprintf()'d into Exception::$messageTemplate

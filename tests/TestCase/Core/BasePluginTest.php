@@ -64,9 +64,6 @@ class BasePluginTest extends TestCase
         $this->clearPlugins();
     }
 
-    /**
-     * testConfigForRoutesAndBootstrap
-     */
     public function testConfigForRoutesAndBootstrap(): void
     {
         $plugin = new BasePlugin([

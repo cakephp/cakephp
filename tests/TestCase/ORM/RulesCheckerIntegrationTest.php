@@ -283,9 +283,6 @@ class RulesCheckerIntegrationTest extends TestCase
         $this->assertSame(5, $entity->tags[1]->_joinData->tag_id);
     }
 
-    /**
-     * Test adding rule with name
-     */
     public function testAddingRuleWithName(): void
     {
         $entity = new Entity([
@@ -328,9 +325,6 @@ class RulesCheckerIntegrationTest extends TestCase
         $this->assertEmpty($entity->getError('name'), 'Errors should not apply to original field.');
     }
 
-    /**
-     * Tests the isUnique domain rule
-     */
     public function testIsUniqueDomainRule(): void
     {
         $entity = new Entity([
@@ -424,9 +418,6 @@ class RulesCheckerIntegrationTest extends TestCase
         $this->assertEquals(['first_author_id' => ['isUnique' => 'This value is already in use']], $entity->getErrors());
     }
 
-    /**
-     * Tests the existsIn domain rule
-     */
     public function testExistsInDomainRule(): void
     {
         $entity = new Entity([

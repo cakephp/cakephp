@@ -60,9 +60,6 @@ class SchemaCacheTest extends TestCase
         $this->connection->cacheMetadata('orm_cache');
     }
 
-    /**
-     * Teardown
-     */
     protected function tearDown(): void
     {
         $this->connection->cacheMetadata(false);

@@ -33,8 +33,6 @@ use Psr\Http\Message\UriInterface;
 class RedirectResponse extends Response
 {
     /**
-     * Constructor
-     *
      * @param \Psr\Http\Message\UriInterface|string $uri The location to redirect to.
      * @param int $status The redirect status code.
      * @param array<string, array<string>|string> $headers Additional headers to set.

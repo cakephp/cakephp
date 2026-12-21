@@ -46,9 +46,6 @@ class ComponentRegistryTest extends TestCase
 
     private bool $created = false;
 
-    /**
-     * setUp
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -56,9 +53,6 @@ class ComponentRegistryTest extends TestCase
         $this->Components = new ComponentRegistry($controller);
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -269,9 +263,6 @@ class ComponentRegistryTest extends TestCase
         $this->assertInstanceOf(Controller::class, $result);
     }
 
-    /**
-     * Test reset.
-     */
     public function testReset(): void
     {
         $eventManager = $this->Components->getController()->getEventManager();
@@ -328,9 +319,6 @@ class ComponentRegistryTest extends TestCase
         $this->Components->unload('Foo');
     }
 
-    /**
-     * Test set.
-     */
     public function testSet(): void
     {
         $eventManager = $this->Components->getController()->getEventManager();
@@ -359,9 +347,6 @@ class ComponentRegistryTest extends TestCase
         $this->assertCount(1, $eventManager->listeners('Controller.startup'));
     }
 
-    /**
-     * Test Countable.
-     */
     public function testCountable(): void
     {
         $this->Components->load('FormProtection');
@@ -370,9 +355,6 @@ class ComponentRegistryTest extends TestCase
         $this->assertSame(1, $count);
     }
 
-    /**
-     * Test Traversable.
-     */
     public function testTraversable(): void
     {
         $this->Components->load('FormProtection');

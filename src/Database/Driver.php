@@ -130,8 +130,6 @@ abstract class Driver implements LoggerAwareInterface
     protected SchemaDialect $schemaDialect;
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed> $config The configuration for the driver.
      * @throws \InvalidArgumentException
      */
@@ -758,7 +756,8 @@ abstract class Driver implements LoggerAwareInterface
                 || $value === '0'
             )
             || (
-                is_numeric($value)
+                is_string($value)
+                && is_numeric($value)
                 && !str_contains($value, ',')
                 && !str_starts_with($value, '0')
                 && !str_contains($value, 'e')

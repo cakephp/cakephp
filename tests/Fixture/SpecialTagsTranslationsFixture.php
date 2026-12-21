@@ -16,9 +16,6 @@ namespace Cake\Test\Fixture;
 
 use Cake\TestSuite\Fixture\TestFixture;
 
-/**
- * Class SpecialTagsTranslationsFixture
- */
 class SpecialTagsTranslationsFixture extends TestFixture
 {
     /**

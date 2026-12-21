@@ -28,18 +28,12 @@ use TestApp\Http\TestRequestHandler;
  */
 class AssetMiddlewareTest extends TestCase
 {
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
         $this->loadPlugins(['TestPlugin', 'Company/TestPluginThree']);
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         $this->clearPlugins();

@@ -330,8 +330,8 @@ class EagerLoader
 
             if ($options instanceof EagerLoadable) {
                 $options = $options->asContainArray();
-                $table = key($options);
-                $options = current($options);
+                $table = (string)key($options);
+                $options = $options[$table];
             }
 
             if (isset($this->containOptions[$table])) {

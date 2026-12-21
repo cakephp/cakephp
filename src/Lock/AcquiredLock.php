@@ -27,8 +27,6 @@ class AcquiredLock
     protected bool $released = false;
 
     /**
-     * Constructor.
-     *
      * @param string $resource The locked resource identifier.
      * @param string $token Unique token identifying the lock owner.
      * @param int $ttl Time-to-live in seconds.

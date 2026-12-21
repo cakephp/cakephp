@@ -581,6 +581,7 @@ class TreeHelper extends Helper
         if ($attributes === []) {
             return '';
         }
+        $formatted = [];
         foreach ($attributes as $type => $values) {
             foreach ($values as $key => $val) {
                 if (is_array($val)) {
@@ -595,10 +596,10 @@ class TreeHelper extends Helper
                     $attributes[$type][$key] = $key . ':' . $val . ';';
                 }
             }
-            $attributes[$type] = $type . '="' . h(implode(' ', $attributes[$type])) . '"';
+            $formatted[$type] = $type . '="' . h(implode(' ', $attributes[$type])) . '"';
         }
 
-        return ' ' . implode(' ', $attributes);
+        return ' ' . implode(' ', $formatted);
     }
 
     /**

@@ -25,9 +25,6 @@ use Cake\TestSuite\TestCase;
  */
 class EventListTest extends TestCase
 {
-    /**
-     * testAddEventAndFlush
-     */
     public function testAddEventAndFlush(): void
     {
         $eventList = new EventList();

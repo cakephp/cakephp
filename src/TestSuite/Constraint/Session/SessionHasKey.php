@@ -19,15 +19,11 @@ use Cake\Utility\Hash;
 use PHPUnit\Framework\Constraint\Constraint;
 
 /**
- * SessionHasKey
- *
  * @internal
  */
 class SessionHasKey extends Constraint
 {
     /**
-     * Constructor
-     *
      * @param string $path Session Path
      */
     public function __construct(protected string $path)

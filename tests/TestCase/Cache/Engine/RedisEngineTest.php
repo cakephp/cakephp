@@ -909,9 +909,6 @@ class RedisEngineTest extends TestCase
         $this->assertSame(0, $redis->get('yep', false));
     }
 
-    /**
-     * Test has
-     */
     public function testHas(): void
     {
         $redis = Cache::pool('redis');
@@ -1298,9 +1295,6 @@ class RedisEngineTest extends TestCase
         $this->assertNull(Cache::read('test_groups', 'redis_groups'));
     }
 
-    /**
-     * Test add
-     */
     public function testAdd(): void
     {
         Cache::delete('test_add_key', 'redis');

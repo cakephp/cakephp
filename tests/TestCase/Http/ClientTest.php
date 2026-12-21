@@ -1119,9 +1119,6 @@ class ClientTest extends TestCase
         $this->assertTrue($cookies->has('target'));
     }
 
-    /**
-     * testSendRequest
-     */
     public function testSendRequest(): void
     {
         $response = new Response();

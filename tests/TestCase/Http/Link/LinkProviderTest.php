@@ -62,9 +62,6 @@ class LinkProviderTest extends TestCase
         $this->assertSame($link2, $links[1]);
     }
 
-    /**
-     * Test getLinksByRel.
-     */
     public function testGetLinksByRel(): void
     {
         $link1 = new Link('/api/users', 'self');

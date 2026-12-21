@@ -18,8 +18,6 @@ namespace Cake\TestSuite\Constraint\Response;
 use Cake\Http\MimeType;
 
 /**
- * ContentType
- *
  * @internal
  */
 class ContentType extends ResponseBase

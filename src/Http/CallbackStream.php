@@ -44,8 +44,6 @@ class CallbackStream implements StreamInterface, Stringable
     protected ?Closure $callback = null;
 
     /**
-     * Constructor
-     *
      * @param callable(): mixed $callback The callback generating the stream contents.
      */
     public function __construct(callable $callback)

@@ -57,9 +57,6 @@ class ServerTest extends TestCase
      */
     protected $middlewareQueue;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -69,9 +66,6 @@ class ServerTest extends TestCase
         $GLOBALS['mockedHeadersSent'] = true;
     }
 
-    /**
-     * Teardown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -120,9 +114,6 @@ class ServerTest extends TestCase
         );
     }
 
-    /**
-     * test run calling plugin hooks
-     */
     public function testRunCallingPluginHooks(): void
     {
         $request = new ServerRequest();

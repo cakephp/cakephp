@@ -41,9 +41,6 @@ class SqlserverTest extends TestCase
      */
     protected $missingExtension;
 
-    /**
-     * Set up
-     */
     protected function setUp(): void
     {
         parent::setUp();

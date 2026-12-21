@@ -34,9 +34,6 @@ class HtmlFormatter implements FormatterInterface
      */
     protected string $id;
 
-    /**
-     * Constructor.
-     */
     public function __construct()
     {
         $this->id = uniqid('', true);

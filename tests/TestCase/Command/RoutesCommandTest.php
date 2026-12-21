@@ -23,9 +23,6 @@ use Cake\Routing\Route\Route;
 use Cake\Routing\Router;
 use Cake\TestSuite\TestCase;
 
-/**
- * RoutesCommandTest
- */
 class RoutesCommandTest extends TestCase
 {
     use ConsoleIntegrationTestTrait;
@@ -39,9 +36,6 @@ class RoutesCommandTest extends TestCase
         $this->setAppNamespace();
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

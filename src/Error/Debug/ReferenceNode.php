@@ -26,8 +26,6 @@ namespace Cake\Error\Debug;
 class ReferenceNode implements NodeInterface
 {
     /**
-     * Constructor
-     *
      * @param string $class The class name
      * @param int $id The id of the referenced class.
      */

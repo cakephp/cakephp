@@ -27,9 +27,6 @@ use Psr\Http\Message\ResponseInterface;
  */
 class MiddlewareApplicationTest extends TestCase
 {
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

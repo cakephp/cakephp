@@ -300,8 +300,6 @@ class EventManager implements EventManagerInterface
     }
 
     /**
-     * Calls a listener.
-     *
      * @template TSubject of object
      * @param \Closure $listener The listener to trigger.
      * @param \Cake\Event\EventInterface<TSubject> $event Event instance.

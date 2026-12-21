@@ -23,9 +23,6 @@ use Cake\Core\Exception\CakeException;
 use Cake\TestSuite\TestCase;
 use Exception;
 
-/**
- * ConfigureTest
- */
 class ConfigureTest extends TestCase
 {
     /**
@@ -239,9 +236,6 @@ class ConfigureTest extends TestCase
         $this->assertTrue(Configure::check('Configure Test.Test Case'));
     }
 
-    /**
-     * testCheckEmpty
-     */
     public function testCheckEmpty(): void
     {
         $this->assertFalse(Configure::check(''));
@@ -540,9 +534,6 @@ class ConfigureTest extends TestCase
         $this->assertEquals($expected, $result);
     }
 
-    /**
-     * testConsumeEmpty
-     */
     public function testConsumeEmpty(): void
     {
         Configure::write('Test', ['key' => 'value', 'key2' => 'value2']);

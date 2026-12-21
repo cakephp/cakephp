@@ -51,9 +51,6 @@ class ErrorHandlerMiddlewareTest extends TestCase
      */
     protected $logger;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -67,9 +64,6 @@ class ErrorHandlerMiddlewareTest extends TestCase
         $this->logger = Log::engine('error_test');
     }
 
-    /**
-     * Teardown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

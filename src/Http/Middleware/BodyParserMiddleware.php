@@ -48,8 +48,6 @@ class BodyParserMiddleware implements MiddlewareInterface
     protected array $methods = ['PUT', 'POST', 'PATCH', 'DELETE'];
 
     /**
-     * Constructor
-     *
      * ### Options
      *
      * - `json` Set to false to disable JSON body parsing.

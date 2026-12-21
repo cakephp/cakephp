@@ -36,8 +36,6 @@ class LabelWidget implements WidgetInterface
     protected string $labelTemplate = 'label';
 
     /**
-     * Constructor.
-     *
      * This class uses the following template:
      *
      * - `label` Used to generate the label for a radio button.

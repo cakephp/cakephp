@@ -27,8 +27,6 @@ class ServiceUnavailableException extends HttpException
     protected int $defaultCode = 503;
 
     /**
-     * Constructor
-     *
      * @param string|null $message If no message is given 'Service Unavailable' will be the message
      * @param int|null $code Status code, defaults to 503
      * @param \Throwable|null $previous The previous exception.

@@ -37,9 +37,6 @@ trait PaginatorTestTrait
      */
     protected $Paginator;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -69,9 +66,6 @@ trait PaginatorTestTrait
         };
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -749,8 +743,6 @@ trait PaginatorTestTrait
     }
 
     /**
-     * testValidateSortRetainsOriginalSortValue
-     *
      * @see https://github.com/cakephp/cakephp/issues/11740
      */
     public function testValidateSortRetainsOriginalSortValue(): void

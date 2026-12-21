@@ -28,8 +28,6 @@ use Throwable;
 class TextExceptionRenderer implements ExceptionRendererInterface
 {
     /**
-     * Constructor.
-     *
      * @param \Throwable $error The error to render.
      */
     public function __construct(protected Throwable $error)

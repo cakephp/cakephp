@@ -15,9 +15,6 @@ declare(strict_types=1);
  * @license       https://opensource.org/licenses/mit-license.php MIT License
  */
 
-/**
- * OtherComponent
- */
 namespace TestPlugin\Controller\Component;
 
 use Cake\Controller\Component;

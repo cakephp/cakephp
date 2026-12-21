@@ -1963,9 +1963,6 @@ class SelectQueryTest extends TestCase
         $this->assertGreaterThan(0, $result->rowCount());
     }
 
-    /**
-     * testClearContain
-     */
     public function testClearContain(): void
     {
         $query = new SelectQuery($this->table);
@@ -3805,9 +3802,6 @@ class SelectQueryTest extends TestCase
         $this->assertCount(3, $results);
     }
 
-    /**
-     * Test leftJoinWith and contain on optional association
-     */
     public function testLeftJoinWithAndContainOnOptionalAssociation(): void
     {
         $table = $this->getTableLocator()->get('Articles', ['table' => 'articles']);

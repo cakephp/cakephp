@@ -56,8 +56,6 @@ class CookieCollection implements IteratorAggregate, Countable
     protected array $hostOnlyDomains = [];
 
     /**
-     * Constructor
-     *
      * @param array<\Cake\Http\Cookie\CookieInterface> $cookies Array of cookie objects
      */
     public function __construct(array $cookies = [])
@@ -104,7 +102,7 @@ class CookieCollection implements IteratorAggregate, Countable
                 }
                 if ($domainMatch) {
                     $cookies[] = $cookie;
-                    if ($hostOnly) {
+                    if ($hostOnly && $sourceDomain !== null) {
                         $hostOnlyDomains[$cookie->getId()] = $sourceDomain;
                     } else {
                         unset($hostOnlyDomains[$cookie->getId()]);

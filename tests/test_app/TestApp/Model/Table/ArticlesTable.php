@@ -31,8 +31,6 @@ class ArticlesTable extends Table
     }
 
     /**
-     * Find published
-     *
      * @param \Cake\ORM\Query\SelectQuery $query The query
      * @param array<string, mixed> $options The options
      */

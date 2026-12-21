@@ -82,9 +82,6 @@ class ControllerTest extends TestCase
         Router::reload();
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -105,9 +102,6 @@ class ControllerTest extends TestCase
         );
     }
 
-    /**
-     * testUndefinedPropertyError
-     */
     public function testUndefinedPropertyError(): void
     {
         $this->expectNoticeMessageMatches('/Undefined property `Controller::\$Foo` in `.*` on line \d+/', function (): void {

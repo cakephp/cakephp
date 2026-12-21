@@ -1724,8 +1724,6 @@ class TreeBehaviorTest extends TestCase
     }
 
     /**
-     * Assert MPTT values
-     *
      * Custom assert method to make identifying the differences between expected
      * and actual db state easier to identify.
      *

@@ -243,8 +243,6 @@ class RulesChecker extends BaseRulesChecker
     }
 
     /**
-     * Adds a link constraint rule.
-     *
      * @param \Cake\ORM\Association|string $association The association to check for links.
      * @param string|null $errorField The name of the property to use for setting possible errors. When absent,
      *   the name is inferred from `$association`.

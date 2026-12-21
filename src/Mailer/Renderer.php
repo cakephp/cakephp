@@ -33,9 +33,6 @@ class Renderer
      */
     public const string TEMPLATE_FOLDER = 'email';
 
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         $this->reset();

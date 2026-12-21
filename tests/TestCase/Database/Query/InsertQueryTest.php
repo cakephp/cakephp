@@ -100,9 +100,6 @@ class InsertQueryTest extends TestCase
         $query->insert(['title', 'body'])->sql();
     }
 
-    /**
-     * Test insert overwrites values
-     */
     public function testInsertOverwritesValues(): void
     {
         $query = new InsertQuery($this->connection);

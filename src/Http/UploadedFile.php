@@ -63,8 +63,6 @@ class UploadedFile implements UploadedFileInterface
     protected bool $moved = false;
 
     /**
-     * Constructor
-     *
      * @param \Psr\Http\Message\StreamInterface|resource|string $streamOrFile The file path, resource or stream.
      * @param int|null $size The file size in bytes.
      * @param int $error One of the `UPLOAD_ERR_*` constants.

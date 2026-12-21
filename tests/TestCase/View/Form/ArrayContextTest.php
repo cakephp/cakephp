@@ -69,9 +69,6 @@ class ArrayContextTest extends TestCase
         $this->assertEquals($expected, $context->getPrimaryKey());
     }
 
-    /**
-     * Test isPrimaryKey.
-     */
     public function testIsPrimaryKey(): void
     {
         $context = new ArrayContext([]);
@@ -187,9 +184,6 @@ class ArrayContextTest extends TestCase
         $this->assertSame('explicit default', $result);
     }
 
-    /**
-     * Test isRequired
-     */
     public function testIsRequired(): void
     {
         $context = new ArrayContext([

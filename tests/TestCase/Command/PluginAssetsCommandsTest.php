@@ -201,9 +201,6 @@ class PluginAssetsCommandsTest extends TestCase
         $this->assertFileDoesNotExist($this->wwwRoot . 'test_plugin_two');
     }
 
-    /**
-     * testSymlinkingSpecifiedPlugin
-     */
     public function testSymlinkingSpecifiedPlugin(): void
     {
         $this->loadPlugins(['TestPlugin' => ['routes' => false], 'Company/TestPluginThree']);
@@ -218,9 +215,6 @@ class PluginAssetsCommandsTest extends TestCase
         $this->assertFalse(is_link($path));
     }
 
-    /**
-     * testCopy
-     */
     public function testCopy(): void
     {
         $this->loadPlugins(['TestPlugin' => ['routes' => false], 'Company/TestPluginThree']);
@@ -255,9 +249,6 @@ class PluginAssetsCommandsTest extends TestCase
         $this->assertFileExists($path . DS . 'root.js');
     }
 
-    /**
-     * testCopyOverwrite
-     */
     public function testCopyOverwrite(): void
     {
         $this->loadPlugins(['TestPlugin' => ['routes' => false]]);
@@ -344,9 +335,6 @@ class PluginAssetsCommandsTest extends TestCase
         $this->assertDirectoryExists($this->wwwRoot . 'company', "Ensure namespace folder isn't removed");
     }
 
-    /**
-     * testOverwrite
-     */
     public function testOverwrite(): void
     {
         $this->loadPlugins(['TestPlugin' => ['routes' => false], 'Company/TestPluginThree']);

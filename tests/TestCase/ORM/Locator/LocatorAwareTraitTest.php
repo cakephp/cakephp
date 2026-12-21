@@ -35,9 +35,6 @@ class LocatorAwareTraitTest extends TestCase
      */
     protected $subject;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

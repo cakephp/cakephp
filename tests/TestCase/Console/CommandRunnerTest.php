@@ -70,9 +70,6 @@ class CommandRunnerTest extends TestCase
      */
     protected $eventTriggered = false;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

@@ -61,9 +61,6 @@ class BehaviorRegistryTest extends TestCase
         static::setAppNamespace();
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         $this->clearPlugins();
@@ -324,9 +321,6 @@ class BehaviorRegistryTest extends TestCase
         $this->assertFalse($this->Behaviors->hasFinder('nope'));
     }
 
-    /**
-     * test get finder
-     */
     public function testGetFinder(): void
     {
         $sluggable = $this->Behaviors->load('Sluggable');
