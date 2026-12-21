@@ -738,24 +738,44 @@ SQL;
         // Unconstrained columns default to srid 0, typed columns default to 4326 for geography
         $sql = <<<SQL
             CREATE TABLE ref_table (
-                geometry_geometry GEOMETRY,
+                geometry_none GEOMETRY,
+                geometry_geometry GEOMETRY(GEOMETRY, 0),
                 geometry_point GEOMETRY(POINT),
                 geometry_point_4236 GEOMETRY(POINT, 4236),
-                geography_geometry GEOGRAPHY,
+                geometry_point_z GEOMETRY(POINTZ, 3857),
+                geometry_point_m GEOMETRY(POINTM, 3857),
+                geometry_point_zm GEOMETRY(POINTZM, 4326),
+                geography_none GEOGRAPHY,
                 geography_point GEOGRAPHY(POINT),
-                geography_point_0 GEOGRAPHY(POINT, 0)
+                geography_point_0 GEOGRAPHY(POINT, 0),
+                geography_point_z GEOGRAPHY(POINTZ, 4326),
+                geography_point_m GEOGRAPHY(POINTM, 4326),
+                geography_point_zm GEOGRAPHY(POINTZM, 4326),
+                geometry_multipolygon GEOMETRY(MULTIPOLYGON, 3857),
+                geography_multipolygon GEOGRAPHY(MULTIPOLYGON, 4326)
             );
             SQL;
 
         $connection->execute('DROP TABLE IF EXISTS ref_table');
         $connection->execute($sql);
 
-        $schema = new SchemaCollection($connection);
-        $result = $schema->describe('ref_table');
-
-        $connection->execute('DROP TABLE ref_table');
+        try {
+            $result = (new SchemaCollection($connection))->describe('ref_table');
+        } finally {
+            $connection->execute('DROP TABLE ref_table');
+        }
 
         $expected = [
+            'geometry_none' => [
+                'type' => 'pg_spatial',
+                'null' => true,
+                'default' => null,
+                'length' => null,
+                'precision' => null,
+                'comment' => null,
+                'srid' => 0,
+                'spatialType' => 'geometry',
+            ],
             'geometry_geometry' => [
                 'type' => 'geometry',
                 'null' => true,
@@ -763,63 +783,255 @@ SQL;
                 'length' => null,
                 'precision' => null,
                 'comment' => null,
-                'geometryType' => 'Geometry',
                 'srid' => 0,
+                'spatialType' => 'geometry',
             ],
             'geometry_point' => [
-                'type' => 'geometry',
+                'type' => 'point',
                 'null' => true,
                 'default' => null,
                 'length' => null,
                 'precision' => null,
                 'comment' => null,
-                'geometryType' => 'Point',
                 'srid' => 0,
+                'spatialType' => 'geometry',
             ],
             'geometry_point_4236' => [
-                'type' => 'geometry',
+                'type' => 'point',
                 'null' => true,
                 'default' => null,
                 'length' => null,
                 'precision' => null,
                 'comment' => null,
-                'geometryType' => 'Point',
                 'srid' => 4236,
+                'spatialType' => 'geometry',
             ],
-            'geography_geometry' => [
-                'type' => 'geography',
+            'geometry_point_z' => [
+                'type' => 'pg_spatial',
                 'null' => true,
                 'default' => null,
                 'length' => null,
                 'precision' => null,
                 'comment' => null,
-                'geometryType' => 'Geometry',
+                'srid' => 3857,
+                'geometryType' => 'pointz',
+                'spatialType' => 'geometry',
+            ],
+            'geometry_point_m' => [
+                'type' => 'pg_spatial',
+                'null' => true,
+                'default' => null,
+                'length' => null,
+                'precision' => null,
+                'comment' => null,
+                'srid' => 3857,
+                'geometryType' => 'pointm',
+                'spatialType' => 'geometry',
+            ],
+            'geometry_point_zm' => [
+                'type' => 'pg_spatial',
+                'null' => true,
+                'default' => null,
+                'length' => null,
+                'precision' => null,
+                'comment' => null,
+                'srid' => 4326,
+                'geometryType' => 'pointzm',
+                'spatialType' => 'geometry',
+            ],
+            'geography_none' => [
+                'type' => 'pg_spatial',
+                'null' => true,
+                'default' => null,
+                'length' => null,
+                'precision' => null,
+                'comment' => null,
                 'srid' => 0,
+                'spatialType' => 'geography',
             ],
             'geography_point' => [
-                'type' => 'geography',
+                'type' => 'point',
                 'null' => true,
                 'default' => null,
                 'length' => null,
                 'precision' => null,
                 'comment' => null,
-                'geometryType' => 'Point',
                 'srid' => 4326,
+                'spatialType' => 'geography',
             ],
             'geography_point_0' => [
-                'type' => 'geography',
+                'type' => 'point',
                 'null' => true,
                 'default' => null,
                 'length' => null,
                 'precision' => null,
                 'comment' => null,
-                'geometryType' => 'Point',
+                'srid' => 4326,
+                'spatialType' => 'geography',
+            ],
+            'geography_point_z' => [
+                'type' => 'pg_spatial',
+                'null' => true,
+                'default' => null,
+                'length' => null,
+                'precision' => null,
+                'comment' => null,
+                'srid' => 4326,
+                'geometryType' => 'pointz',
+                'spatialType' => 'geography',
+            ],
+            'geography_point_m' => [
+                'type' => 'pg_spatial',
+                'null' => true,
+                'default' => null,
+                'length' => null,
+                'precision' => null,
+                'comment' => null,
+                'srid' => 4326,
+                'geometryType' => 'pointm',
+                'spatialType' => 'geography',
+            ],
+            'geography_point_zm' => [
+                'type' => 'pg_spatial',
+                'null' => true,
+                'default' => null,
+                'length' => null,
+                'precision' => null,
+                'comment' => null,
+                'srid' => 4326,
+                'geometryType' => 'pointzm',
+                'spatialType' => 'geography',
+            ],
+            'geometry_multipolygon' => [
+                'type' => 'pg_spatial',
+                'null' => true,
+                'default' => null,
+                'length' => null,
+                'precision' => null,
+                'comment' => null,
+                'spatialType' => 'geometry',
+                'geometryType' => 'multipolygon',
+                'srid' => 3857,
+            ],
+            'geography_multipolygon' => [
+                'type' => 'pg_spatial',
+                'null' => true,
+                'default' => null,
+                'length' => null,
+                'precision' => null,
+                'comment' => null,
+                'spatialType' => 'geography',
+                'geometryType' => 'multipolygon',
                 'srid' => 4326,
             ],
         ];
 
         foreach ($expected as $field => $definition) {
             $this->assertEquals($definition, $result->getColumn($field), "Mismatch in {$field} column");
+        }
+
+        $dialect = $connection->getDriver()->schemaDialect();
+        $this->assertSame(
+            '"geometry_none" GEOMETRY DEFAULT NULL',
+            $dialect->columnSql($result, 'geometry_none'),
+        );
+        $this->assertSame(
+            '"geometry_geometry" GEOMETRY(GEOMETRY, 0) DEFAULT NULL',
+            $dialect->columnSql($result, 'geometry_geometry'),
+        );
+        $this->assertSame(
+            '"geography_none" GEOGRAPHY DEFAULT NULL',
+            $dialect->columnSql($result, 'geography_none'),
+        );
+        $this->assertSame(
+            '"geometry_point_zm" GEOMETRY(POINTZM, 4326) DEFAULT NULL',
+            $dialect->columnSql($result, 'geometry_point_zm'),
+        );
+        $this->assertSame(
+            '"geography_point_m" GEOGRAPHY(POINTM, 4326) DEFAULT NULL',
+            $dialect->columnSql($result, 'geography_point_m'),
+        );
+    }
+
+    public function testSpatialColumnSqlDefaults(): void
+    {
+        $this->_needsConnection();
+        /** @var \Cake\Database\Connection $connection */
+        $connection = ConnectionManager::get('test');
+        $dialect = $connection->getDriver()->schemaDialect();
+
+        $this->assertSame(
+            '"location" GEOGRAPHY(POINT, 4326)',
+            $dialect->columnDefinitionSql(['name' => 'location', 'type' => 'point']),
+        );
+        $this->assertSame(
+            '"location" GEOMETRY(POINT, 0)',
+            $dialect->columnDefinitionSql([
+                'name' => 'location',
+                'type' => 'point',
+                'spatialType' => 'geometry',
+                'srid' => 0,
+            ]),
+        );
+        $this->assertSame(
+            '"location" GEOMETRY(POINT, 4326)',
+            $dialect->columnDefinitionSql([
+                'name' => 'location',
+                'type' => 'pg_spatial',
+                'geometryType' => 'point',
+                'spatialType' => 'geometry',
+            ]),
+        );
+        $this->assertSame(
+            '"location" INVALID(POINT, 4326)',
+            $dialect->columnDefinitionSql([
+                'name' => 'location',
+                'type' => 'point',
+                'spatialType' => 'invalid',
+            ]),
+        );
+        $this->assertSame(
+            '"location" GEOGRAPHY',
+            $dialect->columnDefinitionSql([
+                'name' => 'location',
+                'type' => 'pg_spatial',
+                'geometryType' => null,
+            ]),
+        );
+    }
+
+    public function testNativeGeometricColumnRoundTrip(): void
+    {
+        $this->_needsConnection();
+        /** @var \Cake\Database\Connection $connection */
+        $connection = ConnectionManager::get('test');
+        $sql = <<<SQL
+            CREATE TABLE native_shapes (
+                point POINT,
+                line LINE,
+                lseg LSEG,
+                box BOX,
+                path PATH,
+                polygon POLYGON,
+                circle CIRCLE
+            )
+            SQL;
+        $connection->execute('DROP TABLE IF EXISTS native_shapes');
+        $connection->execute($sql);
+
+        try {
+            $table = (new SchemaCollection($connection))->describe('native_shapes');
+        } finally {
+            $connection->execute('DROP TABLE native_shapes');
+        }
+        $table = unserialize(serialize($table));
+        $dialect = $connection->getDriver()->schemaDialect();
+        $shapes = ['point', 'line', 'lseg', 'box', 'path', 'polygon', 'circle'];
+        foreach ($shapes as $shape) {
+            $column = $table->getColumn($shape);
+            $this->assertSame('pg_' . $shape, $column['type']);
+            $this->assertArrayNotHasKey('spatialType', $column);
+            $this->assertSame('"' . $shape . '" ' . strtoupper($shape) . ' DEFAULT NULL', $dialect->columnSql($table, $shape));
         }
     }
 
@@ -1452,6 +1664,16 @@ SQL;
                 'p',
                 ['type' => 'polygon', 'null' => false, 'srid' => 4326],
                 '"p" GEOGRAPHY(POLYGON, 4326) NOT NULL',
+            ],
+            [
+                'g',
+                ['type' => 'pg_spatial', 'geometryType' => 'multipolygon', 'spatialType' => 'geometry', 'srid' => 3857],
+                '"g" GEOMETRY(MULTIPOLYGON, 3857)',
+            ],
+            [
+                'g',
+                ['type' => 'pg_spatial', 'geometryType' => 'multipoint', 'spatialType' => 'geography'],
+                '"g" GEOGRAPHY(MULTIPOINT, 4326)',
             ],
             // Network address types
             [
