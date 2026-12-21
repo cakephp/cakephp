@@ -69,6 +69,9 @@ interface WindowInterface
     /**
      * Adds one or more order by clauses to the window.
      *
+     * WARNING: When using an array, the keys of orderBy() are **unsafe** for user input. For ergonomic reasons,
+     * the keys are assumed safe as sorting on user input is an uncommon and not supported scenario.
+     *
      * @param \Cake\Database\ExpressionInterface|\Closure|array<\Cake\Database\ExpressionInterface|string>|string $fields Order expressions
      * @return $this
      */

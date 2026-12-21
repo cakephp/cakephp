@@ -1328,13 +1328,13 @@ class TreeBehaviorTest extends TestCase
         $table = $this->table;
         $node = $table->get(4);
         $table->deleteOrFail($table->get(4));
-        $before = $table->find()->select(['id', 'lft', 'rght'])->orderByAsc('id')->disableHydration()->toArray();
+        $before = $table->unhydratedFind()->select(['id', 'lft', 'rght'])->orderByAsc('id')->toArray();
 
         try {
             $table->getBehavior('Tree')->{$method}($node);
             $this->fail('The node does not exist');
         } catch (RecordNotFoundException) {
-            $after = $table->find()->select(['id', 'lft', 'rght'])->orderByAsc('id')->disableHydration()->toArray();
+            $after = $table->unhydratedFind()->select(['id', 'lft', 'rght'])->orderByAsc('id')->toArray();
             $this->assertSame($before, $after);
         }
     }
