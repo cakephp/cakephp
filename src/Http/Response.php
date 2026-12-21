@@ -252,10 +252,10 @@ class Response implements ResponseInterface, Stringable
 
         $charset = false;
         if (
-            $this->charset &&
-            (
-                str_starts_with($type, 'text/') ||
-                in_array($type, $allowed, true)
+            $this->charset
+            && (
+                str_starts_with($type, 'text/')
+                || in_array($type, $allowed, true)
             )
         ) {
             $charset = true;

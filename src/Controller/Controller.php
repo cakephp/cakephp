@@ -552,8 +552,8 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
             }
 
             if (
-                !empty($options['except']) &&
-                in_array($action, (array)$options['except'], true)
+                !empty($options['except'])
+                && in_array($action, (array)$options['except'], true)
             ) {
                 continue;
             }
@@ -786,8 +786,8 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
             $parsed = $contentType->parseAccept($request);
             $topGroup = array_first($parsed) ?: [];
             if (
-                !in_array($preferredType, $topGroup, true) &&
-                array_intersect($topGroup, ['text/html', 'application/xhtml+xml'])
+                !in_array($preferredType, $topGroup, true)
+                && array_intersect($topGroup, ['text/html', 'application/xhtml+xml'])
             ) {
                 return null;
             }

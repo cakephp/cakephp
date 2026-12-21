@@ -366,8 +366,8 @@ class Sqlserver extends Driver
                 ->iterateParts(function ($direction, $orderBy) use ($select, $order) {
                     $key = $orderBy;
                     if (
-                        isset($select[$orderBy]) &&
-                        $select[$orderBy] instanceof ExpressionInterface
+                        isset($select[$orderBy])
+                        && $select[$orderBy] instanceof ExpressionInterface
                     ) {
                         $order->add(new OrderClauseExpression($select[$orderBy], $direction));
                     } else {

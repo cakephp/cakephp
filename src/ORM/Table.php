@@ -656,10 +656,10 @@ class Table implements
         foreach ($schema->columns() as $column) {
             $columnSchema = $schema->getColumn($column);
             if (
-                $columnSchema &&
-                $columnSchema['null'] !== true &&
-                $columnSchema['type'] === 'string' &&
-                !preg_match('/pass|token|secret/i', $column)
+                $columnSchema
+                && $columnSchema['null'] !== true
+                && $columnSchema['type'] === 'string'
+                && !preg_match('/pass|token|secret/i', $column)
             ) {
                 return $this->displayField = $column;
             }
@@ -1453,10 +1453,10 @@ class Table implements
         $valueField ??= $this->getDisplayField();
 
         if (
-            !$query->clause('select') &&
-            !$keyField instanceof Closure &&
-            !$valueField instanceof Closure &&
-            !$groupField instanceof Closure
+            !$query->clause('select')
+            && !$keyField instanceof Closure
+            && !$valueField instanceof Closure
+            && !$groupField instanceof Closure
         ) {
             $fields = array_merge(
                 (array)$keyField,

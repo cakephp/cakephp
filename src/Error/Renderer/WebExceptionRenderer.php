@@ -308,8 +308,8 @@ class WebExceptionRenderer implements ExceptionRendererInterface
         $message = $exception->getMessage();
 
         if (
-            !Configure::read('debug') &&
-            !($exception instanceof HttpException)
+            !Configure::read('debug')
+            && !($exception instanceof HttpException)
         ) {
             if ($code < 500) {
                 $message = __d('cake', 'Not Found');
@@ -401,8 +401,8 @@ class WebExceptionRenderer implements ExceptionRendererInterface
                 );
             }
             if (
-                $e instanceof MissingLayoutException ||
-                str_contains($attributes['file'], 'error500')
+                $e instanceof MissingLayoutException
+                || str_contains($attributes['file'], 'error500')
             ) {
                 return $this->outputMessageSafe('error500');
             }
@@ -410,8 +410,10 @@ class WebExceptionRenderer implements ExceptionRendererInterface
             // If we have a prefix/plugin and the template is error400 or error500,
             // try to render from the base Error directory before falling back to error500
             if (
-                ($template === 'error400' || $template === 'error500') &&
-                ($this->controller->getRequest()->getParam('prefix') || $this->controller->getPlugin())
+                ($template === 'error400'
+                || $template === 'error500')
+                && ($this->controller->getRequest()->getParam('prefix')
+                || $this->controller->getPlugin())
             ) {
                 return $this->outputMessageSafe($template);
             }

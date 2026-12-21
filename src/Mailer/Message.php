@@ -1209,10 +1209,10 @@ class Message implements JsonSerializable
     protected function createBoundary(): void
     {
         if (
-            $this->boundary === null &&
-            (
-                $this->attachments ||
-                $this->emailFormat === static::MESSAGE_BOTH
+            $this->boundary === null
+            && (
+                $this->attachments
+                || $this->emailFormat === static::MESSAGE_BOTH
             )
         ) {
             $this->boundary = hash('xxh128', Security::randomBytes(16));

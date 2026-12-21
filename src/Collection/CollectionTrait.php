@@ -1116,11 +1116,11 @@ trait CollectionTrait
         // We unwrap if the class is Collection itself, or a non-Cake subclass,
         // or an anonymous class extending Collection.
         while (
-            $iterator instanceof Collection &&
-            (
-                $iterator::class === Collection::class ||
-                !str_starts_with($iterator::class, 'Cake\\') ||
-                str_contains($iterator::class, '@anonymous')
+            $iterator instanceof Collection
+            && (
+                $iterator::class === Collection::class
+                || !str_starts_with($iterator::class, 'Cake\\')
+                || str_contains($iterator::class, '@anonymous')
             )
         ) {
             $iterator = $iterator->getInnerIterator();

@@ -343,9 +343,9 @@ class SelectLoader
 
         $driver = $query->getDriver();
         if (
-            $selectAlias !== null &&
-            !$driver->isAutoQuotingEnabled() &&
-            $driver->supports(DriverFeature::CASE_SENSITIVE_QUOTED_IDENTIFIERS)
+            $selectAlias !== null
+            && !$driver->isAutoQuotingEnabled()
+            && $driver->supports(DriverFeature::CASE_SENSITIVE_QUOTED_IDENTIFIERS)
         ) {
             $identifier = $aliasedTable . '.' . $driver->quoteIdentifier($selectAlias);
         }

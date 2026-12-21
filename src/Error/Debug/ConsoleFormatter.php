@@ -65,11 +65,11 @@ class ConsoleFormatter implements FormatterInterface
         }
         // Windows environment checks
         if (
-            DIRECTORY_SEPARATOR === '\\' &&
-            !str_contains(strtolower(php_uname('v')), 'windows 10') &&
-            !str_contains(strtolower((string)env('SHELL')), 'bash.exe') &&
-            !env('ANSICON') &&
-            env('ConEmuANSI') !== 'ON'
+            DIRECTORY_SEPARATOR === '\\'
+            && !str_contains(strtolower(php_uname('v')), 'windows 10')
+            && !str_contains(strtolower((string)env('SHELL')), 'bash.exe')
+            && !env('ANSICON')
+            && env('ConEmuANSI') !== 'ON'
         ) {
             return false;
         }

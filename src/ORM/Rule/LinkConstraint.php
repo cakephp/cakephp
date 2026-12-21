@@ -84,12 +84,12 @@ class LinkConstraint
 
         if (
             (
-                $this->requiredLinkState === static::STATUS_LINKED &&
-                $count < 1
-            ) ||
-            (
-                $this->requiredLinkState === static::STATUS_NOT_LINKED &&
-                $count !== 0
+                $this->requiredLinkState === static::STATUS_LINKED
+                && $count < 1
+            )
+            || (
+                $this->requiredLinkState === static::STATUS_NOT_LINKED
+                && $count !== 0
             )
         ) {
             return false;

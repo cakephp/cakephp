@@ -322,8 +322,9 @@ class Validation
     public static function comparison(mixed $check1, string $operator, mixed $check2): bool
     {
         if (
-            (!is_numeric($check1) || !is_numeric($check2)) &&
-            !in_array($operator, static::COMPARE_STRING, true)
+            (!is_numeric($check1)
+            || !is_numeric($check2))
+            && !in_array($operator, static::COMPARE_STRING, true)
         ) {
             return false;
         }
@@ -921,8 +922,8 @@ class Validation
     protected static function checkEnum(mixed $check, string $enumClassName, array $options = []): bool
     {
         if (
-            $check instanceof $enumClassName &&
-            $check instanceof BackedEnum
+            $check instanceof $enumClassName
+            && $check instanceof BackedEnum
         ) {
             return static::isValidEnum($check, $options);
         }
@@ -1876,8 +1877,8 @@ class Validation
     public static function iban(mixed $check): bool
     {
         if (
-            !is_string($check) ||
-            !preg_match('/^[A-Z]{2}[0-9]{2}[A-Z0-9]{1,30}\z/', $check)
+            !is_string($check)
+            || !preg_match('/^[A-Z]{2}[0-9]{2}[A-Z0-9]{1,30}\z/', $check)
         ) {
             return false;
         }
@@ -1913,11 +1914,11 @@ class Validation
     {
         $formatted = '';
         if (
-            isset($value['year'], $value['month'], $value['day']) &&
-            (
-                is_numeric($value['year']) &&
-                is_numeric($value['month']) &&
-                is_numeric($value['day'])
+            isset($value['year'], $value['month'], $value['day'])
+            && (
+                is_numeric($value['year'])
+                && is_numeric($value['month'])
+                && is_numeric($value['day'])
             )
         ) {
             $formatted .= sprintf('%d-%02d-%02d ', $value['year'], $value['month'], $value['day']);
@@ -1932,10 +1933,10 @@ class Validation
             }
             $value += ['minute' => 0, 'second' => 0, 'microsecond' => 0];
             if (
-                is_numeric($value['hour']) &&
-                is_numeric($value['minute']) &&
-                is_numeric($value['second']) &&
-                is_numeric($value['microsecond'])
+                is_numeric($value['hour'])
+                && is_numeric($value['minute'])
+                && is_numeric($value['second'])
+                && is_numeric($value['microsecond'])
             ) {
                 $formatted .= sprintf(
                     '%02d:%02d:%02d.%06d',

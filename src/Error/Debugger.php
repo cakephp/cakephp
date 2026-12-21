@@ -700,8 +700,8 @@ class Debugger
                 $reflectionProperties = $ref->getProperties($filter);
                 foreach ($reflectionProperties as $reflectionProperty) {
                     if (
-                        method_exists($reflectionProperty, 'isInitialized') &&
-                        !$reflectionProperty->isInitialized($var)
+                        method_exists($reflectionProperty, 'isInitialized')
+                        && !$reflectionProperty->isInitialized($var)
                     ) {
                         $value = new SpecialNode('[uninitialized]');
                     } else {
