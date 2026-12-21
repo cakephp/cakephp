@@ -78,8 +78,8 @@ class SqliteSchemaDialectTest extends TestCase
         $schema = new SchemaCollection($connection);
         $result = $schema->listTables();
         if (
-            in_array('schema_articles', $result) &&
-            in_array('schema_authors', $result)
+            in_array('schema_articles', $result)
+            && in_array('schema_authors', $result)
         ) {
             return;
         }

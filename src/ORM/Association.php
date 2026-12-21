@@ -249,8 +249,8 @@ abstract class Association
     public function setClassName(string $className): static
     {
         if (
-            isset($this->targetTable) &&
-            $this->targetTable::class !== App::className($className, 'Model/Table', 'Table')
+            isset($this->targetTable)
+            && $this->targetTable::class !== App::className($className, 'Model/Table', 'Table')
         ) {
             throw new InvalidArgumentException(sprintf(
                 "The class name `%s` doesn't match the target table class name of `%s`.",
@@ -680,9 +680,9 @@ abstract class Association
         }
 
         if (
-            !empty($options['matching']) &&
-            $this->strategy === static::STRATEGY_JOIN &&
-            $dummy->getContain()
+            !empty($options['matching'])
+            && $this->strategy === static::STRATEGY_JOIN
+            && $dummy->getContain()
         ) {
             throw new DatabaseException(sprintf(
                 '`%s` association cannot contain() associations when using JOIN strategy.',
@@ -888,8 +888,9 @@ abstract class Association
         $fields = array_merge($surrogate->clause('select'), $options['fields']);
 
         if (
-            ($fields === [] && $options['includeFields']) ||
-            $surrogate->isAutoFieldsEnabled()
+            ($fields === []
+            && $options['includeFields'])
+            || $surrogate->isAutoFieldsEnabled()
         ) {
             $fields = array_merge($fields, $this->getTarget()->getSchema()->columns());
         } elseif ($fields !== [] && $this->needsTargetRow($query, $surrogate, $fields, $options)) {

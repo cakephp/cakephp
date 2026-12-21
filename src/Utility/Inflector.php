@@ -275,8 +275,8 @@ class Inflector
         }
 
         if (
-            preg_match(static::$cache['irregular']['pluralize'], $word, $regs) ||
-            preg_match(static::$cache['irregular']['upperPluralize'], $word, $regs)
+            preg_match(static::$cache['irregular']['pluralize'], $word, $regs)
+            || preg_match(static::$cache['irregular']['upperPluralize'], $word, $regs)
         ) {
             static::$cache['pluralize'][$word] = $regs[1] . substr($regs[2], 0, 1) .
                 substr(static::$irregular[strtolower($regs[2])], 1);
@@ -327,8 +327,8 @@ class Inflector
         }
 
         if (
-            preg_match(static::$cache['irregular']['singular'], $word, $regs) ||
-            preg_match(static::$cache['irregular']['singularUpper'], $word, $regs)
+            preg_match(static::$cache['irregular']['singular'], $word, $regs)
+            || preg_match(static::$cache['irregular']['singularUpper'], $word, $regs)
         ) {
             $suffix = array_search(strtolower($regs[2]), static::$irregular, true);
             $suffix = $suffix ? substr($suffix, 1) : '';

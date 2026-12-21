@@ -413,9 +413,9 @@ class FileEngine extends CacheEngine
             return false;
         }
         if (
-            !isset($this->File) ||
-            $this->File->getBasename() !== $key ||
-            $this->File->valid() === false
+            !isset($this->File)
+            || $this->File->getBasename() !== $key
+            || $this->File->valid() === false
         ) {
             $exists = is_file($path->getPathname());
             try {

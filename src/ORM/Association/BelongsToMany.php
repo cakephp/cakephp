@@ -401,8 +401,8 @@ class BelongsToMany extends Association
         } else {
             $belongsTo = $junction->getAssociation($tAlias);
             if (
-                $this->getTargetForeignKey() !== $belongsTo->getForeignKey() ||
-                $target !== $belongsTo->getTarget()
+                $this->getTargetForeignKey() !== $belongsTo->getForeignKey()
+                || $target !== $belongsTo->getTarget()
             ) {
                 throw new InvalidArgumentException(
                     "The existing `{$tAlias}` association on `{$junction->getAlias()}` " .

@@ -112,9 +112,10 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
     {
         if (func_num_args() > 0) {
             if (
-                $value !== null &&
-                !is_scalar($value) &&
-                (!is_object($value) || $value instanceof Closure)
+                $value !== null
+                && !is_scalar($value)
+                && (!is_object($value)
+                || $value instanceof Closure)
             ) {
                 throw new InvalidArgumentException(sprintf(
                     'The `$value` argument must be either `null`, a scalar value, an object, ' .
@@ -127,9 +128,9 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
             $this->value = $value;
 
             if (
-                $value !== null &&
-                $type === null &&
-                !($value instanceof ExpressionInterface)
+                $value !== null
+                && $type === null
+                && !($value instanceof ExpressionInterface)
             ) {
                 $type = $this->inferType($value, $this->typeMap);
             }
@@ -394,9 +395,10 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
         }
 
         if (
-            $result !== null &&
-            !is_scalar($result) &&
-            (!is_object($result) || $result instanceof Closure)
+            $result !== null
+            && !is_scalar($result)
+            && (!is_object($result)
+            || $result instanceof Closure)
         ) {
             throw new InvalidArgumentException(sprintf(
                 'The `$result` argument must be either `null`, a scalar value, an object, ' .
