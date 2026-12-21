@@ -79,6 +79,9 @@ class IntegerTypeTest extends TestCase
             'c' => '15',
             'd' => '0.0',
             'e' => 10,
+            'f' => 0,
+            'g' => -3,
+            'h' => PHP_INT_MAX,
         ];
         $expected = [
             'a' => null,
@@ -86,20 +89,10 @@ class IntegerTypeTest extends TestCase
             'c' => 15,
             'd' => 0,
             'e' => 10,
+            'f' => 0,
+            'g' => -3,
+            'h' => PHP_INT_MAX,
         ];
-        $this->assertEquals(
-            $expected,
-            $this->type->manyToPHP($values, array_keys($values), $this->driver),
-        );
-    }
-
-    /**
-     * Test that values that are already integers are returned as is.
-     */
-    public function testManyToPHPWithIntegers(): void
-    {
-        $values = ['a' => 0, 'b' => -3, 'c' => PHP_INT_MAX, 'd' => '7'];
-        $expected = ['a' => 0, 'b' => -3, 'c' => PHP_INT_MAX, 'd' => 7];
         $this->assertSame(
             $expected,
             $this->type->manyToPHP($values, array_keys($values), $this->driver),
