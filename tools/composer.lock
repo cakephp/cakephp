@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2652181f123b189e55d4b22e6bb45b94",
+    "content-hash": "c26f8f4698b277c86415be4846a51979",
     "packages": [
         {
             "name": "phar-io/version",
@@ -125,28 +125,28 @@
         },
         {
             "name": "phpstan/phpstan-phpunit",
-            "version": "2.1.3",
+            "version": "2.1.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/phpstan-phpunit.git",
-                "reference": "3912977f00552c85adcf7ca0960e49bdce95b36f"
+                "reference": "86f22d8de00a3b8ce9e9b8a263679d454376fafc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan-phpunit/zipball/3912977f00552c85adcf7ca0960e49bdce95b36f",
-                "reference": "3912977f00552c85adcf7ca0960e49bdce95b36f",
+                "url": "https://api.github.com/repos/phpstan/phpstan-phpunit/zipball/86f22d8de00a3b8ce9e9b8a263679d454376fafc",
+                "reference": "86f22d8de00a3b8ce9e9b8a263679d454376fafc",
                 "shasum": ""
             },
             "require": {
                 "phar-io/version": "^3.2",
                 "php": "^7.4 || ^8.0",
-                "phpstan/phpstan": "^2.3.0"
+                "phpstan/phpstan": "^2.4.0"
             },
             "conflict": {
                 "phpunit/phpunit": "<7.0"
             },
             "require-dev": {
-                "nikic/php-parser": "^5",
+                "nikic/php-parser": "^5.9",
                 "php-parallel-lint/php-parallel-lint": "^1.2",
                 "phpstan/phpstan-deprecation-rules": "^2.0",
                 "phpstan/phpstan-strict-rules": "^2.0",
@@ -177,28 +177,28 @@
             ],
             "support": {
                 "issues": "https://github.com/phpstan/phpstan-phpunit/issues",
-                "source": "https://github.com/phpstan/phpstan-phpunit/tree/2.1.3"
+                "source": "https://github.com/phpstan/phpstan-phpunit/tree/2.1.11"
             },
-            "time": "2026-11-24T08:18:33+00:00",
-            "published-time": "2026-11-24T20:17:22+00:00"
+            "time": "2026-12-11T07:42:07+00:00",
+            "published-time": "2026-12-11T07:43:49+00:00"
         },
         {
             "name": "psalm/phar",
-            "version": "7.44.0",
+            "version": "7.46.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/phar.git",
-                "reference": "b5a203e19aeed2f6c933b903e479645ef44204cd"
+                "reference": "7fdd7229fb2e0e33be0e5be209826459ddc330f1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/phar/zipball/b5a203e19aeed2f6c933b903e479645ef44204cd",
-                "reference": "b5a203e19aeed2f6c933b903e479645ef44204cd",
+                "url": "https://api.github.com/repos/psalm/phar/zipball/7fdd7229fb2e0e33be0e5be209826459ddc330f1",
+                "reference": "7fdd7229fb2e0e33be0e5be209826459ddc330f1",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.2",
-                "psalm/psalm-plugin-api": "0.5.6"
+                "psalm/psalm-plugin-api": "0.5.8"
             },
             "conflict": {
                 "vimeo/psalm": "*"
@@ -214,23 +214,23 @@
             "description": "Composer-based Psalm Phar",
             "support": {
                 "issues": "https://github.com/psalm/phar/issues",
-                "source": "https://github.com/psalm/phar/tree/7.44.0"
+                "source": "https://github.com/psalm/phar/tree/7.46.0"
             },
-            "time": "2026-12-17T21:25:21+00:00",
-            "published-time": "2026-12-17T21:25:44+00:00"
+            "time": "2026-12-21T00:56:08+00:00",
+            "published-time": "2026-12-21T00:56:19+00:00"
         },
         {
             "name": "psalm/psalm-plugin-api",
-            "version": "0.5.6",
+            "version": "0.5.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/psalm-plugin-api.git",
-                "reference": "4d07d1f7336761254357a78917c5e06473bd46bc"
+                "reference": "d32ef6280a3aec63710e11e3bd19611349aff32a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/psalm-plugin-api/zipball/4d07d1f7336761254357a78917c5e06473bd46bc",
-                "reference": "4d07d1f7336761254357a78917c5e06473bd46bc",
+                "url": "https://api.github.com/repos/psalm/psalm-plugin-api/zipball/d32ef6280a3aec63710e11e3bd19611349aff32a",
+                "reference": "d32ef6280a3aec63710e11e3bd19611349aff32a",
                 "shasum": ""
             },
             "conflict": {
@@ -250,10 +250,10 @@
             "description": "Stable, semantically versioned API for Psalm plugins",
             "support": {
                 "issues": "https://github.com/psalm/psalm-plugin-api/issues",
-                "source": "https://github.com/psalm/psalm-plugin-api/tree/0.5.6"
+                "source": "https://github.com/psalm/psalm-plugin-api/tree/0.5.8"
             },
-            "time": "2026-12-09T13:41:54+00:00",
-            "published-time": "2026-12-09T13:42:06+00:00"
+            "time": "2026-12-18T19:16:23+00:00",
+            "published-time": "2026-12-18T19:16:27+00:00"
         },
         {
             "name": "rector/rector",

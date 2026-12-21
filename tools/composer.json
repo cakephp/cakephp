@@ -3,10 +3,10 @@
     "description": "Static analysis tools for CakePHP core",
     "license": "MIT",
     "require": {
-        "phpstan/phpstan": "~2.4.0",
-        "phpstan/phpstan-phpunit": "~2.1.3",
-        "psalm/phar": "~7.44.0",
-        "rector/rector": "~2.9.6"
+        "phpstan/phpstan": "^2.4.0",
+        "phpstan/phpstan-phpunit": "^2.1.3",
+        "psalm/phar": "^7.44.0",
+        "rector/rector": "^2.9.6"
     },
     "config": {
         "bin-dir": ".",
