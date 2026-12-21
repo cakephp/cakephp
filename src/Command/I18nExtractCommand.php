@@ -20,6 +20,7 @@ use Cake\Command\I18n\Extractor\EnumLabelAttributeExtractor;
 use Cake\Command\I18n\Extractor\ExtractorInterface;
 use Cake\Command\I18n\Extractor\PhpTranslationFunctionExtractor;
 use Cake\Command\I18n\MessageCatalog;
+use Cake\Command\I18n\Writer\ConsoleIoAwareWriterInterface;
 use Cake\Command\I18n\Writer\PotWriter;
 use Cake\Command\I18n\Writer\WriterInterface;
 use Cake\Console\Arguments;
@@ -432,7 +433,11 @@ class I18nExtractCommand extends Command
         $catalog = new MessageCatalog();
         $this->extractMessages($args, $catalog);
         $this->reportCatalogIssues($catalog);
-        $this->getWriter()->write($catalog, $io, [
+        $writer = $this->getWriter();
+        if ($writer instanceof ConsoleIoAwareWriterInterface) {
+            $writer->setIo($io);
+        }
+        $writer->write($catalog, [
             'output' => $this->_output,
             'merge' => $this->_merge,
             'overwrite' => (bool)$args->getOption('overwrite'),
