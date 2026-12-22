@@ -159,6 +159,6 @@ class AttributeResolver
      */
     public static function __callStatic(string $method, array $arguments): mixed
     {
-        return static::collection()->$method(...$arguments);
+        return static::collection()->{$method}(...$arguments);
     }
 }

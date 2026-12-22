@@ -82,7 +82,7 @@ class IntegerType extends BaseType implements BatchCastingInterface
     public function manyToPHP(array $values, array $fields, Driver $driver): array
     {
         foreach ($fields as $field) {
-            if (!isset($values[$field])) {
+            if (!isset($values[$field]) || is_int($values[$field])) {
                 continue;
             }
 

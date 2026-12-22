@@ -21,6 +21,7 @@ use Cake\Database\Enum\DriverFeature;
 use Cake\Database\Expression\FunctionExpression;
 use Cake\Database\Expression\StringAggExpression;
 use Cake\Database\Expression\TupleComparison;
+use Cake\Database\ExpressionInterface;
 use Cake\Database\Schema\SchemaDialect;
 use Cake\Database\Schema\SqliteSchemaDialect;
 use Cake\Database\Statement\SqliteStatement;
@@ -260,6 +261,13 @@ class Sqlite extends Driver
                     ->setName('ROUND')
                     ->setConjunction('-')
                     ->iterateParts(function ($p): FunctionExpression {
+                        if (is_string($p)) {
+                            return new FunctionExpression('JULIANDAY', [$p => 'literal']);
+                        }
+                        if ($p instanceof ExpressionInterface) {
+                            return new FunctionExpression('JULIANDAY', [$p]);
+                        }
+
                         return new FunctionExpression('JULIANDAY', [$p['value']], [$p['type']]);
                     });
                 break;

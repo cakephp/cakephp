@@ -634,7 +634,7 @@ class Column
             }
 
             $method = 'set' . ucfirst($attribute);
-            $this->$method($value);
+            $this->{$method}($value);
         }
 
         return $this;

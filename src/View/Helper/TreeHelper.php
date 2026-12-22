@@ -144,7 +144,7 @@ class TreeHelper extends Helper
             $autoPathEntity = $this->currentConfig['autoPath'];
             $propertyLeft = $this->currentConfig['left'];
             $propertyRight = $this->currentConfig['right'];
-            $this->currentConfig['autoPath'] = [$autoPathEntity->$propertyLeft, $autoPathEntity->$propertyRight];
+            $this->currentConfig['autoPath'] = [$autoPathEntity->{$propertyLeft}, $autoPathEntity->{$propertyRight}];
         }
 
         if ($this->currentConfig['autoPath'] && !isset($this->currentConfig['autoPath'][2])) {

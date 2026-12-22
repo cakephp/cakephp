@@ -259,7 +259,7 @@ class EventManager implements EventManagerInterface
         }
 
         if (is_string($callable)) {
-            $callable = $subscriber->$callable(...);
+            $callable = $subscriber->{$callable}(...);
         }
 
         return ['callable' => $callable, 'settings' => $settings];

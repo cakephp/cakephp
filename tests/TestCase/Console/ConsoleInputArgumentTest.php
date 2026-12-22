@@ -47,7 +47,7 @@ class ConsoleInputArgumentTest extends TestCase
     public function testProperties(array $args, string $method, mixed $expected): void
     {
         $input = new ConsoleInputArgument(...$args);
-        $result = $input->$method();
+        $result = $input->{$method}();
         $this->assertSame($expected, $result);
     }
 
