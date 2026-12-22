@@ -35,6 +35,12 @@ count = 1
 
 [[issues]]
 file = "src/Collection/CollectionTrait.php"
+code = "lint/control-flow/no-return-assignment"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Collection/CollectionTrait.php"
 code = "lint/dead-code/no-invalid-var-tag"
 message = "Remove the `@var` tag of a variable the statement does not have."
 count = 1
@@ -64,10 +70,16 @@ message = "Foreach overwrites $name with its key variable."
 count = 1
 
 [[issues]]
-file = "src/Command/I18nExtractCommand.php"
+file = "src/Command/I18n/Extractor/EnumLabelAttributeExtractor.php"
 code = "lint/phpdoc/no-useless-var"
 message = "Remove the `@var` tag, which says what the native type says."
 count = 1
+
+[[issues]]
+file = "src/Command/I18n/Extractor/PhpTranslationFunctionExtractor.php"
+code = "lint/security/no-insecure-comparison"
+message = "Insecure comparison of sensitive data."
+count = 2
 
 [[issues]]
 file = "src/Console/CommandFactory.php"
@@ -490,6 +502,12 @@ message = "Remove the `@var` tag of a variable the statement does not have."
 count = 1
 
 [[issues]]
+file = "src/ORM/Query/SelectQuery.php"
+code = "lint/control-flow/no-return-assignment"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
 file = "src/ORM/ResultSetFactory.php"
 code = "lint/dead-code/no-invalid-var-tag"
 message = "Remove the `@var` tag of a variable the statement does not have."
@@ -499,6 +517,12 @@ count = 1
 file = "src/ORM/Table.php"
 code = "lint/control-flow/no-return-assignment"
 message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/ORM/Table.php"
+code = "lint/dead-code/no-always-true-if"
+message = "This condition is always true."
 count = 1
 
 [[issues]]

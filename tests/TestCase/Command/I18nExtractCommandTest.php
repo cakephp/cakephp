@@ -470,11 +470,11 @@ class I18nExtractCommandTest extends TestCase
         ]);
 
         $this->exec(
-            'i18n extract ' .
-            '--merge=no ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates' . DS . 'I18nExtract,' . TEST_APP . 'templates' . DS . 'Pages ' .
-            '--output=' . $this->path . DS,
+            'i18n extract '
+            . '--merge=no '
+            . '--extract-core=no '
+            . '--paths=' . TEST_APP . 'templates' . DS . 'I18nExtract,' . TEST_APP . 'templates' . DS . 'Pages '
+            . '--output=' . $this->path . DS,
         );
         $this->assertExitSuccess();
 
@@ -502,11 +502,11 @@ class I18nExtractCommandTest extends TestCase
         Configure::write('I18n.extract.extractors', [new LineExtractor()]);
 
         $this->exec(
-            'i18n extract ' .
-            '--merge=no ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates' . DS . 'I18nExtract,' . TEST_APP . 'templates' . DS . 'Pages ' .
-            '--output=' . $this->path . DS,
+            'i18n extract '
+            . '--merge=no '
+            . '--extract-core=no '
+            . '--paths=' . TEST_APP . 'templates' . DS . 'I18nExtract,' . TEST_APP . 'templates' . DS . 'Pages '
+            . '--output=' . $this->path . DS,
         );
         $this->assertExitSuccess();
 
@@ -520,7 +520,7 @@ class I18nExtractCommandTest extends TestCase
      */
     public function testMultipleExtractorsForSameFile(): void
     {
-        $extractor = new class implements ExtractorInterface {
+        $extractor = new class () implements ExtractorInterface {
             public function getFilePatterns(): array
             {
                 return ['*.php'];
@@ -534,12 +534,12 @@ class I18nExtractCommandTest extends TestCase
         Configure::write('I18n.extract.extractors', [...I18nExtractCommand::DEFAULT_EXTRACTORS, $extractor]);
 
         $this->exec(
-            'i18n extract ' .
-            '--merge=no ' .
-            '--extract-core=no ' .
-            '--files=' . TEST_APP . 'templates' . DS . 'Pages' . DS . 'extract.php ' .
-            '--paths=' . TEST_APP . 'templates' . DS . 'Pages ' .
-            '--output=' . $this->path . DS,
+            'i18n extract '
+            . '--merge=no '
+            . '--extract-core=no '
+            . '--files=' . TEST_APP . 'templates' . DS . 'Pages' . DS . 'extract.php '
+            . '--paths=' . TEST_APP . 'templates' . DS . 'Pages '
+            . '--output=' . $this->path . DS,
         );
         $this->assertExitSuccess();
 
@@ -557,12 +557,12 @@ class I18nExtractCommandTest extends TestCase
         Configure::write('I18n.extract.extractors', [LineExtractor::class]);
 
         $this->exec(
-            'i18n extract ' .
-            '--marker-error ' .
-            '--merge=no ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates' . DS . 'I18nExtract ' .
-            '--output=' . $this->path . DS,
+            'i18n extract '
+            . '--marker-error '
+            . '--merge=no '
+            . '--extract-core=no '
+            . '--paths=' . TEST_APP . 'templates' . DS . 'I18nExtract '
+            . '--output=' . $this->path . DS,
         );
         $this->assertExitSuccess();
         $file = TEST_APP . 'templates' . DS . 'I18nExtract' . DS . 'messages.i18n.txt';
@@ -576,11 +576,11 @@ class I18nExtractCommandTest extends TestCase
     public function testExtractWithoutExtractorIgnoresOtherFiles(): void
     {
         $this->exec(
-            'i18n extract ' .
-            '--merge=no ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates' . DS . 'I18nExtract ' .
-            '--output=' . $this->path . DS,
+            'i18n extract '
+            . '--merge=no '
+            . '--extract-core=no '
+            . '--paths=' . TEST_APP . 'templates' . DS . 'I18nExtract '
+            . '--output=' . $this->path . DS,
         );
         $this->assertExitSuccess();
         $this->assertFileDoesNotExist($this->path . DS . 'default.pot');
@@ -595,12 +595,12 @@ class I18nExtractCommandTest extends TestCase
         Configure::write('I18n.extract.writer', $writer);
 
         $this->exec(
-            'i18n extract ' .
-            '--merge=yes ' .
-            '--no-location ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates' . DS . 'Pages ' .
-            '--output=' . $this->path . DS,
+            'i18n extract '
+            . '--merge=yes '
+            . '--no-location '
+            . '--extract-core=no '
+            . '--paths=' . TEST_APP . 'templates' . DS . 'Pages '
+            . '--output=' . $this->path . DS,
         );
         $this->assertExitSuccess();
         $this->assertOutputContains('Collected ');
@@ -621,7 +621,7 @@ class I18nExtractCommandTest extends TestCase
      */
     public function testConfiguredWriterWithoutConsoleIo(): void
     {
-        $writer = new class implements WriterInterface {
+        $writer = new class () implements WriterInterface {
             public ?MessageCatalog $catalog = null;
 
             public array $options = [];
@@ -635,10 +635,10 @@ class I18nExtractCommandTest extends TestCase
         Configure::write('I18n.extract.writer', $writer);
 
         $this->exec(
-            'i18n extract ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates' . DS . 'Pages ' .
-            '--output=' . $this->path . DS,
+            'i18n extract '
+            . '--extract-core=no '
+            . '--paths=' . TEST_APP . 'templates' . DS . 'Pages '
+            . '--output=' . $this->path . DS,
         );
         $this->assertExitSuccess();
         $this->assertFileDoesNotExist($this->path . DS . 'default.pot');
