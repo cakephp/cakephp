@@ -76,7 +76,6 @@ abstract class AbstractSession implements
      *
      * @param string $id The id of the session being updated.
      * @param string $data The serialized session data.
-     * @return bool
      */
     public function updateTimestamp(string $id, string $data): bool
     {

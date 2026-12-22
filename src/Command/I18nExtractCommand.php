@@ -167,7 +167,7 @@ class I18nExtractCommand extends Command
      * @param list<\Cake\Command\I18n\Extractor\ExtractorInterface> $extractors The extractors.
      * @return $this
      */
-    public function setExtractors(array $extractors)
+    public function setExtractors(array $extractors): static
     {
         $this->extractors = $extractors;
 
@@ -210,7 +210,7 @@ class I18nExtractCommand extends Command
      * @param \Cake\Command\I18n\Writer\WriterInterface $writer The writer.
      * @return $this
      */
-    public function setWriter(WriterInterface $writer)
+    public function setWriter(WriterInterface $writer): static
     {
         $this->writer = $writer;
 
@@ -466,7 +466,7 @@ class I18nExtractCommand extends Command
             }
 
             $extractors = $this->getFileExtractors($file);
-            if ($extractors) {
+            if ($extractors !== []) {
                 $code = (string)file_get_contents($file);
                 foreach ($extractors as $extractor) {
                     $extractor->extract($file, $code, $catalog);

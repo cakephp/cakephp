@@ -69,7 +69,6 @@ class MessageCatalog
      * @param string|null $context The message context.
      * @param string|null $file The file the message was found in.
      * @param int $line The line the message was found on.
-     * @return \Cake\Command\I18n\Message
      */
     public function add(
         string $domain,
@@ -149,7 +148,7 @@ class MessageCatalog
      * @param string $content The invalid marker content, shown when marker errors are displayed.
      * @return $this
      */
-    public function addError(string $marker, string $file, int $line = 0, string $content = '')
+    public function addError(string $marker, string $file, int $line = 0, string $content = ''): static
     {
         $this->errors[] = [
             'marker' => $marker,
@@ -167,7 +166,7 @@ class MessageCatalog
      * @param string $warning The warning.
      * @return $this
      */
-    public function addWarning(string $warning)
+    public function addWarning(string $warning): static
     {
         $this->warnings[] = $warning;
 

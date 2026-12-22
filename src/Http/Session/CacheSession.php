@@ -54,7 +54,7 @@ class CacheSession extends AbstractSession
      */
     public function validateId(string $id): bool
     {
-        return Cache::pool($this->_options['config'])->has($id);
+        return Cache::pool($this->options['config'])->has($id);
     }
 
     /**

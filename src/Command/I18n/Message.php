@@ -74,7 +74,7 @@ class Message
      * @param string|null $plural The plural message.
      * @return $this
      */
-    public function setPlural(?string $plural)
+    public function setPlural(?string $plural): static
     {
         $this->plural = $plural;
 
@@ -96,7 +96,7 @@ class Message
      * @param int $line The line number.
      * @return $this
      */
-    public function addReference(string $file, int $line = 0)
+    public function addReference(string $file, int $line = 0): static
     {
         if (!in_array($line, $this->references[$file] ?? [], true)) {
             $this->references[$file][] = $line;

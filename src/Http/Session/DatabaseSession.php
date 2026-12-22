@@ -86,10 +86,10 @@ class DatabaseSession extends AbstractSession
      */
     public function validateId(string $id): bool
     {
-        $pkField = $this->_table->getPrimaryKey();
+        $pkField = $this->table->getPrimaryKey();
         assert(is_string($pkField));
 
-        return $this->_table->exists([$pkField => $id]);
+        return $this->table->exists([$pkField => $id]);
     }
 
     /**
