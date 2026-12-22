@@ -22,6 +22,7 @@ use Cake\Database\Expression\FunctionExpression;
 use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Expression\StringAggExpression;
 use Cake\Database\Expression\StringExpression;
+use Cake\Database\ExpressionInterface;
 use Cake\Database\PostgresCompiler;
 use Cake\Database\Query\InsertQuery;
 use Cake\Database\Query\SelectQuery;
@@ -301,6 +302,8 @@ class Postgres extends Driver
                     ->iterateParts(function ($p): FunctionExpression {
                         if (is_string($p)) {
                             $p = ['value' => [$p => 'literal'], 'type' => null];
+                        } elseif ($p instanceof ExpressionInterface) {
+                            $p = ['value' => [$p], 'type' => null];
                         } else {
                             $p['value'] = [$p['value']];
                         }

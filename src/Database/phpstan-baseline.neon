@@ -9,7 +9,7 @@ parameters:
 		-
 			message: '#^Call to method getTimezone\(\) on an unknown class Cake\\I18n\\DateTime\.$#'
 			identifier: class.notFound
-			count: 4
+			count: 2
 			path: Type/DateTimeType.php
 
 		-

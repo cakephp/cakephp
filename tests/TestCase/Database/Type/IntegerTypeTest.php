@@ -79,6 +79,9 @@ class IntegerTypeTest extends TestCase
             'c' => '15',
             'd' => '0.0',
             'e' => 10,
+            'f' => 0,
+            'g' => -3,
+            'h' => PHP_INT_MAX,
         ];
         $expected = [
             'a' => null,
@@ -86,8 +89,11 @@ class IntegerTypeTest extends TestCase
             'c' => 15,
             'd' => 0,
             'e' => 10,
+            'f' => 0,
+            'g' => -3,
+            'h' => PHP_INT_MAX,
         ];
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->type->manyToPHP($values, array_keys($values), $this->driver),
         );
