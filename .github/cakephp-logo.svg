@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-159 -88 1059 299">
   <!-- Artwork from https://cakephp.org/v2/img/logos/CakePHP_Logo.svg -->
   <style>
-    .lettering { fill: #414042; }
-    .brand-red { fill: #d43d44; }
+    .lettering { fill: #404041; }
+    .brand-red { fill: #D33C43; }
 
     @media (prefers-color-scheme: dark) {
-      .lettering { fill: #f0f3f6; }
-      .brand-red { fill: #ef666d; }
+      .lettering { fill: #FFFFFF; }
     }
   </style>
   <g class="brand-red" transform="scale(0.7)">
