@@ -201,11 +201,27 @@ jobs:
         coverage: pcov
 
     - name: Setup SQLServer
+      shell: pwsh
       run: |
-        # MSSQLLocalDB is the default SQL LocalDB instance
-        SqlLocalDB start MSSQLLocalDB
-        SqlLocalDB info MSSQLLocalDB
-        sqlcmd -S "(localdb)\MSSQLLocalDB" -Q "create database cakephp;"
+        # LocalDB can time out while creating the default instance on a fresh runner.
+        $server = "(localdb)\MSSQLLocalDB"
+        $maxAttempts = 3
+        for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
+          SqlLocalDB start MSSQLLocalDB && sqlcmd -S $server -b -Q "SELECT 1"
+          if ($LASTEXITCODE -eq 0) {
+            break
+          }
+
+          SqlLocalDB info MSSQLLocalDB
+          if ($attempt -eq $maxAttempts) {
+            throw "LocalDB was not ready after $attempt attempts."
+          }
+
+          Write-Warning "LocalDB is not ready. Retrying in 5 seconds."
+          Start-Sleep -Seconds 5
+        }
+
+        sqlcmd -S $server -b -Q "create database cakephp;"
 
     - name: Composer install
       uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0

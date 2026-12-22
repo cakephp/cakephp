@@ -18,11 +18,16 @@ namespace Cake\Http\Session;
 
 use Cake\Core\Exception\CakeException;
 use SessionHandlerInterface;
+use SessionIdInterface;
+use SessionUpdateTimestampHandlerInterface;
 
 /**
  * Abstract session save handler.
  */
-abstract class AbstractSession implements SessionHandlerInterface
+abstract class AbstractSession implements
+    SessionHandlerInterface,
+    SessionUpdateTimestampHandlerInterface,
+    SessionIdInterface
 {
     /**
      * Method called on open of a database session.
@@ -47,13 +52,15 @@ abstract class AbstractSession implements SessionHandlerInterface
     }
 
     /**
-     * Validate a session ID.
+     * Validate that a session with ID exists.
      *
      * @param string $id The session ID to validate.
      */
     public function validateId(string $id): bool
     {
-        return true;
+        $data = $this->read($id);
+
+        return $data !== false && $data !== '';
     }
 
     /**
@@ -62,6 +69,18 @@ abstract class AbstractSession implements SessionHandlerInterface
     public function create_sid(): string // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     {
         return session_create_id() ?: throw new CakeException('Unable to create a session ID.');
+    }
+
+    /**
+     * Update the expiration time of a session whose data has not changed.
+     *
+     * @param string $id The id of the session being updated.
+     * @param string $data The serialized session data.
+     * @return bool
+     */
+    public function updateTimestamp(string $id, string $data): bool
+    {
+        return $this->write($id, $data);
     }
 
     /**

@@ -3114,6 +3114,19 @@ class SelectQueryTest extends TestCase
 
         $query = new SelectQuery($this->connection);
         $result = $query
+            ->select([
+                'identifier' => $query->func()->dateDiff(['created' => 'identifier', '2007-03-15']),
+                'expression' => $query->func()->dateDiff([$query->func()->coalesce(['created' => 'identifier', '2007-01-01']), '2007-03-15']),
+            ])
+            ->from('comments')
+            ->where(['created' => '2007-03-18 10:45:23'])
+            ->execute()
+            ->fetchAll('assoc');
+        $this->assertSame(3, abs((int)$result[0]['identifier']));
+        $this->assertSame(3, abs((int)$result[0]['expression']));
+
+        $query = new SelectQuery($this->connection);
+        $result = $query
             ->select(['d' => $query->func()->now('date')])
             ->execute();
 

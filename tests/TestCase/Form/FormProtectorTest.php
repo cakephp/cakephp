@@ -163,7 +163,7 @@ class FormProtectorTest extends TestCase
     {
         $data = [];
         $unlocked = [];
-        for ($i = 0; $i < 20000; $i++) {
+        for ($i = 0; $i < 20_000; $i++) {
             $data['f' . $i] = 'x';
             $unlocked[] = 'u' . $i;
         }
