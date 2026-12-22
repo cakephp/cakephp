@@ -400,9 +400,9 @@ abstract class Association
     public function getBindingKey(): array|string
     {
         if (!isset($this->bindingKey)) {
-            $this->bindingKey = $this->isOwningSide($this->getSource()) ?
-                $this->getSource()->getPrimaryKey() :
-                $this->getTarget()->getPrimaryKey();
+            $this->bindingKey = $this->isOwningSide($this->getSource())
+                ? $this->getSource()->getPrimaryKey()
+                : $this->getTarget()->getPrimaryKey();
         }
 
         return $this->bindingKey;

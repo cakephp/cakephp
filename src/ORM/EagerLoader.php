@@ -846,9 +846,9 @@ class EagerLoader
 
             $source = $instance->getSource();
             /** @var array<string> $keys */
-            $keys = $instance->type() === Association::MANY_TO_ONE ?
-                (array)$instance->getForeignKey() :
-                (array)$instance->getBindingKey();
+            $keys = $instance->type() === Association::MANY_TO_ONE
+                ? (array)$instance->getForeignKey()
+                : (array)$instance->getBindingKey();
 
             $alias = $source->getAlias();
             $pkFields = [];

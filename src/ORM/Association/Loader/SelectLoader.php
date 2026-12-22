@@ -417,9 +417,9 @@ class SelectLoader
             throw new DatabaseException($msg);
         }
 
-        $keys = in_array($this->associationType, [Association::ONE_TO_ONE, Association::ONE_TO_MANY], true) ?
-            $this->foreignKey :
-            $this->bindingKey;
+        $keys = in_array($this->associationType, [Association::ONE_TO_ONE, Association::ONE_TO_MANY], true)
+            ? $this->foreignKey
+            : $this->bindingKey;
 
         foreach ((array)$keys as $key) {
             $links[] = sprintf('%s.%s', $this->alias, $key);
@@ -653,9 +653,9 @@ class SelectLoader
     {
         $resultMap = [];
         $singleResult = in_array($this->associationType, [Association::MANY_TO_ONE, Association::ONE_TO_ONE], true);
-        $keys = in_array($this->associationType, [Association::ONE_TO_ONE, Association::ONE_TO_MANY], true) ?
-            $this->foreignKey :
-            $this->bindingKey;
+        $keys = in_array($this->associationType, [Association::ONE_TO_ONE, Association::ONE_TO_MANY], true)
+            ? $this->foreignKey
+            : $this->bindingKey;
         $key = (array)$keys;
 
         $preserveKeys = $fetchQuery->getOptions()['preserveKeys'] ?? false;
@@ -693,9 +693,9 @@ class SelectLoader
      */
     protected function resultInjector(SelectQuery $fetchQuery, array $resultMap, array $options): Closure
     {
-        $keys = $this->associationType === Association::MANY_TO_ONE ?
-            $this->foreignKey :
-            $this->bindingKey;
+        $keys = $this->associationType === Association::MANY_TO_ONE
+            ? $this->foreignKey
+            : $this->bindingKey;
 
         $sourceKeys = [];
         foreach ((array)$keys as $key) {
