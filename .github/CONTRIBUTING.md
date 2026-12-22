@@ -76,15 +76,17 @@ Check the [cakephp-codesniffer](https://github.com/cakephp/cakephp-codesniffer)
 repository to set up the CakePHP standard. The [README](https://github.com/cakephp/cakephp-codesniffer/blob/master/README.md) contains installation info
 for the sniff and phpcs.
 
-To run static analysis tools [PHPStan](https://github.com/phpstan/phpstan) and [Psalm](https://github.com/vimeo/psalm) you first have to install the additional packages via [phive](https://phar.io).
+Install PHPStan, its PHPUnit extension, Psalm and Rector from `tools/composer.lock`.
+If you previously used Phive, remove its `tools/phpstan` and `tools/psalm` symlinks
+before the first install.
 
-    composer stan-setup
+    composer tools-setup
 
-The currently used PHPStan and Psalm versions can be found in `.phive/phars.xml`.
-
-After that you can perform the checks via:
+Run the checks from the repository root.
 
     composer stan
+    composer stan-tests
+    composer rector-check
 
 Note that updating the baselines need to be done with the same PHP version it is run online.
 That is usually the minimum version.

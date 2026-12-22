@@ -1,6 +1,7 @@
 includes:
 	- phpstan-baseline.neon
-	- phpstan-phpunit.php
+	- ../tools/vendor/phpstan/phpstan-phpunit/extension.neon
+	- ../tools/vendor/phpstan/phpstan-phpunit/rules.neon
 
 parameters:
     level: 1
