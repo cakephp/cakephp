@@ -451,6 +451,19 @@ TEXT;
     }
 
     /**
+     * test that wordWrap() does not repeat characters of indented lines.
+     */
+    public function testWordWrapIndentedText(): void
+    {
+        $result = Text::wordWrap('  hello world', 8);
+        $this->assertSame("hello\nworld", $result);
+
+        $text = "Options:\n    --verbose Enable verbose output for the command";
+        $result = Text::wordWrap($text, 30);
+        $this->assertSame("Options:\n--verbose Enable verbose\noutput for the command", $result);
+    }
+
+    /**
      * test wrap method.
      */
     public function testWrap(): void
