@@ -20,6 +20,7 @@ use ArrayAccess;
 use ArrayIterator;
 use BackedEnum;
 use Cake\Core\Reflection\PropertyMetadataFactory;
+use Cake\Validation\Attribute\Inherit;
 use Cake\Validation\Attribute\ValidationAttributeInterface;
 use Closure;
 use Countable;
@@ -435,8 +436,8 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
     /**
      * Add validation rules declared as attributes on a class's instance properties.
      *
-     * The most-derived declaration supplies the attributes for a property name. Attributes
-     * are applied in declaration order on each property and use the existing rule names.
+     * A redeclared property replaces its parent's attributes unless marked with `#[Inherit]`.
+     * Inherited attributes apply first, in declaration order, using the existing rule names.
      *
      * @param class-string $class The class containing the attributes.
      * @param list<string>|null $fields Property names to import, or null to import all.
@@ -457,13 +458,21 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
             $properties = array_intersect_key($properties, array_flip($fields));
         }
 
-        foreach ($properties as $field => [$property]) {
-            $attributes = $property->getAttributes(
-                ValidationAttributeInterface::class,
-                ReflectionAttribute::IS_INSTANCEOF,
-            );
-            foreach ($attributes as $attribute) {
-                $attribute->newInstance()->apply($this, $field);
+        foreach ($properties as $field => $declarations) {
+            // Declarations are indexed child first, but inherited rules must run parent first.
+            $index = 0;
+            while (isset($declarations[$index + 1]) && $declarations[$index]->getAttributes(Inherit::class) !== []) {
+                $index++;
+            }
+
+            for (; $index >= 0; $index--) {
+                $attributes = $declarations[$index]->getAttributes(
+                    ValidationAttributeInterface::class,
+                    ReflectionAttribute::IS_INSTANCEOF,
+                );
+                foreach ($attributes as $attribute) {
+                    $attribute->newInstance()->apply($this, $field);
+                }
             }
         }
 

@@ -68,6 +68,25 @@ Inside a table's validation method, pass the table's configured entity class.
 return $validator->addFrom($this->getEntityClass(), fields: ['email']);
 ```
 
+Redeclaring a property replaces its validation attributes by default. Add
+`#[Validate\Inherit]` to keep the parent's rules for that property. For example,
+`StaffContact` keeps the email checks from `Contact` and adds a domain restriction.
+
+```php
+class StaffContact extends Contact
+{
+    #[Validate\Inherit]
+    #[Validate\Regex('/@example\.com$/i')]
+    public protected(set) string $email;
+}
+
+$validator->addFrom(StaffContact::class);
+```
+
+`addFrom()` follows the property's declarations up to and including the first one
+without `#[Validate\Inherit]`, then applies their attributes from parent to child.
+Duplicate rule names on the same field still raise an exception.
+
 Use the named attributes for built-in rules and `Rule` for custom rules.
 `Rule` accepts named arguments for `rule`, `on`, `message`, `provider`, `pass`,
 and `last`. The `rule` and `on` arguments also accept static closures and

@@ -23,10 +23,12 @@ use Cake\Form\Form;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
 use Cake\Validation\Attribute\Email;
+use Cake\Validation\Attribute\Inherit;
 use Cake\Validation\Attribute\Integer;
 use Cake\Validation\Attribute\MaxLength;
 use Cake\Validation\Attribute\Nested;
 use Cake\Validation\Attribute\NestedMany;
+use Cake\Validation\Attribute\RequirePresence;
 use Cake\Validation\Attribute\Rule;
 use Cake\Validation\Validation;
 use Cake\Validation\ValidationRule;
@@ -42,6 +44,7 @@ use ReflectionFunction;
 use ReflectionMethod;
 use ReflectionParameter;
 use RuntimeException;
+use TestApp\Model\Entity\ValidationAttributeChild;
 use TestApp\Model\Entity\ValidationAttributeEntity;
 use TestApp\Validation\ReferenceRule;
 
@@ -195,6 +198,61 @@ class ValidationAttributeTest extends TestCase
         $validator = new Validator()->addFrom($source::class, fields: ['email']);
 
         $this->assertFalse($validator->hasField('email'));
+    }
+
+    /**
+     * Only marked properties extend their parent's rules, with parent rules applied first.
+     */
+    public function testAddFromInheritsPerProperty(): void
+    {
+        $validator = new Validator()->addFrom(ValidationAttributeChild::class);
+
+        $this->assertSame(
+            [
+                'email' => [
+                    'email' => 'Enter an email address',
+                    'minLength' => 'Enter at least eight characters',
+                ],
+            ],
+            $validator->validate(['email' => 'bad', 'quantity' => 'invalid']),
+        );
+    }
+
+    /**
+     * Follow each chain only as far as the first declaration without Inherit.
+     */
+    public function testAddFromInheritsAcrossMultipleDeclarations(): void
+    {
+        $source = new class extends ValidationAttributeChild {
+            #[Inherit]
+            #[RequirePresence(false)]
+            public protected(set) string $email;
+
+            #[Inherit]
+            public protected(set) int $quantity;
+        };
+        $validator = new Validator()->addFrom($source::class, fields: ['email', 'quantity']);
+
+        $this->assertSame([], $validator->validate(['quantity' => 'invalid']));
+        $errors = $validator->validate(['email' => 'bad']);
+        $this->assertSame(['email', 'minLength'], array_keys($errors['email']));
+        $this->assertArrayHasKey('_required', $errors['quantity']);
+    }
+
+    /**
+     * Inheriting a rule with the same name preserves the validator's duplicate rule error.
+     */
+    public function testAddFromRejectsDuplicateInheritedRule(): void
+    {
+        $source = new class extends ValidationAttributeEntity {
+            #[Inherit]
+            #[MaxLength(50)]
+            public protected(set) string $email;
+        };
+
+        $this->expectException(CakeException::class);
+        $this->expectExceptionMessage('maxLength');
+        new Validator()->addFrom($source::class);
     }
 
     /**
