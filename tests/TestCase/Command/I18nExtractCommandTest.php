@@ -485,7 +485,7 @@ class I18nExtractCommandTest extends TestCase
             "Loading\u{2026}",
             'It\\\'s done',
             'Path C:\data',
-            "Total: \$5 \"net\" \\n",
+            'Total: $5 "net" \n',
             "Caf\xc3\xa9 \303\251",
             "one\ttwo\nthree",
         ];
