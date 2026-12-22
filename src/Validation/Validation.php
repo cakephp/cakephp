@@ -471,7 +471,7 @@ class Validation
         $twoDigitYear = '(?:\d{2})';
         $year = '(?:' . $fourDigitYear . '|' . $twoDigitYear . ')';
 
-        // The full dates only check the shape here, _checkCalendarDate() checks that the captured day exists.
+        // The full dates only check the shape here, checkCalendarDate() checks that the captured day exists.
         $dayPart = '(?<day>0?[1-9]|[12]\d|3[01])';
         $monthPart = '(?<month>0?[1-9]|1[0-2])';
         $yearPart = '(?<year>' . $year . ')';
@@ -502,7 +502,7 @@ class Validation
             if (!preg_match($regex[$key], (string)$check, $parts)) {
                 continue;
             }
-            if (!isset($parts['day']) || static::_checkCalendarDate($parts['year'], $parts['month'], $parts['day'])) {
+            if (!isset($parts['day']) || static::checkCalendarDate($parts['year'], $parts['month'], $parts['day'])) {
                 return true;
             }
         }
@@ -520,7 +520,7 @@ class Validation
      * @param string $day A day number
      * @return bool Success
      */
-    protected static function _checkCalendarDate(string $year, string $month, string $day): bool
+    protected static function checkCalendarDate(string $year, string $month, string $day): bool
     {
         if (!is_numeric($month)) {
             $names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
