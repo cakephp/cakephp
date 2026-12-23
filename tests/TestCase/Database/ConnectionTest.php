@@ -1342,7 +1342,7 @@ class ConnectionTest extends TestCase
     }
 
     /**
-     * A failing init command must not leave a usable, partially configured connection.
+     * The connection check must not hide a failing init command.
      */
     public function testWriteReportsFailedInitCommand(): void
     {
