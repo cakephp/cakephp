@@ -1,6 +1,30 @@
 parameters:
 	ignoreErrors:
 		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: Client.php
+
+		-
+			message: '#^Constructor of class Cake\\Http\\Client\\Auth\\Digest has an unused parameter \$options\.$#'
+			identifier: constructor.unusedParameter
+			count: 1
+			path: Client/Auth/Digest.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: Cookie/Cookie.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 2
+			path: Cookie/CookieCollection.php
+
+		-
 			message: '#^Parameter \$csp of method Cake\\Http\\Middleware\\CspMiddleware\:\:__construct\(\) has invalid type ParagonIE\\CSPBuilder\\CSPBuilder\.$#'
 			identifier: class.notFound
 			count: 2
@@ -29,3 +53,33 @@ parameters:
 			identifier: function.notFound
 			count: 1
 			path: Response.php
+
+		-
+			message: '#^Call to static method getRequest\(\) on an unknown class Cake\\Routing\\Router\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Server.php
+
+		-
+			message: '#^Call to static method delete\(\) on an unknown class Cake\\Cache\\Cache\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Session/CacheSession.php
+
+		-
+			message: '#^Call to static method pool\(\) on an unknown class Cake\\Cache\\Cache\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Session/CacheSession.php
+
+		-
+			message: '#^Call to static method read\(\) on an unknown class Cake\\Cache\\Cache\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Session/CacheSession.php
+
+		-
+			message: '#^Call to static method write\(\) on an unknown class Cake\\Cache\\Cache\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Session/CacheSession.php

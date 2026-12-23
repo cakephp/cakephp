@@ -50,7 +50,17 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
     public static function httpMethodProvider(): array
     {
         return [
-            ['OPTIONS'], ['PATCH'], ['PUT'], ['POST'], ['DELETE'], ['PURGE'], ['INVALIDMETHOD'],
+            ['PATCH'], ['PUT'], ['POST'], ['DELETE'], ['deLeTe'], ['delete'], ['puT'],
+        ];
+    }
+
+    /**
+     * Data provider for HTTP methods that can contain request bodies.
+     */
+    public static function invalidHttpMethodProvider(): array
+    {
+        return [
+            ['PURGE'], ['INVALIDMETHOD'],
         ];
     }
 
@@ -165,6 +175,45 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
     }
 
     /**
+     * Test that the X-CSRF-Token is rejected on invalid methods with request data
+     */
+    #[DataProvider('invalidHttpMethodProvider')]
+    public function testInvalidTokenInvalidHttpMethod(string $method): void
+    {
+        $request = new ServerRequest([
+            'environment' => [
+                'REQUEST_METHOD' => $method,
+                'HTTP_X_CSRF_TOKEN' => 'nope',
+            ],
+            'post' => ['a' => 'b'],
+        ]);
+        $request->getSession()->write('csrfToken', 'testing123');
+
+        $this->expectException(InvalidCsrfTokenException::class);
+        $middleware = new SessionCsrfProtectionMiddleware();
+        $middleware->process($request, $this->_getRequestHandler());
+    }
+
+    /**
+     * Test that requests for invalid methods are not rejected with no body
+     */
+    #[DataProvider('invalidHttpMethodProvider')]
+    public function testInvalidTokenInvalidHttpMethodNoData(string $method): void
+    {
+        $request = new ServerRequest([
+            'environment' => [
+                'REQUEST_METHOD' => $method,
+                'HTTP_X_CSRF_TOKEN' => 'nope',
+            ],
+        ]);
+        $request->getSession()->write('csrfToken', 'testing123');
+
+        $middleware = new SessionCsrfProtectionMiddleware();
+        $res = $middleware->process($request, $this->_getRequestHandler());
+        $this->assertInstanceOf(Response::class, $res);
+    }
+
+    /**
      * Test that the X-CSRF-Token works with the various http methods.
      */
     #[DataProvider('httpMethodProvider')]
@@ -218,6 +267,46 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
 
         // No exception means everything is OK
         $middleware->process($request, $handler);
+    }
+
+    /**
+     * Test that the X-CSRF-Token works with the various http methods.
+     */
+    #[DataProvider('invalidHttpMethodProvider')]
+    public function testInvalidTokenInvalidHeader(string $method): void
+    {
+        $request = new ServerRequest([
+            'environment' => [
+                'REQUEST_METHOD' => $method,
+                'HTTP_X_CSRF_TOKEN' => 'nope',
+            ],
+            'post' => ['a' => 'b'],
+            'cookies' => ['csrfToken' => 'testing123'],
+        ]);
+        $middleware = new SessionCsrfProtectionMiddleware();
+
+        $this->expectException(InvalidCsrfTokenException::class);
+        $middleware->process($request, $this->_getRequestHandler());
+    }
+
+    /**
+     * Test that the X-CSRF-Token works with the various http methods.
+     */
+    #[DataProvider('httpMethodProvider')]
+    public function testInvalidTokenInHeaderNoData(string $method): void
+    {
+        $request = new ServerRequest([
+            'environment' => [
+                'REQUEST_METHOD' => $method,
+                'HTTP_X_CSRF_TOKEN' => 'nope',
+            ],
+            'cookies' => ['csrfToken' => 'testing123'],
+        ]);
+
+        $middleware = new SessionCsrfProtectionMiddleware();
+
+        $this->expectException(InvalidCsrfTokenException::class);
+        $middleware->process($request, $this->_getRequestHandler());
     }
 
     /**

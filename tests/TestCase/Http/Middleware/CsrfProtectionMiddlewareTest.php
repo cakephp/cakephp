@@ -46,6 +46,9 @@ class CsrfProtectionMiddlewareTest extends TestCase
         return [
             ['GET'],
             ['HEAD'],
+            ['OPTIONS'],
+            ['get'],
+            ['gEt'],
         ];
     }
 
@@ -55,7 +58,17 @@ class CsrfProtectionMiddlewareTest extends TestCase
     public static function httpMethodProvider(): array
     {
         return [
-            ['OPTIONS'], ['PATCH'], ['PUT'], ['POST'], ['DELETE'], ['PURGE'], ['INVALIDMETHOD'],
+            ['PATCH'], ['PUT'], ['POST'], ['DELETE'], ['delete'], ['dElEtE'], ['put'], ['poSt'],
+        ];
+    }
+
+    /**
+     * Data provider for HTTP methods that can contain request bodies.
+     */
+    public static function invalidHttpMethodProvider(): array
+    {
+        return [
+            ['PURGE'], ['INVALIDMETHOD'],
         ];
     }
 
@@ -294,6 +307,78 @@ class CsrfProtectionMiddlewareTest extends TestCase
             $middleware->process($request, $this->getRequestHandler());
 
             $this->fail();
+        } catch (InvalidCsrfTokenException $exception) {
+            $responseHeaders = $exception->getHeaders();
+
+            $this->assertArrayHasKey('Set-Cookie', $responseHeaders);
+
+            $cookie = Cookie::createFromHeaderString($responseHeaders['Set-Cookie']);
+            $this->assertSame('csrfToken', $cookie->getName(), 'Should automatically delete cookie with invalid CSRF token');
+            $this->assertTrue($cookie->isExpired(), 'Should automatically delete cookie with invalid CSRF token');
+        }
+    }
+
+    /**
+     * Test that the X-CSRF-Token validation does not run for invalid
+     * methods when there is no request body.
+     */
+    #[DataProvider('invalidHttpMethodProvider')]
+    public function testInvalidTokenInvalidMethodNoData(string $method): void
+    {
+        $request = new ServerRequest([
+            'environment' => [
+                'REQUEST_METHOD' => $method,
+                'HTTP_X_CSRF_TOKEN' => 'nope',
+            ],
+            'cookies' => ['csrfToken' => 'testing123'],
+        ]);
+        $middleware = new CsrfProtectionMiddleware();
+
+        $response = $middleware->process($request, $this->_getRequestHandler());
+        $this->assertInstanceOf(Response::class, $response);
+    }
+
+    /**
+     * Test that the X-CSRF-Token is applied to invalid methods
+     * that has a request body.
+     */
+    #[DataProvider('invalidHttpMethodProvider')]
+    public function testInvalidTokenInvalidMethodWithData(string $method): void
+    {
+        $request = new ServerRequest([
+            'environment' => [
+                'REQUEST_METHOD' => $method,
+                'HTTP_X_CSRF_TOKEN' => 'nope',
+            ],
+            'post' => ['a' => 'b'],
+            'cookies' => ['csrfToken' => 'testing123'],
+        ]);
+        $middleware = new CsrfProtectionMiddleware();
+
+        $this->expectException(InvalidCsrfTokenException::class);
+        $middleware->process($request, $this->_getRequestHandler());
+    }
+
+    /**
+     * Test that the X-CSRF-Token works with the various http methods.
+     */
+    #[DataProvider('httpMethodProvider')]
+    public function testInvalidTokenInHeaderNoData(string $method): void
+    {
+        $request = new ServerRequest([
+            'environment' => [
+                'REQUEST_METHOD' => $method,
+                'HTTP_X_CSRF_TOKEN' => 'nope',
+            ],
+            'cookies' => ['csrfToken' => 'testing123'],
+        ]);
+
+        $middleware = new CsrfProtectionMiddleware();
+
+        try {
+            $middleware->process($request, $this->_getRequestHandler());
+
+            $this->fail('CSRF validation did not fail');
         } catch (InvalidCsrfTokenException $exception) {
             $responseHeaders = $exception->getHeaders();
 

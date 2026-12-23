@@ -987,17 +987,13 @@ class Table implements
             return $this->associations->get($name);
         }
 
-        $result = null;
-        [$name, $next] = array_pad(explode('.', $name, 2), 2, null);
-        if ($name !== null) {
-            $result = $this->associations->get($name);
+        [$name, $next] = explode('.', $name, 2);
+        $result = $this->associations->get($name);
+        if ($result === null) {
+            return null;
         }
 
-        if ($result !== null && $next !== null) {
-            return $result->getTarget()->getAssociation($next);
-        }
-
-        return $result;
+        return $result->getTarget()->getAssociation($next);
     }
 
     /**

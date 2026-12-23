@@ -151,7 +151,7 @@ control structures.
 
 ### Running checks
 
-Install static analysis tools with `composer stan-setup` if needed. Run the affected tests
+Install static analysis tools with `composer tools-setup` if needed. Run the affected tests
 first, then the full suite and checks for the target branch.
 
 ```bash
@@ -161,10 +161,9 @@ composer cs-check
 composer stan
 ```
 
-- For test changes, install the PHPStan PHPUnit extension as in CI and run `composer stan-tests`
-  to analyze tests with `tests/phpstan.neon`.
-- For PHP changes, run `composer rector-setup` if needed, then `composer rector-check`.
-  Review the dry run before applying fixes. Keep temporary tool dependencies out of commits.
+- For test changes, run `composer stan-tests` to analyze tests with `tests/phpstan.neon`.
+- For PHP changes, run `composer rector-check`. Review the dry run before applying fixes.
+  Keep temporary tool dependencies out of commits.
 - Run additional lint and validation steps enabled in the target branch's CI workflow.
 
 Tests run against in-memory SQLite by default. When changing database or ORM behavior, use
