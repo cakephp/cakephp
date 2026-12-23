@@ -3197,6 +3197,7 @@ class SelectQueryTest extends TestCase
                 'substractYears' => $query->func()->dateAdd('created', -2, 'year'),
                 'addHours' => $query->func()->dateAdd('created', 5, 'hour'),
                 'addWeeks' => $query->func()->dateAdd('created', 2, 'week'),
+                'substractWeeks' => $query->func()->dateAdd('created', -1, 'week'),
             ])
             ->from('comments')
             ->where(['created' => '2007-03-18 10:45:23'])
@@ -3207,6 +3208,7 @@ class SelectQueryTest extends TestCase
         $result[0]['substractYears'] = substr($result[0]['substractYears'], 0, 10);
         $result[0]['addHours'] = substr($result[0]['addHours'], 0, 19);
         $result[0]['addWeeks'] = substr((string)$result[0]['addWeeks'], 0, 19);
+        $result[0]['substractWeeks'] = substr((string)$result[0]['substractWeeks'], 0, 19);
 
         $expected = [
             'd' => 18,
@@ -3221,6 +3223,7 @@ class SelectQueryTest extends TestCase
             'substractYears' => '2005-03-18',
             'addHours' => '2007-03-18 15:45:23',
             'addWeeks' => '2007-04-01 10:45:23',
+            'substractWeeks' => '2007-03-11 10:45:23',
         ];
 
         $driver = $this->connection->getDriver();
