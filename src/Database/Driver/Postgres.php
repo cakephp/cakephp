@@ -30,6 +30,7 @@ use Cake\Database\QueryCompiler;
 use Cake\Database\Schema\PostgresSchemaDialect;
 use Cake\Database\Schema\SchemaDialect;
 use PDO;
+use Throwable;
 
 /**
  * Class Postgres
@@ -114,21 +115,29 @@ class Postgres extends Driver
         }
 
         $this->pdo = $this->createPdo($dsn, $config);
-        if (!empty($config['encoding'])) {
-            $this->setEncoding($config['encoding']);
-        }
 
-        if (!empty($config['schema'])) {
-            $this->setSchema($config['schema']);
-        }
+        try {
+            if (!empty($config['encoding'])) {
+                $this->setEncoding($config['encoding']);
+            }
 
-        if (!empty($config['timezone'])) {
-            $config['init'][] = sprintf('SET timezone = %s', $this->getPdo()->quote($config['timezone']));
-        }
+            if (!empty($config['schema'])) {
+                $this->setSchema($config['schema']);
+            }
 
-        foreach ($config['init'] as $command) {
-            /** @phpstan-ignore-next-line */
-            $this->pdo->exec($command);
+            if (!empty($config['timezone'])) {
+                $config['init'][] = sprintf('SET timezone = %s', $this->getPdo()->quote($config['timezone']));
+            }
+
+            foreach ($config['init'] as $command) {
+                /** @phpstan-ignore-next-line */
+                $this->pdo->exec($command);
+            }
+        } catch (Throwable $e) {
+            // Otherwise the next statement would use a partially configured connection.
+            $this->disconnect();
+
+            throw $e;
         }
     }
 
