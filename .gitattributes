@@ -26,7 +26,7 @@
 
 # Remove files for archives generated using `git archive`
 .github export-ignore
-.phive export-ignore
+/tools export-ignore
 contrib export-ignore
 tests/test_app export-ignore
 tests/TestCase export-ignore
@@ -53,7 +53,6 @@ pun-lint-baseline.toml export-ignore
 tests/composer.lock export-ignore
 tests/phpstan.neon export-ignore
 tests/phpstan-baseline.neon export-ignore
-tests/phpstan-phpunit.php export-ignore
 
 # Split package files
 src/Cache/.gitattributes export-ignore
