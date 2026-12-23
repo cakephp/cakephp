@@ -193,6 +193,7 @@ class Mysql extends Driver
             'except' => '8.0.31',
             'except-all' => '8.0.31',
             'check-constraints' => '8.0.16',
+            'named-locks' => '5.7.5',
         ],
         'mariadb' => [
             'json' => '10.2.7',
@@ -204,6 +205,7 @@ class Mysql extends Driver
             'except' => '10.3.0',
             'except-all' => '10.5.0',
             'check-constraints' => '10.2.1',
+            'named-locks' => '10.0.2',
         ],
     ];
 
@@ -351,6 +353,7 @@ class Mysql extends Driver
             DriverFeatureEnum::EXCEPT => $versionCompare(),
             DriverFeatureEnum::EXCEPT_ALL => $versionCompare(),
             DriverFeatureEnum::CHECK_CONSTRAINTS => $versionCompare(),
+            DriverFeatureEnum::NAMED_LOCKS => $versionCompare(),
             DriverFeatureEnum::SET_OPERATIONS_ORDER_BY => true,
             DriverFeatureEnum::OPTIMIZER_HINT_COMMENT => true,
             DriverFeatureEnum::CASE_SENSITIVE_QUOTED_IDENTIFIERS => false,

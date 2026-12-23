@@ -787,4 +787,85 @@ abstract class SchemaDialect
 
         return $found !== null;
     }
+
+    /**
+     * Generate the SQL to acquire a named lock for the current session.
+     *
+     * Named (advisory) locks are not bound to tables or rows. They only block other
+     * sessions asking for a lock with the same name, and are held until released
+     * or until the session ends. Check `DriverFeatureEnum::NAMED_LOCKS` first.
+     *
+     * The query returns one column: 1 if the lock was acquired, 0 otherwise.
+     *
+     * @param string $name The lock name.
+     * @param int $timeout Seconds the server waits for the lock. Dialects that
+     *   cannot wait ignore it and return right away.
+     * @return array<mixed> An array of (sql, params) to execute.
+     * @throws \Cake\Database\Exception\DatabaseException When the database has no named locks.
+     * @since 5.5.0
+     */
+    public function acquireLockSql(string $name, int $timeout = 0): array
+    {
+        throw $this->namedLocksNotSupported();
+    }
+
+    /**
+     * Generate the SQL to release a named lock held by the current session.
+     *
+     * The query returns one column: 1 if the lock was released, 0 if the
+     * current session did not hold it.
+     *
+     * @param string $name The lock name.
+     * @return array<mixed> An array of (sql, params) to execute.
+     * @throws \Cake\Database\Exception\DatabaseException When the database has no named locks.
+     * @since 5.5.0
+     */
+    public function releaseLockSql(string $name): array
+    {
+        throw $this->namedLocksNotSupported();
+    }
+
+    /**
+     * Generate the SQL to check who holds a named lock.
+     *
+     * The query returns one column: 0 if the lock is free, 1 if the current
+     * session holds it and 2 if another session holds it.
+     *
+     * @param string $name The lock name.
+     * @return array<mixed> An array of (sql, params) to execute.
+     * @throws \Cake\Database\Exception\DatabaseException When the database has no named locks.
+     * @since 5.5.0
+     */
+    public function lockStatusSql(string $name): array
+    {
+        throw $this->namedLocksNotSupported();
+    }
+
+    /**
+     * Shorten a lock name to the maximum length the database supports.
+     *
+     * Longer names keep their beginning and get a hash of the full name appended.
+     *
+     * @param string $name The lock name.
+     * @param int $maxLength The maximum length.
+     * @return string
+     */
+    protected function shortenLockName(string $name, int $maxLength): string
+    {
+        if (strlen($name) <= $maxLength) {
+            return $name;
+        }
+
+        return substr($name, 0, $maxLength - 41) . '_' . sha1($name);
+    }
+
+    /**
+     * Create the exception for dialects without named locks.
+     *
+     * @return \Cake\Database\Exception\DatabaseException
+     */
+    protected function namedLocksNotSupported(): DatabaseException
+    {
+        return new DatabaseException(sprintf('Named locks are not supported by `%s`.', static::class));
+    }
 }

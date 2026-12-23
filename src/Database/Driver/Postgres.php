@@ -211,6 +211,7 @@ class Postgres extends Driver
             DriverFeatureEnum::CHECK_CONSTRAINTS => true,
             DriverFeatureEnum::CASE_SENSITIVE_QUOTED_IDENTIFIERS => true,
             DriverFeatureEnum::SUBQUERY_FILTER_DISTINCT => false,
+            DriverFeatureEnum::NAMED_LOCKS => true,
         };
     }
 

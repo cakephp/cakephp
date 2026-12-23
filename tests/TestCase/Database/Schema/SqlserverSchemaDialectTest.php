@@ -36,6 +36,24 @@ use PHPUnit\Framework\Attributes\DataProvider;
 class SqlserverSchemaDialectTest extends TestCase
 {
     /**
+     * Test the lock SQL waits in milliseconds and restores NOCOUNT.
+     */
+    public function testLockSql(): void
+    {
+        $dialect = new SqlserverSchemaDialect($this->createStub(Sqlserver::class));
+
+        [$sql, $params] = $dialect->acquireLockSql('lock_name', 5);
+        $this->assertStringContainsString('sp_getapplock', $sql);
+        $this->assertStringContainsString('IF @nocount = 0 SET NOCOUNT OFF;', $sql);
+        $this->assertSame(['lock_name', 5000], $params);
+
+        [$sql, $params] = $dialect->releaseLockSql(str_repeat('a', 300));
+        $this->assertStringContainsString('sp_releaseapplock', $sql);
+        $this->assertSame(255, strlen($params[0]));
+        $this->assertSame($params[0], $params[1]);
+    }
+
+    /**
      * Helper method for skipping tests that need a real connection.
      */
     protected function _needsConnection(): void
