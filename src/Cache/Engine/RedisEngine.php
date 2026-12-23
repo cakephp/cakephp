@@ -603,7 +603,8 @@ class RedisEngine extends CacheEngine
         ]);
 
         $this->_eventClass = CacheAfterAddEvent::class;
-        if ($this->_Redis->set($key, $value, ['nx', 'ex' => $duration])) {
+        $options = $duration > 0 ? ['nx', 'ex' => $duration] : ['nx'];
+        if ($this->_Redis->set($key, $value, $options)) {
             $this->dispatchEvent(CacheAfterAddEvent::NAME, [
                 'key' => $key, 'value' => $origValue, 'success' => true, 'ttl' => $duration,
             ]);

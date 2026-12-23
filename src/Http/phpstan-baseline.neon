@@ -61,6 +61,96 @@ parameters:
 			path: RateLimit/FixedWindowRateLimiter.php
 
 		-
+			message: '#^Call to method add\(\) on an unknown class Cake\\Cache\\CacheEngineInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: RateLimit/Lock/CacheLock.php
+
+		-
+			message: '#^Call to method add\(\) on an unknown class Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: RateLimit/Lock/CacheLock.php
+
+		-
+			message: '#^Call to method delete\(\) on an unknown class Cake\\Cache\\CacheEngineInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: RateLimit/Lock/CacheLock.php
+
+		-
+			message: '#^Call to method delete\(\) on an unknown class Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: RateLimit/Lock/CacheLock.php
+
+		-
+			message: '#^Call to method get\(\) on an unknown class Cake\\Cache\\CacheEngineInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: RateLimit/Lock/CacheLock.php
+
+		-
+			message: '#^Call to method get\(\) on an unknown class Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: RateLimit/Lock/CacheLock.php
+
+		-
+			message: '#^Parameter \$cache of method Cake\\Http\\RateLimit\\Lock\\CacheLock\:\:__construct\(\) has invalid type Cake\\Cache\\CacheEngineInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: RateLimit/Lock/CacheLock.php
+
+		-
+			message: '#^Parameter \$cache of method Cake\\Http\\RateLimit\\Lock\\CacheLock\:\:__construct\(\) has invalid type Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: RateLimit/Lock/CacheLock.php
+
+		-
+			message: '#^Property Cake\\Http\\RateLimit\\Lock\\CacheLock\:\:\$cache has unknown class Cake\\Cache\\CacheEngineInterface as its type\.$#'
+			identifier: class.notFound
+			count: 2
+			path: RateLimit/Lock/CacheLock.php
+
+		-
+			message: '#^Property Cake\\Http\\RateLimit\\Lock\\CacheLock\:\:\$cache has unknown class Psr\\SimpleCache\\CacheInterface as its type\.$#'
+			identifier: class.notFound
+			count: 2
+			path: RateLimit/Lock/CacheLock.php
+
+		-
+			message: '#^Call to method getConfig\(\) on an unknown class Cake\\Cache\\Engine\\FileEngine\.$#'
+			identifier: class.notFound
+			count: 1
+			path: RateLimit/Lock/LockFactory.php
+
+		-
+			message: '#^Call to method getConfig\(\) on an unknown class Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 1
+			path: RateLimit/Lock/LockFactory.php
+
+		-
+			message: '#^Class Cake\\Cache\\CacheEngineInterface not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: RateLimit/Lock/LockFactory.php
+
+		-
+			message: '#^Class Cake\\Cache\\Engine\\FileEngine not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: RateLimit/Lock/LockFactory.php
+
+		-
+			message: '#^Parameter \$cache of method Cake\\Http\\RateLimit\\Lock\\LockFactory\:\:create\(\) has invalid type Psr\\SimpleCache\\CacheInterface\.$#'
+			identifier: class.notFound
+			count: 2
+			path: RateLimit/Lock/LockFactory.php
+
+		-
 			message: '#^Call to method delete\(\) on an unknown class Psr\\SimpleCache\\CacheInterface\.$#'
 			identifier: class.notFound
 			count: 1
