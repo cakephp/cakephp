@@ -413,7 +413,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
         try {
             $middleware->process($request, $this->_getRequestHandler());
 
-            $this->fail("CSRF validation did not fail");
+            $this->fail('CSRF validation did not fail');
         } catch (InvalidCsrfTokenException $exception) {
             $responseHeaders = $exception->getHeaders();
 
