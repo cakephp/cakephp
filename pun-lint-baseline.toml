@@ -521,12 +521,6 @@ count = 1
 
 [[issues]]
 file = "src/ORM/Table.php"
-code = "lint/dead-code/no-always-true-if"
-message = "This condition is always true."
-count = 1
-
-[[issues]]
-file = "src/ORM/Table.php"
 code = "lint/dead-code/no-invalid-return-tag"
 message = "Remove the `@return` tag, which contradicts the native return type."
 count = 1
