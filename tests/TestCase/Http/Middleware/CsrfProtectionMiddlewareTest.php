@@ -334,7 +334,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
         ]);
         $middleware = new CsrfProtectionMiddleware();
 
-        $response = $middleware->process($request, $this->_getRequestHandler());
+        $response = $middleware->process($request, $this->getRequestHandler());
         $this->assertInstanceOf(Response::class, $response);
     }
 
@@ -356,7 +356,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
         $middleware = new CsrfProtectionMiddleware();
 
         $this->expectException(InvalidCsrfTokenException::class);
-        $middleware->process($request, $this->_getRequestHandler());
+        $middleware->process($request, $this->getRequestHandler());
     }
 
     /**
@@ -376,7 +376,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
         $middleware = new CsrfProtectionMiddleware();
 
         try {
-            $middleware->process($request, $this->_getRequestHandler());
+            $middleware->process($request, $this->getRequestHandler());
 
             $this->fail('CSRF validation did not fail');
         } catch (InvalidCsrfTokenException $exception) {

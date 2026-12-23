@@ -191,7 +191,7 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
 
         $this->expectException(InvalidCsrfTokenException::class);
         $middleware = new SessionCsrfProtectionMiddleware();
-        $middleware->process($request, $this->_getRequestHandler());
+        $middleware->process($request, $this->getRequestHandler());
     }
 
     /**
@@ -209,7 +209,7 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
         $request->getSession()->write('csrfToken', 'testing123');
 
         $middleware = new SessionCsrfProtectionMiddleware();
-        $res = $middleware->process($request, $this->_getRequestHandler());
+        $res = $middleware->process($request, $this->getRequestHandler());
         $this->assertInstanceOf(Response::class, $res);
     }
 
@@ -286,7 +286,7 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
         $middleware = new SessionCsrfProtectionMiddleware();
 
         $this->expectException(InvalidCsrfTokenException::class);
-        $middleware->process($request, $this->_getRequestHandler());
+        $middleware->process($request, $this->getRequestHandler());
     }
 
     /**
@@ -306,7 +306,7 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
         $middleware = new SessionCsrfProtectionMiddleware();
 
         $this->expectException(InvalidCsrfTokenException::class);
-        $middleware->process($request, $this->_getRequestHandler());
+        $middleware->process($request, $this->getRequestHandler());
     }
 
     /**
