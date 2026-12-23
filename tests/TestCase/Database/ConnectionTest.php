@@ -1257,14 +1257,10 @@ class ConnectionTest extends TestCase
         }
     }
 
-    /**
-     * Replaces both drivers of a connection with a mock.
-     */
-    protected function mockDriver(Connection $conn): Driver&MockObject
+    protected function createDriverMock(): Driver&MockObject
     {
         $driver = $this->createMock(Driver::class);
-        (new ReflectionProperty($conn, 'readDriver'))->setValue($conn, $driver);
-        (new ReflectionProperty($conn, 'writeDriver'))->setValue($conn, $driver);
+        $driver->method('enabled')->willReturn(true);
 
         return $driver;
     }
@@ -1289,8 +1285,8 @@ class ConnectionTest extends TestCase
     #[DataProvider('writeStatementProvider')]
     public function testLostConnectionDoesNotRepeatWrite(string $sql): void
     {
-        $conn = clone $this->connection;
-        $driver = $this->mockDriver($conn);
+        $driver = $this->createDriverMock();
+        $conn = new Connection(['driver' => $driver]);
         $driver->expects($this->once())->method('ping');
         $driver->expects($this->once())
             ->method('execute')
@@ -1302,9 +1298,9 @@ class ConnectionTest extends TestCase
 
     public function testLostConnectionDoesNotRepeatWriteQuery(): void
     {
-        $conn = clone $this->connection;
+        $driver = $this->createDriverMock();
+        $conn = new Connection(['driver' => $driver]);
         $query = $conn->updateQuery('things', ['title' => 'x']);
-        $driver = $this->mockDriver($conn);
         $driver->expects($this->once())
             ->method('run')
             ->willThrowException(new Exception('server has gone away'));
@@ -1315,9 +1311,9 @@ class ConnectionTest extends TestCase
 
     public function testWriteReconnectsIdleConnection(): void
     {
-        $conn = clone $this->connection;
-        $statement = $conn->execute('SELECT 1');
-        $driver = $this->mockDriver($conn);
+        $statement = $this->createStub(StatementInterface::class);
+        $driver = $this->createDriverMock();
+        $conn = new Connection(['driver' => $driver]);
         $driver->expects($this->exactly(2))
             ->method('ping')
             ->willReturnOnConsecutiveCalls(
@@ -1331,20 +1327,35 @@ class ConnectionTest extends TestCase
     }
 
     /**
-     * An aborted Postgres transaction rejects every statement but ROLLBACK, including the connection check.
+     * Postgres rejects SET TRANSACTION once a query has run, and everything but ROLLBACK after an error.
      */
-    public function testWriteRunsWhenConnectionCheckIsRejected(): void
+    public function testWriteInRawTransactionSkipsConnectionCheck(): void
     {
-        $conn = clone $this->connection;
-        $statement = $conn->execute('SELECT 1');
-        $driver = $this->mockDriver($conn);
-        $driver->expects($this->once())
-            ->method('ping')
-            ->willThrowException(new PDOException('current transaction is aborted'));
-        $driver->expects($this->never())->method('connect');
+        $statement = $this->createStub(StatementInterface::class);
+        $driver = $this->createDriverMock();
+        $conn = new Connection(['driver' => $driver]);
+        $driver->method('inTransaction')->willReturn(true);
+        $driver->expects($this->never())->method('ping');
         $driver->expects($this->once())->method('execute')->willReturn($statement);
 
         $this->assertSame($statement, $conn->execute('ROLLBACK'));
+    }
+
+    /**
+     * A failing init command must not leave a usable, partially configured connection.
+     */
+    public function testWriteReportsFailedInitCommand(): void
+    {
+        $this->skipIf(!extension_loaded('pdo_sqlite'), 'Skipping as SQLite extension is missing');
+        $conn = new Connection([
+            'driver' => Sqlite::class,
+            'database' => ':memory:',
+            'init' => ['SELECT * FROM missing_table'],
+        ]);
+
+        $this->expectException(PDOException::class);
+        $this->expectExceptionMessage('missing_table');
+        $conn->execute('CREATE TABLE things (id INTEGER)');
     }
 
     public function testDisableConstraintsDoesNotRepeatCallback(): void

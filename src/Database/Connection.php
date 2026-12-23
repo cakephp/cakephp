@@ -37,7 +37,6 @@ use Cake\Event\EventDispatcherInterface;
 use Cake\Event\EventDispatcherTrait;
 use Cake\Log\Log;
 use Closure;
-use PDOException;
 use Psr\SimpleCache\CacheInterface;
 use Throwable;
 use function Cake\Core\env;
@@ -332,14 +331,13 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
         }
 
         if (!$this->inTransaction()) {
-            try {
-                $this->getDisconnectRetry()->run(function (): void {
-                    $this->getWriteDriver()->ping();
-                });
-            } catch (PDOException) {
-                // The statement itself reports the error. Failing here would also block
-                // a raw ROLLBACK of an aborted Postgres transaction.
-            }
+            $this->getDisconnectRetry()->run(function (): void {
+                $driver = $this->getWriteDriver();
+                // Also covers transactions started with raw SQL.
+                if (!$driver->inTransaction()) {
+                    $driver->ping();
+                }
+            });
         }
 
         return $action();
