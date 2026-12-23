@@ -109,13 +109,13 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
             parse_str($data, $parsedBody);
         }
         if ($request->hasHeader('X-Http-Method-Override')) {
-            $parsedBody['_method'] = $request->getHeaderLine('X-Http-Method-Override');
+            $parsedBody['_method'] = strtoupper($request->getHeaderLine('X-Http-Method-Override'));
             $override = true;
         }
 
         $request = $request->withEnv('ORIGINAL_REQUEST_METHOD', $method);
         if (isset($parsedBody['_method'])) {
-            $request = $request->withEnv('REQUEST_METHOD', $parsedBody['_method']);
+            $request = $request->withEnv('REQUEST_METHOD', strtoupper($parsedBody['_method']));
             unset($parsedBody['_method']);
             $override = true;
         }
