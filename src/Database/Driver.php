@@ -847,6 +847,20 @@ abstract class Driver implements LoggerAwareInterface
     }
 
     /**
+     * Sends a minimal query to the server, connecting first if necessary. The query is not logged.
+     *
+     * @throws \PDOException When the server cannot be reached or rejects the query.
+     */
+    public function ping(): void
+    {
+        $statement = $this->getPdo()->query('SELECT 1');
+        // An unread result blocks the next statement on MySQL.
+        if ($statement) {
+            $statement->closeCursor();
+        }
+    }
+
+    /**
      * Sets whether this driver should automatically quote identifiers
      * in queries.
      *

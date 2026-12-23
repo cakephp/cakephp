@@ -41,6 +41,9 @@ use Exception;
 use InvalidArgumentException;
 use Mockery;
 use PDO;
+use PDOException;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Log\AbstractLogger;
 use Psr\Log\LoggerInterface;
 use ReflectionMethod;
@@ -1252,6 +1255,111 @@ class ConnectionTest extends TestCase
             $prop->setValue($conn, $oldDriver);
             $conn->rollback();
         }
+    }
+
+    /**
+     * Replaces both drivers of a connection with a mock.
+     */
+    protected function mockDriver(Connection $conn): Driver&MockObject
+    {
+        $driver = $this->createMock(Driver::class);
+        (new ReflectionProperty($conn, 'readDriver'))->setValue($conn, $driver);
+        (new ReflectionProperty($conn, 'writeDriver'))->setValue($conn, $driver);
+
+        return $driver;
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function writeStatementProvider(): array
+    {
+        return [
+            'insert' => ['INSERT INTO things (title) VALUES (1)'],
+            'update' => ['UPDATE things SET title = 1'],
+            'delete' => ['DELETE FROM things'],
+            'cte' => ['WITH t AS (SELECT 1) DELETE FROM things'],
+            'explain' => ['EXPLAIN ANALYZE DELETE FROM things'],
+        ];
+    }
+
+    /**
+     * The server may have run the write before the connection broke, so it must not be sent again.
+     */
+    #[DataProvider('writeStatementProvider')]
+    public function testLostConnectionDoesNotRepeatWrite(string $sql): void
+    {
+        $conn = clone $this->connection;
+        $driver = $this->mockDriver($conn);
+        $driver->expects($this->once())->method('ping');
+        $driver->expects($this->once())
+            ->method('execute')
+            ->willThrowException(new Exception('server has gone away'));
+
+        $this->expectExceptionMessage('server has gone away');
+        $conn->execute($sql);
+    }
+
+    public function testLostConnectionDoesNotRepeatWriteQuery(): void
+    {
+        $conn = clone $this->connection;
+        $query = $conn->updateQuery('things', ['title' => 'x']);
+        $driver = $this->mockDriver($conn);
+        $driver->expects($this->once())
+            ->method('run')
+            ->willThrowException(new Exception('server has gone away'));
+
+        $this->expectExceptionMessage('server has gone away');
+        $conn->run($query);
+    }
+
+    public function testWriteReconnectsIdleConnection(): void
+    {
+        $conn = clone $this->connection;
+        $statement = $conn->execute('SELECT 1');
+        $driver = $this->mockDriver($conn);
+        $driver->expects($this->exactly(2))
+            ->method('ping')
+            ->willReturnOnConsecutiveCalls(
+                $this->throwException(new PDOException('server has gone away')),
+                null,
+            );
+        $driver->expects($this->once())->method('connect');
+        $driver->expects($this->once())->method('execute')->willReturn($statement);
+
+        $this->assertSame($statement, $conn->execute('DELETE FROM things'));
+    }
+
+    /**
+     * An aborted Postgres transaction rejects every statement but ROLLBACK, including the connection check.
+     */
+    public function testWriteRunsWhenConnectionCheckIsRejected(): void
+    {
+        $conn = clone $this->connection;
+        $statement = $conn->execute('SELECT 1');
+        $driver = $this->mockDriver($conn);
+        $driver->expects($this->once())
+            ->method('ping')
+            ->willThrowException(new PDOException('current transaction is aborted'));
+        $driver->expects($this->never())->method('connect');
+        $driver->expects($this->once())->method('execute')->willReturn($statement);
+
+        $this->assertSame($statement, $conn->execute('ROLLBACK'));
+    }
+
+    public function testDisableConstraintsDoesNotRepeatCallback(): void
+    {
+        $calls = 0;
+        try {
+            $this->connection->disableConstraints(function () use (&$calls): void {
+                $calls++;
+                throw new Exception('server has gone away');
+            });
+            $this->fail('Exception should be thrown');
+        } catch (Exception $e) {
+            $this->assertSame('server has gone away', $e->getMessage());
+        }
+        $this->assertSame(1, $calls);
     }
 
     public function testRunAndStatementIteration(): void
