@@ -201,6 +201,11 @@ class DriverTest extends TestCase
     #[DataProvider('failingSetupProvider')]
     public function testConnectDiscardsConnectionOnFailedSetup(string $class, array $config): void
     {
+        $this->skipIf(
+            $class === Mysql::class && !extension_loaded('pdo_mysql'),
+            'Skipping as MySQL extension is missing',
+        );
+
         $pdo = Mockery::mock(PDO::class);
         $pdo->shouldReceive('quote')->andReturnArg(0);
         $pdo->shouldReceive('exec')->twice()->andThrow(new PDOException('setup failed'));
