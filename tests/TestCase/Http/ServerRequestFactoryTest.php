@@ -991,6 +991,9 @@ class ServerRequestFactoryTest extends TestCase
         $request = ServerRequestFactory::fromGlobals(['HTTP_X_HTTP_METHOD_OVERRIDE' => 'PUT']);
         $this->assertSame('PUT', $request->getEnv('REQUEST_METHOD'));
 
+        $request = ServerRequestFactory::fromGlobals(['HTTP_X_HTTP_METHOD_OVERRIDE' => 'pUt']);
+        $this->assertSame('PUT', $request->getEnv('REQUEST_METHOD'));
+
         $request = ServerRequestFactory::fromGlobals(
             ['REQUEST_METHOD' => 'POST'],
             [],
@@ -998,6 +1001,10 @@ class ServerRequestFactoryTest extends TestCase
         );
         $this->assertSame('PUT', $request->getEnv('REQUEST_METHOD'));
         $this->assertSame('POST', $request->getEnv('ORIGINAL_REQUEST_METHOD'));
+
+        $post = ['_method' => 'post'];
+        $request = ServerRequestFactory::fromGlobals([], [], $post);
+        $this->assertSame('POST', $request->getEnv('REQUEST_METHOD'));
     }
 
     /**
