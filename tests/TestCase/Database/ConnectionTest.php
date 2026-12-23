@@ -1222,6 +1222,30 @@ class ConnectionTest extends TestCase
     }
 
     /**
+     * MySQL 8.0.24+ reports an expired wait_timeout as error 4031 instead of "gone away".
+     */
+    public function testAutomaticReconnectInactivityTimeout(): void
+    {
+        $conn = clone $this->connection;
+        $statement = $conn->execute('SELECT 1');
+
+        $newDriver = $this->createMock(Driver::class);
+        (new ReflectionProperty($conn, 'readDriver'))->setValue($conn, $newDriver);
+        (new ReflectionProperty($conn, 'writeDriver'))->setValue($conn, $newDriver);
+
+        $message = 'SQLSTATE[HY000]: General error: 4031 The client was disconnected by the server because of inactivity. '
+            . 'See wait_timeout and interactive_timeout for configuring this behavior.';
+        $newDriver->expects($this->exactly(2))
+            ->method('execute')
+            ->willReturnOnConsecutiveCalls(
+                $this->throwException(new Exception($message)),
+                $statement,
+            );
+
+        $this->assertSame($statement, $conn->execute('SELECT 1'));
+    }
+
+    /**
      * Tests that the connection is not restablished whenever it is interrupted
      * inside a transaction.
      */
