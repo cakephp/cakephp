@@ -29,6 +29,7 @@ use Cake\Console\TestSuite\Constraint\ExitCode;
 use Cake\Core\ConsoleApplicationInterface;
 use Cake\Core\TestSuite\ContainerStubTrait;
 use Cake\Error\Debugger;
+use Closure;
 use PHPUnit\Framework\Attributes\After;
 
 /**
@@ -71,6 +72,13 @@ trait ConsoleIntegrationTestTrait
     protected ?StubConsoleInput $_in = null;
 
     /**
+     * Factory used to create the ConsoleIo instance passed to commands.
+     *
+     * @var \Closure|null
+     */
+    protected ?Closure $_consoleIoFactory = null;
+
+    /**
      * Runs CLI integration test
      *
      * @param string $command Command to run
@@ -91,7 +99,11 @@ trait ConsoleIntegrationTestTrait
         $this->_err->clear();
 
         $args = $this->commandStringToArgs("cake {$command}");
-        $io = new ConsoleIo($this->_out, $this->_err, $this->_in);
+        if ($this->_consoleIoFactory !== null) {
+            $io = ($this->_consoleIoFactory)($this->_out, $this->_err, $this->_in);
+        } else {
+            $io = new ConsoleIo($this->_out, $this->_err, $this->_in);
+        }
 
         try {
             $this->_exitCode = $runner->run($args, $io);
@@ -107,6 +119,40 @@ trait ConsoleIntegrationTestTrait
     }
 
     /**
+     * Replace the ConsoleIo instance used by `exec()` with a custom one.
+     *
+     * The factory receives the output, error output and input stubs and
+     * must return a ConsoleIo instance. This can be used to mock methods
+     * like `createFile()` so commands do not write files to disk:
+     *
+     * ```
+     * $this->mockConsoleIo(function ($out, $err, $in) {
+     *     $io = $this->getMockBuilder(ConsoleIo::class)
+     *         ->setConstructorArgs([$out, $err, $in])
+     *         ->onlyMethods(['createFile'])
+     *         ->getMock();
+     *     $io->method('createFile')->willReturn(true);
+     *
+     *     return $io;
+     * });
+     * $this->exec('generate');
+     * ```
+     *
+     * The returned instance should use the provided output and input stubs,
+     * otherwise output assertions and interactive input will not work.
+     * The factory is reset after each test.
+     *
+     * @param \Closure(\Cake\Console\TestSuite\StubConsoleOutput, \Cake\Console\TestSuite\StubConsoleOutput, \Cake\Console\TestSuite\StubConsoleInput): \Cake\Console\ConsoleIo $factory
+     *   ConsoleIo factory.
+     * @return void
+     * @since 5.5.0
+     */
+    public function mockConsoleIo(Closure $factory): void
+    {
+        $this->_consoleIoFactory = $factory;
+    }
+
+    /**
      * Cleans state to get ready for the next test
      *
      * @return void
@@ -118,6 +164,7 @@ trait ConsoleIntegrationTestTrait
         $this->_out = null;
         $this->_err = null;
         $this->_in = null;
+        $this->_consoleIoFactory = null;
     }
 
     /**

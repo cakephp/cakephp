@@ -16,8 +16,11 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Console\TestSuite;
 
 use Cake\Console\CommandInterface;
+use Cake\Console\ConsoleIo;
 use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
 use Cake\Console\TestSuite\MissingConsoleInputException;
+use Cake\Console\TestSuite\StubConsoleInput;
+use Cake\Console\TestSuite\StubConsoleOutput;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\AssertionFailedError;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -196,6 +199,50 @@ class ConsoleIntegrationTestTraitTest extends TestCase
         $this->exec('dependency');
 
         $this->assertOutputContains('constructor inject: {"console-mock":true}');
+        $this->assertExitCode(CommandInterface::CODE_SUCCESS);
+    }
+
+    /**
+     * tests that exec() uses the ConsoleIo created by the mockConsoleIo() factory
+     */
+    public function testExecWithCustomConsoleIo(): void
+    {
+        $this->mockConsoleIo(function (
+            StubConsoleOutput $out,
+            StubConsoleOutput $err,
+            StubConsoleInput $in,
+        ): ConsoleIo {
+            $io = $this->getMockBuilder(ConsoleIo::class)
+                ->setConstructorArgs([$out, $err, $in])
+                ->onlyMethods(['out'])
+                ->getMock();
+            $io->expects($this->once())
+                ->method('out')
+                ->with('This is the main method called from SampleCommand')
+                ->willReturn(0);
+
+            return $io;
+        });
+
+        $this->exec('sample');
+
+        $this->assertExitCode(CommandInterface::CODE_SUCCESS);
+        $this->assertOutputEmpty();
+    }
+
+    /**
+     * tests that the mockConsoleIo() factory is reset by cleanupConsoleTrait()
+     */
+    public function testMockConsoleIoIsResetOnCleanup(): void
+    {
+        $this->mockConsoleIo(function (): ConsoleIo {
+            $this->fail('Factory should have been reset.');
+        });
+        $this->cleanupConsoleTrait();
+
+        $this->exec('sample');
+
+        $this->assertOutputContains('SampleCommand');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
     }
 
