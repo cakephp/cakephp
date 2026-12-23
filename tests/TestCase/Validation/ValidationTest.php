@@ -1409,6 +1409,66 @@ class ValidationTest extends TestCase
     }
 
     /**
+     * Test that a century year is a leap year only when it is divisible by 400
+     */
+    public function testDateLeapYearCenturies(): void
+    {
+        foreach (['0400', '0800', '1200', '1600', '2000', '2400', '2800'] as $year) {
+            $this->assertTrue(Validation::date("{$year}-02-29", ['ymd']), $year);
+            $this->assertTrue(Validation::date("29-02-{$year}", ['dmy']), $year);
+            $this->assertTrue(Validation::date("02-29-{$year}", ['mdy']), $year);
+            $this->assertTrue(Validation::date("29 February {$year}", ['dMy']), $year);
+            $this->assertTrue(Validation::date("February 29, {$year}", ['Mdy']), $year);
+        }
+        foreach (['0100', '0200', '0300', '1300', '1900', '2100', '2900'] as $year) {
+            $this->assertFalse(Validation::date("{$year}-02-29", ['ymd']), $year);
+            $this->assertFalse(Validation::date("29-02-{$year}", ['dmy']), $year);
+            $this->assertFalse(Validation::date("02-29-{$year}", ['mdy']), $year);
+            $this->assertFalse(Validation::date("29 February {$year}", ['dMy']), $year);
+            $this->assertFalse(Validation::date("February 29, {$year}", ['Mdy']), $year);
+        }
+
+        // A two digit 00 is read as 2000
+        $this->assertTrue(Validation::date('00-02-29', ['ymd']));
+        $this->assertTrue(Validation::date('29/2/00', ['dmy']));
+        $this->assertTrue(Validation::date('02.29.00', ['mdy']));
+
+        // Years after 2999 are out of range, February 29 included
+        $this->assertFalse(Validation::date('3200-02-28', ['ymd']));
+        $this->assertFalse(Validation::date('3200-02-29', ['ymd']));
+        $this->assertFalse(Validation::date('29-02-3200', ['dmy']));
+        $this->assertFalse(Validation::date('02-29-3200', ['mdy']));
+        $this->assertFalse(Validation::datetime('3200-02-29 10:00:00'));
+    }
+
+    /**
+     * Test that the last day of each month is checked, by number and by name
+     */
+    public function testDateDaysInMonth(): void
+    {
+        $lastDays = [
+            'January' => 31, 'February' => 28, 'March' => 31, 'April' => 30, 'May' => 31, 'June' => 30,
+            'July' => 31, 'August' => 31, 'September' => 30, 'October' => 31, 'November' => 30, 'December' => 31,
+        ];
+        $month = 0;
+        foreach ($lastDays as $name => $last) {
+            $month++;
+            $next = $last + 1;
+            $short = substr($name, 0, 3);
+            $this->assertTrue(Validation::date("2023-{$month}-{$last}", ['ymd']), $name);
+            $this->assertFalse(Validation::date("2023-{$month}-{$next}", ['ymd']), $name);
+            $this->assertTrue(Validation::date("{$last}.{$month}.23", ['dmy']), $name);
+            $this->assertFalse(Validation::date("{$next}.{$month}.23", ['dmy']), $name);
+            $this->assertTrue(Validation::date("{$month}/{$last}/2023", ['mdy']), $name);
+            $this->assertFalse(Validation::date("{$month}/{$next}/2023", ['mdy']), $name);
+            $this->assertTrue(Validation::date("{$last} {$name} 2023", ['dMy']), $name);
+            $this->assertFalse(Validation::date("{$next} {$short} 2023", ['dMy']), $name);
+            $this->assertTrue(Validation::date("{$short} {$last}, 2023", ['Mdy']), $name);
+            $this->assertFalse(Validation::date("{$name} {$next}, 2023", ['Mdy']), $name);
+        }
+    }
+
+    /**
      * testDateMy method
      */
     public function testDateMy(): void

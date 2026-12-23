@@ -120,7 +120,7 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        $method = $request->getMethod();
+        $method = strtoupper($request->getMethod());
         $hasData = in_array($method, ['PUT', 'POST', 'DELETE', 'PATCH'], true)
             || $request->getParsedBody();
 

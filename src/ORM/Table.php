@@ -995,17 +995,13 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
             return $this->_associations->get($name);
         }
 
-        $result = null;
-        [$name, $next] = array_pad(explode('.', $name, 2), 2, null);
-        if ($name !== null) {
-            $result = $this->_associations->get($name);
+        [$name, $next] = explode('.', $name, 2);
+        $result = $this->_associations->get($name);
+        if ($result === null) {
+            return null;
         }
 
-        if ($result !== null && $next !== null) {
-            return $result->getTarget()->getAssociation($next);
-        }
-
-        return $result;
+        return $result->getTarget()->getAssociation($next);
     }
 
     /**

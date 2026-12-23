@@ -472,28 +472,21 @@ class Validation
         $twoDigitYear = '(?:\d{2})';
         $year = '(?:' . $fourDigitYear . '|' . $twoDigitYear . ')';
 
+        // The full dates only check the shape here, checkCalendarDate() checks that the captured day exists.
+        $dayPart = '(?<day>0?[1-9]|[12]\d|3[01])';
+        $monthPart = '(?<month>0?[1-9]|1[0-2])';
+        $yearPart = '(?<year>' . $year . ')';
+        $fourDigitYearPart = '(?<year>' . $fourDigitYear . ')';
+        $separatorPart = '(?<separator>[- /.])';
+
+        $regex['dmy'] = '%^' . $dayPart . $separatorPart . $monthPart . '\k<separator>' . $yearPart . '\z%';
+        $regex['mdy'] = '%^' . $monthPart . $separatorPart . $dayPart . '\k<separator>' . $yearPart . '\z%';
+        $regex['ymd'] = '%^' . $yearPart . $separatorPart . $monthPart . '\k<separator>' . $dayPart . '\z%';
+
         // phpcs:disable Generic.Files.LineLength
-        // 2 or 4 digit leap year sub-pattern
-        $leapYear = '(?:(?:(?:(?!0000)[012]\\d)?(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00)))';
-        // 4 digit leap year sub-pattern
-        $fourDigitLeapYear = '(?:(?:(?:(?!0000)[012]\\d)(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00)))';
+        $regex['dMy'] = '/^' . $dayPart . '\ (?<month>Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep(?=\b|t)t?|Nov|Dec)(ember)?)\ ' . $fourDigitYearPart . '\z/';
 
-        $regex['dmy'] = '%^(?:(?:31(\\/|-|\\.|\\x20)(?:0?[13578]|1[02]))\\1|(?:(?:29|30)' .
-            $separator . '(?:0?[13-9]|1[0-2])\\2))' . $year . '\z|^(?:29' .
-            $separator . '0?2\\3' . $leapYear . ')\z|^(?:0?[1-9]|1\\d|2[0-8])' .
-            $separator . '(?:(?:0?[1-9])|(?:1[0-2]))\\4' . $year . '\z%';
-
-        $regex['mdy'] = '%^(?:(?:(?:0?[13578]|1[02])(\\/|-|\\.|\\x20)31)\\1|(?:(?:0?[13-9]|1[0-2])' .
-            $separator . '(?:29|30)\\2))' . $year . '\z|^(?:0?2' . $separator . '29\\3' . $leapYear . ')\z|^(?:(?:0?[1-9])|(?:1[0-2]))' .
-            $separator . '(?:0?[1-9]|1\\d|2[0-8])\\4' . $year . '\z%';
-
-        $regex['ymd'] = '%^(?:(?:' . $leapYear .
-            $separator . '(?:0?2\\1(?:29)))|(?:' . $year .
-            $separator . '(?:(?:(?:0?[13578]|1[02])\\2(?:31))|(?:(?:0?[13-9]|1[0-2])\\2(29|30))|(?:(?:0?[1-9])|(?:1[0-2]))\\2(?:0?[1-9]|1\\d|2[0-8]))))\z%';
-
-        $regex['dMy'] = '/^((31(?!\\ (Feb(ruary)?|Apr(il)?|June?|(Sep(?=\\b|t)t?|Nov)(ember)?)))|((30|29)(?!\\ Feb(ruary)?))|(29(?=\\ Feb(ruary)?\\ ' . $fourDigitLeapYear . '))|(0?[1-9])|1\\d|2[0-8])\\ (Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep(?=\\b|t)t?|Nov|Dec)(ember)?)\\ ' . $fourDigitYear . '\z/';
-
-        $regex['Mdy'] = '/^(?:(((Jan(uary)?|Ma(r(ch)?|y)|Jul(y)?|Aug(ust)?|Oct(ober)?|Dec(ember)?)\\ 31)|((Jan(uary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep)(tember)?|(Nov|Dec)(ember)?)\\ (0?[1-9]|([12]\\d)|30))|(Feb(ruary)?\\ (0?[1-9]|1\\d|2[0-8]|(29(?=,?\\ ' . $fourDigitLeapYear . ')))))\\,?\\ ' . $fourDigitYear . ')\z/';
+        $regex['Mdy'] = '/^(?<month>Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep)(tember)?|(Nov|Dec)(ember)?)\ ' . $dayPart . '\,?\ ' . $fourDigitYearPart . '\z/';
 
         $regex['My'] = '%^(Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep(?=\\b|t)t?|Nov|Dec)(ember)?)' .
             $separator . $fourDigitYear . '\z%';
@@ -503,14 +496,42 @@ class Validation
         $regex['ym'] = '%^(' . $year . $separator . $month . ')\z%';
         $regex['y'] = '%^(' . $fourDigitYear . ')\z%';
 
-        $format = (array)$format;
-        foreach ($format as $key) {
-            if (static::_check($check, $regex[$key])) {
+        if (!is_scalar($check)) {
+            return false;
+        }
+        foreach ((array)$format as $key) {
+            if (!preg_match($regex[$key], (string)$check, $parts)) {
+                continue;
+            }
+            if (!isset($parts['day']) || static::checkCalendarDate($parts['year'], $parts['month'], $parts['day'])) {
                 return true;
             }
         }
 
         return false;
+    }
+
+    /**
+     * Check that a day exists in the calendar, leap years included.
+     *
+     * Two digit years are read like `DateTime::createFromFormat()` does, 70-99 as 1970-1999 and 00-69 as 2000-2069.
+     *
+     * @param string $year A two or four digit year
+     * @param string $month A month number or an English month name, at least its first three letters
+     * @param string $day A day number
+     * @return bool Success
+     */
+    protected static function checkCalendarDate(string $year, string $month, string $day): bool
+    {
+        if (!is_numeric($month)) {
+            $names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            $month = (int)array_search(substr($month, 0, 3), $names, true) + 1;
+        }
+        if (strlen($year) === 2) {
+            $year = (int)$year + ((int)$year < 70 ? 2000 : 1900);
+        }
+
+        return checkdate((int)$month, (int)$day, (int)$year);
     }
 
     /**
