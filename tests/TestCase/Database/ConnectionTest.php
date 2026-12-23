@@ -1226,16 +1226,14 @@ class ConnectionTest extends TestCase
      */
     public function testAutomaticReconnectInactivityTimeout(): void
     {
-        $conn = clone $this->connection;
-        $statement = $conn->execute('SELECT 1');
-
-        $newDriver = $this->createMock(Driver::class);
-        (new ReflectionProperty($conn, 'readDriver'))->setValue($conn, $newDriver);
-        (new ReflectionProperty($conn, 'writeDriver'))->setValue($conn, $newDriver);
+        $statement = $this->createStub(StatementInterface::class);
+        $driver = $this->createMock(Driver::class);
+        $driver->method('enabled')->willReturn(true);
+        $conn = new Connection(['driver' => $driver]);
 
         $message = 'SQLSTATE[HY000]: General error: 4031 The client was disconnected by the server because of inactivity. '
             . 'See wait_timeout and interactive_timeout for configuring this behavior.';
-        $newDriver->expects($this->exactly(2))
+        $driver->expects($this->exactly(2))
             ->method('execute')
             ->willReturnOnConsecutiveCalls(
                 $this->throwException(new Exception($message)),
