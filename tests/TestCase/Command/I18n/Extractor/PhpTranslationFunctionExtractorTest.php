@@ -60,6 +60,35 @@ PHP;
         );
     }
 
+    /**
+     * The extracted msgid has to be the string that is looked up at runtime.
+     */
+    public function testExtractDoubleQuotedEscapeSequences(): void
+    {
+        $code = <<<'PHP'
+<?php
+echo __("Loading\u{2026}");
+echo __("It\'s done");
+echo __("Path C:\data");
+echo __("Total: \$5 \"net\" \\n");
+echo __("Caf\xc3\xa9 \303\251");
+echo __("one\ttwo\nthree");
+PHP;
+        $catalog = new MessageCatalog();
+        (new PhpTranslationFunctionExtractor())->extract('/app/test.php', $code, $catalog);
+
+        $expected = [
+            "Loading\u{2026}",
+            'It\\\'s done',
+            'Path C:\data',
+            'Total: $5 "net" \n',
+            "Caf\xc3\xa9 \303\251",
+            "one\ttwo\nthree",
+        ];
+        $msgids = array_map(fn($message) => $message->getMsgid(), $catalog->getMessages());
+        $this->assertSame($expected, $msgids);
+    }
+
     public function testExtractCustomFunctions(): void
     {
         $code = "<?php\necho t('Hello');\necho __('Ignored');\n";
