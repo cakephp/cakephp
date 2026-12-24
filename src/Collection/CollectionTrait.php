@@ -38,6 +38,7 @@ use InvalidArgumentException;
 use Iterator;
 use LimitIterator;
 use LogicException;
+use NoRewindIterator;
 use RecursiveIteratorIterator;
 use UnitEnum;
 use const SORT_ASC;
@@ -644,8 +645,14 @@ trait CollectionTrait
      */
     public function append(iterable $items): CollectionInterface
     {
+        $iterator = $this->unwrap();
+        // AppendIterator rewinds its first iterator again on iteration, which a finished generator cannot do.
+        if ($iterator instanceof Generator) {
+            $iterator = new NoRewindIterator($iterator);
+        }
+
         $list = new AppendIterator();
-        $list->append($this->unwrap());
+        $list->append($iterator);
         $list->append($this->newCollection($items)->unwrap());
 
         return $this->newCollection($list);
