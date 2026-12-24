@@ -170,6 +170,20 @@ class TextHelperTest extends TestCase
     }
 
     /**
+     * Test that autoLink() does not link an email address inside a URL query string
+     * with inline attributes.
+     */
+    public function testAutoLinkWithEmailAndJavascript(): void
+    {
+        $text = 'Hi www.example.com/;x/autofocus/onfocus=document.title=1337//@a.bc';
+        $expected = 'Hi <a href="http://www.example.com/;x/autofocus/onfocus=document.title=1337//@a.bc">' .
+            'www.example.com/;x/autofocus/onfocus=document.title=1337//@a.bc</a>';
+        $actual = $this->Text->autoLink($text);
+        $this->assertSame($expected, $actual);
+        $this->assertSame(1, substr_count($actual, '<a '), 'Links must not be nested.');
+    }
+
+    /**
      * Test that autoLink() does not link an email address directly following
      * an ampersand inside a URL.
      */
