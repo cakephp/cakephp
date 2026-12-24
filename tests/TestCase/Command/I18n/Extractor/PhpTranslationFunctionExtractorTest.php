@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Command\I18n\Extractor;
 
 use Cake\Command\I18n\Extractor\PhpTranslationFunctionExtractor;
+use Cake\Command\I18n\Message;
 use Cake\Command\I18n\MessageCatalog;
 use Cake\TestSuite\TestCase;
 
@@ -85,7 +86,7 @@ PHP;
             "Caf\xc3\xa9 \303\251",
             "one\ttwo\nthree",
         ];
-        $msgids = array_map(fn($message) => $message->getMsgid(), $catalog->getMessages());
+        $msgids = array_map(fn(Message $message) => $message->getMsgid(), $catalog->getMessages());
         $this->assertSame($expected, $msgids);
     }
 
