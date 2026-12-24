@@ -19,6 +19,7 @@ namespace Cake\Test\TestCase\Command;
 use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
 use Cake\Console\TestSuite\StubConsoleOutput;
 use Cake\Core\Configure;
+use Cake\I18n\Parser\PoFileParser;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\Filesystem;
 
@@ -451,5 +452,43 @@ class I18nExtractCommandTest extends TestCase
 
         $expected = '#: ./tests/test_app/templates/Pages/extract.php:';
         $this->assertStringContainsString($expected, $result);
+    }
+
+    /**
+     * The extracted msgid has to be the string that is looked up at runtime.
+     */
+    public function testExtractDoubleQuotedEscapeSequences(): void
+    {
+        $code = <<<'PHP'
+        <?php
+        echo __("Loading\u{2026}");
+        echo __("It\'s done");
+        echo __("Path C:\data");
+        echo __("Total: \$5 \"net\" \\n");
+        echo __("Caf\xc3\xa9 \303\251");
+        echo __("one\ttwo\nthree");
+        PHP;
+        $fs = new Filesystem();
+        $fs->dumpFile($this->path . DS . 'templates' . DS . 'escapes.php', $code);
+
+        $this->exec(
+            'i18n extract ' .
+            '--merge=no ' .
+            '--extract-core=no ' .
+            '--paths=' . $this->path . DS . 'templates ' .
+            '--output=' . $this->path . DS,
+        );
+        $this->assertExitSuccess();
+
+        $messages = (new PoFileParser())->parse($this->path . DS . 'default.pot');
+        $expected = [
+            "Loading\u{2026}",
+            'It\\\'s done',
+            'Path C:\data',
+            'Total: $5 "net" \n',
+            "Caf\xc3\xa9 \303\251",
+            "one\ttwo\nthree",
+        ];
+        $this->assertSame($expected, array_keys($messages));
     }
 }

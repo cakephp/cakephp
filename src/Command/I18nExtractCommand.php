@@ -753,13 +753,37 @@ class I18nExtractCommand extends Command
         $quote = substr($string, 0, 1);
         $string = substr($string, 1, -1);
         if ($quote === '"') {
-            $string = stripcslashes($string);
+            $string = $this->unescapeDoubleQuoted($string);
         } else {
             $string = strtr($string, ["\\'" => "'", '\\\\' => '\\']);
         }
         $string = str_replace("\r\n", "\n", $string);
 
         return addcslashes($string, "\0..\37\\\"");
+    }
+
+    /**
+     * Resolve the escape sequences of a double quoted PHP string.
+     *
+     * Unlike stripcslashes() this supports `\u{...}`, and keeps the backslash of
+     * sequences that PHP doesn't recognize, such as `\'`.
+     *
+     * @param string $string The contents of the string literal, without quotes.
+     */
+    protected function unescapeDoubleQuoted(string $string): string
+    {
+        $escapes = ['n' => "\n", 'r' => "\r", 't' => "\t", 'v' => "\v", 'e' => "\e", 'f' => "\f"];
+
+        return (string)preg_replace_callback(
+            '/\\\\(?:([nrtvef\\\\$"])|([0-7]{1,3})|[xX]([0-9a-fA-F]{1,2})|u\{([0-9a-fA-F]+)\})/',
+            fn(array $matches): string => match (true) {
+                isset($matches[4]) => (string)mb_chr((int)hexdec($matches[4]), 'UTF-8'),
+                isset($matches[3]) => chr((int)hexdec($matches[3])),
+                isset($matches[2]) => chr((int)octdec($matches[2]) & 0xFF),
+                default => $escapes[$matches[1]] ?? $matches[1],
+            },
+            $string,
+        );
     }
 
     /**
