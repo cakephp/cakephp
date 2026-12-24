@@ -380,7 +380,7 @@ trait IntegrationTestTrait
         ?string $key = null,
     ): void {
         $this->_cookieEncryptionKey = $key;
-        $this->_cookie[$name] = $this->_encrypt($value, $encrypt);
+        $this->_cookie[$name] = $this->_encrypt($value, $encrypt, name: $name);
     }
 
     /**

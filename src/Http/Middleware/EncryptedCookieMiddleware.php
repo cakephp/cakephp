@@ -124,7 +124,7 @@ class EncryptedCookieMiddleware implements MiddlewareInterface
         $cookies = $request->getCookieParams();
         foreach ($this->cookieNames as $name) {
             if (isset($cookies[$name])) {
-                $cookies[$name] = $this->_decrypt($cookies[$name], $this->cipherType, $this->key);
+                $cookies[$name] = $this->_decrypt($cookies[$name], $this->cipherType, $this->key, name: $name);
             }
         }
 
@@ -140,8 +140,9 @@ class EncryptedCookieMiddleware implements MiddlewareInterface
     protected function encodeCookies(Response $response): Response
     {
         foreach ($response->getCookieCollection() as $cookie) {
-            if (in_array($cookie->getName(), $this->cookieNames, true)) {
-                $value = $this->_encrypt($cookie->getValue(), $this->cipherType);
+            $name = $cookie->getName();
+            if (in_array($name, $this->cookieNames, true)) {
+                $value = $this->_encrypt($cookie->getValue(), $this->cipherType, name: $name);
                 $response = $response->withCookie($cookie->withValue($value));
             }
         }
@@ -160,8 +161,9 @@ class EncryptedCookieMiddleware implements MiddlewareInterface
         $cookies = CookieCollection::createFromHeader($response->getHeader('Set-Cookie'));
         $header = [];
         foreach ($cookies as $cookie) {
-            if (in_array($cookie->getName(), $this->cookieNames, true)) {
-                $value = $this->_encrypt($cookie->getValue(), $this->cipherType);
+            $name = $cookie->getName();
+            if (in_array($name, $this->cookieNames, true)) {
+                $value = $this->_encrypt($cookie->getValue(), $this->cipherType, name: $name);
                 $cookie = $cookie->withValue($value);
             }
             $header[] = $cookie->toHeaderValue();
