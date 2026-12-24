@@ -408,6 +408,7 @@ class FormProtector
             foreach (array_reverse(explode('.', (string)$name)) as $part) {
                 if (!isset($children[$node][$part])) {
                     $children[$node][$part] = count($children);
+                    $children[] = [];
                 }
                 $node = $children[$node][$part];
             }
