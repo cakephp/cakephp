@@ -345,8 +345,7 @@ trait IntegrationTestTrait
      */
     public function cookieEncrypted(string $name, $value, $encrypt = 'aes', $key = null): void
     {
-        $this->_cookieEncryptionKey = $key;
-        $this->_cookie[$name] = $this->_encrypt($value, $encrypt);
+        $this->_cookie[$name] = $this->_encrypt($value, $encrypt, $key, $name);
     }
 
     /**
