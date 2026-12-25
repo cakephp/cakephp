@@ -641,7 +641,7 @@ class AttributeCacheTest extends TestCase
 
         $this->assertInstanceOf(AttributeCollection::class, $result);
         $first = $result->first();
-        $this->assertNotNull($first);
+        $this->assertInstanceOf(AttributeInfo::class, $first);
 
         // Verify object argument is preserved
         $this->assertArrayHasKey('object', $first->arguments);
@@ -678,7 +678,7 @@ class AttributeCacheTest extends TestCase
 
         $this->assertInstanceOf(AttributeCollection::class, $result);
         $first = $result->first();
-        $this->assertNotNull($first);
+        $this->assertInstanceOf(AttributeInfo::class, $first);
 
         // Verify enum arguments are preserved
         $this->assertArrayHasKey('priority', $first->arguments);
@@ -722,7 +722,7 @@ class AttributeCacheTest extends TestCase
 
         $this->assertInstanceOf(AttributeCollection::class, $result);
         $first = $result->first();
-        $this->assertNotNull($first);
+        $this->assertInstanceOf(AttributeInfo::class, $first);
 
         // Verify nested object structure is preserved
         $this->assertArrayHasKey('config', $first->arguments);

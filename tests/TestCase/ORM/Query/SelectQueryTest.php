@@ -3630,7 +3630,7 @@ class SelectQueryTest extends TestCase
                 'cost' => $big,
             ])
             ->first();
-        $this->assertNotEmpty($out, 'Should get a record');
+        $this->assertInstanceOf(EntityInterface::class, $out, 'Should get a record');
         $this->assertSame($big, $out->cost);
 
         $small = '0.1234567890123456789';
@@ -3642,7 +3642,7 @@ class SelectQueryTest extends TestCase
                 'fraction' => $small,
             ])
             ->first();
-        $this->assertNotEmpty($out, 'Should get a record');
+        $this->assertInstanceOf(EntityInterface::class, $out, 'Should get a record');
         $this->assertMatchesRegularExpression('/^0?\.1234567890123456789$/', $out->fraction);
 
         $small = 0.1234567890123456789;
@@ -3654,7 +3654,7 @@ class SelectQueryTest extends TestCase
                 'fraction' => $small,
             ])
             ->first();
-        $this->assertNotEmpty($out, 'Should get a record');
+        $this->assertInstanceOf(EntityInterface::class, $out, 'Should get a record');
         // There will be loss of precision if too large/small value is set as float instead of string.
         $this->assertMatchesRegularExpression('/^0?\.123456789012350+$/', $out->fraction);
     }
@@ -3686,7 +3686,7 @@ class SelectQueryTest extends TestCase
             ->contain(['authors'])
             ->first();
 
-        $this->assertNotEmpty($result);
+        $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertEquals($expected, $result);
     }
 

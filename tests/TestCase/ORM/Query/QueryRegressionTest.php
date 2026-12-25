@@ -1201,7 +1201,7 @@ class QueryRegressionTest extends TestCase
             ]);
 
         $result = $query->first();
-        $this->assertNotEmpty($result);
+        $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertInstanceOf(DateTime::class, $result->comment->updated);
     }
 
@@ -1224,7 +1224,7 @@ class QueryRegressionTest extends TestCase
             ]);
 
         $result = $query->first();
-        $this->assertNotEmpty($result);
+        $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertInstanceOf(DateTime::class, $result->comment->article->author->updated);
     }
 
@@ -1247,7 +1247,7 @@ class QueryRegressionTest extends TestCase
             ]);
 
         $result = $query->first();
-        $this->assertNotEmpty($result);
+        $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertInstanceOf(DateTime::class, $result->_matchingData['Comments']->updated);
 
         $query = $table->find()
@@ -1257,7 +1257,7 @@ class QueryRegressionTest extends TestCase
             ]);
 
         $result = $query->first();
-        $this->assertNotEmpty($result);
+        $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertInstanceOf(DateTime::class, $result->_matchingData['Authors']->updated);
     }
 
@@ -1278,7 +1278,7 @@ class QueryRegressionTest extends TestCase
             ]);
 
         $result = $query->first();
-        $this->assertNotEmpty($result);
+        $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertSame(3, $result->id);
         $this->assertInstanceOf(DateTime::class, $result->created);
     }
@@ -1302,7 +1302,7 @@ class QueryRegressionTest extends TestCase
             ]);
 
         $result = $query->first();
-        $this->assertNotEmpty($result);
+        $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertInstanceOf(DateTime::class, $result->updated);
 
         $query = $table->find()
@@ -1312,7 +1312,7 @@ class QueryRegressionTest extends TestCase
             ]);
 
         $result = $query->first();
-        $this->assertNotEmpty($result);
+        $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertInstanceOf(DateTime::class, $result->updated);
     }
 
@@ -1335,7 +1335,7 @@ class QueryRegressionTest extends TestCase
             ]);
 
         $result = $query->first();
-        $this->assertNotEmpty($result);
+        $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertInstanceOf(DateTime::class, $result->updated);
 
         $query = $table->find()
@@ -1345,7 +1345,7 @@ class QueryRegressionTest extends TestCase
             ]);
 
         $result = $query->first();
-        $this->assertNotEmpty($result);
+        $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertInstanceOf(DateTime::class, $result->updated);
     }
 
