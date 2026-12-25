@@ -158,6 +158,61 @@ class TextHelperTest extends TestCase
     }
 
     /**
+     * Test that autoLink() does not link an email address inside a URL query string
+     * whose ampersand was escaped to `&amp;`.
+     */
+    public function testAutoLinkEmailInsideUrlQueryString(): void
+    {
+        $text = 'http://example.com/?a=1&email=mark@example.com';
+        $expected = '<a href="http://example.com/?a=1&amp;email=mark@example.com">' .
+            'http://example.com/?a=1&amp;email=mark@example.com</a>';
+        $actual = $this->Text->autoLink($text);
+        $this->assertSame($expected, $actual);
+        $this->assertSame(1, substr_count($actual, '<a '), 'Links must not be nested.');
+    }
+
+    /**
+     * Test that autoLink() does not link an email address inside a URL query string
+     * with inline attributes.
+     */
+    public function testAutoLinkWithEmailAndJavascript(): void
+    {
+        $text = 'Hi www.example.com/;x/autofocus/onfocus=document.title=1337//@a.bc';
+        $expected = 'Hi <a href="http://www.example.com/;x/autofocus/onfocus=document.title=1337//@a.bc">' .
+            'www.example.com/;x/autofocus/onfocus=document.title=1337//@a.bc</a>';
+        $actual = $this->Text->autoLink($text);
+        $this->assertSame($expected, $actual);
+        $this->assertSame(1, substr_count($actual, '<a '), 'Links must not be nested.');
+    }
+
+    /**
+     * Test that autoLink() does not link an email address directly following
+     * an ampersand inside a URL.
+     */
+    public function testAutoLinkEmailAfterAmpersandInsideUrl(): void
+    {
+        $text = 'http://example.com/?a&b@example.org';
+        $expected = '<a href="http://example.com/?a&amp;b@example.org">http://example.com/?a&amp;b@example.org</a>';
+        $actual = $this->Text->autoLink($text);
+        $this->assertSame($expected, $actual);
+        $this->assertSame(1, substr_count($actual, '<a '), 'Links must not be nested.');
+    }
+
+    /**
+     * Test that email-like text inside a linked URL cannot break out of the href
+     * attribute and inject event handler attributes.
+     */
+    public function testAutoLinkEmailInsideUrlAttributeInjection(): void
+    {
+        $text = "http://x.example.com/?a='x/autofocus/onfocus=location=name//@b.com";
+        $expected = '<a href="http://x.example.com/?a=&#039;x/autofocus/onfocus=location=name//@b.com">' .
+            'http://x.example.com/?a=&#039;x/autofocus/onfocus=location=name//@b.com</a>';
+        $actual = $this->Text->autoLink($text);
+        $this->assertSame($expected, $actual);
+        $this->assertSame(1, substr_count($actual, '<a '), 'Links must not be nested.');
+    }
+
+    /**
      * test autoLink() and options.
      */
     public function testAutoLinkOptions(): void
