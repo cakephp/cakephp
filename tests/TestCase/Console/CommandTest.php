@@ -165,7 +165,7 @@ class CommandTest extends TestCase
         $command->run(['something'], $this->getMockIo(new StubConsoleOutput()));
         $this->assertTrue($command->initializeCalled);
         // Make sure args are parsed and passed to initialize
-        $this->assertEquals('something', $command->someArg);
+        $this->assertSame('something', $command->someArg);
     }
 
     /**
