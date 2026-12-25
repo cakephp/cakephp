@@ -61,6 +61,11 @@ abstract class StatusCodeBase extends ResponseBase
     }
 
     /**
+     * Assertion message
+     */
+    abstract public function toString(): string;
+
+    /**
      * Overwrites the descriptions so we can remove the automatic "expected" message
      *
      * @param mixed $other Value

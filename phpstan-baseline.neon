@@ -127,12 +127,6 @@ parameters:
 			path: src/Routing/RouteBuilder.php
 
 		-
-			message: '#^Call to method toString\(\) of internal interface PHPUnit\\Framework\\SelfDescribing from outside its root namespace PHPUnit\.$#'
-			identifier: method.internalInterface
-			count: 1
-			path: src/TestSuite/Constraint/Response/StatusCodeBase.php
-
-		-
 			message: '#^Call to method PHPUnit\\Framework\\Assert\:\:assertTrue\(\) with false and non\-falsy\-string will always evaluate to false\.$#'
 			identifier: method.impossibleType
 			count: 1
@@ -161,9 +155,3 @@ parameters:
 			identifier: constructor.unusedParameter
 			count: 1
 			path: src/View/Form/NullContext.php
-
-		-
-			message: '#^Cannot access constant class on Closure\|PDO\|resource\.$#'
-			identifier: classConstant.nonObject
-			count: 1
-			path: src/View/ViewBuilder.php

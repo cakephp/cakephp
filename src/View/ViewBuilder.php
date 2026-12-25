@@ -658,7 +658,7 @@ class ViewBuilder implements JsonSerializable
         ) {
             throw new InvalidArgumentException(sprintf(
                 'Failed serializing the `%s` %s in the `%s` view var',
-                is_resource($item) ? get_resource_type($item) : $item::class,
+                is_resource($item) ? get_resource_type($item) : get_debug_type($item),
                 is_resource($item) ? 'resource' : 'object',
                 $key,
             ));
