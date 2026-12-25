@@ -1713,6 +1713,83 @@ class BelongsToManyTest extends TestCase
         $this->assertCount(4, $results);
     }
 
+    /**
+     * Creates an association which is bound to `author_id` instead of the primary key.
+     *
+     * Article 2 has the author 3, so `SpecialTags.article_id = 2` is not one of its links.
+     */
+    protected function articlesWithBindingKey(): Table
+    {
+        $junction = $this->getTableLocator()->get('SpecialTags');
+        $junction->saveOrFail($junction->newEntity(['article_id' => 3, 'tag_id' => 1, 'extra_info' => 'own']));
+
+        $table = $this->getTableLocator()->get('Articles');
+        $table->belongsToMany('Tags', [
+            'through' => 'SpecialTags',
+            'foreignKey' => 'article_id',
+            'bindingKey' => 'author_id',
+        ]);
+
+        return $table;
+    }
+
+    /**
+     * Test that unlink() uses the custom binding key
+     */
+    public function testBindingKeyUnlink(): void
+    {
+        $table = $this->articlesWithBindingKey();
+        $this->assertTrue($table->Tags->unlink($table->get(2), [$table->Tags->get(1)]));
+
+        $links = $this->getTableLocator()->get('SpecialTags')->find()->where(['tag_id' => 1])->all();
+        $this->assertSame(['Bar'], $links->extract('extra_info')->toList());
+    }
+
+    /**
+     * Test that saving keeps existing links when using a custom binding key
+     */
+    public function testBindingKeySaveKeepsLinks(): void
+    {
+        $table = $this->articlesWithBindingKey();
+        $article = $table->get(2, contain: 'Tags');
+        $article = $table->patchEntity($article, ['tags' => ['_ids' => [1, 2]]]);
+        $this->assertNotFalse($table->save($article));
+
+        $links = $this->getTableLocator()->get('SpecialTags')->find()
+            ->where(['article_id' => 3])
+            ->orderBy(['tag_id' => 'ASC']);
+        $this->assertSame([1 => 'own', 2 => null], $links->all()->combine('tag_id', 'extra_info')->toArray());
+    }
+
+    /**
+     * Test that replaceLinks() keeps existing links when the target table uses a custom binding key
+     */
+    public function testCustomTargetBindingKeyReplaceLinks(): void
+    {
+        $junction = $this->getTableLocator()->get('ArticlesTagsBindingKeys');
+        $junction->belongsTo('Tags', [
+            'bindingKey' => 'name',
+            'foreignKey' => 'tagname',
+        ]);
+        $deleted = [];
+        $junction->getEventManager()->on('Model.afterDelete', function ($event, $entity) use (&$deleted): void {
+            $deleted[] = $entity->tagname;
+        });
+
+        $table = $this->getTableLocator()->get('Articles');
+        $table->belongsToMany('Tags', [
+            'through' => 'ArticlesTagsBindingKeys',
+            'targetForeignKey' => 'tagname',
+        ]);
+
+        $tags = $table->Tags->find()->where(['Tags.id IN' => [2, 3]])->all()->toList();
+        $this->assertTrue($table->Tags->replaceLinks($table->get(1), $tags));
+
+        $this->assertSame(['tag1'], $deleted);
+        $article = $table->get(1, contain: 'Tags');
+        $this->assertEqualsCanonicalizing(['tag2', 'tag3'], array_column($article->tags, 'name'));
+    }
+
     public function testEagerLoaderConnectionRole(): void
     {
         $this->skipIf(!extension_loaded('pdo_sqlite'), 'Skipping as SQLite extension is missing');
