@@ -694,7 +694,12 @@ class Marshaller
             ->groupBy(function ($el) use ($primary) {
                 $keys = [];
                 foreach ($primary as $key) {
-                    $keys[] = $el[$key] ?? '';
+                    $value = $el[$key] ?? '';
+                    if ($value === '') {
+                        // Without a complete key it can only be a new record.
+                        return '';
+                    }
+                    $keys[] = $value;
                 }
 
                 return implode(';', $keys);
