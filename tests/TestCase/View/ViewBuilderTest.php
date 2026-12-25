@@ -27,6 +27,7 @@ use Cake\View\Helper\HtmlHelper;
 use Cake\View\JsonView;
 use Cake\View\View;
 use Cake\View\ViewBuilder;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use TestApp\View\AppView;
 use TestApp\View\TestViewWithDefaultConfig;
@@ -530,5 +531,34 @@ class ViewBuilderTest extends TestCase
             $view->getConfig('myOption'),
             'Shallow merge replaces entire array, both assoc and non-assoc',
         );
+    }
+
+    /**
+     * testJsonSerializeInvalidViewVar()
+     */
+    #[DataProvider('invalidViewVarProvider')]
+    public function testJsonSerializeInvalidViewVar(mixed $value, string $message): void
+    {
+        $builder = new ViewBuilder();
+        $builder->setVar('item', $value);
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage($message);
+
+        $builder->jsonSerialize();
+    }
+
+    /**
+     * @return array<string, array{mixed, string}>
+     */
+    public static function invalidViewVarProvider(): array
+    {
+        return [
+            'closure' => [fn(): bool => true, 'Failed serializing the `Closure` object in the `item` view var'],
+            'resource' => [
+                fopen('php://memory', 'r'),
+                'Failed serializing the `stream` resource in the `item` view var',
+            ],
+        ];
     }
 }
