@@ -1,2 +1,13 @@
 parameters:
-	ignoreErrors: []
+	ignoreErrors:
+		-
+			message: '#^Call to an undefined method Redis\|RedisCluster\:\:connect\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: Engine/RedisEngine.php
+
+		-
+			message: '#^Call to an undefined method Redis\|RedisCluster\:\:pconnect\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: Engine/RedisEngine.php

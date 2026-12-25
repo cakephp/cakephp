@@ -272,9 +272,9 @@ class RedisEngine extends CacheEngine
             if (!empty($this->config['unix_socket'])) {
                 $return = $this->Redis->connect($this->config['unix_socket']);
             } elseif (empty($this->config['persistent'])) {
-                $return = $this->connectTransient($this->Redis, $tls . $this->config['server'], $ssl);
+                $return = $this->connectTransient($tls . $this->config['server'], $ssl);
             } else {
-                $return = $this->connectPersistent($this->Redis, $tls . $this->config['server'], $ssl);
+                $return = $this->connectPersistent($tls . $this->config['server'], $ssl);
             }
         } catch (RedisException $e) {
             if (class_exists(Log::class)) {
@@ -313,23 +313,22 @@ class RedisEngine extends CacheEngine
     /**
      * Connects to a Redis server using a new connection.
      *
-     * @param \Redis $redis Redis instance to connect.
      * @param string $server Server to connect to.
      * @param array $ssl SSL context options.
      * @throws \RedisException
      * @return bool True if Redis server was connected
      */
-    protected function connectTransient(Redis $redis, string $server, array $ssl): bool
+    protected function connectTransient(string $server, array $ssl): bool
     {
         if ($ssl === []) {
-            return $redis->connect(
+            return $this->Redis->connect(
                 $server,
                 (int)$this->config['port'],
                 (int)$this->config['timeout'],
             );
         }
 
-        return $redis->connect(
+        return $this->Redis->connect(
             $server,
             (int)$this->config['port'],
             (int)$this->config['timeout'],
@@ -343,13 +342,12 @@ class RedisEngine extends CacheEngine
     /**
      * Connects to a Redis server using a persistent connection.
      *
-     * @param \Redis $redis Redis instance to connect.
      * @param string $server Server to connect to.
      * @param array $ssl SSL context options.
      * @throws \RedisException
      * @return bool True if Redis server was connected
      */
-    protected function connectPersistent(Redis $redis, string $server, array $ssl): bool
+    protected function connectPersistent(string $server, array $ssl): bool
     {
         $persistentId = $this->config['port'] . $this->config['timeout'] . $this->config['database'];
 
@@ -359,7 +357,7 @@ class RedisEngine extends CacheEngine
         }
 
         if ($ssl === []) {
-            return $redis->pconnect(
+            return $this->Redis->pconnect(
                 $server,
                 (int)$this->config['port'],
                 (int)$this->config['timeout'],
@@ -367,7 +365,7 @@ class RedisEngine extends CacheEngine
             );
         }
 
-        return $redis->pconnect(
+        return $this->Redis->pconnect(
             $server,
             (int)$this->config['port'],
             (int)$this->config['timeout'],
