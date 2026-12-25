@@ -623,6 +623,9 @@ class Hash
                 unset($data[$key]);
 
                 if ($val) {
+                    if (!is_array($next)) {
+                        return false;
+                    }
                     $stack[] = [$val, $next];
                 }
             } elseif (!array_key_exists($key, $data) || $data[$key] != $val) {

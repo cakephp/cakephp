@@ -39,7 +39,7 @@ class FunctionsBuilder
      *
      * Driver transformations:
      *  - **Postgres**: random()
-     *  - **Sqlite**: abs(random() % 1)
+     *  - **Sqlite**: (random() & 9007199254740991) / 9007199254740992.0
      */
     public function rand(): FunctionExpression
     {

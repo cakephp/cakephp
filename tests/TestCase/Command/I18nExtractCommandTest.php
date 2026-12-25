@@ -25,6 +25,7 @@ use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
 use Cake\Console\TestSuite\StubConsoleOutput;
 use Cake\Core\Configure;
 use Cake\Core\Exception\CakeException;
+use Cake\I18n\Parser\PoFileParser;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\Filesystem;
 use stdClass;
@@ -495,6 +496,53 @@ class I18nExtractCommandTest extends TestCase
         $result = file_get_contents($this->path . DS . 'my_domain.pot');
         $expected = "#: {$file}:3\nmsgid \"One item\"\nmsgid_plural \"%d items\"\nmsgstr[0] \"\"\nmsgstr[1] \"\"";
         $this->assertStringContainsString($expected, $result);
+    }
+
+    /**
+     * The extracted msgid has to be the string that is looked up at runtime.
+     */
+    public function testExtractDoubleQuotedEscapeSequences(): void
+    {
+        $code = <<<'PHP'
+        <?php
+        echo __("Loading\u{2026}");
+        echo __("It\'s done");
+        echo __("Path C:\data");
+        echo __("Total: \$5 \"net\" \\n");
+        echo __("Caf\xc3\xa9 \303\251");
+        echo __("one\ttwo\nthree");
+        PHP;
+        $fs = new Filesystem();
+        $fs->dumpFile($this->path . DS . 'templates' . DS . 'escapes.php', $code);
+
+        $this->exec(
+            'i18n extract ' .
+            '--merge=no ' .
+            '--extract-core=no ' .
+            '--paths=' . $this->path . DS . 'templates ' .
+            '--output=' . $this->path . DS,
+        );
+        $this->assertExitSuccess();
+
+        $this->exec(
+            'i18n extract ' .
+            '--merge=no ' .
+            '--extract-core=no ' .
+            '--paths=' . $this->path . DS . 'templates ' .
+            '--output=' . $this->path . DS,
+        );
+        $this->assertExitSuccess();
+
+        $messages = (new PoFileParser())->parse($this->path . DS . 'default.pot');
+        $expected = [
+            "Loading\u{2026}",
+            'It\\\'s done',
+            'Path C:\data',
+            'Total: $5 "net" \n',
+            "Caf\xc3\xa9 \303\251",
+            "one\ttwo\nthree",
+        ];
+        $this->assertSame($expected, array_keys($messages));
     }
 
     /**

@@ -814,6 +814,10 @@ class HashTest extends TestCase
 
         $a = [0 => 'test', 'string' => null];
         $this->assertTrue(Hash::contains($a, ['test']));
+
+        $a = ['User' => 'mark', 'Post' => null];
+        $this->assertFalse(Hash::contains($a, ['User' => ['id' => 1]]));
+        $this->assertFalse(Hash::contains($a, ['Post' => ['id' => 1]]));
     }
 
     /**
