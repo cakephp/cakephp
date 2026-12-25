@@ -268,7 +268,23 @@ class TextHelper extends Helper
     {
         $text = $this->autoLinkUrls($text, $options);
 
-        return $this->autoLinkEmails($text, ['escape' => false] + $options);
+        // Link emails only outside the links created above. Matching inside them
+        // would nest links and could break out of the href attribute.
+        $linkPattern = '#(<a\s[^>]*>.*?</a>)#is';
+        $parts = preg_split($linkPattern, $text, -1, PREG_SPLIT_DELIM_CAPTURE);
+        if ($parts === false) {
+            $parts = [$text];
+        }
+        $emailOptions = ['escape' => false] + $options;
+        foreach ($parts as $i => $part) {
+            // preg_split() puts the captured links at odd indexes.
+            $isOutsideLink = $i % 2 === 0;
+            if ($isOutsideLink) {
+                $parts[$i] = $this->autoLinkEmails($part, $emailOptions);
+            }
+        }
+
+        return implode('', $parts);
     }
 
     /**
