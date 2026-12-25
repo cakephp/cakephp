@@ -974,9 +974,9 @@ class Text
                 $values[] = $value;
 
                 if (count($values) === $find) {
-                    if ($find === 3) {
+                    if (isset($values[2])) {
                         $map[] = (($values[0] % 16) * 4096) + (($values[1] % 64) * 64) + ($values[2] % 64);
-                    } else {
+                    } elseif (isset($values[1])) {
                         $map[] = (($values[0] % 32) * 64) + ($values[1] % 64);
                     }
                     $values = [];

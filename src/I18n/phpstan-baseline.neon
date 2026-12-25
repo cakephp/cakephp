@@ -13,12 +13,6 @@ parameters:
 			path: DateTime.php
 
 		-
-			message: '#^@readonly property cannot have a default value\.$#'
-			identifier: property.readOnlyByPhpDocDefaultValue
-			count: 4
-			path: Time.php
-
-		-
 			message: '#^Call to method get\(\) on an unknown class Cake\\Cache\\CacheEngineInterface\.$#'
 			identifier: class.notFound
 			count: 1

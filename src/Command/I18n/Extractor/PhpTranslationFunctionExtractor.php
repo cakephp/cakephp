@@ -194,7 +194,7 @@ class PhpTranslationFunctionExtractor implements ExtractorInterface
             '/\\\\(?:([nrtvef\\\\$"])|([0-7]{1,3})|[xX]([0-9a-fA-F]{1,2})|u\{([0-9a-fA-F]+)\})/',
             fn(array $matches): string => match (true) {
                 isset($matches[4]) => mb_chr((int)hexdec($matches[4]), 'UTF-8'),
-                isset($matches[3]) => chr((int)hexdec($matches[3])),
+                isset($matches[3]) => chr((int)hexdec($matches[3]) & 0xFF),
                 isset($matches[2]) => chr((int)octdec($matches[2]) & 0xFF),
                 default => $escapes[$matches[1]] ?? $matches[1],
             },

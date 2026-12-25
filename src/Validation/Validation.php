@@ -942,7 +942,7 @@ class Validation
     }
 
     /**
-     * @param class-string $enumClassName
+     * @param class-string<\UnitEnum> $enumClassName
      * @param array<string, mixed> $options
      */
     protected static function checkEnum(mixed $check, string $enumClassName, array $options = []): bool

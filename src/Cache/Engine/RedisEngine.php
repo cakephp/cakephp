@@ -320,6 +320,8 @@ class RedisEngine extends CacheEngine
      */
     protected function connectTransient(string $server, array $ssl): bool
     {
+        assert($this->Redis instanceof Redis);
+
         if ($ssl === []) {
             return $this->Redis->connect(
                 $server,
@@ -355,6 +357,8 @@ class RedisEngine extends CacheEngine
         if ($this->config['username'] !== null) {
             $persistentId .= ':' . $this->config['username'];
         }
+
+        assert($this->Redis instanceof Redis);
 
         if ($ssl === []) {
             return $this->Redis->pconnect(

@@ -27,8 +27,6 @@ use Stringable;
  * Extends time class provided by Chronos.
  *
  * Adds handy methods and locale-aware formatting helpers.
- *
- * @immutable
  */
 class Time extends ChronosTime implements JsonSerializable, Stringable
 {

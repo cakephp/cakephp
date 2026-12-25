@@ -149,9 +149,9 @@ class FormData implements Countable, Stringable
             $filename = $value->getClientFilename();
         } elseif (is_resource($value)) {
             $content = (string)stream_get_contents($value);
-            if (stream_is_local($value)) {
+            $metadata = stream_get_meta_data($value);
+            if (stream_is_local($value) && isset($metadata['uri'])) {
                 $finfo = new finfo(FILEINFO_MIME);
-                $metadata = stream_get_meta_data($value);
                 $uri = $metadata['uri'];
                 $contentType = (string)$finfo->file($uri);
                 $filename = basename($uri);
