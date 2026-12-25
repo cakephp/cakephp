@@ -268,14 +268,13 @@ class RedisEngine extends CacheEngine
         }
 
         try {
-            $redis = $this->createRedisInstance();
-            $this->Redis = $redis;
+            $this->Redis = $this->createRedisInstance();
             if (!empty($this->config['unix_socket'])) {
-                $return = $redis->connect($this->config['unix_socket']);
+                $return = $this->Redis->connect($this->config['unix_socket']);
             } elseif (empty($this->config['persistent'])) {
-                $return = $this->connectTransient($redis, $tls . $this->config['server'], $ssl);
+                $return = $this->connectTransient($this->Redis, $tls . $this->config['server'], $ssl);
             } else {
-                $return = $this->connectPersistent($redis, $tls . $this->config['server'], $ssl);
+                $return = $this->connectPersistent($this->Redis, $tls . $this->config['server'], $ssl);
             }
         } catch (RedisException $e) {
             if (class_exists(Log::class)) {
