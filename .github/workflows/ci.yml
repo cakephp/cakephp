@@ -196,7 +196,7 @@ jobs:
 
     - name: Setup PHP extensions cache
       id: php-ext-cache
-      uses: shivammathur/cache-extensions@566a4203069e7a8ec65272359982486cf59ce81c # 1.15.13
+      uses: shivammathur/cache-extensions@30ef46a0d5ab15b755ddba67f8240920d7f0e4ca # 1.15.14
       with:
         php-version: ${{ env.PHP_VERSION }}
         extensions: ${{ env.EXTENSIONS }}
