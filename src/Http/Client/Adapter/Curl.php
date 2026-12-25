@@ -153,6 +153,11 @@ class Curl implements AdapterInterface
         if (isset($options['proxy']['username'])) {
             $password = !empty($options['proxy']['password']) ? $options['proxy']['password'] : '';
             $out[CURLOPT_PROXYUSERPWD] = $options['proxy']['username'] . ':' . $password;
+
+            // curl logs in to the proxy with CURLOPT_PROXYUSERPWD. CURLOPT_HTTPHEADER is
+            // also sent to the destination server, so it must not repeat the credentials.
+            $proxyHeader = 'Proxy-Authorization: Basic ' . base64_encode($out[CURLOPT_PROXYUSERPWD]);
+            $out[CURLOPT_HTTPHEADER] = array_values(array_diff($headers, [$proxyHeader]));
         }
         if (isset($options['curl']) && is_array($options['curl'])) {
             // Can't use array_merge() because keys will be re-ordered.
