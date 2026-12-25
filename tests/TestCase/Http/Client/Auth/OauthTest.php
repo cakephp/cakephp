@@ -51,9 +51,6 @@ class OauthTest extends TestCase
         $auth->authentication($request, $creds);
     }
 
-    /**
-     * Test plain-text signing.
-     */
     public function testPlainTextSigning(): void
     {
         $auth = new Oauth();

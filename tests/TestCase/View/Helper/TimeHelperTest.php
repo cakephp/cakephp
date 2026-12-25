@@ -205,9 +205,6 @@ class TimeHelperTest extends TestCase
         $this->assertTimeFormat('Apr 20, 2014, 4:00 PM', $result);
     }
 
-    /**
-     * test nice with outputTimezone
-     */
     public function testNiceOutputTimezone(): void
     {
         $this->Time->setConfig('outputTimezone', 'America/Vancouver');
@@ -263,9 +260,6 @@ class TimeHelperTest extends TestCase
         }
     }
 
-    /**
-     * test toRss with outputTimezone
-     */
     public function testToRssOutputTimezone(): void
     {
         $this->Time->setConfig('outputTimezone', 'America/Vancouver');
@@ -530,9 +524,6 @@ class TimeHelperTest extends TestCase
         $this->assertStringContainsString('13:59:28', $result);
     }
 
-    /**
-     * test format with outputTimezone
-     */
     public function testFormatOutputTimezone(): void
     {
         $this->Time->setConfig('outputTimezone', 'America/Vancouver');
@@ -548,9 +539,6 @@ class TimeHelperTest extends TestCase
         $this->assertTimeFormat('1/14/10, 12:59 AM', $result);
     }
 
-    /**
-     * test i18nFormat with outputTimezone
-     */
     public function testI18nFormatOutputTimezone(): void
     {
         $this->Time->setConfig('outputTimezone', 'America/Vancouver');

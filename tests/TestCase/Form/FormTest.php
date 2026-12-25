@@ -95,9 +95,6 @@ class FormTest extends TestCase
         $this->assertCount(0, $form->getErrors());
     }
 
-    /**
-     * Test validate with custom validator
-     */
     public function testValidateCustomValidator(): void
     {
         $form = new Form();
@@ -291,9 +288,6 @@ class FormTest extends TestCase
         $this->assertNull($form->getData('nonexistent'));
     }
 
-    /**
-     * test __debugInfo
-     */
     public function testDebugInfo(): void
     {
         $form = new Form();

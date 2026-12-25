@@ -306,9 +306,6 @@ class CommandTest extends TestCase
         $this->assertEquals(['Quiet!', 'Demo Command!'], $output->messages());
     }
 
-    /**
-     * test executeCommand with arguments
-     */
     public function testExecuteCommandArguments(): void
     {
         $output = new StubConsoleOutput();
@@ -330,9 +327,6 @@ class CommandTest extends TestCase
         $this->assertEquals(['Quiet!'], $output->messages());
     }
 
-    /**
-     * test executeCommand with an instance
-     */
     public function testExecuteCommandInstance(): void
     {
         $output = new StubConsoleOutput();
@@ -343,9 +337,6 @@ class CommandTest extends TestCase
         $this->assertEquals(['Quiet!', 'Demo Command!'], $output->messages());
     }
 
-    /**
-     * test executeCommand with an abort
-     */
     public function testExecuteCommandAbort(): void
     {
         $output = new StubConsoleOutput();

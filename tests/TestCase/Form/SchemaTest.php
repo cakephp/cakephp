@@ -96,9 +96,6 @@ class SchemaTest extends TestCase
         $this->assertNull($schema->fieldType('nope'));
     }
 
-    /**
-     * test __debugInfo
-     */
     public function testDebugInfo(): void
     {
         $schema = new Schema();

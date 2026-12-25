@@ -75,9 +75,6 @@ abstract class BaseApplication implements
      */
     protected PluginCollection $plugins;
 
-    /**
-     * Container
-     */
     protected ?ContainerInterface $container = null;
 
     /**

@@ -778,9 +778,6 @@ class PaginatorHelperTest extends TestCase
         $this->assertHtml($expected, $result);
     }
 
-    /**
-     * Test sort links with combined format
-     */
     public function testSortLinksCombinedFormat(): void
     {
         $request = new ServerRequest([
@@ -1130,9 +1127,6 @@ class PaginatorHelperTest extends TestCase
         $this->assertSame($expected, $result, 'Setting prefix in options should work too.');
     }
 
-    /**
-     * test generateUrl with multiple pagination
-     */
     public function testGenerateUrlMultiplePagination(): void
     {
         $request = new ServerRequest([

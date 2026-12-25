@@ -1684,9 +1684,6 @@ class SelectQueryTest extends TestCase
         $this->assertSame(1, $query->count());
     }
 
-    /**
-     * test count with a beforeFind.
-     */
     public function testCountBeforeFind(): void
     {
         $table = $this->getTableLocator()->get('Articles');

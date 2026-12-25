@@ -38,8 +38,6 @@ abstract class AbstractDecorator
     }
 
     /**
-     * Invoke
-     *
      * @link https://secure.php.net/manual/en/language.oop5.magic.php#object.invoke
      * @param mixed ...$args Arguments for the callable.
      */

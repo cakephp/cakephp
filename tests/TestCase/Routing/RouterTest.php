@@ -894,9 +894,6 @@ class RouterTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * Test URL generation with multiple prefixes.
-     */
     public function testUrlGenerationMultiplePrefixes(): void
     {
         $routes = Router::createRouteBuilder('/');

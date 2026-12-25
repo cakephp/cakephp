@@ -169,9 +169,6 @@ class EntityContextTest extends TestCase
         $this->assertEquals($expected, $context->fieldNames());
     }
 
-    /**
-     * Test operations with no entity.
-     */
     public function testOperationsNoEntity(): void
     {
         $context = new EntityContext([

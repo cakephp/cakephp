@@ -119,9 +119,6 @@ class BasicWidgetTest extends TestCase
         $this->assertHtml($expected, $result);
     }
 
-    /**
-     * Test render with template params.
-     */
     public function testRenderTemplateParams(): void
     {
         $text = new BasicWidget(new StringTemplate([

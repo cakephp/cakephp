@@ -894,9 +894,6 @@ class RedisEngineTest extends TestCase
         Cache::delete('array', 'redis');
     }
 
-    /**
-     * Test get with default value
-     */
     public function testGetDefaultValue(): void
     {
         $redis = Cache::pool('redis');

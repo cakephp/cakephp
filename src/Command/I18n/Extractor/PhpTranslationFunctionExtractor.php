@@ -31,8 +31,6 @@ class PhpTranslationFunctionExtractor implements ExtractorInterface
     protected array $tokens = [];
 
     /**
-     * Constructor
-     *
      * @param array<string, list<string>> $functions The translation functions and the meaning of their arguments.
      */
     public function __construct(

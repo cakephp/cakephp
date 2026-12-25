@@ -499,9 +499,6 @@ class AttributesListCommandTest extends TestCase
         $this->assertOutputNotContains('attributes:');
     }
 
-    /**
-     * Test JSON format with empty results
-     */
     public function testJsonFormatEmptyResults(): void
     {
         $emptyDir = TMP . 'empty_json_test_' . uniqid() . DS;

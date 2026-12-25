@@ -326,9 +326,6 @@ class SocketTest extends TestCase
         }
     }
 
-    /**
-     * _connectSocketToSslTls
-     */
     protected function connectSocketToSslTls(): void
     {
         $this->skipIf(!extension_loaded('openssl'), 'OpenSSL is not enabled cannot test SSL.');

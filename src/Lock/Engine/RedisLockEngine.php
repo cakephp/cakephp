@@ -157,8 +157,6 @@ class RedisLockEngine extends LockEngine
     }
 
     /**
-     * Connect to a Redis Cluster.
-     *
      * @return bool True if connection was successful.
      */
     protected function connectRedisCluster(): bool

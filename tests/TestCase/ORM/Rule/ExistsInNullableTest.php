@@ -143,9 +143,6 @@ class ExistsInNullableTest extends TestCase
         $this->assertEquals(['author_id' => ['_existsIn' => 'will error']], $entity->getErrors());
     }
 
-    /**
-     * Test with saveMany
-     */
     public function testSaveMany(): void
     {
         $entities = [
@@ -201,9 +198,6 @@ class ExistsInNullableTest extends TestCase
         $this->assertInstanceOf(Entity::class, $table->save($entity));
     }
 
-    /**
-     * Test with custom message
-     */
     public function testCustomMessage(): void
     {
         $entity = new Entity([

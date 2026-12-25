@@ -76,9 +76,6 @@ class LinkProviderTest extends TestCase
         $this->assertContains($link3, $selfLinks);
     }
 
-    /**
-     * Test getLinksByRel with no matches.
-     */
     public function testGetLinksByRelNoMatches(): void
     {
         $link = new Link('/api/users', 'self');

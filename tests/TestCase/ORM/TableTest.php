@@ -3343,9 +3343,6 @@ class TableTest extends TestCase
         $this->assertCount(2, $query->all(), 'Should find rows.');
     }
 
-    /**
-     * Test delete with BelongsToMany
-     */
     public function testDeleteBelongsToMany(): void
     {
         $table = $this->getTableLocator()->get('articles');

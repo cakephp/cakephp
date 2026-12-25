@@ -72,8 +72,6 @@ class TableHelperTest extends TestCase
     }
 
     /**
-     * Test output with inconsistent keys.
-     *
      * When outputting entities or other structured data,
      * headers shouldn't need to have the same keys as it is
      * annoying to use.

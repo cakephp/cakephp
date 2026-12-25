@@ -133,9 +133,6 @@ class ConsoleOptionParserTest extends TestCase
         $this->assertEquals(['count' => '0', 'help' => false], $result[0], 'Zero parameter did not parse out');
     }
 
-    /**
-     * test addOption with an object.
-     */
     public function testAddOptionObject(): void
     {
         $parser = new ConsoleOptionParser('test', false);
@@ -702,9 +699,6 @@ class ConsoleOptionParserTest extends TestCase
         $this->assertEquals('second', $args[1]->name());
     }
 
-    /**
-     * test addArgument with an object.
-     */
     public function testAddArgumentObject(): void
     {
         $parser = new ConsoleOptionParser('test', false);

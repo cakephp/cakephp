@@ -295,9 +295,6 @@ class ComponentRegistryTest extends TestCase
         $this->assertCount(0, $eventManager->listeners('Controller.startup'));
     }
 
-    /**
-     * Test __unset.
-     */
     public function testUnset(): void
     {
         $eventManager = $this->Components->getController()->getEventManager();
