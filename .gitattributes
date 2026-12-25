@@ -50,7 +50,6 @@ mago-lint-baseline.toml export-ignore
 
 tests/composer.lock export-ignore
 tests/phpstan.neon export-ignore
-tests/phpstan-baseline.neon export-ignore
 
 # Split package files
 src/AttributeResolver/tests/ export-ignore
@@ -65,7 +64,6 @@ src/Console/phpstan.neon.dist export-ignore
 src/Console/phpstan-baseline.neon export-ignore
 src/Container/.gitattributes export-ignore
 src/Container/phpstan.neon.dist export-ignore
-src/Container/phpstan-baseline.neon export-ignore
 src/Core/.gitattributes export-ignore
 src/Core/phpstan.neon.dist export-ignore
 src/Core/phpstan-baseline.neon export-ignore
