@@ -16,6 +16,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Http\Client\Adapter;
 
 use Cake\Http\Client\Adapter\Curl;
+use Cake\Http\Client\Auth\Basic;
 use Cake\Http\Client\Exception\NetworkException;
 use Cake\Http\Client\Request;
 use Cake\Http\Client\Response;
@@ -308,6 +309,46 @@ class CurlTest extends TestCase
             CURLOPT_PROXYUSERPWD => 'frodo:one_ring',
         ];
         $this->assertSame($expected, $result);
+    }
+
+    /**
+     * Test that the proxy credentials are not sent to the destination server.
+     */
+    public function testBuildOptionsProxyCredentialsNotInHeaders(): void
+    {
+        $options = [
+            'proxy' => [
+                'proxy' => '127.0.0.1:8080',
+                'username' => 'frodo',
+                'password' => 'one_ring',
+            ],
+        ];
+        $request = new Request('https://localhost/things', 'GET');
+        $request = (new Basic())->proxyAuthentication($request, $options['proxy']);
+        $this->assertTrue($request->hasHeader('Proxy-Authorization'));
+
+        $result = $this->curl->buildOptions($request, $options);
+        $this->assertSame(['Connection: close', 'User-Agent: CakePHP'], $result[CURLOPT_HTTPHEADER]);
+        $this->assertSame('frodo:one_ring', $result[CURLOPT_PROXYUSERPWD]);
+    }
+
+    /**
+     * Test that a Proxy-Authorization header with other credentials is kept.
+     */
+    public function testBuildOptionsProxyCustomHeader(): void
+    {
+        $options = [
+            'proxy' => [
+                'proxy' => '127.0.0.1:8080',
+                'username' => 'frodo',
+                'password' => 'one_ring',
+            ],
+        ];
+        $request = new Request('http://localhost/things', 'GET', ['Proxy-Authorization' => 'Bearer token']);
+        $result = $this->curl->buildOptions($request, $options);
+
+        $this->assertContains('Proxy-Authorization: Bearer token', $result[CURLOPT_HTTPHEADER]);
+        $this->assertSame('frodo:one_ring', $result[CURLOPT_PROXYUSERPWD]);
     }
 
     /**
