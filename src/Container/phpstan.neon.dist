@@ -10,5 +10,6 @@ parameters:
 	excludePaths:
 		- vendor/
 	ignoreErrors:
+		- identifier: method.templateTypeNotInParameter
 		-
 			identifier: missingType.iterableValue

@@ -53,6 +53,7 @@ tests/phpstan.neon export-ignore
 tests/phpstan-baseline.neon export-ignore
 
 # Split package files
+src/AttributeResolver/tests/ export-ignore
 src/Cache/.gitattributes export-ignore
 src/Cache/phpstan.neon.dist export-ignore
 src/Cache/phpstan-baseline.neon export-ignore
@@ -68,6 +69,7 @@ src/Container/phpstan-baseline.neon export-ignore
 src/Core/.gitattributes export-ignore
 src/Core/phpstan.neon.dist export-ignore
 src/Core/phpstan-baseline.neon export-ignore
+src/Core/tests/ export-ignore
 src/Database/.gitattributes export-ignore
 src/Database/phpstan.neon.dist export-ignore
 src/Database/phpstan-baseline.neon export-ignore
