@@ -113,6 +113,56 @@ class EncryptedCookieMiddlewareTest extends TestCase
     }
 
     /**
+     * Test decoding fails when the names of cookies are swapped.
+     */
+    public function testDecodeRejectValueFromAnotherCookie(): void
+    {
+        $request = new ServerRequest(['url' => '/cookies/nom']);
+        $secretValue = $this->encrypt('decoded', 'aes', name: 'secret');
+        $request = $request->withCookieParams([
+            'plain' => 'always plain',
+            'secret' => $secretValue,
+            'ninja' => $secretValue,
+        ]);
+
+        $handler = new TestRequestHandler(function ($req) {
+            $this->assertSame('decoded', $req->getCookie('secret'));
+            $this->assertEmpty($req->getCookie('ninja'));
+            $this->assertSame('always plain', $req->getCookie('plain'));
+
+            return (new Response())->withHeader('called', 'yes');
+        });
+        $response = $this->middleware->process($request, $handler);
+        $this->assertSame('yes', $response->getHeaderLine('called'), 'Inner middleware not invoked');
+    }
+
+    /**
+     * Test decoding works on tokens without the encoded name scope
+     * for backwards compatibility.
+     */
+    public function testDecodeCompatiblityWithNamelessTokens(): void
+    {
+        $request = new ServerRequest(['url' => '/cookies/nom']);
+        // No name encoded which matches historical tokens
+        $secretValue = $this->encrypt('decoded', 'aes');
+        $request = $request->withCookieParams([
+            'plain' => 'always plain',
+            'secret' => $secretValue,
+            'ninja' => $secretValue,
+        ]);
+
+        $handler = new TestRequestHandler(function ($req) {
+            $this->assertSame('decoded', $req->getCookie('secret'));
+            $this->assertSame('decoded', $req->getCookie('ninja'));
+            $this->assertSame('always plain', $req->getCookie('plain'));
+
+            return (new Response())->withHeader('called', 'yes');
+        });
+        $response = $this->middleware->process($request, $handler);
+        $this->assertSame('yes', $response->getHeaderLine('called'), 'Inner middleware not invoked');
+    }
+
+    /**
      * Test encoding cookies in the set-cookie header.
      */
     public function testEncodeResponseSetCookieHeader(): void
@@ -131,7 +181,7 @@ class EncryptedCookieMiddlewareTest extends TestCase
         $this->assertTrue($cookies->has('ninja'));
         $this->assertSame(
             'shuriken',
-            $this->decrypt($cookies->get('ninja')->getValue(), 'aes'),
+            $this->decrypt($cookies->get('ninja')->getValue(), 'aes', name: 'ninja'),
         );
     }
 
@@ -150,7 +200,7 @@ class EncryptedCookieMiddlewareTest extends TestCase
         $this->assertNotSame('shuriken', $response->getCookie('ninja'));
         $this->assertSame(
             'shuriken',
-            $this->decrypt($response->getCookie('ninja')['value'], 'aes'),
+            $this->decrypt($response->getCookie('ninja')['value'], 'aes', name: 'ninja'),
         );
     }
 }

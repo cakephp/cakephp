@@ -457,6 +457,7 @@ class Text
             return implode($break, $parts);
         }
 
+        $text = ltrim($text);
         while (mb_strlen($text) > 0) {
             if ($width >= mb_strlen($text)) {
                 $parts[] = trim($text);

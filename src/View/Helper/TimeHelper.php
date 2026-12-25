@@ -218,7 +218,6 @@ class TimeHelper extends Helper
      */
     public function toQuarter(ChronosDate|DateTimeInterface|string|int $dateString): int
     {
-        /** @phpstan-ignore return.type */
         return new DateTime($dateString)->toQuarter();
     }
 

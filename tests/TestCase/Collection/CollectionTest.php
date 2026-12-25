@@ -1244,6 +1244,20 @@ class CollectionTest extends TestCase
     }
 
     /**
+     * Tests appending to a collection backed by a generator that yields nothing
+     */
+    public function testAppendToEmptyGenerator(): void
+    {
+        $collection = new Collection(['a' => 1]);
+        $this->assertSame([2], $collection->filter(fn() => false)->values()->append([2])->toList());
+        $this->assertSame(['x'], (new Collection([]))->keys()->appendItem('x')->toList());
+
+        $combined = (new Collection([1]))->append([2]);
+        $this->assertSame([1, 2], $combined->toList());
+        $this->assertSame([1, 2], $combined->toList());
+    }
+
+    /**
      * Tests that by calling compile internal iteration operations are not done
      * more than once
      */
