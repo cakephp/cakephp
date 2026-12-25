@@ -678,7 +678,7 @@ class Text
             $ellipsisLength = self::_strlen($options['ellipsis'], $options);
         }
 
-        $result = self::_substr($text, 0, $length - $ellipsisLength, $options);
+        $result = self::_substr($text, 0, max(0, $length - $ellipsisLength), $options);
 
         if (!$options['exact']) {
             if (self::_substr($text, $length - $ellipsisLength, 1, $options) !== ' ') {

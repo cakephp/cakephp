@@ -622,6 +622,9 @@ TEXT;
         $this->assertSame('http://example.com/something/…', $this->Text->truncate($text10, 30));
         $this->assertSame('1 <b>2...</b>', $this->Text->truncate('1 <b>2 345</b>', 6, ['exact' => false, 'html' => true, 'ellipsis' => '...']));
         $this->assertSame('&amp;', $this->Text->truncate('&amp;', 1, ['html' => true]));
+        $this->assertSame('…', $this->Text->truncate('Hello world', 0));
+        $this->assertSame('...', $this->Text->truncate('Hello world', 2, ['ellipsis' => '...']));
+        $this->assertSame('...', $this->Text->truncate('Hello world', 2, ['ellipsis' => '...', 'html' => true]));
 
         $text = '<p><span style="font-size: medium;"><a>Iamatestwithnospacesandhtml</a></span></p>';
         $result = $this->Text->truncate($text, 10, [
