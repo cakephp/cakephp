@@ -127,8 +127,8 @@ class TreeHelperTest extends TestCase
 
 TEXT;
         $this->assertTextEquals($expected, $output);
-        $this->assertTrue(substr_count($output, '<ul>') === substr_count($output, '</ul>'));
-        $this->assertTrue(substr_count($output, '<li>') === substr_count($output, '</li>'));
+        $this->assertSame(substr_count($output, '</ul>'), substr_count($output, '<ul>'));
+        $this->assertSame(substr_count($output, '</li>'), substr_count($output, '<li>'));
     }
 
     public function testGenerateWithFindAll(): void
