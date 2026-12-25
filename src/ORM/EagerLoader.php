@@ -793,21 +793,34 @@ class EagerLoader
      * Switches associations away from the subquery strategy when the subquery filter
      * would not describe the rows the query returned.
      *
-     * The filter groups by the source binding key and inherits the query's LIMIT, so
-     * the limit cuts the distinct keys instead of the rows. Both sets only coincide
-     * while the association is owned by the query's own repository. As soon as it hangs
-     * off another association, many rows share one key and the filter returns a
-     * different, largely disjoint set of keys.
+     * The filter runs the query a second time, reduced to the source binding key. It can
+     * return other keys, or fail, for queries with:
+     *
+     * - A LIMIT. Rows which are equal in the ORDER BY can be cut differently by both queries,
+     *   and a random order never repeats. If the association hangs off another association,
+     *   many rows share one key and the limit cuts keys instead of rows.
+     * - DISTINCT on some columns. The filter has no ORDER BY to pick the same rows.
+     * - UNION, EXCEPT or INTERSECT. Only the first query is reduced to the binding key.
+     * - An epilog. `FOR UPDATE` for example can't be combined with the GROUP BY of the filter.
      *
      * @param array<\Cake\ORM\EagerLoadable> $external The list of external associations to be loaded.
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query The query the associations are loaded for.
      */
     protected function correctSubqueryStrategy(array $external, SelectQuery $query): void
     {
-        if ($query->clause('limit') === null) {
+        $limit = $query->clause('limit');
+        $repeatable = !is_array($query->clause('distinct')) &&
+            !$query->clause('union') &&
+            !$query->clause('except') &&
+            !$query->clause('intersect') &&
+            !$query->clause('epilog');
+
+        if ($limit === null && $repeatable) {
             return;
         }
 
+        // SQL Server accepts 2100 parameters per query, so large chunks keep the subquery.
+        $keepSubquery = $repeatable && is_int($limit) && $limit > 1000;
         $primaryAlias = $query->getRepository()->getAlias();
         foreach ($external as $meta) {
             $config = $meta->getConfig();
@@ -815,7 +828,7 @@ class EagerLoader
             $strategy = $config['strategy'] ?? $instance->getStrategy();
             if (
                 $strategy !== Association::STRATEGY_SUBQUERY ||
-                $instance->getSource()->getAlias() === $primaryAlias
+                ($keepSubquery && $instance->getSource()->getAlias() === $primaryAlias)
             ) {
                 continue;
             }
