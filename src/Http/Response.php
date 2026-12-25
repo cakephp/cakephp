@@ -846,11 +846,18 @@ class Response implements ResponseInterface, Stringable
     /**
      * Create a new instance with the Content-Disposition header set.
      *
+     * A filename with non-ASCII characters, quotes or backslashes is also sent as a UTF-8
+     * encoded `filename*` parameter (RFC 6266 and RFC 8187), with an ASCII fallback in
+     * `filename` for clients that do not support it.
+     *
      * @param string $filename The name of the file as the browser will download the response
      */
     public function withDownload(string $filename): static
     {
-        return $this->withHeader('Content-Disposition', 'attachment; filename="' . $filename . '"');
+        return $this->withHeader(
+            'Content-Disposition',
+            'attachment; ' . HeaderUtility::parameterToString('filename', $filename, 'UTF-8'),
+        );
     }
 
     /**

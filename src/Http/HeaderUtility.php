@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Cake\Http;
 
+use Cake\Utility\Text;
+
 /**
  * Provides helper methods related to HTTP headers
  */
@@ -122,6 +124,36 @@ class HeaderUtility
         foreach ($matches as $match) {
             /** @phpstan-ignore-next-line */
             $return[$match[1]] = $match[3] ?? $match[2];
+        }
+
+        return $return;
+    }
+
+    /**
+     * Get the string for a header parameter, such as the `filename` of a `Content-Disposition` header.
+     *
+     * The value is sent as a quoted string transliterated to ASCII. If that changes the value and
+     * a charset is given, the original value is added as an extended parameter (RFC 8187).
+     *
+     * @param string $name The name of the header parameter
+     * @param string $value The value of the header parameter
+     * @param string|null $charset The charset of the value, or null to send only the quoted string
+     * @return string
+     * @internal
+     */
+    public static function parameterToString(string $name, string $value, ?string $charset = null): string
+    {
+        $fallback = str_replace(['"', '\\', "\r", "\n"], '', $value);
+        if (preg_match('//u', $fallback)) {
+            $fallback = Text::transliterate($fallback);
+        }
+        // Replace what transliteration left that a quoted string can't hold
+        $pattern = '/[^\x20-\x7e]/';
+        $fallback = (string)(preg_replace($pattern . 'u', '_', $fallback) ?? preg_replace($pattern, '_', $fallback));
+
+        $return = sprintf('%s="%s"', $name, $fallback);
+        if ($charset !== null && $value !== $fallback) {
+            $return .= sprintf("; %s*=%s''%s", $name, strtolower($charset), rawurlencode($value));
         }
 
         return $return;
