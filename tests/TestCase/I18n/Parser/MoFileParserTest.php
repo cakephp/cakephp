@@ -57,7 +57,7 @@ class MoFileParserTest extends TestCase
                     '' => '%d = 1 (from core translated)',
                 ],
             ],
-            '%d = 0 or > 1 (from core)' => [
+            'p:%d = 0 or > 1 (from core)' => [
                 '_context' => [
                     '' => [
                         '%d = 1 (from core translated)',
@@ -94,7 +94,7 @@ class MoFileParserTest extends TestCase
                     '' => '%d ends with any # (from core translated)',
                 ],
             ],
-            '%d = 0 or > 1 (from core)' => [
+            'p:%d = 0 or > 1 (from core)' => [
                 '_context' => [
                     '' => [
                         '%d ends with any # (from core translated)',
@@ -125,7 +125,7 @@ class MoFileParserTest extends TestCase
                     '' => '%d is 1 (from core translated)',
                 ],
             ],
-            '%d = 0 or > 1 (from core)' => [
+            'p:%d = 0 or > 1 (from core)' => [
                 '_context' => [
                     '' => [
                         '%d is 1 (from core translated)',
@@ -164,7 +164,7 @@ class MoFileParserTest extends TestCase
                     'Another Context' => '%d = 1 (translated)',
                 ],
             ],
-            '%d = 0 or > 1' => [
+            'p:%d = 0 or > 1' => [
                 '_context' => [
                     'Another Context' => [
                         0 => '%d = 1 (translated)',
@@ -177,7 +177,7 @@ class MoFileParserTest extends TestCase
                     '' => '%-5d = 1 (translated)',
                 ],
             ],
-            '%-5d = 0 or > 1' => [
+            'p:%-5d = 0 or > 1' => [
                 '_context' => [
                     '' => [
                         '%-5d = 1 (translated)',
@@ -186,6 +186,46 @@ class MoFileParserTest extends TestCase
                 ],
             ],
         ];
+        $this->assertEquals($expected, $messages);
+    }
+
+    /**
+     * Tests parsing a file that uses the same text as the plural of one message and as another message
+     */
+    public function testParsePluralIsAlsoSingularMessage(): void
+    {
+        $parser = new MoFileParser();
+        $file = $this->path . 'ru' . DS . 'shared_plural.mo';
+        $messages = $parser->parse($file);
+        $expected = [
+            'User' => [
+                '_context' => [
+                    '' => '{0} пользователь',
+                    'admin' => '{0} администратор',
+                ],
+            ],
+            'p:Users' => [
+                '_context' => [
+                    '' => [
+                        '{0} пользователь',
+                        '{0} пользователя',
+                        '{0} пользователей',
+                    ],
+                    'admin' => [
+                        '{0} администратор',
+                        '{0} администратора',
+                        '{0} администраторов',
+                    ],
+                ],
+            ],
+            'Users' => [
+                '_context' => [
+                    '' => 'Пользователи',
+                    'admin' => 'Администраторы',
+                ],
+            ],
+        ];
+        unset($messages['']);
         $this->assertEquals($expected, $messages);
     }
 }
