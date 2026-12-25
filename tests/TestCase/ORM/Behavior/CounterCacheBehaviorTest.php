@@ -538,6 +538,40 @@ class CounterCacheBehaviorTest extends TestCase
     }
 
     /**
+     * Tests changing one column of a composite key, and setting it to null.
+     */
+    public function testCompositeKeyUpdate(): void
+    {
+        $this->post->belongsTo('UserCategoryPosts', [
+            'bindingKey' => ['category_id', 'user_id'],
+            'foreignKey' => ['category_id', 'user_id'],
+        ]);
+        $this->post->getAssociation('UserCategoryPosts')->setTarget($this->userCategoryPosts);
+        $this->post->addBehavior('CounterCache', [
+            'UserCategoryPosts' => ['post_count'],
+        ]);
+        $counts = fn(): array => $this->userCategoryPosts->find()
+            ->orderBy(['id' => 'ASC'])
+            ->all()
+            ->extract('post_count')
+            ->toList();
+
+        // From category 1 to category 2 of the same user
+        $post = $this->post->get(1);
+        $post->category_id = 2;
+        $this->assertNotFalse($this->post->save($post));
+        $this->assertSame([0, 2, 1], $counts());
+
+        $post->category_id = null;
+        $this->assertNotFalse($this->post->save($post));
+        $this->assertSame([0, 1, 1], $counts());
+
+        $post = $this->post->newEntity(['title' => 'No user', 'category_id' => 1, 'published' => false]);
+        $this->assertNotFalse($this->post->save($post));
+        $this->assertSame([0, 1, 1], $counts());
+    }
+
+    /**
      * Testing the ignore if dirty option
      */
     public function testIgnoreDirty(): void
@@ -619,6 +653,24 @@ class CounterCacheBehaviorTest extends TestCase
         $this->assertSame(10, $user->get('post_count'));
         $this->assertSame(2, $user->get('comment_count'));
         $this->assertSame(1, $user->get('posts_published'));
+    }
+
+    /**
+     * Testing the ignore if dirty option when the association isn't loaded
+     */
+    public function testIgnoreDirtyWithoutAssociation(): void
+    {
+        $this->post->belongsTo('Users');
+        $this->post->addBehavior('CounterCache', [
+            'Users' => [
+                'post_count' => [
+                    'ignoreDirty' => true,
+                ],
+            ],
+        ]);
+
+        $this->assertNotFalse($this->post->save($this->_getEntity()));
+        $this->assertSame(3, $this->_getUser(1)->get('post_count'));
     }
 
     public function testUpdateCounterCache(): void
