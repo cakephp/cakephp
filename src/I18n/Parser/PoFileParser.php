@@ -96,14 +96,22 @@ class PoFileParser
                 $item = $defaults;
                 $stage = [];
             } elseif (str_starts_with($line, 'msgid "')) {
-                // We start a new msg so save previous
-                $this->_addMessage($messages, $item);
+                if ($item['ids']) {
+                    // We start a new msg so save previous
+                    $this->_addMessage($messages, $item);
+                    $item = $defaults;
+                }
                 $item['ids']['singular'] = substr($line, 7, -1);
                 $stage = ['ids', 'singular'];
             } elseif (str_starts_with($line, 'msgstr "')) {
                 $item['translated'] = substr($line, 8, -1);
                 $stage = ['translated'];
             } elseif (str_starts_with($line, 'msgctxt "')) {
+                if ($item['translated'] !== null) {
+                    // The context belongs to the next msg so save previous
+                    $this->_addMessage($messages, $item);
+                    $item = $defaults;
+                }
                 $item['context'] = substr($line, 9, -1);
                 $stage = ['context'];
             } elseif ($line[0] === '"') {

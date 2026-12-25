@@ -157,6 +157,49 @@ class PoFileParserTest extends TestCase
     }
 
     /**
+     * Test parsing a file without empty lines between the messages
+     */
+    public function testParseWithoutEmptyLines(): void
+    {
+        $parser = new PoFileParser();
+        $file = $this->path . 'fr' . DS . 'adjacent.po';
+        $messages = $parser->parse($file);
+
+        $expected = [
+            '{0} file' => [
+                '_context' => [
+                    '' => '{0} fichier',
+                ],
+            ],
+            'p:{0} files' => [
+                '_context' => [
+                    '' => [
+                        '{0} fichier',
+                        '{0} fichiers',
+                    ],
+                ],
+            ],
+            'Save' => [
+                '_context' => [
+                    '' => 'Enregistrer',
+                ],
+            ],
+            'Open' => [
+                '_context' => [
+                    '' => 'Ouvrir',
+                    'state' => 'Ouvert',
+                ],
+            ],
+            'Close' => [
+                '_context' => [
+                    '' => 'Fermer',
+                ],
+            ],
+        ];
+        $this->assertEquals($expected, $messages);
+    }
+
+    /**
      * Test parsing a file with message context on some msgid values.
      *
      * This behavior is not ideal, but more thorough solutions
