@@ -183,4 +183,20 @@ class ContentTypeNegotiationTest extends TestCase
         $expected = ['en-us', 'en-ca', 'pt-br'];
         $this->assertEquals($expected, $content->acceptedLanguages($request));
     }
+
+    public function testZeroQualityIsNotAccepted(): void
+    {
+        $content = new ContentTypeNegotiation();
+        foreach (['q=0', 'q=0.0', 'q=0.000'] as $quality) {
+            $request = new ServerRequest([
+                'url' => '/dashboard',
+                'environment' => [
+                    'HTTP_ACCEPT' => 'application/json,application/xml;' . $quality,
+                    'HTTP_ACCEPT_LANGUAGE' => 'en-US,fr;' . $quality,
+                ],
+            ]);
+            $this->assertNull($content->preferredType($request, ['application/xml']), $quality);
+            $this->assertFalse($content->acceptLanguage($request, 'fr'), $quality);
+        }
+    }
 }

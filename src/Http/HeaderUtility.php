@@ -97,7 +97,7 @@ class HeaderUtility
             }
 
             $accept[$prefValue] ??= [];
-            if ($prefValue) {
+            if (!preg_match('/^0(\.0{0,3})?$/', $prefValue)) {
                 $accept[$prefValue][] = $value;
             }
         }
