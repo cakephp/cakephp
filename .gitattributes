@@ -103,5 +103,4 @@ src/Utility/phpstan.neon.dist export-ignore
 src/Utility/phpstan-baseline.neon export-ignore
 src/Validation/.gitattributes export-ignore
 src/Validation/phpstan.neon.dist export-ignore
-src/Validation/phpstan-baseline.neon export-ignore
 src/Validation/tests/ export-ignore
