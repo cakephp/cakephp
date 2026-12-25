@@ -156,7 +156,7 @@ class SchemaLoaderTest extends TestCase
             'database' => $this->truncateDbFile,
         ]);
         $connection = ConnectionManager::get('test_schema_loader');
-        assert($connection instanceof Connection);
+        $this->assertInstanceOf(Connection::class, $connection);
         $driver = $connection->getWriteDriver();
 
         $queries = $this->captureQueries($driver, function (): void {
@@ -193,12 +193,12 @@ class SchemaLoaderTest extends TestCase
         $table = $schema->describe('schema_generator');
 
         $constraint = $table->constraint('checked_relation_id');
-        assert($constraint instanceof CheckConstraint);
+        $this->assertInstanceOf(CheckConstraint::class, $constraint);
         $this->assertSame('checked_relation_id', $constraint->getName());
         $this->assertSame('relation_id > 1', $constraint->getExpression());
 
         $key = $table->constraint('relation_fk');
-        assert($key instanceof ForeignKey);
+        $this->assertInstanceOf(ForeignKey::class, $key);
         $this->assertSame('relation_fk', $key->getName());
         $this->assertEquals(['relation_id'], $key->getColumns());
     }
