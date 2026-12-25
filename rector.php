@@ -31,6 +31,26 @@ return RectorConfig::configure()
         typeDeclarations: true,
     )
 
+    ->withRules([
+        \Rector\PHPUnit\CodeQuality\Rector\Foreach_\SimplifyForeachInstanceOfRector::class,
+        \Rector\PHPUnit\CodeQuality\Rector\FuncCall\AssertFuncCallToPHPUnitAssertRector::class,
+        \Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertCompareOnCountableWithMethodToAssertCountRector::class,
+        \Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertComparisonToSpecificMethodRector::class,
+        \Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertEmptyNullableObjectToAssertInstanceofRector::class,
+        \Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertEqualsToSameRector::class,
+        \Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertFalseStrposToContainsRector::class,
+        \Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertInstanceOfComparisonRector::class,
+        \Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertIssetToSpecificMethodRector::class,
+        \Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertNotOperatorRector::class,
+        \Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertSameBoolNullToSpecificMethodRector::class,
+        \Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertSameTrueFalseToAssertTrueFalseRector::class,
+        \Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertTrueFalseToSpecificMethodRector::class,
+        \Rector\PHPUnit\CodeQuality\Rector\MethodCall\FlipAssertRector::class,
+        \Rector\PHPUnit\CodeQuality\Rector\MethodCall\UseSpecificWillMethodRector::class,
+        \Rector\PHPUnit\CodeQuality\Rector\MethodCall\UseSpecificWithMethodRector::class,
+        \Rector\PHPUnit\PHPUnit60\Rector\MethodCall\GetMockBuilderGetMockToCreateMockRector::class,
+    ])
+
     ->withSkip([
         __DIR__ . '/tests/test_app/templates',
         __DIR__ . '/tests/test_app/Plugin/TestPlugin/templates',
@@ -68,6 +88,17 @@ return RectorConfig::configure()
             __DIR__ . '/tests/TestCase/Http/ServerRequestTest.php',
             __DIR__ . '/tests/TestCase/Http/MessageTraitTest.php',
             __DIR__ . '/tests/TestCase/ORM/EntityTest.php',
+        ],
+        \Rector\PHPUnit\CodeQuality\Rector\FuncCall\AssertFuncCallToPHPUnitAssertRector::class => [
+            // assert() narrows types there, it is not an assertion of a test
+            __DIR__ . '/src/TestSuite/TestCase.php',
+        ],
+        \Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertIssetToSpecificMethodRector::class => [
+            // isset() on a nested key, skipped by the rule since rectorphp/rector-phpunit#901
+            __DIR__ . '/tests/TestCase/Core/Configure/Engine/IniConfigTest.php',
+            __DIR__ . '/tests/TestCase/Http/ServerRequestTest.php',
+            __DIR__ . '/tests/TestCase/I18n/DateTimeTest.php',
+            __DIR__ . '/tests/TestCase/Utility/HashTest.php',
         ],
         \Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class => [
             // tests of class names and callables given as strings
