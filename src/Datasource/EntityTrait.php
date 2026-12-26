@@ -608,6 +608,9 @@ trait EntityTrait
         }
 
         $fields = EntityMetadata::getFieldDefaults(static::class, self::class)['hidden'];
+        if ($this->hidden === []) {
+            return $fields;
+        }
 
         return $fields === [] ? $this->hidden : array_unique(array_merge($this->hidden, $fields));
     }
