@@ -1928,15 +1928,21 @@ class EntityWithConcretePropertiesTest extends TestCase
     }
 
     /**
-     * The state object must stay inaccessible even when a column has the same name.
+     * Subclasses can access the state even when a field has the same name.
      */
     public function testEntityStateIsRestricted(): void
     {
-        $entity = new Entity(['id' => 1]);
+        $entity = new class (['id' => 1]) extends Entity {
+            public function usesSharedState(): bool
+            {
+                return $this->entityState === $this->getEntityState();
+            }
+        };
         $this->assertFalse($entity->has('entityState'));
         $this->assertNull($entity->get('entityState'));
         $entity->set('entityState', 'data');
         $this->assertSame('data', $entity->get('entityState'));
+        $this->assertTrue($entity->usesSharedState());
         $entity->unset('entityState');
         $this->assertSame(['id'], $entity->getDirty());
     }

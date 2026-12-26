@@ -34,7 +34,7 @@ trait EntityTrait
     /**
      * Allocated on the first write, including for classes that use this trait directly.
      */
-    private ?EntityState $entityState = null;
+    protected ?EntityState $entityState = null;
 
     /**
      * Hold values fields which do not have corresponding class properties.
@@ -107,7 +107,7 @@ trait EntityTrait
     /**
      * Create state only on demand so empty entities and reads need no allocation.
      */
-    private function getEntityState(): EntityState
+    protected function getEntityState(): EntityState
     {
         return $this->entityState ??= new EntityState();
     }
