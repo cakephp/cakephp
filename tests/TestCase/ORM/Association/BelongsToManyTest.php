@@ -1714,11 +1714,12 @@ class BelongsToManyTest extends TestCase
     }
 
     /**
-     * Creates an association which is bound to `author_id` instead of the primary key.
+     * Associates Articles with Tags through `author_id` instead of the primary key, and links article 2 to tag 1.
      *
-     * Article 2 has the author 3, so `SpecialTags.article_id = 2` is not one of its links.
+     * Article 2 has the author 3, so its link has `article_id = 3`. The fixture also has a link of tag 1
+     * with `article_id = 2`. It only matches the primary key of article 2 and is not one of its links.
      */
-    protected function articlesWithBindingKey(): Table
+    protected function setupTagsWithAuthorIdAsBindingKey(): Table
     {
         $junction = $this->getTableLocator()->get('SpecialTags');
         $junction->saveOrFail($junction->newEntity(['article_id' => 3, 'tag_id' => 1, 'extra_info' => 'own']));
@@ -1738,9 +1739,11 @@ class BelongsToManyTest extends TestCase
      */
     public function testBindingKeyUnlink(): void
     {
-        $table = $this->articlesWithBindingKey();
+        $table = $this->setupTagsWithAuthorIdAsBindingKey();
         $this->assertTrue($table->Tags->unlink($table->get(2), [$table->Tags->get(1)]));
 
+        // Looking up the link by the primary key of article 2 would delete the unrelated record
+        // with `article_id = 2` ('Bar') and leave the link of the article ('own').
         $links = $this->getTableLocator()->get('SpecialTags')->find()->where(['tag_id' => 1])->all();
         $this->assertSame(['Bar'], $links->extract('extra_info')->toList());
     }
@@ -1750,11 +1753,12 @@ class BelongsToManyTest extends TestCase
      */
     public function testBindingKeySaveKeepsLinks(): void
     {
-        $table = $this->articlesWithBindingKey();
+        $table = $this->setupTagsWithAuthorIdAsBindingKey();
         $article = $table->get(2, contain: 'Tags');
         $article = $table->patchEntity($article, ['tags' => ['_ids' => [1, 2]]]);
         $this->assertNotFalse($table->save($article));
 
+        // Tag 1 was linked before. If save() doesn't recognize this link, it deletes it.
         $links = $this->getTableLocator()->get('SpecialTags')->find()
             ->where(['article_id' => 3])
             ->orderBy(['tag_id' => 'ASC']);
