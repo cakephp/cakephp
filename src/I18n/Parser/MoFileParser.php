@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\I18n\Parser;
 
 use Cake\Core\Exception\CakeException;
+use Cake\I18n\Translator;
 
 /**
  * Parses file in MO format
@@ -137,14 +138,14 @@ class MoFileParser
             if ($context !== null) {
                 $messages[$singularId]['_context'][$context] = $singular;
                 if ($pluralId !== null) {
-                    $messages[$pluralId]['_context'][$context] = $plurals;
+                    $messages[Translator::PLURAL_PREFIX . $pluralId]['_context'][$context] = $plurals;
                 }
                 continue;
             }
 
             $messages[$singularId]['_context'][''] = $singular;
             if ($pluralId !== null) {
-                $messages[$pluralId]['_context'][''] = $plurals;
+                $messages[Translator::PLURAL_PREFIX . $pluralId]['_context'][''] = $plurals;
             }
         }
 

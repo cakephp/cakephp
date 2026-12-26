@@ -99,6 +99,20 @@ class I18nTest extends TestCase
     }
 
     /**
+     * Tests that a .mo file can use the same text as the plural of one message and as another message
+     */
+    public function testGetTranslatorLoadMoFilePluralIsAlsoSingularMessage(): void
+    {
+        I18n::setLocale('ru');
+
+        $this->assertSame('Пользователи', __d('shared_plural', 'Users'));
+        $this->assertSame('1 пользователь', __dn('shared_plural', 'User', 'Users', 1, 1));
+        $this->assertSame('3 пользователя', __dn('shared_plural', 'User', 'Users', 3, 3));
+        $this->assertSame('5 пользователей', __dn('shared_plural', 'User', 'Users', 5, 5));
+        $this->assertSame('5 администраторов', __dxn('shared_plural', 'admin', 'User', 'Users', 5, 5));
+    }
+
+    /**
      * Tests that plural rules are correctly used for the English language
      * using the sprintf formatter
      */
