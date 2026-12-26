@@ -3166,7 +3166,10 @@ class SelectQueryTest extends TestCase
                 'wd' => $query->func()->weekday('created'),
                 'dow' => $query->func()->dayOfWeek('created'),
                 'addDays' => $query->func()->dateAdd('created', 2, 'day'),
-                'substractYears' => $query->func()->dateAdd('created', -2, 'year'),
+                'subtractYears' => $query->func()->dateAdd('created', -2, 'year'),
+                'addHours' => $query->func()->dateAdd('created', 5, 'hour'),
+                'addWeeks' => $query->func()->dateAdd('created', 2, 'week'),
+                'subtractWeeks' => $query->func()->dateAdd('created', -1, 'week'),
             ])
             ->from('comments')
             ->where(['created' => '2007-03-18 10:45:23'])
@@ -3174,7 +3177,10 @@ class SelectQueryTest extends TestCase
             ->fetchAll('assoc');
 
         $result[0]['addDays'] = substr($result[0]['addDays'], 0, 10);
-        $result[0]['substractYears'] = substr($result[0]['substractYears'], 0, 10);
+        $result[0]['subtractYears'] = substr($result[0]['subtractYears'], 0, 10);
+        $result[0]['addHours'] = substr($result[0]['addHours'], 0, 19);
+        $result[0]['addWeeks'] = substr((string)$result[0]['addWeeks'], 0, 19);
+        $result[0]['subtractWeeks'] = substr((string)$result[0]['subtractWeeks'], 0, 19);
 
         $expected = [
             'd' => 18,
@@ -3186,7 +3192,10 @@ class SelectQueryTest extends TestCase
             'wd' => 1, // Sunday
             'dow' => 1,
             'addDays' => '2007-03-20',
-            'substractYears' => '2005-03-18',
+            'subtractYears' => '2005-03-18',
+            'addHours' => '2007-03-18 15:45:23',
+            'addWeeks' => '2007-04-01 10:45:23',
+            'subtractWeeks' => '2007-03-11 10:45:23',
         ];
 
         $driver = $this->connection->getDriver();

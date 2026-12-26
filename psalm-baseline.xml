@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.44.0@810b702c46c6ea83f85d37235b687ac99ddddbec">
+<files psalm-version="7.46.0@69850554cd4efebc0a06623f867636578b9e2982">
+  <file src="src/Collection/CollectionTrait.php">
+    <InvalidReturnType>
+      <code><![CDATA[\Cake\Collection\CollectionInterface<int, array<mixed>>]]></code>
+    </InvalidReturnType>
+  </file>
   <file src="src/View/StringTemplate.php">
     <InvalidArgument>
       <code><![CDATA[$replace]]></code>

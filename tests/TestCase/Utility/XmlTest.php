@@ -1164,6 +1164,44 @@ XML;
     }
 
     /**
+     * Tests enums in attributes and in the `@` text of an element.
+     */
+    public function testEnumAttributes(): void
+    {
+        $xml = [
+            'root' => [
+                '@status' => ArticleStatus::Published,
+                'tag' => [
+                    '@' => NonBacked::Basic,
+                    '@priority' => Priority::Medium,
+                ],
+                'item' => [
+                    ['@' => ArticleStatus::Unpublished],
+                    ['@' => Priority::High],
+                ],
+            ],
+        ];
+        $expected = <<<XML
+<?xml version="1.0" encoding="UTF-8"?>
+<root status="Y">
+  <tag priority="2">Basic</tag>
+  <item>N</item>
+  <item>3</item>
+</root>
+XML;
+        $xmlResponse = Xml::fromArray($xml);
+        $this->assertXmlStringEqualsXmlString($expected, $xmlResponse->asXML());
+
+        $xml = ['root' => ['tag' => ['backed' => Priority::Medium, 'non-backed' => NonBacked::Basic]]];
+        $expected = <<<XML
+<?xml version="1.0" encoding="UTF-8"?>
+<root><tag backed="2" non-backed="Basic"/></root>
+XML;
+        $xmlResponse = Xml::fromArray($xml, ['format' => 'attributes']);
+        $this->assertXmlStringEqualsXmlString($expected, $xmlResponse->asXML());
+    }
+
+    /**
      * test that CDATA blocks don't get screwed up by SimpleXml
      */
     public function testCdata(): void

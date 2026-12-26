@@ -349,14 +349,10 @@ class Xml
                 }
 
                 if (!is_array($value)) {
-                    if (is_bool($value)) {
-                        $value = (int)$value;
-                    } elseif ($value === null) {
-                        $value = '';
-                    }
+                    $value = static::textValue($value);
                     if (str_contains($key, 'xmlns:')) {
                         assert($node instanceof DOMElement);
-                        $node->setAttributeNS('http://www.w3.org/2000/xmlns/', $key, (string)$value);
+                        $node->setAttributeNS('http://www.w3.org/2000/xmlns/', $key, $value);
                         continue;
                     }
                     if (!str_starts_with($key, '@') && $format === 'tags') {
@@ -368,16 +364,9 @@ class Xml
                             if ($child === false) {
                                 throw new XmlException(sprintf('Invalid XML element name `%s`', $key));
                             }
-                            if ($value instanceof BackedEnum) {
-                                $value = (string)$value->value;
-                            } elseif ($value instanceof UnitEnum) {
-                                $value = $value->name;
-                            } else {
-                                $value = (string)$value;
-                            }
                             $child->appendChild(new DOMText($value));
                         } else {
-                            $child = $dom->createElement($key, (string)$value);
+                            $child = $dom->createElement($key, $value);
                             if ($child === false) {
                                 throw new XmlException(sprintf('Invalid XML element name `%s`', $key));
                             }
@@ -391,7 +380,7 @@ class Xml
                         if ($attribute === false) {
                             throw new XmlException(sprintf('Invalid XML attribute name `%s`', $key));
                         }
-                        $attribute->appendChild($dom->createTextNode((string)$value));
+                        $attribute->appendChild($dom->createTextNode($value));
                         $node->appendChild($attribute);
                     }
                 } else {
@@ -439,7 +428,7 @@ class Xml
         }
         if (is_array($value)) {
             if (isset($value['@'])) {
-                $childValue = (string)$value['@'];
+                $childValue = static::textValue($value['@']);
                 unset($value['@']);
             }
             if (isset($value['xmlns:'])) {
@@ -447,12 +436,7 @@ class Xml
                 unset($value['xmlns:']);
             }
         } elseif ($value !== null && $value !== '') {
-            $childValue = match (true) {
-                $value instanceof BackedEnum => (string)$value->value,
-                $value instanceof UnitEnum => $value->name,
-                is_bool($value) => (string)(int)$value,
-                default => (string)$value,
-            };
+            $childValue = static::textValue($value);
         }
 
         $child = $dom->createElement($key);
@@ -466,6 +450,21 @@ class Xml
 
         static::doFromArray($dom, $child, $value, $format);
         $node->appendChild($child);
+    }
+
+    /**
+     * Converts a scalar or enum value to the text written in an element or attribute.
+     *
+     * @param mixed $value The value to convert
+     */
+    protected static function textValue(mixed $value): string
+    {
+        return match (true) {
+            $value instanceof BackedEnum => (string)$value->value,
+            $value instanceof UnitEnum => $value->name,
+            is_bool($value) => (string)(int)$value,
+            default => (string)$value,
+        };
     }
 
     /**

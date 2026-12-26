@@ -2733,6 +2733,15 @@ class CollectionTest extends TestCase
     }
 
     /**
+     * Tests transpose with an empty collection
+     */
+    public function testTransposeEmpty(): void
+    {
+        $collection = new Collection([]);
+        $this->assertSame([], $collection->transpose()->toList());
+    }
+
+    /**
      * Yields all the elements as passed
      *
      * @param iterable $items the elements to be yielded

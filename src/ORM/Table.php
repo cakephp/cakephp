@@ -2074,13 +2074,11 @@ class Table implements
      */
     public function exists(ExpressionInterface|Closure|array|string|null $conditions): bool
     {
-        return (bool)count(
-            $this->unhydratedFind()
+        return $this->unhydratedFind()
             ->select(['existing' => 1])
             ->where($conditions)
             ->limit(1)
-            ->toArray(),
-        );
+            ->toArray() !== [];
     }
 
     /**
