@@ -1207,6 +1207,10 @@ trait CollectionTrait
     public function transpose(): CollectionInterface
     {
         $arrayValue = $this->toList();
+        if ($arrayValue === []) {
+            return $this->newCollection([]); // @phpstan-ignore return.type
+        }
+
         /** @phpstan-ignore argument.type (transpose requires array values) */
         $length = count(current($arrayValue));
         $result = [];

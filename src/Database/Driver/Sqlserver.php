@@ -35,6 +35,7 @@ use Cake\Database\Statement\SqlserverStatement;
 use Cake\Database\StatementInterface;
 use InvalidArgumentException;
 use PDO;
+use Throwable;
 
 /**
  * SQLServer driver.
@@ -164,20 +165,28 @@ class Sqlserver extends Driver
         }
 
         $this->pdo = $this->createPdo($dsn, $config);
-        if (!empty($config['init'])) {
-            foreach ((array)$config['init'] as $command) {
-                $this->pdo->exec($command);
+
+        try {
+            if (!empty($config['init'])) {
+                foreach ((array)$config['init'] as $command) {
+                    $this->pdo->exec($command);
+                }
             }
-        }
-        if (!empty($config['settings']) && is_array($config['settings'])) {
-            foreach ($config['settings'] as $key => $value) {
-                $this->pdo->exec("SET {$key} {$value}");
+            if (!empty($config['settings']) && is_array($config['settings'])) {
+                foreach ($config['settings'] as $key => $value) {
+                    $this->pdo->exec("SET {$key} {$value}");
+                }
             }
-        }
-        if (!empty($config['attributes']) && is_array($config['attributes'])) {
-            foreach ($config['attributes'] as $key => $value) {
-                $this->pdo->setAttribute($key, $value);
+            if (!empty($config['attributes']) && is_array($config['attributes'])) {
+                foreach ($config['attributes'] as $key => $value) {
+                    $this->pdo->setAttribute($key, $value);
+                }
             }
+        } catch (Throwable $e) {
+            // Otherwise the next statement would use a partially configured connection.
+            $this->disconnect();
+
+            throw $e;
         }
     }
 

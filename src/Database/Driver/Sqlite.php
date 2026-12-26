@@ -27,6 +27,7 @@ use Cake\Database\Schema\SqliteSchemaDialect;
 use Cake\Database\Statement\SqliteStatement;
 use InvalidArgumentException;
 use PDO;
+use Throwable;
 
 /**
  * Class Sqlite
@@ -148,10 +149,17 @@ class Sqlite extends Driver
             // phpcs:enable
         }
 
-        if (!empty($config['init'])) {
-            foreach ((array)$config['init'] as $command) {
-                $this->pdo->exec($command);
+        try {
+            if (!empty($config['init'])) {
+                foreach ((array)$config['init'] as $command) {
+                    $this->pdo->exec($command);
+                }
             }
+        } catch (Throwable $e) {
+            // Otherwise the next statement would use a partially configured connection.
+            $this->disconnect();
+
+            throw $e;
         }
     }
 
@@ -307,10 +315,15 @@ class Sqlite extends Driver
                 break;
             case 'DATE_ADD':
                 $expression
-                    ->setName('DATE')
+                    ->setName('DATETIME')
                     ->setConjunction(',')
                     ->iterateParts(function ($p, $key) {
                         if ($key === 1) {
+                            // SQLite has no modifier for weeks
+                            if (is_string($p) && preg_match('/^(-?[0-9]+) weeks?$/i', $p, $matches)) {
+                                $p = (int)$matches[1] * 7 . ' days';
+                            }
+
                             return ['value' => $p, 'type' => null];
                         }
 

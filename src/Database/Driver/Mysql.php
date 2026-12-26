@@ -28,6 +28,7 @@ use Cake\Database\Schema\SchemaDialect;
 use Cake\Database\StatementInterface;
 use PDO;
 use Pdo\Mysql as PdoMysql;
+use Throwable;
 use function Cake\Core\deprecationWarning;
 
 /**
@@ -251,10 +252,17 @@ class Mysql extends Driver
 
         $this->pdo = $this->createPdo($dsn, $config);
 
-        if (!empty($config['init'])) {
-            foreach ((array)$config['init'] as $command) {
-                $this->pdo->exec($command);
+        try {
+            if (!empty($config['init'])) {
+                foreach ((array)$config['init'] as $command) {
+                    $this->pdo->exec($command);
+                }
             }
+        } catch (Throwable $e) {
+            // Otherwise the next statement would use a partially configured connection.
+            $this->disconnect();
+
+            throw $e;
         }
     }
 
