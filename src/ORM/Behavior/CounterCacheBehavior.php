@@ -137,13 +137,13 @@ class CounterCacheBehavior extends Behavior
 
                 $registryAlias = $assoc->getTarget()->getRegistryAlias();
                 $entityAlias = $assoc->getProperty();
-                /** @var \Cake\Datasource\EntityInterface $assocEntity */
                 $assocEntity = $entity->$entityAlias;
 
                 if (
                     !is_callable($config) &&
                     isset($config['ignoreDirty']) &&
                     $config['ignoreDirty'] === true &&
+                    $assocEntity instanceof EntityInterface &&
                     $assocEntity->isDirty($field)
                 ) {
                     $this->_ignoreDirty[$registryAlias][$field] = true;
@@ -266,17 +266,13 @@ class CounterCacheBehavior extends Behavior
 
             /** @var \Cake\Datasource\EntityInterface $entity */
             foreach ($results as $entity) {
-                $updateConditions = $entity->extract($primaryKeys);
-
-                foreach ($updateConditions as $f => $value) {
-                    if ($value === null) {
-                        $updateConditions[$f . ' IS'] = $value;
-                        unset($updateConditions[$f]);
-                    }
+                $keys = $entity->extract($primaryKeys);
+                $updateConditions = $this->keyConditions($primaryKeys, $keys);
+                if (!$this->_shouldUpdateCount($updateConditions)) {
+                    continue;
                 }
 
-                $countConditions = array_combine($foreignKeys, $updateConditions);
-
+                $countConditions = $this->keyConditions($foreignKeys, $keys);
                 $count = $this->_getCount($config, $countConditions);
                 $assoc->getTarget()->updateAll([$field => $count], $updateConditions);
             }
@@ -314,22 +310,20 @@ class CounterCacheBehavior extends Behavior
     ): void {
         /** @var array<string> $foreignKeys */
         $foreignKeys = (array)$assoc->getForeignKey();
-        $countConditions = $entity->extract($foreignKeys);
-
-        foreach ($countConditions as $field => $value) {
-            if ($value === null) {
-                $countConditions[$field . ' IS'] = $value;
-                unset($countConditions[$field]);
-            }
-        }
-
         $primaryKeys = (array)$assoc->getBindingKey();
-        $updateConditions = array_combine($primaryKeys, $countConditions);
 
-        $countOriginalConditions = $entity->extractOriginalChanged($foreignKeys);
+        $keys = $this->foreignKeyValues($entity, $foreignKeys);
+        $countConditions = $this->keyConditions($foreignKeys, $keys);
+        $updateConditions = $this->keyConditions($primaryKeys, $keys);
+
+        $countOriginalConditions = [];
         $updateOriginalConditions = null;
-        if ($countOriginalConditions !== []) {
-            $updateOriginalConditions = array_combine($primaryKeys, $countOriginalConditions);
+        $changedKeys = $entity->extractOriginalChanged($foreignKeys);
+        if ($changedKeys !== []) {
+            // Composite keys need the unchanged columns as well.
+            $originalKeys = array_replace($keys, $changedKeys);
+            $countOriginalConditions = $this->keyConditions($foreignKeys, $originalKeys);
+            $updateOriginalConditions = $this->keyConditions($primaryKeys, $originalKeys);
         }
 
         foreach ($settings as $field => $config) {
@@ -367,6 +361,47 @@ class CounterCacheBehavior extends Behavior
                 }
             }
         }
+    }
+
+    /**
+     * Returns the values of the foreign key, and reads the columns of a composite key which were not selected.
+     *
+     * @param \Cake\Datasource\EntityInterface $entity The entity that was saved or deleted.
+     * @param array<string> $foreignKeys The columns of the foreign key.
+     * @return array<string, mixed>
+     */
+    private function foreignKeyValues(EntityInterface $entity, array $foreignKeys): array
+    {
+        $values = $entity->extract($foreignKeys);
+        $missing = array_filter($foreignKeys, fn(string $column): bool => !$entity->has($column));
+        if ($missing === [] || count($missing) === count($foreignKeys) || $entity->isNew()) {
+            return $values;
+        }
+
+        $stored = $this->_table->selectQuery()
+            ->select($missing)
+            ->where($entity->extract((array)$this->_table->getPrimaryKey()))
+            ->disableHydration()
+            ->first();
+
+        return array_replace($values, (array)$stored);
+    }
+
+    /**
+     * Builds the conditions for a key from the values of the key on the other side of the association.
+     *
+     * @param array<string> $columns The columns of the key.
+     * @param array $values The values in the order of the columns.
+     * @return array<string, mixed>
+     */
+    private function keyConditions(array $columns, array $values): array
+    {
+        $conditions = [];
+        foreach (array_combine($columns, $values) as $column => $value) {
+            $conditions[$value === null ? $column . ' IS' : $column] = $value;
+        }
+
+        return $conditions;
     }
 
     /**

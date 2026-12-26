@@ -23,6 +23,7 @@ use Cake\Event\EventInterface;
 use Cake\ORM\Entity;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
+use Closure;
 use Exception;
 use TestApp\Model\Table\PublishedPostsTable;
 
@@ -538,6 +539,65 @@ class CounterCacheBehaviorTest extends TestCase
     }
 
     /**
+     * Counts the posts by category and user, and returns a function that reads the counts.
+     *
+     * @return \Closure(): array<int>
+     */
+    protected function setupCompositeKey(): Closure
+    {
+        $this->post->belongsTo('UserCategoryPosts', [
+            'bindingKey' => ['category_id', 'user_id'],
+            'foreignKey' => ['category_id', 'user_id'],
+        ]);
+        $this->post->getAssociation('UserCategoryPosts')->setTarget($this->userCategoryPosts);
+        $this->post->addBehavior('CounterCache', [
+            'UserCategoryPosts' => ['post_count'],
+        ]);
+
+        return fn(): array => $this->userCategoryPosts->find()
+            ->orderBy(['id' => 'ASC'])
+            ->all()
+            ->extract('post_count')
+            ->toList();
+    }
+
+    /**
+     * Tests changing one column of a composite key, and setting it to null.
+     */
+    public function testCompositeKeyUpdate(): void
+    {
+        $counts = $this->setupCompositeKey();
+
+        // From category 1 to category 2 of the same user
+        $post = $this->post->get(1);
+        $post->category_id = 2;
+        $this->assertNotFalse($this->post->save($post));
+        $this->assertSame([0, 2, 1], $counts());
+
+        $post->category_id = null;
+        $this->assertNotFalse($this->post->save($post));
+        $this->assertSame([0, 1, 1], $counts());
+
+        $post = $this->post->newEntity(['title' => 'No user', 'category_id' => 1, 'published' => false]);
+        $this->assertNotFalse($this->post->save($post));
+        $this->assertSame([0, 1, 1], $counts());
+    }
+
+    /**
+     * Tests changing one column of a composite key when the other one was not selected.
+     */
+    public function testCompositeKeyUpdatePartlySelected(): void
+    {
+        $counts = $this->setupCompositeKey();
+
+        $post = $this->post->get(1, select: ['id', 'category_id']);
+        $post->category_id = 2;
+        $this->assertNotFalse($this->post->save($post));
+        $this->assertSame([0, 2, 1], $counts());
+        $this->assertFalse($post->has('user_id'));
+    }
+
+    /**
      * Testing the ignore if dirty option
      */
     public function testIgnoreDirty(): void
@@ -619,6 +679,24 @@ class CounterCacheBehaviorTest extends TestCase
         $this->assertSame(10, $user->get('post_count'));
         $this->assertSame(2, $user->get('comment_count'));
         $this->assertSame(1, $user->get('posts_published'));
+    }
+
+    /**
+     * Testing the ignore if dirty option when the association isn't loaded
+     */
+    public function testIgnoreDirtyWithoutAssociation(): void
+    {
+        $this->post->belongsTo('Users');
+        $this->post->addBehavior('CounterCache', [
+            'Users' => [
+                'post_count' => [
+                    'ignoreDirty' => true,
+                ],
+            ],
+        ]);
+
+        $this->assertNotFalse($this->post->save($this->_getEntity()));
+        $this->assertSame(3, $this->_getUser(1)->get('post_count'));
     }
 
     public function testUpdateCounterCache(): void
