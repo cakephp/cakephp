@@ -19,11 +19,15 @@ namespace Cake\Validation;
 use ArrayAccess;
 use ArrayIterator;
 use BackedEnum;
+use Cake\Core\Reflection\PropertyMetadataFactory;
+use Cake\Validation\Attribute\Inherit;
+use Cake\Validation\Attribute\ValidationAttributeInterface;
 use Closure;
 use Countable;
 use InvalidArgumentException;
 use IteratorAggregate;
 use Psr\Http\Message\UploadedFileInterface;
+use ReflectionAttribute;
 use Traversable;
 
 use function Cake\I18n\__d;
@@ -427,6 +431,62 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
     public function count(): int
     {
         return count($this->fields);
+    }
+
+    /**
+     * Add validation rules declared as attributes on a class's instance properties.
+     *
+     * A redeclared property replaces its parent's attributes unless marked with `#[Inherit]`.
+     * Inherited attributes apply first, in declaration order, using the existing rule names.
+     *
+     * @param class-string $class The class containing the attributes.
+     * @param list<string>|null $fields Property names to import, or null to import all.
+     * @throws \InvalidArgumentException If a selected instance property does not exist.
+     * @return $this
+     */
+    public function addFrom(string $class, ?array $fields = null): static
+    {
+        $properties = PropertyMetadataFactory::forClass($class);
+        if ($fields !== null) {
+            foreach ($fields as $field) {
+                if (!isset($properties[$field])) {
+                    $message = sprintf('Instance property `%s::$%s` does not exist.', $class, $field);
+                    throw new InvalidArgumentException($message);
+                }
+            }
+
+            $properties = array_intersect_key($properties, array_flip($fields));
+        }
+
+        foreach ($properties as $field => $declarations) {
+            // Declarations are indexed child first, but inherited rules must run parent first.
+            $index = 0;
+            while (isset($declarations[$index + 1]) && $declarations[$index]->getAttributes(Inherit::class) !== []) {
+                $index++;
+            }
+
+            for (; $index >= 0; $index--) {
+                $attributes = $declarations[$index]->getAttributes(
+                    ValidationAttributeInterface::class,
+                    ReflectionAttribute::IS_INSTANCEOF,
+                );
+                foreach ($attributes as $attribute) {
+                    $attribute->newInstance()->apply($this, $field);
+                }
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * Create a fresh validator for a class referenced by a nested validation attribute.
+     *
+     * Subclasses can configure the child validator before its field rules are loaded.
+     */
+    protected function createNestedValidator(): self
+    {
+        return new self();
     }
 
     /**
