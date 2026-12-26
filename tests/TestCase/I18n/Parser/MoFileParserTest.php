@@ -50,11 +50,19 @@ class MoFileParserTest extends TestCase
         $parser = new MoFileParser();
         $file = $this->path . 'rule_1_mo' . DS . 'core.mo';
         $messages = $parser->parse($file);
-        $this->assertCount(3, $messages);
+        $this->assertCount(4, $messages);
         $expected = [
             '%d = 1 (from core)' => [
                 '_context' => [
                     '' => '%d = 1 (from core translated)',
+                ],
+            ],
+            '%d = 0 or > 1 (from core)' => [
+                '_context' => [
+                    '' => [
+                        '%d = 1 (from core translated)',
+                        '%d = 0 or > 1 (from core translated)',
+                    ],
                 ],
             ],
             'p:%d = 0 or > 1 (from core)' => [
@@ -82,7 +90,7 @@ class MoFileParserTest extends TestCase
         $parser = new MoFileParser();
         $file = $this->path . 'rule_0_mo' . DS . 'core.mo';
         $messages = $parser->parse($file);
-        $this->assertCount(4, $messages);
+        $this->assertCount(5, $messages);
         $expected = [
             'Plural Rule 1 (from core)' => [
                 '_context' => [
@@ -92,6 +100,13 @@ class MoFileParserTest extends TestCase
             '%d = 1 (from core)' => [
                 '_context' => [
                     '' => '%d ends with any # (from core translated)',
+                ],
+            ],
+            '%d = 0 or > 1 (from core)' => [
+                '_context' => [
+                    '' => [
+                        '%d ends with any # (from core translated)',
+                    ],
                 ],
             ],
             'p:%d = 0 or > 1 (from core)' => [
@@ -118,11 +133,20 @@ class MoFileParserTest extends TestCase
         $parser = new MoFileParser();
         $file = $this->path . 'rule_9_mo' . DS . 'core.mo';
         $messages = $parser->parse($file);
-        $this->assertCount(3, $messages);
+        $this->assertCount(4, $messages);
         $expected = [
             '%d = 1 (from core)' => [
                 '_context' => [
                     '' => '%d is 1 (from core translated)',
+                ],
+            ],
+            '%d = 0 or > 1 (from core)' => [
+                '_context' => [
+                    '' => [
+                        '%d is 1 (from core translated)',
+                        '%d ends in 2-4, not 12-14 (from core translated)',
+                        '%d everything else (from core translated)',
+                    ],
                 ],
             ],
             'p:%d = 0 or > 1 (from core)' => [
@@ -151,7 +175,7 @@ class MoFileParserTest extends TestCase
         $parser = new MoFileParser();
         $file = $this->path . 'rule_0_mo' . DS . 'default.mo';
         $messages = $parser->parse($file);
-        $this->assertCount(5, $messages);
+        $this->assertCount(7, $messages);
         $expected = [
             'Plural Rule 1' => [
                 '_context' => [
@@ -162,6 +186,14 @@ class MoFileParserTest extends TestCase
                 '_context' => [
                     'This is the context' => 'First Context trasnlation',
                     'Another Context' => '%d = 1 (translated)',
+                ],
+            ],
+            '%d = 0 or > 1' => [
+                '_context' => [
+                    'Another Context' => [
+                        0 => '%d = 1 (translated)',
+                        1 => '%d = 0 or > 1 (translated)',
+                    ],
                 ],
             ],
             'p:%d = 0 or > 1' => [
@@ -175,6 +207,14 @@ class MoFileParserTest extends TestCase
             '%-5d = 1' => [
                 '_context' => [
                     '' => '%-5d = 1 (translated)',
+                ],
+            ],
+            '%-5d = 0 or > 1' => [
+                '_context' => [
+                    '' => [
+                        '%-5d = 1 (translated)',
+                        '%-5d = 0 or > 1 (translated)',
+                    ],
                 ],
             ],
             'p:%-5d = 0 or > 1' => [

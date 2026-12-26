@@ -113,6 +113,46 @@ class I18nTest extends TestCase
     }
 
     /**
+     * Tests that a .mo file can use the same text as a plural and as another message in different contexts
+     */
+    public function testGetTranslatorLoadMoFilePluralIsAlsoSingularMessageInAnotherContext(): void
+    {
+        I18n::setLocale('ru');
+        $domain = 'shared_plural_contexts';
+
+        // `Users` has no context, the plural of `User` is only in `admin`
+        $this->assertSame('Пользователи', __d($domain, 'Users'));
+        $this->assertSame('Пользователи', __dn($domain, 'User', 'Users', 2));
+        $this->assertSame('{0} администратор', __dx($domain, 'admin', 'Users'));
+        $this->assertSame('5 администраторов', __dxn($domain, 'admin', 'User', 'Users', 5, 5));
+
+        // The plural of `Role` is in both, `Roles` has no context
+        $this->assertSame('Роли', __d($domain, 'Roles'));
+        $this->assertSame('5 ролей', __dn($domain, 'Role', 'Roles', 5, 5));
+        $this->assertSame('{0} роль администратора', __dx($domain, 'admin', 'Roles'));
+        $this->assertSame('5 ролей администратора', __dxn($domain, 'admin', 'Role', 'Roles', 5, 5));
+    }
+
+    /**
+     * Tests that a plural from a .mo file is found by its plain key before the message of the fallback domain
+     */
+    public function testGetTranslatorLoadMoFilePluralBeforeFallback(): void
+    {
+        I18n::setLocale('ru');
+        I18n::setTranslator('default', function () {
+            $package = new Package('default');
+            $package->setMessages(['Pages' => 'Fallback', 'p:Pages' => ['Fallback', 'Fallback', 'Fallback']]);
+
+            return $package;
+        }, 'ru');
+
+        $package = I18n::getTranslator('shared_plural_contexts')->getPackage();
+        $this->assertIsArray($package->getMessage('Pages'));
+        $this->assertSame('{0} страница', __d('shared_plural_contexts', 'Pages'));
+        $this->assertSame('5 страниц', __dn('shared_plural_contexts', 'Page', 'Pages', 5, 5));
+    }
+
+    /**
      * Tests that plural rules are correctly used for the English language
      * using the sprintf formatter
      */
