@@ -64,7 +64,7 @@ class RunnerTest extends TestCase
         $this->pass = function ($request, $handler) {
             return $handler->handle($request->withAttribute('pass', true));
         };
-        $this->fail = function ($request, $handler): void {
+        $this->fail = function ($request, $handler): never {
             throw new RuntimeException('A bad thing');
         };
     }

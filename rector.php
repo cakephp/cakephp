@@ -75,7 +75,6 @@ return RectorConfig::configure()
         \Rector\Php56\Rector\FuncCall\PowToExpRector::class,
         \Rector\Php81\Rector\Property\ReadOnlyPropertyRector::class,
         \Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector::class,
-        \Rector\TypeDeclaration\Rector\Closure\AddClosureNeverReturnTypeRector::class,
         \Rector\Php85\Rector\Property\AddOverrideAttributeToOverriddenPropertiesRector::class,
         \Rector\Php74\Rector\Property\RestoreDefaultNullToNullableTypePropertyRector::class,
 

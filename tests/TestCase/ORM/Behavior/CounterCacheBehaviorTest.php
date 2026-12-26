@@ -622,7 +622,7 @@ class CounterCacheBehaviorTest extends TestCase
         $this->post->addBehavior('CounterCache', [
             'Users' => [
                 'post_count',
-                'dummy' => function (): void {
+                'dummy' => function (): never {
                     throw new Exception('Closures are never called by "updateCounterCache()"');
                 },
             ],

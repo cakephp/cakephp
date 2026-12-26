@@ -2020,7 +2020,7 @@ class CollectionTest extends TestCase
         $result = $collection->__debugInfo();
         $this->assertStringContainsString('NoRewindIterator', $result['innerIterator']::class);
 
-        $filter = function ($value): void {
+        $filter = function ($value): never {
             throw new Exception('filter exception');
         };
         $iterator = new CallbackFilterIterator(new ArrayIterator($items), $filter);

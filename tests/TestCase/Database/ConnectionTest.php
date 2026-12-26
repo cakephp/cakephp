@@ -1000,7 +1000,7 @@ class ConnectionTest extends TestCase
             }
         };
         try {
-            $connection->transactional(function ($conn) use ($connection): void {
+            $connection->transactional(function ($conn) use ($connection): never {
                 $this->assertSame($connection, $conn);
                 throw new InvalidArgumentException();
             });
@@ -1422,7 +1422,7 @@ class ConnectionTest extends TestCase
     {
         $secondFired = false;
         $this->connection->begin();
-        $this->connection->afterCommit(function (): void {
+        $this->connection->afterCommit(function (): never {
             throw new RuntimeException('callback failed');
         });
         $this->connection->afterCommit(function () use (&$secondFired): void {
