@@ -101,7 +101,7 @@ class TranslatorRegistryTest extends TestCase
     {
         [$registry, $cacher] = $this->buildRegistryWithRecordingCacher('en_CA');
 
-        $state = new class {
+        $state = new class () {
             public string $current = 'tenant_a';
 
             public int $calls = 0;
@@ -131,7 +131,7 @@ class TranslatorRegistryTest extends TestCase
     {
         [$registry, $cacher] = $this->buildRegistryWithRecordingCacher('en_CA');
 
-        $state = new class {
+        $state = new class () {
             public string $current = 'tenant_a';
         };
         $registry->setCacheKeyPrefix(function () use ($state): string {

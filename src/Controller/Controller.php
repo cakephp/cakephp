@@ -274,10 +274,10 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
 
             if ($alias === $tableAlias) {
                 triggerWarning(sprintf(
-                    'Component alias `%s` clashes with the default table name `%s`. ' .
-                    'The table name will take precedence when accessing `$this->%s`. ' .
-                    'Consider using a different component alias or set `Controller::$defaultTable` to ' .
-                    "an empty string if the controller doesn't use a table.",
+                    'Component alias `%s` clashes with the default table name `%s`. '
+                    . 'The table name will take precedence when accessing `$this->%s`. '
+                    . 'Consider using a different component alias or set `Controller::$defaultTable` to '
+                    . "an empty string if the controller doesn't use a table.",
                     $alias,
                     $this->defaultTable,
                     $alias,
@@ -633,8 +633,8 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
 
         if ($status < 300 || $status > 399) {
             throw new InvalidArgumentException(
-                sprintf('Invalid status code `%s`. It should be within the range ' .
-                    '`300` - `399` for redirect responses.', $status),
+                sprintf('Invalid status code `%s`. It should be within the range '
+                    . '`300` - `399` for redirect responses.', $status),
             );
         }
 

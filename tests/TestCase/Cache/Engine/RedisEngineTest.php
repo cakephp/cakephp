@@ -300,7 +300,7 @@ class RedisEngineTest extends TestCase
     #[DataProvider('authCredentialsProvider')]
     public function testAuthCredentials(?string $username, array|string|false $password, array|string|false $expected): void
     {
-        $engine = new class extends RedisEngine {
+        $engine = new class () extends RedisEngine {
             public function getAuthCredentials(): mixed
             {
                 return $this->authCredentials();

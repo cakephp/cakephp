@@ -433,22 +433,24 @@ class FormHelper extends Helper
             case 'get':
                 $htmlAttributes['method'] = 'get';
                 break;
-            // Set enctype for form
+                // Set enctype for form
             case 'file':
                 $htmlAttributes['enctype'] = 'multipart/form-data';
                 $options['type'] = $isCreate ? 'post' : 'put';
-            // Move on
+                // Move on
+                // no break
             case 'put':
-            // Move on
+                // Move on
             case 'delete':
-            // Set patch method
+                // Set patch method
             case 'patch':
                 $append .= $this->hidden('_method', [
                     'name' => '_method',
                     'value' => strtoupper($options['type']),
                     'secure' => static::SECURE_SKIP,
                 ]);
-            // Default to post method
+                // Default to post method
+                // no break
             default:
                 $htmlAttributes['method'] = 'post';
         }

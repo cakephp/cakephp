@@ -17,7 +17,7 @@ class TestAnonymousClass
     {
         // This anonymous class should NOT be detected by the parser
         return new #[TestExclude]
-        class {
+        class () {
             #[TestColumn(type: 'string')]
             public string $prop;
         };
@@ -27,7 +27,7 @@ class TestAnonymousClass
     public function createAnother(): object
     {
         return new #[TestInternal]
-        class implements Stringable {
+        class () implements Stringable {
             public function __toString(): string
             {
                 return 'test';

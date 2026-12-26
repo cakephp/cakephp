@@ -417,7 +417,7 @@ class FunctionsTest extends TestCase
      */
     public static function toStringProvider(): array
     {
-        $stringable = new class implements Stringable {
+        $stringable = new class () implements Stringable {
             public function __toString(): string
             {
                 return 'stringable';
@@ -469,7 +469,7 @@ class FunctionsTest extends TestCase
     }
 
     #[DataProvider('toIntProvider')]
-    public function testToInt(mixed $rawValue, null|int $expected): void
+    public function testToInt(mixed $rawValue, ?int $expected): void
     {
         $this->assertSame($expected, toInt($rawValue));
     }
@@ -564,7 +564,7 @@ class FunctionsTest extends TestCase
     }
 
     #[DataProvider('toIntProviderWithWarning')]
-    public function testToIntWithWarning(mixed $rawValue, null|int $expected): void
+    public function testToIntWithWarning(mixed $rawValue, ?int $expected): void
     {
         $this->expectErrorHandlerMessageMatches(
             '/is not representable as an int, cast occurred/',
@@ -586,7 +586,7 @@ class FunctionsTest extends TestCase
     }
 
     #[DataProvider('toFloatProvider')]
-    public function testToFloat(mixed $rawValue, null|float $expected): void
+    public function testToFloat(mixed $rawValue, ?float $expected): void
     {
         $this->assertSame($expected, toFloat($rawValue));
     }

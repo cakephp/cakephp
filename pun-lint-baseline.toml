@@ -1,0 +1,760 @@
+# Pun's lint baseline: problems `pun lint` doesn't report. Regenerate it with
+# `pun lint --generate-baseline`.
+
+variant = "loose"
+
+[[issues]]
+file = "src/AttributeResolver/Parser.php"
+code = "lint/control-flow/no-empty-catch"
+message = "Do not use empty `catch` blocks."
+count = 2
+
+[[issues]]
+file = "src/Cache/Engine/RedisEngine.php"
+code = "lint/security/no-literal-password"
+message = "Literal passwords or sensitive data should not be stored in code."
+count = 1
+
+[[issues]]
+file = "src/Collection/Collection.php"
+code = "lint/classes/no-explicit-constructor-call"
+message = "Call to __construct() on an existing object is not allowed."
+count = 1
+
+[[issues]]
+file = "src/Collection/CollectionTrait.php"
+code = "lint/control-flow/no-for-init-overwrite"
+message = "For loop initial assignment overwrites variable $changeIndex."
+count = 1
+
+[[issues]]
+file = "src/Collection/CollectionTrait.php"
+code = "lint/control-flow/no-loop-variable-overwrite"
+message = "Foreach overwrites $result with its value variable."
+count = 1
+
+[[issues]]
+file = "src/Collection/CollectionTrait.php"
+code = "lint/control-flow/no-return-assignment"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Collection/CollectionTrait.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/Collection/ExtractTrait.php"
+code = "lint/operators/no-loose-equality"
+message = 'Loose comparison via "==" is not allowed.'
+count = 1
+
+[[issues]]
+file = "src/Collection/ExtractTrait.php"
+code = "lint/types/no-loose-comparison"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Collection/Iterator/BufferedIterator.php"
+code = "lint/classes/no-explicit-constructor-call"
+message = "Call to __construct() on an existing object is not allowed."
+count = 1
+
+[[issues]]
+file = "src/Command/CompletionCommand.php"
+code = "lint/control-flow/no-loop-variable-overwrite"
+message = "Foreach overwrites $name with its key variable."
+count = 1
+
+[[issues]]
+file = "src/Command/I18n/Extractor/EnumLabelAttributeExtractor.php"
+code = "lint/phpdoc/no-useless-var"
+message = "Remove the `@var` tag, which says what the native type says."
+count = 1
+
+[[issues]]
+file = "src/Command/I18n/Extractor/PhpTranslationFunctionExtractor.php"
+code = "lint/security/no-insecure-comparison"
+message = "Insecure comparison of sensitive data."
+count = 2
+
+[[issues]]
+file = "src/Console/CommandFactory.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/Console/CommandRunner.php"
+code = "lint/security/add-sensitive-parameter"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Console/ConsoleOptionParser.php"
+code = "lint/security/no-insecure-comparison"
+message = "Insecure comparison of sensitive data."
+count = 1
+
+[[issues]]
+file = "src/Console/HelperRegistry.php"
+code = "lint/control-flow/no-return-assignment"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Container/Argument/ArgumentResolverTrait.php"
+code = "lint/control-flow/no-empty-catch"
+message = "Do not use empty `catch` blocks."
+count = 1
+
+[[issues]]
+file = "src/Container/Argument/DefaultValueArgument.php"
+code = "lint/phpdoc/no-superfluous-tags"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Container/Definition/Definition.php"
+code = "lint/phpdoc/no-superfluous-tags"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Controller/ComponentRegistry.php"
+code = "lint/control-flow/no-empty-catch"
+message = "Do not use empty `catch` blocks."
+count = 1
+
+[[issues]]
+file = "src/Core/App.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 2
+
+[[issues]]
+file = "src/Core/ContainerFactory.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/Core/PluginCollection.php"
+code = "lint/control-flow/no-loop-variable-overwrite"
+message = "Foreach overwrites $path with its value variable."
+count = 1
+
+[[issues]]
+file = "src/Core/functions.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/Database/Connection.php"
+code = "lint/security/no-literal-password"
+message = "Literal passwords or sensitive data should not be stored in code."
+count = 1
+
+[[issues]]
+file = "src/Database/Driver.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/Database/Driver/Postgres.php"
+code = "lint/functions/require-array-filter-callback"
+message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
+count = 1
+
+[[issues]]
+file = "src/Database/Driver/Sqlserver.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/Database/Retry/ReconnectStrategy.php"
+code = "lint/control-flow/no-empty-catch"
+message = "Do not use empty `catch` blocks."
+count = 1
+
+[[issues]]
+file = "src/Database/Schema/PostgresSchemaDialect.php"
+code = "lint/functions/require-array-filter-callback"
+message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
+count = 1
+
+[[issues]]
+file = "src/Database/Schema/SchemaDialect.php"
+code = "lint/control-flow/no-assign-in-condition"
+message = "Avoid assignments in conditions."
+count = 2
+
+[[issues]]
+file = "src/Database/Schema/SqliteSchemaDialect.php"
+code = "lint/functions/require-array-filter-callback"
+message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
+count = 1
+
+[[issues]]
+file = "src/Database/Schema/SqliteSchemaDialect.php"
+code = "lint/operators/no-loose-equality"
+message = 'Loose comparison via "==" is not allowed.'
+count = 2
+
+[[issues]]
+file = "src/Database/Schema/SqliteSchemaDialect.php"
+code = "lint/types/no-loose-comparison"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Database/Schema/SqliteSchemaDialect.php"
+code = "lint/types/prefer-identical-same-type"
+message = "Use `===`: both sides have the same type."
+count = 2
+
+[[issues]]
+file = "src/Database/Schema/SqlserverSchemaDialect.php"
+code = "lint/functions/require-array-filter-callback"
+message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
+count = 1
+
+[[issues]]
+file = "src/Database/Type/ExpressionTypeCasterTrait.php"
+code = "lint/functions/require-array-filter-callback"
+message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
+count = 1
+
+[[issues]]
+file = "src/Database/ValueBinder.php"
+code = "lint/security/add-sensitive-parameter"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Database/ValueBinder.php"
+code = "lint/security/no-insecure-comparison"
+message = "Insecure comparison of sensitive data."
+count = 1
+
+[[issues]]
+file = "src/Datasource/EntityTrait.php"
+code = "lint/functions/require-array-filter-callback"
+message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
+count = 1
+
+[[issues]]
+file = "src/Datasource/EntityTrait.php"
+code = "lint/operators/no-loose-equality"
+message = 'Loose comparison via "==" is not allowed.'
+count = 1
+
+[[issues]]
+file = "src/Datasource/EntityTrait.php"
+code = "lint/types/no-loose-comparison"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Error/Debugger.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/Error/ErrorTrap.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/Error/ExceptionTrap.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/Error/ExceptionTrap.php"
+code = "lint/phpdoc/no-superfluous-tags"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Event/EventManager.php"
+code = "lint/operators/no-loose-equality"
+message = 'Loose comparison via "==" is not allowed.'
+count = 1
+
+[[issues]]
+file = "src/Event/EventManager.php"
+code = "lint/phpdoc/no-superfluous-tags"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Event/EventManager.php"
+code = "lint/types/no-loose-comparison"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Http/BaseApplication.php"
+code = "lint/control-flow/no-empty-catch"
+message = "Do not use empty `catch` blocks."
+count = 1
+
+[[issues]]
+file = "src/Http/Client/Auth/Oauth.php"
+code = "lint/control-flow/no-assign-in-condition"
+message = "Avoid assignments in conditions."
+count = 1
+
+[[issues]]
+file = "src/Http/Client/ResponseStream.php"
+code = "lint/dead-code/no-null-tag-value"
+message = "Remove the `null` tag, which tells nothing the code does not."
+count = 1
+
+[[issues]]
+file = "src/Http/Cookie/Cookie.php"
+code = "lint/phpdoc/no-useless-var"
+message = "Remove the `@var` tag, which says what the native type says."
+count = 1
+
+[[issues]]
+file = "src/Http/Cookie/CookieCollection.php"
+code = "lint/control-flow/no-empty-catch"
+message = "Do not use empty `catch` blocks."
+count = 1
+
+[[issues]]
+file = "src/Http/HeaderUtility.php"
+code = "lint/functions/require-array-filter-callback"
+message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
+count = 1
+
+[[issues]]
+file = "src/Http/Middleware/CsrfProtectionMiddleware.php"
+code = "lint/security/add-sensitive-parameter"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Http/Middleware/RateLimitMiddleware.php"
+code = "lint/security/no-literal-password"
+message = "Literal passwords or sensitive data should not be stored in code."
+count = 2
+
+[[issues]]
+file = "src/Http/Middleware/SessionCsrfProtectionMiddleware.php"
+code = "lint/functions/require-strict-function-call"
+message = "Call to function base64_decode() requires parameter #2 to be set."
+count = 1
+
+[[issues]]
+file = "src/Http/Middleware/SessionCsrfProtectionMiddleware.php"
+code = "lint/security/add-sensitive-parameter"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Http/Middleware/SessionCsrfProtectionMiddleware.php"
+code = "lint/types/require-strict-param"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Http/MiddlewareQueue.php"
+code = "lint/control-flow/no-loop-variable-overwrite"
+message = "Foreach overwrites $i with its key variable."
+count = 2
+
+[[issues]]
+file = "src/Http/Session.php"
+code = "lint/operators/no-loose-equality"
+message = 'Loose comparison via "!=" is not allowed.'
+count = 3
+
+[[issues]]
+file = "src/Http/Session.php"
+code = "lint/types/no-loose-comparison"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Http/Uri.php"
+code = "lint/phpdoc/no-superfluous-tags"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/I18n/FormatterLocator.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/I18n/PackageLocator.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/I18n/Parser/PoFileParser.php"
+code = "lint/control-flow/no-assign-in-condition"
+message = "Avoid assignments in conditions."
+count = 1
+
+[[issues]]
+file = "src/Lock/AcquiredLock.php"
+code = "lint/security/add-sensitive-parameter"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Lock/Engine/FileLockEngine.php"
+code = "lint/security/no-insecure-comparison"
+message = "Insecure comparison of sensitive data."
+count = 1
+
+[[issues]]
+file = "src/Lock/Engine/MemcachedLockEngine.php"
+code = "lint/security/no-insecure-comparison"
+message = "Insecure comparison of sensitive data."
+count = 2
+
+[[issues]]
+file = "src/Mailer/Message.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/Mailer/Message.php"
+code = "lint/functions/require-array-filter-callback"
+message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
+count = 1
+
+[[issues]]
+file = "src/Mailer/Transport/SmtpTransport.php"
+code = "lint/control-flow/no-empty-catch"
+message = "Do not use empty `catch` blocks."
+count = 1
+
+[[issues]]
+file = "src/Mailer/Transport/SmtpTransport.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/Mailer/Transport/SmtpTransport.php"
+code = "lint/security/no-literal-password"
+message = "Literal passwords or sensitive data should not be stored in code."
+count = 1
+
+[[issues]]
+file = "src/ORM/Association/BelongsToMany.php"
+code = "lint/operators/no-loose-equality"
+message = 'Loose comparison via "==" is not allowed.'
+count = 1
+
+[[issues]]
+file = "src/ORM/Association/BelongsToMany.php"
+code = "lint/types/no-loose-comparison"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/ORM/Behavior/CounterCacheBehavior.php"
+code = "lint/control-flow/no-loop-variable-overwrite"
+message = "Foreach overwrites $config with its value variable."
+count = 1
+
+[[issues]]
+file = "src/ORM/Behavior/Translate/TranslateStrategyTrait.php"
+code = "lint/functions/require-array-filter-callback"
+message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
+count = 1
+
+[[issues]]
+file = "src/ORM/Behavior/TreeBehavior.php"
+code = "lint/functions/require-array-filter-callback"
+message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
+count = 1
+
+[[issues]]
+file = "src/ORM/EagerLoader.php"
+code = "lint/phpdoc/no-superfluous-tags"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/ORM/LazyEagerLoader.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/ORM/Query/SelectQuery.php"
+code = "lint/control-flow/no-return-assignment"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/ORM/ResultSetFactory.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/ORM/Table.php"
+code = "lint/control-flow/no-return-assignment"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/ORM/Table.php"
+code = "lint/dead-code/no-invalid-return-tag"
+message = "Remove the `@return` tag, which contradicts the native return type."
+count = 1
+
+[[issues]]
+file = "src/ORM/Table.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/Routing/Route/Route.php"
+code = "lint/operators/no-loose-equality"
+message = 'Loose comparison via "!=" is not allowed.'
+count = 1
+
+[[issues]]
+file = "src/Routing/Route/Route.php"
+code = "lint/types/no-loose-comparison"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Routing/RouteBuilder.php"
+code = "lint/functions/require-array-filter-callback"
+message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
+count = 1
+
+[[issues]]
+file = "src/TestSuite/Fixture/FixtureHelper.php"
+code = "lint/functions/require-array-filter-callback"
+message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
+count = 1
+
+[[issues]]
+file = "src/TestSuite/Fixture/SchemaLoader.php"
+code = "lint/security/no-global"
+message = "Unsafe use of `$GLOBALS` variable."
+count = 2
+
+[[issues]]
+file = "src/TestSuite/TestCase.php"
+code = "lint/control-flow/no-loop-variable-overwrite"
+message = "Foreach overwrites $expression with its value variable."
+count = 1
+
+[[issues]]
+file = "src/TestSuite/TestCase.php"
+code = "lint/control-flow/no-loop-variable-overwrite"
+message = "Foreach overwrites $i with its key variable."
+count = 1
+
+[[issues]]
+file = "src/TestSuite/TestCase.php"
+code = "lint/control-flow/no-loop-variable-overwrite"
+message = "Foreach overwrites $j with its key variable."
+count = 1
+
+[[issues]]
+file = "src/TestSuite/TestCase.php"
+code = "lint/dead-code/no-always-true-instanceof"
+message = "This `assert()` is always true for the value's type."
+count = 1
+
+[[issues]]
+file = "src/TestSuite/TestCase.php"
+code = "lint/dead-code/no-useless-cast"
+message = "This cast does not change the value's type; remove it."
+count = 1
+
+[[issues]]
+file = "src/Utility/Hash.php"
+code = "lint/control-flow/no-assign-in-condition"
+message = "Avoid assignments in conditions."
+count = 1
+
+[[issues]]
+file = "src/Utility/Hash.php"
+code = "lint/operators/no-loose-equality"
+message = 'Loose comparison via "!=" is not allowed.'
+count = 2
+
+[[issues]]
+file = "src/Utility/Hash.php"
+code = "lint/operators/no-loose-equality"
+message = 'Loose comparison via "==" is not allowed.'
+count = 3
+
+[[issues]]
+file = "src/Utility/Hash.php"
+code = "lint/security/add-sensitive-parameter"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Utility/Hash.php"
+code = "lint/security/no-insecure-comparison"
+message = "Insecure comparison of sensitive data."
+count = 2
+
+[[issues]]
+file = "src/Utility/Hash.php"
+code = "lint/types/no-loose-comparison"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Utility/Security.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/Utility/Text.php"
+code = "lint/dead-code/no-always-true-if"
+message = "This condition is always true."
+count = 1
+
+[[issues]]
+file = "src/Validation/Validation.php"
+code = "lint/control-flow/no-empty-catch"
+message = "Do not use empty `catch` blocks."
+count = 1
+
+[[issues]]
+file = "src/Validation/Validation.php"
+code = "lint/dead-code/no-useless-cast"
+message = "This cast does not change the value's type; remove it."
+count = 1
+
+[[issues]]
+file = "src/Validation/Validation.php"
+code = "lint/functions/require-strict-function-call"
+message = "Call to function in_array() requires parameter #3 to be true."
+count = 1
+
+[[issues]]
+file = "src/Validation/Validation.php"
+code = "lint/operators/no-loose-equality"
+message = 'Loose comparison via "!=" is not allowed.'
+count = 2
+
+[[issues]]
+file = "src/Validation/Validation.php"
+code = "lint/operators/no-loose-equality"
+message = 'Loose comparison via "==" is not allowed.'
+count = 1
+
+[[issues]]
+file = "src/Validation/Validation.php"
+code = "lint/types/no-loose-comparison"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/Validation/Validator.php"
+code = "lint/functions/require-array-filter-callback"
+message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
+count = 62
+
+[[issues]]
+file = "src/View/Helper/PaginatorHelper.php"
+code = "lint/functions/require-array-filter-callback"
+message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
+count = 1
+
+[[issues]]
+file = "src/View/Helper/TreeHelper.php"
+code = "lint/control-flow/no-loop-variable-overwrite"
+message = "Foreach overwrites $type with its key variable."
+count = 1
+
+[[issues]]
+file = "src/View/Helper/TreeHelper.php"
+code = "lint/functions/require-array-filter-callback"
+message = "Call to function array_filter() requires parameter #2 to be passed to avoid loose comparison semantics."
+count = 1
+
+[[issues]]
+file = "src/View/Helper/TreeHelper.php"
+code = "lint/operators/no-loose-equality"
+message = 'Loose comparison via "!=" is not allowed.'
+count = 2
+
+[[issues]]
+file = "src/View/Helper/TreeHelper.php"
+code = "lint/operators/no-loose-equality"
+message = 'Loose comparison via "==" is not allowed.'
+count = 8
+
+[[issues]]
+file = "src/View/Helper/TreeHelper.php"
+code = "lint/types/no-loose-comparison"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/View/SerializedView.php"
+code = "lint/phpdoc/no-superfluous-tags"
+message = "the rule's fix changes this file"
+count = 1
+
+[[issues]]
+file = "src/View/View.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/View/ViewBuilder.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1
+
+[[issues]]
+file = "src/View/Widget/MultiCheckboxWidget.php"
+code = "lint/functions/require-strict-function-call"
+message = "Call to function in_array() requires parameter #3 to be true."
+count = 2
+
+[[issues]]
+file = "src/View/Widget/RadioWidget.php"
+code = "lint/functions/require-strict-function-call"
+message = "Call to function in_array() requires parameter #3 to be true."
+count = 1
+
+[[issues]]
+file = "src/View/Widget/SelectBoxWidget.php"
+code = "lint/functions/require-strict-function-call"
+message = "Call to function in_array() requires parameter #3 to be true."
+count = 2
+
+[[issues]]
+file = "src/View/Widget/WidgetLocator.php"
+code = "lint/dead-code/no-invalid-var-tag"
+message = "Remove the `@var` tag of a variable the statement does not have."
+count = 1

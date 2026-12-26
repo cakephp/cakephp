@@ -195,8 +195,8 @@ class EavStrategy implements TranslateStrategyInterface
         $alias = $this->table->getAlias();
         $select = $query->clause('select');
 
-        $changeFilter = isset($options['filterByCurrentLocale']) &&
-            $options['filterByCurrentLocale'] !== $this->config['onlyTranslated'];
+        $changeFilter = isset($options['filterByCurrentLocale'])
+            && $options['filterByCurrentLocale'] !== $this->config['onlyTranslated'];
 
         foreach ($fields as $field) {
             $name = $alias . '_' . $field . '_translation';

@@ -131,7 +131,8 @@ class PhpTranslationFunctionExtractor implements ExtractorInterface
         $count = 0;
         while (
             $count < $target
-            && ($this->tokens[$position] === ','
+            && (
+                $this->tokens[$position] === ','
                 || $this->tokens[$position][0] === T_CONSTANT_ENCAPSED_STRING
                 || $this->tokens[$position][0] === T_LNUMBER
             )

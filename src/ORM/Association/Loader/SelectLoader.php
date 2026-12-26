@@ -412,8 +412,8 @@ class SelectLoader
         $links = [];
 
         if ($options['foreignKey'] === false && $this->associationType === Association::ONE_TO_MANY) {
-            $msg = 'Cannot have foreignKey = false for hasMany associations. ' .
-                   'You must provide a foreignKey column.';
+            $msg = 'Cannot have foreignKey = false for hasMany associations. '
+                   . 'You must provide a foreignKey column.';
             throw new DatabaseException($msg);
         }
 

@@ -49,7 +49,7 @@ class LogTraitTest extends TestCase
             ->once();
 
         Log::setConfig('trait_test', ['engine' => $mock]);
-        $subject = new class {
+        $subject = new class () {
             use LogTrait;
         };
 

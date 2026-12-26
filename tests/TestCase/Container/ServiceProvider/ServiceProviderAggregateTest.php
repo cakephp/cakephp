@@ -15,7 +15,7 @@ class ServiceProviderAggregateTest extends TestCase
 {
     protected function getServiceProvider(): ServiceProviderInterface
     {
-        return new class extends AbstractServiceProvider implements BootableServiceProviderInterface {
+        return new class () extends AbstractServiceProvider implements BootableServiceProviderInterface {
             public $booted = 0;
             public $registered = 0;
 

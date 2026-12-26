@@ -33,7 +33,7 @@ class BaseCommandTest extends TestCase
      */
     public function testRunHydratesArgs(): void
     {
-        $command = new class extends Command {
+        $command = new class () extends Command {
             public ?Arguments $capturedArgs = null;
 
             public function execute(): int
@@ -57,7 +57,7 @@ class BaseCommandTest extends TestCase
      */
     public function testRunHydratesIo(): void
     {
-        $command = new class extends Command {
+        $command = new class () extends Command {
             public ?ConsoleIo $capturedIo = null;
 
             public function execute(): int
@@ -82,7 +82,7 @@ class BaseCommandTest extends TestCase
      */
     public function testRunHydratesPropertiesBeforeExecute(): void
     {
-        $command = new class extends Command {
+        $command = new class () extends Command {
             public bool $propsAvailable = false;
 
             public function execute(): int
@@ -106,7 +106,7 @@ class BaseCommandTest extends TestCase
      */
     public function testInitializeCanAccessIo(): void
     {
-        $command = new class extends Command {
+        $command = new class () extends Command {
             public bool $ioAccessible = false;
 
             public function initialize(): void
@@ -133,7 +133,7 @@ class BaseCommandTest extends TestCase
      */
     public function testInitializeCanAccessArgs(): void
     {
-        $command = new class extends Command {
+        $command = new class () extends Command {
             public bool $argsAccessible = false;
 
             public function initialize(): void
@@ -160,7 +160,7 @@ class BaseCommandTest extends TestCase
      */
     public function testRunHydratedArgsContainParsedValues(): void
     {
-        $command = new class extends Command {
+        $command = new class () extends Command {
             public ?string $capturedName = null;
 
             protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser

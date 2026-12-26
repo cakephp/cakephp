@@ -1329,8 +1329,8 @@ class Message implements JsonSerializable
             }
             $data = $fileInfo['data'] ?? $this->readFile($fileInfo['file']);
             $hasDisposition = (
-                !isset($fileInfo['contentDisposition']) ||
-                $fileInfo['contentDisposition']
+                !isset($fileInfo['contentDisposition'])
+                || $fileInfo['contentDisposition']
             );
             $part = new FormDataPart('', $data, '', $this->getHeaderCharset());
 

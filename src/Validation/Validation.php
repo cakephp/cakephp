@@ -468,8 +468,8 @@ class Validation
 
         $regex['Mdy'] = '/^(?<month>Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep)(tember)?|(Nov|Dec)(ember)?)\ ' . $dayPart . '\,?\ ' . $fourDigitYearPart . '\z/';
 
-        $regex['My'] = '%^(Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep(?=\\b|t)t?|Nov|Dec)(ember)?)' .
-            $separator . $fourDigitYear . '\z%';
+        $regex['My'] = '%^(Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep(?=\\b|t)t?|Nov|Dec)(ember)?)'
+            . $separator . $fourDigitYear . '\z%';
         // phpcs:enable Generic.Files.LineLength
 
         $regex['my'] = '%^(' . $month . $separator . $year . ')\z%';
@@ -1352,11 +1352,11 @@ class Validation
         $path = '([' . $subDelimiters . $alpha . ']|' . $hex . ')';
         $fragmentAndQuery = '([\?' . $subDelimiters . $alpha . ']|' . $hex . ')';
         // phpcs:disable Generic.Files.LineLength
-        $regex = '/^(?:(?:https?|ftps?|sftp|file|news|gopher):\/\/)' . ($strict ? '' : '?') .
-            '(?:' . static::$pattern['IPv4'] . '|\[' . static::$pattern['IPv6'] . '\]|' . static::$pattern['hostname'] . ')(?::[1-9][0-9]{0,4})?' .
-            '(?:\/' . $path . '*)?' .
-            '(?:\?' . $fragmentAndQuery . '*)?' .
-            '(?:#' . $fragmentAndQuery . '*)?\z/iu';
+        $regex = '/^(?:(?:https?|ftps?|sftp|file|news|gopher):\/\/)' . ($strict ? '' : '?')
+            . '(?:' . static::$pattern['IPv4'] . '|\[' . static::$pattern['IPv6'] . '\]|' . static::$pattern['hostname'] . ')(?::[1-9][0-9]{0,4})?'
+            . '(?:\/' . $path . '*)?'
+            . '(?:\?' . $fragmentAndQuery . '*)?'
+            . '(?:#' . $fragmentAndQuery . '*)?\z/iu';
         // phpcs:enable Generic.Files.LineLength
 
         return static::check($check, $regex);

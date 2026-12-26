@@ -57,7 +57,7 @@ class InflectorTest extends TestCase
     {
         $container = new Container();
 
-        $bar = new class {
+        $bar = new class () {
         };
 
         $container->add(Bar::class, $bar);
@@ -66,7 +66,7 @@ class InflectorTest extends TestCase
             ->setContainer($container)
             ->setProperty('bar', Bar::class);
 
-        $foo = new class {
+        $foo = new class () {
             public $bar;
         };
 
@@ -79,7 +79,7 @@ class InflectorTest extends TestCase
     {
         $container = new Container();
 
-        $bar = new class {
+        $bar = new class () {
         };
 
         $container->add(Bar::class, $bar);
@@ -88,7 +88,7 @@ class InflectorTest extends TestCase
             ->setContainer($container)
             ->invokeMethod('setBar', [Bar::class]);
 
-        $foo = new class {
+        $foo = new class () {
             public $bar;
             public function setBar($bar): void
             {
@@ -102,7 +102,7 @@ class InflectorTest extends TestCase
 
     public function testInflectorInflectsWithCallback(): void
     {
-        $foo = new class {
+        $foo = new class () {
             public $bar;
             public function setBar($bar): void
             {
@@ -110,7 +110,7 @@ class InflectorTest extends TestCase
             }
         };
 
-        $bar = new class {
+        $bar = new class () {
         };
 
         $inflector = new Inflector('Type', function ($object) use ($bar): void {

@@ -716,8 +716,8 @@ class PostgresSchemaDialect extends SchemaDialect
         ];
         $autoIncrement = (bool)($column['autoIncrement'] ?? false);
         $isAutoincrement = (
-            in_array($column['type'], $autoIncrementTypes, true) &&
-            $autoIncrement
+            in_array($column['type'], $autoIncrementTypes, true)
+            && $autoIncrement
         );
         $version = $this->driver->version();
         $identityVersion = version_compare($version, '10.0', '>=');

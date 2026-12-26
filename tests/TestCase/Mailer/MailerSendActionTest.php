@@ -21,7 +21,7 @@ class MailerSendActionTest extends TestCase
 {
     public function testSendAction(): void
     {
-        $mailer = new class extends Mailer {
+        $mailer = new class () extends Mailer {
             public bool $testIsCalled = false;
 
             public function test($to, $subject): void

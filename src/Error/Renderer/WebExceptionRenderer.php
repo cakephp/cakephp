@@ -142,9 +142,9 @@ class WebExceptionRenderer implements ExceptionRendererInterface
             $controller->startupProcess();
         } catch (Throwable $e) {
             Log::warning(
-                "Failed to construct or call startup() on the resolved controller class of `{$class}`. " .
-                    "Using Fallback Controller instead. Error {$e->getMessage()}" .
-                    "\nStack Trace\n: {$e->getTraceAsString()}",
+                "Failed to construct or call startup() on the resolved controller class of `{$class}`. "
+                    . "Using Fallback Controller instead. Error {$e->getMessage()}"
+                    . "\nStack Trace\n: {$e->getTraceAsString()}",
                 'cake.error',
             );
             $controller = null;
@@ -383,16 +383,16 @@ class WebExceptionRenderer implements ExceptionRendererInterface
                     $this->controller->render();
                 }
             } else {
-                $isOptionalTemplate = $template === $method &&
-                    !in_array($template, ['error400', 'error500'], true);
+                $isOptionalTemplate = $template === $method
+                    && !in_array($template, ['error400', 'error500'], true);
                 $this->controller->render($template);
             }
 
             return $this->shutdown();
         } catch (MissingTemplateException $e) {
             $attributes = $e->getAttributes();
-            $isOptionalTemplateMissing = $isOptionalTemplate &&
-                str_contains($attributes['file'], Inflector::underscore($template));
+            $isOptionalTemplateMissing = $isOptionalTemplate
+                && str_contains($attributes['file'], Inflector::underscore($template));
             if (!$isOptionalTemplateMissing) {
                 Log::warning(
                     "MissingTemplateException - Failed to render error template `{$template}`."
@@ -421,8 +421,8 @@ class WebExceptionRenderer implements ExceptionRendererInterface
             return $this->outputMessage('error500', true);
         } catch (MissingPluginException $e) {
             Log::warning(
-                "MissingPluginException - Failed to render error template `{$template}`. Error: {$e->getMessage()}" .
-                    "\nStack Trace\n: {$e->getTraceAsString()}",
+                "MissingPluginException - Failed to render error template `{$template}`. Error: {$e->getMessage()}"
+                    . "\nStack Trace\n: {$e->getTraceAsString()}",
                 'cake.error',
             );
             $attributes = $e->getAttributes();
@@ -433,8 +433,8 @@ class WebExceptionRenderer implements ExceptionRendererInterface
             return $this->outputMessageSafe('error500');
         } catch (Throwable $outer) {
             Log::warning(
-                "Throwable - Failed to render error template `{$template}`. Error: {$outer->getMessage()}" .
-                    "\nStack Trace\n: {$outer->getTraceAsString()}",
+                "Throwable - Failed to render error template `{$template}`. Error: {$outer->getMessage()}"
+                    . "\nStack Trace\n: {$outer->getTraceAsString()}",
                 'cake.error',
             );
             try {

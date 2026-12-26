@@ -866,8 +866,8 @@ class SqlserverSchemaDialect extends SchemaDialect
             assert($column !== null);
             if (in_array($column['type'], ['integer', 'biginteger'], true)) {
                 $queries[] = sprintf(
-                    "IF EXISTS (SELECT * FROM sys.identity_columns WHERE OBJECT_NAME(OBJECT_ID) = '%s' AND " .
-                    "last_value IS NOT NULL) DBCC CHECKIDENT('%s', RESEED, 0)",
+                    "IF EXISTS (SELECT * FROM sys.identity_columns WHERE OBJECT_NAME(OBJECT_ID) = '%s' AND "
+                    . "last_value IS NOT NULL) DBCC CHECKIDENT('%s', RESEED, 0)",
                     $schema->name(),
                     $schema->name(),
                 );

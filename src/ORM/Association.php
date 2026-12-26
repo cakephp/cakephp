@@ -250,7 +250,7 @@ abstract class Association
     {
         if (
             isset($this->targetTable)
-            && $this->targetTable::class !== App::className($className, 'Model/Table', 'Table')
+            && App::className($className, 'Model/Table', 'Table') !== $this->targetTable::class
         ) {
             throw new InvalidArgumentException(sprintf(
                 "The class name `%s` doesn't match the target table class name of `%s`.",
@@ -522,8 +522,8 @@ abstract class Association
             $this->checkPropertyName
             && in_array($this->propertyName, $this->sourceTable->getSchema()->columns(), true)
         ) {
-            $msg = 'Association property name `%s` clashes with field of same name of table `%s`.' .
-                ' You should specify an alternate name using the `propertyName` option or `setProperty()` method.';
+            $msg = 'Association property name `%s` clashes with field of same name of table `%s`.'
+                . ' You should specify an alternate name using the `propertyName` option or `setProperty()` method.';
             triggerWarning(
                 sprintf($msg, $this->propertyName, $this->sourceTable->getTable()),
             );

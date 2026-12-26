@@ -570,10 +570,10 @@ class Table implements
             if (strlen($table . '__' . $name) > $maxLength) {
                 $nameLength = $maxLength - 2;
                 throw new DatabaseException(
-                    'ORM queries generate field aliases using the table name/alias and column name. ' .
-                    "The table alias `{$table}` and column `{$name}` create an alias longer than ({$nameLength}). " .
-                    'You must change the table schema in the database and shorten either the table or column ' .
-                    'identifier so they fit within the database alias limits.',
+                    'ORM queries generate field aliases using the table name/alias and column name. '
+                    . "The table alias `{$table}` and column `{$name}` create an alias longer than ({$nameLength}). "
+                    . 'You must change the table schema in the database and shorten either the table or column '
+                    . 'identifier so they fit within the database alias limits.',
                 );
             }
         }
@@ -3032,8 +3032,8 @@ class Table implements
         $association = $this->associations->get($property);
         if (!$association) {
             throw new DatabaseException(sprintf(
-                'Undefined property `%s`. ' .
-                'You have not defined the `%s` association on `%s`.',
+                'Undefined property `%s`. '
+                . 'You have not defined the `%s` association on `%s`.',
                 $property,
                 $property,
                 static::class,
