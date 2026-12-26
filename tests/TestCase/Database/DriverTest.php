@@ -205,7 +205,7 @@ class DriverTest extends TestCase
         $driver = Mockery::mock($class)
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
-        $driver->__construct($config);
+        $driver->__construct($config + ['database' => 'test']);
         $driver->shouldReceive('createPdo')->twice()->andReturn($pdo);
 
         for ($i = 0; $i < 2; $i++) {
