@@ -1,0 +1,118 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * CakePHP(tm) : Rapid Development Framework (https://cakephp.org)
+ * Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
+ *
+ * Licensed under The MIT License
+ * For full copyright and license information, please see the LICENSE.txt
+ * Redistributions of files must retain the above copyright notice.
+ *
+ * @copyright     Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
+ * @link          https://cakephp.org CakePHP(tm) Project
+ * @since         6.0.0
+ * @license       https://opensource.org/licenses/mit-license.php MIT License
+ */
+namespace Cake\Datasource;
+
+use Cake\Core\Reflection\PropertyMetadataFactory;
+use Cake\Utility\Inflector;
+use ReflectionProperty;
+
+/**
+ * Lazily indexes field properties and accessible methods by concrete entity class.
+ *
+ * @internal
+ */
+class EntityMetadata
+{
+    /**
+     * EntityTrait properties that must never be treated as concrete fields.
+     *
+     * @var array<string, true>
+     */
+    public const array RESTRICTED_PROPERTIES = [
+        'entityState' => true,
+        'dynamicFields' => true,
+        'assignedProps' => true,
+        'hidden' => true,
+        'virtual' => true,
+        'patchable' => true,
+        'requireFieldPresence' => true,
+    ];
+
+    /**
+     * @var array<class-string, array<string, array<string, string>>>
+     */
+    public private(set) static array $accessors = [];
+
+    /**
+     * Cache false for missing, static and restricted fields.
+     *
+     * @var array<class-string, array<string, \ReflectionProperty|false>>
+     */
+    public private(set) static array $properties = [];
+
+    /**
+     * Index getters and setters under each supported field spelling.
+     *
+     * @param class-string $class The entity class.
+     * @param list<string> $methods Methods accessible to the entity.
+     * @return array<string, array<string, string>>
+     */
+    public static function indexAccessors(string $class, array $methods): array
+    {
+        $accessors = [];
+        foreach ($methods as $method) {
+            $prefix = substr($method, 1, 3);
+            if (!str_starts_with($method, '_') || ($prefix !== 'get' && $prefix !== 'set')) {
+                continue;
+            }
+            $field = lcfirst(substr($method, 4));
+            $snakeField = Inflector::underscore($field);
+            $titleField = ucfirst($field);
+            $accessors[$prefix][$snakeField] = $method;
+            $accessors[$prefix][$field] = $method;
+            $accessors[$prefix][$titleField] = $method;
+        }
+
+        return self::$accessors[$class] = $accessors;
+    }
+
+    /**
+     * Reuse indexed declarations without scanning a class for a single field.
+     *
+     * @param class-string $class The entity class.
+     * @param string $field The field name.
+     */
+    public static function resolveProperty(string $class, string $field): ReflectionProperty|false
+    {
+        if (isset(self::RESTRICTED_PROPERTIES[$field]) || !property_exists($class, $field)) {
+            return self::$properties[$class][$field] = false;
+        }
+
+        $properties = PropertyMetadataFactory::cachedForClass($class);
+        if ($properties !== null) {
+            // The index excludes static properties but retains private declarations from ancestors.
+            $property = $properties[$field][0] ?? null;
+            if ($property === null || ($property->isPrivate() && $property->class !== $class)) {
+                return self::$properties[$class][$field] = false;
+            }
+
+            return self::$properties[$class][$field] = $property;
+        }
+
+        $property = new ReflectionProperty($class, $field);
+
+        return self::$properties[$class][$field] = $property->isStatic() ? false : $property;
+    }
+
+    /**
+     * Clear cached property lookups across entity classes.
+     */
+    public static function clearReflectionCache(): void
+    {
+        self::$properties = [];
+    }
+}
