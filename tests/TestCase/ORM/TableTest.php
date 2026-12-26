@@ -47,6 +47,7 @@ use Cake\ORM\Exception\MissingBehaviorException;
 use Cake\ORM\Exception\MissingEntityException;
 use Cake\ORM\Exception\PersistenceFailedException;
 use Cake\ORM\Marshaller;
+use Cake\ORM\MarshalOptions;
 use Cake\ORM\Query\DeleteQuery;
 use Cake\ORM\Query\InsertQuery;
 use Cake\ORM\Query\SelectQuery;
@@ -5872,7 +5873,7 @@ class TableTest extends TestCase
         $data = ['foo' => 'bar'];
         $marshaller->expects($this->once())
             ->method('merge')
-            ->with($entity, $data, ['associated' => ['users', 'articles']])
+            ->with($entity, $data, new MarshalOptions(associated: ['users', 'articles']))
             ->willReturn($entity);
         $table->patchEntity($entity, $data);
     }
@@ -5913,7 +5914,7 @@ class TableTest extends TestCase
         $data = [['foo' => 'bar']];
         $marshaller->expects($this->once())
             ->method('mergeMany')
-            ->with($entities, $data, ['associated' => ['users', 'articles']])
+            ->with($entities, $data, new MarshalOptions(associated: ['users', 'articles']))
             ->willReturn($entities);
         $table->patchEntities($entities, $data);
     }

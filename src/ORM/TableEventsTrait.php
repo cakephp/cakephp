@@ -34,9 +34,8 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \ArrayObject<string, mixed> $data Data to be saved.
-     * @param \ArrayObject<string, mixed> $options
      */
-    public function beforeMarshal(EventInterface $event, ArrayObject $data, ArrayObject $options): void
+    public function beforeMarshal(EventInterface $event, ArrayObject $data, MarshalOptions $options): void
     {
     }
 
@@ -48,13 +47,12 @@ trait TableEventsTrait
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity The entity to be saved.
      * @param \ArrayObject<string, mixed> $data Data to be saved.
-     * @param \ArrayObject<string, mixed> $options
      */
     public function afterMarshal(
         EventInterface $event,
         EntityInterface $entity,
         ArrayObject $data,
-        ArrayObject $options,
+        MarshalOptions $options,
     ): void {
     }
 

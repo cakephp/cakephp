@@ -21,6 +21,7 @@ use Cake\I18n\DateTime;
 use Cake\ORM\Association;
 use Cake\ORM\Entity;
 use Cake\ORM\Marshaller;
+use Cake\ORM\MarshalOptions;
 use Cake\TestSuite\TestCase;
 use Cake\Validation\Validator;
 use InvalidArgumentException;
@@ -100,6 +101,147 @@ class MarshallerTest extends TestCase
     {
         parent::tearDown();
         unset($this->articles, $this->comments, $this->users, $this->tags);
+    }
+
+    public function testNewEntityNamedArgumentsOverrideOptions(): void
+    {
+        $this->articles->setEntityClass(ProtectedArticle::class);
+        $this->articles->getValidator()->requirePresence('title');
+        $article = $this->articles->newEntity(
+            ['author_id' => '2', 'body' => 'Ignored'],
+            options: ['validate' => true, 'patchableFields' => ['body' => true]],
+            validate: false,
+            patchableFields: ['author_id' => true, 'body' => false],
+        );
+
+        $this->assertSame(['author_id' => 2], $article->toArray());
+        $this->assertFalse($article->hasErrors());
+    }
+
+    public function testPatchEntityNamedArgumentsLimitValidation(): void
+    {
+        $this->articles->setValidator('publish', new Validator()->requirePresence('title')->notEmptyString('body'));
+        $article = $this->articles->newEmptyEntity();
+        $this->articles->patchEntity($article, ['body' => ''], validate: 'publish', fields: ['body'], strictFields: true);
+
+        $this->assertNotEmpty($article->getError('body'));
+        $this->assertSame([], $article->getError('title'));
+    }
+
+    public function testNewEntitiesNamedArgumentsRespectBeforeMarshalPerRecord(): void
+    {
+        $this->articles->getEventManager()->on('Model.beforeMarshal', function ($event, $data, MarshalOptions $options): void {
+            $this->assertSame(['title'], $options->fields);
+            $this->assertSame(['source' => 'import'], $options->extra);
+            if ($data['title'] === 'First') {
+                $options->fields = ['body'];
+                $options->extra['source'] = 'edited';
+            }
+        });
+        $sources = [];
+        $this->articles->getEventManager()->on(
+            'Model.afterMarshal',
+            function ($event, $entity, $data, MarshalOptions $options) use (&$sources): void {
+                $sources[] = $options->extra['source'];
+            },
+        );
+        $articles = $this->articles->newEntities(
+            [['title' => 'First', 'body' => 'One'], ['title' => 'Second', 'body' => 'Two']],
+            ['fields' => ['body'], 'source' => 'import'],
+            fields: ['title'],
+        );
+
+        $this->assertSame(['body' => 'One'], $articles[0]->toArray());
+        $this->assertSame(['title' => 'Second'], $articles[1]->toArray());
+        $this->assertSame(['edited', 'import'], $sources);
+    }
+
+    public function testTypedOptionsAreSharedWithinEachRecordOnly(): void
+    {
+        $options = new MarshalOptions(validate: false, extra: ['source' => 'import']);
+        $seen = [];
+        $this->articles->getEventManager()->on(
+            'Model.beforeMarshal',
+            function ($event, $data, MarshalOptions $options) use (&$seen): void {
+                $this->assertFalse($options->validate);
+                $this->assertSame('import', $options->extra['source']);
+                $options->validate = true;
+                $seen[] = $options;
+            },
+        );
+        $this->articles->getEventManager()->on(
+            'Model.afterMarshal',
+            function ($event, $entity, $data, MarshalOptions $options) use (&$seen): void {
+                $this->assertSame(end($seen), $options);
+                $this->assertTrue($options->validate);
+                $options->extra['source'] = 'processed';
+            },
+        );
+
+        $article = new OpenArticleEntity(['id' => 1]);
+        $this->articles->marshaller()->mergeMany([$article], [['id' => 1], ['title' => 'New']], $options);
+
+        $this->assertCount(2, $seen);
+        $this->assertNotSame($seen[0], $seen[1]);
+        $this->assertTrue($seen[0]->isMerge);
+        $this->assertFalse($seen[1]->isMerge);
+        $this->assertFalse($options->validate);
+        $this->assertSame(['source' => 'import'], $options->extra);
+    }
+
+    public function testLegacyOptionsSeparateCustomKeysFromTypedFields(): void
+    {
+        $this->articles->getEventManager()->on(
+            'Model.beforeMarshal',
+            function ($event, $data, MarshalOptions $options): void {
+                $this->assertSame(['title'], $options->fields);
+                $this->assertSame(['Users'], $options->associated);
+                $this->assertSame(['extra' => 'custom', 'translations' => false], $options->extra);
+            },
+        );
+
+        $this->articles->newEntity(['title' => 'Article'], [
+            'fields' => 'title',
+            'associated' => 'Users',
+            'extra' => 'custom',
+            'translations' => false,
+        ]);
+    }
+
+    public function testPatchEntitiesNamedArgumentsApplyToExistingAndNewRecords(): void
+    {
+        $article = new OpenArticleEntity(['id' => 1, 'title' => 'Original']);
+        $articles = $this->articles->patchEntities(
+            [$article],
+            [['id' => 1, 'title' => 'Updated', 'body' => 'Ignored'], ['title' => 'New', 'body' => 'Ignored']],
+            options: ['fields' => ['body']],
+            fields: ['title'],
+        );
+
+        $this->assertSame($article, $articles[0]);
+        $this->assertSame(['id' => 1, 'title' => 'Updated'], $article->toArray());
+        $this->assertSame(['title' => 'New'], $articles[1]->toArray());
+    }
+
+    public function testNamedArgumentsPreserveNestedForceNewUnlessOverridden(): void
+    {
+        $data = ['tags' => [['id' => 99, 'name' => 'New']]];
+        $associated = ['Tags' => ['forceNew' => true]];
+        $article = $this->articles->newEntity($data, associated: $associated);
+        $this->assertTrue($article->tags[0]->isNew());
+
+        $article = $this->articles->newEntity($data, associated: $associated, forceNew: false);
+        $this->assertSame([], $article->tags);
+    }
+
+    public function testEmptyNamedArgumentsOverrideLegacyLists(): void
+    {
+        $data = ['user' => ['username' => 'alice']];
+        $article = $this->articles->newEntity($data, ['associated' => ['Users']], associated: []);
+        $this->assertSame($data['user'], $article->user);
+
+        $article = $this->articles->newEntity($data, ['fields' => ['user']], fields: []);
+        $this->assertSame([], $article->toArray());
     }
 
     /**
@@ -344,7 +486,7 @@ class MarshallerTest extends TestCase
         $users->hasOne('Articles', [
             'foreignKey' => 'author_id',
         ]);
-        $articles->getEventManager()->on('Model.beforeMarshal', function ($event, $data, $options): void {
+        $articles->getEventManager()->on('Model.beforeMarshal', function ($event, $data, MarshalOptions $options): void {
             // Blank the association, so it doesn't become dirty.
             unset($data['not_a_real_field']);
         });
@@ -3469,12 +3611,12 @@ class MarshallerTest extends TestCase
 
         $this->articles->getEventManager()->on(
             'Model.beforeMarshal',
-            function ($e, $data, $options): void {
-                $this->assertArrayHasKey('validate', $options);
+            function ($e, $data, MarshalOptions $options): void {
+                $this->assertTrue($options->validate);
                 $data['title'] = 'Modified title';
                 $data['user']['username'] = 'robert';
 
-                $options['associated'] = ['Users'];
+                $options->associated = ['Users'];
             },
         );
 
@@ -3514,21 +3656,18 @@ class MarshallerTest extends TestCase
         // Assert event options are correct
         $this->articles->Users->getEventManager()->on(
             'Model.beforeMarshal',
-            function ($e, $data, $options): void {
-                $this->assertArrayHasKey('validate', $options);
-                $this->assertTrue($options['validate']);
+            function ($e, $data, MarshalOptions $options): void {
+                $this->assertTrue($options->validate);
 
-                $this->assertArrayHasKey('associated', $options);
-                $this->assertSame([], $options['associated']);
+                $this->assertSame([], $options->associated);
 
-                $this->assertArrayHasKey('association', $options);
-                $this->assertInstanceOf(Association::class, $options['association']);
+                $this->assertInstanceOf(Association::class, $options->association);
             },
         );
 
         $this->articles->Users->getEventManager()->on(
             'Model.beforeMarshal',
-            function ($e, $data, $options): void {
+            function ($e, $data, MarshalOptions $options): void {
                 $data['secret'] = 'h45h3d';
             },
         );
@@ -3585,14 +3724,14 @@ class MarshallerTest extends TestCase
 
         $this->articles->getEventManager()->on(
             'Model.afterMarshal',
-            function ($e, $entity, $data, $options): void {
+            function ($e, $entity, $data, MarshalOptions $options): void {
                 $this->assertInstanceOf(Entity::class, $entity);
-                $this->assertArrayHasKey('validate', $options);
-                $this->assertFalse($options['isMerge']);
+                $this->assertTrue($options->validate);
+                $this->assertFalse($options->isMerge);
 
                 $data['title'] = 'Modified title';
                 $data['user']['username'] = 'robert';
-                $options['associated'] = ['Users'];
+                $options->associated = ['Users'];
 
                 $entity->body = 'Modified body';
             },
@@ -3602,15 +3741,15 @@ class MarshallerTest extends TestCase
 
         $this->assertSame('original title', $entity->title, '$data is immutable');
         $this->assertSame('Modified body', $entity->body);
-        // both $options and $data are unchangeable
-        $this->assertIsArray($entity->user, '$options[\'associated\'] is ignored');
+        // Changes to the event arguments do not re-marshal the entity.
+        $this->assertIsArray($entity->user, '$options->associated is ignored');
         $this->assertSame('Robert', $entity->user['name']);
         $this->assertSame('rob', $entity->user['username']);
     }
 
     /**
      * Test Model.afterMarshal event on patchEntity.
-     * when $options['fields'] is set and is empty
+     * when $options->fields is set and is empty
      */
     public function testAfterMarshalEventOnPatchEntity(): void
     {
@@ -3627,34 +3766,34 @@ class MarshallerTest extends TestCase
 
         $this->articles->getEventManager()->on(
             'Model.afterMarshal',
-            function ($e, $entity, $data, $options): void {
+            function ($e, $entity, $data, MarshalOptions $options): void {
                 $this->assertInstanceOf(Entity::class, $entity);
-                $this->assertArrayHasKey('validate', $options);
-                $this->assertTrue($options['isMerge']);
+                $this->assertTrue($options->validate);
+                $this->assertTrue($options->isMerge);
 
                 $data['title'] = 'Modified title';
                 $data['user']['username'] = 'robert';
-                $options['associated'] = ['Users'];
+                $options->associated = ['Users'];
 
                 $entity->body = 'options[fields] is empty';
-                if (isset($options['fields'])) {
+                if ($options->fields !== null) {
                     $entity->body = 'options[fields] is set';
                 }
             },
         );
 
-        // test when $options['fields'] is empty
+        // test when $options->fields is empty
         $entity = $this->articles->newEmptyEntity();
         $marshall->merge($entity, $data, []);
 
         $this->assertSame('original title', $entity->title, '$data is immutable');
         $this->assertSame('options[fields] is empty', $entity->body);
-        // both $options and $data are unchangeable
-        $this->assertIsArray($entity->user, '$options[\'associated\'] is ignored');
+        // Changes to the event arguments do not re-marshal the entity.
+        $this->assertIsArray($entity->user, '$options->associated is ignored');
         $this->assertSame('Robert', $entity->user['name']);
         $this->assertSame('rob', $entity->user['username']);
 
-        // test when $options['fields'] is set
+        // test when $options->fields is set
         $entity = $this->articles->newEmptyEntity();
         $marshall->merge($entity, $data, ['fields' => ['title', 'body']]);
 

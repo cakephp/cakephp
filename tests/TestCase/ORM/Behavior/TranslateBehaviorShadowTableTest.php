@@ -21,6 +21,7 @@ use Cake\I18n\I18n;
 use Cake\ORM\Behavior\Translate\ShadowTableStrategy;
 use Cake\ORM\Behavior\TranslateBehavior;
 use Cake\ORM\Entity;
+use Cake\ORM\MarshalOptions;
 use Cake\Utility\Hash;
 use TestApp\Model\Entity\TranslateArticle;
 use TestApp\Model\Entity\TranslateBakedArticle;
@@ -1136,7 +1137,7 @@ class TranslateBehaviorShadowTableTest extends TranslateBehaviorEavTest
         $table->addBehavior('Translate');
         $translate = $table->behaviors()->get('Translate');
 
-        $map = $translate->buildMarshalMap($table->marshaller(), [], []);
+        $map = $translate->buildMarshalMap($table->marshaller(), [], new MarshalOptions());
         $entity = $table->newEmptyEntity();
         $data = [
             'en' => [

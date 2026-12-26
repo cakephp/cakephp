@@ -24,6 +24,7 @@ use Cake\ORM\Behavior;
 use Cake\ORM\Behavior\Translate\ShadowTableStrategy;
 use Cake\ORM\Behavior\Translate\TranslateStrategyInterface;
 use Cake\ORM\Marshaller;
+use Cake\ORM\MarshalOptions;
 use Cake\ORM\PropertyMarshalInterface;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
@@ -210,11 +211,11 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event The event that was fired.
      * @param \ArrayObject<string, mixed> $data The data being marshalled.
-     * @param \ArrayObject<string, mixed> $options The options for marshalling.
+     * @param \Cake\ORM\MarshalOptions $options Options for the current record.
      */
-    public function beforeMarshal(EventInterface $event, ArrayObject $data, ArrayObject $options): void
+    public function beforeMarshal(EventInterface $event, ArrayObject $data, MarshalOptions $options): void
     {
-        if (isset($options['translations']) && !$options['translations']) {
+        if (!($options->extra['translations'] ?? true)) {
             return;
         }
 
@@ -239,10 +240,10 @@ class TranslateBehavior extends Behavior implements PropertyMarshalInterface
      *
      * @param \Cake\ORM\Marshaller<\Cake\Datasource\EntityInterface> $marshaller The marshaler of the table the behavior is attached to.
      * @param array<string, callable> $map The property map being built.
-     * @param array<string, mixed> $options The options array used in the marshaling call.
+     * @param \Cake\ORM\MarshalOptions $options Options for the current record.
      * @return array<string, callable> A map of `[property => callable]` of additional properties to marshal.
      */
-    public function buildMarshalMap(Marshaller $marshaller, array $map, array $options): array
+    public function buildMarshalMap(Marshaller $marshaller, array $map, MarshalOptions $options): array
     {
         return $this->getStrategy()->buildMarshalMap($marshaller, $map, $options);
     }

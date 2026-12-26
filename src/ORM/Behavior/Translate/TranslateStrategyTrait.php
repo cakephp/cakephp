@@ -21,6 +21,7 @@ use Cake\Datasource\EntityInterface;
 use Cake\Event\EventInterface;
 use Cake\I18n\I18n;
 use Cake\ORM\Marshaller;
+use Cake\ORM\MarshalOptions;
 use Cake\ORM\Table;
 
 /**
@@ -140,12 +141,12 @@ trait TranslateStrategyTrait
      *
      * @param \Cake\ORM\Marshaller<\Cake\Datasource\EntityInterface> $marshaller The marshaler of the table the behavior is attached to.
      * @param array<string, callable> $map The property map being built.
-     * @param array<string, mixed> $options The options array used in the marshaling call.
+     * @param \Cake\ORM\MarshalOptions $options Options for the current record.
      * @return array<string, callable> A map of `[property => callable]` of additional properties to marshal.
      */
-    public function buildMarshalMap(Marshaller $marshaller, array $map, array $options): array
+    public function buildMarshalMap(Marshaller $marshaller, array $map, MarshalOptions $options): array
     {
-        if (isset($options['translations']) && !$options['translations']) {
+        if (!($options->extra['translations'] ?? true)) {
             return [];
         }
 
@@ -158,11 +159,11 @@ trait TranslateStrategyTrait
                 /** @var array<string, \Cake\Datasource\EntityInterface> $translations */
                 $translations = $entity->has('_translations') ? (array)$entity->get('_translations') : [];
 
-                $options['validate'] = $this->config['validator'];
+                $translationOptions = clone($options, ['validate' => $this->config['validator']]);
                 $errors = [];
                 foreach ($value as $language => $fields) {
                     $translations[$language] ??= $this->table->newEmptyEntity();
-                    $marshaller->merge($translations[$language], $fields, $options);
+                    $marshaller->merge($translations[$language], $fields, $translationOptions);
 
                     $translationErrors = $translations[$language]->getErrors();
                     if ($translationErrors) {

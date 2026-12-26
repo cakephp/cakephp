@@ -29,8 +29,8 @@ interface PropertyMarshalInterface
      *
      * @param \Cake\ORM\Marshaller<\Cake\Datasource\EntityInterface> $marshaller The marshaler of the table the behavior is attached to.
      * @param array<string, callable> $map The property map being built.
-     * @param array<string, mixed> $options The options array used in the marshaling call.
+     * @param \Cake\ORM\MarshalOptions $options Options for the current record.
      * @return array<string, callable> A map of `[property => callable]` of additional properties to marshal.
      */
-    public function buildMarshalMap(Marshaller $marshaller, array $map, array $options): array;
+    public function buildMarshalMap(Marshaller $marshaller, array $map, MarshalOptions $options): array;
 }
