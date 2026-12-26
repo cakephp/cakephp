@@ -574,7 +574,7 @@ trait EntityTrait
     public function setHidden(array $fields, bool $merge = false): static
     {
         if ($merge) {
-            $fields = array_merge($this->resolveHiddenFields(), $fields);
+            $fields = array_merge($this->resolveFieldList('hidden', $this->hidden), $fields);
             $fields = array_unique($fields);
         }
 
@@ -593,30 +593,11 @@ trait EntityTrait
      */
     public function getHidden(): array
     {
-        return $this->resolveHiddenFields();
+        return $this->resolveFieldList('hidden', $this->hidden);
     }
 
     /**
-     * Combine the configured hidden fields with attribute defaults for this instance.
-     *
-     * @return array<string>
-     */
-    private function resolveHiddenFields(): array
-    {
-        if (isset($this->entityState->overriddenDefaults['hidden'])) {
-            return $this->hidden;
-        }
-
-        $fields = EntityMetadata::getFieldDefaults(static::class, self::class)['hidden'];
-        if ($this->hidden === []) {
-            return $fields;
-        }
-
-        return $fields === [] ? $this->hidden : array_unique(array_merge($this->hidden, $fields));
-    }
-
-    /**
-     * Sets the virtual fields on this entity.
+     * Sets virtual fields, replacing attribute defaults unless merging is requested.
      *
      * @param array<string> $fields An array of fields to treat as virtual.
      * @param bool $merge Merge the new fields with the existing. By default false.
@@ -625,13 +606,14 @@ trait EntityTrait
     public function setVirtual(array $fields, bool $merge = false): static
     {
         if ($merge) {
-            $fields = array_merge($this->virtual, $fields);
-            $this->virtual = array_unique($fields);
-
-            return $this;
+            $fields = array_merge($this->resolveFieldList('virtual', $this->virtual), $fields);
+            $fields = array_unique($fields);
         }
 
         $this->virtual = $fields;
+        if (EntityMetadata::getFieldDefaults(static::class, self::class)['virtual'] !== []) {
+            $this->getEntityState()->overriddenDefaults['virtual'] = true;
+        }
 
         return $this;
     }
@@ -643,7 +625,28 @@ trait EntityTrait
      */
     public function getVirtual(): array
     {
-        return $this->virtual;
+        return $this->resolveFieldList('virtual', $this->virtual);
+    }
+
+    /**
+     * Combine configured fields with attribute defaults unless the list was replaced at runtime.
+     *
+     * @param 'hidden'|'virtual' $key Field list to resolve.
+     * @param array<string> $configured Fields configured on the entity.
+     * @return array<string>
+     */
+    protected function resolveFieldList(string $key, array $configured): array
+    {
+        if (isset($this->entityState->overriddenDefaults[$key])) {
+            return $configured;
+        }
+
+        $fields = EntityMetadata::getFieldDefaults(static::class, self::class)[$key];
+        if ($configured === []) {
+            return $fields;
+        }
+
+        return $fields === [] ? $configured : array_unique(array_merge($configured, $fields));
     }
 
     /**
@@ -657,9 +660,9 @@ trait EntityTrait
      */
     public function getVisible(): array
     {
-        $fields = array_merge($this->initializedFieldNames(), $this->virtual);
+        $fields = array_merge($this->initializedFieldNames(), $this->resolveFieldList('virtual', $this->virtual));
 
-        return array_values(array_diff($fields, $this->resolveHiddenFields()));
+        return array_values(array_diff($fields, $this->resolveFieldList('hidden', $this->hidden)));
     }
 
     /**
@@ -1564,7 +1567,8 @@ trait EntityTrait
         }
         $fields += $this->dynamicFields;
 
-        foreach ($this->virtual as $field) {
+        $virtual = $this->resolveFieldList('virtual', $this->virtual);
+        foreach ($virtual as $field) {
             $fields[$field] = $this->{$field};
         }
 
@@ -1574,7 +1578,7 @@ trait EntityTrait
             '[dirty]' => $this->entityState->dirty ?? [],
             '[original]' => $this->entityState->original ?? [],
             '[originalFields]' => array_values($this->entityState->originalFields ?? []),
-            '[virtual]' => $this->virtual,
+            '[virtual]' => $virtual,
             '[hasErrors]' => $this->hasErrors(),
             '[errors]' => $this->entityState->errors ?? [],
             '[invalid]' => $this->entityState->invalid ?? [],

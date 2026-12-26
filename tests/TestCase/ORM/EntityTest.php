@@ -19,6 +19,7 @@ namespace Cake\Test\TestCase\ORM;
 use Cake\Datasource\Attribute\Guarded;
 use Cake\Datasource\Attribute\Hidden;
 use Cake\Datasource\Attribute\Patchable;
+use Cake\Datasource\Attribute\Virtual;
 use Cake\Datasource\Exception\MissingPropertyException;
 use Cake\ORM\Entity;
 use Cake\TestSuite\TestCase;
@@ -1297,6 +1298,97 @@ class EntityTest extends TestCase
         $expected = ['email' => 'mark@example.com'];
         $this->assertEquals($expected, $entity->toArray());
         $this->assertEquals(['name'], $entity->getHidden());
+    }
+
+    /**
+     * Virtual properties are exported alongside configured accessors, unless hidden.
+     */
+    public function testVirtualAttributeIncludesComputedPropertiesInExports(): void
+    {
+        $user = new VirtualUser(['name' => 'Ada']);
+
+        $expected = ['name' => 'Ada', 'bonus' => 'bonus', 'greeting' => 'Hello'];
+        $this->assertSame(['bonus', 'greeting'], $user->getVirtual());
+        $this->assertSame(array_keys($expected), $user->getVisible());
+        $this->assertSame($expected, $user->toArray());
+        $this->assertSame(json_encode($expected, JSON_THROW_ON_ERROR), json_encode($user, JSON_THROW_ON_ERROR));
+        $this->assertSame('Hello', $user->__debugInfo()['greeting']);
+        $this->assertSame(['bonus', 'greeting'], $user->__debugInfo()['[virtual]']);
+
+        $user->setHidden(['greeting']);
+        $this->assertSame(['name' => 'Ada', 'bonus' => 'bonus'], $user->toArray());
+        $this->assertSame('Hello', $user->get('greeting'));
+    }
+
+    /**
+     * Runtime virtual lists can merge with or replace attribute defaults per instance.
+     */
+    public function testVirtualAttributeSupportsRuntimeOverrides(): void
+    {
+        $user = new class extends Entity {
+            #[Virtual]
+            public string $greeting {
+                get => 'Hello';
+            }
+
+            public string $farewell {
+                get => 'Goodbye';
+            }
+        };
+        $copy = clone $user;
+        $copy->setVirtual(['farewell', 'greeting'], merge: true);
+        $this->assertSame(['greeting', 'farewell'], $copy->getVirtual());
+
+        $copy->setVirtual([])->clean();
+        $this->assertSame([], $copy->toArray());
+        $this->assertSame([], $copy->__debugInfo()['[virtual]']);
+
+        $copy->setVirtual(['farewell'], merge: true);
+        $this->assertSame(['farewell' => 'Goodbye'], $copy->toArray());
+        $this->assertSame(['greeting' => 'Hello'], $user->toArray());
+    }
+
+    /**
+     * A hidden virtual property is exported only when both lists allow it.
+     */
+    public function testHiddenAndVirtualOverridesAreIndependent(): void
+    {
+        $user = new class extends Entity {
+            #[Hidden]
+            #[Virtual]
+            public string $greeting {
+                get => 'Hello';
+            }
+        };
+
+        $this->assertSame(['greeting'], $user->getVirtual());
+        $this->assertSame([], $user->toArray());
+
+        $copy = clone $user;
+        $copy->setHidden([]);
+        $this->assertSame(['greeting' => 'Hello'], $copy->toArray());
+        $this->assertSame([], $user->toArray());
+
+        $user->setVirtual([]);
+        $this->assertSame(['greeting'], $user->getHidden());
+        $user->setHidden([]);
+        $this->assertSame([], $user->toArray());
+        $this->assertSame(['greeting' => 'Hello'], $copy->toArray());
+    }
+
+    /**
+     * A redeclared property retains its inherited Virtual attribute without duplicate exports.
+     */
+    public function testVirtualAttributeAppliesToARedeclaredProperty(): void
+    {
+        $user = new class extends VirtualUser {
+            public string $greeting {
+                get => 'Welcome';
+            }
+        };
+
+        $this->assertSame(['bonus', 'greeting'], $user->getVirtual());
+        $this->assertSame(['bonus' => 'bonus', 'greeting' => 'Welcome'], $user->toArray());
     }
 
     /**
