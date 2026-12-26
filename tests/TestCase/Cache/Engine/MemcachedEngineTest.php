@@ -485,9 +485,6 @@ class MemcachedEngineTest extends TestCase
         Cache::delete('test', 'memcached');
     }
 
-    /**
-     * Test get with default value
-     */
     public function testGetDefaultValue(): void
     {
         $memcache = Cache::pool('memcached');

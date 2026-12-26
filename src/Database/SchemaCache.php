@@ -30,9 +30,6 @@ use Cake\Database\Schema\CachedCollection;
  */
 class SchemaCache
 {
-    /**
-     * Schema
-     */
     protected CachedCollection $schema;
 
     /**

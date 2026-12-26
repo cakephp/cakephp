@@ -851,9 +851,6 @@ class EventManagerTest extends TestCase
         );
     }
 
-    /**
-     * test debugInfo with an event list.
-     */
     public function testDebugInfoEventList(): void
     {
         $eventList = new EventList();

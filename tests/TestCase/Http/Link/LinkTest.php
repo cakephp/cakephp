@@ -42,18 +42,12 @@ class LinkTest extends TestCase
         $this->assertSame('/api/users', $link->getHref());
     }
 
-    /**
-     * Test getRels with string.
-     */
     public function testGetRelsString(): void
     {
         $link = new Link('/api/users', 'self');
         $this->assertSame(['self'], $link->getRels());
     }
 
-    /**
-     * Test getRels with array.
-     */
     public function testGetRelsArray(): void
     {
         $link = new Link('/api/users', ['self', 'collection']);

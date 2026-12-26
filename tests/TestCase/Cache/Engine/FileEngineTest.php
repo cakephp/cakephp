@@ -68,9 +68,6 @@ class FileEngineTest extends TestCase
         Cache::setConfig('file_test', array_merge($defaults, $config));
     }
 
-    /**
-     * Test get with default value
-     */
     public function testGetDefaultValue(): void
     {
         $file = Cache::pool('file_test');

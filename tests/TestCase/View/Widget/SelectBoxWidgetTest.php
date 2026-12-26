@@ -796,9 +796,6 @@ class SelectBoxWidgetTest extends TestCase
         $this->assertHtml($expected, $result);
     }
 
-    /**
-     * test render with null options
-     */
     public function testRenderNullOptions(): void
     {
         $select = new SelectBoxWidget($this->templates);

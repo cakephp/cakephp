@@ -105,9 +105,6 @@ class ServerRequestTest extends TestCase
         $this->assertInstanceOf(FlashMessage::class, $request->getAttribute('flash'));
     }
 
-    /**
-     * Test construction with query data
-     */
     public function testConstructionQueryData(): void
     {
         $data = [

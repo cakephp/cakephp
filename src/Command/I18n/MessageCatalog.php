@@ -216,8 +216,6 @@ class MessageCatalog
     }
 
     /**
-     * Get the warnings.
-     *
      * @return list<string>
      */
     public function getWarnings(): array

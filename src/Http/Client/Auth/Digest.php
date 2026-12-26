@@ -58,9 +58,6 @@ class Digest implements AuthenticationInterface
         self::ALGO_SHA_512_256_SESS => 'sha512/256',
     ];
 
-    /**
-     * Algorithm
-     */
     protected string $algorithm;
 
     /**

@@ -29,8 +29,6 @@ class Message
     protected array $references = [];
 
     /**
-     * Constructor
-     *
      * @param string $domain The translation domain.
      * @param string $msgid The singular message.
      * @param string|null $plural The plural message.

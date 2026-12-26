@@ -87,9 +87,6 @@ class AttributeInfoTest extends TestCase
         $this->assertSame('MyPlugin', $info->pluginName);
     }
 
-    /**
-     * Test constructor with defaults
-     */
     public function testConstructorDefaults(): void
     {
         $target = new AttributeTarget(
@@ -186,9 +183,6 @@ class AttributeInfoTest extends TestCase
         $this->assertSame('Admin', $info->pluginName);
     }
 
-    /**
-     * Test round-trip serialization
-     */
     public function testRoundTripSerialization(): void
     {
         $target = new AttributeTarget(

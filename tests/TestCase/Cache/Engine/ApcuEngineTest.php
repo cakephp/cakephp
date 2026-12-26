@@ -133,9 +133,6 @@ class ApcuEngineTest extends TestCase
         $this->assertSame('Should save', $result);
     }
 
-    /**
-     * Test get with default value
-     */
     public function testGetDefaultValue(): void
     {
         $apcu = Cache::pool('apcu');

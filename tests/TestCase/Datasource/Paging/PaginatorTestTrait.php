@@ -304,9 +304,6 @@ trait PaginatorTestTrait
         $this->assertEquals($expected, $result);
     }
 
-    /**
-     * test mergeOptions with custom scope
-     */
     public function testMergeOptionsCustomScope(): void
     {
         $params = [
@@ -384,9 +381,6 @@ trait PaginatorTestTrait
         $this->assertEquals($expected, $result);
     }
 
-    /**
-     * test mergeOptions with customFind key
-     */
     public function testMergeOptionsCustomFindKey(): void
     {
         $params = [

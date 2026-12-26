@@ -83,9 +83,6 @@ class RulesCheckerTest extends TestCase
         $this->assertEquals(['ruleName' => 'invalid'], $entity->getError('name'));
     }
 
-    /**
-     * Test adding rule for update mode
-     */
     public function testAddingRuleUpdateMode(): void
     {
         $entity = new Entity([
@@ -110,9 +107,6 @@ class RulesCheckerTest extends TestCase
         $this->assertEquals(['ruleName' => 'invalid'], $entity->getError('name'));
     }
 
-    /**
-     * Test adding rule for create mode
-     */
     public function testAddingRuleCreateMode(): void
     {
         $entity = new Entity([

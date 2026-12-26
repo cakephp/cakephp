@@ -111,9 +111,6 @@ class DateTest extends TestCase
         I18n::setLocale(I18n::getDefaultLocale());
     }
 
-    /**
-     * test __toString
-     */
     public function testToString(): void
     {
         $date = new Date('2015-11-06 11:32:45');

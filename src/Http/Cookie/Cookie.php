@@ -73,19 +73,10 @@ class Cookie implements CookieInterface
      */
     protected ?DateTimeInterface $expiresAt = null;
 
-    /**
-     * Path
-     */
     protected string $path = '/';
 
-    /**
-     * Domain
-     */
     protected string $domain = '';
 
-    /**
-     * Secure
-     */
     protected bool $secure = false;
 
     /**
@@ -93,9 +84,6 @@ class Cookie implements CookieInterface
      */
     protected bool $httpOnly = false;
 
-    /**
-     * Samesite
-     */
     protected ?SameSite $sameSite = null;
 
     /**

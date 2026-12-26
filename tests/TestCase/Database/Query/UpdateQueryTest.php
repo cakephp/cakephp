@@ -113,9 +113,6 @@ class UpdateQueryTest extends TestCase
         );
     }
 
-    /**
-     * Test update with multiple fields.
-     */
     public function testUpdateMultipleFields(): void
     {
         $query = new UpdateQuery($this->connection);

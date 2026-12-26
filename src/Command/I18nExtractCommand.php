@@ -127,8 +127,6 @@ class I18nExtractCommand extends Command
     }
 
     /**
-     * Get the extractors.
-     *
      * Uses the extractors configured in `I18n.extract.extractors`, or
      * `DEFAULT_EXTRACTORS` if none are configured. Entries can be
      * class names or extractor instances.
@@ -175,8 +173,6 @@ class I18nExtractCommand extends Command
     }
 
     /**
-     * Get the writer.
-     *
      * Uses the writer configured in `I18n.extract.writer`, or `PotWriter`
      * if none is configured. The configured value can be a class name or
      * a writer instance.

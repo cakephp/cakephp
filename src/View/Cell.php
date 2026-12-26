@@ -269,8 +269,6 @@ abstract class Cell implements EventDispatcherInterface, Stringable
     }
 
     /**
-     * Debug info.
-     *
      * @return array<string, mixed>
      */
     public function __debugInfo(): array

@@ -1079,9 +1079,6 @@ class ValidatorTest extends TestCase
         $this->assertEmpty($result);
     }
 
-    /**
-     * test allowEmptyTime with condition
-     */
     public function testAllowEmptyTimeCondition(): void
     {
         $validator = new Validator();
@@ -1194,9 +1191,6 @@ class ValidatorTest extends TestCase
         $this->assertEmpty($validator->validate($data));
     }
 
-    /**
-     * test allowEmptyDateTime with a condition
-     */
     public function testAllowEmptyDateTimeCondition(): void
     {
         $validator = new Validator();

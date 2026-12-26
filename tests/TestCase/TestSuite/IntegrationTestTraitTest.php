@@ -650,9 +650,6 @@ class IntegrationTestTraitTest extends TestCase
         $this->assertResponseContains('"host":"app.example.org"');
     }
 
-    /**
-     * Test array URLs with an empty router.
-     */
     public function testArrayUrlsEmptyRouter(): void
     {
         Router::reload();

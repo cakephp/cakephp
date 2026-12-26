@@ -46,9 +46,6 @@ class AttributeTargetTest extends TestCase
         $this->assertNull($target->methodVisibility);
     }
 
-    /**
-     * Test constructor with null declaring class
-     */
     public function testConstructorNullDeclaringClass(): void
     {
         $target = new AttributeTarget(
@@ -87,9 +84,6 @@ class AttributeTargetTest extends TestCase
         $this->assertSame($expected, $target->toArray());
     }
 
-    /**
-     * Test toArray with null declaring class
-     */
     public function testToArrayNullDeclaringClass(): void
     {
         $target = new AttributeTarget(
@@ -133,9 +127,6 @@ class AttributeTargetTest extends TestCase
         $this->assertSame(MethodVisibility::PROTECTED, $target->methodVisibility);
     }
 
-    /**
-     * Test fromArray with null declaring class
-     */
     public function testFromArrayNullDeclaringClass(): void
     {
         $data = [
@@ -157,9 +148,6 @@ class AttributeTargetTest extends TestCase
         $this->assertNull($target->methodVisibility);
     }
 
-    /**
-     * Test round-trip serialization
-     */
     public function testRoundTripSerialization(): void
     {
         $original = new AttributeTarget(

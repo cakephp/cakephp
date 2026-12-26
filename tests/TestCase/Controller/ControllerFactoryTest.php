@@ -312,9 +312,6 @@ class ControllerFactoryTest extends TestCase
         $this->assertSame(OvensController::class, $result);
     }
 
-    /**
-     * Test invoke with autorender
-     */
     public function testInvokeAutoRender(): void
     {
         $request = new ServerRequest([

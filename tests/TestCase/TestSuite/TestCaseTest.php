@@ -570,9 +570,6 @@ class TestCaseTest extends TestCase
         $this->assertSame(Tag::class, $Tags->getEntityClass());
     }
 
-    /**
-     * Test mockModel on secondary datasource.
-     */
     public function testMockModelSecondaryDatasource(): void
     {
         ConnectionManager::alias('test', 'secondary');
