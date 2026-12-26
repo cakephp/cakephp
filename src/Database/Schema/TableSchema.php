@@ -172,22 +172,23 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
             'unsigned' => null,
         ],
         'geometry' => [
-            'geometryType' => null,
-            'srid' => null,
-        ],
-        'geography' => [
-            'geometryType' => null,
+            'spatialType' => null,
             'srid' => null,
         ],
         'point' => [
-            'geometryType' => null,
+            'spatialType' => null,
             'srid' => null,
         ],
         'linestring' => [
-            'geometryType' => null,
+            'spatialType' => null,
             'srid' => null,
         ],
         'polygon' => [
+            'spatialType' => null,
+            'srid' => null,
+        ],
+        'pg_spatial' => [
+            'spatialType' => null,
             'geometryType' => null,
             'srid' => null,
         ],

@@ -316,7 +316,7 @@ SQL;
                 null,
                 null,
                 null,
-                ['type' => 'geometry', 'null' => true],
+                ['type' => 'point', 'spatialType' => 'geometry', 'null' => true],
             ],
             [
                 'GEOGRAPHY',
@@ -359,6 +359,22 @@ SQL;
         ksort($expected);
         ksort($actual);
         $this->assertSame($expected, $actual);
+    }
+
+    public function testUnsupportedSpatialTypeIsPassedToDatabase(): void
+    {
+        $driver = $this->createStub(Sqlserver::class);
+        $driver->method('quoteIdentifier')->willReturn('[location]');
+        $dialect = new SqlserverSchemaDialect($driver);
+
+        $this->assertSame(
+            '[location] INVALID',
+            $dialect->columnDefinitionSql([
+                'name' => 'location',
+                'type' => 'point',
+                'spatialType' => 'invalid',
+            ]),
+        );
     }
 
     public static function currentDateTimeDefaultProvider(): array
@@ -1008,17 +1024,27 @@ SQL;
             [
                 'g',
                 ['type' => 'geometry'],
-                '[g] GEOMETRY',
+                '[g] GEOGRAPHY',
             ],
             [
                 'g',
-                ['type' => 'geometry', 'null' => false, 'srid' => 4326],
+                ['type' => 'geometry', 'spatialType' => 'geometry', 'null' => false, 'srid' => 4326],
                 '[g] GEOMETRY NOT NULL',
             ],
             [
                 'p',
                 ['type' => 'point'],
                 '[p] GEOGRAPHY',
+            ],
+            [
+                'p',
+                ['type' => 'point', 'spatialType' => 'geometry'],
+                '[p] GEOMETRY',
+            ],
+            [
+                'g',
+                ['type' => 'geometry', 'spatialType' => 'geography'],
+                '[g] GEOGRAPHY',
             ],
             [
                 'p',

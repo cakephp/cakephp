@@ -41,6 +41,11 @@ class PostgresSchemaDialect extends SchemaDialect
     public const GENERATED_BY_DEFAULT = 'BY DEFAULT';
 
     /**
+     * @const list<string>
+     */
+    private const NATIVE_GEOMETRIC_TYPES = ['point', 'line', 'lseg', 'box', 'path', 'polygon', 'circle'];
+
+    /**
      * Generate the SQL to list the tables and views.
      *
      * @param array<string, mixed> $config The connection configuration to use for
@@ -119,17 +124,24 @@ class PostgresSchemaDialect extends SchemaDialect
     /**
      * Describes PostGIS specific column information.
      *
-     * @return array<string, array{name: string, type: string, srid: int}> The column information.
+     * @return array<string, array{name: string, type: string|null, srid: int}> The column information.
      */
     private function describePostgisColumns(string $postgisType, string $table, string $schema, string $catalog): array
     {
         $sql = <<<SQL
             SELECT
-                f_{$postgisType}_column AS name,
-                type,
-                srid
-            FROM {$postgisType}_columns
-            WHERE f_table_name = ? AND f_table_schema = ? AND f_table_catalog = ?
+                spatial.f_{$postgisType}_column AS name,
+                CASE
+                    WHEN a.atttypmod >= 0 THEN postgis_typmod_type(a.atttypmod)
+                    WHEN lower(spatial.type) = 'geometry' AND spatial.srid = 0 THEN NULL
+                    ELSE spatial.type
+                END AS type,
+                spatial.srid
+            FROM {$postgisType}_columns spatial
+            JOIN pg_catalog.pg_namespace n ON n.nspname = spatial.f_table_schema
+            JOIN pg_catalog.pg_class c ON c.relnamespace = n.oid AND c.relname = spatial.f_table_name
+            JOIN pg_catalog.pg_attribute a ON a.attrelid = c.oid AND a.attname = spatial.f_{$postgisType}_column
+            WHERE spatial.f_table_name = ? AND spatial.f_table_schema = ? AND spatial.f_table_catalog = ?
             SQL;
 
         $columns = $this->_driver->execute($sql, [$table, $schema, $catalog])->fetchAll('assoc');
@@ -168,6 +180,10 @@ class PostgresSchemaDialect extends SchemaDialect
         );
         if ($type !== null) {
             return $type;
+        }
+
+        if (in_array($col, self::NATIVE_GEOMETRIC_TYPES, true)) {
+            return ['type' => 'pg_' . $col, 'length' => null];
         }
 
         if (in_array($col, ['date', 'time', 'boolean', 'inet', 'cidr', 'macaddr', 'citext', 'interval'], true)) {
@@ -221,6 +237,7 @@ class PostgresSchemaDialect extends SchemaDialect
             return ['type' => TableSchemaInterface::TYPE_JSON, 'length' => null];
         }
 
+        // The legacy convertColumnDescription() path does not include PostGIS shape metadata.
         if (in_array($col, ['geometry', 'geography'], true)) {
             return ['type' => $col, 'length' => null];
         }
@@ -363,8 +380,16 @@ class PostgresSchemaDialect extends SchemaDialect
 
             // Add PostGIS metadata for geometry/geography columns
             if (isset($postgisColumns[$row['name']])) {
-                $field['geometryType'] = ucfirst(strtolower($postgisColumns[$row['name']]['type']));
+                $shape = $postgisColumns[$row['name']]['type'];
+                $shape = $shape === null ? null : strtolower($shape);
+                if (in_array($shape, TableSchemaInterface::GEOSPATIAL_TYPES, true)) {
+                    $field['type'] = $shape;
+                } else {
+                    $field['type'] = 'pg_spatial';
+                    $field['geometryType'] = $shape;
+                }
                 $field['srid'] = $postgisColumns[$row['name']]['srid'];
+                $field['spatialType'] = strtolower($row['udt_name']);
             }
 
             $columns[] = $field;
@@ -784,13 +809,16 @@ class PostgresSchemaDialect extends SchemaDialect
             TableSchemaInterface::TYPE_CITEXT => ' CITEXT',
             TableSchemaInterface::TYPE_JSON => ' JSONB',
             TableSchemaInterface::TYPE_INTERVAL => ' INTERVAL',
-            TableSchemaInterface::TYPE_GEOMETRY => ' GEOGRAPHY(GEOMETRY, %s)',
-            TableSchemaInterface::TYPE_POINT => ' GEOGRAPHY(POINT, %s)',
-            TableSchemaInterface::TYPE_LINESTRING => ' GEOGRAPHY(LINESTRING, %s)',
-            TableSchemaInterface::TYPE_POLYGON => ' GEOGRAPHY(POLYGON, %s)',
             TableSchemaInterface::TYPE_CIDR => ' CIDR',
             TableSchemaInterface::TYPE_INET => ' INET',
             TableSchemaInterface::TYPE_MACADDR => ' MACADDR',
+            'pg_point' => ' POINT',
+            'pg_line' => ' LINE',
+            'pg_lseg' => ' LSEG',
+            'pg_box' => ' BOX',
+            'pg_path' => ' PATH',
+            'pg_polygon' => ' POLYGON',
+            'pg_circle' => ' CIRCLE',
         ];
 
         $autoIncrementTypes = [
@@ -813,7 +841,18 @@ class PostgresSchemaDialect extends SchemaDialect
         }
 
         $foundType = false;
-        if (isset($typeMap[$column['type']])) {
+        if (
+            in_array($column['type'], TableSchemaInterface::GEOSPATIAL_TYPES, true)
+            || $column['type'] === 'pg_spatial'
+        ) {
+            $spatialType = strtoupper($column['spatialType'] ?? 'geography');
+            $shape = $column['type'] === 'pg_spatial' ? ($column['geometryType'] ?? null) : $column['type'];
+            $out .= ' ' . $spatialType;
+            if ($shape !== null) {
+                $out .= sprintf('(%s, %d)', strtoupper($shape), $column['srid'] ?? self::DEFAULT_SRID);
+            }
+            $foundType = true;
+        } elseif (isset($typeMap[$column['type']])) {
             $out .= $typeMap[$column['type']];
             $foundType = true;
         }
@@ -875,9 +914,6 @@ class PostgresSchemaDialect extends SchemaDialect
             )
         ) {
             $out .= '(' . $column['length'] . ',' . (int)$column['precision'] . ')';
-        }
-        if (in_array($column['type'], TableSchemaInterface::GEOSPATIAL_TYPES, true)) {
-            $out = sprintf($out, $column['srid'] ?? self::DEFAULT_SRID);
         }
 
         if (isset($column['null']) && $column['null'] === false) {
