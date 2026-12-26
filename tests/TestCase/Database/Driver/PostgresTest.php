@@ -341,4 +341,24 @@ class PostgresTest extends TestCase
         $this->expectExceptionMessage('syntax error at end of jsonpath input');
         $query->execute();
     }
+
+    /**
+     * PDO reports a broken connection as being in a transaction, which must not prevent a reconnect.
+     */
+    public function testWriteReconnectsBrokenConnection(): void
+    {
+        $config = ConnectionManager::getConfig('test');
+        $this->skipIf(!str_contains($config['driver'], 'Postgres'), 'Not using Postgres for test config');
+
+        $connection = new Connection(['persistent' => false] + $config);
+        try {
+            $connection->execute('DO $$ BEGIN PERFORM pg_terminate_backend(pg_backend_pid()); END $$');
+            $this->fail('The connection should be terminated');
+        } catch (QueryException) {
+        }
+        $this->assertFalse($connection->getDriver()->inTransaction());
+
+        $connection->execute("SET application_name = 'reconnected'");
+        $this->assertSame('reconnected', $connection->execute('SHOW application_name')->fetchColumn(0));
+    }
 }

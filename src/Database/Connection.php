@@ -282,6 +282,9 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      * Executes a query using $params for interpolating values and $types as a hint for each
      * those params.
      *
+     * Read statements are retried after a lost connection. Other statements are sent only once,
+     * as the server may have executed them before the connection was lost.
+     *
      * @param string $sql SQL to be executed and interpolated with $params
      * @param array $params list or associative array of params to be interpolated in $sql as values
      * @param array $types list or associative array of types to be used for casting values in query
@@ -289,19 +292,55 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      */
     public function execute(string $sql, array $params = [], array $types = []): StatementInterface
     {
-        return $this->getDisconnectRetry()->run(fn() => $this->getWriteDriver()->execute($sql, $params, $types));
+        $isRead = preg_match('/^\s*(?:SELECT|SHOW|DESCRIBE)\b/i', $sql) === 1;
+
+        return $this->runStatement(
+            fn(): StatementInterface => $this->getWriteDriver()->execute($sql, $params, $types),
+            $isRead,
+        );
     }
 
     /**
      * Executes the provided query after compiling it for the specific driver
      * dialect and returns the executed Statement object.
      *
+     * Select queries are retried after a lost connection. Other queries are sent only once,
+     * as the server may have executed them before the connection was lost.
+     *
      * @param \Cake\Database\Query $query The query to be executed
      * @return \Cake\Database\StatementInterface executed statement
      */
     public function run(Query $query): StatementInterface
     {
-        return $this->getDisconnectRetry()->run(fn() => $this->getDriver($query->getConnectionRole())->run($query));
+        return $this->runStatement(
+            fn(): StatementInterface => $this->getDriver($query->getConnectionRole())->run($query),
+            $query instanceof SelectQuery,
+        );
+    }
+
+    /**
+     * Runs a statement, recovering from a lost connection only where that cannot execute a write twice.
+     *
+     * @param \Closure $action Callback executing the statement.
+     * @param bool $isRead Whether the statement can safely be repeated.
+     */
+    protected function runStatement(Closure $action, bool $isRead): StatementInterface
+    {
+        if ($isRead) {
+            return $this->getDisconnectRetry()->run($action);
+        }
+
+        if (!$this->inTransaction()) {
+            $this->getDisconnectRetry()->run(function (): void {
+                $driver = $this->getWriteDriver();
+                // Also covers transactions started with raw SQL.
+                if (!$driver->inTransaction()) {
+                    $driver->ping();
+                }
+            });
+        }
+
+        return $action();
     }
 
     /**
@@ -733,17 +772,13 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
      */
     public function disableConstraints(Closure $callback): mixed
     {
-        return $this->getDisconnectRetry()->run(function () use ($callback) {
-            $this->disableForeignKeys();
+        $this->disableForeignKeys();
 
-            try {
-                $result = $callback($this);
-            } finally {
-                $this->enableForeignKeys();
-            }
-
-            return $result;
-        });
+        try {
+            return $callback($this);
+        } finally {
+            $this->enableForeignKeys();
+        }
     }
 
     /**

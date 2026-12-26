@@ -378,4 +378,14 @@ class Postgres extends Driver
     {
         return new PostgresCompiler();
     }
+
+    /**
+     * @inheritDoc
+     */
+    public function inTransaction(): bool
+    {
+        // PDO also reports a transaction once the connection is broken.
+        return parent::inTransaction()
+            && !str_starts_with((string)$this->getPdo()->getAttribute(PDO::ATTR_CONNECTION_STATUS), 'Bad connection');
+    }
 }

@@ -847,6 +847,16 @@ abstract class Driver implements LoggerAwareInterface
     }
 
     /**
+     * Checks that the server still responds, connecting first if necessary. The check is not logged.
+     *
+     * @throws \PDOException When the server does not respond.
+     */
+    public function ping(): void
+    {
+        $this->getPdo()->query('SELECT 1');
+    }
+
+    /**
      * Sets whether this driver should automatically quote identifiers
      * in queries.
      *
