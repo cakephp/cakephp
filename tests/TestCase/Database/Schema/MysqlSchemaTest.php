@@ -420,7 +420,7 @@ SQL;
             $expected['created_with_precision']['comment'] = '';
         }
         if ($driver->isMariaDb() || version_compare($driver->version(), '8.0.30', '>=')) {
-            $expected['title']['collate'] = 'utf8mb3_general_ci';
+            $expected['title']['collate'] = 'utf8mb4_general_ci';
             $expected['body']['collate'] = 'utf8mb3_general_ci';
         }
 
