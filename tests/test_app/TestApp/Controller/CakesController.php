@@ -27,10 +27,8 @@ class CakesController extends Controller
 
     /**
      * No autoRender
-     *
-     * @return void
      */
-    public function noRender()
+    public function noRender(): void
     {
         $this->autoRender = false;
         $this->response = $this->response->withStringBody('autoRender false body');

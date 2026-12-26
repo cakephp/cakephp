@@ -71,9 +71,8 @@ class PostsController extends AppController
      * Index method.
      *
      * @param string $layout
-     * @return void
      */
-    public function index($layout = 'default')
+    public function index($layout = 'default'): void
     {
         $this->Flash->error('An error message');
         $this->response = $this->response->withCookie(new Cookie('remember_me', 1));
@@ -115,20 +114,16 @@ class PostsController extends AppController
 
     /**
      * Stub get method
-     *
-     * @return void
      */
-    public function get()
+    public function get(): void
     {
         // Do nothing.
     }
 
     /**
      * Stub AJAX method
-     *
-     * @return void
      */
-    public function ajax()
+    public function ajax(): void
     {
         $data = [];
 
