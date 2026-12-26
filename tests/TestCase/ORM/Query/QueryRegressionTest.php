@@ -56,6 +56,8 @@ class QueryRegressionTest extends TestCase
         'core.Comments',
         'core.FeaturedTags',
         'core.Profiles',
+        'core.SiteArticles',
+        'core.SiteAuthors',
         'core.SpecialTags',
         'core.TagsTranslations',
         'core.Translates',
