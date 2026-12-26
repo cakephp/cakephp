@@ -19,6 +19,7 @@ namespace Cake\Validation;
 use ArrayAccess;
 use ArrayIterator;
 use Cake\Core\Exception\CakeException;
+use Cake\Validation\Enum\When;
 use Closure;
 use Countable;
 use IteratorAggregate;
@@ -42,18 +43,24 @@ class ValidationSet implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Denotes whether the field name key must be present in data array
+     *
+     * @var \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool
      */
-    protected Closure|string|bool $validatePresent = false;
+    protected When|Closure|bool $validatePresent = false;
 
     /**
      * Denotes if a field is allowed to be empty
+     *
+     * @var \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool
      */
-    protected Closure|string|bool $allowEmpty = false;
+    protected When|Closure|bool $allowEmpty = false;
 
     /**
-     * Returns whether a field can be left out.
+     * Returns the condition under which a field must be present.
+     *
+     * @return \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool
      */
-    public function isPresenceRequired(): Closure|string|bool
+    public function isPresenceRequired(): When|Closure|bool
     {
         return $this->validatePresent;
     }
@@ -61,10 +68,10 @@ class ValidationSet implements ArrayAccess, IteratorAggregate, Countable
     /**
      * Sets whether a field is required to be present in data array.
      *
-     * @param \Closure|string|bool $validatePresent Valid values are true, false, 'create', 'update' or a Closure.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $validatePresent When the field must be present.
      * @return $this
      */
-    public function requirePresence(Closure|string|bool $validatePresent): static
+    public function requirePresence(When|Closure|bool $validatePresent): static
     {
         $this->validatePresent = $validatePresent;
 
@@ -72,9 +79,11 @@ class ValidationSet implements ArrayAccess, IteratorAggregate, Countable
     }
 
     /**
-     * Returns whether a field can be left empty.
+     * Returns the condition under which a field can be left empty.
+     *
+     * @return \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool
      */
-    public function isEmptyAllowed(): Closure|string|bool
+    public function isEmptyAllowed(): When|Closure|bool
     {
         return $this->allowEmpty;
     }
@@ -82,11 +91,10 @@ class ValidationSet implements ArrayAccess, IteratorAggregate, Countable
     /**
      * Sets whether a field value is allowed to be empty.
      *
-     * @param \Closure|string|bool $allowEmpty Valid values are true, false,
-     * 'create', 'update' or a Closure.
+     * @param \Cake\Validation\Enum\When|\Closure(array<string, mixed>): bool|bool $allowEmpty When the field can be empty.
      * @return $this
      */
-    public function allowEmpty(Closure|string|bool $allowEmpty): static
+    public function allowEmpty(When|Closure|bool $allowEmpty): static
     {
         $this->allowEmpty = $allowEmpty;
 
