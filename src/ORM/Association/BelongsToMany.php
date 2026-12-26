@@ -1315,15 +1315,23 @@ class BelongsToMany extends Association
             }
         }
 
-        $primary = (array)$target->getPrimaryKey();
+        $targetBindingKey = (array)$belongsTo->getBindingKey();
+        $hasCustomBindingKey = $targetBindingKey !== (array)$target->getPrimaryKey();
         foreach ($targetEntities as $k => $entity) {
             if (!($entity instanceof EntityInterface)) {
                 continue;
             }
-            $key = array_values($entity->extract($primary));
+            $key = array_values($entity->extract($targetBindingKey));
             foreach ($present as $i => $data) {
                 if ($key === $data && !$entity->get($this->_junctionProperty)) {
-                    unset($targetEntities[$k], $present[$i]);
+                    if ($hasCustomBindingKey && $entity->isDirty()) {
+                        // The entity still has to be saved, with the link that exists already.
+                        $entity->set($this->_junctionProperty, $jointEntities[$i]);
+                        $entity->setDirty($this->_junctionProperty, false);
+                    } else {
+                        unset($targetEntities[$k]);
+                    }
+                    unset($present[$i]);
                     break;
                 }
             }
@@ -1382,7 +1390,8 @@ class BelongsToMany extends Association
         $source = $this->getSource();
         $junction = $this->junction();
         $jointProperty = $this->_junctionProperty;
-        $primary = (array)$target->getPrimaryKey();
+        $belongsTo = $junction->getAssociation($target->getAlias());
+        $targetBindingKey = (array)$belongsTo->getBindingKey();
 
         $result = [];
         $missing = [];
@@ -1394,7 +1403,7 @@ class BelongsToMany extends Association
             $joint = $entity->get($jointProperty);
 
             if (!($joint instanceof EntityInterface)) {
-                $missing[] = $entity->extract($primary);
+                $missing[] = $entity->extract($targetBindingKey);
                 continue;
             }
 
@@ -1405,7 +1414,6 @@ class BelongsToMany extends Association
             return $result;
         }
 
-        $belongsTo = $junction->getAssociation($target->getAlias());
         $hasMany = $source->getAssociation($junction->getAlias());
         /** @var array<string> $foreignKey */
         $foreignKey = (array)$this->getForeignKey();
@@ -1417,7 +1425,7 @@ class BelongsToMany extends Association
         $assocForeignKey = array_map(function (string $key): string {
             return $key . ' IS';
         }, $assocForeignKey);
-        $sourceKey = $sourceEntity->extract((array)$source->getPrimaryKey());
+        $sourceKey = $sourceEntity->extract((array)$this->getBindingKey());
 
         $unions = [];
         foreach ($missing as $key) {
