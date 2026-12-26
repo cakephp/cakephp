@@ -653,7 +653,16 @@ class EagerLoader
             return $results;
         }
 
-        $this->correctSubqueryStrategy($external, $query);
+        // The strategy depends on this execution of the query, so the cached associations are left untouched.
+        $corrected = [];
+        foreach ($external as $i => $meta) {
+            // Without the binding key in the results, there is nothing the records could be assigned to.
+            if (str_contains($meta->aliasPath(), '.') || $this->hasBindingKey($meta, $query, $results)) {
+                $corrected[$i] = clone $meta;
+            }
+        }
+        $this->correctSubqueryStrategy($corrected, $query);
+        $external = array_replace($external, $corrected);
 
         $collected = $this->_collectKeys($external, $query, $results);
 
@@ -819,7 +828,7 @@ class EagerLoader
             return;
         }
 
-        // SQL Server accepts 2100 parameters per query, so large chunks keep the subquery.
+        // Many rows need many queries to select the records by key, so large chunks keep the subquery.
         $keepSubquery = $repeatable && is_int($limit) && $limit > 1000;
         $primaryAlias = $query->getRepository()->getAlias();
         foreach ($external as $meta) {
@@ -834,8 +843,30 @@ class EagerLoader
             }
 
             $config['strategy'] = Association::STRATEGY_SELECT;
+            // The query can have any number of rows, so don't use all keys in one query.
+            $config['keyBatchSize'] = 500;
             $meta->setConfig($config);
         }
+    }
+
+    /**
+     * Checks if the results contain the binding key of an association.
+     *
+     * @param \Cake\ORM\EagerLoadable $meta The association to be loaded.
+     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query The query from which the results were generated.
+     * @param array $results Results array.
+     */
+    private function hasBindingKey(EagerLoadable $meta, SelectQuery $query, array $results): bool
+    {
+        $instance = $meta->instance();
+        $row = reset($results);
+        foreach ((array)$instance->getBindingKey() as $key) {
+            if (!array_key_exists((string)key($query->aliasField($key, $instance->getSource()->getAlias())), $row)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**

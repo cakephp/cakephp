@@ -2044,6 +2044,83 @@ class QueryRegressionTest extends TestCase
     }
 
     /**
+     * Without the binding key the association stays empty, as with a filtering subquery.
+     */
+    public function testSubqueryStrategyLimitWithoutBindingKey(): void
+    {
+        $articles = $this->getTableLocator()->get('Articles');
+        $articles->hasMany('Comments');
+        $articles->belongsToMany('Tags');
+
+        $article = $articles->find()
+            ->select('title')
+            ->contain(['Comments', 'Tags'])
+            ->orderBy(['Articles.id' => 'ASC'])
+            ->firstOrFail();
+
+        $this->assertSame('First Article', $article->title);
+        $this->assertSame([], $article->comments);
+        $this->assertSame([], $article->tags);
+    }
+
+    /**
+     * The strategy of a limited query must not be used for the next execution of the query.
+     */
+    public function testSubqueryStrategyLimitIsNotKept(): void
+    {
+        $articles = $this->getTableLocator()->get('Articles');
+        $articles->hasMany('Comments');
+
+        $query = $articles->find()->contain(['Comments'])->orderBy(['Articles.id' => 'ASC']);
+        $this->assertCount(4, $query->limit(1)->all()->first()->comments);
+
+        $strategies = [];
+        $articles->Comments->getEventManager()->on(
+            'Model.beforeFind',
+            function ($event, SelectQuery $query) use (&$strategies): void {
+                $strategies[] = $query->clause('join') ? 'subquery' : 'select';
+            },
+        );
+        $this->assertCount(4, $query->limit(1001)->all()->first()->comments);
+        $this->assertCount(4, $query->limit(1)->all()->first()->comments);
+        $this->assertSame(['subquery', 'select'], $strategies);
+    }
+
+    /**
+     * Databases limit the parameters of a query, and SQLite the depth of the conditions for composite keys.
+     */
+    public function testSubqueryStrategySwitchedWithManyCompositeKeys(): void
+    {
+        $authors = $this->getTableLocator()->get('SiteAuthors');
+        $authors->hasMany('SiteArticles', ['foreignKey' => ['author_id', 'site_id'], 'sort' => 'SiteArticles.id']);
+        foreach (array_chunk(range(5, 1204), 400) as $ids) {
+            $insertAuthors = $authors->insertQuery()->insert(['id', 'site_id', 'name']);
+            $insertArticles = $authors->SiteArticles->insertQuery()->insert(['id', 'site_id', 'author_id']);
+            foreach ($ids as $id) {
+                $insertAuthors->values(['id' => $id, 'site_id' => 1, 'name' => 'Author']);
+                $insertArticles->values(['id' => $id, 'site_id' => 1, 'author_id' => $id]);
+            }
+            $insertAuthors->execute();
+            $insertArticles->execute();
+        }
+
+        $results = $authors->find()
+            ->contain(['SiteArticles'])
+            ->where(['SiteAuthors.id >=' => 5])
+            ->epilog('/* comment */')
+            ->all();
+
+        $expected = [];
+        $actual = [];
+        foreach ($results as $author) {
+            $expected[$author->id] = [$author->id];
+            $actual[$author->id] = array_column($author->site_articles, 'id');
+        }
+        $this->assertCount(1200, $actual);
+        $this->assertSame($expected, $actual);
+    }
+
+    /**
      * Only the first query of a union was reduced to the binding key.
      */
     public function testSubqueryStrategyWithUnion(): void
