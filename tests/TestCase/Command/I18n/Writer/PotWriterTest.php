@@ -33,14 +33,14 @@ class PotWriterTest extends TestCase
     {
         parent::setUp();
         $this->path = TMP . 'tests' . DS . 'pot_writer_test' . DS;
-        (new Filesystem())->deleteDir($this->path);
-        (new Filesystem())->mkdir($this->path);
+        new Filesystem()->deleteDir($this->path);
+        new Filesystem()->mkdir($this->path);
     }
 
     protected function tearDown(): void
     {
         parent::tearDown();
-        (new Filesystem())->deleteDir($this->path);
+        new Filesystem()->deleteDir($this->path);
     }
 
     protected function io(): ConsoleIo
@@ -54,10 +54,13 @@ class PotWriterTest extends TestCase
         $catalog->add('default', "Say \"hi\"\n", file: ROOT . DS . 'templates' . DS . 'a.php', line: 3);
         $catalog->add('admin/users', 'One', 'Many', 'ctx', ROOT . DS . 'src' . DS . 'b.php', 5);
 
-        (new PotWriter($this->io()))->write($catalog, ['output' => $this->path]);
+        new PotWriter($this->io())->write($catalog, ['output' => $this->path]);
 
         $default = (string)file_get_contents($this->path . 'default.pot');
-        $this->assertStringContainsString("#: ./templates/a.php:3\nmsgid \"Say \\\"hi\\\"\\n\"\nmsgstr \"\"\n", $default);
+        $this->assertStringContainsString(
+            "#: ./templates/a.php:3\nmsgid \"Say \\\"hi\\\"\\n\"\nmsgstr \"\"\n",
+            $default,
+        );
 
         $admin = (string)file_get_contents($this->path . 'admin_users.pot');
         $expected = "#: ./src/b.php:5\nmsgctxt \"ctx\"\nmsgid \"One\"\nmsgid_plural \"Many\"\nmsgstr[0] \"\"\nmsgstr[1] \"\"\n";
@@ -69,7 +72,7 @@ class PotWriterTest extends TestCase
         $this->expectException(CakeException::class);
         $this->expectExceptionMessage('requires console IO');
 
-        (new PotWriter())->write(new MessageCatalog(), ['output' => $this->path]);
+        new PotWriter()->write(new MessageCatalog(), ['output' => $this->path]);
     }
 
     public function testWriteMergeWithoutLocation(): void
@@ -78,7 +81,7 @@ class PotWriterTest extends TestCase
         $catalog->add('default', 'Hello', file: ROOT . DS . 'a.php', line: 1);
         $catalog->add('admin', 'Hello', file: ROOT . DS . 'b.php', line: 2);
 
-        (new PotWriter($this->io()))->write($catalog, [
+        new PotWriter($this->io())->write($catalog, [
             'output' => $this->path,
             'merge' => true,
             'location' => false,

@@ -406,6 +406,7 @@ class SqlserverSchemaDialect extends SchemaDialect
             INNER JOIN sys.columns RC ON RC.column_id = FKC.referenced_column_id AND RC.object_id = FKC.referenced_object_id
             WHERE FK.is_ms_shipped = 0 AND T.name = ? AND S.name = ?
             ORDER BY FKC.constraint_column_id';
+
         // phpcs:enable Generic.Files.LineLength
     }
 
@@ -639,8 +640,10 @@ class SqlserverSchemaDialect extends SchemaDialect
 
         if (
             $column['type'] === TableSchemaInterface::TYPE_DECIMAL
-            && (isset($column['length'])
-            || isset($column['precision']))
+            && (
+                isset($column['length'])
+                || isset($column['precision'])
+            )
         ) {
             $out .= '(' . (int)$column['length'] . ',' . (int)$column['precision'] . ')';
         }
@@ -791,14 +794,15 @@ class SqlserverSchemaDialect extends SchemaDialect
             $data['columns'],
         );
         if ($data['type'] === TableSchema::CONSTRAINT_FOREIGN) {
-            return $prefix . sprintf(
-                ' FOREIGN KEY (%s) REFERENCES %s (%s) ON UPDATE %s ON DELETE %s',
-                implode(', ', $columns),
-                $this->driver->quoteIdentifier($data['references'][0]),
-                $this->convertConstraintColumns($data['references'][1]),
-                $this->foreignOnClause($data['update']),
-                $this->foreignOnClause($data['delete']),
-            );
+            return $prefix
+                . sprintf(
+                    ' FOREIGN KEY (%s) REFERENCES %s (%s) ON UPDATE %s ON DELETE %s',
+                    implode(', ', $columns),
+                    $this->driver->quoteIdentifier($data['references'][0]),
+                    $this->convertConstraintColumns($data['references'][1]),
+                    $this->foreignOnClause($data['update']),
+                    $this->foreignOnClause($data['delete']),
+                );
         }
 
         return $prefix . ' (' . implode(', ', $columns) . ')';
@@ -866,8 +870,8 @@ class SqlserverSchemaDialect extends SchemaDialect
             assert($column !== null);
             if (in_array($column['type'], ['integer', 'biginteger'], true)) {
                 $queries[] = sprintf(
-                    "IF EXISTS (SELECT * FROM sys.identity_columns WHERE OBJECT_NAME(OBJECT_ID) = '%s' AND " .
-                    "last_value IS NOT NULL) DBCC CHECKIDENT('%s', RESEED, 0)",
+                    "IF EXISTS (SELECT * FROM sys.identity_columns WHERE OBJECT_NAME(OBJECT_ID) = '%s' AND "
+                        . "last_value IS NOT NULL) DBCC CHECKIDENT('%s', RESEED, 0)",
                     $schema->name(),
                     $schema->name(),
                 );

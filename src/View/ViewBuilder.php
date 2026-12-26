@@ -621,8 +621,19 @@ class ViewBuilder implements JsonSerializable
     public function jsonSerialize(): array
     {
         $properties = [
-            'templatePath', 'template', 'plugin', 'theme', 'layout', 'autoLayout',
-            'layoutPath', 'name', 'className', 'options', 'helpers', 'vars', 'configMergeStrategy',
+            'templatePath',
+            'template',
+            'plugin',
+            'theme',
+            'layout',
+            'autoLayout',
+            'layoutPath',
+            'name',
+            'className',
+            'options',
+            'helpers',
+            'vars',
+            'configMergeStrategy',
         ];
 
         $array = [];

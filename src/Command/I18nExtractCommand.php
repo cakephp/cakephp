@@ -337,16 +337,23 @@ class I18nExtractCommand extends Command
         if ($this->args->hasOption('output')) {
             $this->output = (string)$this->args->getOption('output');
         } elseif ($this->args->hasOption('plugin')) {
-            $this->output = Plugin::path($plugin)
-                . 'resources' . DIRECTORY_SEPARATOR
-                . 'locales' . DIRECTORY_SEPARATOR;
+            $this->output =
+                Plugin::path($plugin)
+                . 'resources'
+                . DIRECTORY_SEPARATOR
+                . 'locales'
+                . DIRECTORY_SEPARATOR;
         } else {
             $message = "What is the path you would like to output?\n[Q]uit";
             $localePaths = array_values(App::path('locales'));
             if ($localePaths === []) {
-                $localePaths[] = ROOT . DIRECTORY_SEPARATOR
-                    . 'resources' . DIRECTORY_SEPARATOR
-                    . 'locales' . DIRECTORY_SEPARATOR;
+                $localePaths[] =
+                    ROOT
+                    . DIRECTORY_SEPARATOR
+                    . 'resources'
+                    . DIRECTORY_SEPARATOR
+                    . 'locales'
+                    . DIRECTORY_SEPARATOR;
             }
             while (true) {
                 $response = $this->io->ask(
@@ -365,8 +372,8 @@ class I18nExtractCommand extends Command
 
                 $this->io->error('');
                 $this->io->error(
-                    'The directory path you supplied was ' .
-                    'not found. Please try again.',
+                    'The directory path you supplied was '
+                        . 'not found. Please try again.',
                 );
                 $this->io->error('');
             }
@@ -513,47 +520,61 @@ class I18nExtractCommand extends Command
     {
         $parser->setDescription([
             static::getDescription(),
-            'Source files are parsed and string literal format strings ' .
-            'provided to the <info>__</info> family of functions are extracted.',
-        ])->addOption('app', [
-            'help' => 'Directory where your application is located.',
-        ])->addOption('paths', [
-            'help' => 'Comma separated list of paths that are searched for source files.',
-        ])->addOption('merge', [
-            'help' => 'Merge all domain strings into a single default.po file.',
-            'default' => 'no',
-            'choices' => ['yes', 'no'],
-        ])->addOption('output', [
-            'help' => 'Full path to output directory.',
-        ])->addOption('files', [
-            'help' => 'Comma separated list of files to parse.',
-        ])->addOption('exclude-plugins', [
-            'boolean' => true,
-            'default' => true,
-            'help' => 'Ignores all files in plugins if this command is run inside from the same app directory.',
-        ])->addOption('plugin', [
-            'help' => 'Extracts tokens only from the plugin specified and '
-                . "puts the result in the plugin's `locales` directory.",
-            'short' => 'p',
-        ])->addOption('exclude', [
-            'help' => 'Comma separated list of directories to exclude.' .
-                ' Any path containing a path segment with the provided values will be skipped. E.g. test,vendors',
-        ])->addOption('overwrite', [
-            'boolean' => true,
-            'default' => false,
-            'help' => 'Always overwrite existing .pot files.',
-        ])->addOption('extract-core', [
-            'help' => 'Extract messages from the CakePHP core libraries.',
-            'choices' => ['yes', 'no'],
-        ])->addOption('no-location', [
-            'boolean' => true,
-            'default' => false,
-            'help' => 'Do not write file locations for each extracted message.',
-        ])->addOption('marker-error', [
-            'boolean' => true,
-            'default' => false,
-            'help' => 'Do not display marker error.',
-        ]);
+            'Source files are parsed and string literal format strings '
+                . 'provided to the <info>__</info> family of functions are extracted.',
+        ])
+            ->addOption('app', [
+                'help' => 'Directory where your application is located.',
+            ])
+            ->addOption('paths', [
+                'help' => 'Comma separated list of paths that are searched for source files.',
+            ])
+            ->addOption('merge', [
+                'help' => 'Merge all domain strings into a single default.po file.',
+                'default' => 'no',
+                'choices' => ['yes', 'no'],
+            ])
+            ->addOption('output', [
+                'help' => 'Full path to output directory.',
+            ])
+            ->addOption('files', [
+                'help' => 'Comma separated list of files to parse.',
+            ])
+            ->addOption('exclude-plugins', [
+                'boolean' => true,
+                'default' => true,
+                'help' => 'Ignores all files in plugins if this command is run inside from the same app directory.',
+            ])
+            ->addOption('plugin', [
+                'help' =>
+                    'Extracts tokens only from the plugin specified and '
+                        . "puts the result in the plugin's `locales` directory.",
+                'short' => 'p',
+            ])
+            ->addOption('exclude', [
+                'help' =>
+                    'Comma separated list of directories to exclude.'
+                        . ' Any path containing a path segment with the provided values will be skipped. E.g. test,vendors',
+            ])
+            ->addOption('overwrite', [
+                'boolean' => true,
+                'default' => false,
+                'help' => 'Always overwrite existing .pot files.',
+            ])
+            ->addOption('extract-core', [
+                'help' => 'Extract messages from the CakePHP core libraries.',
+                'choices' => ['yes', 'no'],
+            ])
+            ->addOption('no-location', [
+                'boolean' => true,
+                'default' => false,
+                'help' => 'Do not write file locations for each extracted message.',
+            ])
+            ->addOption('marker-error', [
+                'boolean' => true,
+                'default' => false,
+                'help' => 'Do not display marker error.',
+            ]);
 
         return $parser;
     }
@@ -581,7 +602,7 @@ class I18nExtractCommand extends Command
                 continue;
             }
             $path .= DIRECTORY_SEPARATOR;
-            $finder = (new Finder())->in($path);
+            $finder = new Finder()->in($path);
             foreach ($this->getFilePatterns() as $filePattern) {
                 $finder->name($filePattern);
             }

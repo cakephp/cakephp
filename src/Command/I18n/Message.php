@@ -39,8 +39,7 @@ class Message
         protected string $msgid,
         protected ?string $plural = null,
         protected ?string $context = null,
-    ) {
-    }
+    ) {}
 
     /**
      * Get the translation domain.

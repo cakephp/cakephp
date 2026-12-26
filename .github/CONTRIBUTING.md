@@ -33,7 +33,7 @@ Help us keep CakePHP open and inclusive. Please read and follow our [Code of Con
 * Make commits of logical units.
 * Check for unnecessary whitespace with `git diff --check` before committing.
 * Use descriptive commit messages and reference the #issue number.
-* [Core test cases, static analysis and codesniffer](#test-cases-codesniffer-and-static-analysis) should continue to pass.
+* [Core tests, coding standards and static analysis](#tests-coding-standards-and-static-analysis) should continue to pass.
 * Your work should apply the [CakePHP coding standards](https://book.cakephp.org/4/en/contributing/cakephp-coding-conventions.html).
 
 ## Which branch to base the work
@@ -59,7 +59,7 @@ Also see our current [Release Policy](https://book.cakephp.org/4/en/release-poli
 * Submit a pull request to the repository in the CakePHP organization, with the
   correct target branch.
 
-## Test cases, codesniffer and static analysis
+## Tests, coding standards and static analysis
 
 To run the test cases locally use the following command:
 
@@ -68,21 +68,18 @@ To run the test cases locally use the following command:
 You can copy file `phpunit.xml.dist` to `phpunit.xml` and modify the database
 driver settings as required to run tests for a particular database.
 
-To run the sniffs for CakePHP coding standards:
-
-    composer cs-check
-
-Check the [cakephp-codesniffer](https://github.com/cakephp/cakephp-codesniffer)
-repository to set up the CakePHP standard. The [README](https://github.com/cakephp/cakephp-codesniffer/blob/master/README.md) contains installation info
-for the sniff and phpcs.
-
-Install PHPStan, its PHPUnit extension, Psalm and Rector from `tools/composer.lock`.
+Install Mago, the [CakePHP preset](https://github.com/cakephp/mago-rules),
+PHPStan, its PHPUnit extension, Psalm and Rector from `tools/composer.lock`.
 If you previously used Phive, remove its `tools/phpstan` and `tools/psalm` symlinks
 before the first install.
 
     composer tools-setup
 
-Run the checks from the repository root.
+Run `composer cs-check` from the repository root to check formatting and linting.
+Use `composer cs-fix` to apply formatting and safe lint fixes. To format a single
+file, run `tools/mago format path/to/file.php`.
+
+Run the static analysis checks from the repository root.
 
     composer stan
     composer stan-tests

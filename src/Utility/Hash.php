@@ -217,7 +217,7 @@ class Hash
             '{n}' => is_numeric($key),
             '{s}' => is_string($key),
             '{*}' => true,
-            default => is_numeric($token) ? ($key == $token) : $key === $token,
+            default => is_numeric($token) ? $key == $token : $key === $token,
         };
     }
 
@@ -272,15 +272,16 @@ class Hash
                 if (!preg_match($val, $prop)) {
                     return false;
                 }
+
                 // phpcs:disable
             } elseif (
-                ($op === '=' && $prop != $val) ||
-                ($op === '!=' && $prop == $val) ||
-                ($op === '>' && $prop <= $val) ||
-                ($op === '<' && $prop >= $val) ||
-                ($op === '>=' && $prop < $val) ||
-                ($op === '<=' && $prop > $val)
-                // phpcs:enable
+                ($op === '=' && $prop != $val)
+                || ($op === '!=' && $prop == $val)
+                || ($op === '>' && $prop <= $val)
+                || ($op === '<' && $prop >= $val)
+                || ($op === '>=' && $prop < $val)
+                || ($op === '<=' && $prop > $val)
+            // phpcs:enable
             ) {
                 return false;
             }
@@ -334,10 +335,16 @@ class Hash
         foreach ($data as $k => $v) {
             if (
                 static::matchToken($k, $token)
-                && (!$conditions
-                || ((is_array($v)
-                || $v instanceof ArrayAccess)
-                && static::matches($v, $conditions)))
+                && (
+                    !$conditions
+                    || (
+                        (
+                            is_array($v)
+                            || $v instanceof ArrayAccess
+                        )
+                        && static::matches($v, $conditions)
+                    )
+                )
             ) {
                 $data[$k] = $nextPath
                     ? static::insert($v, $nextPath, $values)

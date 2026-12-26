@@ -191,9 +191,7 @@ class ConsoleOutput
                 function_exists('posix_isatty')
                 && !posix_isatty($this->output)
             )
-            || (
-                env('NO_COLOR') !== null
-            )
+            || env('NO_COLOR') !== null
         ) {
             $this->outputAs = self::PLAIN;
         }

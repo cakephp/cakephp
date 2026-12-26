@@ -115,6 +115,10 @@
     ],
     "packages-dev": [
         {
+            "name": "cakephp/test-plugin",
+            "version": "1.0.0"
+        },
+        {
             "name": "cakephp/cakephp-codesniffer",
             "version": "5.1.1",
             "source": {

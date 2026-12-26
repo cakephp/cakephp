@@ -273,7 +273,7 @@ class FormProtector
 
         $token = urldecode($formData['_Token']['fields']);
         if (str_contains($token, ':')) {
-            [$token, ] = explode(':', $token, 2);
+            [$token] = explode(':', $token, 2);
         }
 
         return $token;

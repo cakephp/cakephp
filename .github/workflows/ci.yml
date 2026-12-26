@@ -264,7 +264,6 @@ jobs:
           php-version: '8.5'
           extensions: mbstring, intl, pcntl
           coverage: none
-          tools: cs2pr
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -274,25 +273,25 @@ jobs:
       - name: Install analysis tools
         run: composer tools-setup
 
-      # - name: Run mago formatter
-      #   if: always()
-      #   run: vendor/bin/mago format --dry-run && vendor/bin/mago format --check
+      - name: Run mago formatter
+        if: always()
+        run: tools/mago format --dry-run
 
       - name: Run mago linter
         if: always()
         run: |
           status=0
-          vendor/bin/mago lint --fail-on-out-of-sync-baseline || status=$?
+          tools/mago lint --fail-on-out-of-sync-baseline || status=$?
           if [ "$status" -ne 0 ]; then
             report="$RUNNER_TEMP/mago-baseline-report.json"
-            vendor/bin/mago lint --verify-baseline --reporting-format json > "$report" 2>/dev/null || true
+            tools/mago lint --verify-baseline --reporting-format json > "$report" 2>/dev/null || true
             jq -r '
               .removed_issues
               | select(length > 0)
               | "Outdated Mago baseline entries (remove or reduce these occurrences):",
                 (group_by([.file, .code, .start_line, .end_line])[]
                   | "\(.[0].file)\(if .[0].start_line > 0 then ":\(.[0].start_line)" else "" end): \(.[0].code) (\(length) obsolete occurrence(s))"),
-                "Run `vendor/bin/mago lint --remove-outdated-baseline-entries` to update the baseline."
+                "Run `tools/mago lint --remove-outdated-baseline-entries` to update the baseline."
             ' "$report" || true
           fi
           exit "$status"
@@ -304,18 +303,6 @@ jobs:
       - name: Run Psalm
         if: always()
         run: tools/psalm.phar --output-format=github
-
-      - name: Setup phpcs cache
-        if: always()
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/phpcs.cache
-          key: ${{ runner.os }}-phpcs-${{ hashFiles('phpcs.xml', 'composer.lock') }}
-          restore-keys: ${{ runner.os }}-phpcs-
-
-      - name: Run phpcs
-        if: always()
-        run: vendor/bin/phpcs --parallel=8 --cache=${{ runner.temp }}/phpcs.cache --report=checkstyle | cs2pr
 
       - name: Run phpstan for tests
         if: env.PHPSTAN_TESTS

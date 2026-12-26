@@ -169,9 +169,9 @@ class SqliteSchemaDialect extends SchemaDialect
     protected function listTablesSql(array $config): array
     {
         return [
-            'SELECT name FROM sqlite_master ' .
-            'WHERE (type="table" OR type="view") ' .
-            'AND name != "sqlite_sequence" ORDER BY name',
+            'SELECT name FROM sqlite_master '
+                . 'WHERE (type="table" OR type="view") '
+                . 'AND name != "sqlite_sequence" ORDER BY name',
             [],
         ];
     }
@@ -186,8 +186,8 @@ class SqliteSchemaDialect extends SchemaDialect
     protected function listTablesWithoutViewsSql(array $config): array
     {
         return [
-            'SELECT name FROM sqlite_master WHERE type="table" ' .
-            'AND name != "sqlite_sequence" ORDER BY name',
+            'SELECT name FROM sqlite_master WHERE type="table" '
+                . 'AND name != "sqlite_sequence" ORDER BY name',
             [],
         ];
     }

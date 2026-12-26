@@ -3,6 +3,8 @@
     "description": "Static analysis tools for CakePHP core",
     "license": "MIT",
     "require": {
+        "cakephp/mago-rules": "dev-main",
+        "carthage-software/mago": "^1.70.1",
         "phpstan/phpstan": "^2.4.0",
         "phpstan/phpstan-phpunit": "^2.1.3",
         "psalm/phar": "^7.44.0",

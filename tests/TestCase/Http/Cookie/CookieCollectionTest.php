@@ -188,7 +188,9 @@ class CookieCollectionTest extends TestCase
     public function testConstructorWithInvalidCookieObjects(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Expected `Cake\Http\Cookie\CookieCollection[]` as $cookies but instead got `array` at index 1');
+        $this->expectExceptionMessage(
+            'Expected `Cake\Http\Cookie\CookieCollection[]` as $cookies but instead got `array` at index 1',
+        );
         $array = [
             new Cookie('one', 'one'),
             [],
@@ -209,9 +211,11 @@ class CookieCollectionTest extends TestCase
                 'HTTP_HOST' => 'example.com',
             ],
         ]);
-        $response = new Response()
-            ->withAddedHeader('Set-Cookie', 'test=value')
-            ->withAddedHeader('Set-Cookie', 'expiring=soon; Expires=Mon, 09-Jun-2031 10:18:14 GMT; Path=/; HttpOnly; Secure;')
+        $response = new Response()->withAddedHeader('Set-Cookie', 'test=value')
+            ->withAddedHeader(
+                'Set-Cookie',
+                'expiring=soon; Expires=Mon, 09-Jun-2031 10:18:14 GMT; Path=/; HttpOnly; Secure;',
+            )
             ->withAddedHeader('Set-Cookie', 'session=123abc; Domain=example.com')
             ->withAddedHeader('Set-Cookie', 'maxage=value; Max-Age=60; Expires=Mon, 09-Jun-2031 10:18:14 GMT;');
         $new = $collection->addFromResponse($response, $request);
@@ -225,7 +229,11 @@ class CookieCollectionTest extends TestCase
         $this->assertSame('soon', $new->get('expiring')->getValue());
         $this->assertSame('value', $new->get('maxage')->getValue());
 
-        $this->assertSame('/', $new->get('test')->getPath(), 'cookies should inherit the directory of the request path');
+        $this->assertSame(
+            '/',
+            $new->get('test')->getPath(),
+            'cookies should inherit the directory of the request path',
+        );
         $this->assertSame('/', $new->get('expiring')->getPath(), 'path attribute should be used.');
 
         $this->assertNull($new->get('test')->getExpiry(), 'No expiry');
@@ -269,7 +277,10 @@ class CookieCollectionTest extends TestCase
     public function testAddFromResponseDefaultPath(string $requestPath, string $expected): void
     {
         $response = new ClientResponse(['Set-Cookie: test=value']);
-        $collection = (new CookieCollection())->addFromResponse($response, new ClientRequest('http://example.com' . $requestPath));
+        $collection = new CookieCollection()->addFromResponse(
+            $response,
+            new ClientRequest('http://example.com' . $requestPath),
+        );
 
         $this->assertSame($expected, $collection->get('test')->getPath());
     }
@@ -280,7 +291,10 @@ class CookieCollectionTest extends TestCase
     public function testAddFromResponseThenAddToRequest(): void
     {
         $response = new ClientResponse(['Set-Cookie: session=abc']);
-        $collection = (new CookieCollection())->addFromResponse($response, new ClientRequest('http://example.com/users/login'));
+        $collection = new CookieCollection()->addFromResponse(
+            $response,
+            new ClientRequest('http://example.com/users/login'),
+        );
 
         $request = $collection->addToRequest(new ClientRequest('http://example.com/users/profile'));
         $this->assertSame('session=abc', $request->getHeaderLine('Cookie'));
@@ -361,8 +375,7 @@ class CookieCollectionTest extends TestCase
         $request = new ServerRequest([
             'url' => '/app',
         ]);
-        $response = new Response()
-            ->withAddedHeader('Set-Cookie', 'test=value')
+        $response = new Response()->withAddedHeader('Set-Cookie', 'test=value')
             ->withAddedHeader('Set-Cookie', 'expired=soon; Expires=Wed, 09-Jun-2012 10:18:14 GMT; Path=/;');
         $new = $collection->addFromResponse($response, $request);
         $this->assertFalse($new->has('expired'), 'Should drop expired cookies');
@@ -383,8 +396,7 @@ class CookieCollectionTest extends TestCase
                 'HTTP_HOST' => 'example.com',
             ],
         ]);
-        $response = new Response()
-            ->withAddedHeader('Set-Cookie', 'test=value')
+        $response = new Response()->withAddedHeader('Set-Cookie', 'test=value')
             ->withAddedHeader('Set-Cookie', 'expired=soon; Expires=Wed, 09-Jun-2012 10:18:14 GMT; Path=/;');
         $new = $collection->addFromResponse($response, $request);
         $this->assertFalse($new->has('expired'), 'Should drop expired cookies');
@@ -399,8 +411,7 @@ class CookieCollectionTest extends TestCase
         $request = new ServerRequest([
             'url' => '/app',
         ]);
-        $response = new Response()
-            ->withAddedHeader('Set-Cookie', 'test=value')
+        $response = new Response()->withAddedHeader('Set-Cookie', 'test=value')
             ->withAddedHeader('Set-Cookie', 'expired=no; Expires=1w; Path=/; HttpOnly; Secure;');
         $new = $collection->addFromResponse($response, $request);
         $this->assertTrue($new->has('test'));
@@ -441,8 +452,7 @@ class CookieCollectionTest extends TestCase
                 'HTTP_HOST' => 'foo.example.com',
             ],
         ]);
-        $response = new Response()
-            ->withAddedHeader('Set-Cookie', 'match=yes; Domain=example.com')
+        $response = new Response()->withAddedHeader('Set-Cookie', 'match=yes; Domain=example.com')
             ->withAddedHeader('Set-Cookie', 'nope=nope; Domain=evil.com');
         $new = $collection->addFromResponse($response, $request);
         $this->assertNotSame($new, $collection, 'Should clone collection');
@@ -457,8 +467,7 @@ class CookieCollectionTest extends TestCase
                 'HTTP_HOST' => 'example.com',
             ],
         ]);
-        $response = new Response()
-            ->withAddedHeader('Set-Cookie', 'match=yes; Domain=foo.example.com')
+        $response = new Response()->withAddedHeader('Set-Cookie', 'match=yes; Domain=foo.example.com')
             ->withAddedHeader('Set-Cookie', 'nope=nope; Domain=badexample.com');
         $new = $collection->addFromResponse($response, $request);
         $this->assertNotSame($new, $collection, 'Should clone collection');
@@ -473,8 +482,7 @@ class CookieCollectionTest extends TestCase
     public function testAddToRequest(): void
     {
         $collection = new CookieCollection();
-        $collection = $collection
-            ->add(new Cookie('default', '1', null, '/', 'example.com'))
+        $collection = $collection->add(new Cookie('default', '1', null, '/', 'example.com'))
             ->add(new Cookie('api', 'A', null, '/api', 'example.com'))
             ->add(new Cookie('blog', 'b', null, '/blog', 'blog.example.com'))
             ->add(new Cookie('expired', 'ex', new DateTime('-2 seconds'), '/', 'example.com'));
@@ -505,16 +513,14 @@ class CookieCollectionTest extends TestCase
     public function testAddToRequestSubdomain(): void
     {
         $collection = new CookieCollection();
-        $collection = $collection
-            ->add(new Cookie('bad', '1', null, '/', 'example.com'))
+        $collection = $collection->add(new Cookie('bad', '1', null, '/', 'example.com'))
             ->add(new Cookie('include', 'A', null, '/', 'notexample.com'));
         $request = new ClientRequest('http://notexample.com/api');
         $request = $collection->addToRequest($request);
         $this->assertSame('include=A', $request->getHeaderLine('Cookie'));
 
         $collection = new CookieCollection();
-        $collection = $collection
-            ->add(new Cookie('bad', '1', null, '/', 'notapi.example.com'))
+        $collection = $collection->add(new Cookie('bad', '1', null, '/', 'notapi.example.com'))
             ->add(new Cookie('include', 'A', null, '/', 'api.example.com'));
         $request = new ClientRequest('http://api.example.com/api');
         $request = $collection->addToRequest($request);
@@ -553,8 +559,7 @@ class CookieCollectionTest extends TestCase
     public function testAddToRequestExtraCookies(): void
     {
         $collection = new CookieCollection();
-        $collection = $collection
-            ->add(new Cookie('api', 'A', null, '/api', 'example.com'))
+        $collection = $collection->add(new Cookie('api', 'A', null, '/api', 'example.com'))
             ->add(new Cookie('blog', 'b', null, '/blog', 'blog.example.com'))
             ->add(new Cookie('expired', 'ex', new DateTime('-2 seconds'), '/', 'example.com'));
         $request = new ClientRequest('http://example.com/api');
@@ -585,8 +590,7 @@ class CookieCollectionTest extends TestCase
     public function testAddToRequestSecureCrumb(): void
     {
         $collection = new CookieCollection();
-        $collection = $collection
-            ->add(new Cookie('secret', 'A', null, '/', 'example.com', true))
+        $collection = $collection->add(new Cookie('secret', 'A', null, '/', 'example.com', true))
             ->add(new Cookie('public', 'b', null, '/', '.example.com', false));
         $request = new ClientRequest('https://example.com/api');
         $request = $collection->addToRequest($request);
@@ -675,11 +679,17 @@ class CookieCollectionTest extends TestCase
             new ClientRequest('https://example.com/'),
         );
         foreach (['/account', '/account/item'] as $path) {
-            $this->assertSame('session=secret', $jar->addToRequest(new ClientRequest('https://example.com' . $path), [])
-                ->getHeaderLine('Cookie'));
+            $this->assertSame(
+                'session=secret',
+                $jar->addToRequest(new ClientRequest('https://example.com' . $path), [])
+                    ->getHeaderLine('Cookie'),
+            );
         }
-        $this->assertSame('', $jar->addToRequest(new ClientRequest('https://example.com/accounting'), [])
-            ->getHeaderLine('Cookie'));
+        $this->assertSame(
+            '',
+            $jar->addToRequest(new ClientRequest('https://example.com/accounting'), [])
+                ->getHeaderLine('Cookie'),
+        );
     }
 
     public function testDefaultCookiePathUsesRequestDirectory(): void
@@ -690,9 +700,15 @@ class CookieCollectionTest extends TestCase
         );
         $this->assertSame('/folder', $jar->get('session')->getPath());
         $this->assertSame('/folder', $jar->get('other')->getPath());
-        $this->assertSame('session=secret; other=value', $jar->addToRequest(new ClientRequest('https://example.com/folder/next'), [])
-            ->getHeaderLine('Cookie'));
-        $this->assertSame('', $jar->addToRequest(new ClientRequest('https://example.com/other'), [])->getHeaderLine('Cookie'));
+        $this->assertSame(
+            'session=secret; other=value',
+            $jar->addToRequest(new ClientRequest('https://example.com/folder/next'), [])
+                ->getHeaderLine('Cookie'),
+        );
+        $this->assertSame(
+            '',
+            $jar->addToRequest(new ClientRequest('https://example.com/other'), [])->getHeaderLine('Cookie'),
+        );
     }
 
     public function testClientCookieParsingDoesNotInheritServerCookieDomainDefaults(): void
@@ -706,7 +722,10 @@ class CookieCollectionTest extends TestCase
             );
             $this->assertTrue($jar->has('session'));
             $this->assertSame('example.com', $jar->get('session')->getDomain());
-            $this->assertSame('', $jar->addToRequest(new ClientRequest('https://child.example.com/'), [])->getHeaderLine('Cookie'));
+            $this->assertSame(
+                '',
+                $jar->addToRequest(new ClientRequest('https://child.example.com/'), [])->getHeaderLine('Cookie'),
+            );
         } finally {
             Cookie::setDefaults(['domain' => $domain]);
         }

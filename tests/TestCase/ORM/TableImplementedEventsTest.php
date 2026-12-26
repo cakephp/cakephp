@@ -86,4 +86,5 @@ class ImplementedAllEventsTable extends Table
 {
     use TableEventsTrait;
 }
+
 // phpcs:enable

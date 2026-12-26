@@ -79,11 +79,12 @@ class MessageCatalog
         int $line = 0,
     ): Message {
         $contextKey = $context ?? '';
-        $message = $this->messages[$domain][$msgid][$contextKey] ??= new Message(
-            $domain,
-            $msgid,
-            context: $context === '' ? null : $context,
-        );
+        $message =
+            $this->messages[$domain][$msgid][$contextKey] ??= new Message(
+                $domain,
+                $msgid,
+                context: $context === '' ? null : $context,
+            );
         if ($plural !== null) {
             $message->setPlural($plural);
         }

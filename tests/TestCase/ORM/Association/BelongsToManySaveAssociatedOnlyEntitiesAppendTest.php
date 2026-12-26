@@ -98,4 +98,5 @@ class MockedTable extends Table
 
     public function schema() {}
 }
+
 // phpcs:enable

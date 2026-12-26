@@ -570,8 +570,7 @@ class Client implements EventDispatcherInterface, ClientInterface
                     || strtolower($locationUri->getHost()) !== strtolower(new Url((string)$url)->getAsciiHost() ?? '')
                     || $locationUri->getPort() !== $url->getPort()
                 ) {
-                    $request = $request
-                        ->withoutHeader('Authorization')
+                    $request = $request->withoutHeader('Authorization')
                         ->withoutHeader('Cookie');
                 }
                 if ($response->getStatusCode() === 303 && strtoupper($request->getMethod()) !== 'HEAD') {

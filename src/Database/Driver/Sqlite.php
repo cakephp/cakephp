@@ -143,6 +143,7 @@ class Sqlite extends Driver
         if ($chmodFile) {
             // phpcs:disable
             @chmod($config['database'], $config['mask']);
+
             // phpcs:enable
         }
 
@@ -194,13 +195,10 @@ class Sqlite extends Driver
         return match ($feature) {
             DriverFeature::DISABLE_CONSTRAINT_WITHOUT_TRANSACTION,
             DriverFeature::SAVEPOINT,
-            DriverFeature::TRUNCATE_WITH_CONSTRAINTS => true,
-
+            DriverFeature::TRUNCATE_WITH_CONSTRAINTS,
+                => true,
             DriverFeature::JSON => false,
-
-            DriverFeature::CTE,
-            DriverFeature::STRING_AGG,
-            DriverFeature::WINDOW => version_compare(
+            DriverFeature::CTE, DriverFeature::STRING_AGG, DriverFeature::WINDOW => version_compare(
                 $this->version(),
                 $this->featureVersions[$feature->value],
                 '>=',
@@ -246,8 +244,7 @@ class Sqlite extends Driver
      */
     protected function transformStringAggExpression(StringAggExpression $expression): void
     {
-        $expression
-            ->setName($this->supports(DriverFeature::STRING_AGG) ? 'STRING_AGG' : 'GROUP_CONCAT')
+        $expression->setName($this->supports(DriverFeature::STRING_AGG) ? 'STRING_AGG' : 'GROUP_CONCAT')
             ->setSyntax(StringAggExpression::SYNTAX_STANDARD);
     }
 
@@ -265,8 +262,7 @@ class Sqlite extends Driver
                 $expression->setName('')->setConjunction(' ||');
                 break;
             case 'DATEDIFF':
-                $expression
-                    ->setName('ROUND')
+                $expression->setName('ROUND')
                     ->setConjunction('-')
                     ->iterateParts(function ($p): FunctionExpression {
                         if (is_string($p)) {
@@ -285,8 +281,7 @@ class Sqlite extends Driver
             case 'RAND':
                 // RANDOM() returns a 64-bit integer. Its lower 53 bits (& 2^53 - 1), the precision of a float,
                 // divided by 2^53 give a float in [0, 1)
-                $expression
-                    ->setName('')
+                $expression->setName('')
                     ->add(['(RANDOM() & 9007199254740991) / 9007199254740992.0' => 'literal'], [], true);
                 break;
             case 'CURRENT_DATE':
@@ -296,8 +291,7 @@ class Sqlite extends Driver
                 $expression->setName('TIME')->add(["'now'" => 'literal']);
                 break;
             case 'EXTRACT':
-                $expression
-                    ->setName('STRFTIME')
+                $expression->setName('STRFTIME')
                     ->setConjunction(' ,')
                     ->iterateParts(function ($p, $key) {
                         if ($key === 0) {
@@ -311,14 +305,13 @@ class Sqlite extends Driver
                     });
                 break;
             case 'DATE_ADD':
-                $expression
-                    ->setName('DATETIME')
+                $expression->setName('DATETIME')
                     ->setConjunction(',')
                     ->iterateParts(function ($p, $key) {
                         if ($key === 1) {
                             // SQLite has no modifier for weeks
                             if (is_string($p) && preg_match('/^(-?[0-9]+) weeks?$/i', $p, $matches)) {
-                                $p = (int)$matches[1] * 7 . ' days';
+                                $p = ((int)$matches[1] * 7) . ' days';
                             }
 
                             return ['value' => $p, 'type' => null];
@@ -328,8 +321,7 @@ class Sqlite extends Driver
                     });
                 break;
             case 'DAYOFWEEK':
-                $expression
-                    ->setName('STRFTIME')
+                $expression->setName('STRFTIME')
                     ->setConjunction(' ')
                     ->add(["'%w', " => 'literal'], [], true)
                     ->add([') + (1' => 'literal']); // Sqlite starts on index 0 but Sunday should be 1

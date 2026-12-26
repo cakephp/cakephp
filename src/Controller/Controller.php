@@ -232,9 +232,7 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      * Implement this method to avoid having to overwrite
      * the constructor and call parent.
      */
-    public function initialize(): void
-    {
-    }
+    public function initialize(): void {}
 
     /**
      * Get the component registry for this controller.
@@ -274,10 +272,10 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
 
             if ($alias === $tableAlias) {
                 triggerWarning(sprintf(
-                    'Component alias `%s` clashes with the default table name `%s`. ' .
-                    'The table name will take precedence when accessing `$this->%s`. ' .
-                    'Consider using a different component alias or set `Controller::$defaultTable` to ' .
-                    "an empty string if the controller doesn't use a table.",
+                    'Component alias `%s` clashes with the default table name `%s`. '
+                        . 'The table name will take precedence when accessing `$this->%s`. '
+                        . 'Consider using a different component alias or set `Controller::$defaultTable` to '
+                        . "an empty string if the controller doesn't use a table.",
                     $alias,
                     $this->defaultTable,
                     $alias,
@@ -502,7 +500,7 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
                 $result instanceof Response,
                 sprintf(
                     'Controller actions can only return Response instance or null. '
-                    . 'Got %s instead.',
+                        . 'Got %s instead.',
                     get_debug_type($result),
                 ),
             );
@@ -633,8 +631,11 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
 
         if ($status < 300 || $status > 399) {
             throw new InvalidArgumentException(
-                sprintf('Invalid status code `%s`. It should be within the range ' .
-                    '`300` - `399` for redirect responses.', $status),
+                sprintf(
+                    'Invalid status code `%s`. It should be within the range '
+                        . '`300` - `399` for redirect responses.',
+                    $status,
+                ),
             );
         }
 
@@ -924,9 +925,7 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event An Event instance
      * @link https://book.cakephp.org/5/en/controllers.html#request-life-cycle-callbacks
      */
-    public function beforeFilter(EventInterface $event): void
-    {
-    }
+    public function beforeFilter(EventInterface $event): void {}
 
     /**
      * Called after the controller action is run, but before the view is rendered. You can use this method
@@ -935,9 +934,7 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event An Event instance
      * @link https://book.cakephp.org/5/en/controllers.html#request-life-cycle-callbacks
      */
-    public function beforeRender(EventInterface $event): void
-    {
-    }
+    public function beforeRender(EventInterface $event): void {}
 
     /**
      * The beforeRedirect method is invoked when the controller's redirect method is called but before any
@@ -954,9 +951,7 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      * @param \Cake\Http\Response $response The response object.
      * @link https://book.cakephp.org/5/en/controllers.html#request-life-cycle-callbacks
      */
-    public function beforeRedirect(EventInterface $event, UriInterface|array|string $url, Response $response): void
-    {
-    }
+    public function beforeRedirect(EventInterface $event, UriInterface|array|string $url, Response $response): void {}
 
     /**
      * Called after the controller action is run and rendered.
@@ -964,7 +959,5 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event An Event instance
      * @link https://book.cakephp.org/5/en/controllers.html#request-life-cycle-callbacks
      */
-    public function afterFilter(EventInterface $event): void
-    {
-    }
+    public function afterFilter(EventInterface $event): void {}
 }

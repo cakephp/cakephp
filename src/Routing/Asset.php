@@ -261,7 +261,8 @@ class Asset
             }
             if (Plugin::isLoaded($plugin)) {
                 unset($segments[0]);
-                $pluginPath = Plugin::path($plugin)
+                $pluginPath =
+                    Plugin::path($plugin)
                     . 'webroot'
                     . DIRECTORY_SEPARATOR
                     . implode(DIRECTORY_SEPARATOR, $segments);

@@ -16,7 +16,6 @@ debug.log
 error.log
 .phpunit.result.cache
 .phpunit.cache
-.phpcs.cache
 
 # OS generated files #
 ######################
