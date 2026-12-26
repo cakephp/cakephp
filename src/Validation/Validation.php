@@ -322,8 +322,10 @@ class Validation
     public static function comparison(mixed $check1, string $operator, mixed $check2): bool
     {
         if (
-            (!is_numeric($check1)
-            || !is_numeric($check2))
+            (
+                !is_numeric($check1)
+                || !is_numeric($check2)
+            )
             && !in_array($operator, static::COMPARE_STRING, true)
         ) {
             return false;
@@ -464,12 +466,25 @@ class Validation
         $regex['ymd'] = '%^' . $yearPart . $separatorPart . $monthPart . '\k<separator>' . $dayPart . '\z%';
 
         // phpcs:disable Generic.Files.LineLength
-        $regex['dMy'] = '/^' . $dayPart . '\ (?<month>Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep(?=\b|t)t?|Nov|Dec)(ember)?)\ ' . $fourDigitYearPart . '\z/';
+        $regex['dMy'] =
+            '/^'
+            . $dayPart
+            . '\ (?<month>Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep(?=\b|t)t?|Nov|Dec)(ember)?)\ '
+            . $fourDigitYearPart
+            . '\z/';
 
-        $regex['Mdy'] = '/^(?<month>Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep)(tember)?|(Nov|Dec)(ember)?)\ ' . $dayPart . '\,?\ ' . $fourDigitYearPart . '\z/';
+        $regex['Mdy'] =
+            '/^(?<month>Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep)(tember)?|(Nov|Dec)(ember)?)\ '
+            . $dayPart
+            . '\,?\ '
+            . $fourDigitYearPart
+            . '\z/';
 
-        $regex['My'] = '%^(Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep(?=\\b|t)t?|Nov|Dec)(ember)?)' .
-            $separator . $fourDigitYear . '\z%';
+        $regex['My'] =
+            '%^(Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep(?=\\b|t)t?|Nov|Dec)(ember)?)'
+            . $separator
+            . $fourDigitYear
+            . '\z%';
         // phpcs:enable Generic.Files.LineLength
 
         $regex['my'] = '%^(' . $month . $separator . $year . ')\z%';
@@ -863,7 +878,10 @@ class Validation
         }
 
         // phpcs:ignore Generic.Files.LineLength
-        $regex ??= '/^[\p{L}0-9!#$%&\'*+\/=?^_`{|}~-]+(?:\.[\p{L}0-9!#$%&\'*+\/=?^_`{|}~-]+)*@' . self::$pattern['hostname'] . '\z/ui';
+        $regex ??=
+            '/^[\p{L}0-9!#$%&\'*+\/=?^_`{|}~-]+(?:\.[\p{L}0-9!#$%&\'*+\/=?^_`{|}~-]+)*@'
+            . self::$pattern['hostname']
+            . '\z/ui';
 
         $return = static::check($check, $regex);
         if ($deep === false || $deep === null) {
@@ -1352,11 +1370,26 @@ class Validation
         $path = '([' . $subDelimiters . $alpha . ']|' . $hex . ')';
         $fragmentAndQuery = '([\?' . $subDelimiters . $alpha . ']|' . $hex . ')';
         // phpcs:disable Generic.Files.LineLength
-        $regex = '/^(?:(?:https?|ftps?|sftp|file|news|gopher):\/\/)' . ($strict ? '' : '?') .
-            '(?:' . static::$pattern['IPv4'] . '|\[' . static::$pattern['IPv6'] . '\]|' . static::$pattern['hostname'] . ')(?::[1-9][0-9]{0,4})?' .
-            '(?:\/' . $path . '*)?' .
-            '(?:\?' . $fragmentAndQuery . '*)?' .
-            '(?:#' . $fragmentAndQuery . '*)?\z/iu';
+        $regex =
+            '/^(?:(?:https?|ftps?|sftp|file|news|gopher):\/\/)'
+            . ($strict ? '' : '?')
+            . '(?:'
+            . static::$pattern['IPv4']
+            . '|\['
+            . static::$pattern['IPv6']
+            . '\]|'
+            . static::$pattern['hostname']
+            . ')(?::[1-9][0-9]{0,4})?'
+            . '(?:\/'
+            . $path
+            . '*)?'
+            . '(?:\?'
+            . $fragmentAndQuery
+            . '*)?'
+            . '(?:#'
+            . $fragmentAndQuery
+            . '*)?\z/iu';
+
         // phpcs:enable Generic.Files.LineLength
 
         return static::check($check, $regex);
@@ -1590,7 +1623,7 @@ class Validation
      */
     public static function uploadedFile(mixed $file, array $options = []): bool
     {
-        if (!($file instanceof UploadedFileInterface)) {
+        if (!$file instanceof UploadedFileInterface) {
             return false;
         }
 
@@ -2005,6 +2038,7 @@ class Validation
             $pattern = '(?:(?:25[0-5]|2[0-4][0-9]|(?:(?:1[0-9])?|[1-9]?)[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|(?:(?:1[0-9])?|[1-9]?)[0-9])';
             static::$pattern['IPv4'] = $pattern;
         }
+
         // phpcs:enable Generic.Files.LineLength
     }
 

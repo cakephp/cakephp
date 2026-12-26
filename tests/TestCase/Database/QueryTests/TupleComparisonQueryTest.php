@@ -95,10 +95,11 @@ class TupleComparisonQueryTest extends TestCase
             ->where([
                 new TupleComparison(
                     ['articles.id', 'articles.author_id'],
-                    $this->connection->selectQuery(
-                        ['ArticlesAlias.id', 'ArticlesAlias.author_id'],
-                        ['ArticlesAlias' => 'articles'],
-                    )
+                    $this->connection
+                        ->selectQuery(
+                            ['ArticlesAlias.id', 'ArticlesAlias.author_id'],
+                            ['ArticlesAlias' => 'articles'],
+                        )
                         ->where(['ArticlesAlias.author_id' => 1]),
                     [],
                     'NOT IN',
@@ -121,10 +122,11 @@ class TupleComparisonQueryTest extends TestCase
             ->where([
                 new TupleComparison(
                     ['articles.id', 'articles.author_id'],
-                    $this->connection->selectQuery(
-                        ['ArticlesAlias.id', 'ArticlesAlias.author_id'],
-                        ['ArticlesAlias' => 'articles'],
-                    )
+                    $this->connection
+                        ->selectQuery(
+                            ['ArticlesAlias.id', 'ArticlesAlias.author_id'],
+                            ['ArticlesAlias' => 'articles'],
+                        )
                         ->where(['ArticlesAlias.author_id' => 1]),
                     [],
                     'IN',
@@ -159,10 +161,11 @@ class TupleComparisonQueryTest extends TestCase
             ->where([
                 new TupleComparison(
                     ['articles.id', 'articles.author_id'],
-                    $this->connection->selectQuery(
-                        ['ArticlesAlias.id', 'ArticlesAlias.author_id'],
-                        ['ArticlesAlias' => 'articles'],
-                    )
+                    $this->connection
+                        ->selectQuery(
+                            ['ArticlesAlias.id', 'ArticlesAlias.author_id'],
+                            ['ArticlesAlias' => 'articles'],
+                        )
                         ->where(['ArticlesAlias.id' => 1]),
                     [],
                     'IN',
@@ -236,10 +239,11 @@ class TupleComparisonQueryTest extends TestCase
             ->where([
                 new TupleComparison(
                     ['articles.id', 'articles.author_id'],
-                    $this->connection->selectQuery(
-                        ['ArticlesAlias.id', 'ArticlesAlias.author_id'],
-                        ['ArticlesAlias' => 'articles'],
-                    )
+                    $this->connection
+                        ->selectQuery(
+                            ['ArticlesAlias.id', 'ArticlesAlias.author_id'],
+                            ['ArticlesAlias' => 'articles'],
+                        )
                         ->where(['ArticlesAlias.author_id' => 1]),
                     [],
                     '=',

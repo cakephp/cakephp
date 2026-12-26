@@ -314,8 +314,13 @@ class DateTimeType extends BaseType implements BatchCastingInterface
         }
 
         $value += [
-            'year' => null, 'month' => null, 'day' => null,
-            'hour' => 0, 'minute' => 0, 'second' => 0, 'microsecond' => 0,
+            'year' => null,
+            'month' => null,
+            'day' => null,
+            'hour' => 0,
+            'minute' => 0,
+            'second' => 0,
+            'microsecond' => 0,
         ];
         if (
             !is_numeric($value['year'])

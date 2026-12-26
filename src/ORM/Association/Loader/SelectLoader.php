@@ -166,8 +166,7 @@ class SelectLoader
         // The DTO's setFromArray() expects arrays, not entities
         $shouldHydrate = $selectQuery->isHydrationEnabled() && !$selectQuery->isDtoProjectionEnabled();
 
-        $fetchQuery = $query
-            ->select($options['fields'])
+        $fetchQuery = $query->select($options['fields'])
             ->where($options['conditions'])
             ->eagerLoaded(true)
             ->enableHydration($shouldHydrate)
@@ -412,8 +411,9 @@ class SelectLoader
         $links = [];
 
         if ($options['foreignKey'] === false && $this->associationType === Association::ONE_TO_MANY) {
-            $msg = 'Cannot have foreignKey = false for hasMany associations. ' .
-                   'You must provide a foreignKey column.';
+            $msg =
+                'Cannot have foreignKey = false for hasMany associations. '
+                . 'You must provide a foreignKey column.';
             throw new DatabaseException($msg);
         }
 
@@ -519,13 +519,7 @@ class SelectLoader
             $order->iterateParts(function (
                 $direction,
                 $field,
-            ) use (
-                &$fields,
-                &$group,
-                $columns,
-                $includeOrderFields,
-                $extendGroup,
-            ) {
+            ) use (&$fields, &$group, $columns, $includeOrderFields, $extendGroup) {
                 // A numeric key carries its own column and must not be read as a SELECT offset.
                 if (is_string($field) && isset($columns[$field])) {
                     $column = $columns[$field];

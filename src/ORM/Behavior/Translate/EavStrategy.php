@@ -195,8 +195,9 @@ class EavStrategy implements TranslateStrategyInterface
         $alias = $this->table->getAlias();
         $select = $query->clause('select');
 
-        $changeFilter = isset($options['filterByCurrentLocale']) &&
-            $options['filterByCurrentLocale'] !== $this->config['onlyTranslated'];
+        $changeFilter =
+            isset($options['filterByCurrentLocale'])
+            && $options['filterByCurrentLocale'] !== $this->config['onlyTranslated'];
 
         foreach ($fields as $field) {
             $name = $alias . '_' . $field . '_translation';
@@ -290,7 +291,8 @@ class EavStrategy implements TranslateStrategyInterface
         $preexistent = [];
         if ($key) {
             /** @var \Traversable<string, \Cake\Datasource\EntityInterface> $preexistent */
-            $preexistent = $this->translationTable->find()
+            $preexistent = $this->translationTable
+                ->find()
                 ->select(['id', 'field'])
                 ->where([
                     'field' => in($fields),
@@ -519,7 +521,8 @@ class EavStrategy implements TranslateStrategyInterface
     {
         $association = $this->table->getAssociation($this->translationTable->getAlias());
 
-        $query = $association->getTarget()->unhydratedFind()
+        $query = $association->getTarget()
+            ->unhydratedFind()
             ->select(['id', 'num' => 0])
             ->where($association->getConditions())
             ->where(current($ruleSet));

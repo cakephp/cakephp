@@ -65,7 +65,12 @@ class MessageCatalogTest extends TestCase
         $catalog = new MessageCatalog();
 
         $this->assertTrue($catalog->addFromFunction('__', ['Hello'], '/app/a.php', 1));
-        $this->assertTrue($catalog->addFromFunction('__dxn', ['admin', 'ctx', 'One', 'Many', 'ignored'], '/app/a.php', 2));
+        $this->assertTrue($catalog->addFromFunction(
+            '__dxn',
+            ['admin', 'ctx', 'One', 'Many', 'ignored'],
+            '/app/a.php',
+            2,
+        ));
 
         [$hello, $one] = $catalog->getMessages();
         $this->assertSame(['default', 'Hello', null, null], [
@@ -89,9 +94,12 @@ class MessageCatalogTest extends TestCase
 
         $this->assertFalse($catalog->addFromFunction('__d', ['admin'], '/app/file.twig', 3));
         $this->assertSame([], $catalog->getMessages());
-        $this->assertSame([
-            ['marker' => '__d', 'file' => '/app/file.twig', 'line' => 3, 'content' => 'admin'],
-        ], $catalog->getErrors());
+        $this->assertSame(
+            [
+                ['marker' => '__d', 'file' => '/app/file.twig', 'line' => 3, 'content' => 'admin'],
+            ],
+            $catalog->getErrors(),
+        );
     }
 
     public function testAddFromFunctionCustomMap(): void
@@ -108,7 +116,7 @@ class MessageCatalogTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Unknown translation function `nope`.');
 
-        (new MessageCatalog())->addFromFunction('nope', ['Hello'], '/app/a.php');
+        new MessageCatalog()->addFromFunction('nope', ['Hello'], '/app/a.php');
     }
 
     public function testWarnings(): void

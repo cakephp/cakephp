@@ -19,6 +19,4 @@ declare(strict_types=1);
 
 namespace TestPlugin\Lib;
 
-class TestPluginOtherLibrary
-{
-}
+class TestPluginOtherLibrary {}

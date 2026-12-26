@@ -59,8 +59,6 @@
     },
     "require-dev": {
         "boundwize/structarmed": "^0.23",
-        "cakephp/cakephp-codesniffer": "6.x-dev",
-        "cakephp/mago-rules": "dev-main",
         "http-interop/http-factory-tests": "^2.0",
         "mockery/mockery": "^1.6.12",
         "paragonie/csp-builder": "^3.0.2",
@@ -85,10 +83,7 @@
     "config": {
         "lock": false,
         "process-timeout": 900,
-        "sort-packages": true,
-        "allow-plugins": {
-            "dealerdirect/phpcodesniffer-composer-installer": true
-        }
+        "sort-packages": true
     },
     "autoload": {
         "psr-4": {
@@ -130,8 +125,14 @@
             "@cs-check",
             "@test"
         ],
-        "cs-check": "phpcs",
-        "cs-fix": "phpcbf",
+        "cs-check": [
+            "tools/mago format --check",
+            "tools/mago lint --fail-on-out-of-sync-baseline"
+        ],
+        "cs-fix": [
+            "tools/mago format",
+            "tools/mago lint --fix --format-after-fix --fail-on-remaining"
+        ],
         "tools-setup": "@composer install --working-dir=tools",
         "stan": [
             "tools/phpstan analyse",
@@ -142,7 +143,7 @@
         "stan-tests": "tools/phpstan analyze -c tests/phpstan.neon",
         "stan-baseline": "tools/phpstan --generate-baseline",
         "psalm-baseline": "tools/psalm.phar --set-baseline=psalm-baseline.xml",
-        "mago-lint-baseline": "vendor/bin/mago lint --generate-baseline --baseline mago-lint-baseline.toml",
+        "mago-lint-baseline": "tools/mago lint --generate-baseline --baseline mago-lint-baseline.toml",
         "lowest": "validate-prefer-lowest",
         "lowest-setup": "composer update --prefer-lowest --prefer-stable --prefer-dist --no-interaction && cp composer.json composer.backup && composer require --dev dereuromark/composer-prefer-lowest && mv composer.backup composer.json",
         "rector-check": "tools/rector process --dry-run",

@@ -162,8 +162,7 @@ class FormHelper extends Helper
             // Confirm javascript template for postLink()
             'confirmJs' => '{{confirm}}',
             // Templates for postLink() JS for <script> tag. (used for CSP)
-            'postLinkJs'
-                => 'document.getElementById("{{linkId}}").addEventListener("click", function(event) { {{content}} });',
+            'postLinkJs' => 'document.getElementById("{{linkId}}").addEventListener("click", function(event) { {{content}} });',
             // selected class
             'selectedClass' => 'selected',
             // required class
@@ -433,22 +432,22 @@ class FormHelper extends Helper
             case 'get':
                 $htmlAttributes['method'] = 'get';
                 break;
-            // Set enctype for form
+                // Set enctype for form
             case 'file':
                 $htmlAttributes['enctype'] = 'multipart/form-data';
                 $options['type'] = $isCreate ? 'post' : 'put';
-            // Move on
+                // Move on
             case 'put':
-            // Move on
+                // Move on
             case 'delete':
-            // Set patch method
+                // Set patch method
             case 'patch':
                 $append .= $this->hidden('_method', [
                     'name' => '_method',
                     'value' => strtoupper($options['type']),
                     'secure' => static::SECURE_SKIP,
                 ]);
-            // Default to post method
+                // Default to post method
             default:
                 $htmlAttributes['method'] = 'post';
         }
@@ -503,11 +502,13 @@ class FormHelper extends Helper
 
         if (
             is_string($options['url'])
-                || (
-                    is_array($options['url'])
-                    && (isset($options['url']['_name'])
-                    || isset($options['url']['_path']))
+            || (
+                is_array($options['url'])
+                && (
+                    isset($options['url']['_name'])
+                    || isset($options['url']['_path'])
                 )
+            )
         ) {
             return $options['url'];
         }
@@ -767,7 +768,7 @@ class FormHelper extends Helper
             foreach ($error as $k => $e) {
                 if (isset($text[$k])) {
                     $tmp[] = $text[$k];
-                } elseif (!($e instanceof HtmlStringableInterface) && isset($text[$e])) {
+                } elseif (!$e instanceof HtmlStringableInterface && isset($text[$e])) {
                     $tmp[] = $text[$e];
                 } else {
                     $tmp[] = $e instanceof HtmlStringableInterface ? (string)$e : $e;
@@ -892,7 +893,8 @@ class FormHelper extends Helper
         } else {
             $labelFor = $this->domId($fieldName);
         }
-        $attrs = $options + [
+        $attrs = $options
+        + [
             'for' => $labelFor,
             'text' => $text,
         ];
@@ -1099,9 +1101,11 @@ class FormHelper extends Helper
         $addAriaAttributes = true;
         if (
             $options['type'] === 'hidden'
-            || ($options['type'] === 'select'
-            && isset($options['multiple'])
-            && $options['multiple'] === 'checkbox')
+            || (
+                $options['type'] === 'select'
+                && isset($options['multiple'])
+                && $options['multiple'] === 'checkbox'
+            )
         ) {
             $addAriaAttributes = false;
         }
@@ -1119,7 +1123,7 @@ class FormHelper extends Helper
                 && str_contains($inputContainer, '{{error}}')
             ) {
                 $options += [
-                   'aria-describedby' => $isFieldError ? $this->domId($fieldName) . '-error' : null,
+                    'aria-describedby' => $isFieldError ? $this->domId($fieldName) . '-error' : null,
                 ];
             }
             if (isset($options['placeholder']) && $options['label'] === false) {
@@ -1405,14 +1409,10 @@ class FormHelper extends Helper
     {
         assert(is_subclass_of($enumClass, BackedEnum::class));
 
-        $hasLabel = is_a($enumClass, EnumLabelInterface::class, true);
-
         $values = [];
         foreach ($enumClass::cases() as $case) {
-            /**
-             * @phpstan-ignore-next-line
-             */
-            $values[$case->value] = $hasLabel ? $case->label()
+            $values[$case->value] = $case instanceof EnumLabelInterface
+                ? $case->label()
                 : Inflector::humanize(Inflector::underscore($case->name));
         }
 
@@ -1437,7 +1437,7 @@ class FormHelper extends Helper
         $options = $this->setRequiredAndCustomValidity($fieldName, $options);
 
         $typesWithOptions = ['text', 'number', 'radio', 'select'];
-        $magicOptions = (in_array($options['type'], ['radio', 'select'], true) || $allowOverride);
+        $magicOptions = in_array($options['type'], ['radio', 'select'], true) || $allowOverride;
         if ($magicOptions && in_array($options['type'], $typesWithOptions, true)) {
             $options = $this->optionsOptions($fieldName, $options);
         }
@@ -1479,7 +1479,8 @@ class FormHelper extends Helper
                     $condition = 'this.checked';
                 }
                 $options['data-validity-message'] = $message;
-                $options['oninvalid'] = "this.setCustomValidity(''); "
+                $options['oninvalid'] =
+                    "this.setCustomValidity(''); "
                     . "if (!{$condition}) this.setCustomValidity(this.dataset.validityMessage)";
                 $options['oninput'] = "this.setCustomValidity('')";
             }
@@ -1609,9 +1610,11 @@ class FormHelper extends Helper
         if ($options['hiddenField'] !== false && is_scalar($options['hiddenField'])) {
             $hiddenOptions = [
                 'name' => $options['name'],
-                'value' => $options['hiddenField'] !== true
+                'value' =>
+                    $options['hiddenField'] !== true
                     && $options['hiddenField'] !== '_split'
-                    ? (string)$options['hiddenField'] : '0',
+                        ? (string)$options['hiddenField']
+                        : '0',
                 'form' => $options['form'] ?? null,
                 'secure' => false,
             ];

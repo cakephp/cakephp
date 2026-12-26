@@ -10,23 +10,17 @@ class Test3Behavior extends Behavior
     /**
      * Test for event bindings.
      */
-    public function beforeFind(): void
-    {
-    }
+    public function beforeFind(): void {}
 
     /**
      * Test finder
      */
-    public function findFoo(): void
-    {
-    }
+    public function findFoo(): void {}
 
     /**
      * Test method
      */
-    public function doSomething(): void
-    {
-    }
+    public function doSomething(): void {}
 
     /**
      * This class does pretend to implement beforeFind
@@ -38,9 +32,7 @@ class Test3Behavior extends Behavior
         return ['Model.beforeFind' => 'beforeFind'];
     }
 
-    public function implementedFinders(): array
-    {
-    }
+    public function implementedFinders(): array {}
 
     /**
      * Expose protected method for testing

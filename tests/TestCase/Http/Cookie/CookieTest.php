@@ -496,7 +496,10 @@ class CookieTest extends TestCase
     #[DataProvider('headerAttributesProvider')]
     public function testCreateFromHeaderStringAttributes(string $attributes, array $expected): void
     {
-        $cookie = Cookie::createFromHeaderString("name=value; {$attributes}", ['path' => '/default', 'domain' => 'example.com']);
+        $cookie = Cookie::createFromHeaderString("name=value; {$attributes}", [
+            'path' => '/default',
+            'domain' => 'example.com',
+        ]);
 
         $this->assertSame('value', $cookie->getValue());
         $this->assertNull($cookie->getExpiry());

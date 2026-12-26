@@ -58,7 +58,14 @@ class CsrfProtectionMiddlewareTest extends TestCase
     public static function httpMethodProvider(): array
     {
         return [
-            ['PATCH'], ['PUT'], ['POST'], ['DELETE'], ['delete'], ['dElEtE'], ['put'], ['poSt'],
+            ['PATCH'],
+            ['PUT'],
+            ['POST'],
+            ['DELETE'],
+            ['delete'],
+            ['dElEtE'],
+            ['put'],
+            ['poSt'],
         ];
     }
 
@@ -68,7 +75,8 @@ class CsrfProtectionMiddlewareTest extends TestCase
     public static function invalidHttpMethodProvider(): array
     {
         return [
-            ['PURGE'], ['INVALIDMETHOD'],
+            ['PURGE'],
+            ['INVALIDMETHOD'],
         ];
     }
 
@@ -313,7 +321,11 @@ class CsrfProtectionMiddlewareTest extends TestCase
             $this->assertArrayHasKey('Set-Cookie', $responseHeaders);
 
             $cookie = Cookie::createFromHeaderString($responseHeaders['Set-Cookie']);
-            $this->assertSame('csrfToken', $cookie->getName(), 'Should automatically delete cookie with invalid CSRF token');
+            $this->assertSame(
+                'csrfToken',
+                $cookie->getName(),
+                'Should automatically delete cookie with invalid CSRF token',
+            );
             $this->assertTrue($cookie->isExpired(), 'Should automatically delete cookie with invalid CSRF token');
         }
     }
@@ -385,7 +397,11 @@ class CsrfProtectionMiddlewareTest extends TestCase
             $this->assertArrayHasKey('Set-Cookie', $responseHeaders);
 
             $cookie = Cookie::createFromHeaderString($responseHeaders['Set-Cookie']);
-            $this->assertSame('csrfToken', $cookie->getName(), 'Should automatically delete cookie with invalid CSRF token');
+            $this->assertSame(
+                'csrfToken',
+                $cookie->getName(),
+                'Should automatically delete cookie with invalid CSRF token',
+            );
             $this->assertTrue($cookie->isExpired(), 'Should automatically delete cookie with invalid CSRF token');
         }
     }
@@ -495,7 +511,11 @@ class CsrfProtectionMiddlewareTest extends TestCase
             $this->assertArrayHasKey('Set-Cookie', $responseHeaders);
 
             $cookie = Cookie::createFromHeaderString($responseHeaders['Set-Cookie']);
-            $this->assertSame('csrfToken', $cookie->getName(), 'Should automatically delete cookie with invalid CSRF token');
+            $this->assertSame(
+                'csrfToken',
+                $cookie->getName(),
+                'Should automatically delete cookie with invalid CSRF token',
+            );
             $this->assertTrue($cookie->isExpired(), 'Should automatically delete cookie with invalid CSRF token');
         }
     }

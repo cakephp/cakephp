@@ -119,8 +119,11 @@ class CursorPaginator extends NumericPaginator
 
         assert(
             $target instanceof RepositoryInterface,
-            'Pagination target must be an instance of `' . QueryInterface::class
-                . '` or `' . RepositoryInterface::class . '`.',
+            'Pagination target must be an instance of `'
+                . QueryInterface::class
+                . '` or `'
+                . RepositoryInterface::class
+                . '`.',
         );
 
         $data = $this->extractData($target, $params, $settings);
@@ -466,7 +469,7 @@ class CursorPaginator extends NumericPaginator
         if ($fieldAlias !== null && $fieldAlias !== $alias) {
             $matching = $row instanceof EntityInterface
                 ? $row->get('_matchingData')
-                : ($row['_matchingData'] ?? null);
+                : $row['_matchingData'] ?? null;
             $row = $matching[$fieldAlias] ?? null;
         }
 
@@ -479,7 +482,7 @@ class CursorPaginator extends NumericPaginator
 
         throw new CakeException(sprintf(
             'Cannot read the cursor value of `%s` from the paginated row. '
-            . 'Cursor pagination only supports fields of the paginated table or matched associations.',
+                . 'Cursor pagination only supports fields of the paginated table or matched associations.',
             $field,
         ));
     }

@@ -41,8 +41,12 @@ class EnumLabelAttributeExtractorTest extends TestCase
     public function testExtractNonEnum(): void
     {
         $catalog = new MessageCatalog();
-        (new EnumLabelAttributeExtractor())->extract('/app/a.php', "<?php\nnamespace Cake\\Command\\I18n;\nclass MessageCatalog {}\n", $catalog);
-        (new EnumLabelAttributeExtractor())->extract('/app/b.php', "<?php\necho 1;\n", $catalog);
+        new EnumLabelAttributeExtractor()->extract(
+            '/app/a.php',
+            "<?php\nnamespace Cake\\Command\\I18n;\nclass MessageCatalog {}\n",
+            $catalog,
+        );
+        new EnumLabelAttributeExtractor()->extract('/app/b.php', "<?php\necho 1;\n", $catalog);
 
         $this->assertSame([], $catalog->getMessages());
         $this->assertSame([], $catalog->getWarnings());
@@ -52,10 +56,13 @@ class EnumLabelAttributeExtractorTest extends TestCase
     {
         $catalog = new MessageCatalog();
         $code = "<?php\nnamespace Missing;\nenum DoesNotExist {}\n";
-        (new EnumLabelAttributeExtractor())->extract('/app/a.php', $code, $catalog);
+        new EnumLabelAttributeExtractor()->extract('/app/a.php', $code, $catalog);
 
         $this->assertSame([], $catalog->getMessages());
         $this->assertCount(1, $catalog->getWarnings());
-        $this->assertStringContainsString('Could not reflect class/enum Missing\DoesNotExist', $catalog->getWarnings()[0]);
+        $this->assertStringContainsString(
+            'Could not reflect class/enum Missing\DoesNotExist',
+            $catalog->getWarnings()[0],
+        );
     }
 }

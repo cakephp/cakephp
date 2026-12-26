@@ -316,8 +316,7 @@ class Stream implements AdapterInterface
                 && !$response->hasHeader('Transfer-Encoding')
             ) {
                 $body->decodeGzip();
-                $responses[$last] = $response
-                    ->withoutHeader('Content-Encoding')
+                $responses[$last] = $response->withoutHeader('Content-Encoding')
                     ->withoutHeader('Content-Length');
             }
             if (isset($options['readTimeout'])) {

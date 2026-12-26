@@ -35,8 +35,7 @@ class PhpTranslationFunctionExtractor implements ExtractorInterface
      */
     public function __construct(
         protected array $functions = MessageCatalog::TRANSLATION_FUNCTIONS,
-    ) {
-    }
+    ) {}
 
     /**
      * @inheritDoc
@@ -90,7 +89,7 @@ class PhpTranslationFunctionExtractor implements ExtractorInterface
             }
 
             [$type, $string, $line] = $countToken;
-            if (($type === T_STRING) && ($string === $functionName) && ($firstParenthesis === '(')) {
+            if ($type === T_STRING && $string === $functionName && $firstParenthesis === '(') {
                 $position = $count;
                 $depth = 0;
 
@@ -129,7 +128,8 @@ class PhpTranslationFunctionExtractor implements ExtractorInterface
         $count = 0;
         while (
             $count < $target
-            && ($this->tokens[$position] === ','
+            && (
+                $this->tokens[$position] === ','
                 || $this->tokens[$position][0] === T_CONSTANT_ENCAPSED_STRING
                 || $this->tokens[$position][0] === T_LNUMBER
             )
@@ -190,7 +190,7 @@ class PhpTranslationFunctionExtractor implements ExtractorInterface
 
         return (string)preg_replace_callback(
             '/\\\\(?:([nrtvef\\\\$"])|([0-7]{1,3})|[xX]([0-9a-fA-F]{1,2})|u\{([0-9a-fA-F]+)\})/',
-            fn(array $matches): string => match (true) {
+            static fn(array $matches): string => match (true) {
                 isset($matches[4]) => mb_chr((int)hexdec($matches[4]), 'UTF-8'),
                 isset($matches[3]) => chr((int)hexdec($matches[3])),
                 isset($matches[2]) => chr((int)octdec($matches[2]) & 0xFF),

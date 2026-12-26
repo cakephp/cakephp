@@ -125,8 +125,10 @@ class Route
             foreach (['plugin', 'prefix', 'controller', 'action'] as $key) {
                 if (isset($defaults[$key]) && !is_string($defaults[$key])) {
                     throw new CakeException(
-                        'Value for `' . $key . '` in $defaults when connecting routes'
-                        . ' must be of type `string` or `null`',
+                        'Value for `'
+                            . $key
+                            . '` in $defaults when connecting routes'
+                            . ' must be of type `string` or `null`',
                     );
                 }
             }
@@ -317,7 +319,7 @@ class Route
      */
     protected function writeRoute(): void
     {
-        if (empty($this->template) || ($this->template === '/')) {
+        if (empty($this->template) || $this->template === '/') {
             $this->compiledRoute = '#^/*$#';
             $this->keys = [];
 
@@ -347,10 +349,13 @@ class Route
                 // phpcs:disable Generic.Files.LineLength
                 // Offset of the colon/braced placeholder in the full template string
                 if ($parsed[$matchArray[0][1] - 1] === '/') {
-                    $routeParams['/' . $search] = '(?:/(?P<' . $name . '>' . $this->options[$name] . ')' . $option . ')' . $option;
+                    $routeParams['/' . $search] =
+                        '(?:/(?P<' . $name . '>' . $this->options[$name] . ')' . $option . ')' . $option;
                 } else {
-                    $routeParams[$search] = '(?:(?P<' . $name . '>' . $this->options[$name] . ')' . $option . ')' . $option;
+                    $routeParams[$search] =
+                        '(?:(?P<' . $name . '>' . $this->options[$name] . ')' . $option . ')' . $option;
                 }
+
                 // phpcs:enable Generic.Files.LineLength
             } else {
                 $routeParams[$search] = '(?:(?P<' . $name . '>[^/]+))';
@@ -760,10 +765,14 @@ class Route
 
         // Ensure controller/action keys are not null.
         if (
-            (isset($keyNames['controller'])
-            && !isset($url['controller']))
-            || (isset($keyNames['action'])
-            && !isset($url['action']))
+            (
+                isset($keyNames['controller'])
+                && !isset($url['controller'])
+            )
+            || (
+                isset($keyNames['action'])
+                && !isset($url['action'])
+            )
         ) {
             return null;
         }
