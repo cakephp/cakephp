@@ -72,7 +72,7 @@ class CommandRetryTest extends TestCase
      */
     public function testRespectStrategy(): void
     {
-        $action = function (): void {
+        $action = function (): never {
             throw new Exception('this is failing');
         };
 
