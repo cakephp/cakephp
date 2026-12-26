@@ -1455,7 +1455,7 @@ HTML;
         $this->assertNull($this->message->getTransferEncoding());
         $this->assertSame($expected, $this->message->getContentTransferEncoding());
 
-        //Test wrong encoding
+        // Test wrong encoding
         $this->expectException(InvalidArgumentException::class);
         $this->message->setTransferEncoding('invalid');
     }

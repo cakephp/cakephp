@@ -134,15 +134,15 @@ txt;
     {
         $parser = new ConsoleOptionParser('mycommand', false);
         $parser->addOption('test', ['help' => 'A test option.'])
-               ->addOption('number', [
-                   'help' => 'The number',
-                   'default' => '2',
-               ])
-                ->addOption('connection', [
-                    'short' => 'c',
-                    'help' => 'The connection to use.',
-                    'default' => 'default',
-                ]);
+            ->addOption('number', [
+                'help' => 'The number',
+                'default' => '2',
+            ])
+            ->addOption('connection', [
+                'short' => 'c',
+                'help' => 'The connection to use.',
+                'default' => 'default',
+            ]);
 
         $formatter = new HelpFormatter($parser);
         $result = $formatter->text();

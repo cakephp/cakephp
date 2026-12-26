@@ -2039,13 +2039,13 @@ class ServerRequestTest extends TestCase
             'environment' => ['TEST' => 'ing'],
         ]);
 
-        //Test default null
+        // Test default null
         $this->assertNull($request->getEnv('Foo'));
 
-        //Test default set
+        // Test default set
         $this->assertSame('Bar', $request->getEnv('Foo', 'Bar'));
 
-        //Test env() fallback
+        // Test env() fallback
         $this->assertSame('ing', $request->getEnv('test'));
     }
 

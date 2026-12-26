@@ -1322,11 +1322,11 @@ SQL;
 
         $table = new TableSchema('articles');
         $table->addColumn('id', [
-                'type' => 'integer',
-                'null' => false,
-                'length' => 11,
-                'unsigned' => true,
-            ])
+            'type' => 'integer',
+            'null' => false,
+            'length' => 11,
+            'unsigned' => true,
+        ])
             ->addConstraint('primary', [
                 'type' => 'primary',
                 'columns' => ['id'],
@@ -1348,9 +1348,9 @@ SQL;
 
         $table = new TableSchema('articles');
         $table->addColumn('id', [
-                'type' => 'biginteger',
-                'null' => false,
-            ])
+            'type' => 'biginteger',
+            'null' => false,
+        ])
             ->addConstraint('primary', [
                 'type' => 'primary',
                 'columns' => ['id'],

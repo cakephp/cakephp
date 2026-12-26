@@ -181,9 +181,9 @@ HTML;
         $input = '<p><strong>' . $value . '</strong></p>';
         $pattern = [
             '<p',
-                '<strong',
-                    $value,
-                '/strong',
+            '<strong',
+            $value,
+            '/strong',
             '/p',
         ];
         $this->assertHtml($pattern, $input);
@@ -191,14 +191,14 @@ HTML;
         $input = '<p><strong>' . $value . '</strong></p><p><strong>' . $value . '</strong></p>';
         $pattern = [
             '<p',
-                '<strong',
-                    $value,
-                '/strong',
+            '<strong',
+            $value,
+            '/strong',
             '/p',
             '<p',
-                '<strong',
-                    $value,
-                '/strong',
+            '<strong',
+            $value,
+            '/strong',
             '/p',
         ];
         $this->assertHtml($pattern, $input);
@@ -206,14 +206,14 @@ HTML;
         $input = '<p><strong>' . $value . '</strong></p><p id="' . $value . '"><strong>' . $value . '</strong></p>';
         $pattern = [
             '<p',
-                '<strong',
-                    $value,
-                '/strong',
+            '<strong',
+            $value,
+            '/strong',
             '/p',
             'p' => ['id' => $value],
-                '<strong',
-                    $value,
-                '/strong',
+            '<strong',
+            $value,
+            '/strong',
             '/p',
         ];
         $this->assertHtml($pattern, $input);

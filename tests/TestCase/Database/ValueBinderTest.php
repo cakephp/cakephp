@@ -148,7 +148,7 @@ class ValueBinderTest extends TestCase
         $statementMock = Mockery::spy(StatementInterface::class);
 
         $valueBinder = new ValueBinder();
-        $valueBinder->attachTo($statementMock); //empty array shouldn't call statement
+        $valueBinder->attachTo($statementMock); // empty array shouldn't call statement
         $valueBinder->bind(':c0', 'value0', 'string');
         $valueBinder->bind(':c1', 'value1', 'string');
         $valueBinder->attachTo($statementMock);

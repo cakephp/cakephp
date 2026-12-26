@@ -220,7 +220,7 @@ class SortableFieldsBuilderTest extends TestCase
         // With direction specified (DESC) - toggleable fields use it
         $result = $builder->resolve('popular', 'desc', true);
         $expected = [
-            'score' => 'asc', //reversed defaultDirect(DESC)
+            'score' => 'asc', // reversed defaultDirect(DESC)
             'title' => 'desc',
         ];
         $this->assertSame($expected, $result);

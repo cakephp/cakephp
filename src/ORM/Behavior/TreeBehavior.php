@@ -191,7 +191,7 @@ class TreeBehavior extends Behavior
             fields: [$this->getPrimaryKey(), $config['parent'], $config['level']],
             order: $config['left'],
         )
-        ->all();
+            ->all();
 
         foreach ($children as $node) {
             $parentIdValue = $node->get($config['parent']);
@@ -330,7 +330,7 @@ class TreeBehavior extends Behavior
         $diff = $right - $left;
 
         if ($right - $left > 1) {
-            //Correcting internal subtree
+            // Correcting internal subtree
             $internalLeft = $left + 1;
             $internalRight = $right - 1;
             $this->sync($edge - $diff - $left, '+', "BETWEEN {$internalLeft} AND {$internalRight}", true);

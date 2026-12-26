@@ -1989,7 +1989,7 @@ class CaseStatementExpressionTest extends TestCase
                 },
             ],
             [
-                $res, //resource (closed)
+                $res, // resource (closed)
             ],
         ];
     }

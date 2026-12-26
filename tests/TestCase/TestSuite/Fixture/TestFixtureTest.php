@@ -42,6 +42,7 @@ class TestFixtureTest extends TestCase
     {
         $fixture = new class extends TestFixture {
             public string $table = 'my_table';
+
             protected bool $strictFields = true;
 
             public function init(): void

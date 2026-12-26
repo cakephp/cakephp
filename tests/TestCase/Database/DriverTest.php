@@ -454,7 +454,7 @@ class DriverTest extends TestCase
             ->andReturn($pdo);
 
         $driver->beginTransaction();
-        $driver->beginTransaction(); //This one will not be logged
+        $driver->beginTransaction(); // This one will not be logged
         $driver->rollbackTransaction();
 
         $driver->beginTransaction();
