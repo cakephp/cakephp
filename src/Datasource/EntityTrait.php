@@ -565,7 +565,7 @@ trait EntityTrait
     }
 
     /**
-     * Sets hidden fields.
+     * Sets hidden fields, replacing attribute defaults unless merging is requested.
      *
      * @param array<string> $fields An array of fields to hide from array exports.
      * @param bool $merge Merge the new fields with the existing. By default false.
@@ -574,13 +574,14 @@ trait EntityTrait
     public function setHidden(array $fields, bool $merge = false): static
     {
         if ($merge) {
-            $fields = array_merge($this->hidden, $fields);
-            $this->hidden = array_unique($fields);
-
-            return $this;
+            $fields = array_merge($this->resolveHiddenFields(), $fields);
+            $fields = array_unique($fields);
         }
 
         $this->hidden = $fields;
+        if (EntityMetadata::getFieldDefaults(static::class, self::class)['hidden'] !== []) {
+            $this->getEntityState()->overriddenDefaults['hidden'] = true;
+        }
 
         return $this;
     }
@@ -592,7 +593,26 @@ trait EntityTrait
      */
     public function getHidden(): array
     {
-        return $this->hidden;
+        return $this->resolveHiddenFields();
+    }
+
+    /**
+     * Combine the configured hidden fields with attribute defaults for this instance.
+     *
+     * @return array<string>
+     */
+    private function resolveHiddenFields(): array
+    {
+        if (isset($this->entityState->overriddenDefaults['hidden'])) {
+            return $this->hidden;
+        }
+
+        $fields = EntityMetadata::getFieldDefaults(static::class, self::class)['hidden'];
+        if ($this->hidden === []) {
+            return $fields;
+        }
+
+        return $fields === [] ? $this->hidden : array_unique(array_merge($this->hidden, $fields));
     }
 
     /**
@@ -639,7 +659,7 @@ trait EntityTrait
     {
         $fields = array_merge($this->initializedFieldNames(), $this->virtual);
 
-        return array_values(array_diff($fields, $this->hidden));
+        return array_values(array_diff($fields, $this->resolveHiddenFields()));
     }
 
     /**

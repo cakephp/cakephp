@@ -66,7 +66,7 @@ class EntityState
     /**
      * Attribute defaults overridden at runtime on this entity.
      *
-     * @var array{patchableWildcard?: true}
+     * @var array{patchableWildcard?: true, hidden?: true}
      */
     public array $overriddenDefaults = [];
 
