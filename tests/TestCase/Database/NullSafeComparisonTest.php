@@ -30,8 +30,11 @@ class NullSafeComparisonTest extends TestCase
     }
 
     #[DataProvider('dialectProvider')]
-    public function testNullSafeComparisonSql(string $driverClass, string $expectedDistinct, string $expectedNotDistinct): void
-    {
+    public function testNullSafeComparisonSql(
+        string $driverClass,
+        string $expectedDistinct,
+        string $expectedNotDistinct,
+    ): void {
         $driver = Mockery::mock($driverClass)
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();

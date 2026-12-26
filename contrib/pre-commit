@@ -27,12 +27,7 @@ done
 
 if [ "$SFILES" != "" ]
 then
-    echo "Running PHPCS"
-    ./vendor/bin/phpcs $SFILES
-    if [ $? != 0 ]
-    then
-        echo "PHPCS Errors found; commit aborted."
-        exit 1
-    fi
+    echo "Checking Mago formatting..."
+    tools/mago format --check $SFILES || exit 1
+    tools/mago lint --fail-on-out-of-sync-baseline || exit 1
 fi
-exit $?

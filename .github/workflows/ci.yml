@@ -264,7 +264,6 @@ jobs:
           php-version: '8.5'
           extensions: mbstring, intl, pcntl
           coverage: none
-          tools: cs2pr
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -274,9 +273,9 @@ jobs:
       - name: Install analysis tools
         run: composer tools-setup
 
-      # - name: Run mago formatter
-      #   if: always()
-      #   run: tools/mago format --dry-run && tools/mago format --check
+      - name: Run mago formatter
+        if: always()
+        run: tools/mago format --dry-run
 
       - name: Run mago linter
         if: always()
@@ -304,18 +303,6 @@ jobs:
       - name: Run Psalm
         if: always()
         run: tools/psalm.phar --output-format=github
-
-      - name: Setup phpcs cache
-        if: always()
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/phpcs.cache
-          key: ${{ runner.os }}-phpcs-${{ hashFiles('phpcs.xml', 'composer.lock') }}
-          restore-keys: ${{ runner.os }}-phpcs-
-
-      - name: Run phpcs
-        if: always()
-        run: vendor/bin/phpcs --parallel=8 --cache=${{ runner.temp }}/phpcs.cache --report=checkstyle | cs2pr
 
       - name: Run phpstan for tests
         if: env.PHPSTAN_TESTS

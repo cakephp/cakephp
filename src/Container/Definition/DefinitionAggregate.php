@@ -30,7 +30,7 @@ class DefinitionAggregate implements DefinitionAggregateInterface
      */
     public function add(string $id, mixed $definition): DefinitionInterface
     {
-        if (!($definition instanceof DefinitionInterface)) {
+        if (!$definition instanceof DefinitionInterface) {
             $definition = new Definition($id, $definition);
         }
 

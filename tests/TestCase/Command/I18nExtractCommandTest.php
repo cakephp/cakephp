@@ -49,10 +49,10 @@ class I18nExtractCommandTest extends TestCase
         parent::setUp();
         $this->setAppNamespace();
 
-        $this->path = TMP . 'tests/extract_task_test';
+        $this->path = TMP . 'tests/extract_task_test' . DS;
         $fs = new Filesystem();
         $fs->deleteDir($this->path);
-        $fs->mkdir($this->path . DS . 'locale');
+        $fs->mkdir($this->path . 'locale');
     }
 
     /**
@@ -72,18 +72,13 @@ class I18nExtractCommandTest extends TestCase
      */
     public function testExecute(): void
     {
-        $this->exec(
-            'i18n extract ' .
-            '--merge=no ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates' . DS . 'Pages ' .
-            '--output=' . $this->path . DS,
-        );
+        $paths = TEST_APP . 'templates' . DS . 'Pages';
+        $this->exec("i18n extract --merge=no --extract-core=no --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
-        $this->assertFileExists($this->path . DS . 'default.pot');
-        $result = file_get_contents($this->path . DS . 'default.pot');
+        $this->assertFileExists($this->path . 'default.pot');
+        $result = file_get_contents($this->path . 'default.pot');
 
-        $this->assertFileDoesNotExist($this->path . DS . 'cake.pot');
+        $this->assertFileDoesNotExist($this->path . 'cake.pot');
 
         // The additional "./tests/test_app" is just due to the wonky folder structure of the test app.
         // In a regular app the path would start with "./templates".
@@ -107,8 +102,16 @@ class I18nExtractCommandTest extends TestCase
         $pattern .= '"\nmsgstr ""@';
         $this->assertMatchesRegularExpression($pattern, $result);
 
-        $this->assertStringContainsString('msgid "double \\"quoted\\""', $result, 'Strings with quotes not handled correctly');
-        $this->assertStringContainsString("msgid \"single 'quoted'\"", $result, 'Strings with quotes not handled correctly');
+        $this->assertStringContainsString(
+            'msgid "double \\"quoted\\""',
+            $result,
+            'Strings with quotes not handled correctly',
+        );
+        $this->assertStringContainsString(
+            "msgid \"single 'quoted'\"",
+            $result,
+            'Strings with quotes not handled correctly',
+        );
 
         $pattern = '@\#: \./tests/test_app/templates/Pages/extract\.php:\d+\n';
         $pattern .= 'msgctxt "mail"\n';
@@ -121,7 +124,7 @@ class I18nExtractCommandTest extends TestCase
         $this->assertMatchesRegularExpression($pattern, $result);
 
         // extract.php - reading the domain.pot
-        $result = file_get_contents($this->path . DS . 'domain.pot');
+        $result = file_get_contents($this->path . 'domain.pot');
 
         $pattern = '/msgid "You have %d new message."\nmsgid_plural "You have %d new messages."/';
         $this->assertDoesNotMatchRegularExpression($pattern, $result);
@@ -140,17 +143,14 @@ class I18nExtractCommandTest extends TestCase
     public function testExecuteNoPathOption(): void
     {
         $this->exec(
-            'i18n extract ' .
-            '--merge=no ' .
-            '--extract-core=no ' .
-            '--output=' . $this->path . DS,
+            "i18n extract --merge=no --extract-core=no --output={$this->path}",
             [
                 TEST_APP . 'templates' . DS,
                 'D',
             ],
         );
         $this->assertExitSuccess();
-        $this->assertFileExists($this->path . DS . 'default.pot');
+        $this->assertFileExists($this->path . 'default.pot');
     }
 
     /**
@@ -158,17 +158,12 @@ class I18nExtractCommandTest extends TestCase
      */
     public function testExecuteMerge(): void
     {
-        $this->exec(
-            'i18n extract ' .
-            '--merge=yes ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates' . DS . 'Pages ' .
-            '--output=' . $this->path . DS,
-        );
+        $paths = TEST_APP . 'templates' . DS . 'Pages';
+        $this->exec("i18n extract --merge=yes --extract-core=no --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
-        $this->assertFileExists($this->path . DS . 'default.pot');
-        $this->assertFileDoesNotExist($this->path . DS . 'cake.pot');
-        $this->assertFileDoesNotExist($this->path . DS . 'domain.pot');
+        $this->assertFileExists($this->path . 'default.pot');
+        $this->assertFileDoesNotExist($this->path . 'cake.pot');
+        $this->assertFileDoesNotExist($this->path . 'domain.pot');
     }
 
     /**
@@ -176,16 +171,11 @@ class I18nExtractCommandTest extends TestCase
      */
     public function testExtractWithExclude(): void
     {
-        $this->exec(
-            'i18n extract ' .
-            '--extract-core=no ' .
-            '--exclude=Pages,Layout ' .
-            '--paths=' . TEST_APP . 'templates' . DS . ' ' .
-            '--output=' . $this->path . DS,
-        );
+        $paths = TEST_APP . 'templates' . DS;
+        $this->exec("i18n extract --extract-core=no --exclude=Pages,Layout --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
-        $this->assertFileExists($this->path . DS . 'default.pot');
-        $result = file_get_contents($this->path . DS . 'default.pot');
+        $this->assertFileExists($this->path . 'default.pot');
+        $result = file_get_contents($this->path . 'default.pot');
 
         $pattern = '/\#: .*extract\.php:\d+\n/';
         $this->assertDoesNotMatchRegularExpression($pattern, $result);
@@ -199,18 +189,14 @@ class I18nExtractCommandTest extends TestCase
      */
     public function testExtractWithoutLocations(): void
     {
+        $paths = TEST_APP . 'templates' . DS;
         $this->exec(
-            'i18n extract ' .
-            '--extract-core=no ' .
-            '--no-location=true ' .
-            '--exclude=Pages,Layout ' .
-            '--paths=' . TEST_APP . 'templates' . DS . ' ' .
-            '--output=' . $this->path . DS,
+            "i18n extract --extract-core=no --no-location=true --exclude=Pages,Layout --paths={$paths} --output={$this->path}",
         );
         $this->assertExitSuccess();
-        $this->assertFileExists($this->path . DS . 'default.pot');
+        $this->assertFileExists($this->path . 'default.pot');
 
-        $result = file_get_contents($this->path . DS . 'default.pot');
+        $result = file_get_contents($this->path . 'default.pot');
 
         $pattern = '/\n\#: .*\n/';
         $this->assertDoesNotMatchRegularExpression($pattern, $result);
@@ -221,16 +207,10 @@ class I18nExtractCommandTest extends TestCase
      */
     public function testExtractMultiplePaths(): void
     {
-        $this->exec(
-            'i18n extract ' .
-            '--extract-core=no ' .
-            '--exclude=Pages,Layout ' .
-            '--paths=' . TEST_APP . 'templates/Pages,' .
-                TEST_APP . 'templates/Posts ' .
-            '--output=' . $this->path . DS,
-        );
+        $paths = TEST_APP . 'templates/Pages,' . TEST_APP . 'templates/Posts';
+        $this->exec("i18n extract --extract-core=no --exclude=Pages,Layout --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
-        $result = file_get_contents($this->path . DS . 'default.pot');
+        $result = file_get_contents($this->path . 'default.pot');
 
         $pattern = '/msgid "Add User"/';
         $this->assertMatchesRegularExpression($pattern, $result);
@@ -242,16 +222,11 @@ class I18nExtractCommandTest extends TestCase
     public function testExtractExcludePlugins(): void
     {
         static::setAppNamespace();
-        $this->exec(
-            'i18n extract ' .
-            '--extract-core=no ' .
-            '--exclude-plugins=true ' .
-            '--paths=' . TEST_APP . 'TestApp/ ' .
-            '--output=' . $this->path . DS,
-        );
+        $paths = TEST_APP . 'TestApp/';
+        $this->exec("i18n extract --extract-core=no --exclude-plugins=true --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
 
-        $result = file_get_contents($this->path . DS . 'default.pot');
+        $result = file_get_contents($this->path . 'default.pot');
         $this->assertDoesNotMatchRegularExpression('#TestPlugin#', $result);
     }
 
@@ -262,15 +237,10 @@ class I18nExtractCommandTest extends TestCase
     {
         Configure::write('Plugins.autoload', ['TestPlugin']);
 
-        $this->exec(
-            'i18n extract ' .
-            '--extract-core=no ' .
-            '--plugin=TestPlugin ' .
-            '--output=' . $this->path . DS,
-        );
+        $this->exec("i18n extract --extract-core=no --plugin=TestPlugin --output={$this->path}");
         $this->assertExitSuccess();
 
-        $result = file_get_contents($this->path . DS . 'default.pot');
+        $result = file_get_contents($this->path . 'default.pot');
         $this->assertDoesNotMatchRegularExpression('#Pages#', $result);
         $this->assertMatchesRegularExpression('/translate\.php:\d+/', $result);
         $this->assertStringContainsString('This is a translatable string', $result);
@@ -285,15 +255,10 @@ class I18nExtractCommandTest extends TestCase
     {
         $this->loadPlugins(['Company/TestPluginThree']);
 
-        $this->exec(
-            'i18n extract ' .
-            '--extract-core=no ' .
-            '--plugin=Company/TestPluginThree ' .
-            '--output=' . $this->path . DS,
-        );
+        $this->exec("i18n extract --extract-core=no --plugin=Company/TestPluginThree --output={$this->path}");
         $this->assertExitSuccess();
 
-        $result = file_get_contents($this->path . DS . 'company_test_plugin_three.pot');
+        $result = file_get_contents($this->path . 'company_test_plugin_three.pot');
         $this->assertDoesNotMatchRegularExpression('#Pages#', $result);
         $this->assertMatchesRegularExpression('/default\.php:\d+/', $result);
         $this->assertStringContainsString('A vendor message', $result);
@@ -304,20 +269,15 @@ class I18nExtractCommandTest extends TestCase
      */
     public function testExtractOverwrite(): void
     {
-        file_put_contents($this->path . DS . 'default.pot', 'will be overwritten');
-        $this->assertFileExists($this->path . DS . 'default.pot');
-        $original = file_get_contents($this->path . DS . 'default.pot');
+        file_put_contents($this->path . 'default.pot', 'will be overwritten');
+        $this->assertFileExists($this->path . 'default.pot');
+        $original = file_get_contents($this->path . 'default.pot');
 
-        $this->exec(
-            'i18n extract ' .
-            '--extract-core=no ' .
-            '--overwrite ' .
-            '--paths=' . TEST_APP . 'TestApp/ ' .
-            '--output=' . $this->path . DS,
-        );
+        $paths = TEST_APP . 'TestApp/';
+        $this->exec("i18n extract --extract-core=no --overwrite --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
 
-        $result = file_get_contents($this->path . DS . 'default.pot');
+        $result = file_get_contents($this->path . 'default.pot');
         $this->assertNotEquals($original, $result);
     }
 
@@ -326,18 +286,14 @@ class I18nExtractCommandTest extends TestCase
      */
     public function testExtractCore(): void
     {
-        $this->exec(
-            'i18n extract ' .
-            '--extract-core=yes ' .
-            '--paths=' . TEST_APP . 'TestApp/ ' .
-            '--output=' . $this->path . DS,
-        );
+        $paths = TEST_APP . 'TestApp/';
+        $this->exec("i18n extract --extract-core=yes --paths={$paths} --output={$this->path}");
         $this->assertInstanceOf(StubConsoleOutput::class, $this->err);
         $this->assertEmpty($this->err->messages(), 'Should not have output to stderr');
         $this->assertExitSuccess();
 
-        $this->assertFileExists($this->path . DS . 'cake.pot');
-        $result = file_get_contents($this->path . DS . 'cake.pot');
+        $this->assertFileExists($this->path . 'cake.pot');
+        $result = file_get_contents($this->path . 'cake.pot');
         $this->assertIsString($result);
 
         $pattern = '/#: Console\/Templates\//';
@@ -354,14 +310,8 @@ class I18nExtractCommandTest extends TestCase
      */
     public function testMarkerErrorSets(): void
     {
-        $this->exec(
-            'i18n extract ' .
-            '--marker-error ' .
-            '--merge=no ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates/Pages ' .
-            '--output=' . $this->path . DS,
-        );
+        $paths = TEST_APP . 'templates/Pages';
+        $this->exec("i18n extract --marker-error --merge=no --extract-core=no --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
         $this->assertErrorContains('Invalid marker content in');
         $this->assertErrorContains('extract.php');
@@ -372,16 +322,11 @@ class I18nExtractCommandTest extends TestCase
      */
     public function testExtractLabelAttributes(): void
     {
-        $this->exec(
-            'i18n extract ' .
-            '--merge=no ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'TestApp/Model/Enum ' .
-            '--output=' . $this->path . DS,
-        );
+        $paths = TEST_APP . 'TestApp/Model/Enum';
+        $this->exec("i18n extract --merge=no --extract-core=no --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
-        $this->assertFileExists($this->path . DS . 'default.pot');
-        $result = file_get_contents($this->path . DS . 'default.pot');
+        $this->assertFileExists($this->path . 'default.pot');
+        $result = file_get_contents($this->path . 'default.pot');
 
         $this->assertStringContainsString('msgid "Published"', $result);
         $this->assertStringContainsString('msgid "Unpublished"', $result);
@@ -395,15 +340,11 @@ class I18nExtractCommandTest extends TestCase
      */
     public function testExtractWithRelativePaths(): void
     {
-        $this->exec(
-            'i18n extract ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates ' .
-            '--output=' . $this->path . DS,
-        );
+        $paths = TEST_APP . 'templates';
+        $this->exec("i18n extract --extract-core=no --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
-        $this->assertFileExists($this->path . DS . 'default.pot');
-        $result = file_get_contents($this->path . DS . 'default.pot');
+        $this->assertFileExists($this->path . 'default.pot');
+        $result = file_get_contents($this->path . 'default.pot');
 
         $expected = '#: ./tests/test_app/templates/Pages/extract.php:';
         $this->assertStringContainsString($expected, $result);
@@ -414,15 +355,11 @@ class I18nExtractCommandTest extends TestCase
      */
     public function testExtractWithInvalidPaths(): void
     {
-        $this->exec(
-            'i18n extract ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates,' . TEST_APP . 'unknown ' .
-            '--output=' . $this->path . DS,
-        );
+        $paths = TEST_APP . 'templates,' . TEST_APP . 'unknown';
+        $this->exec("i18n extract --extract-core=no --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
-        $this->assertFileExists($this->path . DS . 'default.pot');
-        $result = file_get_contents($this->path . DS . 'default.pot');
+        $this->assertFileExists($this->path . 'default.pot');
+        $result = file_get_contents($this->path . 'default.pot');
 
         $expected = '#: ./tests/test_app/templates/Pages/extract.php:';
         $this->assertStringContainsString($expected, $result);
@@ -439,22 +376,17 @@ class I18nExtractCommandTest extends TestCase
             'locales' => ['customKey' => TEST_APP . 'resources' . DS . 'locales' . DS],
         ]);
 
-        $this->exec(
-            'i18n extract ' .
-            '--merge=no ' .
-            '--extract-core=no ',
-            [
-                // Sending two empty inputs so \Cake\Command\I18nExtractCommand::_getPaths()
-                // loops through all paths
-                '',
-                '',
-                'D',
-                $this->path . DS,
-            ],
-        );
+        $this->exec('i18n extract --merge=no --extract-core=no', [
+            // Sending two empty inputs so \Cake\Command\I18nExtractCommand::_getPaths()
+            // loops through all paths
+            '',
+            '',
+            'D',
+            $this->path,
+        ]);
         $this->assertExitSuccess();
-        $this->assertFileExists($this->path . DS . 'default.pot');
-        $result = file_get_contents($this->path . DS . 'default.pot');
+        $this->assertFileExists($this->path . 'default.pot');
+        $result = file_get_contents($this->path . 'default.pot');
 
         $expected = '#: ./tests/test_app/templates/Pages/extract.php:';
         $this->assertStringContainsString($expected, $result);
@@ -470,16 +402,12 @@ class I18nExtractCommandTest extends TestCase
             LineExtractor::class,
         ]);
 
-        $this->exec(
-            'i18n extract ' .
-            '--merge=no ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates' . DS . 'I18nExtract,' . TEST_APP . 'templates' . DS . 'Pages ' .
-            '--output=' . $this->path . DS,
-        );
+        $templates = TEST_APP . 'templates' . DS;
+        $paths = "{$templates}I18nExtract,{$templates}Pages";
+        $this->exec("i18n extract --merge=no --extract-core=no --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
 
-        $result = file_get_contents($this->path . DS . 'default.pot');
+        $result = file_get_contents($this->path . 'default.pot');
         $file = './tests/test_app/templates/I18nExtract/messages.i18n.txt';
 
         $this->assertStringContainsString("#: {$file}:1\nmsgid \"Hello from a custom template\"\nmsgstr \"\"", $result);
@@ -490,7 +418,7 @@ class I18nExtractCommandTest extends TestCase
         // PHP files are still parsed by the default extractors
         $this->assertStringContainsString('#: ./tests/test_app/templates/Pages/extract.php:', $result);
 
-        $result = file_get_contents($this->path . DS . 'my_domain.pot');
+        $result = file_get_contents($this->path . 'my_domain.pot');
         $expected = "#: {$file}:3\nmsgid \"One item\"\nmsgid_plural \"%d items\"\nmsgstr[0] \"\"\nmsgstr[1] \"\"";
         $this->assertStringContainsString($expected, $result);
     }
@@ -501,36 +429,25 @@ class I18nExtractCommandTest extends TestCase
     public function testExtractDoubleQuotedEscapeSequences(): void
     {
         $code = <<<'PHP'
-        <?php
-        echo __("Loading\u{2026}");
-        echo __("It\'s done");
-        echo __("Path C:\data");
-        echo __("Total: \$5 \"net\" \\n");
-        echo __("Caf\xc3\xa9 \303\251");
-        echo __("one\ttwo\nthree");
-        PHP;
+            <?php
+            echo __("Loading\u{2026}");
+            echo __("It\'s done");
+            echo __("Path C:\data");
+            echo __("Total: \$5 \"net\" \\n");
+            echo __("Caf\xc3\xa9 \303\251");
+            echo __("one\ttwo\nthree");
+            PHP;
         $fs = new Filesystem();
-        $fs->dumpFile($this->path . DS . 'templates' . DS . 'escapes.php', $code);
+        $paths = $this->path . 'templates';
+        $fs->dumpFile($paths . DS . 'escapes.php', $code);
 
-        $this->exec(
-            'i18n extract ' .
-            '--merge=no ' .
-            '--extract-core=no ' .
-            '--paths=' . $this->path . DS . 'templates ' .
-            '--output=' . $this->path . DS,
-        );
+        $this->exec("i18n extract --merge=no --extract-core=no --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
 
-        $this->exec(
-            'i18n extract ' .
-            '--merge=no ' .
-            '--extract-core=no ' .
-            '--paths=' . $this->path . DS . 'templates ' .
-            '--output=' . $this->path . DS,
-        );
+        $this->exec("i18n extract --merge=no --extract-core=no --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
 
-        $messages = (new PoFileParser())->parse($this->path . DS . 'default.pot');
+        $messages = new PoFileParser()->parse($this->path . 'default.pot');
         $expected = [
             "Loading\u{2026}",
             'It\\\'s done',
@@ -549,16 +466,12 @@ class I18nExtractCommandTest extends TestCase
     {
         Configure::write('I18n.extract.extractors', [new LineExtractor()]);
 
-        $this->exec(
-            'i18n extract ' .
-            '--merge=no ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates' . DS . 'I18nExtract,' . TEST_APP . 'templates' . DS . 'Pages ' .
-            '--output=' . $this->path . DS,
-        );
+        $templates = TEST_APP . 'templates' . DS;
+        $paths = "{$templates}I18nExtract,{$templates}Pages";
+        $this->exec("i18n extract --merge=no --extract-core=no --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
 
-        $result = file_get_contents($this->path . DS . 'default.pot');
+        $result = file_get_contents($this->path . 'default.pot');
         $this->assertStringContainsString('msgid "Hello from a custom template"', $result);
         $this->assertStringNotContainsString('extract.php', $result);
     }
@@ -581,17 +494,14 @@ class I18nExtractCommandTest extends TestCase
         };
         Configure::write('I18n.extract.extractors', [...I18nExtractCommand::DEFAULT_EXTRACTORS, $extractor]);
 
+        $paths = TEST_APP . 'templates' . DS . 'Pages';
+        $file = $paths . DS . 'extract.php';
         $this->exec(
-            'i18n extract ' .
-            '--merge=no ' .
-            '--extract-core=no ' .
-            '--files=' . TEST_APP . 'templates' . DS . 'Pages' . DS . 'extract.php ' .
-            '--paths=' . TEST_APP . 'templates' . DS . 'Pages ' .
-            '--output=' . $this->path . DS,
+            "i18n extract --merge=no --extract-core=no --files={$file} --paths={$paths} --output={$this->path}",
         );
         $this->assertExitSuccess();
 
-        $result = file_get_contents($this->path . DS . 'default.pot');
+        $result = file_get_contents($this->path . 'default.pot');
         $this->assertStringContainsString('msgid "Editing this Page"', $result);
         $expected = "#: ./tests/test_app/templates/Pages/extract.php:1\nmsgid \"Added by a second extractor\"";
         $this->assertStringContainsString($expected, $result);
@@ -604,14 +514,8 @@ class I18nExtractCommandTest extends TestCase
     {
         Configure::write('I18n.extract.extractors', [LineExtractor::class]);
 
-        $this->exec(
-            'i18n extract ' .
-            '--marker-error ' .
-            '--merge=no ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates' . DS . 'I18nExtract ' .
-            '--output=' . $this->path . DS,
-        );
+        $paths = TEST_APP . 'templates' . DS . 'I18nExtract';
+        $this->exec("i18n extract --marker-error --merge=no --extract-core=no --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
         $file = TEST_APP . 'templates' . DS . 'I18nExtract' . DS . 'messages.i18n.txt';
         $this->assertErrorContains('Invalid marker content in ' . $file . ':5');
@@ -623,15 +527,10 @@ class I18nExtractCommandTest extends TestCase
      */
     public function testExtractWithoutExtractorIgnoresOtherFiles(): void
     {
-        $this->exec(
-            'i18n extract ' .
-            '--merge=no ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates' . DS . 'I18nExtract ' .
-            '--output=' . $this->path . DS,
-        );
+        $paths = TEST_APP . 'templates' . DS . 'I18nExtract';
+        $this->exec("i18n extract --merge=no --extract-core=no --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
-        $this->assertFileDoesNotExist($this->path . DS . 'default.pot');
+        $this->assertFileDoesNotExist($this->path . 'default.pot');
     }
 
     /**
@@ -642,26 +541,23 @@ class I18nExtractCommandTest extends TestCase
         $writer = new CollectingWriter();
         Configure::write('I18n.extract.writer', $writer);
 
-        $this->exec(
-            'i18n extract ' .
-            '--merge=yes ' .
-            '--no-location ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates' . DS . 'Pages ' .
-            '--output=' . $this->path . DS,
-        );
+        $paths = TEST_APP . 'templates' . DS . 'Pages';
+        $this->exec("i18n extract --merge=yes --no-location --extract-core=no --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
         $this->assertOutputContains('Collected ');
-        $this->assertFileDoesNotExist($this->path . DS . 'default.pot');
+        $this->assertFileDoesNotExist($this->path . 'default.pot');
 
         $this->assertInstanceOf(MessageCatalog::class, $writer->catalog);
         $this->assertSame(['default', 'domain'], $writer->catalog->getDomains());
-        $this->assertSame([
-            'output' => $this->path . DS,
-            'merge' => true,
-            'overwrite' => false,
-            'location' => false,
-        ], $writer->options);
+        $this->assertSame(
+            [
+                'output' => $this->path,
+                'merge' => true,
+                'overwrite' => false,
+                'location' => false,
+            ],
+            $writer->options,
+        );
     }
 
     /**
@@ -682,14 +578,10 @@ class I18nExtractCommandTest extends TestCase
         };
         Configure::write('I18n.extract.writer', $writer);
 
-        $this->exec(
-            'i18n extract ' .
-            '--extract-core=no ' .
-            '--paths=' . TEST_APP . 'templates' . DS . 'Pages ' .
-            '--output=' . $this->path . DS,
-        );
+        $paths = TEST_APP . 'templates' . DS . 'Pages';
+        $this->exec("i18n extract --extract-core=no --paths={$paths} --output={$this->path}");
         $this->assertExitSuccess();
-        $this->assertFileDoesNotExist($this->path . DS . 'default.pot');
+        $this->assertFileDoesNotExist($this->path . 'default.pot');
         $this->assertInstanceOf(MessageCatalog::class, $writer->catalog);
         $this->assertSame(['default', 'domain'], $writer->catalog->getDomains());
     }
@@ -723,7 +615,7 @@ class I18nExtractCommandTest extends TestCase
         $this->expectException(CakeException::class);
         $this->expectExceptionMessage('Extractors configured in `I18n.extract.extractors` must implement');
 
-        (new I18nExtractCommand())->getExtractors();
+        new I18nExtractCommand()->getExtractors();
     }
 
     /**
@@ -736,6 +628,6 @@ class I18nExtractCommandTest extends TestCase
         $this->expectException(CakeException::class);
         $this->expectExceptionMessage('The writer configured in `I18n.extract.writer` must implement');
 
-        (new I18nExtractCommand())->getWriter();
+        new I18nExtractCommand()->getWriter();
     }
 }

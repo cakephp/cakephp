@@ -149,8 +149,9 @@ class TextHelperTest extends TestCase
     public function testAutoLinkMixed(): void
     {
         $text = 'Text with a url/email http://example.com/store?email=mark@example.com and email.';
-        $expected = 'Text with a url/email <a href="http://example.com/store?email=mark@example.com">' .
-            'http://example.com/store?email=mark@example.com</a> and email.';
+        $expected =
+            'Text with a url/email <a href="http://example.com/store?email=mark@example.com">'
+            . 'http://example.com/store?email=mark@example.com</a> and email.';
         $result = $this->Text->autoLink($text);
         $this->assertSame($expected, $result);
     }
@@ -162,8 +163,9 @@ class TextHelperTest extends TestCase
     public function testAutoLinkEmailInsideUrlQueryString(): void
     {
         $text = 'http://example.com/?a=1&email=mark@example.com';
-        $expected = '<a href="http://example.com/?a=1&amp;email=mark@example.com">' .
-            'http://example.com/?a=1&amp;email=mark@example.com</a>';
+        $expected =
+            '<a href="http://example.com/?a=1&amp;email=mark@example.com">'
+            . 'http://example.com/?a=1&amp;email=mark@example.com</a>';
         $actual = $this->Text->autoLink($text);
         $this->assertSame($expected, $actual);
         $this->assertSame(1, substr_count($actual, '<a '), 'Links must not be nested.');
@@ -176,8 +178,9 @@ class TextHelperTest extends TestCase
     public function testAutoLinkWithEmailAndJavascript(): void
     {
         $text = 'Hi www.example.com/;x/autofocus/onfocus=document.title=1337//@a.bc';
-        $expected = 'Hi <a href="http://www.example.com/;x/autofocus/onfocus=document.title=1337//@a.bc">' .
-            'www.example.com/;x/autofocus/onfocus=document.title=1337//@a.bc</a>';
+        $expected =
+            'Hi <a href="http://www.example.com/;x/autofocus/onfocus=document.title=1337//@a.bc">'
+            . 'www.example.com/;x/autofocus/onfocus=document.title=1337//@a.bc</a>';
         $actual = $this->Text->autoLink($text);
         $this->assertSame($expected, $actual);
         $this->assertSame(1, substr_count($actual, '<a '), 'Links must not be nested.');
@@ -203,8 +206,9 @@ class TextHelperTest extends TestCase
     public function testAutoLinkEmailInsideUrlAttributeInjection(): void
     {
         $text = "http://x.example.com/?a='x/autofocus/onfocus=location=name//@b.com";
-        $expected = '<a href="http://x.example.com/?a=&#039;x/autofocus/onfocus=location=name//@b.com">' .
-            'http://x.example.com/?a=&#039;x/autofocus/onfocus=location=name//@b.com</a>';
+        $expected =
+            '<a href="http://x.example.com/?a=&#039;x/autofocus/onfocus=location=name//@b.com">'
+            . 'http://x.example.com/?a=&#039;x/autofocus/onfocus=location=name//@b.com</a>';
         $actual = $this->Text->autoLink($text);
         $this->assertSame($expected, $actual);
         $this->assertSame(1, substr_count($actual, '<a '), 'Links must not be nested.');
@@ -610,48 +614,48 @@ class TextHelperTest extends TestCase
     {
         $text = 'This is a test text';
         $expected = <<<TEXT
-<p>This is a test text</p>
+            <p>This is a test text</p>
 
-TEXT;
+            TEXT;
         $result = $this->Text->autoParagraph($text);
         $text = 'This is a <br/> <BR> test text';
         $expected = <<<TEXT
-<p>This is a </p>
-<p> test text</p>
+            <p>This is a </p>
+            <p> test text</p>
 
-TEXT;
+            TEXT;
         $result = $this->Text->autoParagraph($text);
         $this->assertTextEquals($expected, $result);
         $result = $this->Text->autoParagraph($text);
         $text = 'This is a <BR id="test"/><br class="test"> test text';
         $expected = <<<TEXT
-<p>This is a </p>
-<p> test text</p>
+            <p>This is a </p>
+            <p> test text</p>
 
-TEXT;
+            TEXT;
         $result = $this->Text->autoParagraph($text);
         $this->assertTextEquals($expected, $result);
         $text = <<<TEXT
-This is a test text.
-This is a line return.
-TEXT;
+            This is a test text.
+            This is a line return.
+            TEXT;
         $expected = <<<TEXT
-<p>This is a test text.<br />
-This is a line return.</p>
+            <p>This is a test text.<br />
+            This is a line return.</p>
 
-TEXT;
+            TEXT;
         $result = $this->Text->autoParagraph($text);
         $this->assertTextEquals($expected, $result);
         $text = <<<TEXT
-This is a test text.
+            This is a test text.
 
-This is a new line.
-TEXT;
+            This is a new line.
+            TEXT;
         $expected = <<<TEXT
-<p>This is a test text.</p>
-<p>This is a new line.</p>
+            <p>This is a test text.</p>
+            <p>This is a new line.</p>
 
-TEXT;
+            TEXT;
         $result = $this->Text->autoParagraph($text);
         $this->assertTextEquals($expected, $result);
 

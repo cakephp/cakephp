@@ -85,7 +85,7 @@ class ColumnSchemaAwareType extends BaseType implements ExpressionTypeInterface,
         }
 
         if (
-            ($driver instanceof Mysql)
+            $driver instanceof Mysql
             && isset($data['comment'])
             && $data['comment'] !== ''
         ) {

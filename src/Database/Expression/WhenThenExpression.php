@@ -76,9 +76,7 @@ class WhenThenExpression implements ExpressionInterface
      * @param \Cake\Database\TypeMap $typeMap The type map to use when using an array of conditions for the `WHEN`
      *  value.
      */
-    public function __construct(protected TypeMap $typeMap = new TypeMap())
-    {
-    }
+    public function __construct(protected TypeMap $typeMap = new TypeMap()) {}
 
     /**
      * Sets the `WHEN` value.
@@ -111,8 +109,8 @@ class WhenThenExpression implements ExpressionInterface
                 && !is_array($type)
             ) {
                 throw new InvalidArgumentException(sprintf(
-                    'When using an array for the `$when` argument, the `$type` argument must be an ' .
-                    'array too, `%s` given.',
+                    'When using an array for the `$when` argument, the `$type` argument must be an '
+                        . 'array too, `%s` given.',
                     get_debug_type($type),
                 ));
             }
@@ -133,15 +131,15 @@ class WhenThenExpression implements ExpressionInterface
                 && !is_string($type)
             ) {
                 throw new InvalidArgumentException(sprintf(
-                    'When using a non-array value for the `$when` argument, the `$type` argument must ' .
-                    'be a string, `%s` given.',
+                    'When using a non-array value for the `$when` argument, the `$type` argument must '
+                        . 'be a string, `%s` given.',
                     get_debug_type($type),
                 ));
             }
 
             if (
                 $type === null
-                && !($when instanceof ExpressionInterface)
+                && !$when instanceof ExpressionInterface
             ) {
                 $type = $this->inferType($when, $this->typeMap);
             }
@@ -166,12 +164,14 @@ class WhenThenExpression implements ExpressionInterface
         if (
             $result !== null
             && !is_scalar($result)
-            && (!is_object($result)
-            || $result instanceof Closure)
+            && (
+                !is_object($result)
+                || $result instanceof Closure
+            )
         ) {
             throw new InvalidArgumentException(sprintf(
-                'The `$result` argument must be either `null`, a scalar value, an object, ' .
-                'or an instance of `\%s`, `%s` given.',
+                'The `$result` argument must be either `null`, a scalar value, an object, '
+                    . 'or an instance of `\%s`, `%s` given.',
                 ExpressionInterface::class,
                 get_debug_type($result),
             ));
@@ -241,7 +241,7 @@ class WhenThenExpression implements ExpressionInterface
         $when = $this->when;
         if (
             is_string($this->whenType)
-            && !($when instanceof ExpressionInterface)
+            && !$when instanceof ExpressionInterface
         ) {
             $when = $this->castToExpression($when, $this->whenType);
         }

@@ -166,9 +166,7 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
      * the options and arguments are validated and processed, so `$this->args`
      * and `$this->io` are both available.
      */
-    public function initialize(): void
-    {
-    }
+    public function initialize(): void {}
 
     /**
      * Returns a list of all events that will fire in the command during its lifecycle.
@@ -191,9 +189,7 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
      * @param \Cake\Event\EventInterface<static> $event An Event instance
      * @link https://book.cakephp.org/5/en/console-commands/commands.html#lifecycle-callbacks
      */
-    public function beforeExecute(EventInterface $event, Arguments $args, ConsoleIoInterface $io): void
-    {
-    }
+    public function beforeExecute(EventInterface $event, Arguments $args, ConsoleIoInterface $io): void {}
 
     /**
      * Called immediately after the command's run method, unless an exception occurs. You can use this method to
@@ -202,9 +198,7 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
      * @param \Cake\Event\EventInterface<static> $event An Event instance
      * @link https://book.cakephp.org/5/en/console-commands/commands.html#lifecycle-callbacks
      */
-    public function afterExecute(EventInterface $event, Arguments $args, ConsoleIoInterface $io, ?int $result): void
-    {
-    }
+    public function afterExecute(EventInterface $event, Arguments $args, ConsoleIoInterface $io, ?int $result): void {}
 
     /**
      * @inheritDoc

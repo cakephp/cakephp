@@ -25,7 +25,7 @@ into separate PRs.
 
 - Check the target branch's `composer.json` for dependencies, scripts and the minimum PHP
   version. Use modern language features and built-in APIs supported by that minimum.
-- Follow the branch's `phpcs.xml`, `phpstan.neon.dist`, `tests/phpstan.neon` and `rector.php`.
+- Follow the branch's `mago.toml`, `phpstan.neon.dist`, `tests/phpstan.neon` and `rector.php`.
   Check `.github/workflows/ci.yml` for tool setup, additional checks and database drivers.
 - Verify that the APIs you plan to use exist on the target branch.
 
@@ -77,7 +77,7 @@ Classes, methods and properties marked `@internal` or `@experimental` carry no B
 
 ## Coding conventions
 
-Use the CakePHP ruleset for formatting. Run `composer cs-fix` on affected files as needed.
+Use the shared CakePHP Mago preset for formatting. Run `composer cs-fix` on affected files as needed.
 In templates, use `<?= $name ?>` for output and alternative syntax (`if (...):` / `endif;`) for
 control structures.
 
@@ -151,7 +151,7 @@ control structures.
 
 ### Running checks
 
-Install static analysis tools with `composer tools-setup` if needed. Run the affected tests
+Install Mago and the static analysis tools with `composer tools-setup` if needed. Run the affected tests
 first, then the full suite and checks for the target branch.
 
 ```bash

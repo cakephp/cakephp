@@ -122,8 +122,9 @@ class ConsoleFormatter implements FormatterInterface
                 'bool' => $this->style('const', $var->getValue() ? 'true' : 'false'),
                 'null' => $this->style('const', 'null'),
                 'string' => $this->style('string', "'" . $var->getValue() . "'"),
-                'int', 'float' => $this->style('visibility', "({$var->getType()})") .
-                        ' ' . $this->style('number', "{$var->getValue()}"),
+                'int', 'float' => $this->style('visibility', "({$var->getType()})")
+                    . ' '
+                    . $this->style('number', "{$var->getValue()}"),
                 default => "({$var->getType()}) {$var->getValue()}",
             };
         }
@@ -179,18 +180,21 @@ class ConsoleFormatter implements FormatterInterface
         $props = [];
 
         if ($var instanceof ReferenceNode) {
-            return $this->style('punct', 'object(') .
-                $this->style('class', $var->getValue()) .
-                $this->style('punct', ') id:') .
-                $this->style('number', (string)$var->getId()) .
-                $this->style('punct', ' {}');
+            return (
+                $this->style('punct', 'object(')
+                    . $this->style('class', $var->getValue())
+                    . $this->style('punct', ') id:')
+                    . $this->style('number', (string)$var->getId())
+                    . $this->style('punct', ' {}')
+            );
         }
 
-        $out = $this->style('punct', 'object(') .
-            $this->style('class', $var->getValue()) .
-            $this->style('punct', ') id:') .
-            $this->style('number', (string)$var->getId()) .
-            $this->style('punct', ' {');
+        $out =
+            $this->style('punct', 'object(')
+            . $this->style('class', $var->getValue())
+            . $this->style('punct', ') id:')
+            . $this->style('number', (string)$var->getId())
+            . $this->style('punct', ' {');
 
         $break = "\n" . str_repeat('  ', $indent);
         $end = "\n" . str_repeat('  ', $indent - 1) . $this->style('punct', '}');
@@ -200,15 +204,17 @@ class ConsoleFormatter implements FormatterInterface
             $visibility = $property->getVisibility();
             $name = $property->getName();
             if ($visibility && $visibility !== 'public') {
-                $props[] = $this->style('visibility', $visibility) .
-                    ' ' .
-                    $this->style('property', $name) .
-                    $arrow .
-                    $this->export($property->getValue(), $indent);
+                $props[] =
+                    $this->style('visibility', $visibility)
+                    . ' '
+                    . $this->style('property', $name)
+                    . $arrow
+                    . $this->export($property->getValue(), $indent);
             } else {
-                $props[] = $this->style('property', $name) .
-                    $arrow .
-                    $this->export($property->getValue(), $indent);
+                $props[] =
+                    $this->style('property', $name)
+                    . $arrow
+                    . $this->export($property->getValue(), $indent);
             }
         }
         if ($props !== []) {

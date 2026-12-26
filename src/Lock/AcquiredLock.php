@@ -37,12 +37,12 @@ class AcquiredLock
      */
     public function __construct(
         protected readonly string $resource,
-        #[SensitiveParameter] protected readonly string $token,
+        #[SensitiveParameter]
+        protected readonly string $token,
         protected readonly int $ttl,
         protected readonly float $acquiredAt,
         protected readonly ?LockInterface $engine = null,
-    ) {
-    }
+    ) {}
 
     /**
      * Get the locked resource identifier.

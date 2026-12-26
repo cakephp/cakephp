@@ -72,15 +72,13 @@ class Mysql extends Driver
     protected function transformStringAggExpression(StringAggExpression $expression): void
     {
         if ($this->supports(DriverFeature::STRING_AGG)) {
-            $expression
-                ->setName('STRING_AGG')
+            $expression->setName('STRING_AGG')
                 ->setSyntax(StringAggExpression::SYNTAX_STANDARD);
 
             return;
         }
 
-        $expression
-            ->setName('GROUP_CONCAT')
+        $expression->setName('GROUP_CONCAT')
             ->setSyntax(StringAggExpression::SYNTAX_GROUP_CONCAT);
     }
 
@@ -110,8 +108,7 @@ class Mysql extends Driver
                     return $p;
                 });
 
-                $expression
-                    ->setName('JSON_CONTAINS_PATH')
+                $expression->setName('JSON_CONTAINS_PATH')
                     ->add(["'one'" => 'literal', $path]);
                 break;
         }
@@ -309,12 +306,12 @@ class Mysql extends Driver
             DriverFeature::SAVEPOINT,
             DriverFeature::GROUP_CONCAT,
             DriverFeature::SET_OPERATIONS_ORDER_BY,
-            DriverFeature::OPTIMIZER_HINT_COMMENT => true,
-
+            DriverFeature::OPTIMIZER_HINT_COMMENT,
+                => true,
             DriverFeature::TRUNCATE_WITH_CONSTRAINTS,
             DriverFeature::CASE_SENSITIVE_QUOTED_IDENTIFIERS,
-            DriverFeature::SUBQUERY_FILTER_DISTINCT => false,
-
+            DriverFeature::SUBQUERY_FILTER_DISTINCT,
+                => false,
             DriverFeature::CTE,
             DriverFeature::JSON,
             DriverFeature::WINDOW,
@@ -323,7 +320,8 @@ class Mysql extends Driver
             DriverFeature::INTERSECT_ALL,
             DriverFeature::EXCEPT,
             DriverFeature::EXCEPT_ALL,
-            DriverFeature::CHECK_CONSTRAINTS => $versionCompare(),
+            DriverFeature::CHECK_CONSTRAINTS,
+                => $versionCompare(),
         };
     }
 }

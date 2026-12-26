@@ -598,7 +598,8 @@ trait IntegrationTestTrait
      */
     protected function buildRequest(string $url, string $method, array|string $data = []): array
     {
-        $sessionConfig = (array)Configure::read('Session') + [
+        $sessionConfig = (array)Configure::read('Session')
+        + [
             'defaults' => 'php',
         ];
         $session = Session::create($sessionConfig);

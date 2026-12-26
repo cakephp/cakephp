@@ -109,12 +109,10 @@ class SelectWithPivotLoader extends SelectLoader
             $types[$key] = $type;
         }
 
-        $query
-            ->where($this->junctionConditions)
+        $query->where($this->junctionConditions)
             ->select($joinFields);
 
-        $query
-            ->getEagerLoader()
+        $query->getEagerLoader()
             ->addToJoinsMap($tempName, $this->junctionAssoc, false, $this->junctionProperty);
 
         $this->junctionAssoc->attachTo($query, [
