@@ -89,17 +89,16 @@ class HeaderUtility
                 $params = explode(';', $value);
                 $value = trim($params[0]);
                 foreach ($params as $param) {
-                    $qPos = strpos($param, 'q=');
-                    if ($qPos !== false) {
-                        $prefValue = substr($param, $qPos + 2);
+                    if (preg_match('/^\s*q=(.*)$/', $param, $matches)) {
+                        $prefValue = trim($matches[1]);
                     }
                 }
             }
 
-            $accept[$prefValue] ??= [];
-            if (!preg_match('/^0(\.0{0,3})?$/', $prefValue)) {
-                $accept[$prefValue][] = $value;
+            if ($prefValue === '' || preg_match('/^0(\.0{0,3})?$/', $prefValue)) {
+                continue;
             }
+            $accept[$prefValue][] = $value;
         }
         krsort($accept);
 
