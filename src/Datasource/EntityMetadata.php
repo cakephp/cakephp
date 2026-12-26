@@ -20,13 +20,19 @@ use Cake\Core\Reflection\PropertyMetadataFactory;
 use Cake\Datasource\Attribute\Guarded;
 use Cake\Datasource\Attribute\Hidden;
 use Cake\Datasource\Attribute\Patchable;
+use Cake\Datasource\Attribute\Virtual;
 use Cake\Utility\Inflector;
 use ReflectionProperty;
 
 /**
  * Lazily indexes field properties and accessible methods by concrete entity class.
  *
- * @phpstan-type FieldDefaults array{patchable: array<string, bool>, suppressDefaultWildcard: bool, hidden: list<string>}
+ * @phpstan-type FieldDefaults array{
+ *     patchable: array<string, bool>,
+ *     suppressDefaultWildcard: bool,
+ *     hidden: list<string>,
+ *     virtual: list<string>,
+ * }
  * @internal
  */
 class EntityMetadata
@@ -148,6 +154,7 @@ class EntityMetadata
         $allowed = [];
         $guarded = [];
         $hidden = [];
+        $virtual = [];
         foreach ($properties as $field => $declarations) {
             if (isset(self::RESTRICTED_PROPERTIES[$field])) {
                 continue;
@@ -172,6 +179,9 @@ class EntityMetadata
                 if ($property->getAttributes(Hidden::class) !== []) {
                     $hidden[$field] = true;
                 }
+                if ($property->getAttributes(Virtual::class) !== []) {
+                    $virtual[$field] = true;
+                }
             }
         }
 
@@ -179,6 +189,7 @@ class EntityMetadata
             'patchable' => $guarded + $allowed,
             'suppressDefaultWildcard' => $hasPatchable && $properties['patchable'][0]->class === $traitClass,
             'hidden' => array_keys($hidden),
+            'virtual' => array_keys($virtual),
         ];
     }
 
