@@ -64,6 +64,13 @@ class EntityState
     public array $invalid = [];
 
     /**
+     * Attribute defaults overridden at runtime on this entity.
+     *
+     * @var array{patchableWildcard?: true}
+     */
+    public array $overriddenDefaults = [];
+
+    /**
      * Alias of the source repository.
      */
     public string $registryAlias = '';

@@ -74,7 +74,7 @@ trait EntityTrait
     /**
      * Map of fields in this entity that can be safely mass assigned.
      * Each field name points to a boolean indicating its status.
-     * An empty array means no fields can be patched into the entity.
+     * An empty array leaves the patchable defaults to attribute declarations.
      *
      * The special field '\*' can also be mapped, meaning that any other field
      * not defined in the map will take its value. For example, `'*' => true`
@@ -1281,14 +1281,14 @@ trait EntityTrait
     }
 
     /**
-     * Stores whether a field value can be changed or set in this entity.
-     * The special field `*` can also be marked as patchable or protected, meaning
-     * that any other field specified before will take its value. For example
-     * `$entity->setPatchable('*', true)` means that any field not specified already
-     * will be patchable by default.
+     * Overrides patchability for this entity, including defaults set by attributes.
      *
-     * You can also call this method with an array of fields, in which case they
-     * will each take the accessibility value specified in the second argument.
+     * Explicit field entries in `$patchable` take precedence over attributes.
+     * Guarded takes precedence over Patchable. A Patchable attribute disables
+     * the inherited wildcard unless the entity declares its own wildcard.
+     *
+     * Passing `'*'` resets all fields, including guarded fields, and the fallback.
+     * Passing `['*']` changes only the fallback for fields without an explicit rule.
      *
      * ### Example:
      *
@@ -1306,14 +1306,22 @@ trait EntityTrait
      */
     public function setPatchable(array|string $field, bool $set): static
     {
+        $fields = (array)$field;
+        if (
+            in_array('*', $fields, true)
+            && EntityMetadata::getFieldDefaults(static::class, self::class)['suppressDefaultWildcard']
+        ) {
+            $this->getEntityState()->overriddenDefaults['patchableWildcard'] = true;
+        }
+
         if ($field === '*') {
-            $this->patchable = array_map(fn() => $set, $this->patchable);
+            $this->patchable = array_map(fn() => $set, $this->resolvePatchableMap());
             $this->patchable['*'] = $set;
 
             return $this;
         }
 
-        foreach ((array)$field as $prop) {
+        foreach ($fields as $prop) {
             $this->patchable[$prop] = $set;
         }
 
@@ -1321,14 +1329,14 @@ trait EntityTrait
     }
 
     /**
-     * Returns the raw patchable configuration for this entity.
+     * Returns the patchable configuration for this entity.
      * The `*` wildcard refers to all fields.
      *
      * @return array<string, bool>
      */
     public function getPatchable(): array
     {
-        return $this->patchable;
+        return $this->resolvePatchableMap();
     }
 
     /**
@@ -1344,9 +1352,50 @@ trait EntityTrait
      */
     public function isPatchable(string $field): bool
     {
-        $value = $this->patchable[$field] ?? null;
+        if ($field !== '*' && isset($this->patchable[$field])) {
+            return $this->patchable[$field];
+        }
 
-        return ($value === null && !empty($this->patchable['*'])) || $value;
+        $metadata = EntityMetadata::getFieldDefaults(static::class, self::class);
+
+        return $metadata['patchable'][$field]
+            ?? $this->getPatchableWildcard($metadata['suppressDefaultWildcard'])
+            ?? false;
+    }
+
+    /**
+     * Combine the class declarations and instance overrides for guarded writes.
+     *
+     * @return array<string, bool>
+     */
+    protected function resolvePatchableMap(): array
+    {
+        $metadata = EntityMetadata::getFieldDefaults(static::class, self::class);
+        $patchable = $this->patchable;
+        if ($this->getPatchableWildcard($metadata['suppressDefaultWildcard']) === null) {
+            unset($patchable['*']);
+        }
+
+        return $patchable + $metadata['patchable'];
+    }
+
+    /**
+     * Get the effective wildcard for this instance, or null when absent.
+     *
+     * @param bool $suppressDefaultWildcard Whether attributes suppress the inherited wildcard.
+     */
+    protected function getPatchableWildcard(bool $suppressDefaultWildcard): ?bool
+    {
+        $wildcard = $this->patchable['*'] ?? null;
+        if (
+            $wildcard === true
+            && $suppressDefaultWildcard
+            && !isset($this->entityState->overriddenDefaults['patchableWildcard'])
+        ) {
+            return null;
+        }
+
+        return $wildcard;
     }
 
     /**
@@ -1501,7 +1550,7 @@ trait EntityTrait
 
         return $fields + [
             '[new]' => $this->isNew(),
-            '[patchable]' => $this->patchable,
+            '[patchable]' => $this->resolvePatchableMap(),
             '[dirty]' => $this->entityState->dirty ?? [],
             '[original]' => $this->entityState->original ?? [],
             '[originalFields]' => array_values($this->entityState->originalFields ?? []),

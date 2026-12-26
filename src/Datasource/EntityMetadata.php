@@ -17,6 +17,8 @@ declare(strict_types=1);
 namespace Cake\Datasource;
 
 use Cake\Core\Reflection\PropertyMetadataFactory;
+use Cake\Datasource\Attribute\Guarded;
+use Cake\Datasource\Attribute\Patchable;
 use Cake\Utility\Inflector;
 use ReflectionProperty;
 
@@ -53,6 +55,13 @@ class EntityMetadata
      * @var array<class-string, array<string, \ReflectionProperty|false>>
      */
     public private(set) static array $properties = [];
+
+    /**
+     * Field defaults derived from attributes, indexed by concrete entity class.
+     *
+     * @var array<class-string, array{patchable: array<string, bool>, suppressDefaultWildcard: bool}>
+     */
+    private static array $fieldDefaults = [];
 
     /**
      * Index getters and setters under each supported field spelling.
@@ -109,10 +118,52 @@ class EntityMetadata
     }
 
     /**
-     * Clear cached property lookups across entity classes.
+     * Resolve attribute defaults for the fields of the concrete entity class.
+     *
+     * @param class-string $class The concrete entity class.
+     * @param class-string $traitClass The class that uses EntityTrait and provides the default wildcard.
+     * @return array{patchable: array<string, bool>, suppressDefaultWildcard: bool}
+     */
+    public static function getFieldDefaults(string $class, string $traitClass): array
+    {
+        if (isset(self::$fieldDefaults[$class])) {
+            return self::$fieldDefaults[$class];
+        }
+
+        $properties = PropertyMetadataFactory::forClass($class);
+        $allowed = [];
+        $guarded = [];
+        foreach ($properties as $field => $declarations) {
+            if (isset(self::RESTRICTED_PROPERTIES[$field])) {
+                continue;
+            }
+
+            foreach ($declarations as $property) {
+                if ($property->isPrivate() && $property->class !== $class) {
+                    continue;
+                }
+
+                if ($property->getAttributes(Patchable::class) !== []) {
+                    $allowed[$field] = true;
+                }
+                if ($property->getAttributes(Guarded::class) !== []) {
+                    $guarded[$field] = false;
+                }
+            }
+        }
+
+        return self::$fieldDefaults[$class] = [
+            'patchable' => $guarded + $allowed,
+            'suppressDefaultWildcard' => $allowed !== [] && $properties['patchable'][0]->class === $traitClass,
+        ];
+    }
+
+    /**
+     * Clear cached property lookups and attribute defaults across entity classes.
      */
     public static function clearReflectionCache(): void
     {
         self::$properties = [];
+        self::$fieldDefaults = [];
     }
 }
