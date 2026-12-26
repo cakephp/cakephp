@@ -118,10 +118,4 @@ return RectorConfig::configure()
         \Rector\CodeQuality\Rector\Concat\DirnameDirConcatStringToDirectStringPathRector::class,
         // New in rector 2.8
         \Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector::class,
-        \Rector\TypeDeclaration\Rector\ClassLike\AddVoidReturnTypeWhereNoReturnRector::class => [
-            __DIR__ . '/tests/test_app/TestApp/Controller/CakesController.php',
-            __DIR__ . '/tests/test_app/TestApp/Controller/PostsController.php',
-            __DIR__ . '/tests/test_app/TestApp/Controller/ThemePostsController.php',
-            __DIR__ . '/tests/test_app/TestApp/Controller/ViewPostsController.php',
-        ],
     ]);
