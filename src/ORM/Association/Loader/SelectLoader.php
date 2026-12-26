@@ -114,10 +114,34 @@ class SelectLoader
     public function buildEagerLoader(array $options): Closure
     {
         $options += $this->_defaultOptions();
-        $fetchQuery = $this->_buildQuery($options);
-        $resultMap = $this->_buildResultMap($fetchQuery, $options);
+        $resultMap = [];
+        foreach ($this->batchKeys($options) as $keys) {
+            $fetchQuery = $this->_buildQuery(['keys' => $keys] + $options);
+            // Each key is only in one batch
+            $resultMap += $this->_buildResultMap($fetchQuery, $options);
+        }
 
         return $this->_resultInjector($fetchQuery, $resultMap, $options);
+    }
+
+    /**
+     * Splits the keys by the `keyBatchSize` option, the number of key values in one query.
+     *
+     * SQL Server accepts 2100 parameters, and SQLite about 500 composite keys because it limits the depth of conditions.
+     *
+     * @param array<string, mixed> $options Same options as `Association::eagerLoader()`
+     * @return non-empty-list<mixed>
+     */
+    private function batchKeys(array $options): array
+    {
+        $keys = $options['keys'] ?? null;
+        if (!is_array($keys) || $keys === [] || !isset($options['keyBatchSize'])) {
+            return [$keys];
+        }
+
+        $columns = count((array)reset($keys));
+
+        return array_chunk($keys, max(1, intdiv($options['keyBatchSize'], $columns)), true);
     }
 
     /**

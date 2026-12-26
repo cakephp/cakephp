@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\ORM\Query;
 
 use Cake\Database\Driver\Mysql;
+use Cake\Database\Driver\Postgres;
 use Cake\Database\Driver\Sqlserver;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\ComparisonExpression;
@@ -55,6 +56,8 @@ class QueryRegressionTest extends TestCase
         'core.Comments',
         'core.FeaturedTags',
         'core.Profiles',
+        'core.SiteArticles',
+        'core.SiteAuthors',
         'core.SpecialTags',
         'core.TagsTranslations',
         'core.Translates',
@@ -1965,7 +1968,7 @@ class QueryRegressionTest extends TestCase
      *
      * A GROUP BY combined with ORDER BY, LIMIT, and OFFSET triggers MariaDB's lateral-derived
      * optimization, which can apply the page window per joined row and return incorrect associations.
-     * Other drivers retain the existing GROUP BY behavior.
+     * Other drivers retain the existing GROUP BY behavior. Smaller limits don't use a subquery.
      */
     public function testSubqueryStrategyDeduplicatesPaginatedResults(): void
     {
@@ -1983,7 +1986,7 @@ class QueryRegressionTest extends TestCase
                 ->contain(['Comments'])
                 ->innerJoinWith('Authors')
                 ->orderBy(['Authors.name' => 'ASC', 'Articles.id' => 'ASC'])
-                ->limit(1)
+                ->limit(1001)
                 ->offset(1)
                 ->all()
                 ->toArray();
@@ -1995,7 +1998,7 @@ class QueryRegressionTest extends TestCase
             }
         }
 
-        $this->assertCount(1, $results);
+        $this->assertCount(2, $results);
         $this->assertSame(1, $results[0]->id);
         $this->assertCount(4, $results[0]->comments);
 
@@ -2016,6 +2019,172 @@ class QueryRegressionTest extends TestCase
 
         $this->assertStringNotContainsString('SELECT DISTINCT', $sql);
         $this->assertMatchesRegularExpression('/GROUP BY .+name/', $sql);
+    }
+
+    /**
+     * A random order never returns the same rows twice, so a filtering subquery
+     * can't find the rows of the query again.
+     */
+    public function testSubqueryStrategyLimitWithRandomOrder(): void
+    {
+        $articles = $this->getTableLocator()->get('Articles');
+        $articles->hasMany('Comments');
+        $articles->belongsToMany('Tags');
+
+        for ($i = 0; $i < 20; $i++) {
+            $query = $articles->find();
+            $article = $query
+                ->contain(['Comments', 'Tags'])
+                ->where(['Articles.id <' => 3])
+                ->orderBy([$query->func()->rand()])
+                ->limit(1)
+                ->firstOrFail();
+
+            $this->assertCount($article->id === 1 ? 4 : 2, $article->comments);
+            $this->assertCount(2, $article->tags);
+        }
+    }
+
+    /**
+     * Without the binding key the association stays empty, as with a filtering subquery.
+     */
+    public function testSubqueryStrategyLimitWithoutBindingKey(): void
+    {
+        $articles = $this->getTableLocator()->get('Articles');
+        $articles->hasMany('Comments');
+        $articles->belongsToMany('Tags');
+
+        $article = $articles->find()
+            ->select('title')
+            ->contain(['Comments', 'Tags'])
+            ->orderBy(['Articles.id' => 'ASC'])
+            ->firstOrFail();
+
+        $this->assertSame('First Article', $article->title);
+        $this->assertSame([], $article->comments);
+        $this->assertSame([], $article->tags);
+    }
+
+    /**
+     * The strategy of a limited query must not be used for the next execution of the query.
+     */
+    public function testSubqueryStrategyLimitIsNotKept(): void
+    {
+        $articles = $this->getTableLocator()->get('Articles');
+        $articles->hasMany('Comments');
+
+        $query = $articles->find()->contain(['Comments'])->orderBy(['Articles.id' => 'ASC']);
+        $this->assertCount(4, $query->limit(1)->all()->first()->comments);
+
+        $strategies = [];
+        $articles->Comments->getEventManager()->on(
+            'Model.beforeFind',
+            function ($event, SelectQuery $query) use (&$strategies): void {
+                $strategies[] = $query->clause('join') ? 'subquery' : 'select';
+            },
+        );
+        $this->assertCount(4, $query->limit(1001)->all()->first()->comments);
+        $this->assertCount(4, $query->limit(1)->all()->first()->comments);
+        $this->assertSame(['subquery', 'select'], $strategies);
+    }
+
+    /**
+     * Databases limit the parameters of a query, and SQLite the depth of the conditions for composite keys.
+     */
+    public function testSubqueryStrategySwitchedWithManyCompositeKeys(): void
+    {
+        $authors = $this->getTableLocator()->get('SiteAuthors');
+        $authors->hasMany('SiteArticles', ['foreignKey' => ['author_id', 'site_id'], 'sort' => 'SiteArticles.id']);
+        foreach (array_chunk(range(5, 1204), 400) as $ids) {
+            $insertAuthors = $authors->insertQuery()->insert(['id', 'site_id', 'name']);
+            $insertArticles = $authors->SiteArticles->insertQuery()->insert(['id', 'site_id', 'author_id']);
+            foreach ($ids as $id) {
+                $insertAuthors->values(['id' => $id, 'site_id' => 1, 'name' => 'Author']);
+                $insertArticles->values(['id' => $id, 'site_id' => 1, 'author_id' => $id]);
+            }
+            $insertAuthors->execute();
+            $insertArticles->execute();
+        }
+
+        $results = $authors->find()
+            ->contain(['SiteArticles'])
+            ->where(['SiteAuthors.id >=' => 5])
+            ->epilog('/* comment */')
+            ->all();
+
+        $expected = [];
+        $actual = [];
+        foreach ($results as $author) {
+            $expected[$author->id] = [$author->id];
+            $actual[$author->id] = array_column($author->site_articles, 'id');
+        }
+        $this->assertCount(1200, $actual);
+        $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * Only the first query of a union was reduced to the binding key.
+     */
+    public function testSubqueryStrategyWithUnion(): void
+    {
+        $articles = $this->getTableLocator()->get('Articles');
+        $articles->hasMany('Comments');
+        $articles->belongsToMany('Tags');
+
+        $results = $articles->find()
+            ->contain(['Comments', 'Tags'])
+            ->where(['Articles.id' => 1])
+            ->unionAll($articles->find()->where(['Articles.id' => 2]))
+            ->all()
+            ->indexBy('id')
+            ->toArray();
+
+        $this->assertCount(2, $results);
+        $this->assertCount(4, $results[1]->comments);
+        $this->assertCount(2, $results[1]->tags);
+        $this->assertCount(2, $results[2]->comments);
+        $this->assertCount(2, $results[2]->tags);
+    }
+
+    /**
+     * Postgres does not allow a locking clause in the grouped filtering subquery.
+     */
+    public function testSubqueryStrategyWithLock(): void
+    {
+        $articles = $this->getTableLocator()->get('Articles');
+        $this->skipIf(!$articles->getConnection()->getDriver() instanceof Postgres, 'Uses a Postgres locking clause.');
+        $articles->hasMany('Comments');
+
+        $article = $articles->find()
+            ->contain(['Comments'])
+            ->where(['Articles.id' => 2])
+            ->epilog('FOR UPDATE')
+            ->all()
+            ->first();
+
+        $this->assertCount(2, $article->comments);
+    }
+
+    /**
+     * The ORDER BY decides which rows a DISTINCT ON returns.
+     */
+    public function testSubqueryStrategyWithDistinctOn(): void
+    {
+        $articles = $this->getTableLocator()->get('Articles');
+        $this->skipIf(!$articles->getConnection()->getDriver() instanceof Postgres, 'Uses DISTINCT ON.');
+        $articles->hasMany('Comments');
+
+        foreach (['ASC' => 4, 'DESC' => 2] as $direction => $comments) {
+            $article = $articles->find()
+                ->contain(['Comments'])
+                ->where(['Articles.id <' => 3])
+                ->distinct(['Articles.published'])
+                ->orderBy(['Articles.published' => 'ASC', 'Articles.id' => $direction])
+                ->all()
+                ->first();
+
+            $this->assertCount($comments, $article->comments);
+        }
     }
 
     /**
