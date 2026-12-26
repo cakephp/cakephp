@@ -1799,7 +1799,7 @@ TEXT;
 
         $e = null;
         try {
-            $this->View->cache(function (): void {
+            $this->View->cache(function (): never {
                 ob_start();
 
                 throw new Exception('Exception with open buffers');

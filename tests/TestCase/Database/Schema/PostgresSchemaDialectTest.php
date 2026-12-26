@@ -2053,7 +2053,7 @@ SQL;
         // Describe the index and verify access method is reflected
         $indexes = $dialect->describeIndexes('schema_index_access_method');
         $connection->execute('DROP TABLE schema_index_access_method');
-        $ginIndex = array_find($indexes, fn($index) => $index['name'] === 'data_gin_idx');
+        $ginIndex = array_find($indexes, fn($index): bool => $index['name'] === 'data_gin_idx');
 
         $this->assertNotNull($ginIndex, 'GIN index should be found');
         $this->assertEquals(['data'], $ginIndex['columns']);

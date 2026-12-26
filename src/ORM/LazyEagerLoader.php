@@ -75,12 +75,19 @@ class LazyEagerLoader
         $primaryKey = $source->getPrimaryKey();
         $method = is_string($primaryKey) ? 'get' : 'extract';
 
-        $keys = Hash::map($entities, '{*}', fn(EntityInterface $entity) => $entity->{$method}($primaryKey));
+        $keys = Hash::map($entities, '{*}', fn(EntityInterface $entity): mixed => $entity->{$method}($primaryKey));
 
         $query = $source
             ->find()
             ->select((array)$primaryKey)
-            ->where(function (QueryExpression $exp, SelectQuery $q) use ($primaryKey, $keys, $source) {
+            ->where(function (
+                QueryExpression $exp,
+                SelectQuery $q,
+            ) use (
+                $primaryKey,
+                $keys,
+                $source,
+            ): QueryExpression|TupleComparison {
                 if (is_array($primaryKey) && count($primaryKey) === 1) {
                     $primaryKey = current($primaryKey);
                 }
@@ -149,7 +156,7 @@ class LazyEagerLoader
         /** @var array<\Cake\Datasource\EntityInterface> $results */
         $results = $query
             ->all()
-            ->indexBy(fn(EntityInterface $e) => implode(';', $e->extract($primaryKey)))
+            ->indexBy(fn(EntityInterface $e): string => implode(';', $e->extract($primaryKey)))
             ->toArray();
 
         foreach ($entities as $k => $object) {

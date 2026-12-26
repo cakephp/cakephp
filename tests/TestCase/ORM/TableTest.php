@@ -770,7 +770,7 @@ class TableTest extends TestCase
         );
 
         $query = $table->find('all')
-            ->formatResults(function (ResultSet $results) {
+            ->formatResults(function (ResultSet $results): ResultSet {
                 return $results;
             });
         $query->limit(1);
@@ -3551,7 +3551,7 @@ class TableTest extends TestCase
 
         $mock = $this->createMock(EventManager::class);
         $mock->method('dispatch')
-            ->willReturnCallback(function (EventInterface $event) {
+            ->willReturnCallback(function (EventInterface $event): EventInterface {
                 $event->stopPropagation();
 
                 return $event;
@@ -3569,7 +3569,7 @@ class TableTest extends TestCase
 
         $mock = $this->createMock(EventManager::class);
         $mock->method('dispatch')
-            ->willReturnCallback(function (EventInterface $event) {
+            ->willReturnCallback(function (EventInterface $event): EventInterface {
                 $event->stopPropagation();
                 $event->setResult('got stopped');
 
@@ -3639,7 +3639,7 @@ class TableTest extends TestCase
     public function testDeleteManyFailed(): void
     {
         $table = $this->getTableLocator()->get('users');
-        $table->rulesChecker()->addDelete(fn(EntityInterface $entity) => $entity->id !== 2);
+        $table->rulesChecker()->addDelete(fn(EntityInterface $entity): bool => $entity->id !== 2);
 
         $committed = 0;
         $table->getEventManager()->on('Model.afterDeleteCommit', function () use (&$committed): void {
@@ -3660,7 +3660,7 @@ class TableTest extends TestCase
     public function testDeleteManyOrFailFailed(): void
     {
         $table = $this->getTableLocator()->get('users');
-        $table->rulesChecker()->addDelete(fn(EntityInterface $entity) => $entity->id !== 2);
+        $table->rulesChecker()->addDelete(fn(EntityInterface $entity): bool => $entity->id !== 2);
 
         $expectedCount = $table->find()->count();
         $entities = $table->find()->orderBy(['id' => 'ASC'])->limit(3)->toArray();
@@ -6762,7 +6762,7 @@ class TableTest extends TestCase
 
         $entity = $table->get(2);
         $result = $table->loadInto($entity, [
-            'Articles' => function (SelectQuery $q) {
+            'Articles' => function (SelectQuery $q): SelectQuery {
                 return $q->innerJoinWith('Authors', function ($q) {
                     return $q->where(['Authors.name' => 'mariano']);
                 });

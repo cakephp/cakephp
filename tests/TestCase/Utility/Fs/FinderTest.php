@@ -1321,7 +1321,7 @@ class FinderTest extends TestCase
         $finder = new Finder();
         $files = $finder
             ->in(FsFixture::path('root/src'))
-            ->filter(fn(SplFileInfo $file) => str_contains($file->getFilename(), 'User'))
+            ->filter(fn(SplFileInfo $file): bool => str_contains($file->getFilename(), 'User'))
             ->filter(fn(SplFileInfo $file): bool => !str_contains($file->getFilename(), 'Table'))
             ->files();
 
@@ -1391,7 +1391,7 @@ class FinderTest extends TestCase
         $finder = new Finder();
         $files = $finder
             ->in(FsFixture::path('root/src'))
-            ->filter(fn(SplFileInfo $file) => str_contains($file->getFilename(), 'NonExistent'))
+            ->filter(fn(SplFileInfo $file): bool => str_contains($file->getFilename(), 'NonExistent'))
             ->files();
 
         $count = 0;

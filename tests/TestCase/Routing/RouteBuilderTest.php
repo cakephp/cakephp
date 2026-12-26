@@ -908,7 +908,7 @@ class RouteBuilderTest extends TestCase
     {
         Configure::write('debug', false);
         $routes = new RouteBuilder($this->collection, '/api', ['prefix' => 'Api']);
-        $this->expectWarningMessageMatches('/is dangerous/', fn() => $routes->fallbacks());
+        $this->expectWarningMessageMatches('/is dangerous/', fn(): RouteBuilder => $routes->fallbacks());
 
         $all = $this->collection->routes();
         $this->assertSame('/api/{controller}', $all[0]->template);

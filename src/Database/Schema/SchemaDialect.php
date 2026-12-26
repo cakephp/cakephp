@@ -491,7 +491,7 @@ abstract class SchemaDialect
             return false;
         }
 
-        return array_any($columns, fn($column) => $column['name'] === $columnName);
+        return array_any($columns, fn($column): bool => $column['name'] === $columnName);
     }
 
     /**

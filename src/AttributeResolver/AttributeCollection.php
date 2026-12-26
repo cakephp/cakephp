@@ -271,7 +271,7 @@ class AttributeCollection implements IteratorAggregate, Countable
     {
         $regex = $this->wildcardToRegex($pattern);
 
-        return $this->filter(function (AttributeInfo $attr) use ($regex) {
+        return $this->filter(function (AttributeInfo $attr) use ($regex): bool {
             return preg_match($regex, $attr->attributeName) === 1;
         });
     }
@@ -322,7 +322,7 @@ class AttributeCollection implements IteratorAggregate, Countable
      */
     public function withAttributeContains(string $search): static
     {
-        return $this->filter(function (AttributeInfo $attr) use ($search) {
+        return $this->filter(function (AttributeInfo $attr) use ($search): bool {
             return str_contains($attr->attributeName, $search);
         });
     }
@@ -334,7 +334,7 @@ class AttributeCollection implements IteratorAggregate, Countable
      */
     public function withClassNameContains(string $search): static
     {
-        return $this->filter(function (AttributeInfo $attr) use ($search) {
+        return $this->filter(function (AttributeInfo $attr) use ($search): bool {
             return str_contains($attr->className, $search);
         });
     }
@@ -346,7 +346,7 @@ class AttributeCollection implements IteratorAggregate, Countable
      */
     public function withPlugin(?string $pluginName): static
     {
-        return $this->filter(function (AttributeInfo $attr) use ($pluginName) {
+        return $this->filter(function (AttributeInfo $attr) use ($pluginName): bool {
             return $attr->pluginName === $pluginName;
         });
     }

@@ -288,7 +288,7 @@ class ResultSetFactoryTest extends TestCase
         $this->assertCount(3, $results);
         $this->assertContainsOnlyInstancesOf(SimpleArticleDto::class, $results->toArray());
         $this->assertSame(1, $results->first()->id);
-        $this->assertSame([1, 2, 3], $results->map(fn(SimpleArticleDto $dto) => $dto->id)->toList());
+        $this->assertSame([1, 2, 3], $results->map(fn(SimpleArticleDto $dto): int => $dto->id)->toList());
     }
 
     /**
@@ -404,9 +404,9 @@ class ResultSetFactoryTest extends TestCase
         $articles->belongsTo('Authors');
 
         $query = $articles->find()
-            ->contain(['Authors' => function (SelectQuery $q) {
-                return $q->formatResults(function (CollectionInterface $authors) {
-                    return $authors->map(function (array $author) {
+            ->contain(['Authors' => function (SelectQuery $q): SelectQuery {
+                return $q->formatResults(function (CollectionInterface $authors): CollectionInterface {
+                    return $authors->map(function (array $author): array {
                         $author['name'] = strtoupper($author['name']);
 
                         return $author;

@@ -82,6 +82,6 @@ class EventList implements Countable, IteratorAggregate
      */
     public function hasEvent(string $name): bool
     {
-        return array_any($this->events, fn(EventInterface $event) => $event->getName() === $name);
+        return array_any($this->events, fn(EventInterface $event): bool => $event->getName() === $name);
     }
 }

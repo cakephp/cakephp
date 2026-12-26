@@ -290,7 +290,7 @@ class HasMany extends Association
 
                         return array_any(
                             $currentEntities,
-                            fn($cEntity) => $entity->extract($pkFields) === $cEntity->extract($pkFields),
+                            fn($cEntity): bool => $entity->extract($pkFields) === $cEntity->extract($pkFields),
                         );
                     },
                 )
@@ -301,7 +301,9 @@ class HasMany extends Association
 
         $sourceEntity->set($property, $currentEntities);
 
-        $savedEntity = $this->getConnection()->transactional(fn() => $this->saveAssociated($sourceEntity, $options));
+        $savedEntity = $this->getConnection()->transactional(
+            fn(): EntityInterface|false => $this->saveAssociated($sourceEntity, $options),
+        );
         $ok = ($savedEntity instanceof EntityInterface);
 
         $this->setSaveStrategy($saveStrategy);
@@ -373,7 +375,7 @@ class HasMany extends Association
 
         $conditions = [
             'OR' => new Collection($targetEntities)
-                ->map(function (EntityInterface $entity) use ($targetPrimaryKey) {
+                ->map(function (EntityInterface $entity) use ($targetPrimaryKey): array {
                     /** @var array<string> $targetPrimaryKey */
                     return $entity->extract($targetPrimaryKey);
                 })
@@ -487,7 +489,7 @@ class HasMany extends Association
         $primaryKey = (array)$target->getPrimaryKey();
         $exclusions = new Collection($remainingEntities);
         $exclusions = $exclusions->map(
-            function (EntityInterface $ent) use ($primaryKey) {
+            function (EntityInterface $ent) use ($primaryKey): array {
                 return $ent->extract($primaryKey);
             },
         )

@@ -64,7 +64,7 @@ class AggregateExpressionTest extends FunctionExpressionTest
             $f->sql(new ValueBinder()),
         );
 
-        $f->filter(function (QueryExpression $q) {
+        $f->filter(function (QueryExpression $q): QueryExpression {
             return $q->add(['this2' => new IdentifierExpression('that2')]);
         });
         $this->assertEqualsSql(

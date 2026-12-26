@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\ORM\Behavior;
 
 use Cake\Database\Driver\Sqlserver;
+use Cake\Database\Query\SelectQuery;
 use Cake\Datasource\ConnectionManager;
 use Cake\Datasource\EntityInterface;
 use Cake\Event\EventInterface;
@@ -459,7 +460,7 @@ class CounterCacheBehaviorTest extends TestCase
 
         $this->post->addBehavior('CounterCache', [
             'Users' => [
-                'posts_published' => function (EventInterface $event, EntityInterface $entity, Table $table) {
+                'posts_published' => function (EventInterface $event, EntityInterface $entity, Table $table): SelectQuery {
                     return $table->getConnection()->selectQuery(4);
                 },
             ],
@@ -621,7 +622,7 @@ class CounterCacheBehaviorTest extends TestCase
         $this->post->addBehavior('CounterCache', [
             'Users' => [
                 'post_count',
-                'dummy' => function (): void {
+                'dummy' => function (): never {
                     throw new Exception('Closures are never called by "updateCounterCache()"');
                 },
             ],
