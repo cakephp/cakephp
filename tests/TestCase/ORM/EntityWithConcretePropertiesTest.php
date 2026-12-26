@@ -16,6 +16,9 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\ORM;
 
+use Cake\Core\Reflection\PropertyMetadataFactory;
+use Cake\Datasource\EntityInterface;
+use Cake\Datasource\EntityMetadata;
 use Cake\Datasource\EntityTrait;
 use Cake\Datasource\Exception\MissingPropertyException;
 use Cake\ORM\Entity;
@@ -23,7 +26,9 @@ use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use Mockery;
 use ReflectionClass;
+use ReflectionProperty;
 use stdClass;
+use TestApp\Core\PropertyMetadataParent;
 use TestApp\Model\Entity\UserWithProps;
 
 /**
@@ -1670,8 +1675,7 @@ class EntityWithConcretePropertiesTest extends TestCase
     }
 
     /**
-     * Test that Entity::$restrictedProperties list matches the list of
-     * properties declared in the trait.
+     * Keep the reserved names in sync with the properties declared in the trait.
      */
     public function testRestrictedPropertiesMatchesTraitProperties(): void
     {
@@ -1681,9 +1685,7 @@ class EntityWithConcretePropertiesTest extends TestCase
             $properties[$property->getName()] = true;
         }
 
-        $reflectedEntity = new ReflectionClass(Entity::class);
-        $restrictedProperty = $reflectedEntity->getProperty('restrictedProperties');
-        $restrictedProperties = $restrictedProperty->getValue();
+        $restrictedProperties = EntityMetadata::RESTRICTED_PROPERTIES;
 
         ksort($properties);
         ksort($restrictedProperties);
@@ -1926,15 +1928,112 @@ class EntityWithConcretePropertiesTest extends TestCase
     }
 
     /**
-     * Tests restricted properties includes reflectionCache
+     * Subclasses can access the state even when a field has the same name.
      */
-    public function testReflectionCacheIsRestricted(): void
+    public function testEntityStateIsRestricted(): void
     {
-        $ref = new ReflectionClass(Entity::class);
-        $prop = $ref->getProperty('restrictedProperties');
-        $restricted = $prop->getValue();
+        $entity = new class (['id' => 1]) extends Entity {
+            public function usesSharedState(): bool
+            {
+                return $this->entityState === $this->getEntityState();
+            }
+        };
+        $this->assertFalse($entity->has('entityState'));
+        $this->assertNull($entity->get('entityState'));
+        $entity->set('entityState', 'data');
+        $this->assertSame('data', $entity->get('entityState'));
+        $this->assertTrue($entity->usesSharedState());
+        $entity->unset('entityState');
+        $this->assertSame(['id'], $entity->getDirty());
+    }
 
-        $this->assertArrayHasKey('reflectionCache', $restricted);
+    /**
+     * Hydration and patching can use former internal names without overwriting bookkeeping.
+     */
+    public function testConcreteFieldsCanUseStateAndCacheNames(): void
+    {
+        $fields = [
+            'new' => true,
+            'dirty' => false,
+            'original' => 'Before',
+            'originalFields' => 10,
+            'errors' => 2,
+            'invalid' => false,
+            'registryAlias' => 'other',
+            'hasBeenVisited' => true,
+            'accessors' => 'read',
+            'reflectionCache' => 'cached',
+            'restrictedProperties' => 'column',
+        ];
+        $options = ['source' => 'Articles', 'markClean' => true, 'markNew' => false, 'useSetters' => false];
+        $entity = new class ($fields, $options) extends Entity {
+            public protected(set) bool $new;
+            public protected(set) bool $dirty;
+            public protected(set) string $original;
+            public protected(set) int $originalFields;
+            public protected(set) int $errors;
+            public protected(set) bool $invalid;
+            public protected(set) string $registryAlias;
+            public protected(set) bool $hasBeenVisited;
+            public protected(set) string $accessors;
+            public protected(set) string $reflectionCache;
+            public protected(set) string $restrictedProperties;
+        };
+
+        $this->assertSame($fields, $entity->toArray());
+        $this->assertSame(array_keys($fields), $entity->getOriginalFields());
+        $this->assertFalse($entity->isNew());
+        $this->assertTrue($entity->new);
+        $this->assertSame('Articles', $entity->getSource());
+        $this->assertFalse($entity->isDirty());
+
+        $entity->patch(['original' => 'After', 'errors' => 3]);
+        $entity->setError('errors', 'Invalid');
+        $entity->setInvalidField('errors', -1);
+        $this->assertSame('After', $entity->original);
+        $this->assertSame('Before', $entity->getOriginal('original'));
+        $this->assertSame(['original', 'errors'], $entity->getDirty());
+        $this->assertSame(3, $entity->errors);
+        $this->assertSame(['errors' => ['Invalid']], $entity->getErrors());
+        $this->assertSame(-1, $entity->getInvalidField('errors'));
+        $this->assertSame('cached', $entity->reflectionCache);
+        $this->assertSame('column', $entity->restrictedProperties);
+        $this->assertSame('read', $entity->accessors);
+    }
+
+    /**
+     * Direct trait users can reuse an existing property index without building it for a single field.
+     */
+    public function testSharedDeclarationsAndTraitState(): void
+    {
+        $entity = new class extends PropertyMetadataParent implements EntityInterface {
+            use EntityTrait;
+
+            protected int $id;
+
+            public static function lookup(string $field): ReflectionProperty|false
+            {
+                return static::getReflectionProperty($field);
+            }
+        };
+        $entity->set('id', 1);
+        $id = $entity::lookup('id');
+        $this->assertInstanceOf(ReflectionProperty::class, $id);
+        $this->assertNull(PropertyMetadataFactory::cachedForClass($entity::class));
+        $properties = PropertyMetadataFactory::forClass($entity::class);
+        $this->assertSame($id, $entity::lookup('id'));
+        $this->assertSame($properties['title'][0], $entity::lookup('title'));
+        $this->assertFalse($entity::lookup('reference'));
+        $this->assertFalse($entity::lookup('shared'));
+        $this->assertFalse($entity::lookup('entityState'));
+        $this->assertFalse($entity::lookup('missing'));
+
+        $entity::clearReflectionCache();
+        $this->assertSame($properties['id'][0], $entity::lookup('id'));
+
+        $copy = clone $entity;
+        $copy->clean();
+        $this->assertTrue($entity->isDirty('id'));
     }
 
     /**
@@ -1948,7 +2047,7 @@ class EntityWithConcretePropertiesTest extends TestCase
             protected string $title;
         };
 
-        foreach (['accessors', 'dirty'] as $name) {
+        foreach (['accessors', 'dirty', 'entityState', 'patchable'] as $name) {
             $this->assertNull($entity->get($name), "get('{$name}') should return null");
             $this->assertFalse($entity->has($name), "has('{$name}') should return false");
             $this->assertFalse($entity->isDirty($name), "isDirty('{$name}') should return false");
@@ -1957,8 +2056,7 @@ class EntityWithConcretePropertiesTest extends TestCase
     }
 
     /**
-     * Tests that set() on restricted property names stores them as dynamic
-     * fields and does not corrupt internal state.
+     * Formerly reserved names remain usable as dynamic fields.
      */
     public function testSetRestrictedPropertyNameDoesNotCorruptState(): void
     {
@@ -1967,26 +2065,22 @@ class EntityWithConcretePropertiesTest extends TestCase
             protected string $title;
         };
 
-        // Setting a field named 'dirty' should not overwrite the internal $dirty array
         $entity->set('dirty', 'some value');
         $this->assertSame('some value', $entity->get('dirty'));
-        // Internal dirty tracking still works
         $this->assertTrue($entity->isDirty('dirty'));
         $this->assertTrue($entity->isDirty('id'));
 
-        // Setting 'errors' should not overwrite internal $errors array
         $entity->set('errors', 'some error data');
         $this->assertSame('some error data', $entity->get('errors'));
         $this->assertSame([], $entity->getErrors());
 
-        // Setting 'new' should not change isNew()
         $entity->set('new', false);
         $this->assertTrue($entity->isNew());
         $this->assertFalse($entity->get('new'));
     }
 
     /**
-     * Tests that unset() on restricted property names does not corrupt internal state.
+     * Unsetting a field named dirty leaves the other dirty flags intact.
      */
     public function testUnsetRestrictedPropertyNameDoesNotCorruptState(): void
     {
@@ -1994,7 +2088,6 @@ class EntityWithConcretePropertiesTest extends TestCase
             protected int $id;
         };
 
-        // Set then unset a field named after a restricted property
         $entity->set('dirty', 'value');
         $this->assertTrue($entity->has('dirty'));
 
