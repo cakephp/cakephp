@@ -690,27 +690,25 @@ class Marshaller
     {
         $primary = (array)$this->_table->getPrimaryKey();
 
-        $indexed = (new Collection($data))
-            ->groupBy(function ($el) use ($primary) {
-                $keys = [];
-                foreach ($primary as $key) {
-                    $value = $el[$key] ?? '';
-                    if ($value === '') {
-                        // Without a complete key it can only be a new record.
-                        return '';
-                    }
-                    $keys[] = $value;
+        $indexed = [];
+        $new = [];
+        $incompleteKeys = [];
+        foreach ($data as $i => $element) {
+            $keys = [];
+            foreach ($primary as $key) {
+                $keys[] = $element[$key] ?? '';
+            }
+            $key = implode(';', $keys);
+            if (in_array('', $keys, true)) {
+                $new[$i] = $element;
+                if (count($primary) > 1) {
+                    // An empty string can be a part of a composite key, so an entity can still have this key.
+                    $incompleteKeys[$key] ??= $i;
                 }
-
-                return implode(';', $keys);
-            })
-            ->map(function ($element, $key) {
-                return $key === '' ? $element : $element[0];
-            })
-            ->toArray();
-
-        $new = $indexed[''] ?? [];
-        unset($indexed['']);
+            } else {
+                $indexed[$key] ??= $element;
+            }
+        }
         $output = [];
 
         foreach ($entities as $entity) {
@@ -719,12 +717,14 @@ class Marshaller
             }
 
             $key = implode(';', $entity->extract($primary));
-            if (!isset($indexed[$key])) {
-                continue;
+            if (isset($indexed[$key])) {
+                $output[] = $this->merge($entity, $indexed[$key], $options);
+                unset($indexed[$key]);
+            } elseif (isset($incompleteKeys[$key])) {
+                $i = $incompleteKeys[$key];
+                $output[] = $this->merge($entity, $new[$i], $options);
+                unset($new[$i], $incompleteKeys[$key]);
             }
-
-            $output[] = $this->merge($entity, $indexed[$key], $options);
-            unset($indexed[$key]);
         }
 
         $conditions = (new Collection($indexed))

@@ -2714,6 +2714,38 @@ class MarshallerTest extends TestCase
     }
 
     /**
+     * Test that mergeMany() finds an entity with an empty string in its composite key.
+     */
+    public function testMergeManyCompositeKeyWithEmptyString(): void
+    {
+        $table = $this->getTableLocator()->get('SiteTags', [
+            'table' => 'site_tags',
+            'entityClass' => OpenArticleEntity::class,
+        ]);
+        $table->setSchema([
+            'site_id' => 'integer',
+            'name' => 'string',
+            'title' => 'string',
+            '_constraints' => ['primary' => ['type' => 'primary', 'columns' => ['site_id', 'name']]],
+        ]);
+        $entity = new OpenArticleEntity(['site_id' => 1, 'name' => '', 'body' => 'Loaded'], ['markClean' => true, 'markNew' => false]);
+
+        $data = [
+            ['site_id' => 1, 'name' => '', 'title' => 'Changed'],
+            ['site_id' => 1, 'title' => 'New'],
+        ];
+        $marshall = new Marshaller($table);
+        $result = $marshall->mergeMany([$entity], $data, ['validate' => false]);
+
+        $this->assertCount(2, $result);
+        $this->assertSame($entity, $result[0], 'Should retain object');
+        $this->assertSame('Changed', $entity->title);
+        $this->assertSame('Loaded', $entity->body);
+        $this->assertTrue($result[1]->isNew());
+        $this->assertSame('New', $result[1]->title);
+    }
+
+    /**
      * Test mergeMany() with forced contain to ensure aliases are used in queries.
      */
     public function testMergeManyExistingQueryAliases(): void
