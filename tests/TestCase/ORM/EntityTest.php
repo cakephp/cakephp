@@ -33,6 +33,80 @@ use TestApp\Model\Entity\VirtualUser;
 class EntityTest extends TestCase
 {
     /**
+     * Inspecting an empty entity should not change equality or its serialized representation.
+     */
+    public function testReadingEmptyEntityPreservesState(): void
+    {
+        $entity = new Entity();
+        $untouched = clone $entity;
+        $serialized = serialize($entity);
+
+        $this->assertTrue($entity->isNew());
+        $this->assertSame('', $entity->getSource());
+        $this->assertSame([], $entity->getOriginalValues());
+        $this->assertSame([], $entity->getDirty());
+        $this->assertSame([], $entity->getErrors());
+        $this->assertSame([], $entity->getInvalid());
+        $this->assertFalse($entity->__debugInfo()['[hasErrors]']);
+        $this->assertEquals($untouched, $entity);
+        $this->assertSame($serialized, serialize($entity));
+    }
+
+    /**
+     * A custom constructor can skip parent initialization and a clone can reset its own state.
+     */
+    public function testCustomConstructorAndClone(): void
+    {
+        $entity = new class extends Entity {
+            public function __construct()
+            {
+                $this->setSource('Articles')->setNew(false);
+            }
+
+            public function __clone(): void
+            {
+                parent::__clone();
+                $this->setNew(true)->setSource('Drafts');
+            }
+        };
+        $entity->set('title', 'First')->clean();
+        $copy = clone $entity;
+
+        $this->assertTrue($copy->isNew());
+        $this->assertTrue($copy->isDirty('title'));
+        $this->assertSame('Drafts', $copy->getSource());
+        $this->assertFalse($entity->isNew());
+        $this->assertFalse($entity->isDirty());
+        $this->assertSame('Articles', $entity->getSource());
+    }
+
+    /**
+     * Copies must retain the recorded changes and allow independent writes.
+     */
+    public function testEntityStateSurvivesCloningAndSerialization(): void
+    {
+        $entity = new Entity(['title' => null], ['markClean' => true, 'markNew' => false, 'source' => 'Articles']);
+        $entity->set('title', 'Changed');
+        $entity->setError('title', 'Invalid');
+        $entity->setInvalidField('title', 'Rejected');
+
+        foreach ([clone $entity, unserialize(serialize($entity))] as $copy) {
+            $this->assertEquals($entity, $copy);
+            $copy->setSource('Drafts')->setNew(true)->clean();
+            $this->assertSame([], $copy->getDirty());
+            $this->assertSame([], $copy->getErrors());
+            $this->assertSame([], $copy->getInvalid());
+            $this->assertSame('Changed', $copy->getOriginal('title'));
+            $this->assertFalse($entity->isNew());
+            $this->assertSame('Articles', $entity->getSource());
+            $this->assertSame(['title'], $entity->getDirty());
+            $this->assertNull($entity->getOriginal('title', false));
+            $this->assertSame(['Invalid'], $entity->getError('title'));
+            $this->assertSame('Rejected', $entity->getInvalidField('title'));
+        }
+    }
+
+    /**
      * Tests setting a single property in an entity without custom setters
      */
     public function testSetOneParamNoSetters(): void
