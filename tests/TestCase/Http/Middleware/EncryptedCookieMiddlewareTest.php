@@ -151,7 +151,7 @@ class EncryptedCookieMiddlewareTest extends TestCase
             'ninja' => $secretValue,
         ]);
 
-        $handler = new TestRequestHandler(function ($req) {
+        $handler = new TestRequestHandler(function ($req): Response {
             $this->assertSame('decoded', $req->getCookie('secret'));
             $this->assertEmpty($req->getCookie('ninja'));
             $this->assertSame('always plain', $req->getCookie('plain'));
@@ -177,7 +177,7 @@ class EncryptedCookieMiddlewareTest extends TestCase
             'ninja' => $secretValue,
         ]);
 
-        $handler = new TestRequestHandler(function ($req) {
+        $handler = new TestRequestHandler(function ($req): Response {
             $this->assertSame('decoded', $req->getCookie('secret'));
             $this->assertSame('decoded', $req->getCookie('ninja'));
             $this->assertSame('always plain', $req->getCookie('plain'));
