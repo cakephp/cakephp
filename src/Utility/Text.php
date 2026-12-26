@@ -678,10 +678,14 @@ class Text
             $ellipsisLength = self::_strlen($options['ellipsis'], $options);
         }
 
-        $result = self::_substr($text, 0, max(0, $length - $ellipsisLength), $options);
+        $cutLength = $length - $ellipsisLength;
+        if ($cutLength < 0) {
+            $cutLength = $options['exact'] ? 0 : $length;
+        }
+        $result = self::_substr($text, 0, $cutLength, $options);
 
         if (!$options['exact']) {
-            if (self::_substr($text, $length - $ellipsisLength, 1, $options) !== ' ') {
+            if (self::_substr($text, $cutLength, 1, $options) !== ' ') {
                 $result = self::_removeLastWord($result);
             }
 

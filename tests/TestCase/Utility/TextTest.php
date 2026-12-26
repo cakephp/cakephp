@@ -625,6 +625,8 @@ TEXT;
         $this->assertSame('…', $this->Text->truncate('Hello world', 0));
         $this->assertSame('...', $this->Text->truncate('Hello world', 2, ['ellipsis' => '...']));
         $this->assertSame('...', $this->Text->truncate('Hello world', 2, ['ellipsis' => '...', 'html' => true]));
+        $this->assertSame('Go [more]', $this->Text->truncate('Go home', 4, ['ellipsis' => ' [more]', 'exact' => false]));
+        $this->assertSame('Goho [more]', $this->Text->truncate('Gohome', 4, ['ellipsis' => ' [more]', 'exact' => false]));
 
         $text = '<p><span style="font-size: medium;"><a>Iamatestwithnospacesandhtml</a></span></p>';
         $result = $this->Text->truncate($text, 10, [
