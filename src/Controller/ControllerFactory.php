@@ -48,8 +48,6 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
     protected Controller $controller;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Container\ContainerInterface $container The container to build controllers with.
      */
     public function __construct(protected ContainerInterface $container)
@@ -93,16 +91,16 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
                 $paramType = $parameter->getType();
                 // TODO: In a future minor release it would be good to start requiring the components parameter
                 if (
-                    $parameter->getName() === 'components' &&
-                    $paramType instanceof ReflectionNamedType &&
-                    $paramType->getName() === ComponentRegistry::class
+                    $parameter->getName() === 'components'
+                    && $paramType instanceof ReflectionNamedType
+                    && $paramType->getName() === ComponentRegistry::class
                 ) {
                     $hasComponents = true;
                     break;
                 }
             }
             if ($hasComponents) {
-                $controller = $reflection->newInstance(request: $request, components: $components);
+                $controller = $reflection->newInstanceArgs(['request' => $request, 'components' => $components]);
             } else {
                 $controller = $reflection->newInstance($request);
             }
@@ -423,10 +421,10 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
         // controller names as they allow direct references to
         // be created.
         if (
-            str_contains($controller, '\\') ||
-            str_contains($controller, '/') ||
-            str_contains($controller, '.') ||
-            $firstChar === strtolower($firstChar)
+            str_contains($controller, '\\')
+            || str_contains($controller, '/')
+            || str_contains($controller, '.')
+            || $firstChar === strtolower($firstChar)
         ) {
             throw $this->missingController($request);
         }

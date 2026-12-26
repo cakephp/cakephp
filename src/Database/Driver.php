@@ -130,8 +130,6 @@ abstract class Driver implements LoggerAwareInterface
     protected SchemaDialect $schemaDialect;
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed> $config The configuration for the driver.
      * @throws \InvalidArgumentException
      */
@@ -417,8 +415,6 @@ abstract class Driver implements LoggerAwareInterface
     }
 
     /**
-     * Commits a transaction.
-     *
      * @return bool True on success, false otherwise.
      */
     public function commitTransaction(): bool
@@ -433,8 +429,6 @@ abstract class Driver implements LoggerAwareInterface
     }
 
     /**
-     * Rollbacks a transaction.
-     *
      * @return bool True on success, false otherwise.
      */
     public function rollbackTransaction(): bool
@@ -650,8 +644,8 @@ abstract class Driver implements LoggerAwareInterface
                 if ($expression instanceof ComparisonExpression) {
                     $field = $expression->getField();
                     if (
-                        is_string($field) &&
-                        str_contains($field, '.')
+                        is_string($field)
+                        && str_contains($field, '.')
                     ) {
                         [, $unaliasedField] = explode('.', $field, 2);
                         $expression->setField($unaliasedField);
@@ -758,14 +752,15 @@ abstract class Driver implements LoggerAwareInterface
         }
         if (
             (
-                is_int($value) ||
-                $value === '0'
-            ) ||
-            (
-                is_numeric($value) &&
-                !str_contains($value, ',') &&
-                !str_starts_with($value, '0') &&
-                !str_contains($value, 'e')
+                is_int($value)
+                || $value === '0'
+            )
+            || (
+                is_string($value)
+                && is_numeric($value)
+                && !str_contains($value, ',')
+                && !str_starts_with($value, '0')
+                && !str_contains($value, 'e')
             )
         ) {
             return (string)$value;
@@ -962,8 +957,6 @@ abstract class Driver implements LoggerAwareInterface
     }
 
     /**
-     * Enable query logging.
-     *
      * @return $this
      */
     public function enableQueryLogging(): static
@@ -974,8 +967,6 @@ abstract class Driver implements LoggerAwareInterface
     }
 
     /**
-     * Disable query logging.
-     *
      * @return $this
      */
     public function disableQueryLogging(): static

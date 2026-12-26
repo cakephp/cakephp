@@ -123,6 +123,7 @@ class RequestTest extends TestCase
             ["part-\ntwo"],
             ["part-\rtwo"],
             ["part-\r\ntwo"],
+            ["part-two\n"],
             ["part-\ttwo"],
             ['part two'],
         ];
@@ -149,7 +150,7 @@ class RequestTest extends TestCase
      * @param string $method The HTTP method to use.
      */
     #[DataProvider('additionProvider')]
-    public function testMethods(array $headers, $data, $method): void
+    public function testMethods(array $headers, array $data, string $method): void
     {
         $request = new Request('http://example.com', $method, $headers, $data);
 
@@ -261,9 +262,6 @@ class RequestTest extends TestCase
         $this->assertSame($data, $request->getBody()->__toString());
     }
 
-    /**
-     * Test the default headers
-     */
     public function testDefaultHeaders(): void
     {
         $request = new Request();

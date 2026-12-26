@@ -108,8 +108,8 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
         $override = false;
 
         if (
-            in_array($method, ['PUT', 'DELETE', 'PATCH'], true) &&
-            str_starts_with((string)$request->contentType(), 'application/x-www-form-urlencoded')
+            in_array($method, ['PUT', 'DELETE', 'PATCH'], true)
+            && str_starts_with((string)$request->contentType(), 'application/x-www-form-urlencoded')
         ) {
             $data = (string)$request->getBody();
             parse_str($data, $parsedBody);
@@ -127,8 +127,8 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
         }
 
         if (
-            $override &&
-            !in_array($request->getMethod(), ['PUT', 'POST', 'DELETE', 'PATCH'], true)
+            $override
+            && !in_array($request->getMethod(), ['PUT', 'POST', 'DELETE', 'PATCH'], true)
         ) {
             $parsedBody = [];
         }
@@ -193,7 +193,7 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
             $server['HTTP_AUTHORIZATION'] = $server['REDIRECT_HTTP_AUTHORIZATION'];
         }
         if (!isset($server['HTTP_AUTHORIZATION']) && function_exists('apache_request_headers')) {
-            $headers = array_change_key_case((array)apache_request_headers());
+            $headers = array_change_key_case(apache_request_headers());
             if (isset($headers['authorization'])) {
                 $server['HTTP_AUTHORIZATION'] = $headers['authorization'];
             }

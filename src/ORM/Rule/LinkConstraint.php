@@ -43,8 +43,6 @@ class LinkConstraint
     protected string $requiredLinkState;
 
     /**
-     * Constructor.
-     *
      * @param \Cake\ORM\Association|string $association The alias of the association that should be checked.
      * @param string $requiredLinkStatus The link status that is required to be present in order for the check to
      *  succeed.
@@ -53,7 +51,7 @@ class LinkConstraint
     {
         if (!in_array($requiredLinkStatus, [static::STATUS_LINKED, static::STATUS_NOT_LINKED], true)) {
             throw new InvalidArgumentException(
-                'Argument 2 is expected to match one of the `\Cake\ORM\Rule\LinkConstraint::STATUS_*` constants.',
+                'Argument 2 is expected to match one of the `' . self::class . '::STATUS_*` constants.',
             );
         }
         $this->requiredLinkState = $requiredLinkStatus;
@@ -86,12 +84,12 @@ class LinkConstraint
 
         if (
             (
-                $this->requiredLinkState === static::STATUS_LINKED &&
-                $count < 1
-            ) ||
-            (
-                $this->requiredLinkState === static::STATUS_NOT_LINKED &&
-                $count !== 0
+                $this->requiredLinkState === static::STATUS_LINKED
+                && $count < 1
+            )
+            || (
+                $this->requiredLinkState === static::STATUS_NOT_LINKED
+                && $count !== 0
             )
         ) {
             return false;
@@ -101,8 +99,6 @@ class LinkConstraint
     }
 
     /**
-     * Alias fields.
-     *
      * @param array<string> $fields The fields that should be aliased.
      * @param \Cake\ORM\Table $source The object to use for aliasing.
      * @return array<string> The aliased fields
@@ -117,8 +113,6 @@ class LinkConstraint
     }
 
     /**
-     * Build conditions.
-     *
      * @param array<string> $fields The condition fields.
      * @param array $values The condition values.
      * @return array<string, string> A conditions array combined from the passed fields and values.
@@ -137,8 +131,6 @@ class LinkConstraint
     }
 
     /**
-     * Count links.
-     *
      * @param \Cake\ORM\Association $association The association for which to count links.
      * @param \Cake\Datasource\EntityInterface $entity The entity involved in the operation.
      * @return int The number of links.

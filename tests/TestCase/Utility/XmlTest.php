@@ -69,7 +69,7 @@ class XmlTest extends TestCase
         $xml = '<tag>value</tag>';
         $obj = Xml::build($xml);
         $this->assertInstanceOf(SimpleXMLElement::class, $obj);
-        $this->assertSame('tag', (string)$obj->getName());
+        $this->assertSame('tag', $obj->getName());
         $this->assertSame('value', (string)$obj);
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?><tag>value</tag>';
@@ -180,13 +180,8 @@ class XmlTest extends TestCase
         ];
     }
 
-    /**
-     * testBuildInvalidData
-     *
-     * @param mixed $value
-     */
     #[DataProvider('invalidDataProvider')]
-    public function testBuildInvalidData($value): void
+    public function testBuildInvalidData(string $value): void
     {
         $this->expectException(CakeException::class);
         Xml::build($value);
@@ -257,6 +252,21 @@ close to 5 million globally.
     {
         $this->expectException(TypeError::class);
         Xml::loadHtml(null);
+    }
+
+    /**
+     * Tests that values in a list are converted like other values.
+     */
+    public function testFromArrayListOfValues(): void
+    {
+        $obj = Xml::fromArray(['prices' => ['price' => [0.0, 1.5, 0, '0', '', null]]]);
+        $this->assertSame(['0', '1.5', '0', '0', '', ''], array_map(strval(...), iterator_to_array($obj->price, false)));
+
+        $obj = Xml::fromArray(['flags' => ['flag' => [true, false]]]);
+        $this->assertSame(['1', '0'], array_map(strval(...), iterator_to_array($obj->flag, false)));
+
+        $obj = Xml::fromArray(['articles' => ['status' => [ArticleStatus::Published, ArticleStatus::Unpublished]]]);
+        $this->assertSame(['Y', 'N'], array_map(strval(...), iterator_to_array($obj->status, false)));
     }
 
     /**
@@ -602,11 +612,9 @@ XML;
 
     /**
      * testFromArrayFail method
-     *
-     * @param mixed $value
      */
     #[DataProvider('invalidArrayDataProvider')]
-    public function testFromArrayFail($value): void
+    public function testFromArrayFail(array|DateTime $value): void
     {
         $this->expectException(Exception::class);
         Xml::fromArray($value);
@@ -807,9 +815,6 @@ XML;
         $this->assertSame($expected, Xml::toArray($obj));
     }
 
-    /**
-     * testRss
-     */
     public function testRss(): void
     {
         $rss = file_get_contents(CORE_TESTS . 'Fixture/rss.xml');
@@ -881,9 +886,6 @@ XML;
         $this->assertXmlStringEqualsXmlString($xmlText, $rssAsSimpleXML->asXML());
     }
 
-    /**
-     * testXmlRpc
-     */
     public function testXmlRpc(): void
     {
         $xml = Xml::build('<methodCall><methodName>test</methodName><params /></methodCall>');
@@ -965,9 +967,6 @@ XML;
         $this->assertXmlStringEqualsXmlString($xmlText, $xml->asXML());
     }
 
-    /**
-     * testSoap
-     */
     public function testSoap(): void
     {
         $xmlRequest = Xml::build(CORE_TESTS . 'Fixture/soap_request.xml', ['readFile' => true]);
@@ -1022,9 +1021,6 @@ XML;
         $this->assertXmlStringEqualsXmlString($xmlText, $xmlRequest->asXML());
     }
 
-    /**
-     * testNamespace
-     */
     public function testNamespace(): void
     {
         $xml = <<<XML
@@ -1164,6 +1160,44 @@ XML;
 </root>
 XML;
         $xmlResponse = Xml::fromArray($xml);
+        $this->assertXmlStringEqualsXmlString($expected, $xmlResponse->asXML());
+    }
+
+    /**
+     * Tests enums in attributes and in the `@` text of an element.
+     */
+    public function testEnumAttributes(): void
+    {
+        $xml = [
+            'root' => [
+                '@status' => ArticleStatus::Published,
+                'tag' => [
+                    '@' => NonBacked::Basic,
+                    '@priority' => Priority::Medium,
+                ],
+                'item' => [
+                    ['@' => ArticleStatus::Unpublished],
+                    ['@' => Priority::High],
+                ],
+            ],
+        ];
+        $expected = <<<XML
+<?xml version="1.0" encoding="UTF-8"?>
+<root status="Y">
+  <tag priority="2">Basic</tag>
+  <item>N</item>
+  <item>3</item>
+</root>
+XML;
+        $xmlResponse = Xml::fromArray($xml);
+        $this->assertXmlStringEqualsXmlString($expected, $xmlResponse->asXML());
+
+        $xml = ['root' => ['tag' => ['backed' => Priority::Medium, 'non-backed' => NonBacked::Basic]]];
+        $expected = <<<XML
+<?xml version="1.0" encoding="UTF-8"?>
+<root><tag backed="2" non-backed="Basic"/></root>
+XML;
+        $xmlResponse = Xml::fromArray($xml, ['format' => 'attributes']);
         $this->assertXmlStringEqualsXmlString($expected, $xmlResponse->asXML());
     }
 

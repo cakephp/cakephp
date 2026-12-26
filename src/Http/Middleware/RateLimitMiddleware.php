@@ -138,8 +138,6 @@ class RateLimitMiddleware implements MiddlewareInterface
     protected array $config;
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed> $config Configuration options
      */
     public function __construct(array $config = [])
@@ -262,8 +260,6 @@ class RateLimitMiddleware implements MiddlewareInterface
     }
 
     /**
-     * Get identifier by type
-     *
      * @param string $type The identifier type
      * @param \Psr\Http\Message\ServerRequestInterface $request The request
      */
@@ -311,8 +307,6 @@ class RateLimitMiddleware implements MiddlewareInterface
     }
 
     /**
-     * Get user identifier
-     *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request
      */
     protected function getUserIdentifier(ServerRequestInterface $request): string
@@ -331,8 +325,6 @@ class RateLimitMiddleware implements MiddlewareInterface
     }
 
     /**
-     * Get route identifier
-     *
      * @param \Psr\Http\Message\ServerRequestInterface $request The request
      */
     protected function getRouteIdentifier(ServerRequestInterface $request): string

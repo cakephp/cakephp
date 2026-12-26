@@ -50,8 +50,6 @@ class Index
     public const HASH = 'hash';
 
     /**
-     * Constructor
-     *
      * @param string $name The name of the index.
      * @param array<string> $columns The columns to index.
      * @param string $type The type of index, e.g. 'index', 'fulltext'.
@@ -314,7 +312,7 @@ class Index
                 throw new RuntimeException(sprintf('"%s" is not a valid index option.', $attr));
             }
             $method = 'set' . ucfirst($attr);
-            $this->$method($value);
+            $this->{$method}($value);
         }
 
         return $this;

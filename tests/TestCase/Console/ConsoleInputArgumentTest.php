@@ -22,9 +22,6 @@ use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use SimpleXMLElement;
 
-/**
- * ConsoleInputArgumentTest
- */
 class ConsoleInputArgumentTest extends TestCase
 {
     public static function dataProperties(): array
@@ -50,7 +47,7 @@ class ConsoleInputArgumentTest extends TestCase
     public function testProperties(array $args, string $method, mixed $expected): void
     {
         $input = new ConsoleInputArgument(...$args);
-        $result = $input->$method();
+        $result = $input->{$method}();
         $this->assertSame($expected, $result);
     }
 
@@ -71,9 +68,6 @@ class ConsoleInputArgumentTest extends TestCase
         );
     }
 
-    /**
-     * Test help.
-     */
     public function testHelp(): void
     {
         $input = new ConsoleInputArgument(
@@ -92,9 +86,6 @@ class ConsoleInputArgumentTest extends TestCase
         $this->assertStringContainsString(' <comment>(separator: ";")</comment>', $output);
     }
 
-    /**
-     * Test usage.
-     */
     public function testUsage(): void
     {
         $input = new ConsoleInputArgument(
@@ -225,9 +216,6 @@ class ConsoleInputArgumentTest extends TestCase
         $input->validateChoice($value);
     }
 
-    /**
-     * Test xml.
-     */
     public function testXml(): void
     {
         $input = new ConsoleInputArgument(

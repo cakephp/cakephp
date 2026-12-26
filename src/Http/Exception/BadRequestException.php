@@ -27,8 +27,6 @@ class BadRequestException extends HttpException
     protected int $defaultCode = 400;
 
     /**
-     * Constructor
-     *
      * @param string|null $message If no message is given 'Bad Request' will be the message
      * @param int|null $code Status code, defaults to 400
      * @param \Throwable|null $previous The previous exception.

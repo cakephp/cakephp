@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\View\Helper;
 
 use Cake\Core\Configure;
+use Cake\Datasource\Paging\CursorPaginatedResultSet;
 use Cake\Datasource\Paging\PaginatedResultSet;
 use Cake\Datasource\Paging\SortField;
 use Cake\Http\ServerRequest;
@@ -961,13 +962,9 @@ class PaginatorHelperTest extends TestCase
     /**
      * Verify that sort links always result in a url that is page 1 (page not
      * present in the url)
-     *
-     * @param string $field
-     * @param array $options
-     * @param string $expected
      */
     #[DataProvider('urlGenerationResetsToPage1Provider')]
-    public function testUrlGenerationResetsToPage1($field, $options, $expected): void
+    public function testUrlGenerationResetsToPage1(string $field, array $options, string $expected): void
     {
         $this->setPaginatedResult([
             'alias' => 'Article',
@@ -2946,16 +2943,8 @@ class PaginatorHelperTest extends TestCase
         ];
     }
 
-    /**
-     * @param int $page
-     * @param int $prevPage
-     * @param int $nextPage
-     * @param int $pageCount
-     * @param array $options
-     * @param string $expected
-     */
     #[DataProvider('dataMetaProvider')]
-    public function testMeta($page, $prevPage, $nextPage, $pageCount, $options, $expected): void
+    public function testMeta(int $page, bool $prevPage, bool $nextPage, int $pageCount, array $options, string $expected): void
     {
         $this->setPaginatedResult([
             'currentPage' => $page,
@@ -3719,5 +3708,45 @@ class PaginatorHelperTest extends TestCase
 
         $result = $this->Paginator->sort('title');
         $this->assertStringContainsString('href="/?sort=title&amp;direction=asc"', $result);
+    }
+
+    /**
+     * Test next/prev links for cursor paginated results.
+     */
+    public function testCursorLinks(): void
+    {
+        $request = new ServerRequest([
+            'url' => '/',
+            'query' => ['cursor' => 'current', 'sort' => 'title', 'foo' => 'bar'],
+            'params' => ['plugin' => null, 'controller' => 'Articles', 'action' => 'index'],
+        ]);
+        Router::setRequest($request);
+        $view = new View($request);
+        $paginator = new PaginatorHelper($view);
+        $paginator->setPaginated(new CursorPaginatedResultSet(new ResultSet([]), [
+            'alias' => 'Articles',
+            'currentPage' => 1,
+            'count' => 2,
+            'perPage' => 2,
+            'totalCount' => null,
+            'pageCount' => null,
+            'sort' => 'title',
+            'direction' => 'asc',
+            'hasPrevPage' => true,
+            'hasNextPage' => true,
+            'cursor' => 'current',
+            'nextCursor' => 'nextToken',
+            'prevCursor' => 'prevToken',
+        ]));
+
+        $result = $paginator->next('Next');
+        $this->assertStringContainsString('href="/?foo=bar&amp;cursor=nextToken&amp;sort=title&amp;direction=asc"', $result);
+
+        $result = $paginator->prev('Prev');
+        $this->assertStringContainsString('href="/?foo=bar&amp;cursor=prevToken&amp;sort=title&amp;direction=asc"', $result);
+
+        // Sort links restart from the first page.
+        $result = $paginator->sort('body');
+        $this->assertStringContainsString('href="/?foo=bar&amp;sort=body&amp;direction=asc"', $result);
     }
 }

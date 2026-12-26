@@ -45,8 +45,6 @@ class CakesController extends Controller
     }
 
     /**
-     * Startup process
-     *
      * \Psr\Http\Message\ResponseInterface|null
      */
     public function startupProcess(): ?ResponseInterface
@@ -60,8 +58,6 @@ class CakesController extends Controller
     }
 
     /**
-     * Shutdown process
-     *
      * \Psr\Http\Message\ResponseInterface|null
      */
     public function shutdownProcess(): ?ResponseInterface

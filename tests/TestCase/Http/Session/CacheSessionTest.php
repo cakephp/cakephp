@@ -2,8 +2,6 @@
 declare(strict_types=1);
 
 /**
- * CacheSessionTest
- *
  * CakePHP(tm) : Rapid Development Framework (https://cakephp.org)
  * Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
  *
@@ -23,9 +21,6 @@ use Cake\Http\Session\CacheSession;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 
-/**
- * CacheSessionTest
- */
 class CacheSessionTest extends TestCase
 {
     protected static $sessionBackup;
@@ -35,9 +30,6 @@ class CacheSessionTest extends TestCase
      */
     protected $storage;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -45,9 +37,6 @@ class CacheSessionTest extends TestCase
         $this->storage = new CacheSession(['config' => 'session_test']);
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -56,9 +45,6 @@ class CacheSessionTest extends TestCase
         unset($this->storage);
     }
 
-    /**
-     * test open
-     */
     public function testOpen(): void
     {
         $this->assertTrue($this->storage->open('', ''));
@@ -82,9 +68,6 @@ class CacheSessionTest extends TestCase
         $this->assertSame('Some other value', $this->storage->read('test_one'), 'Incorrect value.');
     }
 
-    /**
-     * test destroy
-     */
     public function testDestroy(): void
     {
         $this->storage->write('test_one', 'Some other value');
@@ -101,5 +84,22 @@ class CacheSessionTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('The cache configuration name to use is required');
         new CacheSession(['foo' => 'bar']);
+    }
+
+    /**
+     * Test that the updateTimestamp method works.
+     */
+    public function testUpdateTimestamp(): void
+    {
+        $this->storage->updateTimestamp('abc123', 'some data');
+        $this->assertEquals('some data', $this->storage->read('abc123'));
+    }
+
+    public function testValidateId(): void
+    {
+        $this->assertFalse($this->storage->validateId('not-defined'));
+
+        $this->storage->write('is-defined', 'stuff');
+        $this->assertTrue($this->storage->validateId('is-defined'));
     }
 }

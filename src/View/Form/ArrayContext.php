@@ -80,8 +80,6 @@ class ArrayContext implements ContextInterface
     protected array $context;
 
     /**
-     * Constructor.
-     *
      * @param array $context Context info.
      */
     public function __construct(array $context)
@@ -104,8 +102,8 @@ class ArrayContext implements ContextInterface
     public function getPrimaryKey(): array
     {
         if (
-            empty($this->context['schema']['_constraints']) ||
-            !is_array($this->context['schema']['_constraints'])
+            empty($this->context['schema']['_constraints'])
+            || !is_array($this->context['schema']['_constraints'])
         ) {
             return [];
         }

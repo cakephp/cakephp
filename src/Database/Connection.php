@@ -102,8 +102,6 @@ class Connection implements ConnectionInterface, EventDispatcherInterface
     protected QueryFactory $queryFactory;
 
     /**
-     * Constructor.
-     *
      * ### Available options:
      *
      * - `driver` Sort name or FQCN for driver.

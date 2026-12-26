@@ -16,8 +16,6 @@ declare(strict_types=1);
 namespace Cake\TestSuite\Constraint\Response;
 
 /**
- * BodyEmpty
- *
  * @internal
  */
 class BodyEmpty extends ResponseBase
@@ -27,7 +25,7 @@ class BodyEmpty extends ResponseBase
      *
      * @param mixed $other Expected type
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return empty($this->getBodyAsString());
     }

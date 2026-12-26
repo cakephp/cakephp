@@ -41,9 +41,6 @@ class JsonTypeTest extends TestCase
      */
     protected $driver;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -51,9 +48,6 @@ class JsonTypeTest extends TestCase
         $this->driver = $this->createStub(Driver::class);
     }
 
-    /**
-     * Test toPHP
-     */
     public function testToPHP(): void
     {
         $this->assertNull($this->type->toPHP(null, $this->driver));
@@ -126,9 +120,6 @@ class JsonTypeTest extends TestCase
         $this->assertSame(PDO::PARAM_STR, $this->type->toStatement('', $this->driver));
     }
 
-    /**
-     * Test encoding options
-     */
     public function testEncodingOptions(): void
     {
         // New instance to prevent others tests breaking
@@ -139,9 +130,6 @@ class JsonTypeTest extends TestCase
         $this->assertSame('["é","https://cakephp.org/"]', $result);
     }
 
-    /**
-     * Test decoding options
-     */
     public function testDecodingOptions(): void
     {
         // New instance to prevent others tests breaking

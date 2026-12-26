@@ -160,9 +160,9 @@ class Parser
             // Detect class/interface/trait/enum declaration
             if (in_array($token->id, [T_CLASS, T_INTERFACE, T_TRAIT, T_ENUM], true)) {
                 if (
-                    $token->id === T_CLASS &&
-                    ($this->previousSignificantTokenId($tokens, $i) === T_DOUBLE_COLON ||
-                    $this->nextSignificantTokenId($tokens, $i) === ord(':'))
+                    $token->id === T_CLASS
+                    && ($this->previousSignificantTokenId($tokens, $i) === T_DOUBLE_COLON
+                    || $this->nextSignificantTokenId($tokens, $i) === ord(':'))
                 ) {
                     continue;
                 }

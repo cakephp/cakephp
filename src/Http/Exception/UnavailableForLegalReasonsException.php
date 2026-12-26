@@ -27,8 +27,6 @@ class UnavailableForLegalReasonsException extends HttpException
     protected int $defaultCode = 451;
 
     /**
-     * Constructor
-     *
      * @param string|null $message If no message is given 'Unavailable For Legal Reasons' will be the message
      * @param int|null $code Status code, defaults to 451
      * @param \Throwable|null $previous The previous exception.

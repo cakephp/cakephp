@@ -16,8 +16,6 @@ declare(strict_types=1);
 namespace Cake\TestSuite\Constraint\Response;
 
 /**
- * BodyNotRegExp
- *
  * @internal
  */
 class BodyNotRegExp extends BodyRegExp
@@ -27,7 +25,7 @@ class BodyNotRegExp extends BodyRegExp
      *
      * @param mixed $other Expected pattern
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return parent::matches($other) === false;
     }

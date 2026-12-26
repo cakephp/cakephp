@@ -27,8 +27,6 @@ use ReflectionNamedType;
 class CommandFactory implements CommandFactoryInterface
 {
     /**
-     * Constructor
-     *
      * @param \Cake\Container\ContainerInterface|null $container The container to use if available.
      */
     public function __construct(protected ?ContainerInterface $container = null)

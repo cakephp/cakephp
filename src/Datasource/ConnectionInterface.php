@@ -33,16 +33,12 @@ interface ConnectionInterface
     public function getDriver(string $role = self::ROLE_WRITE): object;
 
     /**
-     * Set a cacher.
-     *
      * @param \Psr\SimpleCache\CacheInterface $cacher Cacher object
      * @return $this
      */
     public function setCacher(CacheInterface $cacher): static;
 
     /**
-     * Get a cacher.
-     *
      * @return \Psr\SimpleCache\CacheInterface $cacher Cacher object
      */
     public function getCacher(): CacheInterface;

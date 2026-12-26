@@ -40,9 +40,6 @@ class IntegerTypeTest extends TestCase
      */
     protected $driver;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -50,9 +47,6 @@ class IntegerTypeTest extends TestCase
         $this->driver = $this->createStub(Driver::class);
     }
 
-    /**
-     * Test toPHP
-     */
     public function testToPHP(): void
     {
         $this->assertNull($this->type->toPHP(null, $this->driver));
@@ -81,6 +75,9 @@ class IntegerTypeTest extends TestCase
             'c' => '15',
             'd' => '0.0',
             'e' => 10,
+            'f' => 0,
+            'g' => -3,
+            'h' => PHP_INT_MAX,
         ];
         $expected = [
             'a' => null,
@@ -88,8 +85,11 @@ class IntegerTypeTest extends TestCase
             'c' => 15,
             'd' => 0,
             'e' => 10,
+            'f' => 0,
+            'g' => -3,
+            'h' => PHP_INT_MAX,
         ];
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->type->manyToPHP($values, array_keys($values), $this->driver),
         );
@@ -155,7 +155,7 @@ class IntegerTypeTest extends TestCase
      * @param  mixed $value Invalid value to test against the database type.
      */
     #[DataProvider('invalidIntegerProvider')]
-    public function testToDatabaseInvalid($value): void
+    public function testToDatabaseInvalid(array|string $value): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->type->toDatabase($value, $this->driver);

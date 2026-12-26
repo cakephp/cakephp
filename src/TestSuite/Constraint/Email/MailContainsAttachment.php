@@ -17,8 +17,6 @@ declare(strict_types=1);
 namespace Cake\TestSuite\Constraint\Email;
 
 /**
- * MailContainsAttachment
- *
  * @internal
  */
 class MailContainsAttachment extends MailContains
@@ -28,7 +26,7 @@ class MailContainsAttachment extends MailContains
      *
      * @param mixed $other Constraint check
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         [$expectedFilename, $expectedFileInfo] = $other;
 

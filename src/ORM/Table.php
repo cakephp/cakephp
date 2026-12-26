@@ -384,7 +384,7 @@ class Table implements
     {
         if ($this->table === null) {
             $table = namespaceSplit(static::class);
-            $table = substr((string)array_last($table), 0, -5) ?: $this->alias;
+            $table = substr(array_last($table), 0, -5) ?: $this->alias;
             if (!$table) {
                 throw new CakeException(
                     'You must specify either the `alias` or the `table` option for the constructor.',
@@ -416,7 +416,7 @@ class Table implements
     {
         if ($this->alias === null) {
             $alias = namespaceSplit(static::class);
-            $alias = substr((string)array_last($alias), 0, -5) ?: $this->table;
+            $alias = substr(array_last($alias), 0, -5) ?: $this->table;
             if (!$alias) {
                 throw new CakeException(
                     'You must specify either the `alias` or the `table` option for the constructor.',
@@ -625,8 +625,6 @@ class Table implements
     }
 
     /**
-     * Sets the display field.
-     *
      * @param array<string>|string $field Name to be used as display field.
      * @return $this
      */
@@ -658,10 +656,10 @@ class Table implements
         foreach ($schema->columns() as $column) {
             $columnSchema = $schema->getColumn($column);
             if (
-                $columnSchema &&
-                $columnSchema['null'] !== true &&
-                $columnSchema['type'] === 'string' &&
-                !preg_match('/pass|token|secret/i', $column)
+                $columnSchema
+                && $columnSchema['null'] !== true
+                && $columnSchema['type'] === 'string'
+                && !preg_match('/pass|token|secret/i', $column)
             ) {
                 return $this->displayField = $column;
             }
@@ -799,8 +797,6 @@ class Table implements
     }
 
     /**
-     * Add a behavior.
-     *
      * Adds a behavior to this table's behavior collection. Behaviors
      * provide an easy way to create horizontally re-usable features
      * that can provide trait like functionality, and allow for events
@@ -991,17 +987,13 @@ class Table implements
             return $this->associations->get($name);
         }
 
-        $result = null;
-        [$name, $next] = array_pad(explode('.', $name, 2), 2, null);
-        if ($name !== null) {
-            $result = $this->associations->get($name);
+        [$name, $next] = explode('.', $name, 2);
+        $result = $this->associations->get($name);
+        if ($result === null) {
+            return null;
         }
 
-        if ($result !== null && $next !== null) {
-            return $result->getTarget()->getAssociation($next);
-        }
-
-        return $result;
+        return $result->getTarget()->getAssociation($next);
     }
 
     /**
@@ -1436,7 +1428,7 @@ class Table implements
      *  'group_1' => [
      *      1 => 'value for id 1',
      *      2 => 'value for id 2',
-     *  ]
+     *  ],
      *  'group_2' => [
      *      4 => 'value for id 4'
      *  ]
@@ -1457,10 +1449,10 @@ class Table implements
         $valueField ??= $this->getDisplayField();
 
         if (
-            !$query->clause('select') &&
-            !$keyField instanceof Closure &&
-            !$valueField instanceof Closure &&
-            !$groupField instanceof Closure
+            !$query->clause('select')
+            && !$keyField instanceof Closure
+            && !$valueField instanceof Closure
+            && !$groupField instanceof Closure
         ) {
             $fields = array_merge(
                 (array)$keyField,
@@ -2082,13 +2074,11 @@ class Table implements
      */
     public function exists(ExpressionInterface|Closure|array|string|null $conditions): bool
     {
-        return (bool)count(
-            $this->unhydratedFind()
+        return $this->unhydratedFind()
             ->select(['existing' => 1])
             ->where($conditions)
             ->limit(1)
-            ->toArray(),
-        );
+            ->toArray() !== [];
     }
 
     /**
@@ -2746,14 +2736,18 @@ class Table implements
                 '_primary' => true,
             ]);
 
-        $failed = $this->executeTransaction(function () use ($entities, $options) {
+        /** @var \Cake\Datasource\EntityInterface|null $failed */
+        $failed = null;
+        $this->executeTransaction(function () use ($entities, $options, &$failed): bool {
             foreach ($entities as $entity) {
                 if (!$this->processDelete($entity, $options)) {
-                    return $entity;
+                    $failed = $entity;
+
+                    return false;
                 }
             }
 
-            return null;
+            return true;
         }, $options['atomic']);
 
         if ($failed === null && $this->transactionCommitted($options['atomic'], $options['_primary'])) {

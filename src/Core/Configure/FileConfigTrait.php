@@ -34,8 +34,6 @@ trait FileConfigTrait
     protected string $path = '';
 
     /**
-     * Get file path
-     *
      * @param string $key The identifier to write to. If the key has a . it will be treated
      *  as a plugin prefix.
      * @param bool $checkExists Whether to check if file exists. Defaults to false.

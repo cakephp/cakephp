@@ -28,9 +28,6 @@ use InvalidArgumentException;
  */
 class ConditionDecoratorTest extends TestCase
 {
-    /**
-     * testCanTriggerIf
-     */
     public function testCanTriggerIf(): void
     {
         $callable = function (EventInterface $event): string {
@@ -56,9 +53,6 @@ class ConditionDecoratorTest extends TestCase
         $this->assertSame('success', $result);
     }
 
-    /**
-     * testCascadingEvents
-     */
     public function testCascadingEvents(): void
     {
         $callable = function (EventInterface $event) {
@@ -89,9 +83,6 @@ class ConditionDecoratorTest extends TestCase
         $this->assertSame(2, $event->getData('counter'));
     }
 
-    /**
-     * testCallableRuntimeException
-     */
     public function testCallableRuntimeException(): void
     {
         $this->expectException(InvalidArgumentException::class);

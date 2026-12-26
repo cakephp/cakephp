@@ -43,9 +43,6 @@ class MysqlTest extends TestCase
      */
     protected string $driverName = 'Mysql';
 
-    /**
-     * setup
-     */
     protected function setup(): void
     {
         parent::setUp();
@@ -147,9 +144,6 @@ class MysqlTest extends TestCase
         $driver->connect();
     }
 
-    /**
-     * Test schema
-     */
     public function testSchema(): void
     {
         $connection = ConnectionManager::get('test');
@@ -157,9 +151,6 @@ class MysqlTest extends TestCase
         $this->assertEquals($config['database'], $connection->getDriver()->schema());
     }
 
-    /**
-     * Test isConnected
-     */
     public function testIsConnected(): void
     {
         $driver = $this->getDriver();
@@ -187,12 +178,8 @@ class MysqlTest extends TestCase
         $this->assertTrue($driver->isConnected());
     }
 
-    /**
-     * @param string $dbVersion
-     * @param string $expectedVersion
-     */
     #[DataProvider('versionStringProvider')]
-    public function testVersion($dbVersion, $expectedVersion): void
+    public function testVersion(string $dbVersion, string $expectedVersion): void
     {
         $connection = Mockery::mock(PDO::class);
         $connection->shouldReceive('getAttribute')

@@ -160,7 +160,7 @@ class TreeBehavior extends Behavior
      */
     public function afterSave(EventInterface $event, EntityInterface $entity): void
     {
-        if (!$this->config['level'] || $entity->isNew()) {
+        if (!$this->config['level'] || $entity->isNew() || !$entity->isDirty($this->config['parent'])) {
             return;
         }
 
@@ -214,25 +214,30 @@ class TreeBehavior extends Behavior
     public function beforeDelete(EventInterface $event, EntityInterface $entity): void
     {
         $config = $this->getConfig();
-        $this->ensureFields($entity);
+        try {
+            $this->refreshFields($entity);
+        } catch (RecordNotFoundException) {
+            // The node has been deleted already, there is nothing to remove from the tree
+            return;
+        }
         $left = $entity->get($config['left']);
         $right = $entity->get($config['right']);
-        $diff = (int)($right - $left + 1);
 
-        if ($diff > 2) {
+        if ($right - $left > 1) {
             if ($this->getConfig('cascadeCallbacks')) {
                 /** @var \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface> $query */
                 $query = $this->scope($this->table->query())
-                    ->where(
-                        fn(QueryExpression $exp) => $exp
-                            ->greaterThanOrEquals($config['leftField'], $left + 1)
-                            ->lessThanOrEquals($config['leftField'], $right - 1),
-                    );
+                    ->where([$this->table->aliasField($config['parent']) => $entity->get($this->getPrimaryKey())])
+                    ->orderByAsc($config['leftField']);
 
-                $entities = $query->toArray();
-                foreach ($entities as $entityToDelete) {
-                    $this->table->delete($entityToDelete, ['atomic' => false]);
+                foreach ($query->toArray() as $child) {
+                    $this->table->delete($child, ['atomic' => false]);
                 }
+
+                // Deleting the children has already moved the rest of the tree
+                $this->refreshFields($entity);
+                $left = $entity->get($config['left']);
+                $right = $entity->get($config['right']);
             } else {
                 $this->scope($this->table->deleteQuery())
                     ->where(
@@ -244,7 +249,7 @@ class TreeBehavior extends Behavior
             }
         }
 
-        $this->sync($diff, '-', "> {$right}");
+        $this->sync((int)($right - $left + 1), '-', "> {$right}");
     }
 
     /**
@@ -260,7 +265,7 @@ class TreeBehavior extends Behavior
     {
         $config = $this->getConfig();
         $parentNode = $this->getNode($parent);
-        $this->ensureFields($entity);
+        $this->refreshFields($entity);
         $parentLeft = $parentNode->get($config['left']);
         $parentRight = $parentNode->get($config['right']);
         $right = $entity->get($config['right']);
@@ -319,7 +324,7 @@ class TreeBehavior extends Behavior
     {
         $config = $this->getConfig();
         $edge = $this->getMax();
-        $this->ensureFields($entity);
+        $this->refreshFields($entity);
         $right = $entity->get($config['right']);
         $left = $entity->get($config['left']);
         $diff = $right - $left;
@@ -331,7 +336,7 @@ class TreeBehavior extends Behavior
             $this->sync($edge - $diff - $left, '+', "BETWEEN {$internalLeft} AND {$internalRight}", true);
         }
 
-        $this->sync($diff + 1, '-', "BETWEEN {$right} AND {$edge}");
+        $this->sync($diff + 1, '-', "> {$right}");
 
         if ($right - $left > 1) {
             $this->unmarkInternalTree();
@@ -527,7 +532,7 @@ class TreeBehavior extends Behavior
     public function removeFromTree(EntityInterface $node): EntityInterface|false
     {
         return $this->table->getConnection()->transactional(function () use ($node) {
-            $this->ensureFields($node);
+            $this->refreshFields($node);
 
             return $this->doRemoveFromTree($node);
         });
@@ -558,12 +563,29 @@ class TreeBehavior extends Behavior
             [$config['parent'] => $parent],
             [$config['parent'] => $node->get($primary)],
         );
+        $fields = [$config['parent'], $config['left'], $config['right']];
+
+        if ($config['level']) {
+            $query = $this->scope($this->table->updateQuery());
+            $levelField = new IdentifierExpression($config['level']);
+            $query
+                ->set($query->expr()->equals($levelField, $query->expr([$levelField, '1'])->setConjunction('-')))
+                ->where(
+                    fn(QueryExpression $exp) => $exp
+                        ->greaterThan($config['leftField'], $left)
+                        ->lessThan($config['rightField'], $right),
+                )
+                ->execute();
+
+            $node->set($config['level'], 0);
+            $fields[] = $config['level'];
+        }
+
+        $edge = $this->getMax();
         $this->sync(1, '-', 'BETWEEN ' . ($left + 1) . ' AND ' . ($right - 1));
         $this->sync(2, '-', "> {$right}");
-        $edge = $this->getMax();
-        $node->set($config['left'], $edge + 1);
-        $node->set($config['right'], $edge + 2);
-        $fields = [$config['parent'], $config['left'], $config['right']];
+        $node->set($config['left'], $edge - 1);
+        $node->set($config['right'], $edge);
 
         $this->table->updateAll($node->extract($fields), [$primary => $node->get($primary)]);
 
@@ -592,7 +614,7 @@ class TreeBehavior extends Behavior
         }
 
         return $this->table->getConnection()->transactional(function () use ($node, $number) {
-            $this->ensureFields($node);
+            $this->refreshFields($node);
 
             return $this->doMoveUp($node, $number);
         });
@@ -680,7 +702,7 @@ class TreeBehavior extends Behavior
         }
 
         return $this->table->getConnection()->transactional(function () use ($node, $number) {
-            $this->ensureFields($node);
+            $this->refreshFields($node);
 
             return $this->doMoveDown($node, $number);
         });
@@ -870,9 +892,9 @@ class TreeBehavior extends Behavior
             $movement->add($field)->add((string)$shift)->setConjunction($dir);
 
             $inverse = clone $exp;
-            $movement = $mark ?
-                $inverse->add($movement)->setConjunction('*')->add('-1') :
-                $movement;
+            $movement = $mark
+                ? $inverse->add($movement)->setConjunction('*')->add('-1')
+                : $movement;
 
             $where = clone $exp;
             $where->add($field)->add($conditions)->setConjunction('');
@@ -922,6 +944,39 @@ class TreeBehavior extends Behavior
         $entity->patch($fresh->extract($fields), ['guard' => false]);
 
         foreach ($fields as $field) {
+            $entity->setDirty($field, false);
+        }
+    }
+
+    /**
+     * Sets the tree fields of the provided entity to the values from the database
+     *
+     * Any change of the tree can move other nodes, so the values of an entity
+     * that was loaded before the change can't be used to modify the tree.
+     *
+     * @param \Cake\Datasource\EntityInterface $entity The entity to refresh fields for
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When the row of the entity doesn't exist anymore
+     */
+    protected function refreshFields(EntityInterface $entity): void
+    {
+        $config = $this->getConfig();
+        $fields = [$config['left'], $config['right']];
+        if ($config['level']) {
+            $fields[] = $config['level'];
+        }
+        if (!$entity->isDirty($config['parent'])) {
+            $fields[] = $config['parent'];
+        }
+        $primaryKey = $this->getPrimaryKey();
+
+        // Not find(), the default finder may leave out rows that are still part of the tree
+        $fresh = $this->table->selectQuery()
+            ->select($fields)
+            ->where([$this->table->aliasField($primaryKey) => $entity->get($primaryKey)])
+            ->firstOrFail();
+
+        foreach ($fields as $field) {
+            $entity->set($field, $fresh->get($field), ['guard' => false]);
             $entity->setDirty($field, false);
         }
     }

@@ -174,8 +174,6 @@ class Mailer implements EventListenerInterface
     protected ?array $logConfig = null;
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed>|string|null $config Array of configs, or string to load configs from app.php
      */
     public function __construct(array|string|null $config = null)
@@ -235,7 +233,7 @@ class Mailer implements EventListenerInterface
      */
     public function __call(string $method, array $args): mixed
     {
-        $result = $this->message->$method(...$args);
+        $result = $this->message->{$method}(...$args);
         if (str_starts_with($method, 'get')) {
             return $result;
         }
@@ -292,7 +290,7 @@ class Mailer implements EventListenerInterface
         }
 
         try {
-            $this->$action(...$args);
+            $this->{$action}(...$args);
 
             $result = $this->deliver();
         } finally {
@@ -403,8 +401,6 @@ class Mailer implements EventListenerInterface
     }
 
     /**
-     * Sets the transport.
-     *
      * When setting the transport you can either use the name
      * of a configured transport or supply a constructed transport.
      *
@@ -424,9 +420,6 @@ class Mailer implements EventListenerInterface
         return $this;
     }
 
-    /**
-     * Gets the transport.
-     */
     public function getTransport(): AbstractTransport
     {
         if ($this->transport === null) {
@@ -545,8 +538,6 @@ class Mailer implements EventListenerInterface
     }
 
     /**
-     * Implemented events.
-     *
      * @return array<string, mixed>
      */
     public function implementedEvents(): array

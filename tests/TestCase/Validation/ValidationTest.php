@@ -196,7 +196,7 @@ class ValidationTest extends TestCase
     }
 
     /**
-     * testNotAlphaNumeric method
+     * Tests that values containing non-alphanumeric characters pass the inverse ASCII rule.
      */
     public function testNotAsciiAlphaNumeric(): void
     {
@@ -212,6 +212,7 @@ class ValidationTest extends TestCase
         $this->assertTrue(Validation::notAsciiAlphaNumeric('ÆΔΩЖÇ'));
         $this->assertTrue(Validation::notAsciiAlphaNumeric('12 234'));
         $this->assertTrue(Validation::notAsciiAlphaNumeric('dfd 234'));
+        $this->assertTrue(Validation::notAsciiAlphaNumeric("frferrf\n"));
         $this->assertTrue(Validation::notAsciiAlphaNumeric("\n"));
         $this->assertTrue(Validation::notAsciiAlphaNumeric("\t"));
         $this->assertTrue(Validation::notAsciiAlphaNumeric("\r"));
@@ -747,11 +748,13 @@ class ValidationTest extends TestCase
     }
 
     /**
-     * testCustomRegexForCreditCardWithLuhnCheck method
+     * Tests custom card formats with Luhn validation and rejects partial built-in matches.
      */
     public function testCustomRegexForCreditCardWithLuhnCheck(): void
     {
-        $this->assertTrue(Validation::creditCard('12332110426226941', 'fast', true, '/123321\\d{11}/'));
+        $customNumber = '12332110426226941';
+        $this->assertTrue(Validation::creditCard($customNumber, 'fast', true, '/123321\\d{11}/'));
+        $this->assertFalse(Validation::creditCard($customNumber, 'all'));
         $this->assertFalse(Validation::creditCard('12332105933743585', 'fast', true, '/123321\\d{11}/'));
         $this->assertFalse(Validation::creditCard('12332105933743587', 'fast', true, '/123321\\d{11}/'));
         $this->assertFalse(Validation::creditCard('12312305933743585', 'fast', true, '/123321\\d{11}/'));
@@ -948,9 +951,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::custom('123.45', '/(?<!\\S)\\d++(?!\\S)/'));
     }
 
-    /**
-     * testDateTimeObject
-     */
     public function testDateTimeObject(): void
     {
         $dateTime = new DateTime();
@@ -1409,6 +1409,66 @@ class ValidationTest extends TestCase
     }
 
     /**
+     * Test that a century year is a leap year only when it is divisible by 400
+     */
+    public function testDateLeapYearCenturies(): void
+    {
+        foreach (['0400', '0800', '1200', '1600', '2000', '2400', '2800'] as $year) {
+            $this->assertTrue(Validation::date("{$year}-02-29", ['ymd']), $year);
+            $this->assertTrue(Validation::date("29-02-{$year}", ['dmy']), $year);
+            $this->assertTrue(Validation::date("02-29-{$year}", ['mdy']), $year);
+            $this->assertTrue(Validation::date("29 February {$year}", ['dMy']), $year);
+            $this->assertTrue(Validation::date("February 29, {$year}", ['Mdy']), $year);
+        }
+        foreach (['0100', '0200', '0300', '1300', '1900', '2100', '2900'] as $year) {
+            $this->assertFalse(Validation::date("{$year}-02-29", ['ymd']), $year);
+            $this->assertFalse(Validation::date("29-02-{$year}", ['dmy']), $year);
+            $this->assertFalse(Validation::date("02-29-{$year}", ['mdy']), $year);
+            $this->assertFalse(Validation::date("29 February {$year}", ['dMy']), $year);
+            $this->assertFalse(Validation::date("February 29, {$year}", ['Mdy']), $year);
+        }
+
+        // A two digit 00 is read as 2000
+        $this->assertTrue(Validation::date('00-02-29', ['ymd']));
+        $this->assertTrue(Validation::date('29/2/00', ['dmy']));
+        $this->assertTrue(Validation::date('02.29.00', ['mdy']));
+
+        // Years after 2999 are out of range, February 29 included
+        $this->assertFalse(Validation::date('3200-02-28', ['ymd']));
+        $this->assertFalse(Validation::date('3200-02-29', ['ymd']));
+        $this->assertFalse(Validation::date('29-02-3200', ['dmy']));
+        $this->assertFalse(Validation::date('02-29-3200', ['mdy']));
+        $this->assertFalse(Validation::datetime('3200-02-29 10:00:00'));
+    }
+
+    /**
+     * Test that the last day of each month is checked, by number and by name
+     */
+    public function testDateDaysInMonth(): void
+    {
+        $lastDays = [
+            'January' => 31, 'February' => 28, 'March' => 31, 'April' => 30, 'May' => 31, 'June' => 30,
+            'July' => 31, 'August' => 31, 'September' => 30, 'October' => 31, 'November' => 30, 'December' => 31,
+        ];
+        $month = 0;
+        foreach ($lastDays as $name => $last) {
+            $month++;
+            $next = $last + 1;
+            $short = substr($name, 0, 3);
+            $this->assertTrue(Validation::date("2023-{$month}-{$last}", ['ymd']), $name);
+            $this->assertFalse(Validation::date("2023-{$month}-{$next}", ['ymd']), $name);
+            $this->assertTrue(Validation::date("{$last}.{$month}.23", ['dmy']), $name);
+            $this->assertFalse(Validation::date("{$next}.{$month}.23", ['dmy']), $name);
+            $this->assertTrue(Validation::date("{$month}/{$last}/2023", ['mdy']), $name);
+            $this->assertFalse(Validation::date("{$month}/{$next}/2023", ['mdy']), $name);
+            $this->assertTrue(Validation::date("{$last} {$name} 2023", ['dMy']), $name);
+            $this->assertFalse(Validation::date("{$next} {$short} 2023", ['dMy']), $name);
+            $this->assertTrue(Validation::date("{$short} {$last}, 2023", ['Mdy']), $name);
+            $this->assertFalse(Validation::date("{$name} {$next}, 2023", ['Mdy']), $name);
+        }
+    }
+
+    /**
      * testDateMy method
      */
     public function testDateMy(): void
@@ -1671,9 +1731,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::datetime('2009-W21-2T01:22', 'iso8601'));
     }
 
-    /**
-     * Test localizedTime
-     */
     public function testLocalizedTime(): void
     {
         $this->assertTrue(Validation::localizedTime(new ChronosTime()));
@@ -1927,7 +1984,7 @@ class ValidationTest extends TestCase
             ['+1234', null, true],
             [(float)1234, null, true],
             [(float)1234, null, true],
-            [(int)1234, null, true],
+            [1234, null, true],
 
             // value, null, false
             ['', null, false],
@@ -1958,7 +2015,7 @@ class ValidationTest extends TestCase
             ['', true, false],
             ['string', true, false],
             ['1234.', true, false],
-            [(int)1234, true, false],
+            [1234, true, false],
             ['1234', true, false],
             ['-1234', true, false],
             ['+1234', true, false],
@@ -1986,7 +2043,7 @@ class ValidationTest extends TestCase
             [.00, 2, false],
             [(float)1234, 1, false],
             [(float)1234, 1, false],
-            [(int)1234, 1, false],
+            [1234, 1, false],
             [1234.5678, 3, false],
             [-1234.5678, 3, false],
             [1234.5678, 3, false],
@@ -2077,13 +2134,14 @@ class ValidationTest extends TestCase
     }
 
     /**
-     * testEmailDeep method
+     * Tests email validation with a DNS lookup and a whole-address match.
      */
     public function testEmailDeep(): void
     {
         $this->skipIf((bool)gethostbynamel('example.abcd'), 'Your DNS service responds for nonexistent domains, skipping deep email checks.');
 
         $this->assertTrue(Validation::email('abc.efg@cakephp.org', true));
+        $this->assertFalse(Validation::email("abc.efg@cakephp.org\n", true));
         $this->assertFalse(Validation::email('abc.efg@caphpkeinvalid.com', true));
     }
 
@@ -2171,9 +2229,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::ip('2001:0db8:85a3:0000:0000:8a2e:0370:7334', 'ipv4'), 'IPv6 is not valid IPv4');
     }
 
-    /**
-     * testIp v6
-     */
     public function testIpv6(): void
     {
         $this->assertTrue(Validation::ip('2001:0db8:85a3:0000:0000:8a2e:0370:7334', 'IPv6'));
@@ -2222,8 +2277,10 @@ class ValidationTest extends TestCase
 
         $this->assertFalse(Validation::ipOrRange('192.168.1'));
         $this->assertFalse(Validation::ipOrRange('192.168.1.0/33'));
+        $this->assertFalse(Validation::ipOrRange('192.168.1.0/24.5'));
         $this->assertFalse(Validation::ipOrRange('2001:db8'));
         $this->assertFalse(Validation::ipOrRange('2001:db8::/1111'));
+        $this->assertFalse(Validation::ipOrRange('2001:db8::/1e2'));
     }
 
     /**
@@ -2362,6 +2419,9 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::url('[1::2::3]'));
     }
 
+    /**
+     * Tests accepted UUID versions and rejects malformed values.
+     */
     public function testUuid(): void
     {
         // v0
@@ -2380,6 +2440,67 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::uuid('550e8400-e29b-11d4-a71-446655440000'));
         $this->assertFalse(Validation::uuid('550e8400-e29b-11d-a716-446655440000'));
         $this->assertFalse(Validation::uuid('550e8400-e29-11d4-a716-446655440000'));
+        $this->assertFalse(Validation::uuid("550e8400-e29b-11d4-a716-446655440000\n"));
+    }
+
+    /**
+     * Supplies valid values for built-in patterns that should match the entire input.
+     */
+    public static function trailingLineFeedProvider(): array
+    {
+        return [
+            'ASCII alphanumeric' => [Validation::asciiAlphaNumeric(...), 'abc123'],
+            'positive natural number' => [Validation::naturalNumber(...), '123'],
+            'natural number allowing zero' => [Validation::naturalNumber(...), '0', true],
+            'integer' => [Validation::isInteger(...), '-123'],
+            'decimal' => [Validation::decimal(...), '-12.34'],
+            'decimal requiring fractional digits' => [Validation::decimal(...), '-12.34', true],
+            'decimal with fixed precision' => [Validation::decimal(...), '-12.34', 2],
+            'leading currency symbol' => [Validation::money(...), '$123.45'],
+            'trailing currency symbol' => [Validation::money(...), '123.45$', 'right'],
+            'year month day' => [Validation::date(...), '2024-12-27', 'ymd'],
+            'day month year' => [Validation::date(...), '31-12-2024', 'dmy'],
+            'day month leap year' => [Validation::date(...), '29-02-2024', 'dmy'],
+            'dmy day 1-28' => [Validation::date(...), '27-12-2024', 'dmy'],
+            'month day year' => [Validation::date(...), '12-31-2024', 'mdy'],
+            'month day leap year' => [Validation::date(...), '02-29-2024', 'mdy'],
+            'mdy day 1-28' => [Validation::date(...), '12-27-2024', 'mdy'],
+            'day named month year' => [Validation::date(...), '27 December 2024', 'dMy'],
+            'named month day year' => [Validation::date(...), 'December 27, 2024', 'Mdy'],
+            'named month year' => [Validation::date(...), 'December 2024', 'My'],
+            'month year' => [Validation::date(...), '12/2024', 'my'],
+            'year month' => [Validation::date(...), '2024/12', 'ym'],
+            'year' => [Validation::date(...), '2024', 'y'],
+            '24-hour time' => [Validation::time(...), '13:45:59.123'],
+            '12-hour time' => [Validation::time(...), '1:45 pm'],
+            'ISO 8601 date' => [Validation::iso8601(...), '2024-12-27'],
+            'ISO 8601 timestamp' => [Validation::iso8601(...), '2024-12-27T13:45:59Z'],
+            'ISO 8601 datetime in UTC' => [Validation::datetime(...), '2024-12-27T13:45:59Z', 'iso8601'],
+            'ISO 8601 datetime with an offset' => [Validation::datetime(...), '2024-12-27T13:45:59+02:00', 'iso8601'],
+            'ISO 8601 datetime with fractional seconds' => [Validation::datetime(...), '2024-12-27T13:45:59.123', 'iso8601'],
+            'email' => [Validation::email(...), 'person@example.com'],
+            'URL without scheme' => [Validation::url(...), 'example.com'],
+            'URL with required scheme' => [Validation::url(...), 'https://example.com', true],
+            'coordinate pair' => [Validation::geoCoordinate(...), '51.5, 0.1'],
+            'latitude' => [Validation::latitude(...), '51.5'],
+            'longitude' => [Validation::longitude(...), '0.1'],
+            'card fast check' => [Validation::creditCard(...), '349106433773483'],
+            'card all brands' => [Validation::creditCard(...), '349106433773483', 'all'],
+            'Diners card' => [Validation::creditCard(...), '38801277489875', ['diners']],
+            'Mastercard' => [Validation::creditCard(...), '5526443162217562', ['mc']],
+            'Switch card' => [Validation::creditCard(...), '4936387053303824', ['switch']],
+            'IBAN' => [Validation::iban(...), 'BR1500000000000010932840814P2'],
+        ];
+    }
+
+    /**
+     * Tests that a final line feed makes an otherwise valid value fail validation.
+     */
+    #[DataProvider('trailingLineFeedProvider')]
+    public function testRejectsTrailingLineFeed(callable $validate, string $value, mixed ...$arguments): void
+    {
+        $this->assertTrue($validate($value, ...$arguments));
+        $this->assertFalse($validate($value . "\n", ...$arguments));
     }
 
     /**
@@ -2428,9 +2549,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::range(2.099, 2.1, 3.2));
     }
 
-    /**
-     * Test range type checks
-     */
     public function testRangeTypeChecks(): void
     {
         $this->assertFalse(Validation::range('\x028', 1, 5), 'hexish encoding fails');
@@ -2940,9 +3058,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::longitude('-190.52236'));
     }
 
-    /**
-     * Test isArray
-     */
     public function testIsArray(): void
     {
         $this->assertTrue(Validation::isArray([]));
@@ -2953,9 +3068,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::isArray(10));
     }
 
-    /**
-     * Test isScalar
-     */
     public function testIsScalar(): void
     {
         $this->assertTrue(Validation::isScalar(1));
@@ -2968,9 +3080,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::isScalar(null));
     }
 
-    /**
-     * Test isInteger
-     */
     public function testIsInteger(): void
     {
         $this->assertTrue(Validation::isInteger(-10));
@@ -2993,9 +3102,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::isInteger(false));
     }
 
-    /**
-     * Test ascii
-     */
     public function testAscii(): void
     {
         $this->assertTrue(Validation::ascii('1 big blue bus.'));
@@ -3017,9 +3123,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::ascii('some' . "\xf0\x90\x80\x80" . 'value'));
     }
 
-    /**
-     * Test utf8 basic
-     */
     public function testUtf8Basic(): void
     {
         $this->assertFalse(Validation::utf8([]));
@@ -3046,9 +3149,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::utf8("\xfe\xfe"));
     }
 
-    /**
-     * Test utf8 extended
-     */
     public function testUtf8Extended(): void
     {
         $this->assertFalse(Validation::utf8([], ['extended' => true]));
@@ -3075,9 +3175,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::utf8("\xfe\xfe", ['extended' => true]));
     }
 
-    /**
-     * Test numElements
-     */
     public function testNumElements(): void
     {
         $array = ['cake', 'php'];
@@ -3096,18 +3193,12 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::numElements(true, Validation::COMPARE_EQUAL, 0));
     }
 
-    /**
-     * Test ImageSize InvalidArgumentException
-     */
     public function testImageSizeInvalidArgumentException(): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->assertTrue(Validation::imageSize([], []));
     }
 
-    /**
-     * Test imageSize
-     */
     public function testImageSize(): void
     {
         $image = WWW_ROOT . 'test_theme' . DS . 'img' . DS . 'test.jpg';
@@ -3209,9 +3300,6 @@ class ValidationTest extends TestCase
         ];
     }
 
-    /**
-     * Test imageHeight
-     */
     public function testImageHeight(): void
     {
         $image = WWW_ROOT . 'test_theme' . DS . 'img' . DS . 'test.jpg';
@@ -3226,9 +3314,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::imageHeight($upload, Validation::COMPARE_EQUAL, 3000));
     }
 
-    /**
-     * Test imageWidth
-     */
     public function testImageWidth(): void
     {
         $image = WWW_ROOT . 'test_theme' . DS . 'img' . DS . 'test.jpg';
@@ -3243,9 +3328,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::imageWidth($upload, Validation::COMPARE_EQUAL, 3000));
     }
 
-    /**
-     * Test hexColor
-     */
     public function testHexColor(): void
     {
         $this->assertTrue(Validation::hexColor('#F01234'));
@@ -3257,9 +3339,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::hexColor('ffffff'));
     }
 
-    /**
-     * Test IBAN
-     */
     public function testIban(): void
     {
         $this->assertTrue(Validation::iban('AD1200012030200359100100'));

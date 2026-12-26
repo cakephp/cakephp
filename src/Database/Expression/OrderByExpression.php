@@ -27,8 +27,6 @@ use InvalidArgumentException;
 class OrderByExpression extends QueryExpression
 {
     /**
-     * Constructor
-     *
      * @param \Cake\Database\ExpressionInterface|array|string $conditions The sort columns
      * @param \Cake\Database\TypeMap|array<string, string> $types The types for each column.
      * @param string $conjunction The glue used to join conditions together.
@@ -70,9 +68,9 @@ class OrderByExpression extends QueryExpression
     {
         foreach ($conditions as $key => $val) {
             if (
-                is_string($key) &&
-                is_string($val) &&
-                !in_array(strtoupper($val), ['ASC', 'DESC'], true)
+                is_string($key)
+                && is_string($val)
+                && !in_array(strtoupper($val), ['ASC', 'DESC'], true)
             ) {
                 throw new InvalidArgumentException(
                     sprintf(

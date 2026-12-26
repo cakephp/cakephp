@@ -13,30 +13,6 @@ parameters:
 			path: src/Cache/Engine/RedisEngine.php
 
 		-
-			message: '#^Method Cake\\Cache\\Engine\\RedisEngine\:\:decrement\(\) should return int\|false but returns int\|Redis\|RedisCluster\|false\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Cache/Engine/RedisEngine.php
-
-		-
-			message: '#^Method Cake\\Cache\\Engine\\RedisEngine\:\:increment\(\) should return int\|false but returns int\|Redis\|RedisCluster\|false\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Cache/Engine/RedisEngine.php
-
-		-
-			message: '#^Method Cake\\Cache\\Engine\\RedisEngine\:\:set\(\) should return bool but returns bool\|Redis\|RedisCluster\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Cache/Engine/RedisEngine.php
-
-		-
-			message: '#^Method Cake\\Cache\\Engine\\RedisEngine\:\:set\(\) should return bool but returns bool\|Redis\|RedisCluster\|string\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Cache/Engine/RedisEngine.php
-
-		-
 			message: '#^Unsafe usage of new static\(\)\.$#'
 			identifier: new.static
 			count: 1
@@ -49,22 +25,16 @@ parameters:
 			path: src/Collection/Iterator/NoChildrenIterator.php
 
 		-
+			message: '#^Parameter \#1 \$codepoint of function chr expects int\<0, 255\>, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Command/I18n/Extractor/PhpTranslationFunctionExtractor.php
+
+		-
 			message: '#^Unsafe usage of new static\(\)\.$#'
 			identifier: new.static
 			count: 2
 			path: src/Console/ConsoleOptionParser.php
-
-		-
-			message: '#^Unknown parameter \$components in call to method ReflectionClass\<Cake\\Controller\\Controller\>\:\:newInstance\(\)\.$#'
-			identifier: argument.unknown
-			count: 1
-			path: src/Controller/ControllerFactory.php
-
-		-
-			message: '#^Unknown parameter \$request in call to method ReflectionClass\<Cake\\Controller\\Controller\>\:\:newInstance\(\)\.$#'
-			identifier: argument.unknown
-			count: 1
-			path: src/Controller/ControllerFactory.php
 
 		-
 			message: '#^Unsafe usage of new static\(\)\.$#'
@@ -189,36 +159,6 @@ parameters:
 		-
 			message: '#^Call to method PHPUnit\\Framework\\Assert\:\:assertTrue\(\) with true and ''%%s'' will always evaluate to true\.$#'
 			identifier: method.alreadyNarrowedType
-			count: 1
-			path: src/TestSuite/TestCase.php
-
-		-
-			message: '#^PHPDoc tag @var with type array\<int, mixed\> is not subtype of native type array\{string, string, int\<1, max\>\}\.$#'
-			identifier: varTag.nativeType
-			count: 1
-			path: src/TestSuite/TestCase.php
-
-		-
-			message: '#^PHPDoc tag @var with type array\<string, mixed\> is not subtype of native type array\{explains\: list\<string\>, attrs\: non\-empty\-list\<non\-empty\-string\>\}\.$#'
-			identifier: varTag.nativeType
-			count: 1
-			path: src/TestSuite/TestCase.php
-
-		-
-			message: '#^Parameter \#1 \$methods of method PHPUnit\\Framework\\MockObject\\TestDoubleBuilder\<Cake\\ORM\\Table\>\:\:onlyMethods\(\) expects list\<non\-empty\-string\>, array\<string\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/TestSuite/TestCase.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between null and null will always evaluate to true\.$#'
-			identifier: identical.alwaysTrue
-			count: 1
-			path: src/TestSuite/TestCase.php
-
-		-
-			message: '#^Unreachable statement \- code above always terminates\.$#'
-			identifier: deadCode.unreachable
 			count: 1
 			path: src/TestSuite/TestCase.php
 

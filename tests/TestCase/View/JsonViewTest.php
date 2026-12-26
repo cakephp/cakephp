@@ -27,9 +27,6 @@ use Cake\TestSuite\TestCase;
 use Cake\View\Exception\SerializationFailureException;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-/**
- * JsonViewTest
- */
 class JsonViewTest extends TestCase
 {
     protected function setUp(): void
@@ -218,14 +215,9 @@ class JsonViewTest extends TestCase
 
     /**
      * Test render with a valid string in _serialize.
-     *
-     * @param array $data
-     * @param string|null $serialize
-     * @param int|false|null $jsonOptions
-     * @param string $expected
      */
     #[DataProvider('renderWithoutViewProvider')]
-    public function testRenderWithoutView($data, $serialize, $jsonOptions, $expected): void
+    public function testRenderWithoutView(array $data, string|array|bool $serialize, int|bool|null $jsonOptions, string|bool $expected): void
     {
         $Request = new ServerRequest();
         $Controller = new Controller($Request);

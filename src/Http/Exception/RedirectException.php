@@ -32,8 +32,6 @@ namespace Cake\Http\Exception;
 class RedirectException extends HttpException
 {
     /**
-     * Constructor
-     *
      * @param string $target The URL to redirect to.
      * @param int $code The exception code that will be used as a HTTP status code
      * @param array<non-empty-string, array<string>|string> $headers The headers that should be sent in the unauthorized challenge response.

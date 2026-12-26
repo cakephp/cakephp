@@ -27,8 +27,6 @@ use PHPUnit\Framework\Constraint\Constraint;
 class EventFired extends Constraint
 {
     /**
-     * Constructor
-     *
      * @param \Cake\Event\EventManager $eventManager Event manager to check
      */
     public function __construct(protected EventManager $eventManager)
@@ -45,7 +43,7 @@ class EventFired extends Constraint
      *
      * @param mixed $other Constraint check
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         $list = $this->eventManager->getEventList();
 

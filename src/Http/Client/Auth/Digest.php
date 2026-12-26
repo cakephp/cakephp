@@ -74,8 +74,6 @@ class Digest implements AuthenticationInterface
     protected bool $isSessAlgorithm = false;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Http\Client $client Http client object.
      */
     public function __construct(protected Client $client)

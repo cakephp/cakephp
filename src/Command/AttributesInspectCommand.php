@@ -50,7 +50,7 @@ class AttributesInspectCommand extends Command
      * @param \Cake\Console\ConsoleOptionParser $parser The parser to be defined
      * @return \Cake\Console\ConsoleOptionParser The built parser.
      */
-    public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
+    protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
         $parser = parent::buildOptionParser($parser);
         $parser
@@ -99,7 +99,7 @@ class AttributesInspectCommand extends Command
         $collection = AttributeResolver::collection($configName);
 
         if ($attributeName) {
-            $collection = $collection->withAttributeContains((string)$attributeName);
+            $collection = $collection->withAttributeContains($attributeName);
         } elseif ($className) {
             $collection = $collection->withClassNameContains((string)$className);
         }

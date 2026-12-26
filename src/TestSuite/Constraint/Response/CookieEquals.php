@@ -18,15 +18,11 @@ namespace Cake\TestSuite\Constraint\Response;
 use Cake\Http\Response;
 
 /**
- * CookieEquals
- *
  * @internal
  */
 class CookieEquals extends ResponseBase
 {
     /**
-     * Constructor.
-     *
      * @param \Cake\Http\Response|null $response A response instance.
      * @param string $cookieName Cookie name
      */
@@ -40,7 +36,7 @@ class CookieEquals extends ResponseBase
      *
      * @param mixed $other Expected content
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         $cookie = $this->readCookie($this->cookieName);
 

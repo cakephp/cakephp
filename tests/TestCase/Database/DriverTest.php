@@ -16,6 +16,9 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\Database;
 
+use Cake\Database\Driver\Mysql;
+use Cake\Database\Driver\Postgres;
+use Cake\Database\Driver\Sqlite;
 use Cake\Database\Driver\Sqlserver;
 use Cake\Database\Exception\MissingConnectionException;
 use Cake\Database\Exception\QueryException;
@@ -48,9 +51,6 @@ class DriverTest extends TestCase
      */
     protected $driver;
 
-    /**
-     * Setup.
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -88,9 +88,6 @@ class DriverTest extends TestCase
         }
     }
 
-    /**
-     * Test the constructor.
-     */
     public function testConstructor(): void
     {
         $driver = new StubDriver(['quoteIdentifiers' => true]);
@@ -103,11 +100,9 @@ class DriverTest extends TestCase
     /**
      * Test schemaValue().
      * Uses a provider for all the different values we can pass to the method.
-     *
-     * @param mixed $input
      */
     #[DataProvider('schemaValueProvider')]
-    public function testSchemaValue($input, string $expected): void
+    public function testSchemaValue(mixed $input, string $expected): void
     {
         $result = $this->driver->schemaValue($input);
         $this->assertSame($expected, $result);
@@ -170,6 +165,58 @@ class DriverTest extends TestCase
         $this->driver->connect();
 
         $this->assertTrue($this->driver->isConnected());
+    }
+
+    /**
+     * @return array<string, array{class-string<\Cake\Database\Driver>, array<string, mixed>}>
+     */
+    public static function failingSetupProvider(): array
+    {
+        $init = ['init' => ['SET broken']];
+
+        return [
+            'mysql init' => [Mysql::class, $init],
+            'postgres init' => [Postgres::class, ['encoding' => '', 'schema' => ''] + $init],
+            'postgres schema' => [Postgres::class, ['encoding' => '', 'schema' => 'broken']],
+            'sqlite init' => [Sqlite::class, ['database' => ':memory:'] + $init],
+            'sqlserver init' => [Sqlserver::class, ['encoding' => ''] + $init],
+            'sqlserver settings' => [Sqlserver::class, ['encoding' => '', 'settings' => ['broken' => 'ON']]],
+        ];
+    }
+
+    /**
+     * A connection whose setup failed must not be used by later statements.
+     *
+     * @param class-string<\Cake\Database\Driver> $class
+     * @param array<string, mixed> $config
+     */
+    #[DataProvider('failingSetupProvider')]
+    public function testConnectDiscardsConnectionOnFailedSetup(string $class, array $config): void
+    {
+        $this->skipIf(
+            $class === Mysql::class && !extension_loaded('pdo_mysql'),
+            'Skipping as MySQL extension is missing',
+        );
+
+        $pdo = Mockery::mock(PDO::class);
+        $pdo->shouldReceive('quote')->andReturnArg(0);
+        $pdo->shouldReceive('exec')->twice()->andThrow(new PDOException('setup failed'));
+
+        $driver = Mockery::mock($class)
+            ->makePartial()
+            ->shouldAllowMockingProtectedMethods();
+        $driver->__construct($config);
+        $driver->shouldReceive('createPdo')->twice()->andReturn($pdo);
+
+        for ($i = 0; $i < 2; $i++) {
+            try {
+                $driver->connect();
+                $this->fail('The setup error should be thrown on every attempt');
+            } catch (PDOException $e) {
+                $this->assertSame('setup failed', $e->getMessage());
+            }
+            $this->assertFalse($driver->isConnected());
+        }
     }
 
     /**

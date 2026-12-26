@@ -339,11 +339,11 @@ class PostgresSchemaDialect extends SchemaDialect
         }
 
         // Remove quotes and postgres casts
-        return preg_replace(
-            "/^'(.*)'(?:::.*)$/",
-            '$1',
-            $default,
-        );
+        if (preg_match("/^'(.*)'(?:::.*)$/s", $default, $matches)) {
+            return str_replace("''", "'", $matches[1]);
+        }
+
+        return $default;
     }
 
     /**
@@ -605,6 +605,9 @@ class PostgresSchemaDialect extends SchemaDialect
         if ($clause === 'c') {
             return TableSchema::ACTION_CASCADE;
         }
+        if ($clause === 'd') {
+            return TableSchema::ACTION_SET_DEFAULT;
+        }
 
         return TableSchema::ACTION_SET_NULL;
     }
@@ -651,8 +654,9 @@ class PostgresSchemaDialect extends SchemaDialect
         ];
         $primaryKey = $schema->getPrimaryKey();
         if (
-            in_array($data['type'], $autoIncrementTypes, true) &&
-            $primaryKey === [$name] && $name === 'id'
+            in_array($data['type'], $autoIncrementTypes, true)
+            && $primaryKey === [$name]
+            && $name === 'id'
         ) {
             $data['autoIncrement'] = true;
         }
@@ -737,10 +741,10 @@ class PostgresSchemaDialect extends SchemaDialect
             $out .= ' TEXT';
             $foundType = true;
         } elseif (
-            $column['type'] === TableSchemaInterface::TYPE_STRING ||
-            (
-                $column['type'] === TableSchemaInterface::TYPE_TEXT &&
-                $column['length'] === TableSchema::LENGTH_TINY
+            $column['type'] === TableSchemaInterface::TYPE_STRING
+            || (
+                $column['type'] === TableSchemaInterface::TYPE_TEXT
+                && $column['length'] === TableSchema::LENGTH_TINY
             )
         ) {
             $out .= ' VARCHAR';
@@ -779,10 +783,10 @@ class PostgresSchemaDialect extends SchemaDialect
         }
 
         if (
-            $column['type'] === TableSchemaInterface::TYPE_DECIMAL &&
-            (
-                isset($column['length']) ||
-                isset($column['precision'])
+            $column['type'] === TableSchemaInterface::TYPE_DECIMAL
+            && (
+                isset($column['length'])
+                || isset($column['precision'])
             )
         ) {
             $out .= '(' . $column['length'] . ',' . (int)$column['precision'] . ')';
@@ -812,10 +816,10 @@ class PostgresSchemaDialect extends SchemaDialect
             $currentDefault = $this->currentDateTimeDefault($column);
         }
         if (
-            isset($column['default']) &&
-            in_array($column['type'], $datetimeTypes, true) &&
-            is_string($column['default']) &&
-            strtolower($column['default']) === 'current_timestamp'
+            isset($column['default'])
+            && in_array($column['type'], $datetimeTypes, true)
+            && is_string($column['default'])
+            && strtolower($column['default']) === 'current_timestamp'
         ) {
             $out .= ' DEFAULT CURRENT_TIMESTAMP';
         } elseif ($currentDefault !== null) {

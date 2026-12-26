@@ -137,9 +137,6 @@ class RulesCheckerTest extends TestCase
         $this->assertEquals(['ruleName' => 'invalid'], $entity->getError('name'));
     }
 
-    /**
-     * Test adding rule with name
-     */
     public function testAddingRuleWithName(): void
     {
         $entity = new Entity([

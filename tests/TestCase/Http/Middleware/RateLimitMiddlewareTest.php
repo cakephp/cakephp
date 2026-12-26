@@ -44,7 +44,7 @@ class RateLimitMiddlewareTest extends TestCase
     /**
      * setUp method
      */
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -61,7 +61,7 @@ class RateLimitMiddlewareTest extends TestCase
     /**
      * tearDown method
      */
-    public function tearDown(): void
+    protected function tearDown(): void
     {
         parent::tearDown();
         DateTime::setTestNow($this->testNow);
@@ -182,9 +182,6 @@ class RateLimitMiddlewareTest extends TestCase
         $middleware->process($request1, $this->handler);
     }
 
-    /**
-     * Test cost callback
-     */
     public function testCostCallback(): void
     {
         $middleware = new RateLimitMiddleware([

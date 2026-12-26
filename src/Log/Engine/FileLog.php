@@ -149,8 +149,6 @@ class FileLog extends BaseLog
     }
 
     /**
-     * Get filename
-     *
      * @param string $level The level of log.
      * @return string File name
      */
@@ -185,8 +183,8 @@ class FileLog extends BaseLog
         clearstatcache(true, $filePath);
 
         if (
-            !is_file($filePath) ||
-            filesize($filePath) < $this->size
+            !is_file($filePath)
+            || filesize($filePath) < $this->size
         ) {
             return null;
         }

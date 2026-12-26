@@ -17,8 +17,6 @@ use PHPUnit\Framework\Constraint\Constraint;
 class EventFiredWith extends Constraint
 {
     /**
-     * Constructor
-     *
      * @param \Cake\Event\EventManager $eventManager Event manager to check
      * @param string $dataKey Data key
      * @param mixed $dataValue Data value
@@ -41,7 +39,7 @@ class EventFiredWith extends Constraint
      * @param mixed $other Constraint check
      * @throws \PHPUnit\Framework\AssertionFailedError
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         $eventGroup = [];
         $list = $this->eventManager->getEventList();

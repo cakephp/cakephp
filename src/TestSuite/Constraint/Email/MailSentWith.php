@@ -17,8 +17,6 @@ declare(strict_types=1);
 namespace Cake\TestSuite\Constraint\Email;
 
 /**
- * MailSentWith
- *
  * @internal
  */
 class MailSentWith extends MailConstraintBase
@@ -26,8 +24,6 @@ class MailSentWith extends MailConstraintBase
     protected string $method;
 
     /**
-     * Constructor
-     *
      * @param int|null $at At
      * @param string|null $method Method
      */
@@ -45,7 +41,7 @@ class MailSentWith extends MailConstraintBase
      *
      * @param mixed $other Constraint check
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         $emails = $this->getMessages();
         foreach ($emails as $email) {

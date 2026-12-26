@@ -38,6 +38,7 @@ use Cake\Database\TypeFactory;
 use Cake\Database\TypeMap;
 use Cake\Database\ValueBinder;
 use Cake\Datasource\ConnectionManager;
+use Cake\Error\Debugger;
 use Cake\I18n\DateTime;
 use Cake\Test\TestCase\Database\QueryAssertsTrait;
 use Cake\TestSuite\TestCase;
@@ -1304,7 +1305,7 @@ class SelectQueryTest extends TestCase
         $query->select(['id'])
             ->from('articles')
             ->where([
-                'id' => 'Cake\Error\Debugger::dump',
+                'id' => Debugger::class . '::dump',
                 'title' => ['Cake\Error\Debugger', 'dump'],
                 'author_id' => function (ExpressionInterface $exp): int {
                     return 1;
@@ -3113,6 +3114,19 @@ class SelectQueryTest extends TestCase
 
         $query = new SelectQuery($this->connection);
         $result = $query
+            ->select([
+                'identifier' => $query->func()->dateDiff(['created' => 'identifier', '2007-03-15']),
+                'expression' => $query->func()->dateDiff([$query->func()->coalesce(['created' => 'identifier', '2007-01-01']), '2007-03-15']),
+            ])
+            ->from('comments')
+            ->where(['created' => '2007-03-18 10:45:23'])
+            ->execute()
+            ->fetchAll('assoc');
+        $this->assertSame(3, abs((int)$result[0]['identifier']));
+        $this->assertSame(3, abs((int)$result[0]['expression']));
+
+        $query = new SelectQuery($this->connection);
+        $result = $query
             ->select(['d' => $query->func()->now('date')])
             ->execute();
 
@@ -3152,7 +3166,10 @@ class SelectQueryTest extends TestCase
                 'wd' => $query->func()->weekday('created'),
                 'dow' => $query->func()->dayOfWeek('created'),
                 'addDays' => $query->func()->dateAdd('created', 2, 'day'),
-                'substractYears' => $query->func()->dateAdd('created', -2, 'year'),
+                'subtractYears' => $query->func()->dateAdd('created', -2, 'year'),
+                'addHours' => $query->func()->dateAdd('created', 5, 'hour'),
+                'addWeeks' => $query->func()->dateAdd('created', 2, 'week'),
+                'subtractWeeks' => $query->func()->dateAdd('created', -1, 'week'),
             ])
             ->from('comments')
             ->where(['created' => '2007-03-18 10:45:23'])
@@ -3160,7 +3177,10 @@ class SelectQueryTest extends TestCase
             ->fetchAll('assoc');
 
         $result[0]['addDays'] = substr($result[0]['addDays'], 0, 10);
-        $result[0]['substractYears'] = substr($result[0]['substractYears'], 0, 10);
+        $result[0]['subtractYears'] = substr($result[0]['subtractYears'], 0, 10);
+        $result[0]['addHours'] = substr($result[0]['addHours'], 0, 19);
+        $result[0]['addWeeks'] = substr((string)$result[0]['addWeeks'], 0, 19);
+        $result[0]['subtractWeeks'] = substr((string)$result[0]['subtractWeeks'], 0, 19);
 
         $expected = [
             'd' => 18,
@@ -3172,7 +3192,10 @@ class SelectQueryTest extends TestCase
             'wd' => 1, // Sunday
             'dow' => 1,
             'addDays' => '2007-03-20',
-            'substractYears' => '2005-03-18',
+            'subtractYears' => '2005-03-18',
+            'addHours' => '2007-03-18 15:45:23',
+            'addWeeks' => '2007-04-01 10:45:23',
+            'subtractWeeks' => '2007-03-11 10:45:23',
         ];
 
         $driver = $this->connection->getDriver();

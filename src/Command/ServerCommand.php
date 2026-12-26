@@ -118,8 +118,6 @@ class ServerCommand extends Command
     }
 
     /**
-     * Execute.
-     *
      * @return int The exit code
      */
     public function execute(): int
@@ -138,8 +136,6 @@ class ServerCommand extends Command
     }
 
     /**
-     * Runs the command.
-     *
      * @param string $command The command to run
      * @return int The exit code
      */
@@ -191,7 +187,7 @@ class ServerCommand extends Command
      *
      * @param \Cake\Console\ConsoleOptionParser $parser The option parser to update
      */
-    public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
+    protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
         $parser->setDescription([
             static::getDescription(),

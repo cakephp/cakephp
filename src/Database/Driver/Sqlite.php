@@ -21,15 +21,14 @@ use Cake\Database\Enum\DriverFeature;
 use Cake\Database\Expression\FunctionExpression;
 use Cake\Database\Expression\StringAggExpression;
 use Cake\Database\Expression\TupleComparison;
+use Cake\Database\ExpressionInterface;
 use Cake\Database\Schema\SchemaDialect;
 use Cake\Database\Schema\SqliteSchemaDialect;
 use Cake\Database\Statement\SqliteStatement;
 use InvalidArgumentException;
 use PDO;
+use Throwable;
 
-/**
- * Class Sqlite
- */
 class Sqlite extends Driver
 {
     use TupleComparisonTranslatorTrait;
@@ -147,10 +146,17 @@ class Sqlite extends Driver
             // phpcs:enable
         }
 
-        if (!empty($config['init'])) {
-            foreach ((array)$config['init'] as $command) {
-                $this->pdo->exec($command);
+        try {
+            if (!empty($config['init'])) {
+                foreach ((array)$config['init'] as $command) {
+                    $this->pdo->exec($command);
+                }
             }
+        } catch (Throwable $e) {
+            // Otherwise the next statement would use a partially configured connection.
+            $this->disconnect();
+
+            throw $e;
         }
     }
 
@@ -263,6 +269,13 @@ class Sqlite extends Driver
                     ->setName('ROUND')
                     ->setConjunction('-')
                     ->iterateParts(function ($p): FunctionExpression {
+                        if (is_string($p)) {
+                            return new FunctionExpression('JULIANDAY', [$p => 'literal']);
+                        }
+                        if ($p instanceof ExpressionInterface) {
+                            return new FunctionExpression('JULIANDAY', [$p]);
+                        }
+
                         return new FunctionExpression('JULIANDAY', [$p['value']], [$p['type']]);
                     });
                 break;
@@ -270,9 +283,11 @@ class Sqlite extends Driver
                 $expression->setName('DATETIME')->add(["'now'" => 'literal']);
                 break;
             case 'RAND':
+                // RANDOM() returns a 64-bit integer. Its lower 53 bits (& 2^53 - 1), the precision of a float,
+                // divided by 2^53 give a float in [0, 1)
                 $expression
-                    ->setName('ABS')
-                    ->add(['RANDOM() % 1' => 'literal'], [], true);
+                    ->setName('')
+                    ->add(['(RANDOM() & 9007199254740991) / 9007199254740992.0' => 'literal'], [], true);
                 break;
             case 'CURRENT_DATE':
                 $expression->setName('DATE')->add(["'now'" => 'literal']);
@@ -297,10 +312,15 @@ class Sqlite extends Driver
                 break;
             case 'DATE_ADD':
                 $expression
-                    ->setName('DATE')
+                    ->setName('DATETIME')
                     ->setConjunction(',')
                     ->iterateParts(function ($p, $key) {
                         if ($key === 1) {
+                            // SQLite has no modifier for weeks
+                            if (is_string($p) && preg_match('/^(-?[0-9]+) weeks?$/i', $p, $matches)) {
+                                $p = (int)$matches[1] * 7 . ' days';
+                            }
+
                             return ['value' => $p, 'type' => null];
                         }
 

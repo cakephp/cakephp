@@ -85,9 +85,6 @@ class HasManyTest extends TestCase
      */
     protected $autoQuote;
 
-    /**
-     * Set up
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -470,8 +467,8 @@ class HasManyTest extends TestCase
         foreach ($select as $key => $field) {
             // Check if the field contains author_id (handles both quoted and non-quoted)
             if (
-                str_contains((string)$field, 'author_id') ||
-                str_contains((string)$key, 'author_id')
+                str_contains((string)$field, 'author_id')
+                || str_contains((string)$key, 'author_id')
             ) {
                 $hasAuthorId = true;
                 break;
@@ -1269,7 +1266,7 @@ class HasManyTest extends TestCase
      * @param mixed $value Empty value.
      */
     #[DataProvider('emptySetDataProvider')]
-    public function testSaveAssociatedEmptySetWithAppendStrategyDoesNotAffectAssociatedRecordsOnCreate($value): void
+    public function testSaveAssociatedEmptySetWithAppendStrategyDoesNotAffectAssociatedRecordsOnCreate(mixed $value): void
     {
         $articles = $this->getTableLocator()->get('Articles');
         $association = $articles->hasMany('Comments', [
@@ -1294,7 +1291,7 @@ class HasManyTest extends TestCase
      * @param mixed $value Empty value.
      */
     #[DataProvider('emptySetDataProvider')]
-    public function testSaveAssociatedEmptySetWithAppendStrategyDoesNotAffectAssociatedRecordsOnUpdate($value): void
+    public function testSaveAssociatedEmptySetWithAppendStrategyDoesNotAffectAssociatedRecordsOnUpdate(mixed $value): void
     {
         $articles = $this->getTableLocator()->get('Articles');
         $association = $articles->hasMany('Comments', [
@@ -1324,7 +1321,7 @@ class HasManyTest extends TestCase
      * @param mixed $value Empty value.
      */
     #[DataProvider('emptySetDataProvider')]
-    public function testSaveAssociatedEmptySetWithReplaceStrategyDoesNotAffectAssociatedRecordsOnCreate($value): void
+    public function testSaveAssociatedEmptySetWithReplaceStrategyDoesNotAffectAssociatedRecordsOnCreate(mixed $value): void
     {
         $articles = $this->getTableLocator()->get('Articles');
         $association = $articles->hasMany('Comments', [
@@ -1349,7 +1346,7 @@ class HasManyTest extends TestCase
      * @param mixed $value Empty value.
      */
     #[DataProvider('emptySetDataProvider')]
-    public function testSaveAssociatedEmptySetWithReplaceStrategyRemovesAssociatedRecordsOnUpdate($value): void
+    public function testSaveAssociatedEmptySetWithReplaceStrategyRemovesAssociatedRecordsOnUpdate(mixed $value): void
     {
         $articles = $this->getTableLocator()->get('Articles');
         $association = $articles->hasMany('Comments', [
@@ -1952,8 +1949,8 @@ class HasManyTest extends TestCase
 
         foreach ($logs as $log) {
             if (
-                str_contains($log, 'FROM articles') ||
-                str_contains($log, 'FROM unique_items')
+                str_contains($log, 'FROM articles')
+                || str_contains($log, 'FROM unique_items')
             ) {
                 $this->assertStringContainsString('role=read', $log);
             }

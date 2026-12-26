@@ -198,9 +198,6 @@ class CommandCollectionTest extends TestCase
         $collection->replace($oldName, $newName, RoutesCommand::class);
     }
 
-    /**
-     * Test has
-     */
     public function testHas(): void
     {
         $collection = new CommandCollection();
@@ -208,9 +205,6 @@ class CommandCollectionTest extends TestCase
         $this->assertTrue($collection->has('routes'));
     }
 
-    /**
-     * Test get
-     */
     public function testGet(): void
     {
         $collection = new CommandCollection();
@@ -218,9 +212,6 @@ class CommandCollectionTest extends TestCase
         $this->assertSame(RoutesCommand::class, $collection->get('routes'));
     }
 
-    /**
-     * Test get invalid
-     */
     public function testGetInvalid(): void
     {
         $collection = new CommandCollection();
@@ -228,9 +219,6 @@ class CommandCollectionTest extends TestCase
         $collection->get('invalid');
     }
 
-    /**
-     * test getIterator
-     */
     public function testGetIterator(): void
     {
         $in = [
@@ -416,9 +404,6 @@ class CommandCollectionTest extends TestCase
         $collection->discoverDirectory('/no/such/dir', 'App\Command\\', '');
     }
 
-    /**
-     * Test keys
-     */
     public function testKeys(): void
     {
         $collection = new CommandCollection();

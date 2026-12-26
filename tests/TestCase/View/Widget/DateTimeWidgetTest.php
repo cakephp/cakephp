@@ -71,11 +71,9 @@ class DateTimeWidgetTest extends TestCase
 
     /**
      * test rendering selected values.
-     *
-     * @param mixed $selected
      */
     #[DataProvider('selectedValuesProvider')]
-    public function testRenderValid($selected): void
+    public function testRenderValid(DateTime|string|int $selected): void
     {
         $result = $this->DateTime->render(['val' => $selected], $this->context);
         $expected = [
@@ -89,9 +87,6 @@ class DateTimeWidgetTest extends TestCase
         $this->assertHtml($expected, $result);
     }
 
-    /**
-     * testTimezoneOption
-     */
     public function testTimezoneOption(): void
     {
         $result = $this->DateTime->render([
@@ -216,9 +211,6 @@ class DateTimeWidgetTest extends TestCase
         $this->assertStringContainsString('<span>some help</span>', $result);
     }
 
-    /**
-     * testRenderInvalidTypeException
-     */
     public function testRenderInvalidTypeException(): void
     {
         $this->expectException('InvalidArgumentException');

@@ -29,8 +29,6 @@ use RuntimeException;
 class Column
 {
     /**
-     * Constructor.
-     *
      * @param string $name Name of the column
      * @param string $type Type of the column
      * @param bool $null Whether the column allows null values
@@ -636,7 +634,7 @@ class Column
             }
 
             $method = 'set' . ucfirst($attribute);
-            $this->$method($value);
+            $this->{$method}($value);
         }
 
         return $this;

@@ -18,15 +18,11 @@ namespace Cake\TestSuite\Constraint\View;
 use PHPUnit\Framework\Constraint\Constraint;
 
 /**
- * TemplateFileEquals
- *
  * @internal
  */
 class TemplateFileEquals extends Constraint
 {
     /**
-     * Constructor
-     *
      * @param string $filename Template file name
      */
     public function __construct(protected string $filename)
@@ -38,7 +34,7 @@ class TemplateFileEquals extends Constraint
      *
      * @param mixed $other Expected filename
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return str_contains($this->filename, $other);
     }

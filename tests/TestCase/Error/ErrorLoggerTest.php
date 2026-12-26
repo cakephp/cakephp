@@ -33,14 +33,14 @@ class ErrorLoggerTest extends TestCase
 {
     protected ErrorLogger $logger;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
         Log::drop('test_error');
         $this->logger = new ErrorLogger();
     }
 
-    public function tearDown(): void
+    protected function tearDown(): void
     {
         parent::tearDown();
         Log::drop('test_error');

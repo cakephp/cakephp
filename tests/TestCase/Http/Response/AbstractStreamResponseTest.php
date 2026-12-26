@@ -49,7 +49,7 @@ class AbstractStreamResponseTest extends TestCase
     {
         ob_start();
         try {
-            (string)$response->getBody();
+            $response->getBody()->__toString();
         } catch (Throwable $exception) {
             ob_end_clean();
 

@@ -16,8 +16,6 @@ declare(strict_types=1);
 namespace Cake\Console\TestSuite\Constraint;
 
 /**
- * ContentsContain
- *
  * @internal
  */
 class ContentsContain extends ContentsBase
@@ -27,7 +25,7 @@ class ContentsContain extends ContentsBase
      *
      * @param mixed $other Expected
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return mb_strpos($this->contents, $other) !== false;
     }

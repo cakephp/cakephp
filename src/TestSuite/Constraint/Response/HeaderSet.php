@@ -18,15 +18,11 @@ namespace Cake\TestSuite\Constraint\Response;
 use Psr\Http\Message\ResponseInterface;
 
 /**
- * HeaderSet
- *
  * @internal
  */
 class HeaderSet extends ResponseBase
 {
     /**
-     * Constructor.
-     *
      * @param \Psr\Http\Message\ResponseInterface|null $response A response instance.
      * @param string $headerName Header name
      */
@@ -40,7 +36,7 @@ class HeaderSet extends ResponseBase
      *
      * @param mixed $other Expected content
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return $this->response->hasHeader($this->headerName);
     }

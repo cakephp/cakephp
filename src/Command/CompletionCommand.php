@@ -54,7 +54,7 @@ class CompletionCommand extends Command implements CommandCollectionAwareInterfa
      *
      * @param \Cake\Console\ConsoleOptionParser $parser The parser to build
      */
-    public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
+    protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
         $modes = [
             'commands' => 'Output a list of available commands',
@@ -139,8 +139,8 @@ class CompletionCommand extends Command implements CommandCollectionAwareInterfa
             if (!$verbose && str_contains($commandName, '.')) {
                 $shortName = explode('.', $commandName)[1];
                 if (
-                    isset($commandClasses[$shortName], $commandClasses[$commandName]) &&
-                    $commandClasses[$shortName] === $commandClasses[$commandName]
+                    isset($commandClasses[$shortName], $commandClasses[$commandName])
+                    && $commandClasses[$shortName] === $commandClasses[$commandName]
                 ) {
                     continue;
                 }

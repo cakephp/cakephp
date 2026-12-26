@@ -29,8 +29,6 @@ use Psr\Http\Message\RequestInterface;
 class ClientEvent extends Event
 {
     /**
-     * Constructor
-     *
      * @param string $name Name of the event
      * @param \Cake\Http\Client $subject The Http Client instance this event applies to.
      * @param array $data Any value you wish to be transported
@@ -92,8 +90,6 @@ class ClientEvent extends Event
     }
 
     /**
-     * Set the adapter options.
-     *
      * @param array<string, mixed> $options Options for the adapter.
      * @return $this
      */
@@ -105,8 +101,6 @@ class ClientEvent extends Event
     }
 
     /**
-     * Get the adapter options.
-     *
      * @return array<string, mixed>
      */
     public function getAdapterOptions(): array

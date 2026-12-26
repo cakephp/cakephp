@@ -27,8 +27,6 @@ class ClassNode implements NodeInterface
     private array $properties = [];
 
     /**
-     * Constructor
-     *
      * @param string $class The class name
      * @param int $id The reference id of this object in the DumpContext
      */
@@ -37,8 +35,6 @@ class ClassNode implements NodeInterface
     }
 
     /**
-     * Add a property
-     *
      * @param \Cake\Error\Debug\PropertyNode $node The property to add.
      */
     public function addProperty(PropertyNode $node): void

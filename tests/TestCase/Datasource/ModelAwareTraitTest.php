@@ -38,9 +38,6 @@ class ModelAwareTraitTest extends TestCase
         FactoryLocator::drop('Test');
     }
 
-    /**
-     * Test set modelClass
-     */
     public function testSetModelClass(): void
     {
         $stub = new Stub();

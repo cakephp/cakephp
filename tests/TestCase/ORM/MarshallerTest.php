@@ -73,9 +73,6 @@ class MarshallerTest extends TestCase
      */
     protected $articleTags;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -101,9 +98,6 @@ class MarshallerTest extends TestCase
         $this->articleTags->setEntityClass(OpenArticleEntity::class);
     }
 
-    /**
-     * Teardown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -1536,11 +1530,9 @@ class MarshallerTest extends TestCase
 
     /**
      * Test merging empty values into an entity.
-     *
-     * @param mixed $value
      */
     #[DataProvider('emptyProvider')]
-    public function testMergeFalseyValues($value): void
+    public function testMergeFalseyValues(int|string $value): void
     {
         $marshall = new Marshaller($this->articles);
         $entity = new Entity();

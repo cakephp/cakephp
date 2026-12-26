@@ -61,10 +61,22 @@ message = "Unsafe use of error control operator `@`."
 count = 4
 
 [[issues]]
+file = "src/Cache/Engine/RedisEngine.php"
+code = "no-negated-ternary"
+message = "Negated ternary condition."
+count = 1
+
+[[issues]]
 file = "src/Collection/CollectionInterface.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
-count = 3
+count = 4
+
+[[issues]]
+file = "src/Collection/CollectionTrait.php"
+code = "inline-variable-return"
+message = "Variable assignment can be inlined into the return statement."
+count = 6
 
 [[issues]]
 file = "src/Collection/CollectionTrait.php"
@@ -133,15 +145,33 @@ message = "This closure does not use `$this` and should be declared static."
 count = 1
 
 [[issues]]
-file = "src/Command/I18nExtractCommand.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
+file = "src/Command/I18n/Extractor/EnumLabelAttributeExtractor.php"
+code = "no-negated-ternary"
+message = "Negated ternary condition."
 count = 1
 
 [[issues]]
+file = "src/Command/I18n/Extractor/PhpTranslationFunctionExtractor.php"
+code = "no-insecure-comparison"
+message = "Insecure comparison of sensitive data."
+count = 2
+
+[[issues]]
+file = "src/Command/I18n/MessageCatalog.php"
+code = "no-multi-assignments"
+message = "Avoid multiple assignments in a single statement."
+count = 1
+
+[[issues]]
+file = "src/Command/I18n/Writer/PotWriter.php"
+code = "no-boolean-flag-parameter"
+message = "Avoid boolean flag parameters."
+count = 2
+
+[[issues]]
 file = "src/Command/I18nExtractCommand.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
+code = "excessive-method-length"
+message = "Method is too long."
 count = 1
 
 [[issues]]
@@ -290,6 +320,12 @@ count = 1
 
 [[issues]]
 file = "src/Controller/ControllerFactory.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "src/Controller/ControllerFactory.php"
 code = "tagged-todo"
 message = "TODO should be tagged with (@username) or (#issue)."
 count = 1
@@ -404,12 +440,6 @@ count = 1
 
 [[issues]]
 file = "src/Database/Driver/Sqlite.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "src/Database/Driver/Sqlite.php"
 code = "prefer-static-closure"
 message = "This closure does not use `$this` and should be declared static."
 count = 2
@@ -442,6 +472,12 @@ count = 1
 file = "src/Database/Expression/FunctionExpression.php"
 code = "no-sprintf-concat"
 message = "String concatenation with `sprintf` can be simplified."
+count = 1
+
+[[issues]]
+file = "src/Database/Expression/QueryExpression.php"
+code = "excessive-method-length"
+message = "Method is too long."
 count = 1
 
 [[issues]]
@@ -505,6 +541,18 @@ message = "TODO should be tagged with (@username) or (#issue)."
 count = 1
 
 [[issues]]
+file = "src/Database/Schema/MariadbSchemaDialect.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "src/Database/Schema/MysqlSchemaDialect.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 2
+
+[[issues]]
 file = "src/Database/Schema/MysqlSchemaDialect.php"
 code = "no-sprintf-concat"
 message = "String concatenation with `sprintf` can be simplified."
@@ -515,6 +563,12 @@ file = "src/Database/Schema/MysqlSchemaDialect.php"
 code = "tagged-todo"
 message = "TODO should be tagged with (@username) or (#issue)."
 count = 2
+
+[[issues]]
+file = "src/Database/Schema/PostgresSchemaDialect.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
 
 [[issues]]
 file = "src/Database/Schema/PostgresSchemaDialect.php"
@@ -536,9 +590,21 @@ count = 1
 
 [[issues]]
 file = "src/Database/Schema/SqliteSchemaDialect.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 2
+
+[[issues]]
+file = "src/Database/Schema/SqliteSchemaDialect.php"
 code = "tagged-todo"
 message = "TODO should be tagged with (@username) or (#issue)."
 count = 1
+
+[[issues]]
+file = "src/Database/Schema/SqlserverSchemaDialect.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 2
 
 [[issues]]
 file = "src/Database/Schema/SqlserverSchemaDialect.php"
@@ -649,9 +715,45 @@ message = "Avoid boolean flag parameters."
 count = 1
 
 [[issues]]
+file = "src/Datasource/Paging/CursorPaginator.php"
+code = "inline-variable-return"
+message = "Variable assignment can be inlined into the return statement."
+count = 1
+
+[[issues]]
+file = "src/Datasource/Paging/CursorPaginator.php"
+code = "no-boolean-flag-parameter"
+message = "Avoid boolean flag parameters."
+count = 2
+
+[[issues]]
+file = "src/Datasource/Paging/CursorPaginator.php"
+code = "no-negated-ternary"
+message = "Negated ternary condition."
+count = 1
+
+[[issues]]
+file = "src/Datasource/Paging/CursorPaginator.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "src/Datasource/Paging/NumericPaginator.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
 file = "src/Datasource/Paging/NumericPaginator.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
+count = 1
+
+[[issues]]
+file = "src/Datasource/Paging/NumericPaginator.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
 count = 1
 
 [[issues]]
@@ -731,6 +833,12 @@ file = "src/Form/FormProtector.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
 count = 1
+
+[[issues]]
+file = "src/Form/FormProtector.php"
+code = "no-redundant-math"
+message = "Redundant multiplication by `-1`: multiplication by -1 is equivalent to negation."
+count = 2
 
 [[issues]]
 file = "src/Form/FormProtector.php"
@@ -892,7 +1000,7 @@ count = 22
 file = "src/I18n/RelativeTimeFormatter.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
-count = 2
+count = 1
 
 [[issues]]
 file = "src/I18n/TranslatorRegistry.php"
@@ -923,6 +1031,18 @@ file = "src/Lock/Engine/MemcachedLockEngine.php"
 code = "no-insecure-comparison"
 message = "Insecure comparison of sensitive data."
 count = 2
+
+[[issues]]
+file = "src/Mailer/Message.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "src/Mailer/Message.php"
+code = "no-boolean-flag-parameter"
+message = "Avoid boolean flag parameters."
+count = 1
 
 [[issues]]
 file = "src/Mailer/Message.php"
@@ -970,7 +1090,7 @@ count = 1
 file = "src/ORM/Association.php"
 code = "prefer-static-closure"
 message = "This arrow function does not use `$this` and should be declared static."
-count = 1
+count = 2
 
 [[issues]]
 file = "src/ORM/Association.php"
@@ -1136,8 +1256,20 @@ count = 3
 
 [[issues]]
 file = "src/ORM/Query/SelectQuery.php"
+code = "inline-variable-return"
+message = "Variable assignment can be inlined into the return statement."
+count = 1
+
+[[issues]]
+file = "src/ORM/Query/SelectQuery.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
+count = 1
+
+[[issues]]
+file = "src/ORM/ResultSetFactory.php"
+code = "excessive-method-length"
+message = "Method is too long."
 count = 1
 
 [[issues]]
@@ -1190,6 +1322,12 @@ count = 1
 
 [[issues]]
 file = "src/Routing/Route/Route.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "src/Routing/Route/Route.php"
 code = "no-redundant-math"
 message = "Redundant multiplication by `-1`: multiplication by -1 is equivalent to negation."
 count = 1
@@ -1216,6 +1354,12 @@ count = 2
 file = "src/Routing/RouteCollection.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
+count = 1
+
+[[issues]]
+file = "src/Routing/Router.php"
+code = "excessive-method-length"
+message = "Method is too long."
 count = 1
 
 [[issues]]
@@ -1322,6 +1466,12 @@ count = 1
 
 [[issues]]
 file = "src/TestSuite/TestCase.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "src/TestSuite/TestCase.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
 count = 6
@@ -1330,7 +1480,7 @@ count = 6
 file = "src/TestSuite/TestCase.php"
 code = "prefer-static-closure"
 message = "This closure does not use `$this` and should be declared static."
-count = 1
+count = 2
 
 [[issues]]
 file = "src/Utility/Filesystem.php"
@@ -1360,6 +1510,12 @@ count = 1
 file = "src/Utility/Fs/Path.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
+count = 1
+
+[[issues]]
+file = "src/Utility/Hash.php"
+code = "excessive-method-length"
+message = "Method is too long."
 count = 1
 
 [[issues]]
@@ -1444,7 +1600,7 @@ count = 1
 file = "src/Validation/Validation.php"
 code = "prefer-static-closure"
 message = "This arrow function does not use `$this` and should be declared static."
-count = 2
+count = 1
 
 [[issues]]
 file = "src/Validation/Validation.php"
@@ -1502,6 +1658,12 @@ count = 2
 
 [[issues]]
 file = "src/View/Helper/FormHelper.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 3
+
+[[issues]]
+file = "src/View/Helper/FormHelper.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
 count = 1
@@ -1538,9 +1700,21 @@ count = 1
 
 [[issues]]
 file = "src/View/Helper/TreeHelper.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "src/View/Helper/TreeHelper.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
 count = 3
+
+[[issues]]
+file = "src/View/Helper/TreeHelper.php"
+code = "no-negated-ternary"
+message = "Negated ternary condition."
+count = 1
 
 [[issues]]
 file = "src/View/StringTemplate.php"

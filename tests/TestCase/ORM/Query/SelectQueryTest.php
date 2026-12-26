@@ -1896,6 +1896,29 @@ class SelectQueryTest extends TestCase
     }
 
     /**
+     * Test that RAND() does not always return the same value.
+     *
+     * Each value comes from its own query, as SQL Server evaluates RAND() once per query.
+     */
+    public function testSelectRandomIsNotConstant(): void
+    {
+        $table = $this->getTableLocator()->get('articles');
+
+        $values = [];
+        for ($i = 0; $i < 3; $i++) {
+            $query = $table->selectQuery();
+            $values[] = $query
+                ->select(['s' => $query->func()->rand()])
+                ->limit(1)
+                ->all()
+                ->extract('s')
+                ->first();
+        }
+
+        $this->assertGreaterThan(1, count(array_unique($values)));
+    }
+
+    /**
      * Test update method.
      */
     public function testUpdate(): void
@@ -1963,9 +1986,6 @@ class SelectQueryTest extends TestCase
         $this->assertGreaterThan(0, $result->rowCount());
     }
 
-    /**
-     * testClearContain
-     */
     public function testClearContain(): void
     {
         $query = new SelectQuery($this->table);
@@ -3805,9 +3825,6 @@ class SelectQueryTest extends TestCase
         $this->assertCount(3, $results);
     }
 
-    /**
-     * Test leftJoinWith and contain on optional association
-     */
     public function testLeftJoinWithAndContainOnOptionalAssociation(): void
     {
         $table = $this->getTableLocator()->get('Articles', ['table' => 'articles']);

@@ -102,7 +102,7 @@ class I18nInitCommand extends Command
      *
      * @param \Cake\Console\ConsoleOptionParser $parser The parser to update
      */
-    public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
+    protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
         $parser->setDescription(static::getDescription())
            ->addOption('plugin', [

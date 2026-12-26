@@ -18,15 +18,11 @@ namespace Cake\TestSuite\Constraint\Response;
 use Psr\Http\Message\ResponseInterface;
 
 /**
- * BodyContains
- *
  * @internal
  */
 class BodyContains extends ResponseBase
 {
     /**
-     * Constructor.
-     *
      * @param \Psr\Http\Message\ResponseInterface $response A response instance.
      * @param bool $ignoreCase Ignore case
      */
@@ -40,7 +36,7 @@ class BodyContains extends ResponseBase
      *
      * @param mixed $other Expected type
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         $method = 'mb_strpos';
         if ($this->ignoreCase) {

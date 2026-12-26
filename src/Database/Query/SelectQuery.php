@@ -929,17 +929,12 @@ class SelectQuery extends Query implements IteratorAggregate
         return $this;
     }
 
-    /**
-     * Get result decorators.
-     */
     public function getResultDecorators(): array
     {
         return $this->resultDecorators;
     }
 
     /**
-     * Enables buffered results.
-     *
      * When enabled the results returned by this query will be
      * buffered. This enables you to iterate a result set multiple times, or
      * both cache and iterate it.
@@ -958,8 +953,6 @@ class SelectQuery extends Query implements IteratorAggregate
     }
 
     /**
-     * Disables buffered results.
-     *
      * Disabling buffering will consume less memory as fetched results are not
      * remembered for future iterations.
      *
@@ -1086,8 +1079,6 @@ class SelectQuery extends Query implements IteratorAggregate
     }
 
     /**
-     * Sets the connection role.
-     *
      * @param string $role Connection role ('read' or 'write')
      * @return $this
      */

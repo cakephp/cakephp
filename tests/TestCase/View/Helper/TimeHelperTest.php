@@ -23,6 +23,7 @@ use Cake\TestSuite\TestCase;
 use Cake\View\Helper\TimeHelper;
 use Cake\View\View;
 use DateTime as NativeDateTime;
+use DateTimeImmutable;
 use DateTimeZone;
 use IntlDateFormatter;
 
@@ -152,6 +153,22 @@ class TimeHelperTest extends TestCase
             '/span',
         ];
         $this->assertHtml($expected, $result);
+    }
+
+    /**
+     * Test that native date objects can be used with a timezone name
+     */
+    public function testTimeAgoInWordsNativeDateTimeWithTimezoneName(): void
+    {
+        $options = ['timezone' => 'America/Vancouver', 'end' => '1 years'];
+        $date = '2035-06-15 02:00:00';
+        $expected = $this->Time->timeAgoInWords(new DateTime($date), $options);
+
+        $this->assertSame($expected, $this->Time->timeAgoInWords(new DateTimeImmutable($date), $options));
+
+        $mutable = new NativeDateTime($date);
+        $this->assertSame($expected, $this->Time->timeAgoInWords($mutable, $options));
+        $this->assertSame($date, $mutable->format('Y-m-d H:i:s'));
     }
 
     /**

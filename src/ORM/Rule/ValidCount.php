@@ -26,8 +26,6 @@ use Countable;
 class ValidCount
 {
     /**
-     * Constructor.
-     *
      * @param string $field The field to check the count on.
      */
     public function __construct(protected string $field)

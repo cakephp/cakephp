@@ -40,8 +40,6 @@ class AppTest extends TestCase
     }
 
     /**
-     * testClassName
-     *
      * $checkCake and $existsInCake are derived from the input parameters
      *
      * @param string $class Class name
@@ -51,7 +49,7 @@ class AppTest extends TestCase
      * @param mixed $expected Expected value.
      */
     #[DataProvider('classNameProvider')]
-    public function testClassName($class, $type, $suffix = '', $existsInBase = false, $expected = false): void
+    public function testClassName(string $class, string $type, string $suffix = '', bool $existsInBase = false, mixed $expected = false): void
     {
         static::setAppNamespace();
         $i = 0;
@@ -88,15 +86,13 @@ class AppTest extends TestCase
     }
 
     /**
-     * testShortName
-     *
      * @param string $class Class name
      * @param string $type Class type
      * @param string $suffix Class suffix
      * @param mixed $expected Expected value.
      */
     #[DataProvider('shortNameProvider')]
-    public function testShortName($class, $type, $suffix = '', $expected = false): void
+    public function testShortName(string $class, string $type, string $suffix = '', mixed $expected = false): void
     {
         static::setAppNamespace();
 
@@ -104,9 +100,6 @@ class AppTest extends TestCase
         $this->assertSame($expected, $return);
     }
 
-    /**
-     * testShortNameWithNestedAppNamespace
-     */
     public function testShortNameWithNestedAppNamespace(): void
     {
         static::setAppNamespace('TestApp/Nested');
@@ -133,8 +126,6 @@ class AppTest extends TestCase
     }
 
     /**
-     * classNameProvider
-     *
      * Return test permutations for testClassName method. Format:
      *  className
      *  type

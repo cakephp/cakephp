@@ -26,7 +26,7 @@ use TestApp\Attribute\Resolver\TestRoute;
 
 class AttributeResolverTest extends TestCase
 {
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -35,7 +35,7 @@ class AttributeResolverTest extends TestCase
         Cache::clear('_cake_attributes_');
     }
 
-    public function tearDown(): void
+    protected function tearDown(): void
     {
         parent::tearDown();
 

@@ -11,8 +11,6 @@ use RuntimeException;
 class FakeConnection implements ConnectionInterface
 {
     /**
-     * Constructor.
-     *
      * @param array $config configuration for connecting to database
      */
     public function __construct(protected $config = [])
@@ -63,12 +61,12 @@ class FakeConnection implements ConnectionInterface
         throw new RuntimeException('Not implemented');
     }
 
-    public function enableQueryLogging(bool $enable = true)
+    public function enableQueryLogging(bool $enable = true): static
     {
         return $this;
     }
 
-    public function disableQueryLogging()
+    public function disableQueryLogging(): static
     {
         return $this;
     }

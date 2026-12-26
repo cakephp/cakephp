@@ -23,9 +23,6 @@ use Cake\Console\TestSuite\StubConsoleOutput;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 
-/**
- * ConsoleOutputTest
- */
 #[AllowMockObjectsWithoutExpectations]
 class ConsoleOutputTest extends TestCase
 {
@@ -34,9 +31,6 @@ class ConsoleOutputTest extends TestCase
      */
     protected $output;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -46,9 +40,6 @@ class ConsoleOutputTest extends TestCase
         $this->output->setOutputAs(ConsoleOutput::COLOR);
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

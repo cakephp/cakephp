@@ -17,8 +17,6 @@ declare(strict_types=1);
 namespace Cake\TestSuite\Constraint\Email;
 
 /**
- * NoMailSent
- *
  * @internal
  */
 class NoMailSent extends MailConstraintBase
@@ -28,7 +26,7 @@ class NoMailSent extends MailConstraintBase
      *
      * @param mixed $other Constraint check
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return $this->getMessages() === [];
     }

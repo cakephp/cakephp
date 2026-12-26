@@ -16,8 +16,6 @@ declare(strict_types=1);
 namespace Cake\Console\TestSuite\Constraint;
 
 /**
- * ContentsRegExp
- *
  * @internal
  */
 class ContentsRegExp extends ContentsBase
@@ -27,7 +25,7 @@ class ContentsRegExp extends ContentsBase
      *
      * @param mixed $other Expected
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return preg_match($other, $this->contents) > 0;
     }
@@ -43,7 +41,7 @@ class ContentsRegExp extends ContentsBase
     /**
      * @param mixed $other Expected
      */
-    public function failureDescription(mixed $other): string
+    protected function failureDescription(mixed $other): string
     {
         return '`' . $other . '` ' . $this->toString();
     }

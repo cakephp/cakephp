@@ -284,8 +284,6 @@ class View implements EventDispatcherInterface
     public const string TYPE_MATCH_ALL = '_match_all_';
 
     /**
-     * Constructor
-     *
      * @param \Cake\Http\ServerRequest|null $request Request instance.
      * @param \Cake\Http\Response|null $response Response instance.
      * @param \Cake\Event\EventManagerInterface|null $eventManager Event manager instance.
@@ -814,7 +812,7 @@ class View implements EventDispatcherInterface
      * @param mixed $value Value in case $name is a string (which then works as the key).
      *   Unused if $name is an associative array, otherwise serves as the values to $name's keys.
      * @return $this
-     * @throws \Cake\Core\Exception\CakeException If the array combine operation failed.
+     * @throws \ValueError If $name and $value are arrays with a different number of elements.
      */
     public function set(array|string $name, mixed $value = null): static
     {

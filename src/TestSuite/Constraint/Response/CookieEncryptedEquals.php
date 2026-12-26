@@ -19,8 +19,6 @@ use Cake\Http\Response;
 use Cake\Utility\CookieCryptTrait;
 
 /**
- * CookieEncryptedEquals
- *
  * @internal
  */
 class CookieEncryptedEquals extends CookieEquals
@@ -28,8 +26,6 @@ class CookieEncryptedEquals extends CookieEquals
     use CookieCryptTrait;
 
     /**
-     * Constructor.
-     *
      * @param \Cake\Http\Response|null $response A response instance.
      * @param string $cookieName Cookie name
      * @param string $mode Mode
@@ -45,11 +41,11 @@ class CookieEncryptedEquals extends CookieEquals
      *
      * @param mixed $other Expected content
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         $cookie = $this->readCookie($this->cookieName);
 
-        return $cookie !== null && $this->decrypt($cookie['value'], $this->mode) === $other;
+        return $cookie !== null && $this->decrypt($cookie['value'], $this->mode, name: $this->cookieName) === $other;
     }
 
     /**

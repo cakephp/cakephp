@@ -1,20 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.27.0@9f975e58b1bce903057056221368dbe6dcf63e19">
-  <file src="src/Controller/ComponentRegistry.php">
-    <OverriddenMethodAccess>
-      <code><![CDATA[protected function getContainer(): ContainerInterface
-    {
-        if ($this->container === null) {
-            throw new CakeException('Container not set.');
-        }
-
-        return $this->container;
-    }]]></code>
-    </OverriddenMethodAccess>
+<files psalm-version="7.46.0@69850554cd4efebc0a06623f867636578b9e2982">
+  <file src="src/Collection/CollectionTrait.php">
+    <InvalidReturnType>
+      <code><![CDATA[\Cake\Collection\CollectionInterface<int, array<mixed>>]]></code>
+    </InvalidReturnType>
   </file>
-  <file src="src/TestSuite/TestCase.php">
-    <NoValue>
-      <code><![CDATA[return $this->capturedError;]]></code>
-    </NoValue>
+  <file src="src/View/StringTemplate.php">
+    <InvalidArgument>
+      <code><![CDATA[$replace]]></code>
+    </InvalidArgument>
   </file>
 </files>

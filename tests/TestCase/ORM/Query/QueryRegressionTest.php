@@ -318,11 +318,9 @@ class QueryRegressionTest extends TestCase
      *
      * Checks that only relevant associations are passed when saving _joinData
      * Tests that _joinData can also save deeper associations
-     *
-     * @param string $strategy
      */
     #[DataProvider('strategyProvider')]
-    public function testBelongsToManyDeepSave($strategy): void
+    public function testBelongsToManyDeepSave(string $strategy): void
     {
         $articles = $this->getTableLocator()->get('Articles');
         $articles->belongsToMany('Highlights', [

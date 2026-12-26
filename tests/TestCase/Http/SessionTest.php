@@ -297,18 +297,12 @@ class SessionTest extends TestCase
         $this->assertEquals(['my' => ['friend' => 'value']], $result);
     }
 
-    /**
-     * testReadEmpty
-     */
     public function testReadEmpty(): void
     {
         $session = new Session();
         $this->assertNull($session->read(''));
     }
 
-    /**
-     * test read fallback
-     */
     public function testReadFallback(): void
     {
         $_SESSION = null;
@@ -554,9 +548,6 @@ class SessionTest extends TestCase
         $this->assertTrue($session->check('Session Test.Test Case'));
     }
 
-    /**
-     * testCheckEmpty
-     */
     public function testCheckEmpty(): void
     {
         $session = new Session();

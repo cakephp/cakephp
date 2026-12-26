@@ -147,8 +147,6 @@ class Behavior implements EventListenerInterface
     private ?array $implementedMethods = null;
 
     /**
-     * Constructor
-     *
      * Merges config with the default and store in the config property
      *
      * @param \Cake\ORM\Table $table The table this behavior is attached to.
@@ -227,8 +225,6 @@ class Behavior implements EventListenerInterface
     }
 
     /**
-     * verifyConfig
-     *
      * Checks that implemented keys contain values pointing at callable.
      *
      * @throws \Cake\Core\Exception\CakeException if config are invalid
@@ -303,8 +299,6 @@ class Behavior implements EventListenerInterface
     }
 
     /**
-     * implementedFinders
-     *
      * Provides an alias->methodname map of which finders a behavior implements. Example:
      *
      * ```
@@ -445,8 +439,8 @@ class Behavior implements EventListenerInterface
         foreach ($reflection->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
             $methodName = $method->getName();
             if (
-                in_array($methodName, $baseMethods, true) ||
-                isset($eventMethods[$methodName])
+                in_array($methodName, $baseMethods, true)
+                || isset($eventMethods[$methodName])
             ) {
                 continue;
             }

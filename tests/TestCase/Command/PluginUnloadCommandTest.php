@@ -76,11 +76,8 @@ class PluginUnloadCommandTest extends TestCase
         $this->writePhpFile($this->configFile, $this->originalContent);
     }
 
-    /**
-     * testUnload
-     */
     #[DataProvider('pluginNameProvider')]
-    public function testUnload($plugin): void
+    public function testUnload(string $plugin): void
     {
         $this->exec('plugin unload ' . $plugin);
 

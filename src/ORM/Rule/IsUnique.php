@@ -36,8 +36,6 @@ class IsUnique
     ];
 
     /**
-     * Constructor.
-     *
      * ### Options
      *
      * - `allowMultipleNulls` Allows any field to have multiple null values. Defaults to true.

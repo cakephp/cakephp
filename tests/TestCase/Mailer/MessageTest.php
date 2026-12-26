@@ -23,6 +23,7 @@ use Cake\Mailer\Transport\DebugTransport;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use ReflectionClass;
 use TestApp\Mailer\TestMessage;
 
@@ -224,6 +225,58 @@ HTML;
     }
 
     /**
+     * Tests that a tag, that continues in the next line, and less than signs are kept in long lines.
+     */
+    public function testWrapLongLineWithUnclosedTag(): void
+    {
+        $text = str_repeat('<b>word</b> ', 90);
+
+        $this->message->setBodyHtml($text . "<a\nhref=\"https://cakephp.org\">link</a>");
+        $this->assertStringEndsWith("<a\nhref=\"https://cakephp.org\">link</a>", $this->message->getBodyHtml());
+
+        $this->message->setBodyHtml($text . '5 < 6 and more');
+        $this->assertStringEndsWith('5 < 6 and more', $this->message->getBodyHtml());
+    }
+
+    /**
+     * Tests that text after a very long word is not duplicated.
+     */
+    public function testWrapTextAfterLongWord(): void
+    {
+        $css = str_repeat('.a{color:red}', 100);
+        $this->message->setBodyHtml("<style>{$css} .b{color:blue}</style><p>text</p>");
+
+        $result = $this->message->getBodyHtml();
+        $this->assertSame(100, substr_count(str_replace("\n", '', $result), '.a{color:red}'));
+        $this->assertStringEndsWith('.b{color:blue}</style><p>text</p>', $result);
+        $this->assertLineLengths(str_replace("\n", "\r\n", $result));
+    }
+
+    /**
+     * Tests that lines are wrapped at spaces and measured in bytes.
+     */
+    public function testWrapMultibyteText(): void
+    {
+        $text = trim(str_repeat('Привет, это письмо о доставке заказа. ', 40));
+        $this->message->setBodyText($text);
+
+        $result = $this->message->getBodyText();
+        $this->assertSame($text, str_replace("\n", ' ', $result));
+        $this->assertLineLengths(str_replace("\n", "\r\n", $result));
+
+        // There are no spaces, so the line is cut between two characters.
+        $text = str_repeat('これは注文の配送に関する情報です。', 30);
+        $this->message->setBodyHtml("<p>{$text}</p>");
+
+        $result = $this->message->getBodyHtml();
+        $this->assertSame("<p>{$text}</p>", str_replace("\n", '', $result));
+        $this->assertLineLengths(str_replace("\n", "\r\n", $result));
+        foreach (explode("\n", $result) as $line) {
+            $this->assertTrue(mb_check_encoding($line, 'UTF-8'));
+        }
+    }
+
+    /**
      * CakeEmailTest::testWrapForJapaneseEncoding()
      */
     public function testWrapForJapaneseEncoding(): void
@@ -351,6 +404,7 @@ HTML;
             ["part-\ntwo"],
             ["part-\rtwo"],
             ["part-\r\ntwo"],
+            ["part-two\n"],
             ["part-\ttwo"],
             ['part two'],
         ];
@@ -509,11 +563,9 @@ HTML;
 
     /**
      * testBuildInvalidData
-     *
-     * @param array|string $value
      */
     #[DataProvider('invalidEmails')]
-    public function testInvalidEmail($value): void
+    public function testInvalidEmail(string|array $value): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->message->setTo($value);
@@ -521,11 +573,9 @@ HTML;
 
     /**
      * testBuildInvalidData
-     *
-     * @param array|string $value
      */
     #[DataProvider('invalidEmails')]
-    public function testInvalidEmailAdd($value): void
+    public function testInvalidEmailAdd(string|array $value): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->message->addTo($value);
@@ -665,8 +715,23 @@ HTML;
     }
 
     /**
-     * testFormatAddressJapanese
+     * Tests that encoded words aren't quoted, but all special characters in front of them are.
      */
+    public function testFormatAddressEncodedWords(): void
+    {
+        $result = $this->message->formatAddress(['cake@cakephp.org' => 'Ярослав']);
+        $this->assertSame(['=?UTF-8?B?0K/RgNC+0YHQu9Cw0LI=?= <cake@cakephp.org>'], $result);
+
+        $result = $this->message->formatAddress(['cake@cakephp.org' => 'Last, Ярослав']);
+        $this->assertSame(['"Last," =?UTF-8?B?0K/RgNC+0YHQu9Cw0LI=?= <cake@cakephp.org>'], $result);
+
+        $result = $this->message->formatAddress(['cake@cakephp.org' => 'Foo <other@example.com>, Ярослав']);
+        $this->assertSame(
+            ['"Foo <other@example.com>," =?UTF-8?B?0K/RgNC+0YHQu9Cw0LI=?= <cake@cakephp.org>'],
+            $result,
+        );
+    }
+
     public function testFormatAddressJapanese(): void
     {
         $this->message->setHeaderCharset('ISO-2022-JP');
@@ -675,12 +740,12 @@ HTML;
         $this->assertSame($expected, $result);
 
         $result = $this->message->formatAddress(['cake@cakephp.org' => '寿限無寿限無五劫の擦り切れ海砂利水魚の水行末雲来末風来末食う寝る処に住む処やぶら小路の藪柑子パイポパイポパイポのシューリンガンシューリンガンのグーリンダイグーリンダイのポンポコピーのポンポコナーの長久命の長助']);
-        $expected = ["\"=?ISO-2022-JP?B?GyRCPHc4Qkw1PHc4Qkw1OF45ZSROOyQkakBaJGwzJDo9TXg/ZTV7GyhC?=\r\n" .
+        $expected = ["=?ISO-2022-JP?B?GyRCPHc4Qkw1PHc4Qkw1OF45ZSROOyQkakBaJGwzJDo9TXg/ZTV7GyhC?=\r\n" .
             " =?ISO-2022-JP?B?GyRCJE4/ZTlUS3YxQE1oS3ZJd01oS3Y/KSQmPzIkaz1oJEs9OyRgGyhC?=\r\n" .
             " =?ISO-2022-JP?B?GyRCPWgkZCRWJGk+Lk8pJE5pLjQ7O1IlUSUkJV0lUSUkJV0lUSUkGyhC?=\r\n" .
             " =?ISO-2022-JP?B?GyRCJV0kTiU3JWUhPCVqJXMlLCVzJTclZSE8JWolcyUsJXMkTiUwGyhC?=\r\n" .
             " =?ISO-2022-JP?B?GyRCITwlaiVzJUAlJCUwITwlaiVzJUAlJCROJV0lcyVdJTMlVCE8GyhC?=\r\n" .
-            ' =?ISO-2022-JP?B?GyRCJE4lXSVzJV0lMyVKITwkTkQ5NVdMPyRORDk9dRsoQg==?=" <cake@cakephp.org>'];
+            ' =?ISO-2022-JP?B?GyRCJE4lXSVzJV0lMyVKITwkTkQ5NVdMPyRORDk9dRsoQg==?= <cake@cakephp.org>'];
         $this->assertSame($expected, $result);
     }
 
@@ -870,9 +935,6 @@ HTML;
         $this->assertSame($input, $this->message->getOriginalSubject());
     }
 
-    /**
-     * testSubjectJapanese
-     */
     public function testSubjectJapanese(): void
     {
         mb_internal_encoding('UTF-8');
@@ -1014,9 +1076,6 @@ HTML;
         $this->assertSame(Message::EMAIL_PATTERN, $this->message->getEmailPattern());
     }
 
-    /**
-     * testReset with charset
-     */
     public function testResetWithCharset(): void
     {
         $this->message->setCharset('ISO-2022-JP');
@@ -1264,6 +1323,26 @@ HTML;
     }
 
     /**
+     * Tests that only the parts of a multipart message are encoded, not the message itself.
+     */
+    #[TestWith(['base64'])]
+    #[TestWith(['quoted-printable'])]
+    public function testTransferEncodingOfMultipartMessage(string $encoding): void
+    {
+        $message = new Message(['transferEncoding' => $encoding]);
+        $message->setBody(['text' => 'Text', 'html' => '<p>Html</p>']);
+        $this->assertSame($encoding, $message->getHeaders()['Content-Transfer-Encoding']);
+
+        $message->setEmailFormat(Message::MESSAGE_BOTH);
+        $this->assertSame('7bit', $message->getHeaders()['Content-Transfer-Encoding']);
+        $this->assertSame(2, substr_count($message->getBodyString(), "Content-Transfer-Encoding: {$encoding}"));
+
+        $message->setEmailFormat(Message::MESSAGE_TEXT);
+        $message->setAttachments(['file.txt' => ['data' => 'Data', 'mimetype' => 'text/plain']]);
+        $this->assertSame('7bit', $message->getHeaders()['Content-Transfer-Encoding']);
+    }
+
+    /**
      * Tests that transferEncoding can be set through configuration.
      */
     public function testConfigTransferEncoding(): void
@@ -1362,9 +1441,6 @@ HTML;
         new Message(['transferEncoding' => 'invalid']);
     }
 
-    /**
-     * Test transferEncoding
-     */
     public function testTransferEncoding(): void
     {
         // Test new transfer encoding

@@ -34,8 +34,6 @@ use function Cake\Core\triggerWarning;
 class ResponseEmitter
 {
     /**
-     * Constructor
-     *
      * @param int $maxBufferLength Maximum output buffering size for each iteration.
      * @param bool $flushOutputBuffers Remove nested output buffers before emitting live bodies.
      *   Empty inner compression buffers are discarded. Nonempty custom handlers must be drained by the caller.
@@ -204,8 +202,6 @@ class ResponseEmitter
     }
 
     /**
-     * Emit the status line.
-     *
      * Emits the status line using the protocol version and status code from
      * the response; if a reason phrase is available, it, too, is emitted.
      *

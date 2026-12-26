@@ -32,9 +32,6 @@ class DebugTransportTest extends TestCase
      */
     protected $DebugTransport;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

@@ -20,8 +20,6 @@ use Cake\Chronos\ChronosDate;
 use Cake\I18n\DateTime;
 use Cake\View\Helper;
 use Cake\View\StringTemplateTrait;
-use DateTime as NativeDateTime;
-use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use Exception;
@@ -49,8 +47,6 @@ class TimeHelper extends Helper
     ];
 
     /**
-     * Get a timezone.
-     *
      * Will use the provided timezone, or default output timezone if defined.
      *
      * @param \DateTimeZone|string|null $timezone The override timezone if applicable.
@@ -222,7 +218,6 @@ class TimeHelper extends Helper
      */
     public function toQuarter(ChronosDate|DateTimeInterface|string|int $dateString): int
     {
-        /** @phpstan-ignore return.type */
         return new DateTime($dateString)->toQuarter();
     }
 
@@ -315,15 +310,10 @@ class TimeHelper extends Helper
         ];
         $options['timezone'] = $this->getTimezone($options['timezone']);
         if ($options['timezone'] && $dateTime instanceof DateTimeInterface) {
-            $timezone = $options['timezone'] instanceof DateTimeZone
-                ? $options['timezone']
-                : new DateTimeZone($options['timezone']);
-            if ($dateTime instanceof DateTimeImmutable) {
-                // Cake\I18n\DateTime and Chronos extend DateTimeImmutable
-                $dateTime = $dateTime->setTimezone($timezone);
-            } elseif ($dateTime instanceof NativeDateTime) {
-                $dateTime = (clone $dateTime)->setTimezone($timezone);
+            if (!$dateTime instanceof DateTime) {
+                $dateTime = new DateTime($dateTime);
             }
+            $dateTime = $dateTime->setTimezone($options['timezone']);
             unset($options['timezone']);
         }
 

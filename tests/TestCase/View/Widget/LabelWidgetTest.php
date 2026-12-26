@@ -72,9 +72,6 @@ class LabelWidgetTest extends TestCase
         $this->assertStringContainsString('&lt;em&gt;Ordinary&lt;/em&gt;', $result);
     }
 
-    /**
-     * test render
-     */
     public function testRender(): void
     {
         $label = new LabelWidget($this->templates);
@@ -90,9 +87,6 @@ class LabelWidgetTest extends TestCase
         $this->assertHtml($expected, $result);
     }
 
-    /**
-     * test render escape
-     */
     public function testRenderEscape(): void
     {
         $label = new LabelWidget($this->templates);

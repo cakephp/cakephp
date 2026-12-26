@@ -30,8 +30,6 @@ use Psr\Http\Server\RequestHandlerInterface;
 class LocaleSelectorMiddleware implements MiddlewareInterface
 {
     /**
-     * Constructor.
-     *
      * @param array $locales A list of accepted locales, or ['*'] to accept any
      *   locale header value.
      */

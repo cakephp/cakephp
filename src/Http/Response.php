@@ -185,8 +185,6 @@ class Response implements ResponseInterface, Stringable
     protected $streamTarget = 'php://memory';
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed> $options list of parameters to setup the response. Possible values are:
      *
      *  - body: the response text that should be sent to the client
@@ -254,10 +252,10 @@ class Response implements ResponseInterface, Stringable
 
         $charset = false;
         if (
-            $this->charset &&
-            (
-                str_starts_with($type, 'text/') ||
-                in_array($type, $allowed, true)
+            $this->charset
+            && (
+                str_starts_with($type, 'text/')
+                || in_array($type, $allowed, true)
             )
         ) {
             $charset = true;
@@ -291,8 +289,6 @@ class Response implements ResponseInterface, Stringable
     }
 
     /**
-     * Sets a header.
-     *
      * @param non-empty-string $header Header key.
      * @param string $value Header value.
      */
@@ -304,8 +300,6 @@ class Response implements ResponseInterface, Stringable
     }
 
     /**
-     * Clear header
-     *
      * @param non-empty-string $header Header key.
      */
     protected function clearHeader(string $header): void

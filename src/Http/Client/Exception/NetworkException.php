@@ -30,8 +30,6 @@ use Throwable;
 class NetworkException extends RuntimeException implements NetworkExceptionInterface
 {
     /**
-     * Constructor.
-     *
      * @param string $message Exception message.
      * @param \Psr\Http\Message\RequestInterface $request Request instance.
      * @param \Throwable|null $previous Previous Exception

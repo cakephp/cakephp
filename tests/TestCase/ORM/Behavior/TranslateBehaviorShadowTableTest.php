@@ -47,11 +47,9 @@ class TranslateBehaviorShadowTableTest extends TranslateBehaviorEavTest
         'core.TagsShadowTranslations',
         'core.SpecialTagsTranslations',
         'core.SectionsTranslations',
+        'core.Translates',
     ];
 
-    /**
-     * setUpBeforeClass
-     */
     public static function setUpBeforeClass(): void
     {
         parent::setUpBeforeClass();
@@ -59,9 +57,6 @@ class TranslateBehaviorShadowTableTest extends TranslateBehaviorEavTest
         TranslateBehavior::setDefaultStrategyClass(ShadowTableStrategy::class);
     }
 
-    /**
-     * tearDownAfterClass
-     */
     public static function tearDownAfterClass(): void
     {
         parent::tearDownAfterClass();
@@ -136,8 +131,6 @@ class TranslateBehaviorShadowTableTest extends TranslateBehaviorEavTest
     }
 
     /**
-     * testAutoReferenceName
-     *
      * The parent test is EAV specific. Test that the config reflects the referenceName -
      * which is used to determine the the translation table/association name only in the
      * shadow translate behavior
@@ -165,8 +158,6 @@ class TranslateBehaviorShadowTableTest extends TranslateBehaviorEavTest
     }
 
     /**
-     * testChangingReferenceName
-     *
      * The parent test is EAV specific. Test that the config reflects the referenceName -
      * which is used to determine the the translation table/association name only in the
      * shadow translate behavior
@@ -218,9 +209,6 @@ class TranslateBehaviorShadowTableTest extends TranslateBehaviorEavTest
         );
     }
 
-    /**
-     * testTranslationTableConfig
-     */
     public function testTranslationTableConfig(): void
     {
         $table = $this->getTableLocator()->get('Articles');
@@ -350,9 +338,6 @@ class TranslateBehaviorShadowTableTest extends TranslateBehaviorEavTest
         );
     }
 
-    /**
-     * testTraversingWhereClauseWithNonStringField
-     */
     public function testTraversingWhereClauseWithNonStringField(): void
     {
         $table = $this->getTableLocator()->get('Articles');
@@ -476,9 +461,6 @@ class TranslateBehaviorShadowTableTest extends TranslateBehaviorEavTest
         $this->assertSame(0, $translations);
     }
 
-    /**
-     * testNoAmbiguousFields
-     */
     public function testNoAmbiguousFields(): void
     {
         $table = $this->getTableLocator()->get('Articles');
@@ -498,9 +480,6 @@ class TranslateBehaviorShadowTableTest extends TranslateBehaviorEavTest
         $this->assertNotNull($article, "There will be an exception if there's ambiguous sql");
     }
 
-    /**
-     * testNoAmbiguousConditions
-     */
     public function testNoAmbiguousConditions(): void
     {
         $table = $this->getTableLocator()->get('Articles');
@@ -761,9 +740,6 @@ class TranslateBehaviorShadowTableTest extends TranslateBehaviorEavTest
         $this->assertNull($result->description);
     }
 
-    /**
-     * Tests using FunctionExpression
-     */
     public function testUsingFunctionExpression(): void
     {
         $table = $this->getTableLocator()->get('Articles');

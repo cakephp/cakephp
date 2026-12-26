@@ -16,8 +16,6 @@ declare(strict_types=1);
 namespace Cake\TestSuite\Constraint\Response;
 
 /**
- * CookieSet
- *
  * @internal
  */
 class CookieSet extends ResponseBase
@@ -27,7 +25,7 @@ class CookieSet extends ResponseBase
      *
      * @param mixed $other Expected content
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         $cookie = $this->readCookie($other);
 

@@ -26,9 +26,6 @@ use Cake\Utility\Xml;
 use Cake\View\HelperRegistry;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-/**
- * XmlViewTest
- */
 class XmlViewTest extends TestCase
 {
     protected array $fixtures = ['core.Authors'];
@@ -292,7 +289,7 @@ class XmlViewTest extends TestCase
      * Test that rendering with _serialize can work with a single falsey value
      */
     #[DataProvider('falseyValues')]
-    public function testRenderSerializeWithFalseyValue($value, $expectedString): void
+    public function testRenderSerializeWithFalseyValue(mixed $value, string $expectedString): void
     {
         $Request = new ServerRequest();
         $Controller = new Controller($Request);

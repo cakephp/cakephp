@@ -260,9 +260,6 @@ class CollectionTest extends TestCase
         $this->assertSame([['c' => 3]], $results);
     }
 
-    /**
-     * Tests reject
-     */
     public function testReject(): void
     {
         $collection = new Collection([]);
@@ -424,9 +421,6 @@ class CollectionTest extends TestCase
         $this->assertSame([['a' => 1], ['b' => 2], ['c' => 3]], $results);
     }
 
-    /**
-     * Tests contains
-     */
     public function testContains(): void
     {
         $collection = new Collection([]);
@@ -453,9 +447,6 @@ class CollectionTest extends TestCase
         ];
     }
 
-    /**
-     * Tests map
-     */
     #[DataProvider('simpleProvider')]
     public function testMap(iterable $items): void
     {
@@ -469,9 +460,6 @@ class CollectionTest extends TestCase
         $this->assertEquals(['a' => 1, 'b' => 4, 'c' => 9, 'd' => 16], iterator_to_array($map));
     }
 
-    /**
-     * Tests reduce with initial value
-     */
     #[DataProvider('simpleProvider')]
     public function testReduceWithInitialValue(iterable $items): void
     {
@@ -481,9 +469,6 @@ class CollectionTest extends TestCase
         }, 10));
     }
 
-    /**
-     * Tests reduce without initial value
-     */
     #[DataProvider('simpleProvider')]
     public function testReduceWithoutInitialValue(iterable $items): void
     {
@@ -506,9 +491,6 @@ class CollectionTest extends TestCase
         ];
     }
 
-    /**
-     * Tests extract
-     */
     #[DataProvider('extractProvider')]
     public function testExtract(iterable $items): void
     {
@@ -552,9 +534,6 @@ class CollectionTest extends TestCase
         $this->assertEquals($expected, $map->toList());
     }
 
-    /**
-     * Tests max
-     */
     #[DataProvider('sortProvider')]
     public function testMax(iterable $items): void
     {
@@ -605,9 +584,6 @@ class CollectionTest extends TestCase
         $this->assertEquals($expected, $collection->max('count'));
     }
 
-    /**
-     * Tests min
-     */
     #[DataProvider('sortProvider')]
     public function testMin(iterable $items): void
     {
@@ -650,9 +626,6 @@ class CollectionTest extends TestCase
         ];
     }
 
-    /**
-     * Tests groupBy
-     */
     #[DataProvider('groupByProvider')]
     public function testGroupBy(iterable $items): void
     {
@@ -824,9 +797,6 @@ class CollectionTest extends TestCase
         ];
     }
 
-    /**
-     * Tests indexBy
-     */
     #[DataProvider('indexByProvider')]
     public function testIndexBy(iterable $items): void
     {
@@ -956,9 +926,6 @@ class CollectionTest extends TestCase
         });
     }
 
-    /**
-     * Tests countBy
-     */
     #[DataProvider('groupByProvider')]
     public function testCountBy(iterable $items): void
     {
@@ -990,9 +957,6 @@ class CollectionTest extends TestCase
         $this->assertEquals($expected, iterator_to_array($grouped));
     }
 
-    /**
-     * Tests shuffle
-     */
     #[DataProvider('simpleProvider')]
     public function testShuffle(iterable $data): void
     {
@@ -1018,9 +982,6 @@ class CollectionTest extends TestCase
         $this->assertContainsEquals(2, $result);
     }
 
-    /**
-     * Tests sample
-     */
     #[DataProvider('simpleProvider')]
     public function testSample(iterable $data): void
     {
@@ -1146,9 +1107,6 @@ class CollectionTest extends TestCase
         $this->assertEquals($expected, $result);
     }
 
-    /**
-     * Tests match
-     */
     public function testMatch(): void
     {
         $items = [
@@ -1173,9 +1131,6 @@ class CollectionTest extends TestCase
         $this->assertEquals([], $matched->toArray());
     }
 
-    /**
-     * Tests firstMatch
-     */
     public function testFirstMatch(): void
     {
         $items = [
@@ -1286,6 +1241,20 @@ class CollectionTest extends TestCase
         $collection = new TestCollection([1, 2, 3]);
         $combined = $collection->append([4, 5, 6]);
         $this->assertEquals([1, 2, 3, 4, 5, 6], $combined->toList());
+    }
+
+    /**
+     * Tests appending to a collection backed by a generator that yields nothing
+     */
+    public function testAppendToEmptyGenerator(): void
+    {
+        $collection = new Collection(['a' => 1]);
+        $this->assertSame([2], $collection->filter(fn() => false)->values()->append([2])->toList());
+        $this->assertSame(['x'], (new Collection([]))->keys()->appendItem('x')->toList());
+
+        $combined = (new Collection([1]))->append([2]);
+        $this->assertSame([1, 2], $combined->toList());
+        $this->assertSame([1, 2], $combined->toList());
     }
 
     /**
@@ -1760,9 +1729,6 @@ class CollectionTest extends TestCase
         $this->assertEquals($expected, $collection->toArray());
     }
 
-    /**
-     * Tests insert
-     */
     public function testInsert(): void
     {
         $items = [['a' => 1], ['b' => 2]];
@@ -1887,22 +1853,18 @@ class CollectionTest extends TestCase
 
     /**
      * Tests the sumOf method
-     *
-     * @param float|int $expected
      */
     #[DataProvider('sumOfProvider')]
-    public function testSumOf(iterable $items, $expected): void
+    public function testSumOf(iterable $items, int|float $expected): void
     {
         $this->assertEquals($expected, new Collection($items)->sumOf('invoice.total'));
     }
 
     /**
      * Tests the sumOf method
-     *
-     * @param float|int $expected
      */
     #[DataProvider('sumOfProvider')]
-    public function testSumOfCallable(iterable $items, $expected): void
+    public function testSumOfCallable(iterable $items, int|float $expected): void
     {
         $sum = new Collection($items)->sumOf(function ($v) {
             return $v['invoice']['total'];
@@ -2262,7 +2224,7 @@ class CollectionTest extends TestCase
      * @param iterable $data The data to test with.
      */
     #[DataProvider('simpleProvider')]
-    public function testLastN($data): void
+    public function testLastN(iterable $data): void
     {
         $collection = new Collection($data);
         $result = $collection->takeLast(3)->toArray();
@@ -2276,7 +2238,7 @@ class CollectionTest extends TestCase
      * @param iterable $data The data to test with.
      */
     #[DataProvider('simpleProvider')]
-    public function testLastNtWithOverflow($data): void
+    public function testLastNtWithOverflow(iterable $data): void
     {
         $collection = new Collection($data);
         $result = $collection->takeLast(10)->toArray();
@@ -2290,7 +2252,7 @@ class CollectionTest extends TestCase
      * @param iterable $data The data to test with.
      */
     #[DataProvider('simpleProvider')]
-    public function testLastNtWithOddData($data): void
+    public function testLastNtWithOddData(iterable $data): void
     {
         $collection = new Collection($data);
         $result = $collection->take(3)->takeLast(2)->toArray();
@@ -2315,12 +2277,55 @@ class CollectionTest extends TestCase
     }
 
     /**
+     * Tests that takeLast() keeps integer keys, like it does for string keys
+     *
+     * @param iterable $data The data to test with.
+     */
+    #[DataProvider('integerKeysProvider')]
+    public function testLastNPreservesIntegerKeys(iterable $data): void
+    {
+        $collection = new Collection($data);
+        $this->assertSame([11 => 'b', 12 => 'c'], $collection->takeLast(2)->toArray());
+    }
+
+    /**
+     * Tests that takeLast() keeps integer keys when $length exceeds the count
+     *
+     * @param iterable $data The data to test with.
+     */
+    #[DataProvider('integerKeysProvider')]
+    public function testLastNPreservesIntegerKeysWithOverflow(iterable $data): void
+    {
+        $collection = new Collection($data);
+        $this->assertSame([10 => 'a', 11 => 'b', 12 => 'c'], $collection->takeLast(5)->toArray());
+    }
+
+    public static function integerKeysProvider(): array
+    {
+        $items = [10 => 'a', 11 => 'b', 12 => 'c'];
+
+        return [
+            'array' => [$items],
+            'iterator' => [self::yieldItems($items)],
+            'countable' => [new class ($items) extends ArrayIterator {
+            }],
+        ];
+    }
+
+    public function testLastNAfterIndexBy(): void
+    {
+        $users = [['id' => 7], ['id' => 8], ['id' => 9]];
+        $result = (new Collection($users))->indexBy('id')->takeLast(2)->toArray();
+        $this->assertSame([8 => ['id' => 8], 9 => ['id' => 9]], $result);
+    }
+
+    /**
      * Tests the takeLast() with countable collection
      *
      * @param iterable $data The data to test with.
      */
     #[DataProvider('simpleProvider')]
-    public function testLastNtWithNegative($data): void
+    public function testLastNtWithNegative(iterable $data): void
     {
         $collection = new Collection($data);
 
@@ -2541,9 +2546,6 @@ class CollectionTest extends TestCase
         $this->assertEquals($expected, $chunked);
     }
 
-    /**
-     * Tests cartesianProduct
-     */
     public function testCartesianProduct(): void
     {
         $collection = new Collection([]);
@@ -2728,6 +2730,15 @@ class CollectionTest extends TestCase
         ]);
 
         $collection->transpose();
+    }
+
+    /**
+     * Tests transpose with an empty collection
+     */
+    public function testTransposeEmpty(): void
+    {
+        $collection = new Collection([]);
+        $this->assertSame([], $collection->transpose()->toList());
     }
 
     /**

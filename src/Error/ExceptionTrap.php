@@ -95,8 +95,6 @@ class ExceptionTrap
     protected bool $disabled = false;
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed> $options An options array. See $defaultConfig.
      */
     public function __construct(array $options = [])
@@ -330,8 +328,6 @@ class ExceptionTrap
     }
 
     /**
-     * Log an exception.
-     *
      * Primarily a public function to ensure consistency between global exception handling
      * and the ErrorHandlerMiddleware. This method will apply the `skipLog` filter
      * skipping logging if the exception should not be logged.

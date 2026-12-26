@@ -25,16 +25,10 @@ use TestApp\Console\Helper\CommandHelper;
 use TestApp\Console\Helper\SimpleHelper;
 use TestPlugin\Console\Helper\ExampleHelper;
 
-/**
- * HelperRegistryTest
- */
 class HelperRegistryTest extends TestCase
 {
     protected HelperRegistry $helpers;
 
-    /**
-     * setUp
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -48,9 +42,6 @@ class HelperRegistryTest extends TestCase
         $this->helpers->setIo($io);
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         unset($this->helpers);

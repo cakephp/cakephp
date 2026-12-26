@@ -502,10 +502,11 @@ class FormHelper extends Helper
         }
 
         if (
-            is_string($options['url']) ||
-                (
-                    is_array($options['url']) &&
-                    (isset($options['url']['_name']) || isset($options['url']['_path']))
+            is_string($options['url'])
+                || (
+                    is_array($options['url'])
+                    && (isset($options['url']['_name'])
+                    || isset($options['url']['_path']))
                 )
         ) {
             return $options['url'];
@@ -1097,8 +1098,10 @@ class FormHelper extends Helper
 
         $addAriaAttributes = true;
         if (
-            $options['type'] === 'hidden' ||
-            ($options['type'] === 'select' && isset($options['multiple']) && $options['multiple'] === 'checkbox')
+            $options['type'] === 'hidden'
+            || ($options['type'] === 'select'
+            && isset($options['multiple'])
+            && $options['multiple'] === 'checkbox')
         ) {
             $addAriaAttributes = false;
         }
@@ -1112,8 +1115,8 @@ class FormHelper extends Helper
             // Don't include aria-describedby unless we have a good chance of
             // having error message show up.
             if (
-                str_contains($templater->get('error'), '{{id}}') &&
-                str_contains($inputContainer, '{{error}}')
+                str_contains($templater->get('error'), '{{id}}')
+                && str_contains($inputContainer, '{{error}}')
             ) {
                 $options += [
                    'aria-describedby' => $isFieldError ? $this->domId($fieldName) . '-error' : null,
@@ -2215,10 +2218,10 @@ class FormHelper extends Helper
         // Secure the field if there are options, or it's a multi select.
         // Single selects with no options don't submit, but multiselects do.
         if (
-            $attributes['secure'] &&
-            empty($options) &&
-            empty($attributes['empty']) &&
-            empty($attributes['multiple'])
+            $attributes['secure']
+            && empty($options)
+            && empty($attributes['empty'])
+            && empty($attributes['multiple'])
         ) {
             $attributes['secure'] = false;
         }
@@ -2647,10 +2650,10 @@ class FormHelper extends Helper
         $widget = $this->locator->get($name);
         $out = $widget->render($data, $this->context());
         if (
-            $this->formProtector !== null &&
-            isset($data['name']) &&
-            $secure !== null &&
-            $secure !== self::SECURE_SKIP
+            $this->formProtector !== null
+            && isset($data['name'])
+            && $secure !== null
+            && $secure !== self::SECURE_SKIP
         ) {
             foreach ($widget->secureFields($data) as $field) {
                 $this->formProtector->addField($field, $secure);
@@ -2681,8 +2684,6 @@ class FormHelper extends Helper
     }
 
     /**
-     * Gets the value sources.
-     *
      * Returns a list, but at least one item, of valid sources, such as: `'context'`, `'data'` and `'query'`.
      *
      * @return array<string> List of value sources.
@@ -2693,8 +2694,6 @@ class FormHelper extends Helper
     }
 
     /**
-     * Validate value sources.
-     *
      * @param array<string> $sources A list of strings identifying a source.
      * @throws \InvalidArgumentException If sources list contains invalid value.
      */
@@ -2714,8 +2713,6 @@ class FormHelper extends Helper
     }
 
     /**
-     * Sets the value sources.
-     *
      * You need to supply one or more valid sources, as a list of strings.
      * Order sets priority.
      *

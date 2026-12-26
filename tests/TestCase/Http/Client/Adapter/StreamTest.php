@@ -95,7 +95,7 @@ class StreamTest extends TestCase
         $responses = $stream->send($request, []);
         $this->assertInstanceOf(Response::class, $responses[0]);
 
-        $this->assertSame(20000, strlen($responses[0]->getStringBody()));
+        $this->assertSame(20_000, strlen($responses[0]->getStringBody()));
     }
 
     /**

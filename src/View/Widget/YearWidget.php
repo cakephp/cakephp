@@ -45,8 +45,6 @@ class YearWidget extends BasicWidget
     ];
 
     /**
-     * Constructor
-     *
      * @param \Cake\View\StringTemplate $templates Templates list.
      * @param \Cake\View\Widget\SelectBoxWidget $select Selectbox widget instance.
      */
@@ -80,8 +78,8 @@ class YearWidget extends BasicWidget
         $data['max'] = (int)$data['max'];
 
         if (
-            $data['val'] instanceof ChronosDate ||
-            $data['val'] instanceof DateTimeInterface
+            $data['val'] instanceof ChronosDate
+            || $data['val'] instanceof DateTimeInterface
         ) {
             $data['val'] = $data['val']->format('Y');
         }

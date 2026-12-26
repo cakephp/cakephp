@@ -103,11 +103,9 @@ class ConsoleIoTest extends TestCase
 
     /**
      * test ask choices method
-     *
-     * @param array|string $choices
      */
     #[DataProvider('choiceProvider')]
-    public function testAskChoices($choices): void
+    public function testAskChoices(array|string $choices): void
     {
         $this->in->shouldReceive('read')->andReturn('y')->once();
 
@@ -117,11 +115,9 @@ class ConsoleIoTest extends TestCase
 
     /**
      * test ask choices method
-     *
-     * @param array|string $choices
      */
     #[DataProvider('choiceProvider')]
-    public function testAskChoicesInsensitive($choices): void
+    public function testAskChoicesInsensitive(array|string $choices): void
     {
         $this->in->shouldReceive('read')->andReturn('Y')->once();
 
@@ -287,9 +283,6 @@ class ConsoleIoTest extends TestCase
         $this->io->abort('Some error', 99);
     }
 
-    /**
-     * testNl
-     */
     public function testNl(): void
     {
         $newLine = "\n";
@@ -301,9 +294,6 @@ class ConsoleIoTest extends TestCase
         $this->assertSame($this->io->nl(1), $newLine);
     }
 
-    /**
-     * testHr
-     */
     #[TestWith([0])]
     #[TestWith([2])]
     public function testHr(int $newlines): void

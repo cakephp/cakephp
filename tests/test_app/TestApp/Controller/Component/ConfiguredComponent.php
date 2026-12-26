@@ -29,17 +29,12 @@ class ConfiguredComponent extends Component
     public $configCopy;
 
     /**
-     * Constructor
-     *
      * @param ComponentRegistry $registry A ComponentRegistry this component can use to lazy load its components
      * @param array $config Array of configuration settings.
      * @param array $components Array of child components.
      */
-    public function __construct(
-        ComponentRegistry $registry,
-        array $config,
-        protected array $components = [],
-    ) {
+    public function __construct(ComponentRegistry $registry, array $config, protected array $components = [])
+    {
         parent::__construct($registry, $config);
     }
 

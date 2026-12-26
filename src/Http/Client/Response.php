@@ -124,8 +124,6 @@ class Response extends Message implements ResponseInterface
     protected ?JsonException $jsonError = null;
 
     /**
-     * Constructor
-     *
      * @param list<string> $headers Unparsed headers.
      * @param \Psr\Http\Message\StreamInterface|string $body The response body. Stream bodies are used as-is.
      */
@@ -138,9 +136,12 @@ class Response extends Message implements ResponseInterface
             return;
         }
         if (
-            $body !== '' && strtolower($this->getHeaderLine('Content-Encoding')) === 'gzip' &&
-            $this->code >= 200 && !in_array($this->code, [204, 205, 206, 304], true) &&
-            !$this->hasHeader('Content-Range') && !$this->hasHeader('Transfer-Encoding')
+            $body !== ''
+            && strtolower($this->getHeaderLine('Content-Encoding')) === 'gzip'
+            && $this->code >= 200
+            && !in_array($this->code, [204, 205, 206, 304], true)
+            && !$this->hasHeader('Content-Range')
+            && !$this->hasHeader('Transfer-Encoding')
         ) {
             $body = $this->decodeGzipBody($body);
             $this->removeHeader('Content-Encoding');

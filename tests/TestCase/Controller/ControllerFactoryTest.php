@@ -49,9 +49,6 @@ class ControllerFactoryTest extends TestCase
      */
     protected $container;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

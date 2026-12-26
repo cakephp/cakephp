@@ -38,9 +38,6 @@ class HelpCommandTest extends TestCase
         $this->loadPlugins(['TestPlugin']);
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

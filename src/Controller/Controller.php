@@ -176,8 +176,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     protected array $viewClasses = [];
 
     /**
-     * Constructor.
-     *
      * Sets a number of properties based on conventions if they are empty. To override the
      * conventions CakePHP uses you can define properties in your class declaration.
      *
@@ -487,7 +485,7 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
             ]);
         }
 
-        return $this->$action(...);
+        return $this->{$action}(...);
     }
 
     /**
@@ -554,8 +552,8 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
             }
 
             if (
-                !empty($options['except']) &&
-                in_array($action, (array)$options['except'], true)
+                !empty($options['except'])
+                && in_array($action, (array)$options['except'], true)
             ) {
                 continue;
             }
@@ -788,8 +786,8 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
             $parsed = $contentType->parseAccept($request);
             $topGroup = array_first($parsed) ?: [];
             if (
-                !in_array($preferredType, $topGroup, true) &&
-                array_intersect($topGroup, ['text/html', 'application/xhtml+xml'])
+                !in_array($preferredType, $topGroup, true)
+                && array_intersect($topGroup, ['text/html', 'application/xhtml+xml'])
             ) {
                 return null;
             }

@@ -17,8 +17,6 @@ declare(strict_types=1);
 namespace Cake\TestSuite\Constraint\Email;
 
 /**
- * MailCount
- *
  * @internal
  */
 class MailCount extends MailConstraintBase
@@ -28,7 +26,7 @@ class MailCount extends MailConstraintBase
      *
      * @param mixed $other Constraint check
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return count($this->getMessages()) === $other;
     }

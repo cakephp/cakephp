@@ -212,6 +212,9 @@ interface QueryInterface
      * times with the same fields as key, the last order definition will prevail over
      * the others.
      *
+     * WARNING: The keys of orderBy() are **unsafe** for user input. For ergonomic reasons,
+     * the keys are assumed safe as sorting on user input is an uncommon and not supported scenario.
+     *
      * By default this function will append any passed argument to the list of fields
      * to be selected, unless the second argument is set to true.
      *
@@ -341,7 +344,7 @@ interface QueryInterface
      *      'author_id' => notEquals(1),
      *      'OR' => ['published' => true, 'posted' => lessThan(new DateTime('now'))],
      *      'NOT' => ['title' => 'Hello']
-     *  ], ['published' => boolean, 'posted' => 'datetime']
+     *  ], ['published' => 'boolean', 'posted' => 'datetime']);
      * ```
      *
      * The previous example produces:

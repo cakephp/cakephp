@@ -26,9 +26,6 @@ use Cake\Error\Debug\ScalarNode;
 use Cake\Error\Debug\SpecialNode;
 use Cake\TestSuite\TestCase;
 
-/**
- * ConsoleFormatterTest
- */
 class ConsoleFormatterTest extends TestCase
 {
     /**

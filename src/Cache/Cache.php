@@ -366,13 +366,13 @@ class Cache
      * Reading multiple keys from the active cache configuration.
      *
      * ```
-     * Cache::readMany(['my_data_1', 'my_data_2]);
+     * Cache::readMany(['my_data_1', 'my_data_2']);
      * ```
      *
      * Reading from a specific cache configuration.
      *
      * ```
-     * Cache::readMany(['my_data_1', 'my_data_2], 'long_term');
+     * Cache::readMany(['my_data_1', 'my_data_2'], 'long_term');
      * ```
      *
      * @param iterable<string> $keys An array or Traversable of keys to fetch from the cache
@@ -464,7 +464,7 @@ class Cache
      * Deleting from a specific cache configuration.
      *
      * ```
-     * Cache::deleteMany(['my_data_1', 'my_data_2], 'long_term');
+     * Cache::deleteMany(['my_data_1', 'my_data_2'], 'long_term');
      * ```
      *
      * @param iterable<string> $keys Array or Traversable of cache keys to be deleted

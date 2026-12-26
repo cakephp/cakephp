@@ -213,9 +213,6 @@ class ServerRequestFactoryTest extends TestCase
         $this->assertSame('/clients/PewterReport/', $request->getAttribute('webroot'));
     }
 
-    /**
-     * Test baseUrl with ModRewrite alias
-     */
     public function testBaseUrlwithModRewriteAlias(): void
     {
         Configure::write('App.base', '/control');
@@ -424,9 +421,6 @@ class ServerRequestFactoryTest extends TestCase
         $this->assertSame('/webrootable/webroot/', $request->getAttribute('webroot'));
     }
 
-    /**
-     * Test baseUrl and webroot with baseUrl
-     */
     public function testBaseUrlAndWebrootWithBaseUrl(): void
     {
         Configure::write('App.dir', 'App');
@@ -912,15 +906,8 @@ class ServerRequestFactoryTest extends TestCase
         ];
     }
 
-    /**
-     * Test environment detection
-     *
-     * @param string $name
-     * @param array $data
-     * @param array $expected
-     */
     #[DataProvider('environmentGenerator')]
-    public function testEnvironmentDetection($name, $data, $expected): void
+    public function testEnvironmentDetection(string $name, array $data, array $expected): void
     {
         if (isset($data['App'])) {
             Configure::write('App', $data['App']);
@@ -1000,6 +987,9 @@ class ServerRequestFactoryTest extends TestCase
         $request = ServerRequestFactory::fromGlobals(['HTTP_X_HTTP_METHOD_OVERRIDE' => 'PUT']);
         $this->assertSame('PUT', $request->getEnv('REQUEST_METHOD'));
 
+        $request = ServerRequestFactory::fromGlobals(['HTTP_X_HTTP_METHOD_OVERRIDE' => 'pUt']);
+        $this->assertSame('PUT', $request->getEnv('REQUEST_METHOD'));
+
         $request = ServerRequestFactory::fromGlobals(
             ['REQUEST_METHOD' => 'POST'],
             [],
@@ -1007,6 +997,10 @@ class ServerRequestFactoryTest extends TestCase
         );
         $this->assertSame('PUT', $request->getEnv('REQUEST_METHOD'));
         $this->assertSame('POST', $request->getEnv('ORIGINAL_REQUEST_METHOD'));
+
+        $post = ['_method' => 'post'];
+        $request = ServerRequestFactory::fromGlobals([], [], $post);
+        $this->assertSame('POST', $request->getEnv('REQUEST_METHOD'));
     }
 
     /**
@@ -1141,9 +1135,6 @@ class ServerRequestFactoryTest extends TestCase
         ]);
     }
 
-    /**
-     * Test getServerParams
-     */
     public function testGetServerParams(): void
     {
         $vars = [

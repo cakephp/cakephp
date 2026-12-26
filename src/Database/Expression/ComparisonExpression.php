@@ -54,8 +54,6 @@ class ComparisonExpression implements ExpressionInterface, FieldInterface, Typed
     protected array $valueExpressions = [];
 
     /**
-     * Constructor
-     *
      * @param \Cake\Database\ExpressionInterface|string $field the field name to compare to a value
      * @param mixed $value The value to be used in comparison
      * @param string|null $type the type name used to cast the value to a database representation
@@ -73,8 +71,6 @@ class ComparisonExpression implements ExpressionInterface, FieldInterface, Typed
     }
 
     /**
-     * Sets the value
-     *
      * @param mixed $value The value to compare
      */
     public function setValue(mixed $value): void

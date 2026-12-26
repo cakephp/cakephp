@@ -16,8 +16,6 @@ declare(strict_types=1);
 namespace Cake\TestSuite\Constraint\Response;
 
 /**
- * FileSentAs
- *
  * @internal
  */
 class FileSentAs extends ResponseBase
@@ -27,7 +25,7 @@ class FileSentAs extends ResponseBase
      *
      * @param mixed $other Expected type
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         $file = $this->getResponse()->getFile();
         if (!$file) {

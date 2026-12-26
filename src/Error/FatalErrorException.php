@@ -23,8 +23,6 @@ use Throwable;
 class FatalErrorException extends CakeException
 {
     /**
-     * Constructor
-     *
      * @param string $message Message string.
      * @param int|null $code Code.
      * @param string|null $file File name.

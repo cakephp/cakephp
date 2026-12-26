@@ -276,8 +276,6 @@ class IntegrationTestTraitTest extends TestCase
     }
 
     /**
-     * Test cookie encrypted
-     *
      * @see CookieComponentControllerTest
      */
     public function testCookieEncrypted(): void
@@ -632,9 +630,6 @@ class IntegrationTestTraitTest extends TestCase
         $this->assertResponseContains('cellcontent');
     }
 
-    /**
-     * Test array URLs
-     */
     public function testArrayUrls(): void
     {
         $this->post(['controller' => 'Posts', 'action' => 'index', '_method' => 'POST']);
@@ -642,9 +637,6 @@ class IntegrationTestTraitTest extends TestCase
         $this->assertSame('value', $this->viewVariable('test'));
     }
 
-    /**
-     * Test array URL with host
-     */
     public function testArrayUrlWithHost(): void
     {
         $this->get([
@@ -1837,7 +1829,7 @@ class IntegrationTestTraitTest extends TestCase
      * @param mixed ...$rest
      */
     #[DataProvider('assertionFailureMessagesProvider')]
-    public function testAssertionFailureMessages($assertion, $message, $url, ...$rest): void
+    public function testAssertionFailureMessages(string $assertion, string $message, string $url, ...$rest): void
     {
         $this->expectException(AssertionFailedError::class);
         $this->expectExceptionMessage($message);
@@ -1846,7 +1838,7 @@ class IntegrationTestTraitTest extends TestCase
 
         $this->get($url);
 
-        $this->$assertion(...$rest);
+        $this->{$assertion}(...$rest);
     }
 
     /**
@@ -2009,7 +2001,7 @@ class IntegrationTestTraitTest extends TestCase
         $this->expectExceptionMessage('Possibly related to `OutOfBoundsException`: "oh no!"');
         $this->get('/posts/throw_exception');
         $this->requestSession = new Session();
-        $this->$assertMethod(...$rest);
+        $this->{$assertMethod}(...$rest);
     }
 
     /**

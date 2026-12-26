@@ -44,8 +44,6 @@ class FlashMessage
     ];
 
     /**
-     * Constructor
-     *
      * @param \Cake\Http\Session $session Session instance.
      * @param array<string, mixed> $config Config array.
      * @see FlashMessage::set() For list of valid config keys.
@@ -123,7 +121,7 @@ class FlashMessage
      * The following options will be set by default if unset:
      * ```
      * 'element' => 'error',
-     * `params' => ['code' => $exception->getCode()]
+     * 'params' => ['code' => $exception->getCode()]
      * ```
      *
      * @param \Throwable $exception Exception instance.

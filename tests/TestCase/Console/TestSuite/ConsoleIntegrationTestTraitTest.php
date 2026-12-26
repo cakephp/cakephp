@@ -27,9 +27,6 @@ class ConsoleIntegrationTestTraitTest extends TestCase
 {
     use ConsoleIntegrationTestTrait;
 
-    /**
-     * setUp
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -49,9 +46,6 @@ class ConsoleIntegrationTestTraitTest extends TestCase
         $this->assertExitSuccess();
     }
 
-    /**
-     * tests exec
-     */
     public function testExec(): void
     {
         $this->exec('sample');
@@ -80,9 +74,6 @@ class ConsoleIntegrationTestTraitTest extends TestCase
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
     }
 
-    /**
-     * tests exec clears output
-     */
     public function testExecClearsOutput(): void
     {
         $this->exec('sample');
@@ -142,9 +133,6 @@ class ConsoleIntegrationTestTraitTest extends TestCase
         $this->assertExitCode(CommandInterface::CODE_ERROR);
     }
 
-    /**
-     * tests exec with input
-     */
     public function testExecWithInput(): void
     {
         $this->exec('bridge', ['javascript']);
@@ -209,9 +197,6 @@ class ConsoleIntegrationTestTraitTest extends TestCase
         $this->assertOutputRegExp('/^[A-Z]+/mi');
     }
 
-    /**
-     * tests commandStringToArgs
-     */
     public function testCommandStringToArgs(): void
     {
         $result = $this->commandStringToArgs('command --something=nothing --with-spaces="quote me on that" \'quoted \"arg\"\'');
@@ -240,14 +225,14 @@ class ConsoleIntegrationTestTraitTest extends TestCase
      * @param mixed ...$rest
      */
     #[DataProvider('assertionFailureMessagesProvider')]
-    public function testAssertionFailureMessages($assertion, $message, $command, ...$rest): void
+    public function testAssertionFailureMessages(string $assertion, string $message, string $command, ...$rest): void
     {
         $this->expectException(AssertionFailedError::class);
         $this->expectExceptionMessageMatches('#' . $message . '.?#sm');
 
         $this->exec($command);
 
-        $this->$assertion(...$rest);
+        $this->{$assertion}(...$rest);
     }
 
     /**

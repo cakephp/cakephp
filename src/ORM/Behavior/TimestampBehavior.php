@@ -25,9 +25,6 @@ use Cake\ORM\Behavior;
 use DateTimeInterface;
 use UnexpectedValueException;
 
-/**
- * Class TimestampBehavior
- */
 class TimestampBehavior extends Behavior
 {
     /**
@@ -100,14 +97,14 @@ class TimestampBehavior extends Behavior
                 ));
             }
             if (
-                $when === 'always' ||
-                (
-                    $when === 'new' &&
-                    $new
-                ) ||
-                (
-                    $when === 'existing' &&
-                    !$new
+                $when === 'always'
+                || (
+                    $when === 'new'
+                    && $new
+                )
+                || (
+                    $when === 'existing'
+                    && !$new
                 )
             ) {
                 $this->updateField($entity, $field, $refresh);
@@ -116,8 +113,6 @@ class TimestampBehavior extends Behavior
     }
 
     /**
-     * implementedEvents
-     *
      * The implemented events of this behavior depend on configuration
      *
      * @return array<string, mixed>

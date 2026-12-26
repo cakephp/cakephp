@@ -18,8 +18,6 @@ namespace Cake\TestSuite\Constraint\Response;
 use Cake\Http\MimeType;
 
 /**
- * ContentType
- *
  * @internal
  */
 class ContentType extends ResponseBase
@@ -29,7 +27,7 @@ class ContentType extends ResponseBase
      *
      * @param mixed $other Expected type
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         $mimeType = MimeType::getMimeType($other);
         if ($mimeType !== null) {

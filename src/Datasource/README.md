@@ -44,13 +44,13 @@ easy:
 ```php
 use Cake\Datasource\ConnectionManager;
 
-ConnectionManager::config('connection-one', [
+ConnectionManager::setConfig('connection-one', [
     'className' => 'MyApp\Connections\CustomConnection',
     'param1' => 'value',
     'param2' => 'another value'
 ]);
 
-ConnectionManager::config('connection-two', [
+ConnectionManager::setConfig('connection-two', [
     'className' => 'MyApp\Connections\CustomConnection',
     'param1' => 'different value',
     'param2' => 'another value'
@@ -74,7 +74,7 @@ It is also possible to store connection objects by passing the instance directly
 
 ```php
 use Cake\Datasource\ConnectionManager;
-$conn = ConnectionManager::config('other', $connectionInstance);
+ConnectionManager::setConfig('other', $connectionInstance);
 ```
 
 ## Documentation

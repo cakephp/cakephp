@@ -32,12 +32,12 @@ class StubConsoleInput extends ConsoleInput
     protected int $currentIndex = -1;
 
     /**
-     * Constructor
-     *
      * @param array<string> $replies Reply values for ask() and askChoice()
      */
     public function __construct(protected array $replies)
     {
+        // Don't call parent on purpose as it opens php://stdin which doesn't
+        // always exist in RunInSeparateProcess tests.
         $this->canReadline = false;
     }
 

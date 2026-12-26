@@ -66,8 +66,6 @@ class AttributeCollection implements IteratorAggregate, Countable
     protected array $hydrated = [];
 
     /**
-     * Constructor.
-     *
      * @param iterable<\Cake\AttributeResolver\ValueObject\AttributeInfo|array> $items Items to populate the collection
      * @param array<string, array<string, array<int>>>|null $indexes Pre-built indexes (from cache)
      */

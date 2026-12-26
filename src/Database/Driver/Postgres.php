@@ -23,6 +23,7 @@ use Cake\Database\Expression\FunctionExpression;
 use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Expression\StringAggExpression;
 use Cake\Database\Expression\StringExpression;
+use Cake\Database\ExpressionInterface;
 use Cake\Database\PostgresCompiler;
 use Cake\Database\Query\InsertQuery;
 use Cake\Database\Query\SelectQuery;
@@ -30,10 +31,8 @@ use Cake\Database\QueryCompiler;
 use Cake\Database\Schema\PostgresSchemaDialect;
 use Cake\Database\Schema\SchemaDialect;
 use PDO;
+use Throwable;
 
-/**
- * Class Postgres
- */
 class Postgres extends Driver
 {
     protected const int MAX_ALIAS_LENGTH = 63;
@@ -118,20 +117,29 @@ class Postgres extends Driver
         }
 
         $this->pdo = $this->createPdo($dsn, $config);
-        if (!empty($config['encoding'])) {
-            $this->setEncoding($config['encoding']);
-        }
 
-        if (!empty($config['schema'])) {
-            $this->setSchema($config['schema']);
-        }
+        try {
+            if (!empty($config['encoding'])) {
+                $this->setEncoding($config['encoding']);
+            }
 
-        if (!empty($config['timezone'])) {
-            $config['init'][] = sprintf('SET timezone = %s', $this->getPdo()->quote($config['timezone']));
-        }
+            if (!empty($config['schema'])) {
+                $this->setSchema($config['schema']);
+            }
 
-        foreach ($config['init'] as $command) {
-            $this->getPdo()->exec($command);
+            if (!empty($config['timezone'])) {
+                $config['init'][] = sprintf('SET timezone = %s', $this->getPdo()->quote($config['timezone']));
+            }
+
+            foreach ($config['init'] as $command) {
+                /** @phpstan-ignore-next-line */
+                $this->pdo->exec($command);
+            }
+        } catch (Throwable $e) {
+            // Otherwise the next statement would use a partially configured connection.
+            $this->disconnect();
+
+            throw $e;
         }
     }
 
@@ -306,6 +314,8 @@ class Postgres extends Driver
                     ->iterateParts(function ($p): FunctionExpression {
                         if (is_string($p)) {
                             $p = ['value' => [$p => 'literal'], 'type' => null];
+                        } elseif ($p instanceof ExpressionInterface) {
+                            $p = ['value' => [$p], 'type' => null];
                         } else {
                             $p['value'] = [$p['value']];
                         }

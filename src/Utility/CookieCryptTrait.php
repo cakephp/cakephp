@@ -44,10 +44,15 @@ trait CookieCryptTrait
      * @param string|false $encrypt Encryption mode to use. False
      *   disabled encryption.
      * @param string|null $key Used as the security salt if specified.
+     * @param string|null $name The cookie name used to prevent swapping opaque cookies.
      * @return string Encoded values
      */
-    protected function encrypt(array|string $value, string|false $encrypt, ?string $key = null): string
-    {
+    protected function encrypt(
+        array|string $value,
+        string|false $encrypt,
+        ?string $key = null,
+        ?string $name = null,
+    ): string {
         if (is_array($value)) {
             $value = $this->implode($value);
         }
@@ -58,11 +63,29 @@ trait CookieCryptTrait
         $prefix = 'Q2FrZQ==.';
         $cipher = '';
         $key ??= $this->getCookieEncryptionKey();
+        if ($name !== null) {
+            $value = $this->cookieNamePrefix($name, $key) . $value;
+        }
         if ($encrypt === 'aes') {
             $cipher = Security::encrypt($value, $key);
         }
 
         return $prefix . base64_encode($cipher);
+    }
+
+    /**
+     * Generate a cookiename prefix hash for a cookie.
+     *
+     * The cookie's name appended to cookie values to prevent cookie values
+     * being portable between cookie names.
+     *
+     * @param string $name The name of the cookie.
+     * @param string $key The key to hash with.
+     * @return string The cookie name prefix
+     */
+    protected function cookieNamePrefix(string $name, string $key): string
+    {
+        return hash_hmac('sha256', $name, $key) . '|';
     }
 
     /**
@@ -88,17 +111,22 @@ trait CookieCryptTrait
      * @param array<string>|string $values Values to decrypt
      * @param string|false $mode Encryption mode
      * @param string|null $key Used as the security salt if specified.
+     * @params string|null $name The name of the cookie.
      * @return array|string Decrypted values
      */
-    protected function decrypt(array|string $values, string|false $mode, ?string $key = null): array|string
-    {
+    protected function decrypt(
+        array|string $values,
+        string|false $mode,
+        ?string $key = null,
+        ?string $name = null,
+    ): array|string {
         if (is_string($values)) {
-            return $this->decode($values, $mode, $key);
+            return $this->decode($values, $mode, $key, $name);
         }
 
         $decrypted = [];
-        foreach ($values as $name => $value) {
-            $decrypted[$name] = $this->decode($value, $mode, $key);
+        foreach ($values as $k => $value) {
+            $decrypted[$k] = $this->decode($value, $mode, $key, $name);
         }
 
         return $decrypted;
@@ -110,9 +138,10 @@ trait CookieCryptTrait
      * @param string $value The value to decode & decrypt.
      * @param string|false $encrypt The encryption cipher to use.
      * @param string|null $key Used as the security salt if specified.
+     * @params string|null $name The name of the cookie.
      * @return array|string Decoded values.
      */
-    protected function decode(string $value, string|false $encrypt, ?string $key): array|string
+    protected function decode(string $value, string|false $encrypt, ?string $key, ?string $name = null): array|string
     {
         if (!$encrypt) {
             return $this->explode($value);
@@ -130,14 +159,24 @@ trait CookieCryptTrait
         if ($value === false || $value === '') {
             return '';
         }
-
         $key ??= $this->getCookieEncryptionKey();
+
         if ($encrypt === 'aes') {
             $value = Security::decrypt($value, $key);
         }
-
         if ($value === null) {
             return '';
+        }
+
+        // If name is provided and there is a name segment present, ensure it matches.
+        if ($name !== null) {
+            $namePrefix = $this->cookieNamePrefix($name, $key);
+            $hasPrefix = preg_match('/^[A-Fa-f0-9]{64}\|/', $value);
+            if ($hasPrefix && str_starts_with($value, $namePrefix)) {
+                $value = substr($value, strlen($namePrefix));
+            } elseif ($hasPrefix) {
+                $value = '';
+            }
         }
 
         return $this->explode($value);

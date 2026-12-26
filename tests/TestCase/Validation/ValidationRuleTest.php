@@ -21,9 +21,6 @@ use Cake\Validation\Enum\When;
 use Cake\Validation\ValidationRule;
 use Closure;
 
-/**
- * ValidationRuleTest
- */
 class ValidationRuleTest extends TestCase
 {
     /**

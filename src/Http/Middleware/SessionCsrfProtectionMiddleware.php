@@ -75,8 +75,6 @@ class SessionCsrfProtectionMiddleware implements MiddlewareInterface
     public const int TOKEN_VALUE_LENGTH = 32;
 
     /**
-     * Constructor
-     *
      * @param array<string, mixed> $config Config options. See $config for valid keys.
      */
     public function __construct(array $config = [])
@@ -93,7 +91,7 @@ class SessionCsrfProtectionMiddleware implements MiddlewareInterface
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        $method = $request->getMethod();
+        $method = strtoupper($request->getMethod());
         $hasData = in_array($method, ['PUT', 'POST', 'DELETE', 'PATCH'], true)
             || $request->getParsedBody();
 

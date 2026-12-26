@@ -55,9 +55,6 @@ class AttributesInspectCommandTest extends TestCase
         AttributeResolver::drop('default');
     }
 
-    /**
-     * Test defaultName
-     */
     public function testDefaultName(): void
     {
         $this->exec('attributes inspect --help');
@@ -65,9 +62,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains('attributes inspect');
     }
 
-    /**
-     * Test getDescription
-     */
     public function testGetDescription(): void
     {
         $this->exec('attributes inspect --help');
@@ -98,9 +92,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains('attribute');
     }
 
-    /**
-     * Test inspect by attribute partial match
-     */
     public function testInspectByAttributePartialMatch(): void
     {
         $this->exec('attributes inspect Route');
@@ -127,9 +118,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertExitCode(CommandInterface::CODE_ERROR);
     }
 
-    /**
-     * Test inspect by class finds matches
-     */
     public function testInspectByClassFindsMatches(): void
     {
         $this->exec('attributes inspect --class TestController');
@@ -137,9 +125,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains('Found');
     }
 
-    /**
-     * Test inspect by class partial match
-     */
     public function testInspectByClassPartialMatch(): void
     {
         $this->exec('attributes inspect --class Controller');
@@ -147,9 +132,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains('TestController');
     }
 
-    /**
-     * Test inspect by class no matches
-     */
     public function testInspectByClassNoMatches(): void
     {
         $this->exec('attributes inspect --class NonExistentClass');
@@ -185,9 +167,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertExitCode(CommandInterface::CODE_ERROR);
     }
 
-    /**
-     * Test displays attribute count
-     */
     public function testDisplaysAttributeCount(): void
     {
         $this->exec('attributes inspect TestRoute');
@@ -196,9 +175,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains('attribute');
     }
 
-    /**
-     * Test displays attribute class name
-     */
     public function testDisplaysAttributeClassName(): void
     {
         $this->exec('attributes inspect TestRoute');
@@ -207,9 +183,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains('TestRoute');
     }
 
-    /**
-     * Test displays target class name
-     */
     public function testDisplaysTargetClassName(): void
     {
         $this->exec('attributes inspect TestRoute');
@@ -217,9 +190,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains('Target Class:');
     }
 
-    /**
-     * Test displays plugin name
-     */
     public function testDisplaysPluginName(): void
     {
         $this->exec('attributes inspect TestRoute');
@@ -227,9 +197,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains('Plugin:');
     }
 
-    /**
-     * Test displays target type
-     */
     public function testDisplaysTargetType(): void
     {
         $this->exec('attributes inspect TestRoute');
@@ -237,9 +204,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains('Target:');
     }
 
-    /**
-     * Test displays target name
-     */
     public function testDisplaysTargetName(): void
     {
         $this->exec('attributes inspect TestRoute');
@@ -247,9 +211,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains('Target:');
     }
 
-    /**
-     * Test displays file path
-     */
     public function testDisplaysFilePath(): void
     {
         $this->exec('attributes inspect TestRoute');
@@ -257,9 +218,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains('File:');
     }
 
-    /**
-     * Test displays line number
-     */
     public function testDisplaysLineNumber(): void
     {
         $this->exec('attributes inspect TestRoute');
@@ -268,9 +226,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains(':');
     }
 
-    /**
-     * Test displays file time
-     */
     public function testDisplaysFileTime(): void
     {
         $this->exec('attributes inspect TestRoute');
@@ -294,9 +249,6 @@ class AttributesInspectCommandTest extends TestCase
         }
     }
 
-    /**
-     * Test displays string arguments
-     */
     public function testDisplaysStringArguments(): void
     {
         $this->exec('attributes inspect TestRoute');
@@ -317,9 +269,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains('1. ');
     }
 
-    /**
-     * Test class option short flag
-     */
     public function testClassOptionShortFlag(): void
     {
         $this->exec('attributes inspect -c TestController');
@@ -327,9 +276,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains('TestController');
     }
 
-    /**
-     * Test config option
-     */
     public function testConfigOption(): void
     {
         AttributeResolver::setConfig('custom', [
@@ -353,9 +299,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertErrorContains('does not exist');
     }
 
-    /**
-     * Test option parser has all options
-     */
     public function testOptionParserHasAllOptions(): void
     {
         $this->exec('attributes inspect --help');
@@ -375,9 +318,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains('TestRoute');
     }
 
-    /**
-     * Test displays dash for no plugin
-     */
     public function testDisplaysDashForNoPlugin(): void
     {
         $this->exec('attributes inspect TestRoute');
@@ -396,9 +336,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains('property');
     }
 
-    /**
-     * Test inspect shows method target
-     */
     public function testInspectShowsMethodTarget(): void
     {
         $this->exec('attributes inspect TestRoute --class TestController');
@@ -406,9 +343,6 @@ class AttributesInspectCommandTest extends TestCase
         $this->assertOutputContains('method');
     }
 
-    /**
-     * Test inspect shows class target
-     */
     public function testInspectShowsClassTarget(): void
     {
         $this->exec('attributes inspect TestRoute');

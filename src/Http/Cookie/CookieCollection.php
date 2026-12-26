@@ -56,8 +56,6 @@ class CookieCollection implements IteratorAggregate, Countable
     protected array $hostOnlyDomains = [];
 
     /**
-     * Constructor
-     *
      * @param array<\Cake\Http\Cookie\CookieInterface> $cookies Array of cookie objects
      */
     public function __construct(array $cookies = [])
@@ -104,7 +102,7 @@ class CookieCollection implements IteratorAggregate, Countable
                 }
                 if ($domainMatch) {
                     $cookies[] = $cookie;
-                    if ($hostOnly) {
+                    if ($hostOnly && $sourceDomain !== null) {
                         $hostOnlyDomains[$cookie->getId()] = $sourceDomain;
                     } else {
                         unset($hostOnlyDomains[$cookie->getId()]);
@@ -267,8 +265,6 @@ class CookieCollection implements IteratorAggregate, Countable
     }
 
     /**
-     * Gets the iterator
-     *
      * @return \Traversable<string, \Cake\Http\Cookie\CookieInterface>
      */
     public function getIterator(): Traversable
@@ -334,9 +330,7 @@ class CookieCollection implements IteratorAggregate, Countable
             if ($scheme === 'http' && $cookie->isSecure()) {
                 continue;
             }
-            $cookiePath = $cookie->getPath();
-            $prefix = str_ends_with($cookiePath, '/') ? $cookiePath : $cookiePath . '/';
-            if ($path !== $cookiePath && !str_starts_with($path, $prefix)) {
+            if (!$this->pathMatches($path, $cookie->getPath())) {
                 continue;
             }
             if ($cookie->isExpired($now)) {
@@ -356,6 +350,18 @@ class CookieCollection implements IteratorAggregate, Countable
     }
 
     /**
+     * Check whether a request path is the path of the cookie or is below it.
+     *
+     * @param string $path The request path.
+     * @param string $cookiePath The path of the cookie.
+     * @link https://datatracker.ietf.org/doc/html/rfc6265#section-5.1.4
+     */
+    protected function pathMatches(string $path, string $cookiePath): bool
+    {
+        return $path === $cookiePath || str_starts_with($path, rtrim($cookiePath, '/') . '/');
+    }
+
+    /**
      * Create a new collection that includes cookies from the response.
      *
      * @param \Psr\Http\Message\ResponseInterface $response Response to extract cookies from.
@@ -366,8 +372,10 @@ class CookieCollection implements IteratorAggregate, Countable
         $uri = $request->getUri();
         $host = static::normalizeDomain($uri->getHost());
         $path = $uri->getPath() ?: '/';
-        $separator = strrpos($path, '/');
-        $defaultPath = $separator === false || $separator === 0 ? '/' : substr($path, 0, $separator);
+
+        // The default is the directory of the request path.
+        // https://datatracker.ietf.org/doc/html/rfc6265#section-5.1.4
+        $defaultPath = substr($path, 0, (int)strrpos($path, '/')) ?: '/';
 
         $cookies = static::createFromHeader(
             $response->getHeader('Set-Cookie'),
@@ -401,8 +409,8 @@ class CookieCollection implements IteratorAggregate, Countable
             if (!$cookie->isExpired($time)) {
                 continue;
             }
-            $pathMatches = str_starts_with($path, $cookie->getPath());
-            $hostMatches = preg_match($hostPattern, static::normalizeDomain($cookie->getDomain()));
+            $pathMatches = $this->pathMatches($path, $cookie->getPath());
+            $hostMatches = preg_match($hostPattern, $cookie->getDomain());
             if ($pathMatches && $hostMatches) {
                 unset($this->cookies[$i], $this->hostOnlyDomains[$i]);
             }

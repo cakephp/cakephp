@@ -507,8 +507,6 @@ class ViewBuilder implements JsonSerializable
     }
 
     /**
-     * Get the config merge strategy.
-     *
      * @return self::MERGE_DEEP|self::MERGE_SHALLOW
      */
     public function getConfigMergeStrategy(): string
@@ -654,9 +652,9 @@ class ViewBuilder implements JsonSerializable
         }
 
         if (
-            is_resource($item) ||
-            $item instanceof Closure ||
-            $item instanceof PDO
+            is_resource($item)
+            || $item instanceof Closure
+            || $item instanceof PDO
         ) {
             throw new InvalidArgumentException(sprintf(
                 'Failed serializing the `%s` %s in the `%s` view var',

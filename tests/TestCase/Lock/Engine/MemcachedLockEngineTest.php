@@ -83,9 +83,6 @@ class MemcachedLockEngineTest extends TestCase
         }
     }
 
-    /**
-     * Clean up test locks
-     */
     protected function cleanupTestLocks(): void
     {
         // Unfortunately Memcached doesn't support key listing
@@ -245,9 +242,6 @@ class MemcachedLockEngineTest extends TestCase
         $this->assertInstanceOf(AcquiredLock::class, $lock2);
     }
 
-    /**
-     * Test concurrent locks on different resources
-     */
     public function testConcurrentLocksOnDifferentResources(): void
     {
         $lock1 = $this->engine->acquire('resource-1', 60);

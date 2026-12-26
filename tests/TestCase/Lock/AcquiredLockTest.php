@@ -25,9 +25,6 @@ use Cake\TestSuite\TestCase;
  */
 class AcquiredLockTest extends TestCase
 {
-    /**
-     * Test constructor and getters.
-     */
     public function testConstructorAndGetters(): void
     {
         $acquiredAt = microtime(true);

@@ -259,7 +259,7 @@ class EventManager implements EventManagerInterface
         }
 
         if (is_string($callable)) {
-            $callable = $subscriber->$callable(...);
+            $callable = $subscriber->{$callable}(...);
         }
 
         return ['callable' => $callable, 'settings' => $settings];
@@ -300,8 +300,6 @@ class EventManager implements EventManagerInterface
     }
 
     /**
-     * Calls a listener.
-     *
      * @template TSubject of object
      * @param \Closure $listener The listener to trigger.
      * @param \Cake\Event\EventInterface<TSubject> $event Event instance.

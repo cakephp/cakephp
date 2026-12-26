@@ -42,9 +42,6 @@ class DatabaseSessionTest extends TestCase
      */
     protected $testNow;
 
-    /**
-     * setUp
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -53,9 +50,6 @@ class DatabaseSessionTest extends TestCase
         $this->storage = new DatabaseSession();
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         unset($this->storage);
@@ -161,5 +155,29 @@ class DatabaseSessionTest extends TestCase
         $this->storage->write('key', serialize($entity));
         $data = $this->getTableLocator()->get('Sessions')->get('key')->data;
         $this->assertSame(serialize($entity), stream_get_contents($data));
+    }
+
+    /**
+     * Test that the updateTimestamp method works.
+     */
+    public function testUpdateTimestamp(): void
+    {
+        $this->getTableLocator()->clear();
+
+        $storage = new DatabaseSession();
+        $storage->updateTimestamp('abc123', 'some data');
+        $data = $this->getTableLocator()->get('Sessions')->get('abc123')->data;
+        $this->assertEquals('some data', stream_get_contents($data));
+    }
+
+    public function testValidateId(): void
+    {
+        $this->getTableLocator()->clear();
+
+        $storage = new DatabaseSession();
+        $this->assertFalse($storage->validateId('not-defined'));
+
+        $storage->write('is-defined', 'stuff');
+        $this->assertTrue($storage->validateId('is-defined'));
     }
 }

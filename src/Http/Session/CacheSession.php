@@ -36,8 +36,6 @@ class CacheSession extends AbstractSession
     protected array $options = [];
 
     /**
-     * Constructor.
-     *
      * @param array<string, mixed> $config The configuration to use for this engine
      * It requires the key 'config' which is the name of the Cache config to use for
      * storing the session
@@ -49,6 +47,14 @@ class CacheSession extends AbstractSession
             throw new InvalidArgumentException('The cache configuration name to use is required');
         }
         $this->options = $config;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function validateId(string $id): bool
+    {
+        return Cache::pool($this->options['config'])->has($id);
     }
 
     /**

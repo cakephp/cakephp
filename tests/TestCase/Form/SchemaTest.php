@@ -24,9 +24,6 @@ use Cake\TestSuite\TestCase;
  */
 class SchemaTest extends TestCase
 {
-    /**
-     * Test adding multiple fields.
-     */
     public function testAddingMultipleFields(): void
     {
         $schema = new Schema();
@@ -39,9 +36,6 @@ class SchemaTest extends TestCase
         $this->assertSame('string', $schema->field('body')['type']);
     }
 
-    /**
-     * test adding fields.
-     */
     public function testAddingFields(): void
     {
         $schema = new Schema();
@@ -75,9 +69,6 @@ class SchemaTest extends TestCase
         $this->assertEquals($expected, $schema->field('name'));
     }
 
-    /**
-     * Test removing fields.
-     */
     public function testRemovingFields(): void
     {
         $schema = new Schema();
@@ -91,9 +82,6 @@ class SchemaTest extends TestCase
         $this->assertNull($schema->field('name'));
     }
 
-    /**
-     * test fieldType
-     */
     public function testFieldType(): void
     {
         $schema = new Schema();

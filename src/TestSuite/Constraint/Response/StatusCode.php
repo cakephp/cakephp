@@ -16,8 +16,6 @@ declare(strict_types=1);
 namespace Cake\TestSuite\Constraint\Response;
 
 /**
- * StatusCode
- *
  * @internal
  */
 class StatusCode extends StatusCodeBase
@@ -31,11 +29,9 @@ class StatusCode extends StatusCodeBase
     }
 
     /**
-     * Failure description
-     *
      * @param mixed $other Expected code
      */
-    public function failureDescription(mixed $other): string
+    protected function failureDescription(mixed $other): string
     {
         return '`' . $other . '` ' . $this->toString();
     }

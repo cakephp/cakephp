@@ -17,8 +17,6 @@ declare(strict_types=1);
 namespace Cake\Event;
 
 /**
- * Class Event
- *
  * @template TSubject of object
  * @implements \Cake\Event\EventInterface<TSubject>
  */
@@ -37,8 +35,6 @@ class Event implements EventInterface
     protected bool $stopped = false;
 
     /**
-     * Constructor
-     *
      * ### Examples of usage:
      *
      * ```

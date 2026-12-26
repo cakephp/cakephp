@@ -51,9 +51,6 @@ class BaseApplicationTest extends TestCase
 {
     protected BaseApplication $app;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();

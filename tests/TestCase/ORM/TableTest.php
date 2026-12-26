@@ -303,9 +303,6 @@ class TableTest extends TestCase
         $this->assertEquals(2, $results[0]->total_articles);
     }
 
-    /**
-     * Tests the table method
-     */
     public function testTableMethod(): void
     {
         $table = new Table(['table' => 'users']);
@@ -882,9 +879,6 @@ class TableTest extends TestCase
         $this->assertSame('TestPlugin.Comments', $hasOne->getRegistryAlias());
     }
 
-    /**
-     * testNoneUniqueAssociationsSameClass
-     */
     public function testNoneUniqueAssociationsSameClass(): void
     {
         $Users = new Table(['table' => 'users']);
@@ -975,9 +969,6 @@ class TableTest extends TestCase
         $this->assertSame($table, $hasMany->getSource());
     }
 
-    /**
-     * testHasManyWithClassName
-     */
     public function testHasManyWithClassName(): void
     {
         $table = $this->getTableLocator()->get('Articles');
@@ -2178,9 +2169,6 @@ class TableTest extends TestCase
         $this->assertNotEmpty($query->clause('where'));
     }
 
-    /**
-     * testCallBehaviorAliasedFinder
-     */
     public function testCallBehaviorAliasedFinder(): void
     {
         $table = $this->getTableLocator()->get('articles');
@@ -3344,10 +3332,8 @@ class TableTest extends TestCase
      */
     public function testDeleteNoDependentNoCascade(): void
     {
-        $table = $this->getTableLocator()->get('authors');
-        $table->hasMany('article', [
-            'dependent' => false,
-        ]);
+        $table = $this->getTableLocator()->get('Authors');
+        $table->getAssociation('Articles')->setDependent(false);
 
         $query = $table->find('all')->where(['id' => 1]);
         $entity = $query->first();
@@ -3461,9 +3447,6 @@ class TableTest extends TestCase
         $this->assertCount(1, $section->members);
     }
 
-    /**
-     * Test delete callbacks
-     */
     public function testDeleteCallbacks(): void
     {
         $entity = new Entity(['id' => 1, 'name' => 'mark']);
@@ -3584,9 +3567,6 @@ class TableTest extends TestCase
         $this->assertFalse($result);
     }
 
-    /**
-     * Test delete beforeDelete return result
-     */
     public function testDeleteBeforeDeleteReturnResult(): void
     {
         $entity = new Entity(['id' => 1, 'name' => 'mark']);
@@ -3655,6 +3635,48 @@ class TableTest extends TestCase
 
         $count = $table->find()->where(['id' => in(Hash::extract($entities, '{n}.id'))])->count();
         $this->assertSame(0, $count, 'Find should not return > 0.');
+    }
+
+    /**
+     * Test that deleteMany() keeps all the records when one of them can't be deleted.
+     */
+    public function testDeleteManyFailed(): void
+    {
+        $table = $this->getTableLocator()->get('users');
+        $table->rulesChecker()->addDelete(fn(EntityInterface $entity) => $entity->id !== 2);
+
+        $committed = 0;
+        $table->getEventManager()->on('Model.afterDeleteCommit', function () use (&$committed): void {
+            $committed++;
+        });
+
+        $expectedCount = $table->find()->count();
+        $entities = $table->find()->orderBy(['id' => 'ASC'])->limit(3)->toArray();
+
+        $this->assertFalse($table->deleteMany($entities));
+        $this->assertSame($expectedCount, $table->find()->count());
+        $this->assertSame(0, $committed);
+    }
+
+    /**
+     * Test that deleteManyOrFail() keeps all the records when one of them can't be deleted.
+     */
+    public function testDeleteManyOrFailFailed(): void
+    {
+        $table = $this->getTableLocator()->get('users');
+        $table->rulesChecker()->addDelete(fn(EntityInterface $entity) => $entity->id !== 2);
+
+        $expectedCount = $table->find()->count();
+        $entities = $table->find()->orderBy(['id' => 'ASC'])->limit(3)->toArray();
+
+        try {
+            $table->deleteManyOrFail($entities);
+            $this->fail('Exception was not thrown');
+        } catch (PersistenceFailedException $e) {
+            $this->assertSame($entities[1], $e->getEntity());
+        }
+
+        $this->assertSame($expectedCount, $table->find()->count());
     }
 
     /**
@@ -3824,7 +3846,7 @@ class TableTest extends TestCase
     public function testValidatorWithMissingMethod(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('The `Cake\ORM\Table::validationMissing()` validation method does not exist.');
+        $this->expectExceptionMessage('The `' . Table::class . '::validationMissing()` validation method does not exist.');
         $table = new Table();
         $table->getValidator('missing');
     }
@@ -4133,7 +4155,7 @@ class TableTest extends TestCase
             ]),
         ];
 
-        $table = $this->getTableLocator()->get('authors');
+        $table = $this->getTableLocator()->get('Authors');
         $this->assertSame($entity, $table->save($entity));
         $this->assertFalse($entity->isNew());
         $this->assertFalse($entity->articles[0]->isNew());
@@ -4149,7 +4171,7 @@ class TableTest extends TestCase
      */
     public function testSaveHasManyOverwrite(): void
     {
-        $table = $this->getTableLocator()->get('authors');
+        $table = $this->getTableLocator()->get('Authors');
 
         $entity = $table->get(3, contain: ['Articles']);
         $data = [
@@ -5687,11 +5709,9 @@ class TableTest extends TestCase
     /**
      * Test that get() will use the primary key for searching and return the first
      * entity found
-     *
-     * @param array $options
      */
     #[DataProvider('providerForTestGet')]
-    public function testGet($options): void
+    public function testGet(array $options): void
     {
         $table = $this->getMockBuilder(Table::class)
             ->onlyMethods(['selectQuery'])
@@ -5751,14 +5771,9 @@ class TableTest extends TestCase
 
     /**
      * Test that get() will use the cache.
-     *
-     * @param array $options
-     * @param string $cacheKey
-     * @param string $cacheConfig
-     * @param mixed $primaryKey
      */
     #[DataProvider('providerForTestGetWithCache')]
-    public function testGetWithCache($options, $cacheKey, $cacheConfig, $primaryKey): void
+    public function testGetWithCache(array $options, string $cacheKey, string $cacheConfig, int|string|DateTime $primaryKey): void
     {
         $table = $this->getMockBuilder(Table::class)
             ->onlyMethods(['selectQuery'])

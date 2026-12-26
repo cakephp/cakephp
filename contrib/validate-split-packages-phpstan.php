@@ -32,7 +32,7 @@ ksort($packages);
 
 $phpstan = $root . '/tools/phpstan';
 if (!is_file($phpstan)) {
-    throw new RuntimeException('PHPStan is missing, run `phive install` first.');
+    throw new RuntimeException('PHPStan is missing, run `composer tools-setup` first.');
 }
 
 // Usage: validate-split-packages-phpstan.php [--generate-baseline] [Package ...]

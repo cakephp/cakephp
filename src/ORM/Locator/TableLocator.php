@@ -73,8 +73,6 @@ class TableLocator extends AbstractLocator implements LocatorInterface
     protected QueryFactory $queryFactory;
 
     /**
-     * Constructor.
-     *
      * @param array<string>|null $locations Locations where tables should be looked for.
      *   If none provided, the default `Model\Table` under your app's namespace is used.
      */
@@ -108,8 +106,6 @@ class TableLocator extends AbstractLocator implements LocatorInterface
     }
 
     /**
-     * Set fallback class name.
-     *
      * The class that should be used to create a table instance if a concrete
      * class for alias used in `get()` could not be found. Defaults to
      * `Cake\ORM\Table`.

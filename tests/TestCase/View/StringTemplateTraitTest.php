@@ -39,9 +39,6 @@ class StringTemplateTraitTest extends TestCase
         $this->Template = new TestStringTemplate();
     }
 
-    /**
-     * testInitStringTemplates
-     */
     public function testInitStringTemplates(): void
     {
         $templates = [
@@ -77,9 +74,6 @@ class StringTemplateTraitTest extends TestCase
         );
     }
 
-    /**
-     * testFormatStringTemplate
-     */
     public function testFormatStringTemplate(): void
     {
         $templates = [
@@ -95,9 +89,6 @@ class StringTemplateTraitTest extends TestCase
         );
     }
 
-    /**
-     * testGetTemplater
-     */
     public function testGetTemplater(): void
     {
         $templates = [

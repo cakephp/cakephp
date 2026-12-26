@@ -49,7 +49,7 @@ class Socket
     /**
      * Reference to socket connection resource
      *
-     * @var resource|null
+     * @var closed-resource|resource|null
      */
     protected $connection;
 
@@ -92,8 +92,6 @@ class Socket
     protected array $connectionErrors = [];
 
     /**
-     * Constructor.
-     *
      * @param array<string, mixed> $config Socket configuration, which will be merged with the base configuration
      * @see \Cake\Network\Socket::$defaultConfig
      */
@@ -335,8 +333,6 @@ class Socket
     }
 
     /**
-     * Set the last error.
-     *
      * @param int|null $errNum Error code
      * @param string $errStr Error string
      */

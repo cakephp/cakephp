@@ -16,8 +16,6 @@ declare(strict_types=1);
 namespace Cake\TestSuite\Constraint\Response;
 
 /**
- * CookieNotSet
- *
  * @internal
  */
 class CookieNotSet extends CookieSet
@@ -27,7 +25,7 @@ class CookieNotSet extends CookieSet
      *
      * @param mixed $other Expected content
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return parent::matches($other) === false;
     }

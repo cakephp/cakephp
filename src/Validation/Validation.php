@@ -177,7 +177,7 @@ class Validation
             return false;
         }
 
-        return self::check($check, '/^[[:alnum:]]+$/');
+        return self::check($check, '/^[[:alnum:]]+\z/');
     }
 
     /**
@@ -244,23 +244,23 @@ class Validation
         }
         $cards = [
             'all' => [
-                'amex' => '/^3[47]\\d{13}$/',
-                'bankcard' => '/^56(10\\d\\d|022[1-5])\\d{10}$/',
-                'diners' => '/^(?:3(0[0-5]|[68]\\d)\\d{11})|(?:5[1-5]\\d{14})$/',
-                'disc' => '/^(?:6011|650\\d)\\d{12}$/',
-                'electron' => '/^(?:417500|4917\\d{2}|4913\\d{2})\\d{10}$/',
-                'enroute' => '/^2(?:014|149)\\d{11}$/',
-                'jcb' => '/^(3\\d{4}|2131|1800)\\d{11}$/',
-                'maestro' => '/^(?:5020|6\\d{3})\\d{12}$/',
-                'mc' => '/^(5[1-5]\\d{14})|(2(?:22[1-9]|2[3-9][0-9]|[3-6][0-9]{2}|7[0-1][0-9]|720)\\d{12})$/',
-                'solo' => '/^(6334[5-9][0-9]|6767[0-9]{2})\\d{10}(\\d{2,3})?$/',
+                'amex' => '/^3[47]\\d{13}\z/',
+                'bankcard' => '/^56(10\\d\\d|022[1-5])\\d{10}\z/',
+                'diners' => '/^(?:3(?:0[0-5]|[68]\\d)\\d{11}|5[1-5]\\d{14})\z/',
+                'disc' => '/^(?:6011|650\\d)\\d{12}\z/',
+                'electron' => '/^(?:417500|4917\\d{2}|4913\\d{2})\\d{10}\z/',
+                'enroute' => '/^2(?:014|149)\\d{11}\z/',
+                'jcb' => '/^(3\\d{4}|2131|1800)\\d{11}\z/',
+                'maestro' => '/^(?:5020|6\\d{3})\\d{12}\z/',
+                'mc' => '/^(?:5[1-5]\\d{14}|2(?:22[1-9]|2[3-9][0-9]|[3-6][0-9]{2}|7[0-1][0-9]|720)\\d{12})\z/',
+                'solo' => '/^(6334[5-9][0-9]|6767[0-9]{2})\\d{10}(\\d{2,3})?\z/',
                 // phpcs:ignore Generic.Files.LineLength
-                'switch' => '/^(?:49(03(0[2-9]|3[5-9])|11(0[1-2]|7[4-9]|8[1-2])|36[0-9]{2})\\d{10}(\\d{2,3})?)|(?:564182\\d{10}(\\d{2,3})?)|(6(3(33[0-4][0-9])|759[0-9]{2})\\d{10}(\\d{2,3})?)$/',
-                'visa' => '/^4\\d{12}(\\d{3})?$/',
-                'voyager' => '/^8699[0-9]{11}$/',
+                'switch' => '/^(?:49(03(0[2-9]|3[5-9])|11(0[1-2]|7[4-9]|8[1-2])|36[0-9]{2})\\d{10}(\\d{2,3})?|564182\\d{10}(\\d{2,3})?|6(3(33[0-4][0-9])|759[0-9]{2})\\d{10}(\\d{2,3})?)\z/',
+                'visa' => '/^4\\d{12}(\\d{3})?\z/',
+                'voyager' => '/^8699[0-9]{11}\z/',
             ],
             // phpcs:ignore Generic.Files.LineLength
-            'fast' => '/^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|6011[0-9]{12}|3(?:0[0-5]|[68][0-9])[0-9]{11}|3[47][0-9]{13})$/',
+            'fast' => '/^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|6011[0-9]{12}|3(?:0[0-5]|[68][0-9])[0-9]{11}|3[47][0-9]{13})\z/',
         ];
 
         if (is_array($type)) {
@@ -322,8 +322,9 @@ class Validation
     public static function comparison(mixed $check1, string $operator, mixed $check2): bool
     {
         if (
-            (!is_numeric($check1) || !is_numeric($check2)) &&
-            !in_array($operator, static::COMPARE_STRING, true)
+            (!is_numeric($check1)
+            || !is_numeric($check2))
+            && !in_array($operator, static::COMPARE_STRING, true)
         ) {
             return false;
         }
@@ -451,40 +452,66 @@ class Validation
         $twoDigitYear = '(?:\d{2})';
         $year = '(?:' . $fourDigitYear . '|' . $twoDigitYear . ')';
 
+        // The full dates only check the shape here, checkCalendarDate() checks that the captured day exists.
+        $dayPart = '(?<day>0?[1-9]|[12]\d|3[01])';
+        $monthPart = '(?<month>0?[1-9]|1[0-2])';
+        $yearPart = '(?<year>' . $year . ')';
+        $fourDigitYearPart = '(?<year>' . $fourDigitYear . ')';
+        $separatorPart = '(?<separator>[- /.])';
+
+        $regex['dmy'] = '%^' . $dayPart . $separatorPart . $monthPart . '\k<separator>' . $yearPart . '\z%';
+        $regex['mdy'] = '%^' . $monthPart . $separatorPart . $dayPart . '\k<separator>' . $yearPart . '\z%';
+        $regex['ymd'] = '%^' . $yearPart . $separatorPart . $monthPart . '\k<separator>' . $dayPart . '\z%';
+
         // phpcs:disable Generic.Files.LineLength
-        // 2 or 4 digit leap year sub-pattern
-        $leapYear = '(?:(?:(?:(?!0000)[012]\\d)?(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00)))';
-        // 4 digit leap year sub-pattern
-        $fourDigitLeapYear = '(?:(?:(?:(?!0000)[012]\\d)(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00)))';
+        $regex['dMy'] = '/^' . $dayPart . '\ (?<month>Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep(?=\b|t)t?|Nov|Dec)(ember)?)\ ' . $fourDigitYearPart . '\z/';
 
-        $regex['dmy'] = '%^(?:(?:31(\\/|-|\\.|\\x20)(?:0?[13578]|1[02]))\\1|(?:(?:29|30)' .
-            $separator . '(?:0?[13-9]|1[0-2])\\2))' . $year . '$|^(?:29' .
-            $separator . '0?2\\3' . $leapYear . ')$|^(?:0?[1-9]|1\\d|2[0-8])' .
-            $separator . '(?:(?:0?[1-9])|(?:1[0-2]))\\4' . $year . '$%';
-
-        $regex['mdy'] = '%^(?:(?:(?:0?[13578]|1[02])(\\/|-|\\.|\\x20)31)\\1|(?:(?:0?[13-9]|1[0-2])' .
-            $separator . '(?:29|30)\\2))' . $year . '$|^(?:0?2' . $separator . '29\\3' . $leapYear . ')$|^(?:(?:0?[1-9])|(?:1[0-2]))' .
-            $separator . '(?:0?[1-9]|1\\d|2[0-8])\\4' . $year . '$%';
-
-        $regex['ymd'] = '%^(?:(?:' . $leapYear .
-            $separator . '(?:0?2\\1(?:29)))|(?:' . $year .
-            $separator . '(?:(?:(?:0?[13578]|1[02])\\2(?:31))|(?:(?:0?[13-9]|1[0-2])\\2(29|30))|(?:(?:0?[1-9])|(?:1[0-2]))\\2(?:0?[1-9]|1\\d|2[0-8]))))$%';
-
-        $regex['dMy'] = '/^((31(?!\\ (Feb(ruary)?|Apr(il)?|June?|(Sep(?=\\b|t)t?|Nov)(ember)?)))|((30|29)(?!\\ Feb(ruary)?))|(29(?=\\ Feb(ruary)?\\ ' . $fourDigitLeapYear . '))|(0?[1-9])|1\\d|2[0-8])\\ (Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep(?=\\b|t)t?|Nov|Dec)(ember)?)\\ ' . $fourDigitYear . '$/';
-
-        $regex['Mdy'] = '/^(?:(((Jan(uary)?|Ma(r(ch)?|y)|Jul(y)?|Aug(ust)?|Oct(ober)?|Dec(ember)?)\\ 31)|((Jan(uary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep)(tember)?|(Nov|Dec)(ember)?)\\ (0?[1-9]|([12]\\d)|30))|(Feb(ruary)?\\ (0?[1-9]|1\\d|2[0-8]|(29(?=,?\\ ' . $fourDigitLeapYear . ')))))\\,?\\ ' . $fourDigitYear . ')$/';
+        $regex['Mdy'] = '/^(?<month>Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep)(tember)?|(Nov|Dec)(ember)?)\ ' . $dayPart . '\,?\ ' . $fourDigitYearPart . '\z/';
 
         $regex['My'] = '%^(Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep(?=\\b|t)t?|Nov|Dec)(ember)?)' .
-            $separator . $fourDigitYear . '$%';
+            $separator . $fourDigitYear . '\z%';
         // phpcs:enable Generic.Files.LineLength
 
-        $regex['my'] = '%^(' . $month . $separator . $year . ')$%';
-        $regex['ym'] = '%^(' . $year . $separator . $month . ')$%';
-        $regex['y'] = '%^(' . $fourDigitYear . ')$%';
+        $regex['my'] = '%^(' . $month . $separator . $year . ')\z%';
+        $regex['ym'] = '%^(' . $year . $separator . $month . ')\z%';
+        $regex['y'] = '%^(' . $fourDigitYear . ')\z%';
 
-        $format = (array)$format;
+        if (!is_scalar($check)) {
+            return false;
+        }
+        foreach ((array)$format as $key) {
+            if (!preg_match($regex[$key], (string)$check, $parts)) {
+                continue;
+            }
+            if (!isset($parts['day']) || static::checkCalendarDate($parts['year'], $parts['month'], $parts['day'])) {
+                return true;
+            }
+        }
 
-        return array_any($format, fn(string $key) => static::check($check, $regex[$key]));
+        return false;
+    }
+
+    /**
+     * Check that a day exists in the calendar, leap years included.
+     *
+     * Two digit years are read like `DateTime::createFromFormat()` does, 70-99 as 1970-1999 and 00-69 as 2000-2069.
+     *
+     * @param string $year A two or four digit year
+     * @param string $month A month number or an English month name, at least its first three letters
+     * @param string $day A day number
+     * @return bool Success
+     */
+    protected static function checkCalendarDate(string $year, string $month, string $day): bool
+    {
+        if (!is_numeric($month)) {
+            $names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            $month = (int)array_search(substr($month, 0, 3), $names, true) + 1;
+        }
+        if (strlen($year) === 2) {
+            $year = (int)$year + ((int)$year < 70 ? 2000 : 1900);
+        }
+
+        return checkdate((int)$month, (int)$day, (int)$year);
     }
 
     /**
@@ -576,7 +603,7 @@ class Validation
         }
 
         // phpcs:ignore Generic.Files.LineLength
-        $regex = '/^([\+-]?\d{4}(?!\d{2}\b))((-?)((0[1-9]|1[0-2])(\3([12]\d|0[1-9]|3[01]))?|W([0-4]\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\d|[12]\d{2}|3([0-5]\d|6[1-6])))([T\s]((([01]\d|2[0-3])((:?)[0-5]\d)?|24\:?00)([\.,]\d+(?!:))?)?(\17[0-5]\d([\.,]\d+)?)?([zZ]|([\+-])([01]\d|2[0-3]):?([0-5]\d)?)?)?)?$/';
+        $regex = '/^([\+-]?\d{4}(?!\d{2}\b))((-?)((0[1-9]|1[0-2])(\3([12]\d|0[1-9]|3[01]))?|W([0-4]\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\d|[12]\d{2}|3([0-5]\d|6[1-6])))([T\s]((([01]\d|2[0-3])((:?)[0-5]\d)?|24\:?00)([\.,]\d+(?!:))?)?(\17[0-5]\d([\.,]\d+)?)?([zZ]|([\+-])([01]\d|2[0-3]):?([0-5]\d)?)?)?)?(?<!\n)\z/';
 
         return static::check($check, $regex);
     }
@@ -607,8 +634,8 @@ class Validation
             return false;
         }
 
-        $meridianClockRegex = '^((0?[1-9]|1[012])(:[0-5]\d){0,2} ?([AP]M|[ap]m))$';
-        $standardClockRegex = '^([01]\d|2[0-3])((:[0-5]\d){1,2}|(:[0-5]\d){2}\.\d{0,6})$';
+        $meridianClockRegex = '^((0?[1-9]|1[012])(:[0-5]\d){0,2} ?([AP]M|[ap]m))\z';
+        $standardClockRegex = '^([01]\d|2[0-3])((:[0-5]\d){1,2}|(:[0-5]\d){2}\.\d{0,6})\z';
 
         return static::check($check, '%' . $meridianClockRegex . '|' . $standardClockRegex . '%');
     }
@@ -719,7 +746,23 @@ class Validation
         }
 
         if ($regex === null) {
-            [$check, $regex] = static::getDecimalRegex($check, $places);
+            $lnum = '[0-9]+';
+            $dnum = "[0-9]*[\.]{$lnum}";
+            $sign = '[+-]?';
+            $exp = "(?:[eE]{$sign}{$lnum})?";
+
+            if ($places === null) {
+                $regex = "/^{$sign}(?:{$lnum}|{$dnum}){$exp}\\z/";
+            } elseif ($places === true) {
+                if (is_float($check) && floor($check) === $check) {
+                    $check = sprintf('%.1f', $check);
+                }
+                $regex = "/^{$sign}{$dnum}{$exp}\\z/";
+            } else {
+                $places = '[0-9]{' . $places . '}';
+                $dnum = "(?:[0-9]*[\.]{$places}|{$lnum}[\.]{$places})";
+                $regex = "/^{$sign}{$dnum}{$exp}\\z/";
+            }
         }
 
         return static::check($check, $regex);
@@ -820,7 +863,7 @@ class Validation
         }
 
         // phpcs:ignore Generic.Files.LineLength
-        $regex ??= '/^[\p{L}0-9!#$%&\'*+\/=?^_`{|}~-]+(?:\.[\p{L}0-9!#$%&\'*+\/=?^_`{|}~-]+)*@' . self::$pattern['hostname'] . '$/ui';
+        $regex ??= '/^[\p{L}0-9!#$%&\'*+\/=?^_`{|}~-]+(?:\.[\p{L}0-9!#$%&\'*+\/=?^_`{|}~-]+)*@' . self::$pattern['hostname'] . '\z/ui';
 
         $return = static::check($check, $regex);
         if ($deep === false || $deep === null) {
@@ -905,8 +948,8 @@ class Validation
     protected static function checkEnum(mixed $check, string $enumClassName, array $options = []): bool
     {
         if (
-            $check instanceof $enumClassName &&
-            $check instanceof BackedEnum
+            $check instanceof $enumClassName
+            && $check instanceof BackedEnum
         ) {
             return static::isValidEnum($check, $options);
         }
@@ -1077,12 +1120,15 @@ class Validation
         }
 
         [$ip, $mask] = explode('/', $check, 2);
+        if (!preg_match('/^[0-9]+$/D', $mask)) {
+            return false;
+        }
 
         if (in_array($type, ['both', 'ipv4'], true) && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
-            return is_numeric($mask) && $mask >= 0 && $mask <= 32;
+            return $mask <= 32;
         }
         if (in_array($type, ['both', 'ipv6'], true) && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
-            return is_numeric($mask) && $mask >= 0 && $mask <= 128;
+            return $mask <= 128;
         }
 
         return false;
@@ -1163,9 +1209,9 @@ class Validation
     {
         $money = '(?!0,?\d)(?:\d{1,3}(?:([, .])\d{3})?(?:\1\d{3})*|(?:\d+))((?!\1)[,.]\d{1,2})?';
         if ($symbolPosition === 'right') {
-            $regex = '/^' . $money . '(?<!\x{00a2})\p{Sc}?$/u';
+            $regex = '/^' . $money . '(?<!\x{00a2})\p{Sc}?\z/u';
         } else {
-            $regex = '/^(?!\x{00a2})\p{Sc}?' . $money . '$/u';
+            $regex = '/^(?!\x{00a2})\p{Sc}?' . $money . '\z/u';
         }
 
         return static::check($check, $regex);
@@ -1241,7 +1287,7 @@ class Validation
      */
     public static function naturalNumber(mixed $check, bool $allowZero = false): bool
     {
-        $regex = $allowZero ? '/^(?:0|[1-9][0-9]*)$/' : '/^[1-9][0-9]*$/';
+        $regex = $allowZero ? '/^(?:0|[1-9][0-9]*)\z/' : '/^[1-9][0-9]*\z/';
 
         return static::check($check, $regex);
     }
@@ -1310,7 +1356,7 @@ class Validation
             '(?:' . static::$pattern['IPv4'] . '|\[' . static::$pattern['IPv6'] . '\]|' . static::$pattern['hostname'] . ')(?::[1-9][0-9]{0,4})?' .
             '(?:\/' . $path . '*)?' .
             '(?:\?' . $fragmentAndQuery . '*)?' .
-            '(?:#' . $fragmentAndQuery . '*)?$/iu';
+            '(?:#' . $fragmentAndQuery . '*)?\z/iu';
         // phpcs:enable Generic.Files.LineLength
 
         return static::check($check, $regex);
@@ -1347,7 +1393,7 @@ class Validation
      */
     public static function uuid(mixed $check): bool
     {
-        $regex = '/^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[0-8][a-fA-F0-9]{3}-[089aAbB][a-fA-F0-9]{3}-[a-fA-F0-9]{12}$/';
+        $regex = '/^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[0-8][a-fA-F0-9]{3}-[089aAbB][a-fA-F0-9]{3}-[a-fA-F0-9]{12}\z/';
 
         return self::check($check, $regex);
     }
@@ -1707,12 +1753,12 @@ class Validation
                 $options['type'],
             ));
         }
-        $pattern = '/^' . self::$pattern['latitude'] . ',\s*' . self::$pattern['longitude'] . '$/';
+        $pattern = '/^' . self::$pattern['latitude'] . ',\s*' . self::$pattern['longitude'] . '\z/';
         if ($options['format'] === 'long') {
-            $pattern = '/^' . self::$pattern['longitude'] . '$/';
+            $pattern = '/^' . self::$pattern['longitude'] . '\z/';
         }
         if ($options['format'] === 'lat') {
-            $pattern = '/^' . self::$pattern['latitude'] . '$/';
+            $pattern = '/^' . self::$pattern['latitude'] . '\z/';
         }
 
         return (bool)preg_match($pattern, (string)$value);
@@ -1809,7 +1855,7 @@ class Validation
             return false;
         }
 
-        return (bool)preg_match('/^-?[0-9]+$/', $value);
+        return (bool)preg_match('/^-?[0-9]+\z/', $value);
     }
 
     /**
@@ -1857,8 +1903,8 @@ class Validation
     public static function iban(mixed $check): bool
     {
         if (
-            !is_string($check) ||
-            !preg_match('/^[A-Z]{2}[0-9]{2}[A-Z0-9]{1,30}$/', $check)
+            !is_string($check)
+            || !preg_match('/^[A-Z]{2}[0-9]{2}[A-Z0-9]{1,30}\z/', $check)
         ) {
             return false;
         }
@@ -1894,11 +1940,11 @@ class Validation
     {
         $formatted = '';
         if (
-            isset($value['year'], $value['month'], $value['day']) &&
-            (
-                is_numeric($value['year']) &&
-                is_numeric($value['month']) &&
-                is_numeric($value['day'])
+            isset($value['year'], $value['month'], $value['day'])
+            && (
+                is_numeric($value['year'])
+                && is_numeric($value['month'])
+                && is_numeric($value['day'])
             )
         ) {
             $formatted .= sprintf('%d-%02d-%02d ', $value['year'], $value['month'], $value['day']);
@@ -1913,10 +1959,10 @@ class Validation
             }
             $value += ['minute' => 0, 'second' => 0, 'microsecond' => 0];
             if (
-                is_numeric($value['hour']) &&
-                is_numeric($value['minute']) &&
-                is_numeric($value['second']) &&
-                is_numeric($value['microsecond'])
+                is_numeric($value['hour'])
+                && is_numeric($value['minute'])
+                && is_numeric($value['second'])
+                && is_numeric($value['microsecond'])
             ) {
                 $formatted .= sprintf(
                     '%02d:%02d:%02d.%06d',

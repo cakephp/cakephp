@@ -35,9 +35,6 @@ class EmailTraitTest extends TestCase
 {
     use EmailTrait;
 
-    /**
-     * setUp
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -58,9 +55,6 @@ class EmailTraitTest extends TestCase
         ]);
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -199,12 +193,12 @@ class EmailTraitTest extends TestCase
      * @param array $params Assertion params
      */
     #[DataProvider('failureMessageDataProvider')]
-    public function testFailureMessages($assertion, $expectedMessage, $params): void
+    public function testFailureMessages(string $assertion, string $expectedMessage, array $params): void
     {
         $this->expectException(AssertionFailedError::class);
         $this->expectExceptionMessage($expectedMessage);
 
-        $this->$assertion(...$params);
+        $this->{$assertion}(...$params);
     }
 
     /**

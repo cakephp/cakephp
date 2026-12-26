@@ -480,11 +480,9 @@ class FormHelperTest extends TestCase
 
     /**
      * Test default context selection in create()
-     *
-     * @param mixed $data
      */
     #[DataProvider('contextSelectionProvider')]
-    public function testCreateContextSelectionBuiltIn($data, string $class): void
+    public function testCreateContextSelectionBuiltIn(mixed $data, string $class): void
     {
         $this->Form->create($data);
         $this->assertInstanceOf($class, $this->Form->context());
@@ -1550,8 +1548,6 @@ class FormHelperTest extends TestCase
     }
 
     /**
-     * testFormSecurityMultipleSubmitButtons
-     *
      * test form submit generation and ensure that _Token is only created on end()
      */
     public function testFormSecurityMultipleSubmitButtons(): void
@@ -2692,8 +2688,6 @@ class FormHelperTest extends TestCase
 
     /**
      * testErrorMessageDisplay method
-     *
-     * Test error message display.
      */
     public function testErrorMessageDisplay(): void
     {

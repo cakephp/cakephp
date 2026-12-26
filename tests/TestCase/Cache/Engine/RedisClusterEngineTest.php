@@ -26,7 +26,7 @@ class RedisClusterEngineTest extends TestCase
     /**
      * setUp method
      */
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -70,7 +70,7 @@ class RedisClusterEngineTest extends TestCase
     /**
      * tearDown method
      */
-    public function tearDown(): void
+    protected function tearDown(): void
     {
         Log::drop('default');
         parent::tearDown();
@@ -98,8 +98,6 @@ class RedisClusterEngineTest extends TestCase
     }
 
     /**
-     * Redis cluster nodes
-     *
      * @return string[]
      */
     protected function redisClusterNodes(): array
@@ -141,6 +139,7 @@ class RedisClusterEngineTest extends TestCase
             'clearUsesFlushDb' => false,
             'failover' => null,
             'allowedClasses' => true,
+            'username' => null,
         ];
         $this->assertEquals($expecting, $config);
     }
@@ -536,9 +535,6 @@ class RedisClusterEngineTest extends TestCase
         $this->assertNull(Cache::read('test_groups', 'redis_groups'));
     }
 
-    /**
-     * Test add
-     */
     public function testAdd(): void
     {
         Cache::delete('test_add_key', 'redis');
@@ -554,9 +550,6 @@ class RedisClusterEngineTest extends TestCase
         $this->assertFalse($result);
     }
 
-    /**
-     * Test has
-     */
     public function testHas(): void
     {
         $redis = Cache::pool('redis');

@@ -39,9 +39,6 @@ class DigestTest extends TestCase
      */
     protected $auth;
 
-    /**
-     * Setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -332,7 +329,7 @@ class DigestTest extends TestCase
      * testAlgorithms method
      */
     #[DataProvider('algorithmsProvider')]
-    public function testAlgorithms($message, $headers, $method, $data, $expected): void
+    public function testAlgorithms(string $message, array $headers, string $method, array $data, string $expected): void
     {
         $response = new Response($headers, '');
         $this->client->shouldReceive('send')

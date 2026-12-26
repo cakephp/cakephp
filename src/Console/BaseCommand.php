@@ -65,8 +65,6 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
     protected Arguments $args;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Console\CommandFactoryInterface|null $factory The factory, which is needed to invoke more commands
      */
     public function __construct(protected ?CommandFactoryInterface $factory = null)
@@ -135,8 +133,6 @@ abstract class BaseCommand implements CommandInterface, EventDispatcherInterface
     }
 
     /**
-     * Get the option parser.
-     *
      * You can override buildOptionParser() to define your options & arguments.
      *
      * @throws \Cake\Core\Exception\CakeException When the parser is invalid

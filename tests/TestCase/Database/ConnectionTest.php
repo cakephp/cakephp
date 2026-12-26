@@ -408,9 +408,6 @@ class ConnectionTest extends TestCase
         $this->assertEquals($data, $rows[0]);
     }
 
-    /**
-     * Tests insertQuery
-     */
     public function testInsertQuery(): void
     {
         $data = ['id' => '3', 'title' => 'a title', 'body' => 'a body'];
@@ -1214,6 +1211,28 @@ class ConnectionTest extends TestCase
 
         $res = $conn->execute('SELECT 1');
         $this->assertInstanceOf(StatementInterface::class, $res);
+    }
+
+    /**
+     * MySQL 8.0.24+ reports an expired wait_timeout as error 4031 instead of "gone away".
+     */
+    public function testAutomaticReconnectInactivityTimeout(): void
+    {
+        $statement = $this->createStub(StatementInterface::class);
+        $driver = $this->createMock(Driver::class);
+        $driver->method('enabled')->willReturn(true);
+        $conn = new Connection(['driver' => $driver]);
+
+        $message = 'SQLSTATE[HY000]: General error: 4031 The client was disconnected by the server because of inactivity. '
+            . 'See wait_timeout and interactive_timeout for configuring this behavior.';
+        $driver->expects($this->exactly(2))
+            ->method('execute')
+            ->willReturnOnConsecutiveCalls(
+                $this->throwException(new Exception($message)),
+                $statement,
+            );
+
+        $this->assertSame($statement, $conn->execute('SELECT 1'));
     }
 
     /**

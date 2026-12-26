@@ -16,8 +16,6 @@ declare(strict_types=1);
 namespace Cake\Console\TestSuite\Constraint;
 
 /**
- * ContentsEmpty
- *
  * @internal
  */
 class ContentsEmpty extends ContentsBase
@@ -27,7 +25,7 @@ class ContentsEmpty extends ContentsBase
      *
      * @param mixed $other Expected
      */
-    public function matches(mixed $other): bool
+    protected function matches(mixed $other): bool
     {
         return $this->contents === '';
     }

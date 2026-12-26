@@ -7,8 +7,6 @@ use Cake\Event\EventInterface;
 use Cake\Event\EventListenerInterface;
 
 /**
- * TestViewEventListenerInterface
- *
  * An event listener to test cakePHP events
  */
 class TestViewEventListenerInterface implements EventListenerInterface

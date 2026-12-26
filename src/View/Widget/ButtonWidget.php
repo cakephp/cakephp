@@ -32,8 +32,6 @@ use function Cake\Core\h;
 class ButtonWidget implements WidgetInterface
 {
     /**
-     * Constructor.
-     *
      * @param \Cake\View\StringTemplate $templates Templates list.
      */
     public function __construct(protected StringTemplate $templates)

@@ -103,9 +103,11 @@ class RoutesCommand extends Command
 
             foreach ($methods as $method) {
                 if (
-                    $duplicateRoutesCounter[$route->template][$method] > 1 ||
-                    ($method === '' && count($duplicateRoutesCounter[$route->template]) > 1) ||
-                    ($method !== '' && isset($duplicateRoutesCounter[$route->template]['']))
+                    $duplicateRoutesCounter[$route->template][$method] > 1
+                    || ($method === ''
+                    && count($duplicateRoutesCounter[$route->template]) > 1)
+                    || ($method !== ''
+                    && isset($duplicateRoutesCounter[$route->template]['']))
                 ) {
                     $duplicateRoutes[] = [
                         $route->options['_name'] ?? $route->getName(),
@@ -137,7 +139,7 @@ class RoutesCommand extends Command
      *
      * @param \Cake\Console\ConsoleOptionParser $parser The option parser to update
      */
-    public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
+    protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
         $parser
             ->setDescription(static::getDescription())

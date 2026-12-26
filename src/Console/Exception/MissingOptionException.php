@@ -23,8 +23,6 @@ use Throwable;
 class MissingOptionException extends ConsoleException
 {
     /**
-     * Constructor.
-     *
      * @param string $message The string message.
      * @param string $requested The requested value.
      * @param array<string> $suggestions The list of potential values that were valid.

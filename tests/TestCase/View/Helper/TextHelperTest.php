@@ -156,6 +156,61 @@ class TextHelperTest extends TestCase
     }
 
     /**
+     * Test that autoLink() does not link an email address inside a URL query string
+     * whose ampersand was escaped to `&amp;`.
+     */
+    public function testAutoLinkEmailInsideUrlQueryString(): void
+    {
+        $text = 'http://example.com/?a=1&email=mark@example.com';
+        $expected = '<a href="http://example.com/?a=1&amp;email=mark@example.com">' .
+            'http://example.com/?a=1&amp;email=mark@example.com</a>';
+        $actual = $this->Text->autoLink($text);
+        $this->assertSame($expected, $actual);
+        $this->assertSame(1, substr_count($actual, '<a '), 'Links must not be nested.');
+    }
+
+    /**
+     * Test that autoLink() does not link an email address inside a URL query string
+     * with inline attributes.
+     */
+    public function testAutoLinkWithEmailAndJavascript(): void
+    {
+        $text = 'Hi www.example.com/;x/autofocus/onfocus=document.title=1337//@a.bc';
+        $expected = 'Hi <a href="http://www.example.com/;x/autofocus/onfocus=document.title=1337//@a.bc">' .
+            'www.example.com/;x/autofocus/onfocus=document.title=1337//@a.bc</a>';
+        $actual = $this->Text->autoLink($text);
+        $this->assertSame($expected, $actual);
+        $this->assertSame(1, substr_count($actual, '<a '), 'Links must not be nested.');
+    }
+
+    /**
+     * Test that autoLink() does not link an email address directly following
+     * an ampersand inside a URL.
+     */
+    public function testAutoLinkEmailAfterAmpersandInsideUrl(): void
+    {
+        $text = 'http://example.com/?a&b@example.org';
+        $expected = '<a href="http://example.com/?a&amp;b@example.org">http://example.com/?a&amp;b@example.org</a>';
+        $actual = $this->Text->autoLink($text);
+        $this->assertSame($expected, $actual);
+        $this->assertSame(1, substr_count($actual, '<a '), 'Links must not be nested.');
+    }
+
+    /**
+     * Test that email-like text inside a linked URL cannot break out of the href
+     * attribute and inject event handler attributes.
+     */
+    public function testAutoLinkEmailInsideUrlAttributeInjection(): void
+    {
+        $text = "http://x.example.com/?a='x/autofocus/onfocus=location=name//@b.com";
+        $expected = '<a href="http://x.example.com/?a=&#039;x/autofocus/onfocus=location=name//@b.com">' .
+            'http://x.example.com/?a=&#039;x/autofocus/onfocus=location=name//@b.com</a>';
+        $actual = $this->Text->autoLink($text);
+        $this->assertSame($expected, $actual);
+        $this->assertSame(1, substr_count($actual, '<a '), 'Links must not be nested.');
+    }
+
+    /**
      * test autoLink() and options.
      */
     public function testAutoLinkOptions(): void
@@ -307,6 +362,46 @@ class TextHelperTest extends TestCase
             [
                 'This is text https://fakedomain.ext/path/#!topic/path!',
                 'This is text <a href="https://fakedomain.ext/path/#!topic/path">https://fakedomain.ext/path/#!topic/path</a>!',
+            ],
+            [
+                'Read "https://example.com/docs" first',
+                'Read &quot;<a href="https://example.com/docs">https://example.com/docs</a>&quot; first',
+            ],
+            [
+                "Read 'https://example.com/docs' first",
+                'Read &#039;<a href="https://example.com/docs">https://example.com/docs</a>&#039; first',
+            ],
+            [
+                'Read "www.example.com/docs" first',
+                'Read &quot;<a href="http://www.example.com/docs">www.example.com/docs</a>&quot; first',
+            ],
+            [
+                'Docs (see https://example.com/docs) here',
+                'Docs (see <a href="https://example.com/docs">https://example.com/docs</a>) here',
+            ],
+            [
+                'Docs {https://example.com/docs} here',
+                'Docs {<a href="https://example.com/docs">https://example.com/docs</a>} here',
+            ],
+            [
+                'See (https://en.wikipedia.org/wiki/Kanton_(Schweiz)) here',
+                'See (<a href="https://en.wikipedia.org/wiki/Kanton_(Schweiz)">https://en.wikipedia.org/wiki/Kanton_(Schweiz)</a>) here',
+            ],
+            [
+                'Short paths https://go.dev/s and https://example.com/a.',
+                'Short paths <a href="https://go.dev/s">https://go.dev/s</a> and <a href="https://example.com/a">https://example.com/a</a>.',
+            ],
+            [
+                "An apostrophe https://example.com/it's here",
+                'An apostrophe <a href="https://example.com/it&#039;s">https://example.com/it&#039;s</a> here',
+            ],
+            [
+                'See (https://example.com/docs) and https://example.com/docs',
+                'See (<a href="https://example.com/docs">https://example.com/docs</a>) and <a href="https://example.com/docs">https://example.com/docs</a>',
+            ],
+            [
+                'See https://example.com/docs and [https://example.com/docs]',
+                'See <a href="https://example.com/docs">https://example.com/docs</a> and [<a href="https://example.com/docs">https://example.com/docs</a>]',
             ],
         ];
     }

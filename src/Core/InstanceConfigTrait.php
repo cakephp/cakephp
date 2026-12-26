@@ -42,8 +42,6 @@ trait InstanceConfigTrait
     protected bool $configInitialized = false;
 
     /**
-     * Sets the config.
-     *
      * ### Usage
      *
      * Setting a specific value:

@@ -22,9 +22,6 @@ use Cake\Core\Configure;
 use Cake\Routing\Router;
 use Cake\TestSuite\TestCase;
 
-/**
- * CompletionCommandTest
- */
 class CompletionCommandTest extends TestCase
 {
     use ConsoleIntegrationTestTrait;
@@ -39,9 +36,6 @@ class CompletionCommandTest extends TestCase
         Configure::write('Plugins.autoload', ['TestPlugin', 'TestPluginTwo']);
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

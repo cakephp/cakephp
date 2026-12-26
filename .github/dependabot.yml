@@ -1,7 +1,9 @@
 version: 2
 updates:
 - package-ecosystem: composer
-  directory: "/"
+  directories:
+    - "/"
+    - "/tools"
   schedule:
     interval: weekly
   open-pull-requests-limit: 10

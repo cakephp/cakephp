@@ -30,9 +30,6 @@ class EventDispatcherTraitTest extends TestCase
      */
     protected $subject;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -42,17 +39,11 @@ class EventDispatcherTraitTest extends TestCase
         };
     }
 
-    /**
-     * testGetEventManager
-     */
     public function testGetEventManager(): void
     {
         $this->assertInstanceOf(EventManager::class, $this->subject->getEventManager());
     }
 
-    /**
-     * testDispatchEvent
-     */
     public function testDispatchEvent(): void
     {
         $event = $this->subject->dispatchEvent('some.event', ['foo' => 'bar']);

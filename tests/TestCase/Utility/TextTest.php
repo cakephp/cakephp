@@ -277,9 +277,6 @@ class TextTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * test Clean Insert
-     */
     public function testCleanInsert(): void
     {
         $result = Text::cleanInsert('{incomplete}', [
@@ -481,6 +478,19 @@ This is a new sentence which is manually newlined, but
 is so long it needs two lines.
 TEXT;
         $this->assertTextEquals($expected, $result, 'Text not wrapped.');
+    }
+
+    /**
+     * test that wordWrap() does not repeat characters of indented lines.
+     */
+    public function testWordWrapIndentedText(): void
+    {
+        $result = Text::wordWrap('  hello world', 8);
+        $this->assertSame("hello\nworld", $result);
+
+        $text = "Options:\n    --verbose Enable verbose output for the command";
+        $result = Text::wordWrap($text, 30);
+        $this->assertSame("Options:\n--verbose Enable verbose\noutput for the command", $result);
     }
 
     /**
@@ -725,11 +735,11 @@ TEXT;
         $this->assertSame('<p>はしこい<font color="brown">茶色</font>の狐はのろまな犬を...</p>', Text::truncate($text, 18, ['ellipsis' => '...', 'trimWidth' => false, 'html' => true]));
         $this->assertSame('<p>はしこい<font color="brown">茶色</font>の...</p>', Text::truncate($text, 18, ['ellipsis' => '...', 'trimWidth' => true, 'html' => true]));
 
-        $text = <<<HTML
-<IMG src="mypic.jpg">このimageタグはXHTMLに準拠していない！<br>
-<hr/><b>でも次のimageタグは準拠しているはず <img src="mypic.jpg" alt="私の、私自身そして私" /></b><br />
-素晴らしい、でしょ?
-HTML;
+        $text = <<<HTML_WRAP
+        <IMG src="mypic.jpg">このimageタグはXHTMLに準拠していない！<br>
+        <hr/><b>でも次のimageタグは準拠しているはず <img src="mypic.jpg" alt="私の、私自身そして私" /></b><br />
+        素晴らしい、でしょ?
+        HTML_WRAP;
         $this->assertSame("<IMG src=\"mypic.jpg\">このimageタグはXHTMLに準拠していない！<br>\n<hr/><b>でも次の…</b>", Text::truncate($text, 30, ['html' => true]));
         $this->assertSame('<IMG src="mypic.jpg">このimageタグはXHTMLに準拠し…', Text::truncate($text, 30, ['html' => true, 'trimWidth' => true]));
     }
@@ -1642,21 +1652,13 @@ HTML;
         $this->assertSame("\xff\x00\x00\x80\x80", Text::ascii([-1, -256, 0x20000]));
     }
 
-    /**
-     * testparseFileSize
-     *
-     * @param mixed $expected
-     */
     #[DataProvider('filesizes')]
-    public function testParseFileSize(array $params, $expected): void
+    public function testParseFileSize(array $params, int|string $expected): void
     {
         $result = Text::parseFileSize($params['size'], $params['default']);
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * testparseFileSizeException
-     */
     public function testParseFileSizeException(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -1792,7 +1794,7 @@ HTML;
      * @param String $expected Expected string
      */
     #[DataProvider('transliterateInputProvider')]
-    public function testTransliterate($string, $transliterator, $expected): void
+    public function testTransliterate(string $string, ?Transliterator $transliterator, string $expected): void
     {
         $result = Text::transliterate($string, $transliterator);
         $this->assertSame($expected, $result);
@@ -1908,7 +1910,7 @@ HTML;
      * @param String $expected Expected string
      */
     #[DataProvider('slugInputProvider')]
-    public function testSlug($string, $options, $expected): void
+    public function testSlug(string $string, array $options, string $expected): void
     {
         $result = Text::slug($string, $options);
         $this->assertSame($expected, $result);
