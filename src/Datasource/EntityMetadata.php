@@ -25,6 +25,7 @@ use ReflectionProperty;
 /**
  * Lazily indexes field properties and accessible methods by concrete entity class.
  *
+ * @phpstan-type FieldDefaults array{patchable: array<string, bool>, suppressDefaultWildcard: bool}
  * @internal
  */
 class EntityMetadata
@@ -59,7 +60,7 @@ class EntityMetadata
     /**
      * Field defaults derived from attributes, indexed by concrete entity class.
      *
-     * @var array<class-string, array{patchable: array<string, bool>, suppressDefaultWildcard: bool}>
+     * @var array<class-string, FieldDefaults>
      */
     private static array $fieldDefaults = [];
 
@@ -122,7 +123,7 @@ class EntityMetadata
      *
      * @param class-string $class The concrete entity class.
      * @param class-string $traitClass The class that uses EntityTrait and provides the default wildcard.
-     * @return array{patchable: array<string, bool>, suppressDefaultWildcard: bool}
+     * @return FieldDefaults
      */
     public static function getFieldDefaults(string $class, string $traitClass): array
     {
