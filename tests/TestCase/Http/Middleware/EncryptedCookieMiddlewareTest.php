@@ -120,7 +120,7 @@ class EncryptedCookieMiddlewareTest extends TestCase
     public function testDecodeRejectValueFromAnotherCookie(): void
     {
         $request = new ServerRequest(['url' => '/cookies/nom']);
-        $secretValue = $this->_encrypt('decoded', 'aes', name: 'secret');
+        $secretValue = $this->_encrypt('decoded', 'aes', null, 'secret');
         $request = $request->withCookieParams([
             'plain' => 'always plain',
             'secret' => $secretValue,
