@@ -172,15 +172,15 @@ class DriverTest extends TestCase
      */
     public static function failingSetupProvider(): array
     {
-        $init = ['init' => ['SET broken']];
+        $init = ['database' => 'cake', 'init' => ['SET broken']];
 
         return [
             'mysql init' => [Mysql::class, $init],
             'postgres init' => [Postgres::class, ['encoding' => '', 'schema' => ''] + $init],
-            'postgres schema' => [Postgres::class, ['encoding' => '', 'schema' => 'broken']],
+            'postgres schema' => [Postgres::class, ['database' => 'cake', 'encoding' => '', 'schema' => 'broken']],
             'sqlite init' => [Sqlite::class, ['database' => ':memory:'] + $init],
             'sqlserver init' => [Sqlserver::class, ['encoding' => ''] + $init],
-            'sqlserver settings' => [Sqlserver::class, ['encoding' => '', 'settings' => ['broken' => 'ON']]],
+            'sqlserver settings' => [Sqlserver::class, ['database' => 'cake', 'encoding' => '', 'settings' => ['broken' => 'ON']]],
         ];
     }
 
