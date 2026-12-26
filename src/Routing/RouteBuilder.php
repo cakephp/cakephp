@@ -240,8 +240,6 @@ class RouteBuilder
 
     /**
      * Checks if there is already a route with a given name.
-     *
-     * @param string $name Name.
      */
     public function nameExists(string $name): bool
     {

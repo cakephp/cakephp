@@ -331,7 +331,6 @@ class AttributeEventListenerConnector
      * Segments split on `.` are each uppercased and prefixed with `on`.
      * For example: `Order.afterPlace` → `onOrderAfterPlace`.
      *
-     * @param string $eventName Event name.
      * @return string Inferred method name.
      */
     protected function inferMethodName(string $eventName): string

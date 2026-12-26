@@ -52,7 +52,6 @@ class FormProtector
     /**
      * Validate submitted form data.
      *
-     * @param mixed $formData Form data.
      * @param string $url URL form was POSTed to.
      * @param string $sessionId Session id for hash generation.
      */
@@ -282,7 +281,7 @@ class FormProtector
     /**
      * Return hash parts for the token generation
      *
-     * @param array<string, array> $formData Form data.
+     * @param array<string, array> $formData
      * @return array{fields: array, unlockedFields: array<string>, ...} Contains 'fields' and 'unlockedFields' keys. Additional keys allowed.
      */
     protected function extractHashParts(array $formData): array
@@ -438,7 +437,6 @@ class FormProtector
      * Generate the token data.
      *
      * @param string $url Form URL.
-     * @param string $sessionId Session ID.
      * @return array{fields: string, unlocked: string, debug: string, ...} The token data. Contains 'fields', 'unlocked', and 'debug' keys. Additional keys allowed.
      */
     public function buildTokenData(string $url = '', string $sessionId = ''): array
@@ -485,9 +483,8 @@ class FormProtector
      * Generate validation hash.
      *
      * @param array $fields Fields list.
-     * @param array<string> $unlockedFields Unlocked fields.
+     * @param array<string> $unlockedFields
      * @param string $url Form URL.
-     * @param string $sessionId Session Id.
      */
     protected function generateHash(array $fields, array $unlockedFields, string $url, string $sessionId): string
     {
@@ -615,7 +612,6 @@ class FormProtector
     /**
      * Generate debug message for the expected fields
      *
-     * @param array $expectedFields Expected fields
      * @param string $missingMessage Message template
      * @return string|null Error message about expected fields
      */

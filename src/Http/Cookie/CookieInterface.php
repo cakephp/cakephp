@@ -170,8 +170,6 @@ interface CookieInterface
 
     /**
      * Create a cookie with HTTP Only updated
-     *
-     * @param bool $httpOnly HTTP Only
      */
     public function withHttpOnly(bool $httpOnly): static;
 

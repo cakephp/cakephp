@@ -40,7 +40,7 @@ class ErrorController extends Controller
     /**
      * beforeRender callback.
      *
-     * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event Event.
+     * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event
      */
     public function beforeRender(EventInterface $event): void
     {

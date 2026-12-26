@@ -91,7 +91,7 @@ class BasePlugin implements PluginInterface
     protected ?string $name = null;
 
     /**
-     * @param array<string, mixed> $options Options
+     * @param array<string, mixed> $options
      */
     public function __construct(array $options = [])
     {

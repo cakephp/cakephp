@@ -2890,7 +2890,6 @@ class Table implements
      * Invokes the finder callable with appropriate arguments.
      *
      * @template TSubject of \Cake\Datasource\EntityInterface|array
-     * @param \Closure $callable Callable.
      * @param \Cake\ORM\Query\SelectQuery<TSubject> $query The query object.
      * @param array $args Arguments for the callable.
      * @return \Cake\ORM\Query\SelectQuery<TSubject>

@@ -34,7 +34,7 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \ArrayObject<string, mixed> $data Data to be saved.
-     * @param \ArrayObject<string, mixed> $options Options.
+     * @param \ArrayObject<string, mixed> $options
      */
     public function beforeMarshal(EventInterface $event, ArrayObject $data, ArrayObject $options): void
     {
@@ -48,7 +48,7 @@ trait TableEventsTrait
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity The entity to be saved.
      * @param \ArrayObject<string, mixed> $data Data to be saved.
-     * @param \ArrayObject<string, mixed> $options Options.
+     * @param \ArrayObject<string, mixed> $options
      */
     public function afterMarshal(
         EventInterface $event,
@@ -63,8 +63,6 @@ trait TableEventsTrait
      * Behaviors, can use this hook to add in validation methods.
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
-     * @param \Cake\Validation\Validator $validator Validator.
-     * @param string $name Name.
      */
     public function buildValidator(EventInterface $event, Validator $validator, string $name): void
     {
@@ -74,8 +72,7 @@ trait TableEventsTrait
      * The Model.beforeFind event is fired before each find operation.
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
-     * @param \Cake\ORM\Query\SelectQuery $query Query.
-     * @param \ArrayObject<string, mixed> $options Options.
+     * @param \ArrayObject<string, mixed> $options
      * @param bool $primary `true` if it is the root query, `false` if it is the associated query.
      */
     public function beforeFind(EventInterface $event, SelectQuery $query, ArrayObject $options, bool $primary): void
@@ -89,7 +86,7 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity The entity to be saved.
-     * @param \ArrayObject<string, mixed> $options Options.
+     * @param \ArrayObject<string, mixed> $options
      */
     public function beforeSave(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
     {
@@ -100,7 +97,7 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity Saved entity.
-     * @param \ArrayObject<string, mixed> $options Options.
+     * @param \ArrayObject<string, mixed> $options
      */
     public function afterSave(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
     {
@@ -114,7 +111,7 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity Saved entity.
-     * @param \ArrayObject<string, mixed> $options Options.
+     * @param \ArrayObject<string, mixed> $options
      */
     public function afterSaveCommit(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
     {
@@ -127,7 +124,7 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity Entity to be deleted.
-     * @param \ArrayObject<string, mixed> $options Options.
+     * @param \ArrayObject<string, mixed> $options
      */
     public function beforeDelete(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
     {
@@ -138,7 +135,7 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity Deleted entity.
-     * @param \ArrayObject<string, mixed> $options Options.
+     * @param \ArrayObject<string, mixed> $options
      */
     public function afterDelete(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
     {
@@ -152,7 +149,7 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity Deleted entity.
-     * @param \ArrayObject<string, mixed> $options Options.
+     * @param \ArrayObject<string, mixed> $options
      */
     public function afterDeleteCommit(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
     {
@@ -164,8 +161,7 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity The entity to be saved.
-     * @param \ArrayObject<string, mixed> $options Options.
-     * @param string $operation Operation.
+     * @param \ArrayObject<string, mixed> $options
      */
     public function beforeRules(
         EventInterface $event,
@@ -181,9 +177,7 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity The entity to be saved.
-     * @param \ArrayObject<string, mixed> $options Options.
-     * @param bool $result Result.
-     * @param string $operation Operation.
+     * @param \ArrayObject<string, mixed> $options
      */
     public function afterRules(
         EventInterface $event,

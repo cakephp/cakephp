@@ -59,7 +59,7 @@ trait ExtractTrait
      * by iterating over the column names contained in $path.
      * It will return arrays for elements in represented with `{*}`
      *
-     * @param \ArrayAccess<string|int, mixed>|array $data Data.
+     * @param \ArrayAccess<string|int, mixed>|array $data
      * @param array<string> $parts Path to extract from.
      */
     protected function extractColumn(ArrayAccess|array $data, array $parts): mixed
@@ -101,7 +101,7 @@ trait ExtractTrait
      * Returns a column from $data that can be extracted
      * by iterating over the column names contained in $path
      *
-     * @param \ArrayAccess<string|int, mixed>|array $data Data.
+     * @param \ArrayAccess<string|int, mixed>|array $data
      * @param array<string> $parts Path to extract from.
      */
     protected function simpleExtract(ArrayAccess|array $data, array $parts): mixed
