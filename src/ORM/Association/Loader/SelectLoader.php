@@ -736,6 +736,10 @@ class SelectLoader
         return function ($row) use ($resultMap, $sourceKeys, $nestKey) {
             $values = [];
             foreach ($sourceKeys as $key) {
+                if ($row[$key] === null) {
+                    // A key with a null part matches nothing. In the result map it would look like an empty string.
+                    return $row;
+                }
                 $values[] = $row[$key];
             }
 
