@@ -39,6 +39,8 @@ use const PHP_SESSION_ACTIVE;
  * When specific options are omitted, this class will take its defaults from the configuration
  * values from the `session.*` directives in php.ini. This class will also alter such
  * directives when configuration values are provided.
+ *
+ * @phpstan-consistent-constructor
  */
 class Session
 {

@@ -32,6 +32,8 @@ use function Cake\Core\triggerWarning;
 
 /**
  * Provides features for building routes and parsing/matching URLs to routes.
+ *
+ * @phpstan-consistent-constructor
  */
 class RouteBuilder
 {
