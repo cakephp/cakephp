@@ -32,6 +32,8 @@ use function Cake\Core\triggerWarning;
 
 /**
  * Provides features for building routes and parsing/matching URLs to routes.
+ *
+ * @phpstan-consistent-constructor
  */
 class RouteBuilder
 {
@@ -932,7 +934,7 @@ class RouteBuilder
         unset($params['_namePrefix']);
 
         $params += $this->params;
-        $builder = new self($this->collection, $path, $params, [
+        $builder = new static($this->collection, $path, $params, [
             'routeClass' => $this->routeClass,
             'extensions' => $this->extensions,
             'namePrefix' => $namePrefix,
