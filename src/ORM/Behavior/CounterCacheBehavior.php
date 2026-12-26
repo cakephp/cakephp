@@ -312,7 +312,7 @@ class CounterCacheBehavior extends Behavior
         $foreignKeys = (array)$assoc->getForeignKey();
         $primaryKeys = (array)$assoc->getBindingKey();
 
-        $keys = $entity->extract($foreignKeys);
+        $keys = $this->foreignKeyValues($entity, $foreignKeys);
         $countConditions = $this->keyConditions($foreignKeys, $keys);
         $updateConditions = $this->keyConditions($primaryKeys, $keys);
 
@@ -364,13 +364,37 @@ class CounterCacheBehavior extends Behavior
     }
 
     /**
+     * Returns the values of the foreign key, and reads the columns of a composite key which were not selected.
+     *
+     * @param \Cake\Datasource\EntityInterface $entity The entity that was saved or deleted.
+     * @param array<string> $foreignKeys The columns of the foreign key.
+     * @return array<string, mixed>
+     */
+    private function foreignKeyValues(EntityInterface $entity, array $foreignKeys): array
+    {
+        $values = $entity->extract($foreignKeys);
+        $missing = array_filter($foreignKeys, fn(string $column): bool => !$entity->has($column));
+        if ($missing === [] || count($missing) === count($foreignKeys) || $entity->isNew()) {
+            return $values;
+        }
+
+        $stored = $this->_table->selectQuery()
+            ->select($missing)
+            ->where($entity->extract((array)$this->_table->getPrimaryKey()))
+            ->disableHydration()
+            ->first();
+
+        return array_replace($values, (array)$stored);
+    }
+
+    /**
      * Builds the conditions for a key from the values of the key on the other side of the association.
      *
      * @param array<string> $columns The columns of the key.
      * @param array $values The values in the order of the columns.
      * @return array<string, mixed>
      */
-    protected function keyConditions(array $columns, array $values): array
+    private function keyConditions(array $columns, array $values): array
     {
         $conditions = [];
         foreach (array_combine($columns, $values) as $column => $value) {

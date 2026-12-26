@@ -23,6 +23,7 @@ use Cake\Event\EventInterface;
 use Cake\ORM\Entity;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
+use Closure;
 use Exception;
 use TestApp\Model\Table\PublishedPostsTable;
 
@@ -538,9 +539,11 @@ class CounterCacheBehaviorTest extends TestCase
     }
 
     /**
-     * Tests changing one column of a composite key, and setting it to null.
+     * Counts the posts by category and user, and returns a function that reads the counts.
+     *
+     * @return \Closure(): array<int>
      */
-    public function testCompositeKeyUpdate(): void
+    protected function setupCompositeKey(): Closure
     {
         $this->post->belongsTo('UserCategoryPosts', [
             'bindingKey' => ['category_id', 'user_id'],
@@ -550,11 +553,20 @@ class CounterCacheBehaviorTest extends TestCase
         $this->post->addBehavior('CounterCache', [
             'UserCategoryPosts' => ['post_count'],
         ]);
-        $counts = fn(): array => $this->userCategoryPosts->find()
+
+        return fn(): array => $this->userCategoryPosts->find()
             ->orderBy(['id' => 'ASC'])
             ->all()
             ->extract('post_count')
             ->toList();
+    }
+
+    /**
+     * Tests changing one column of a composite key, and setting it to null.
+     */
+    public function testCompositeKeyUpdate(): void
+    {
+        $counts = $this->setupCompositeKey();
 
         // From category 1 to category 2 of the same user
         $post = $this->post->get(1);
@@ -569,6 +581,20 @@ class CounterCacheBehaviorTest extends TestCase
         $post = $this->post->newEntity(['title' => 'No user', 'category_id' => 1, 'published' => false]);
         $this->assertNotFalse($this->post->save($post));
         $this->assertSame([0, 1, 1], $counts());
+    }
+
+    /**
+     * Tests changing one column of a composite key when the other one was not selected.
+     */
+    public function testCompositeKeyUpdatePartlySelected(): void
+    {
+        $counts = $this->setupCompositeKey();
+
+        $post = $this->post->get(1, select: ['id', 'category_id']);
+        $post->category_id = 2;
+        $this->assertNotFalse($this->post->save($post));
+        $this->assertSame([0, 2, 1], $counts());
+        $this->assertFalse($post->has('user_id'));
     }
 
     /**
