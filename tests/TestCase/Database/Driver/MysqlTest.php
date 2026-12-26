@@ -391,22 +391,22 @@ class MysqlTest extends TestCase
 
         $result = $driver->quote('name');
         $expected = "'name'";
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
 
         $result = $driver->quote('Model.*');
         $expected = "'Model.*'";
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
 
         $result = $driver->quote("O'hare");
         $expected = "'O\\'hare'";
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
 
         $result = $driver->quote("O''hare");
         $expected = "'O\\'\\'hare'";
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
 
         $result = $driver->quote("O\slash");
         $expected = "'O\\\\slash'";
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

@@ -39,6 +39,7 @@ use OutOfBoundsException;
 use PHPUnit\Framework\AssertionFailedError;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Depends;
+use Psr\Http\Message\ResponseInterface;
 use stdClass;
 use TestApp\ReflectionDependency;
 
@@ -344,7 +345,7 @@ class IntegrationTestTraitTest extends TestCase
         $this->assertNull($this->response);
 
         $this->head('/request_action/test_request_action');
-        $this->assertNotEmpty($this->response);
+        $this->assertInstanceOf(ResponseInterface::class, $this->response);
         $this->assertInstanceOf(Response::class, $this->response);
         $this->assertResponseSuccess();
     }
@@ -366,7 +367,7 @@ class IntegrationTestTraitTest extends TestCase
         $this->assertNull($this->response);
 
         $this->options('/request_action/test_request_action');
-        $this->assertNotEmpty($this->response);
+        $this->assertInstanceOf(ResponseInterface::class, $this->response);
         $this->assertInstanceOf(Response::class, $this->response);
         $this->assertResponseSuccess();
     }
@@ -409,7 +410,7 @@ class IntegrationTestTraitTest extends TestCase
         $this->assertNull($this->response);
 
         $this->get('/request_action/test_request_action');
-        $this->assertNotEmpty($this->response);
+        $this->assertInstanceOf(ResponseInterface::class, $this->response);
         $this->assertInstanceOf(Response::class, $this->response);
         $this->assertSame('This is a test', (string)$this->response->getBody());
         $this->assertHeader('X-Middleware', 'true');

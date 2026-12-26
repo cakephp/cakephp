@@ -25,6 +25,7 @@ use Cake\Http\Response;
 use Cake\Http\ResponseEmitter;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Psr\Http\Message\StreamInterface;
 
 require_once __DIR__ . '/server_mocks.php';
 
@@ -150,7 +151,7 @@ class ClientStreamingTest extends TestCase
         $body = null;
         try {
             $response = $client->get($url . '/redirect', [], ['stream' => true, 'redirect' => 1]);
-            $this->assertNotNull($redirectBody);
+            $this->assertInstanceOf(StreamInterface::class, $redirectBody);
             $this->assertFalse($redirectBody->isReadable());
             $this->assertSame(200, $response->getStatusCode());
             $body = $response->getBody();

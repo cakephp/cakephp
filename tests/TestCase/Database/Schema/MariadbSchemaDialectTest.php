@@ -259,7 +259,7 @@ class MariadbSchemaDialectTest extends MysqlSchemaDialectTest
             $this->assertEquals($definition['precision'], $col->getPrecision());
             $this->assertEquals($definition['comment'], $col->getComment());
             if (isset($definition['onUpdate'])) {
-                $this->assertEquals($definition['onUpdate'], $col->getOnUpdate());
+                $this->assertSame($definition['onUpdate'], $col->getOnUpdate());
             } else {
                 $this->assertNull($col->getOnUpdate());
             }
@@ -465,18 +465,18 @@ SQL;
         $this->assertEquals($expected['primary'], $result->getConstraint('primary'));
         $primary = $result->constraint('primary');
         $this->assertEquals($expected['primary']['columns'], $primary->getColumns());
-        $this->assertEquals('primary', $primary->getName());
+        $this->assertSame('primary', $primary->getName());
 
         $this->assertEquals($expected['length_idx'], $result->getConstraint('length_idx'));
         $key = $result->constraint('length_idx');
-        $this->assertEquals('length_idx', $key->getName());
+        $this->assertSame('length_idx', $key->getName());
         $this->assertEquals($expected['length_idx']['columns'], $key->getColumns());
         $this->assertEquals(['title' => 4], $key->getLength());
 
         $this->assertEquals($expected['author_idx_fk'], $result->getConstraint('author_idx'));
         $this->assertEquals($expected['unique_id_idx'], $result->getConstraint('unique_id_idx'));
         $key = $result->constraint('unique_id_idx');
-        $this->assertEquals('unique_id_idx', $key->getName());
+        $this->assertSame('unique_id_idx', $key->getName());
         $this->assertEquals($expected['unique_id_idx']['columns'], $key->getColumns());
         $this->assertSame([], $key->getLength(), 'length should be an empty array as it has been set.');
 

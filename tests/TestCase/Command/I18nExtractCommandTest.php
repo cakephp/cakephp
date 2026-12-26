@@ -654,7 +654,7 @@ class I18nExtractCommandTest extends TestCase
         $this->assertOutputContains('Collected ');
         $this->assertFileDoesNotExist($this->path . DS . 'default.pot');
 
-        $this->assertNotNull($writer->catalog);
+        $this->assertInstanceOf(MessageCatalog::class, $writer->catalog);
         $this->assertSame(['default', 'domain'], $writer->catalog->getDomains());
         $this->assertSame([
             'output' => $this->path . DS,
@@ -690,7 +690,7 @@ class I18nExtractCommandTest extends TestCase
         );
         $this->assertExitSuccess();
         $this->assertFileDoesNotExist($this->path . DS . 'default.pot');
-        $this->assertNotNull($writer->catalog);
+        $this->assertInstanceOf(MessageCatalog::class, $writer->catalog);
         $this->assertSame(['default', 'domain'], $writer->catalog->getDomains());
     }
 

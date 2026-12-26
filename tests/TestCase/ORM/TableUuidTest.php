@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\ORM;
 
+use Cake\Datasource\EntityInterface;
 use Cake\ORM\Entity;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\Text;
@@ -86,7 +87,7 @@ class TableUuidTest extends TestCase
         $this->assertSame($id, $entity->id);
 
         $row = $table->find('all')->where(['id' => $id])->first();
-        $this->assertNotEmpty($row);
+        $this->assertInstanceOf(EntityInterface::class, $row);
         $this->assertSame($id, strtolower($row->id));
         $this->assertSame($entity->name, $row->name);
     }

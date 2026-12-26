@@ -39,7 +39,7 @@ class DeleteStrategyTest extends TestCase
     public function testStrategy(): void
     {
         $connection = ConnectionManager::get('test');
-        assert($connection instanceof Connection);
+        $this->assertInstanceOf(Connection::class, $connection);
         $this->emptyTables($connection);
 
         $strategy = new DeleteStrategy();
@@ -56,7 +56,7 @@ class DeleteStrategyTest extends TestCase
     public function testStrategyWithConstraints(): void
     {
         $connection = ConnectionManager::get('test');
-        assert($connection instanceof Connection);
+        $this->assertInstanceOf(Connection::class, $connection);
         $this->emptyTables($connection);
 
         // Orders has a foreign key to products, so it has to be emptied first.
@@ -92,7 +92,7 @@ class DeleteStrategyTest extends TestCase
     public function testStrategyDoesNotResetIdentityCounters(): void
     {
         $connection = ConnectionManager::get('test');
-        assert($connection instanceof Connection);
+        $this->assertInstanceOf(Connection::class, $connection);
         $this->emptyTables($connection);
 
         // The articles fixture records have no explicit ids.
@@ -136,7 +136,7 @@ class DeleteStrategyTest extends TestCase
     public function testStrategyKeepsExplicitIdsStable(): void
     {
         $connection = ConnectionManager::get('test');
-        assert($connection instanceof Connection);
+        $this->assertInstanceOf(Connection::class, $connection);
         $this->emptyTables($connection);
 
         $strategy = new DeleteStrategy();

@@ -461,7 +461,7 @@ class ExceptionTrapTest extends TestCase
             ini_set('memory_limit', $initial) === false,
             'memory_limit cannot be set below the memory this process already uses.',
         );
-        $this->assertEquals($initial, ini_get('memory_limit'));
+        $this->assertSame($initial, ini_get('memory_limit'));
 
         $trap = new ExceptionTrap([
             'exceptionRenderer' => TextExceptionRenderer::class,

@@ -21,6 +21,7 @@ use Cake\Collection\CollectionInterface;
 use Cake\Datasource\ConnectionManager;
 use Cake\Datasource\EntityInterface;
 use Cake\I18n\I18n;
+use Cake\ORM\Association;
 use Cake\ORM\Behavior\Translate\EavStrategy;
 use Cake\ORM\Behavior\Translate\ShadowTableStrategy;
 use Cake\ORM\Behavior\TranslateBehavior;
@@ -1358,7 +1359,7 @@ class TranslateBehaviorEavTest extends TestCase
 
         $items = $table->associations();
         $association = $items->getByProperty('body_translation');
-        $this->assertNotEmpty($association, 'Translation association not found');
+        $this->assertInstanceOf(Association::class, $association, 'Translation association not found');
 
         $found = false;
         foreach ($association->getConditions() as $key => $value) {

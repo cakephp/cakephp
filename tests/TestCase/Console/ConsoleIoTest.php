@@ -27,6 +27,7 @@ use Cake\Utility\Filesystem;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestWith;
+use Psr\Log\LoggerInterface;
 
 /**
  * ConsoleIo test.
@@ -438,8 +439,8 @@ class ConsoleIoTest extends TestCase
         Log::drop('stdout');
         Log::drop('stderr');
         $this->io->setLoggers(true);
-        $this->assertNotEmpty(Log::engine('stdout'));
-        $this->assertNotEmpty(Log::engine('stderr'));
+        $this->assertInstanceOf(LoggerInterface::class, Log::engine('stdout'));
+        $this->assertInstanceOf(LoggerInterface::class, Log::engine('stderr'));
 
         $this->io->setLoggers(false);
         $this->assertNull(Log::engine('stdout'));
@@ -464,7 +465,7 @@ class ConsoleIoTest extends TestCase
         $this->io->setLoggers(true);
         $this->assertEmpty(Log::engine('stdout'));
         $this->assertEmpty(Log::engine('stderr'));
-        $this->assertNotEmpty(Log::engine('console-logger'));
+        $this->assertInstanceOf(LoggerInterface::class, Log::engine('console-logger'));
 
         $this->io->setLoggers(false);
         $this->assertNull(Log::engine('stdout'));
@@ -481,7 +482,7 @@ class ConsoleIoTest extends TestCase
         Log::drop('stderr');
         $this->io->setLoggers(ConsoleIoInterface::QUIET);
         $this->assertEmpty(Log::engine('stdout'));
-        $this->assertNotEmpty(Log::engine('stderr'));
+        $this->assertInstanceOf(LoggerInterface::class, Log::engine('stderr'));
     }
 
     /**
@@ -493,7 +494,7 @@ class ConsoleIoTest extends TestCase
         Log::drop('stderr');
         $this->io->setLoggers(ConsoleIoInterface::VERBOSE);
 
-        $this->assertNotEmpty(Log::engine('stderr'));
+        $this->assertInstanceOf(LoggerInterface::class, Log::engine('stderr'));
         /** @var \Cake\Log\Log $engine */
         $engine = Log::engine('stdout');
         $this->assertEquals(['notice', 'info', 'debug'], $engine->getConfig('levels'));

@@ -3007,7 +3007,7 @@ class ValidatorTest extends TestCase
         }
 
         $rule = $validator->field('username')->rule($method);
-        $this->assertNotEmpty($rule, "Rule was not found for {$method}");
+        $this->assertInstanceOf(ValidationRule::class, $rule, "Rule was not found for {$method}");
         $this->assertNotNull($rule->message, 'Message is not present when it should be');
         $this->assertNull($rule->on, 'On clause is present when it should not be');
         $this->assertEquals($pass, $rule->pass, 'Passed options are different');
