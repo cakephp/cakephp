@@ -1316,6 +1316,7 @@ class BelongsToMany extends Association
         }
 
         $targetBindingKey = (array)$belongsTo->getBindingKey();
+        $hasCustomBindingKey = $targetBindingKey !== (array)$target->getPrimaryKey();
         foreach ($targetEntities as $k => $entity) {
             if (!($entity instanceof EntityInterface)) {
                 continue;
@@ -1323,7 +1324,14 @@ class BelongsToMany extends Association
             $key = array_values($entity->extract($targetBindingKey));
             foreach ($present as $i => $data) {
                 if ($key === $data && !$entity->get($this->_junctionProperty)) {
-                    unset($targetEntities[$k], $present[$i]);
+                    if ($hasCustomBindingKey && $entity->isDirty()) {
+                        // The entity still has to be saved, with the link that exists already.
+                        $entity->set($this->_junctionProperty, $jointEntities[$i]);
+                        $entity->setDirty($this->_junctionProperty, false);
+                    } else {
+                        unset($targetEntities[$k]);
+                    }
+                    unset($present[$i]);
                     break;
                 }
             }

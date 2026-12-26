@@ -1794,6 +1794,42 @@ class BelongsToManyTest extends TestCase
         $this->assertEqualsCanonicalizing(['tag2', 'tag3'], array_column($article->tags, 'name'));
     }
 
+    /**
+     * Test that changes of an already linked entity are saved when the target table uses a custom binding key
+     */
+    public function testCustomTargetBindingKeySavesDirtyLinkedEntity(): void
+    {
+        $junction = $this->getTableLocator()->get('ArticlesTagsBindingKeys');
+        $junction->belongsTo('Tags', [
+            'bindingKey' => 'name',
+            'foreignKey' => 'tagname',
+        ]);
+        $changedLinks = 0;
+        $listener = function () use (&$changedLinks): void {
+            $changedLinks++;
+        };
+        $junction->getEventManager()->on('Model.afterSave', $listener);
+        $junction->getEventManager()->on('Model.afterDelete', $listener);
+
+        $table = $this->getTableLocator()->get('Articles');
+        $table->belongsToMany('Tags', [
+            'through' => 'ArticlesTagsBindingKeys',
+            'targetForeignKey' => 'tagname',
+        ]);
+
+        // Tags which aren't loaded through the article have no `_joinData`.
+        $tag = $table->Tags->get(1);
+        $tag->description = 'Changed';
+        $article = $table->get(1);
+        $article->tags = [$tag, $table->Tags->get(2)];
+        $this->assertNotFalse($table->save($article));
+
+        $this->assertSame('Changed', $table->Tags->get(1)->description);
+        $this->assertFalse($article->tags[0]->isDirty());
+        $this->assertSame(0, $changedLinks, 'The existing links should neither be saved nor deleted.');
+        $this->assertSame(2, $junction->find()->where(['article_id' => 1])->count());
+    }
+
     public function testEagerLoaderConnectionRole(): void
     {
         $this->skipIf(!extension_loaded('pdo_sqlite'), 'Skipping as SQLite extension is missing');
