@@ -87,6 +87,28 @@ class HeaderUtilityTest extends TestCase
         $this->assertSame($expected, HeaderUtility::parseLinks($new->getHeader('Link')));
     }
 
+    public function testParseLinksParamValues(): void
+    {
+        $response = (new Response())->withAddedLink('http://example.com', ['rel' => 'next', 'title' => 'a=b']);
+        $expected = [
+            [
+                'link' => 'http://example.com',
+                'rel' => 'next',
+                'title' => 'a=b',
+            ],
+        ];
+        $this->assertSame($expected, HeaderUtility::parseLinks($response->getHeader('Link')));
+
+        $expected = [
+            [
+                'link' => '/style.css',
+                'rel' => 'preload',
+                'nopush' => '',
+            ],
+        ];
+        $this->assertSame($expected, HeaderUtility::parseLinks(['</style.css>; rel=preload; nopush']));
+    }
+
     public function testParseAccept(): void
     {
         $request = new ServerRequest([
