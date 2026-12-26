@@ -11,4 +11,9 @@ parameters:
 		- vendor/
 	ignoreErrors:
 		-
+			identifier: generics.interfaceConflict
+			paths:
+				- Iterator/TreeIterator.php
+				- Iterator/TreePrinter.php
+		-
 			identifier: missingType.iterableValue

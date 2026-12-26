@@ -8,3 +8,4 @@
 .gitattributes export-ignore
 phpstan.neon.dist export-ignore
 phpstan-baseline.neon export-ignore
+tests/ export-ignore

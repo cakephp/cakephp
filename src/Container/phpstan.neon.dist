@@ -1,6 +1,3 @@
-includes:
-	- phpstan-baseline.neon
-
 parameters:
 	level: 8
 	phpVersion: 80500
@@ -10,5 +7,6 @@ parameters:
 	excludePaths:
 		- vendor/
 	ignoreErrors:
+		- identifier: method.templateTypeNotInParameter
 		-
 			identifier: missingType.iterableValue

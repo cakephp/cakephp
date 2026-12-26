@@ -5,6 +5,8 @@ parameters:
 	level: 8
 	phpVersion: 80500
 	treatPhpDocTypesAsCertain: false
+	bootstrapFiles:
+		- tests/phpstan-bootstrap.php
 	paths:
 		- ./
 	excludePaths:

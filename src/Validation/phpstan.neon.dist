@@ -1,6 +1,3 @@
-includes:
-	- phpstan-baseline.neon
-
 parameters:
 	level: 8
 	phpVersion: 80500
@@ -12,6 +9,11 @@ parameters:
 	excludePaths:
 		- vendor/
 	ignoreErrors:
+		# Only called when cakephp/i18n is installed.
+		-
+			message: '#^(Used f|F)unction Cake\\I18n\\__d not found\.$#'
+			identifier: function.notFound
+			path: Validator.php
 		-
 			identifier: trait.unused
 		-
