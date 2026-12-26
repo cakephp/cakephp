@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace TestApp\Model\Entity;
 
 use Cake\Datasource\Attribute\Guarded;
+use Cake\Datasource\Attribute\Hidden;
 use Cake\Datasource\Attribute\Patchable;
 use Cake\ORM\Entity;
 
@@ -17,4 +18,7 @@ class PatchableArticle extends Entity
 
     #[Patchable]
     public protected(set) string $title;
+
+    #[Hidden]
+    public protected(set) string $internalNote;
 }
