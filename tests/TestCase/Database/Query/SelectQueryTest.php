@@ -1681,6 +1681,20 @@ class SelectQueryTest extends TestCase
         $this->assertEquals(['id' => '2'], $result[0]);
     }
 
+    public function testWhereNotInListOrNullWithNullableField(): void
+    {
+        $query = new SelectQuery($this->connection);
+        $rows = $query->select(['id'])
+            ->from('menu_link_trees')
+            ->where(['menu' => 'main-menu'])
+            ->whereNotInListOrNull('parent_id', [1, 6], ['types' => ['parent_id' => 'integer']])
+            ->orderBy(['id'])
+            ->execute()
+            ->fetchAll('assoc');
+
+        $this->assertEquals([1, 4, 5, 6, 8], array_column($rows, 'id'));
+    }
+
     /**
      * Tests whereNotInListOrNull() and empty array input.
      */
