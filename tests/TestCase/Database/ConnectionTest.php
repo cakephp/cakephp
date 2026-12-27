@@ -53,6 +53,7 @@ use TestApp\Database\Driver\TestDriver;
 use TestPlugin\Database\Driver\TestDriver as PluginTestDriver;
 
 use function Cake\Core\namespaceSplit;
+use function Cake\Database\Expression\expr;
 
 /**
  * Tests Connection class
@@ -1272,7 +1273,7 @@ class ConnectionTest extends TestCase
     public function testRunAndStatementIteration(): void
     {
         $query = new SelectQuery($this->connection);
-        $query->select(fields: ['field' => $query->expr('1')]);
+        $query->select(fields: ['field' => expr('1')]);
 
         $statement = $this->connection->run($query);
         foreach ($statement as $row) {

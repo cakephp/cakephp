@@ -22,14 +22,12 @@ use Cake\Database\Driver\Sqlite;
 use Cake\Database\Driver\Sqlserver;
 use Cake\Database\Enum\DriverFeature;
 use Cake\Database\Expression\CommonTableExpression;
-use Cake\Database\Expression\QueryExpression;
-use Cake\Database\Query;
 use Cake\Database\Query\SelectQuery;
 use Cake\Database\ValueBinder;
 use Cake\Datasource\ConnectionManager;
 use Cake\TestSuite\TestCase;
 
-use function Cake\Database\Expression\notEquals;
+use function Cake\Database\Expression\{expr, in, notEquals};
 
 class CommonTableExpressionQueryTest extends TestCase
 {
@@ -133,9 +131,7 @@ class CommonTableExpressionQueryTest extends TestCase
                 $anchorQuery = $query->select(1);
 
                 $recursiveQuery = $query->getConnection()
-                    ->selectQuery(function (Query $query) {
-                        return $query->expr('col + 1');
-                    }, 'cte')
+                    ->selectQuery(expr('col + 1'), 'cte')
                     ->where(['col' => notEquals(3)], ['col' => 'integer']);
 
                 $cteQuery = $anchorQuery->unionAll($recursiveQuery);
@@ -206,11 +202,11 @@ class CommonTableExpressionQueryTest extends TestCase
 
         $query = $this->connection
             ->insertQuery()
-            ->with(function (CommonTableExpression $cte, SelectQuery $query) {
+            ->with(function (CommonTableExpression $cte) {
                 return $cte
                     ->name('cte')
                     ->field(['title', 'body'])
-                    ->query($query->expr("SELECT 'Fourth Article', 'Fourth Article Body'"));
+                    ->query(expr("SELECT 'Fourth Article', 'Fourth Article Body'"));
             })
             ->insert(['title', 'body'])
             ->into('articles')
@@ -259,11 +255,11 @@ class CommonTableExpressionQueryTest extends TestCase
             ->insert(['title', 'body'])
             ->values(
                 $this->connection->selectQuery()
-                    ->with(function (CommonTableExpression $cte, SelectQuery $query) {
+                    ->with(function (CommonTableExpression $cte) {
                         return $cte
                             ->name('cte')
                             ->field(['title', 'body'])
-                            ->query($query->expr("SELECT 'Fourth Article', 'Fourth Article Body'"));
+                            ->query(expr("SELECT 'Fourth Article', 'Fourth Article Body'"));
                     })
                     ->select('*')
                     ->from('cte'),
@@ -326,14 +322,7 @@ class CommonTableExpressionQueryTest extends TestCase
             })
             ->update('articles')
             ->set('published', 'N')
-            ->where(function (QueryExpression $exp, Query $query) {
-                return $exp->in(
-                    'articles.id',
-                    $query
-                        ->getConnection()
-                        ->selectQuery('cte.id', 'cte'),
-                );
-            });
+            ->where(['articles.id' => in($this->connection->selectQuery('cte.id', 'cte'))]);
 
         $this->assertEqualsSql(
             'WITH cte AS (SELECT articles.id FROM articles WHERE articles.id != :c0) ' .
@@ -381,14 +370,7 @@ class CommonTableExpressionQueryTest extends TestCase
                     ->query($query);
             })
             ->from(['a' => 'articles'])
-            ->where(function (QueryExpression $exp, Query $query) {
-                return $exp->in(
-                    'a.id',
-                    $query
-                        ->getConnection()
-                        ->selectQuery('cte.id', 'cte'),
-                );
-            });
+            ->where(['a.id' => in($this->connection->selectQuery('cte.id', 'cte'))]);
 
         $this->assertEqualsSql(
             'WITH cte AS (SELECT articles.id FROM articles WHERE articles.id != :c0) ' .

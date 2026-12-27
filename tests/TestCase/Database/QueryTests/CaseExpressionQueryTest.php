@@ -30,7 +30,7 @@ use Cake\Test\Fixture\ProductsFixture;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-use function Cake\Database\Expression\{greaterThanOrEquals, lessThan};
+use function Cake\Database\Expression\{expr, func, greaterThanOrEquals, identifier, lessThan};
 
 class CaseExpressionQueryTest extends TestCase
 {
@@ -73,7 +73,7 @@ class CaseExpressionQueryTest extends TestCase
                 return [
                     'name',
                     'category_name' => $query->expr()
-                        ->case($query->identifier('products.category'))
+                        ->case(identifier('products.category'))
                         ->when(1)
                         ->then('Touring')
                         ->when(2)
@@ -158,17 +158,15 @@ class CaseExpressionQueryTest extends TestCase
             ->select(['article_id', 'user_id'])
             ->from('comments')
             ->orderByAsc('comments.article_id')
-            ->orderByDesc(function (QueryExpression $exp, Query $query) {
-                return $query->expr()
-                    ->case($query->identifier('comments.article_id'))
+            ->orderByDesc(function (QueryExpression $exp) {
+                return $exp->case(identifier('comments.article_id'))
                     ->when(1)
-                    ->then($query->identifier('comments.user_id'));
+                    ->then(identifier('comments.user_id'));
             })
-            ->orderByAsc(function (QueryExpression $exp, Query $query) {
-                return $query->expr()
-                    ->case($query->identifier('comments.article_id'))
+            ->orderByAsc(function (QueryExpression $exp) {
+                return $exp->case(identifier('comments.article_id'))
                     ->when(2)
-                    ->then($query->identifier('comments.user_id'));
+                    ->then(identifier('comments.user_id'));
             })
             ->setSelectTypeMap($typeMap);
 
@@ -215,11 +213,11 @@ class CaseExpressionQueryTest extends TestCase
                     ->then(1);
 
                 if ($query->getConnection()->getDriver() instanceof Postgres) {
-                    $expression = $query->func()->cast($expression, 'integer');
+                    $expression = func()->cast($expression, 'integer');
                 }
 
                 return $exp->greaterThan(
-                    $query->func()->sum($expression),
+                    func()->sum($expression),
                     2,
                     'integer',
                 );
@@ -236,7 +234,7 @@ class CaseExpressionQueryTest extends TestCase
     public function testUpdateFromCase(): void
     {
         $query = $this->query
-            ->select(['count' => $this->query->func()->count('*')])
+            ->select(['count' => func()->count('*')])
             ->from('comments')
             ->where(['comments.published' => 'Y']);
 
@@ -260,7 +258,7 @@ class CaseExpressionQueryTest extends TestCase
             ->execute();
 
         $query = new SelectQuery($this->connection)
-            ->select(['count' => $this->query->func()->count('*')])
+            ->select(['count' => func()->count('*')])
             ->from('comments')
             ->where(['comments.published' => 'Y']);
 
@@ -297,10 +295,10 @@ class CaseExpressionQueryTest extends TestCase
             ->select(function (Query $query): array {
                 return [
                     'val' => $query->expr()
-                        ->case($query->expr(':value'))
-                        ->when($query->expr(':when'))
-                        ->then($query->expr(':then'))
-                        ->else($query->expr(':else')),
+                        ->case(expr(':value'))
+                        ->when(expr(':when'))
+                        ->then(expr(':then'))
+                        ->else(expr(':else')),
                 ];
             })
             ->from('products')

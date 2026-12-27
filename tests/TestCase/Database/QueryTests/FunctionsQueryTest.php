@@ -27,6 +27,8 @@ use Cake\Datasource\ConnectionManager;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
+use function Cake\Database\Expression\func;
+
 /**
  * Tests FunctionExpression queries
  */
@@ -93,7 +95,7 @@ class FunctionsQueryTest extends TestCase
 
         // Test with $returnType parameter
         $query = new SelectQuery($this->connection);
-        $expression = $query->func()->jsonValue($this->quoteString($json), $path, returnType: $returnType);
+        $expression = func()->jsonValue($this->quoteString($json), $path, returnType: $returnType);
         $this->assertSame($returnType, $expression->getReturnType());
 
         $result = $query
@@ -106,7 +108,7 @@ class FunctionsQueryTest extends TestCase
         // Test with setReturnType on path expression
         $query = new SelectQuery($this->connection);
         $path = new JsonPathExpression($path)->setReturnType($returnType);
-        $expression = $query->func()->jsonValue($this->quoteString($json), $path);
+        $expression = func()->jsonValue($this->quoteString($json), $path);
         $this->assertSame($returnType, $expression->getReturnType());
 
         $result = $query
@@ -127,7 +129,7 @@ class FunctionsQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $result = $query
             ->select([
-                'value' => $query->func()->jsonValue(
+                'value' => func()->jsonValue(
                     $this->quoteString(json_encode(['a' => 'x'])),
                     new JsonPathExpression('$.a ? (@ == $v)')->passing(['v' => 'x']),
                 ),
@@ -138,7 +140,7 @@ class FunctionsQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $result = $query
             ->select([
-                'value' => $query->func()->jsonValue(
+                'value' => func()->jsonValue(
                     $this->quoteString(json_encode(['a' => 'x'])),
                     new JsonPathExpression('$.a ? (@ == $v)')->passing(['v' => 'y']),
                 ),
@@ -159,12 +161,12 @@ class FunctionsQueryTest extends TestCase
         $json = $this->quoteString(json_encode(['a' => 1]));
         if ($this->connection->getDriver() instanceof Sqlserver) {
             // SQL Server only supports RETURNING when the input has the json type.
-            $json = $query->func()->cast($json, 'json');
+            $json = func()->cast($json, 'json');
         }
 
         $result = $query
             ->select([
-                'value' => $query->func()->jsonValue(
+                'value' => func()->jsonValue(
                     $json,
                     new JsonPathExpression('$.a')->returning('float'),
                 ),
@@ -185,7 +187,7 @@ class FunctionsQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $result = $query
             ->select([
-                'value' => $query->func()->jsonValue(
+                'value' => func()->jsonValue(
                     $this->quoteString(json_encode(['a' => 1])),
                     new JsonPathExpression('$.b')->onEmpty('DEFAULT', 5),
                 ),
@@ -208,7 +210,7 @@ class FunctionsQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $result = $query
             ->select([
-                'value' => $query->func()->jsonValue(
+                'value' => func()->jsonValue(
                     $this->quoteString(json_encode(['a' => 'abc'])),
                     new JsonPathExpression('$.a')->returning($returning)->onError('DEFAULT', 7),
                 ),
@@ -231,7 +233,7 @@ class FunctionsQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $result = $query
             ->select([
-                'value' => $query->func()->jsonExists(
+                'value' => func()->jsonExists(
                     $this->quoteString(json_encode(['a' => 1])),
                     new JsonPathExpression('$.a'),
                 ),
@@ -243,7 +245,7 @@ class FunctionsQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $result = $query
             ->select([
-                'value' => $query->func()->jsonExists(
+                'value' => func()->jsonExists(
                     $this->quoteString(json_encode(['a' => 1])),
                     new JsonPathExpression('$.b'),
                 ),
@@ -262,7 +264,7 @@ class FunctionsQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $result = $query
             ->select([
-                'value' => $query->func()->jsonExists(
+                'value' => func()->jsonExists(
                     $this->quoteString(json_encode(['a' => 1])),
                     new JsonPathExpression('strict $.b')->onError(JsonPathExpression::BEHAVIOR_TRUE),
                 ),

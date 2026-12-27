@@ -25,7 +25,6 @@ use Cake\Database\Driver\Sqlserver;
 use Cake\Database\Enum\DriverFeature;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\CommonTableExpression;
-use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\Expression\StringExpression;
 use Cake\Database\Expression\TupleComparison;
@@ -48,8 +47,8 @@ use stdClass;
 use TestApp\Database\Type\BarType;
 
 use function Cake\Collection\collection;
-use function Cake\Database\Expression\{comparison, equals, greaterThan, greaterThanOrEquals, in, lessThan};
-use function Cake\Database\Expression\{lessThanOrEquals, like, notEquals, notIn, notLike};
+use function Cake\Database\Expression\{comparison, equals, expr, func, greaterThan, greaterThanOrEquals, identifier};
+use function Cake\Database\Expression\{in, lessThan, lessThanOrEquals, like, notEquals, notIn, notLike};
 
 /**
  * Tests SelectQuery class
@@ -197,8 +196,8 @@ class SelectQueryTest extends TestCase
         $result->closeCursor();
 
         $query = new SelectQuery($this->connection);
-        $exp = $query->expr('1 + 1');
-        $comp = $query->expr(['article_id' => comparison('+', 2)]);
+        $exp = expr('1 + 1');
+        $comp = expr(['article_id' => comparison('+', 2)]);
         $result = $query->select(['text' => 'comment', 'two' => $exp, 'three' => $comp])
             ->from('comments')->execute();
         $this->assertEquals(['text' => 'First Comment for First Article', 'two' => 2, 'three' => 3], $result->fetch('assoc'));
@@ -322,7 +321,7 @@ class SelectQueryTest extends TestCase
         $result->closeCursor();
 
         $query = new SelectQuery($this->connection);
-        $conditions = $query->expr('author_id = a.id');
+        $conditions = expr('author_id = a.id');
         $result = $query
             ->select(['title', 'name'])
             ->from('articles')
@@ -828,8 +827,8 @@ class SelectQueryTest extends TestCase
         $query
             ->select(['id'])
             ->from('comments')
-            ->where(function ($exp, $q) {
-                return $exp->in($q->expr('SELECT 1'), []);
+            ->where(function ($exp) {
+                return $exp->in(expr('SELECT 1'), []);
             })
             ->execute();
     }
@@ -1225,10 +1224,10 @@ class SelectQueryTest extends TestCase
         $result = $query
             ->select(['id'])
             ->from('comments')
-            ->where(function ($exp, $q) {
+            ->where(function ($exp) {
                 return $exp->in(
                     'created',
-                    $q->expr("'2007-03-18 10:45:23'"),
+                    expr("'2007-03-18 10:45:23'"),
                     'datetime',
                 );
             })
@@ -1242,10 +1241,10 @@ class SelectQueryTest extends TestCase
         $result = $query
             ->select(['id'])
             ->from('comments')
-            ->where(function ($exp, $q) {
+            ->where(function ($exp) {
                 return $exp->notIn(
                     'created',
-                    $q->expr("'2007-03-18 10:45:23'"),
+                    expr("'2007-03-18 10:45:23'"),
                     'datetime',
                 );
             })
@@ -1394,8 +1393,8 @@ class SelectQueryTest extends TestCase
         $result = $query
             ->select(['id'])
             ->from('comments')
-            ->where(function ($exp, $q) {
-                $field = $q->func()->coalesce([new IdentifierExpression('id'), 1 => 'literal']);
+            ->where(function ($exp) {
+                $field = func()->coalesce([identifier('id'), 1 => 'literal']);
 
                 return $exp->between($field, 5, 6, 'integer');
             })
@@ -1419,9 +1418,9 @@ class SelectQueryTest extends TestCase
         $result = $query
             ->select(['id'])
             ->from('comments')
-            ->where(function (ExpressionInterface $exp, Query $q) {
-                $from = $q->expr("'2007-03-18 10:51:00'");
-                $to = $q->expr("'2007-03-18 10:54:00'");
+            ->where(function (ExpressionInterface $exp) {
+                $from = expr("'2007-03-18 10:51:00'");
+                $to = expr("'2007-03-18 10:54:00'");
 
                 return $exp->between('created', $from, $to);
             })
@@ -1743,7 +1742,7 @@ class SelectQueryTest extends TestCase
         $this->assertEquals(['id' => 3], $result->fetch('assoc'));
         $result->closeCursor();
 
-        $expression = $query->expr(['(id + :offset) % 2']);
+        $expression = expr('(id + :offset) % 2');
         $result = $query
             ->orderBy([$expression, 'id' => 'desc'], true)
             ->bind(':offset', 1)
@@ -1892,7 +1891,7 @@ class SelectQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $query->select(['id'])
             ->from('articles')
-            ->orderByAsc($query->func()->concat(['id' => 'identifier', '3']));
+            ->orderByAsc(func()->concat(['id' => 'identifier', '3']));
 
         $result = $query->execute()->fetchAll('assoc');
         $expected = [
@@ -1905,12 +1904,12 @@ class SelectQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $query->select(['id'])
             ->from('articles')
-            ->orderByAsc(function (QueryExpression $exp, Query $query) {
+            ->orderByAsc(function (QueryExpression $exp) {
                 return $exp
                     ->case()
                     ->when(['author_id' => 1])
                     ->then(1)
-                    ->else($query->identifier('id'));
+                    ->else(identifier('id'));
             })
             ->orderByAsc('id');
         $sql = $query->sql();
@@ -1954,7 +1953,7 @@ class SelectQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $query->select(['id'])
             ->from('articles')
-            ->orderByDesc($query->func()->concat(['id' => 'identifier', '3']));
+            ->orderByDesc(func()->concat(['id' => 'identifier', '3']));
 
         $result = $query->execute()->fetchAll('assoc');
         $expected = [
@@ -1967,12 +1966,12 @@ class SelectQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $query->select(['id'])
             ->from('articles')
-            ->orderByDesc(function (QueryExpression $exp, Query $query) {
+            ->orderByDesc(function (QueryExpression $exp) {
                 return $exp
                     ->case()
                     ->when(['author_id' => 1])
                     ->then(1)
-                    ->else($query->identifier('id'));
+                    ->else(identifier('id'));
             })
             ->orderByDesc('id');
         $sql = $query->sql();
@@ -2129,7 +2128,7 @@ class SelectQueryTest extends TestCase
         $result = $query
             ->select(['city', 'state', 'country'])
             ->from(['addresses'])
-            ->modifier($query->expr('EXPRESSION'));
+            ->modifier(expr('EXPRESSION'));
         $this->assertQuotedQuery(
             'SELECT EXPRESSION <city>, <state>, <country> FROM <addresses>',
             $result->sql(),
@@ -2372,7 +2371,7 @@ class SelectQueryTest extends TestCase
         $result = $query
             ->select([
                 'id',
-                'ids_added' => $query->expr()->add('(user_id + article_id)'),
+                'ids_added' => expr('(user_id + article_id)'),
             ])
             ->from('comments')
             ->orderBy(['ids_added' => 'asc'])
@@ -2398,7 +2397,7 @@ class SelectQueryTest extends TestCase
         $subquery = new SelectQuery($this->connection)
             ->select('name')
             ->from(['b' => 'authors'])
-            ->where([$query->expr()->equalFields('b.id', 'a.id')]);
+            ->where(['b.id' => identifier('a.id')]);
         $result = $query
             ->select(['id', 'name' => $subquery])
             ->from(['a' => 'comments'])->execute();
@@ -2690,7 +2689,7 @@ class SelectQueryTest extends TestCase
         $intersect = new SelectQuery($this->connection)
             ->select(['id', 'comment', 'other' => 'id', 'nameish' => 'comment'])
             ->from(['c' => 'comments'])
-            ->where($intersect->expr()->like('comment', '%First%'))
+            ->where(['comment' => like('%First%')])
             ->orderBy(['id' => 'desc']);
         $expectedCount = count($query->select(['foo' => 'id', 'bar' => 'comment'])->execute()->fetchAll());
         $query->select(['foo' => 'id', 'bar' => 'comment'])->intersect($intersect);
@@ -2766,7 +2765,7 @@ class SelectQueryTest extends TestCase
         $intersect = new SelectQuery($this->connection)
             ->select(['article_id', 'user_id'])
             ->from(['c' => 'comments'])
-            ->where($intersect->expr()->like('comment', '%First%'))
+            ->where(['comment' => like('%First%')])
             ->orderBy(['id' => 'desc']);
         $expectedCount = count($intersect->execute()->fetchAll());
         $query->select(['article_id', 'user_id'], true)->intersectAll($intersect, true);
@@ -3391,11 +3390,11 @@ class SelectQueryTest extends TestCase
         $this->assertQuotedQuery('SELECT <1 \+ 1> AS <foo>$', $sql);
 
         $query = new SelectQuery($this->connection);
-        $sql = $query->select(['foo' => $query->expr('1 + 1')])->sql();
+        $sql = $query->select(['foo' => expr('1 + 1')])->sql();
         $this->assertQuotedQuery('SELECT \(1 \+ 1\) AS <foo>$', $sql);
 
         $query = new SelectQuery($this->connection);
-        $sql = $query->select(['foo' => new IdentifierExpression('bar')])->sql();
+        $sql = $query->select(['foo' => identifier('bar')])->sql();
         $this->assertQuotedQuery('<bar>', $sql);
     }
 
@@ -3414,7 +3413,7 @@ class SelectQueryTest extends TestCase
         $this->assertQuotedQuery('FROM <something> <foo>$', $sql);
 
         $query = new SelectQuery($this->connection);
-        $sql = $query->select('*')->from(['foo' => $query->expr('bar')])->sql();
+        $sql = $query->select('*')->from(['foo' => expr('bar')])->sql();
         $this->assertQuotedQuery('FROM \(bar\) <foo>$', $sql);
     }
 
@@ -3444,7 +3443,7 @@ class SelectQueryTest extends TestCase
         $this->assertQuotedQuery('JOIN <something> <foo>', $sql);
 
         $query = new SelectQuery($this->connection);
-        $sql = $query->select('*')->join(['foo' => $query->expr('bar')])->sql();
+        $sql = $query->select('*')->join(['foo' => expr('bar')])->sql();
         $this->assertQuotedQuery('JOIN \(bar\) <foo>', $sql);
 
         $query = new SelectQuery($this->connection);
@@ -3467,11 +3466,11 @@ class SelectQueryTest extends TestCase
         $this->assertQuotedQuery('GROUP BY <something>', $sql);
 
         $query = new SelectQuery($this->connection);
-        $sql = $query->select('*')->groupBy([$query->expr('bar')])->sql();
+        $sql = $query->select('*')->groupBy([expr('bar')])->sql();
         $this->assertQuotedQuery('GROUP BY \(bar\)', $sql);
 
         $query = new SelectQuery($this->connection);
-        $sql = $query->select('*')->groupBy([new IdentifierExpression('bar')])->sql();
+        $sql = $query->select('*')->groupBy([identifier('bar')])->sql();
         $this->assertQuotedQuery('GROUP BY \(<bar>\)', $sql);
     }
 
@@ -3710,8 +3709,8 @@ class SelectQueryTest extends TestCase
     {
         $query = new SelectQuery($this->connection);
         $query
-            ->select($query->expr('select'))
-            ->select(['alias' => $query->expr('select')]);
+            ->select(expr('select'))
+            ->select(['alias' => expr('select')]);
 
         $clause = $query->clause('select');
         $clauseClone = (clone $query)->clause('select');
@@ -3727,7 +3726,7 @@ class SelectQueryTest extends TestCase
     public function testCloneDistinctExpression(): void
     {
         $query = new SelectQuery($this->connection);
-        $query->distinct($query->expr('distinct'));
+        $query->distinct(expr('distinct'));
 
         $clause = $query->clause('distinct');
         $clauseClone = (clone $query)->clause('distinct');
@@ -3741,7 +3740,7 @@ class SelectQueryTest extends TestCase
     public function testCloneModifierExpression(): void
     {
         $query = new SelectQuery($this->connection);
-        $query->modifier($query->expr('modifier'));
+        $query->modifier(expr('modifier'));
 
         $clause = $query->clause('modifier');
         $clauseClone = (clone $query)->clause('modifier');
@@ -3805,8 +3804,8 @@ class SelectQueryTest extends TestCase
     {
         $query = new SelectQuery($this->connection);
         $query
-            ->where($query->expr('where'))
-            ->where(['field' => $query->expr('where')]);
+            ->where(expr('where'))
+            ->where(['field' => expr('where')]);
 
         $clause = $query->clause('where');
         $clauseClone = (clone $query)->clause('where');
@@ -3820,7 +3819,7 @@ class SelectQueryTest extends TestCase
     public function testCloneGroupExpression(): void
     {
         $query = new SelectQuery($this->connection);
-        $query->groupBy($query->expr('group'));
+        $query->groupBy(expr('group'));
 
         $clause = $query->clause('group');
         $clauseClone = (clone $query)->clause('group');
@@ -3836,7 +3835,7 @@ class SelectQueryTest extends TestCase
     public function testCloneHavingExpression(): void
     {
         $query = new SelectQuery($this->connection);
-        $query->having($query->expr('having'));
+        $query->having(expr('having'));
 
         $clause = $query->clause('having');
         $clauseClone = (clone $query)->clause('having');
@@ -3874,9 +3873,9 @@ class SelectQueryTest extends TestCase
     {
         $query = new SelectQuery($this->connection);
         $query
-            ->orderBy($query->expr('order'))
-            ->orderByAsc($query->expr('order_asc'))
-            ->orderByDesc($query->expr('order_desc'));
+            ->orderBy(expr('order'))
+            ->orderByAsc(expr('order_asc'))
+            ->orderByDesc(expr('order_desc'));
 
         $clause = $query->clause('order');
         $clauseClone = (clone $query)->clause('order');
@@ -3890,7 +3889,7 @@ class SelectQueryTest extends TestCase
     public function testCloneLimitExpression(): void
     {
         $query = new SelectQuery($this->connection);
-        $query->limit($query->expr('1'));
+        $query->limit(expr('1'));
 
         $clause = $query->clause('limit');
         $clauseClone = (clone $query)->clause('limit');
@@ -3904,7 +3903,7 @@ class SelectQueryTest extends TestCase
     public function testCloneOffsetExpression(): void
     {
         $query = new SelectQuery($this->connection);
-        $query->offset($query->expr('1'));
+        $query->offset(expr('1'));
 
         $clause = $query->clause('offset');
         $clauseClone = (clone $query)->clause('offset');
@@ -3939,7 +3938,7 @@ class SelectQueryTest extends TestCase
     public function testCloneEpilogExpression(): void
     {
         $query = new SelectQuery($this->connection);
-        $query->epilog($query->expr('epilog'));
+        $query->epilog(expr('epilog'));
 
         $clause = $query->clause('epilog');
         $clauseClone = (clone $query)->clause('epilog');
@@ -3956,7 +3955,7 @@ class SelectQueryTest extends TestCase
     public function testDeepClone(): void
     {
         $query = new SelectQuery($this->connection);
-        $query->select(['id', 'title' => $query->func()->concat(['title' => 'literal', 'test'])])
+        $query->select(['id', 'title' => func()->concat(['title' => 'literal', 'test'])])
             ->from('articles')
             ->where(['Articles.id' => 1])
             ->offset(10)
@@ -4484,7 +4483,7 @@ class SelectQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         if ($driver instanceof Postgres) {
             // Older postgres versions throw an error on the parameter type without a cast
-            $query->select(['test_string' => $query->func()->cast(new StringExpression('testString', $collation), 'text')]);
+            $query->select(['test_string' => func()->cast(new StringExpression('testString', $collation), 'text')]);
             $expected = "SELECT \(CAST\(:c0 COLLATE \"{$collation}\" AS text\)\) AS <test_string>";
         } else {
             $query->select(['test_string' => new StringExpression('testString', $collation)]);
@@ -4519,7 +4518,7 @@ class SelectQueryTest extends TestCase
         }
 
         $query = new SelectQuery($this->connection)
-            ->select(['test_string' => new IdentifierExpression('title', $collation)])
+            ->select(['test_string' => identifier('title', $collation)])
             ->from('articles')
             ->where(['id' => 1]);
 

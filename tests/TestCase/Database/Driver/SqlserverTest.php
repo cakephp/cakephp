@@ -31,6 +31,8 @@ use PDO;
 use PDOStatement;
 use PHPUnit\Framework\Attributes\DataProvider;
 
+use function Cake\Database\Expression\{func, greaterThanOrEquals};
+
 /**
  * Tests Sqlserver driver
  */
@@ -488,10 +490,10 @@ class SqlserverTest extends TestCase
         $query
             ->select([
                 'posts.author_id',
-                'post_count' => $query->func()->count('posts.id'),
+                'post_count' => func()->count('posts.id'),
             ])
             ->groupBy(['posts.author_id'])
-            ->having([$query->expr()->greaterThanOrEquals('post_count', 2, 'integer')]);
+            ->having(['post_count' => greaterThanOrEquals(2, 'integer')]);
 
         $expected = 'SELECT posts.author_id, (COUNT(posts.id)) AS post_count ' .
             'GROUP BY posts.author_id HAVING COUNT(posts.id) >= :c0';
@@ -518,10 +520,10 @@ class SqlserverTest extends TestCase
         $query
             ->select([
                 'posts.author_id',
-                'post_count' => $query->func()->count('posts.id'),
+                'post_count' => func()->count('posts.id'),
             ])
             ->groupBy(['posts.author_id'])
-            ->having([$query->expr()->greaterThanOrEquals('posts.author_id', 2, 'integer')]);
+            ->having(['posts.author_id' => greaterThanOrEquals(2, 'integer')]);
 
         $expected = 'SELECT posts.author_id, (COUNT(posts.id)) AS post_count ' .
             'GROUP BY posts.author_id HAVING posts.author_id >= :c0';
@@ -545,7 +547,7 @@ class SqlserverTest extends TestCase
         $connection = new Connection(['driver' => $driver, 'log' => false]);
         $query = new SelectQuery($connection);
         $query->select([
-            'names' => $query->func()->stringAgg('name', ',', ['sort_order' => 'DESC']),
+            'names' => func()->stringAgg('name', ',', ['sort_order' => 'DESC']),
         ])->from('authors');
 
         $this->assertSame(

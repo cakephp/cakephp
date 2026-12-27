@@ -26,6 +26,8 @@ use Cake\Database\Query\SelectQuery;
 use Cake\Datasource\ConnectionManager;
 use Cake\TestSuite\TestCase;
 
+use function Cake\Database\Expression\{expr, func};
+
 /**
  * Tests WindowExpression class
  */
@@ -97,7 +99,7 @@ class WindowQueryTest extends TestCase
         $this->expectException(CakeException::class);
         $this->expectExceptionMessage('You must return a `WindowExpression`');
         new SelectQuery($this->connection)->window('name', function (): QueryExpression {
-            return new QueryExpression();
+            return expr();
         });
     }
 
@@ -107,7 +109,7 @@ class WindowQueryTest extends TestCase
 
         $query = new SelectQuery($this->connection);
         $result = $query
-            ->select(['num_rows' => $query->func()->count('*')->over()])
+            ->select(['num_rows' => func()->count('*')->over()])
             ->from('comments')
             ->execute()
             ->fetchAll();
@@ -115,7 +117,7 @@ class WindowQueryTest extends TestCase
 
         $query = new SelectQuery($this->connection);
         $result = $query
-            ->select(['num_rows' => $query->func()->count('*')->partition('article_id')])
+            ->select(['num_rows' => func()->count('*')->partition('article_id')])
             ->from('comments')
             ->orderBy(['article_id'])
             ->execute()
@@ -124,7 +126,7 @@ class WindowQueryTest extends TestCase
 
         $query = new SelectQuery($this->connection);
         $result = $query
-            ->select(['num_rows' => $query->func()->count('*')->partition('article_id')->orderBy('updated')])
+            ->select(['num_rows' => func()->count('*')->partition('article_id')->orderBy('updated')])
             ->from('comments')
             ->orderBy(['updated'])
             ->execute()
@@ -147,7 +149,7 @@ class WindowQueryTest extends TestCase
 
         $query = new SelectQuery($this->connection);
         $result = $query
-            ->select(['num_rows' => $query->func()->count('*')->over('window1')])
+            ->select(['num_rows' => func()->count('*')->over('window1')])
             ->from('comments')
             ->window('window1', new WindowExpression()->partition('article_id'))
             ->orderBy(['article_id'])
@@ -170,7 +172,7 @@ class WindowQueryTest extends TestCase
 
         $query = new SelectQuery($this->connection);
         $result = $query
-            ->select(['num_rows' => $query->func()->count('*')->over('window2')])
+            ->select(['num_rows' => func()->count('*')->over('window2')])
             ->from('comments')
             ->window('window1', new WindowExpression()->partition('article_id'))
             ->window('window2', new WindowExpression('window1'))

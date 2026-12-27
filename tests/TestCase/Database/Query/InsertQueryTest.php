@@ -26,7 +26,7 @@ use Cake\Test\TestCase\Database\QueryAssertsTrait;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 
-use function Cake\Database\Expression\greaterThanOrEquals;
+use function Cake\Database\Expression\{expr, greaterThanOrEquals};
 
 /**
  * Tests InsertQuery class
@@ -347,7 +347,7 @@ class InsertQueryTest extends TestCase
         $query = new InsertQuery($this->connection);
         $query->insert(['title', 'author_id'])
             ->into('articles')
-            ->values(['title' => $query->expr("SELECT 'jose'"), 'author_id' => 99]);
+            ->values(['title' => expr("SELECT 'jose'"), 'author_id' => 99]);
 
         $result = $query->execute();
         $result->closeCursor();
@@ -442,7 +442,7 @@ class InsertQueryTest extends TestCase
         $query
             ->insert(['column'])
             ->into('table')
-            ->values(['column' => $query->expr('value')]);
+            ->values(['column' => expr('value')]);
 
         $clause = $query->clause('values');
         $clauseClone = (clone $query)->clause('values');
@@ -484,7 +484,7 @@ class InsertQueryTest extends TestCase
         $this->assertQuotedQuery('INSERT INTO <foo> \(<bar>, <baz>\)', $sql);
 
         $query = new InsertQuery($this->connection);
-        $sql = $query->insert([$query->expr('bar')])
+        $sql = $query->insert([expr('bar')])
             ->into('foo')
             ->sql();
         $this->assertQuotedQuery('INSERT INTO <foo> \(\(bar\)\)', $sql);

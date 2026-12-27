@@ -28,6 +28,8 @@ use PDO;
 use Pdo\Mysql as PdoMysql;
 use PHPUnit\Framework\Attributes\DataProvider;
 
+use function Cake\Database\Expression\func;
+
 /**
  * Tests MySQL driver
  */
@@ -257,7 +259,7 @@ class MysqlTest extends TestCase
         $connection = new Connection(['driver' => $driver, 'log' => false]);
         $query = new SelectQuery($connection);
         $query->select([
-            'names' => $query->func()->stringAgg('name', ',', ['sort_order' => 'DESC']),
+            'names' => func()->stringAgg('name', ',', ['sort_order' => 'DESC']),
         ])->from('authors');
 
         $this->assertSame(

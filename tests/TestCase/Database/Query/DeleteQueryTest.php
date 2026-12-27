@@ -17,7 +17,6 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Database\Query;
 
 use Cake\Database\Exception\DatabaseException;
-use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Query\DeleteQuery;
 use Cake\Database\Query\SelectQuery;
 use Cake\Database\StatementInterface;
@@ -25,7 +24,7 @@ use Cake\Datasource\ConnectionManager;
 use Cake\Test\TestCase\Database\QueryAssertsTrait;
 use Cake\TestSuite\TestCase;
 
-use function Cake\Database\Expression\{equals, notEquals, notIn};
+use function Cake\Database\Expression\{equals, identifier, notEquals, notIn};
 
 /**
  * Tests DeleteQuery class
@@ -166,7 +165,7 @@ class DeleteQueryTest extends TestCase
                     'AND' => [
                         'b.name' => notIn(['foo', 'bar']),
                         'OR' => [
-                            $query->expr()->equals(new IdentifierExpression('c.name'), 'zap'),
+                            $query->expr()->equals(identifier('c.name'), 'zap'),
                             'd.name' => 'baz',
                             new SelectQuery($this->connection)->select(['e.name'])->where(['e.name' => 'oof']),
                         ],

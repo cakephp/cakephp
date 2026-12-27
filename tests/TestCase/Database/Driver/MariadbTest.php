@@ -24,6 +24,8 @@ use Cake\Datasource\ConnectionManager;
 use Mockery;
 use PDO;
 
+use function Cake\Database\Expression\func;
+
 /**
  * Tests Mariadb driver
  */
@@ -92,7 +94,7 @@ class MariadbTest extends MysqlTest
         $connection = new Connection(['driver' => $driver, 'log' => false]);
         $query = new SelectQuery($connection);
         $query->select([
-            'names' => $query->func()->stringAgg('name', ',', ['sort_order' => 'DESC']),
+            'names' => func()->stringAgg('name', ',', ['sort_order' => 'DESC']),
         ])->from('authors');
 
         $this->assertSame(
