@@ -412,7 +412,12 @@ class FormProtector
             $node = 0;
             foreach (array_reverse(explode('.', (string)$name)) as $part) {
                 if (!isset($children[$node][$part])) {
-                    $children[$node][$part] = count($children);
+                    // Create the node first, then record its index: recording
+                    // count($children) without creating it lets the next
+                    // segment reuse the same index and alias the end marker
+                    // onto an intermediate node.
+                    $children[] = [];
+                    $children[$node][$part] = count($children) - 1;
                 }
                 $node = $children[$node][$part];
             }
