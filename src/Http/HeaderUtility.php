@@ -47,9 +47,9 @@ class HeaderUtility
 
         $explodedParams = explode(';', $params);
         foreach ($explodedParams as $param) {
-            $explodedParam = explode('=', $param);
+            $explodedParam = explode('=', $param, 2);
             $trimmedKey = trim($explodedParam[0]);
-            $trimmedValue = trim($explodedParam[1], '"');
+            $trimmedValue = trim($explodedParam[1] ?? '', '"');
             if ($trimmedKey === 'title*') {
                 // See https://www.rfc-editor.org/rfc/rfc8187#section-3.2.3
                 preg_match("/(.*)'(.*)'(.*)/i", $trimmedValue, $matches);
