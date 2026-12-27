@@ -25,7 +25,7 @@ use Cake\ORM\Behavior;
 use Cake\ORM\Query\SelectQuery;
 use Closure;
 
-use function Cake\Database\Expression\equals;
+use function Cake\Database\Expression\{equals, func};
 
 /**
  * CounterCache behavior
@@ -409,7 +409,7 @@ class CounterCacheBehavior extends Behavior
         }
 
         return $query
-            ->select(['count' => $query->func()->count('*')], true)
+            ->select(['count' => func()->count('*')], true)
             ->orderBy([], true);
     }
 }

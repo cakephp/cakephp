@@ -20,7 +20,6 @@ use Cake\Database\Enum\DriverFeature;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\AggregateExpression;
 use Cake\Database\Expression\FieldInterface;
-use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\Expression\TupleComparison;
 use Cake\Database\ExpressionInterface;
@@ -29,7 +28,7 @@ use Cake\ORM\Association;
 use Cake\ORM\Query\SelectQuery;
 use Closure;
 
-use function Cake\Database\Expression\in;
+use function Cake\Database\Expression\{expr, identifier, in};
 
 /**
  * Implements the logic for loading an association using a SELECT query
@@ -350,7 +349,7 @@ class SelectLoader
             $identifier = $aliasedTable . '.' . $driver->quoteIdentifier($selectAlias);
         }
 
-        return new IdentifierExpression($identifier);
+        return identifier($identifier);
     }
 
     /**
@@ -543,7 +542,7 @@ class SelectLoader
                 // Auto-quoting may have already converted the order field to SQL. Keep that form
                 // as an expression so aliasFields() does not quote it a second time.
                 if (is_string($column) && $column !== '' && str_contains('`"[', $column[0])) {
-                    $selectColumn = new QueryExpression($column);
+                    $selectColumn = expr($column);
                 }
                 if ($includeOrderFields && !in_array($selectColumn, $fields, true)) {
                     $fields[] = $selectColumn;

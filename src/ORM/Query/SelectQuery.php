@@ -38,6 +38,8 @@ use JsonSerializable;
 use PDO;
 use Psr\SimpleCache\CacheInterface;
 
+use function Cake\Database\Expression\func;
+
 /**
  * Extends the Cake\Database\Query\SelectQuery class to provide new methods related to association
  * loading, automatic fields selection, automatic type casting and to wrap results
@@ -1407,7 +1409,7 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
             $complex = $order?->hasNestedExpression() ?? false;
         }
 
-        $count = ['count' => $query->func()->count('*')];
+        $count = ['count' => func()->count('*')];
 
         if ($complex) {
             $statement = $this->getConnection()->selectQuery()

@@ -18,7 +18,6 @@ namespace Cake\ORM\Association;
 
 use Cake\Collection\Collection;
 use Cake\Database\Expression\FieldInterface;
-use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ExpressionInterface;
 use Cake\Datasource\EntityInterface;
 use Cake\Datasource\InvalidPropertyInterface;
@@ -28,6 +27,8 @@ use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
 use Closure;
 use InvalidArgumentException;
+
+use function Cake\Database\Expression\expr;
 
 /**
  * Represents an N - 1 relationship where the target side of the relationship
@@ -530,7 +531,7 @@ class HasMany extends Association
 
         if ($mustBeDependent) {
             if ($this->cascadeCallbacks) {
-                $conditions = new QueryExpression($conditions);
+                $conditions = expr($conditions);
                 $conditions->traverse(function ($entry) use ($target): void {
                     if ($entry instanceof FieldInterface) {
                         $field = $entry->getField();

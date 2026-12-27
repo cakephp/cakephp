@@ -20,7 +20,6 @@ use Cake\Collection\CollectionInterface;
 use Cake\Core\App;
 use Cake\Core\ConventionsTrait;
 use Cake\Database\Exception\DatabaseException;
-use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ExpressionInterface;
 use Cake\Datasource\EntityInterface;
@@ -31,8 +30,8 @@ use Cake\Utility\Inflector;
 use Closure;
 use InvalidArgumentException;
 
-use function Cake\Core\pluginSplit;
-use function Cake\Core\triggerWarning;
+use function Cake\Core\{pluginSplit, triggerWarning};
+use function Cake\Database\Expression\identifier;
 
 /**
  * An Association is a relationship established between two tables and is used
@@ -1093,7 +1092,7 @@ abstract class Association
             $bAlias = $targetOwns ? $tAlias : $sAlias;
 
             $field = sprintf('%s.%s', $bAlias, $bindingKey[$k]);
-            $value = new IdentifierExpression(sprintf('%s.%s', $fAlias, $f));
+            $value = identifier(sprintf('%s.%s', $fAlias, $f));
             $conditions[$field] = $value;
         }
 
