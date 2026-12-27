@@ -1096,7 +1096,7 @@ count = 2
 file = "src/ORM/Association.php"
 code = "prefer-static-closure"
 message = "This closure does not use `$this` and should be declared static."
-count = 3
+count = 2
 
 [[issues]]
 file = "src/ORM/Association/BelongsToMany.php"
@@ -1229,12 +1229,6 @@ file = "src/ORM/LazyEagerLoader.php"
 code = "prefer-static-closure"
 message = "This arrow function does not use `$this` and should be declared static."
 count = 2
-
-[[issues]]
-file = "src/ORM/LazyEagerLoader.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 1
 
 [[issues]]
 file = "src/ORM/Marshaller.php"
