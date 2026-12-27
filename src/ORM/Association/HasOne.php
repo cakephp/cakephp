@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\ORM\Association;
 
 use Cake\Datasource\EntityInterface;
+use Cake\Datasource\Enum\GuardMode;
 use Cake\ORM\Association;
 use Cake\ORM\Association\Loader\SelectLoader;
 use Cake\ORM\Table;
@@ -124,7 +125,7 @@ class HasOne extends Association
             $foreignKeys,
             $entity->extract((array)$this->getBindingKey()),
         );
-        $targetEntity->patch($properties, ['guard' => false]);
+        $targetEntity->patch($properties, ['guard' => GuardMode::Disabled]);
 
         if (!$this->getTarget()->save($targetEntity, $options)) {
             $targetEntity->unset(array_keys($properties));

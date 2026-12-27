@@ -21,6 +21,7 @@ use Cake\Collection\CollectionInterface;
 use Cake\Database\Expression\FieldInterface;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Datasource\EntityInterface;
+use Cake\Datasource\Enum\GuardMode;
 use Cake\Event\EventInterface;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Marshaller;
@@ -601,7 +602,7 @@ class ShadowTableStrategy implements TranslateStrategyInterface
                 if ($key !== null) {
                     $update['id'] = $key;
                 }
-                $translation->patch($update, ['guard' => false]);
+                $translation->patch($update, ['guard' => GuardMode::Disabled]);
             }
         }
 

@@ -22,6 +22,7 @@ use Cake\Database\Expression\QueryExpression;
 use Cake\Database\Expression\TupleComparison;
 use Cake\Database\TypeFactory;
 use Cake\Datasource\EntityInterface;
+use Cake\Datasource\Enum\GuardMode;
 use Cake\Datasource\InvalidPropertyInterface;
 use Cake\ORM\Association\BelongsToMany;
 use Cake\Utility\Hash;
@@ -153,6 +154,7 @@ class Marshaller
      * - fields: An allowed list of fields to be assigned to the entity. If not present,
      *   the patchable fields list in the entity will be used. Defaults to null.
      * - patchableFields: A list of fields to allow or deny in entity patchable fields. Defaults to null
+     * - guard: The `\Cake\Datasource\Enum\GuardMode` for mass assignment. Defaults to `GuardMode::Silent`.
      * - forceNew: When enabled, belongsToMany associations will have 'new' entities created
      *   when primary key values are set, and a record does not already exist. Normally primary key
      *   on missing entities would be ignored. Defaults to false.
@@ -247,7 +249,10 @@ class Marshaller
                 }
             }
         } else {
-            $entity->patch($properties, ['asOriginal' => true]);
+            $entity->patch($properties, [
+                'asOriginal' => true,
+                'guard' => $options['guard'] ?? GuardMode::Silent,
+            ]);
         }
 
         // Don't flag clean association entities as
@@ -362,6 +367,7 @@ class Marshaller
      * - fields: An allowed list of fields to be assigned to the entity. If not present,
      *   the patchable fields list in the entity will be used. Defaults to null.
      * - patchableFields: A list of fields to allow or deny in entity patchable fields. Defaults to null
+     * - guard: The `\Cake\Datasource\Enum\GuardMode` for mass assignment. Defaults to `GuardMode::Silent`.
      * - forceNew: When enabled, belongsToMany associations will have 'new' entities created
      *   when primary key values are set, and a record does not already exist. Normally primary key
      *   on missing entities would be ignored. Defaults to false.
@@ -543,6 +549,7 @@ class Marshaller
      * - fields: An allowed list of fields to be assigned to the entity. If not present
      *   the patchable fields list in the entity will be used.
      * - patchableFields: A list of fields to allow or deny in entity patchable fields.
+     * - guard: The `\Cake\Datasource\Enum\GuardMode` for mass assignment. Defaults to `GuardMode::Silent`.
      *
      * The above options can be used in each nested `associated` array. In addition to the above
      * options you can also use the `onlyIds` option for HasMany and BelongsToMany associations.
@@ -619,7 +626,7 @@ class Marshaller
 
         $entity->setErrors($errors);
         if (!isset($options['fields'])) {
-            $entity->patch($properties);
+            $entity->patch($properties, ['guard' => $options['guard'] ?? GuardMode::Silent]);
 
             foreach ($properties as $field => $value) {
                 if ($value instanceof EntityInterface) {
@@ -669,6 +676,7 @@ class Marshaller
      * - fields: An allowed list of fields to be assigned to the entity. If not present,
      *   the patchable fields list in the entity will be used.
      * - patchableFields: A list of fields to allow or deny in entity patchable fields.
+     * - guard: The `\Cake\Datasource\Enum\GuardMode` for mass assignment. Defaults to `GuardMode::Silent`.
      *
      * @template TMergedEntity of \Cake\Datasource\EntityInterface
      * @param iterable<TMergedEntity> $entities the entities that will get the

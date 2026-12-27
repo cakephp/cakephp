@@ -20,6 +20,7 @@ use ArrayObject;
 use Cake\Collection\Collection;
 use Cake\Collection\CollectionInterface;
 use Cake\Datasource\EntityInterface;
+use Cake\Datasource\Enum\GuardMode;
 use Cake\Event\EventInterface;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Query\SelectQuery;
@@ -443,7 +444,7 @@ class EavStrategy implements TranslateStrategyInterface
                 $result[$locale] = $translation;
             }
 
-            $row->set('_translations', $result, ['setter' => false, 'guard' => false])
+            $row->set('_translations', $result, ['setter' => false, 'guard' => GuardMode::Disabled])
                 ->setDirty('_translations', false);
             unset($row['_i18n']);
 
@@ -502,7 +503,7 @@ class EavStrategy implements TranslateStrategyInterface
             } else {
                 $translation['model'] = $this->config['referenceName'];
                 unset($translation['foreign_key']);
-                $contents[$i]->patch($translation, ['setter' => false, 'guard' => false]);
+                $contents[$i]->patch($translation, ['setter' => false, 'guard' => GuardMode::Disabled]);
                 $contents[$i]->setNew(true);
             }
         }

@@ -16,6 +16,8 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\ORM;
 
+use Cake\Datasource\Enum\GuardMode;
+use Cake\Datasource\Exception\GuardedFieldException;
 use Cake\Event\EventInterface;
 use Cake\I18n\DateTime;
 use Cake\ORM\Association;
@@ -283,6 +285,51 @@ class MarshallerTest extends TestCase
         $this->assertInstanceOf(ProtectedArticle::class, $result);
         $this->assertNull($result->author_id);
         $this->assertNull($result->not_in_schema);
+    }
+
+    public function testNewEntityStrictGuardForOneCall(): void
+    {
+        $this->articles->setEntityClass(ProtectedArticle::class);
+        $options = ['guard' => GuardMode::Strict];
+
+        $article = $this->articles->newEntity(['title' => 'New'], $options);
+        $article->patch(['author_id' => 1]);
+        $this->assertSame(['title' => 'New'], $article->toArray());
+
+        $this->expectException(GuardedFieldException::class);
+        $this->articles->newEntity(['title' => 'New', 'author_id' => 1], $options);
+    }
+
+    public function testNewEntitiesStrictGuardForEachRecord(): void
+    {
+        $this->articles->setEntityClass(ProtectedArticle::class);
+
+        $this->expectException(GuardedFieldException::class);
+        $this->articles->newEntities([['title' => 'First'], ['author_id' => 1]], ['guard' => GuardMode::Strict]);
+    }
+
+    public function testNewEntityStrictGuardForAssociation(): void
+    {
+        $this->expectException(GuardedFieldException::class);
+        $this->articles->newEntity(['user' => ['id' => 1]], [
+            'associated' => [
+                'Users' => ['patchableFields' => ['id' => false], 'guard' => GuardMode::Strict],
+            ],
+        ]);
+    }
+
+    public function testOneStrictGuardAfterValidation(): void
+    {
+        $this->articles->setEntityClass(ProtectedArticle::class);
+        $this->articles->getValidator()->integer('author_id');
+        $options = ['guard' => GuardMode::Strict];
+
+        $result = $this->articles->newEntity(['id' => '', 'author_id' => 'invalid', 'title' => 'New'], $options);
+        $this->assertSame('New', $result->get('title'));
+        $this->assertNotEmpty($result->getError('author_id'));
+
+        $this->expectException(GuardedFieldException::class);
+        $this->articles->newEntity(['author_id' => 1], $options);
     }
 
     /**
@@ -1482,6 +1529,55 @@ class MarshallerTest extends TestCase
 
         $this->articles->patchEntity($article, $data, ['patchableFields' => ['user' => true]]);
         $this->assertSame('changed', $user->username);
+    }
+
+    public function testTableGuardModesAreScopedToOneCall(): void
+    {
+        $this->articles->setEntityClass(ProtectedArticle::class);
+        $entity = $this->articles->newEntity(['author_id' => 1], ['guard' => GuardMode::Disabled]);
+        $this->assertSame(1, $entity->get('author_id'));
+
+        $this->articles->patchEntity($entity, ['author_id' => 2], ['guard' => GuardMode::Silent]);
+        $this->assertSame(1, $entity->get('author_id'));
+
+        $this->articles->patchEntity($entity, ['author_id' => 2], ['guard' => GuardMode::Disabled]);
+        $this->assertSame(2, $entity->get('author_id'));
+        $this->assertFalse($entity->isPatchable('author_id'));
+    }
+
+    public function testPatchEntitiesStrictGuardForMatchedRecord(): void
+    {
+        $entity = $this->articles->newEntity(['id' => 1]);
+        $entity->setPatchable('author_id', false);
+
+        $this->expectException(GuardedFieldException::class);
+        $this->articles->patchEntities([$entity], [['id' => 1, 'author_id' => 2]], ['guard' => GuardMode::Strict]);
+    }
+
+    public function testMergeStrictGuardWithOverrides(): void
+    {
+        $this->articles->setEntityClass(ProtectedArticle::class);
+        $entity = $this->articles->newEmptyEntity();
+        $options = ['guard' => GuardMode::Strict];
+
+        $this->articles->patchEntity($entity, ['author_id' => 1], $options + ['patchableFields' => ['author_id' => true]]);
+        $this->assertSame(1, $entity->get('author_id'));
+
+        $this->expectException(GuardedFieldException::class);
+        $this->articles->patchEntity($entity, ['title' => 'New'], $options + ['patchableFields' => ['title' => false]]);
+    }
+
+    public function testMergeWithExplicitFieldsBypassesGuards(): void
+    {
+        $this->articles->setEntityClass(ProtectedArticle::class);
+        $entity = $this->articles->newEmptyEntity();
+        $this->articles->patchEntity($entity, ['id' => 1, 'author_id' => 2], [
+            'fields' => ['author_id'],
+            'guard' => GuardMode::Strict,
+        ]);
+
+        $this->assertNull($entity->get('id'));
+        $this->assertSame(2, $entity->get('author_id'));
     }
 
     /**

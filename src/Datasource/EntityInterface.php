@@ -215,8 +215,9 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
      * @param string $field The name of field to set.
      * @param mixed $value The value to set to the field.
      * @param array<string, mixed> $options Options to be used for setting the field. Allowed option
-     * keys are `setter` and `guard`
+     * keys are `setter`, `guard` (`\Cake\Datasource\Enum\GuardMode`) and `asOriginal`.
      * @return $this
+     * @throws \Cake\Datasource\Exception\GuardedFieldException If strict mode rejects a field.
      */
     public function set(string $field, mixed $value, array $options = []): static;
 
@@ -225,8 +226,9 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
      *
      * @param array<string, mixed> $values Map of fields with their respective values.
      * @param array<string, mixed> $options Options to be used for setting the field. Allowed option
-     * keys are `setter` and `guard`
+     * keys are `setter`, `guard` (`\Cake\Datasource\Enum\GuardMode`) and `asOriginal`.
      * @return $this
+     * @throws \Cake\Datasource\Exception\GuardedFieldException If strict mode rejects a field.
      */
     public function patch(array $values, array $options = []): static;
 
