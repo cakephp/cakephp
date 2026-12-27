@@ -18,8 +18,6 @@ namespace Cake\Test\TestCase\ORM\Association;
 
 use ArrayObject;
 use Cake\Database\Exception\DatabaseException;
-use Cake\Database\Expression\IdentifierExpression;
-use Cake\Database\Expression\QueryExpression;
 use Cake\Database\TypeMap;
 use Cake\Event\Event;
 use Cake\ORM\Association\HasOne;
@@ -28,6 +26,8 @@ use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
 use Mockery;
+
+use function Cake\Database\Expression\{expr, identifier};
 
 /**
  * Tests HasOne class
@@ -176,11 +176,11 @@ class HasOneTest extends TestCase
         $association = new HasOne('Profiles', $this->user, $config);
 
         $query = new SelectQuery($this->user);
-        $field1 = new IdentifierExpression('Profiles.user_id');
-        $field2 = new IdentifierExpression('Profiles.user_site_id');
+        $field1 = identifier('Profiles.user_id');
+        $field2 = identifier('Profiles.user_site_id');
         $expected = [
             'Profiles' => [
-                'conditions' => new QueryExpression([
+                'conditions' => expr([
                     'Profiles.is_active' => true,
                     ['Users.id' => $field1, 'Users.site_id' => $field2],
                 ], $selectTypeMap),

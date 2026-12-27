@@ -18,8 +18,6 @@ namespace Cake\Test\TestCase\ORM\Association;
 
 use ArrayObject;
 use Cake\Database\Exception\DatabaseException;
-use Cake\Database\Expression\IdentifierExpression;
-use Cake\Database\Expression\QueryExpression;
 use Cake\Database\TypeMap;
 use Cake\Event\Event;
 use Cake\ORM\Association\BelongsTo;
@@ -29,6 +27,8 @@ use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use Mockery;
+
+use function Cake\Database\Expression\{expr, identifier};
 
 /**
  * Tests BelongsTo class
@@ -192,9 +192,9 @@ class BelongsToTest extends TestCase
                 'alias' => 'Companies',
                 'table' => 'companies',
                 'type' => 'LEFT',
-                'conditions' => new QueryExpression([
+                'conditions' => expr([
                     'Companies.is_active' => true,
-                    ['Companies.id' => new IdentifierExpression('Clients.company_id')],
+                    ['Companies.id' => identifier('Clients.company_id')],
                 ], $this->companiesTypeMap),
             ],
         ];
@@ -245,11 +245,11 @@ class BelongsToTest extends TestCase
         ];
         $this->assertEquals($expected, $query->clause('select'));
 
-        $field1 = new IdentifierExpression('Clients.company_id');
-        $field2 = new IdentifierExpression('Clients.company_tenant_id');
+        $field1 = identifier('Clients.company_id');
+        $field2 = identifier('Clients.company_tenant_id');
         $expected = [
             'Companies' => [
-                'conditions' => new QueryExpression([
+                'conditions' => expr([
                     'Companies.is_active' => true,
                     ['Companies.id' => $field1, 'Companies.tenant_id' => $field2],
                 ], $this->companiesTypeMap),

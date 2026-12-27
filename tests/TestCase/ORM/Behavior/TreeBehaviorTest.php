@@ -26,6 +26,8 @@ use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
+use function Cake\Database\Expression\{in, notEquals};
+
 /**
  * Translate behavior test case
  */
@@ -1250,7 +1252,7 @@ class TreeBehaviorTest extends TestCase
     public function testDeleteMany(): void
     {
         $table = $this->table;
-        $entities = $table->find()->where(['id IN' => [2, 7]])->orderBy(['id' => 'ASC'])->toArray();
+        $entities = $table->find()->where(['id' => in([2, 7])])->orderBy(['id' => 'ASC'])->toArray();
         $this->assertSame($entities, $table->deleteMany($entities));
 
         $expected = [
@@ -1299,7 +1301,7 @@ class TreeBehaviorTest extends TestCase
         $table = new class (['alias' => 'NumberTrees', 'table' => 'number_trees', 'connection' => $this->table->getConnection()]) extends Table {
             public function findAll(SelectQuery $query): SelectQuery
             {
-                return $query->where([$this->aliasField('name') . ' !=' => 'portable']);
+                return $query->where([$this->aliasField('name') => notEquals('portable')]);
             }
         };
         $table->addBehavior('Tree');
@@ -1357,7 +1359,7 @@ class TreeBehaviorTest extends TestCase
     public function testReParentMany(): void
     {
         $table = $this->table;
-        $entities = $table->find()->where(['id IN' => [2, 6]])->orderBy(['id' => 'ASC'])->toArray();
+        $entities = $table->find()->where(['id' => in([2, 6])])->orderBy(['id' => 'ASC'])->toArray();
         foreach ($entities as $entity) {
             $entity->set('parent_id', 11);
         }

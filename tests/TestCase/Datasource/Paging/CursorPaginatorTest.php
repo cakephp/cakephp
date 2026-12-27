@@ -24,6 +24,8 @@ use Cake\Datasource\Paging\CursorPaginator;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\Security;
 
+use function Cake\Database\Expression\{greaterThan, lessThan};
+
 class CursorPaginatorTest extends TestCase
 {
     /**
@@ -259,7 +261,7 @@ class CursorPaginatorTest extends TestCase
         $this->assertSame([3, 4], $second->items()->extract('id')->toList());
 
         // Everything after the second page is deleted before following Next.
-        $table->deleteAll(['id >' => 4]);
+        $table->deleteAll(['id' => greaterThan(4)]);
         $empty = $this->Paginator->paginate($table, ['cursor' => $second->nextCursor()], $settings);
         $this->assertCount(0, $empty);
         $this->assertNull($empty->nextCursor());
@@ -278,7 +280,7 @@ class CursorPaginatorTest extends TestCase
         $this->assertFalse($prev->hasPrevPage());
 
         // Same when walking backward and the earlier rows are deleted.
-        $table->deleteAll(['id <' => 3]);
+        $table->deleteAll(['id' => lessThan(3)]);
         $empty = $this->Paginator->paginate($table, ['cursor' => $second->prevCursor()], $settings);
         $this->assertCount(0, $empty);
         $this->assertNull($empty->prevCursor());

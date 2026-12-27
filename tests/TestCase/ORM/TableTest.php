@@ -25,8 +25,6 @@ use Cake\Database\Connection;
 use Cake\Database\Driver\Sqlserver;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\ComparisonExpression;
-use Cake\Database\Expression\IdentifierExpression;
-use Cake\Database\Expression\QueryExpression;
 use Cake\Database\Schema\TableSchema;
 use Cake\Database\StatementInterface;
 use Cake\Database\TypeMap;
@@ -77,7 +75,7 @@ use TestApp\Model\Table\ArticlesTable;
 use TestApp\Model\Table\UsersTable;
 use TestPlugin\Model\Table\CommentsTable;
 
-use function Cake\Database\Expression\{greaterThan, greaterThanOrEquals, in, lessThan};
+use function Cake\Database\Expression\{expr, func, greaterThan, greaterThanOrEquals, identifier, in, lessThan};
 
 /**
  * Tests Table class
@@ -292,8 +290,8 @@ class TableTest extends TestCase
 
         $query = $this->getTableLocator()->get('Authors')->find();
         $query
-            ->select(['Authors.id', 'total_articles' => $query->func()->count('articles.author_id')])
-            ->leftJoin(['articles' => $subquery], ['articles.author_id' => new IdentifierExpression('Authors.id')])
+            ->select(['Authors.id', 'total_articles' => func()->count('articles.author_id')])
+            ->leftJoin(['articles' => $subquery], ['articles.author_id' => identifier('Authors.id')])
             ->groupBy(['Authors.id'])
             ->orderBy(['Authors.id' => 'ASC']);
 
@@ -1160,7 +1158,7 @@ class TableTest extends TestCase
             'posts_published' => 0,
         ]);
         $table->save($entity);
-        $expression = new QueryExpression(['post_count = post_count + 1']);
+        $expression = expr(['post_count = post_count + 1']);
         $result = $table->updateAll([$expression], ['id' => 1]);
         $this->assertNotEmpty($result);
     }
@@ -1400,7 +1398,7 @@ class TableTest extends TestCase
         $this->assertSame($expected, $query->toArray());
 
         $query = $table->find('list', groupField: 'odd')
-            ->select(['id', 'username', 'odd' => new QueryExpression('id % 2')])
+            ->select(['id', 'username', 'odd' => expr('id % 2')])
             ->enableHydration(false)
             ->orderBy('id');
         $expected = [
@@ -1462,7 +1460,7 @@ class TableTest extends TestCase
 
         $grouped = $table->list(
             $table->find()
-                ->select(['id', 'username', 'odd' => new QueryExpression('id % 2')])
+                ->select(['id', 'username', 'odd' => expr('id % 2')])
                 ->orderBy('id'),
             groupField: 'odd',
         )->toArray();
@@ -1617,7 +1615,7 @@ class TableTest extends TestCase
         $this->assertSame($expected, $query->toArray());
 
         $query = $table->find('list', groupField: 'odd')
-            ->select(['id', 'username', 'odd' => new QueryExpression('id % 2')])
+            ->select(['id', 'username', 'odd' => expr('id % 2')])
             ->enableHydration(true)
             ->orderBy('id');
         $expected = [
@@ -1653,7 +1651,7 @@ class TableTest extends TestCase
         });
         $this->assertEmpty($query->clause('select'));
 
-        $expected = ['odd' => new QueryExpression('id % 2'), 'id', 'username'];
+        $expected = ['odd' => expr('id % 2'), 'id', 'username'];
         $query = $table->find('list', fields: $expected, groupField: 'odd');
         $this->assertSame($expected, $query->clause('select'));
 
@@ -3923,7 +3921,7 @@ class TableTest extends TestCase
         $result = $table->findByUsername('garrett');
         $this->assertInstanceOf(SelectQuery::class, $result);
 
-        $expected = new QueryExpression(['Users.username' => 'garrett'], $this->usersTypeMap);
+        $expected = expr(['Users.username' => 'garrett'], $this->usersTypeMap);
         $this->assertEquals($expected, $result->clause('where'));
     }
 
@@ -3973,7 +3971,7 @@ class TableTest extends TestCase
         $result = $table->findByUsernameAndId('garrett', 4);
         $this->assertInstanceOf(SelectQuery::class, $result);
 
-        $expected = new QueryExpression(['Users.username' => 'garrett', 'Users.id' => 4], $this->usersTypeMap);
+        $expected = expr(['Users.username' => 'garrett', 'Users.id' => 4], $this->usersTypeMap);
         $this->assertEquals($expected, $result->clause('where'));
     }
 
@@ -3987,7 +3985,7 @@ class TableTest extends TestCase
         $result = $table->findByUsernameOrId('garrett', 4);
         $this->assertInstanceOf(SelectQuery::class, $result);
 
-        $expected = new QueryExpression([], $this->usersTypeMap);
+        $expected = expr(types: $this->usersTypeMap);
         $expected->add(
             [
                 'OR' => [
@@ -4010,7 +4008,7 @@ class TableTest extends TestCase
         $this->assertInstanceOf(SelectQuery::class, $result);
         $this->assertNull($result->clause('limit'));
 
-        $expected = new QueryExpression(['Articles.author_id' => 1], $this->articlesTypeMap);
+        $expected = expr(['Articles.author_id' => 1], $this->articlesTypeMap);
         $this->assertEquals($expected, $result->clause('where'));
     }
 
@@ -4024,7 +4022,7 @@ class TableTest extends TestCase
         $result = $table->findAllByAuthorIdAndPublished(1, 'Y');
         $this->assertInstanceOf(SelectQuery::class, $result);
         $this->assertNull($result->clause('limit'));
-        $expected = new QueryExpression(
+        $expected = expr(
             ['Users.author_id' => 1, 'Users.published' => 'Y'],
             $this->usersTypeMap,
         );
@@ -4041,7 +4039,7 @@ class TableTest extends TestCase
         $result = $table->findAllByAuthorIdOrPublished(1, 'Y');
         $this->assertInstanceOf(SelectQuery::class, $result);
         $this->assertNull($result->clause('limit'));
-        $expected = new QueryExpression();
+        $expected = expr();
         $expected->getTypeMap()->setDefaults($this->usersTypeMap->toArray());
         $expected->add(
             ['or' => ['Users.author_id' => 1, 'Users.published' => 'Y']],

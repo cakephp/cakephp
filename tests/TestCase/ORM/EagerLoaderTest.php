@@ -16,8 +16,6 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\ORM;
 
-use Cake\Database\Expression\IdentifierExpression;
-use Cake\Database\Expression\QueryExpression;
 use Cake\Database\TypeMap;
 use Cake\Datasource\ConnectionManager;
 use Cake\ORM\EagerLoader;
@@ -26,7 +24,7 @@ use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use Mockery;
 
-use function Cake\Database\Expression\greaterThan;
+use function Cake\Database\Expression\{expr, greaterThan, identifier};
 
 /**
  * Tests EagerLoader
@@ -199,50 +197,50 @@ class EagerLoaderTest extends TestCase
             ['clients' => [
                 'table' => 'clients',
                 'type' => 'LEFT',
-                'conditions' => new QueryExpression([
-                    ['clients.id' => new IdentifierExpression('foo.client_id')],
+                'conditions' => expr([
+                    ['clients.id' => identifier('foo.client_id')],
                 ], new TypeMap($this->clientsTypeMap->getDefaults())),
             ]],
             ['orders' => [
                 'table' => 'orders',
                 'type' => 'LEFT',
-                'conditions' => new QueryExpression([
-                    ['clients.id' => new IdentifierExpression('orders.client_id')],
+                'conditions' => expr([
+                    ['clients.id' => identifier('orders.client_id')],
                 ], $this->ordersTypeMap),
             ]],
             ['orderTypes' => [
                 'table' => 'order_types',
                 'type' => 'LEFT',
-                'conditions' => new QueryExpression([
-                    ['orderTypes.id' => new IdentifierExpression('orders.order_type_id')],
+                'conditions' => expr([
+                    ['orderTypes.id' => identifier('orders.order_type_id')],
                 ], $this->orderTypesTypeMap),
             ]],
             ['stuff' => [
                 'table' => 'things',
                 'type' => 'LEFT',
-                'conditions' => new QueryExpression([
-                    ['orders.id' => new IdentifierExpression('stuff.order_id')],
+                'conditions' => expr([
+                    ['orders.id' => identifier('stuff.order_id')],
                 ], $this->stuffTypeMap),
             ]],
             ['stuffTypes' => [
                 'table' => 'stuff_types',
                 'type' => 'LEFT',
-                'conditions' => new QueryExpression([
-                    ['stuffTypes.id' => new IdentifierExpression('stuff.stuff_type_id')],
+                'conditions' => expr([
+                    ['stuffTypes.id' => identifier('stuff.stuff_type_id')],
                 ], $this->stuffTypesTypeMap),
             ]],
             ['companies' => [
                 'table' => 'organizations',
                 'type' => 'LEFT',
-                'conditions' => new QueryExpression([
-                    ['companies.id' => new IdentifierExpression('clients.organization_id')],
+                'conditions' => expr([
+                    ['companies.id' => identifier('clients.organization_id')],
                 ], $this->companiesTypeMap),
             ]],
             ['categories' => [
                 'table' => 'categories',
                 'type' => 'LEFT',
-                'conditions' => new QueryExpression([
-                    ['categories.id' => new IdentifierExpression('companies.category_id')],
+                'conditions' => expr([
+                    ['categories.id' => identifier('companies.category_id')],
                 ], $this->categoriesTypeMap),
             ]],
         ];

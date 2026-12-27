@@ -29,7 +29,7 @@ use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use TestApp\Model\Entity\OpenArticleEntity;
 
-use function Cake\Database\Expression\{greaterThan, in};
+use function Cake\Database\Expression\{func, greaterThan, in};
 
 /**
  * Integration tests for table operations involving composite keys
@@ -435,7 +435,7 @@ class CompositeKeysTest extends TestCase
 
         $query = $table->find();
         $results = $query
-            ->select(['name_length' => $query->func()->length(['SiteAuthors.name' => 'identifier'])])
+            ->select(['name_length' => func()->length(['SiteAuthors.name' => 'identifier'])])
             ->enableAutoFields()
             ->contain('SiteArticles')
             ->groupBy(['SiteAuthors.id', 'SiteAuthors.site_id'])
@@ -481,7 +481,7 @@ class CompositeKeysTest extends TestCase
 
         $query = $articles->find();
         $results = $query
-            ->select(['title_length' => $query->func()->length(['SiteArticles.title' => 'identifier'])])
+            ->select(['title_length' => func()->length(['SiteArticles.title' => 'identifier'])])
             ->enableAutoFields()
             ->contain('SiteTags')
             ->groupBy(['SiteArticles.id', 'SiteArticles.site_id'])

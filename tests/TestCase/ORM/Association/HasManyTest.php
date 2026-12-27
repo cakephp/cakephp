@@ -22,7 +22,6 @@ use Cake\Database\Driver\Sqlite;
 use Cake\Database\Driver\Sqlserver;
 use Cake\Database\Expression\OrderByExpression;
 use Cake\Database\Expression\OrderClauseExpression;
-use Cake\Database\Expression\QueryExpression;
 use Cake\Database\Expression\TupleComparison;
 use Cake\Database\ExpressionInterface;
 use Cake\Database\TypeMap;
@@ -42,7 +41,7 @@ use InvalidArgumentException;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-use function Cake\Database\Expression\{greaterThan, greaterThanOrEquals, in, notEquals};
+use function Cake\Database\Expression\{expr, func, greaterThan, greaterThanOrEquals, identifier, in, notEquals};
 use function Cake\I18n\__;
 
 /**
@@ -310,7 +309,7 @@ class HasManyTest extends TestCase
 
         $association->eagerLoader(compact('keys', 'query'));
 
-        $expected = new QueryExpression(
+        $expected = expr(
             ['Articles.published' => 'Y', 'Articles.author_id' => in($keys)],
             $this->articlesTypeMap,
         );
@@ -398,7 +397,7 @@ class HasManyTest extends TestCase
         ];
         $this->assertSelectClause($expected, $query);
 
-        $expected = new QueryExpression(
+        $expected = expr(
             [
                 'Articles.published' => 'Y',
                 'Articles.id' => notEquals(3),
@@ -514,12 +513,12 @@ class HasManyTest extends TestCase
                 'type' => 'INNER',
                 'alias' => null,
                 'table' => 'comments',
-                'conditions' => new QueryExpression([], $query->getTypeMap()),
+                'conditions' => expr(types: $query->getTypeMap()),
             ],
         ];
         $this->assertJoin($expected, $query);
 
-        $expected = new QueryExpression(
+        $expected = expr(
             [
                 'Articles.author_id' => in($keys),
                 'comments.id' => 1,
@@ -802,7 +801,7 @@ class HasManyTest extends TestCase
         $authorsAndArticles = $query
             ->select([
                 'id',
-                'slug' => $query->func()->concat([
+                'slug' => func()->concat([
                     '---',
                     'name' => 'identifier',
                 ]),
@@ -874,8 +873,8 @@ class HasManyTest extends TestCase
         $result = $query
             ->select([
                 'Authors.id',
-                'id' => $query->func()->concat(['x'], ['string']),
-                'cnt' => $query->func()->count($query->identifier('Authors.id')),
+                'id' => func()->concat(['x'], ['string']),
+                'cnt' => func()->count(identifier('Authors.id')),
             ])
             ->contain('Articles')
             ->groupBy(['Authors.id'])
@@ -903,7 +902,7 @@ class HasManyTest extends TestCase
         $query = $Authors->find();
         $result = $query
             ->select([
-                'name_length' => $query->func()->length(['Authors.name' => 'identifier']),
+                'name_length' => func()->length(['Authors.name' => 'identifier']),
             ])
             ->enableAutoFields()
             ->contain('Articles')
@@ -929,7 +928,7 @@ class HasManyTest extends TestCase
             ->select([
                 'Authors.id',
                 'Authors.name',
-                'article_count' => $query->func()->count($query->identifier('Articles.id')),
+                'article_count' => func()->count(identifier('Articles.id')),
             ])
             ->leftJoinWith('Articles')
             ->contain('Articles')
@@ -958,14 +957,14 @@ class HasManyTest extends TestCase
         $result = $query
             ->select([
                 'Authors.id',
-                'article_count' => $query->expr('COUNT(Articles.id)'),
+                'article_count' => expr('COUNT(Articles.id)'),
                 'max_article' => 'MAX(Articles.id)',
             ])
             ->leftJoinWith('Articles')
             ->contain('Articles')
             ->groupBy(['Authors.id'])
             ->having(
-                ['article_count >' => 0, 'max_article >' => 0],
+                ['article_count' => greaterThan(0), 'max_article' => greaterThan(0)],
                 ['article_count' => 'integer', 'max_article' => 'integer'],
             )
             ->toArray();
@@ -992,7 +991,7 @@ class HasManyTest extends TestCase
         $query = $Authors->find();
         $result = $query
             ->select([
-                'name_length' => $query->func()->length(['Authors.name' => 'identifier']),
+                'name_length' => func()->length(['Authors.name' => 'identifier']),
             ])
             ->enableAutoFields()
             ->contain('Articles')
