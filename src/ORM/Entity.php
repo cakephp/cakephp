@@ -18,6 +18,7 @@ namespace Cake\ORM;
 
 use Cake\Datasource\EntityInterface;
 use Cake\Datasource\EntityTrait;
+use Cake\Datasource\Enum\GuardMode;
 use Cake\Datasource\InvalidPropertyInterface;
 
 /**
@@ -35,7 +36,7 @@ class Entity implements EntityInterface, InvalidPropertyInterface
      * - useSetters: whether to use internal setters for properties or not
      * - markClean: whether to mark all properties as clean after setting them
      * - markNew: whether this instance has not yet been persisted
-     * - guard: whether to prevent unpatchable properties from being set (default: false)
+     * - guard: the `\Cake\Datasource\Enum\GuardMode` for assignment. Defaults to `GuardMode::Disabled`.
      * - source: A string representing the alias of the repository this entity came from
      *
      * ### Example:
@@ -53,7 +54,7 @@ class Entity implements EntityInterface, InvalidPropertyInterface
             'useSetters' => true,
             'markClean' => false,
             'markNew' => null,
-            'guard' => false,
+            'guard' => GuardMode::Disabled,
             'source' => null,
         ];
 
@@ -66,7 +67,7 @@ class Entity implements EntityInterface, InvalidPropertyInterface
         }
 
         if ($properties !== []) {
-            if ($options['markClean'] && !$options['useSetters'] && !$options['guard']) {
+            if ($options['markClean'] && !$options['useSetters'] && $options['guard'] === GuardMode::Disabled) {
                 $this->setOriginalField(array_keys($properties));
 
                 foreach ($properties as $field => $value) {

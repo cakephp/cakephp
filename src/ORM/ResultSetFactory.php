@@ -18,6 +18,7 @@ namespace Cake\ORM;
 
 use Cake\Collection\Collection;
 use Cake\Datasource\EntityInterface;
+use Cake\Datasource\Enum\GuardMode;
 use Cake\Datasource\ResultSetInterface;
 use Cake\ORM\Query\SelectQuery;
 use Closure;
@@ -143,7 +144,7 @@ class ResultSetFactory
             'useSetters' => false,
             'markClean' => true,
             'markNew' => false,
-            'guard' => false,
+            'guard' => GuardMode::Disabled,
         ];
 
         foreach ($data['matchingColumns'] as $alias => $keys) {

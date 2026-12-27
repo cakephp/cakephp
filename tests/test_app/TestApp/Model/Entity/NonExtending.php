@@ -5,6 +5,7 @@ namespace TestApp\Model\Entity;
 
 use Cake\Datasource\EntityInterface;
 use Cake\Datasource\EntityTrait;
+use Cake\Datasource\Enum\GuardMode;
 
 /**
  * Tests entity class used for asserting correct loading
@@ -19,7 +20,7 @@ class NonExtending implements EntityInterface
             'useSetters' => true,
             'markClean' => false,
             'markNew' => null,
-            'guard' => false,
+            'guard' => GuardMode::Disabled,
             'source' => null,
         ];
 
