@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Controller;
 
 use Cake\Container\Container;
+use Cake\Container\Exception\NotFoundException;
 use Cake\Controller\Component\FlashComponent;
 use Cake\Controller\ComponentRegistry;
 use Cake\Controller\ControllerFactory;
@@ -31,6 +32,8 @@ use TestApp\Controller\Admin\PostsController;
 use TestApp\Controller\Admin\Sub\PostsController as SubPostsController;
 use TestApp\Controller\CakesController;
 use TestApp\Controller\DependenciesController;
+use TestApp\Controller\PromotedDependenciesController;
+use TestApp\ReflectionDependency;
 use TestPlugin\Controller\Admin\CommentsController;
 use TestPlugin\Controller\TestPluginController;
 
@@ -250,8 +253,35 @@ class ControllerFactoryTest extends TestCase
         $this->factory->create($request);
     }
 
+    public function testPromotedConstructorDependencies(): void
+    {
+        $service = new stdClass();
+        $this->container->addShared(stdClass::class, $service);
+        $request = new ServerRequest(['params' => ['controller' => 'PromotedDependencies']]);
+
+        $controller = $this->factory->create($request);
+
+        $this->assertInstanceOf(PromotedDependenciesController::class, $controller);
+        $this->assertSame($request, $controller->getRequest());
+        $this->assertSame($service, $controller->service);
+        $this->assertInstanceOf(ReflectionDependency::class, $controller->dependency);
+        $this->assertSame($this->container->get(ComponentRegistry::class), $service->registry);
+        $this->assertSame($controller, $controller->components()->getController());
+    }
+
+    public function testMissingRequiredConstructorDependency(): void
+    {
+        $this->container->disableAutoWiring();
+        $this->container->addShared(stdClass::class, new stdClass());
+        $request = new ServerRequest(['params' => ['controller' => 'PromotedDependencies']]);
+
+        $this->expectException(NotFoundException::class);
+        $this->expectExceptionMessage(ReflectionDependency::class);
+        $this->factory->create($request);
+    }
+
     /**
-     * Test create() injecting dependencies on defined controllers.
+     * Optional services keep their defaults without an explicit controller definition.
      */
     public function testCreateWithContainerDependenciesNoController(): void
     {
@@ -286,8 +316,6 @@ class ControllerFactoryTest extends TestCase
         $this->container->add(ServerRequest::class, $request);
         $this->container->add(DependenciesController::class)
             ->addArgument(ServerRequest::class)
-            ->addArgument(null)
-            ->addArgument(null)
             ->addArgument(stdClass::class);
 
         $controller = $this->factory->create($request);

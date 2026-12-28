@@ -27,7 +27,6 @@ use Cake\Event\EventDispatcherInterface;
 use Cake\Event\EventDispatcherTrait;
 use Cake\Event\EventInterface;
 use Cake\Event\EventListenerInterface;
-use Cake\Event\EventManagerInterface;
 use Cake\Http\ContentTypeNegotiation;
 use Cake\Http\Exception\NotFoundException;
 use Cake\Http\MimeType;
@@ -176,24 +175,13 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     protected array $viewClasses = [];
 
     /**
-     * Sets a number of properties based on conventions if they are empty. To override the
-     * conventions CakePHP uses you can define properties in your class declaration.
-     *
-     * @param \Cake\Http\ServerRequest $request Request object for this controller.
-     *   but expect that features that use the request parameters will not work.
-     * @param string|null $name Override the name useful in testing when using mocks.
-     * @param \Cake\Event\EventManagerInterface|null $eventManager The event manager. Defaults to a new instance.
-     * @param \Cake\Controller\ComponentRegistry|null $components ComponentRegistry to use. Defaults to a new instance.
+     * Derives the controller name and default table from the request and class name.
+     * Forward the component registry when overriding this constructor so components
+     * can use the application container during initialize().
      */
-    public function __construct(
-        ServerRequest $request,
-        ?string $name = null,
-        ?EventManagerInterface $eventManager = null,
-        ?ComponentRegistry $components = null,
-    ) {
-        if ($name !== null) {
-            $this->name = $name;
-        } elseif (!isset($this->name)) {
+    public function __construct(ServerRequest $request, ?ComponentRegistry $components = null)
+    {
+        if (!isset($this->name)) {
             $controller = $request->getParam('controller');
             if ($controller) {
                 $this->name = $controller;
@@ -208,9 +196,6 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
         $this->setRequest($request);
         $this->response = new Response();
 
-        if ($eventManager !== null) {
-            $this->setEventManager($eventManager);
-        }
         if ($components !== null) {
             $this->components = $components;
             $components->setController($this);

@@ -81,32 +81,37 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
         // `has()` also returns true for any existing class due to auto-wiring,
         // so `hasDefinition()` is used here to check for an explicit registration only.
         if ($this->container->hasDefinition($className)) {
-            $controller = $this->container->get($className);
-        } else {
-            $components = $this->container->get(ComponentRegistry::class);
-            $constructor = $reflection->getConstructor();
-            assert($constructor !== null);
-            $hasComponents = false;
-            foreach ($constructor->getParameters() as $parameter) {
-                $paramType = $parameter->getType();
-                // TODO: In a future minor release it would be good to start requiring the components parameter
-                if (
-                    $parameter->getName() === 'components'
-                    && $paramType instanceof ReflectionNamedType
-                    && $paramType->getName() === ComponentRegistry::class
-                ) {
-                    $hasComponents = true;
-                    break;
-                }
+            return $this->container->get($className);
+        }
+
+        $constructor = $reflection->getConstructor();
+        assert($constructor !== null);
+        if ($constructor->getDeclaringClass()->getName() === Controller::class) {
+            return new $className($request, $this->container->get(ComponentRegistry::class));
+        }
+
+        $arguments = [];
+        foreach ($constructor->getParameters() as $parameter) {
+            $name = $parameter->getName();
+            $type = $parameter->getType();
+            // Older controllers may accept an untyped request as their first argument.
+            if ($type === null && $parameter->getPosition() === 0) {
+                $arguments[$name] = $request;
+                continue;
             }
-            if ($hasComponents) {
-                $controller = $reflection->newInstanceArgs(['request' => $request, 'components' => $components]);
-            } else {
-                $controller = $reflection->newInstance($request);
+            if (!$type instanceof ReflectionNamedType || $type->isBuiltin()) {
+                continue;
+            }
+
+            $typeName = $type->getName();
+            if ($typeName === ServerRequest::class || $typeName === ServerRequestInterface::class) {
+                $arguments[$name] = $request;
+            } elseif ($typeName === ComponentRegistry::class || !$parameter->isOptional()) {
+                $arguments[$name] = $this->container->get($typeName);
             }
         }
 
-        return $controller;
+        return $reflection->newInstanceArgs($arguments);
     }
 
     /**
