@@ -267,8 +267,6 @@ class FormDataTest extends TestCase
 
     /**
      * Ensure that part names and filenames can't add headers or parameters.
-     *
-     * @return void
      */
     public function testAddFileUploadedFileNameInjection(): void
     {
