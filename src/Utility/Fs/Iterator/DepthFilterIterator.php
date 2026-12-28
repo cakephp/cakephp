@@ -37,6 +37,13 @@ use RecursiveIteratorIterator;
 final class DepthFilterIterator extends FilterIterator
 {
     /**
+     * RecursiveIteratorIterator in the wrapped chain, if any
+     *
+     * @var \RecursiveIteratorIterator<\RecursiveIterator<string, \SplFileInfo>>|null
+     */
+    protected ?RecursiveIteratorIterator $recursiveIterator = null;
+
+    /**
      * @param \Iterator $iterator The iterator to filter (typically RecursiveIteratorIterator)
      * @param \Cake\Utility\Fs\Enum\DepthOperator $operator Comparison operator
      * @param int $value Depth value to compare against
@@ -47,6 +54,14 @@ final class DepthFilterIterator extends FilterIterator
         protected readonly int $value,
     ) {
         parent::__construct($iterator);
+
+        $current = $iterator;
+        while ($current instanceof FilterIterator) {
+            $current = $current->getInnerIterator();
+        }
+        if ($current instanceof RecursiveIteratorIterator) {
+            $this->recursiveIterator = $current;
+        }
     }
 
     /**
@@ -54,26 +69,11 @@ final class DepthFilterIterator extends FilterIterator
      */
     public function accept(): bool
     {
-        $inner = $this->getInnerIterator();
-
-        // If the inner iterator is a RecursiveIteratorIterator, use its getDepth()
-        if ($inner instanceof RecursiveIteratorIterator) {
-            $depth = $inner->getDepth();
-        } else {
-            // For other iterators wrapped in callbacks/filters, we need to unwrap
-            // until we find the RecursiveIteratorIterator
-            $current = $inner;
-            while ($current instanceof FilterIterator) {
-                $current = $current->getInnerIterator();
-            }
-
-            if ($current instanceof RecursiveIteratorIterator) {
-                $depth = $current->getDepth();
-            } else {
-                // Fallback: can't determine depth, accept everything
-                return true;
-            }
+        if ($this->recursiveIterator === null) {
+            // Fallback: can't determine depth, accept everything
+            return true;
         }
+        $depth = $this->recursiveIterator->getDepth();
 
         return match ($this->operator) {
             DepthOperator::EQUAL => $depth === $this->value,

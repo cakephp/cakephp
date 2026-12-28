@@ -28,7 +28,10 @@ use RecursiveIterator;
  * - Regex patterns: Uses preg_match for patterns starting with /, #, or ~
  *
  * Uses OR logic: accepts if any pattern matches.
- * Always allows directories to enable recursive traversal.
+ * When directory pruning is enabled, directories whose path contains a
+ * string exclusion pattern are excluded together with their contents.
+ * Regex patterns are evaluated per file because a match on a directory
+ * does not imply a match on its descendants.
  *
  * Can be used to include or exclude files based on the $negate parameter:
  * - When $negate is false (default): includes files matching patterns
@@ -37,11 +40,22 @@ use RecursiveIterator;
 final class ContainsPathFilterIterator extends RecursiveFilterIterator
 {
     /**
-     * String patterns (substring matching, normalized)
+     * String patterns (substring matching, as passed in)
+     *
+     * Kept in their raw form so that child filters can be built without
+     * re-classifying a pattern such as `\sub` as a regex once it has
+     * been normalized to `/sub`.
      *
      * @var array<string>
      */
     protected array $stringPatterns;
+
+    /**
+     * Normalized string patterns used for matching
+     *
+     * @var array<string>
+     */
+    protected array $normalizedStringPatterns;
 
     /**
      * Regex patterns (pattern matching, normalized)
@@ -54,15 +68,17 @@ final class ContainsPathFilterIterator extends RecursiveFilterIterator
      * @param \RecursiveIterator<string, \SplFileInfo> $iterator The iterator to filter
      * @param array<string> $patterns Path patterns to match (string or regex)
      * @param bool $negate When true, inverts the filter (excludes matching paths)
+     * @param bool $pruneDirectories When true, matching directories are excluded
+     *  together with their contents instead of being passed through for traversal
      */
     public function __construct(
         RecursiveIterator $iterator,
         array $patterns,
         protected readonly bool $negate = false,
+        protected readonly bool $pruneDirectories = false,
     ) {
         parent::__construct($iterator);
 
-        // Separate regex patterns from string patterns
         $regexPatterns = [];
         $stringPatterns = [];
 
@@ -74,10 +90,9 @@ final class ContainsPathFilterIterator extends RecursiveFilterIterator
             }
         }
 
-        // Normalize string patterns for cross-platform compatibility
-        $this->stringPatterns = array_map(fn(string $p) => Path::normalize($p), $stringPatterns);
+        $this->stringPatterns = $stringPatterns;
+        $this->normalizedStringPatterns = array_map(fn(string $p) => Path::normalize($p), $stringPatterns);
 
-        // Normalize regex patterns (normalize the paths they'll match against)
         $this->regexPatterns = $regexPatterns;
     }
 
@@ -88,39 +103,60 @@ final class ContainsPathFilterIterator extends RecursiveFilterIterator
     {
         $current = $this->current();
 
-        // Always accept directories to allow traversal
-        if ($current->isDir()) {
-            return true;
-        }
-
         // If no patterns at all, accept everything (no-op)
         if ($this->stringPatterns === [] && $this->regexPatterns === []) {
             return true;
         }
 
-        // For files, check if path matches patterns
-        $path = Path::normalize($current->getPathname());
-        $matches = false;
-
-        // Check string patterns (substring matching)
-        foreach ($this->stringPatterns as $pattern) {
-            if (str_contains($path, $pattern)) {
-                $matches = true;
-                break;
+        if ($current->isDir()) {
+            if (!$this->negate || !$this->pruneDirectories) {
+                return true;
             }
+
+            return !$this->matchesStringPath(Path::normalize($current->getPathname()));
         }
 
-        // Check regex patterns if no string match found
-        if (!$matches) {
-            foreach ($this->regexPatterns as $pattern) {
-                if (preg_match($pattern, $path)) {
-                    $matches = true;
-                    break;
-                }
-            }
-        }
+        $matches = $this->matchesPath(Path::normalize($current->getPathname()));
 
         return $this->negate ? !$matches : $matches;
+    }
+
+    /**
+     * Checks a normalized path against the string and regex patterns.
+     *
+     * @param string $path Normalized path to check
+     * @return bool Whether any pattern matches
+     */
+    protected function matchesPath(string $path): bool
+    {
+        if ($this->matchesStringPath($path)) {
+            return true;
+        }
+
+        foreach ($this->regexPatterns as $pattern) {
+            if (preg_match($pattern, $path) === 1) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Checks a normalized path against the string patterns.
+     *
+     * @param string $path Normalized path to check
+     * @return bool Whether any string pattern contains-matches
+     */
+    protected function matchesStringPath(string $path): bool
+    {
+        foreach ($this->normalizedStringPatterns as $pattern) {
+            if (str_contains($path, $pattern)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -131,9 +167,44 @@ final class ContainsPathFilterIterator extends RecursiveFilterIterator
         /** @var \RecursiveIterator<string, \SplFileInfo> $inner */
         $inner = $this->getInnerIterator();
 
-        // Pass all original patterns through (constructor will separate them again)
-        $allPatterns = array_merge($this->stringPatterns, $this->regexPatterns);
+        return self::createChild(
+            $inner->getChildren(),
+            $this->stringPatterns,
+            $this->normalizedStringPatterns,
+            $this->regexPatterns,
+            $this->negate,
+            $this->pruneDirectories,
+        );
+    }
 
-        return new self($inner->getChildren(), $allPatterns, $this->negate);
+    /**
+     * Build a child filter from already-separated patterns.
+     *
+     * Avoids re-classifying and re-normalizing the patterns for every
+     * directory traversed.
+     *
+     * @param \RecursiveIterator<string, \SplFileInfo> $iterator The iterator to filter
+     * @param array<string> $stringPatterns String patterns, as passed in
+     * @param array<string> $normalizedStringPatterns Normalized string patterns
+     * @param array<string> $regexPatterns Regex patterns
+     * @param bool $negate When true, inverts the filter (excludes matching paths)
+     * @param bool $pruneDirectories When true, matching directories are excluded
+     *  together with their contents instead of being passed through for traversal
+     * @return self
+     */
+    private static function createChild(
+        RecursiveIterator $iterator,
+        array $stringPatterns,
+        array $normalizedStringPatterns,
+        array $regexPatterns,
+        bool $negate,
+        bool $pruneDirectories,
+    ): self {
+        $child = new self($iterator, [], $negate, $pruneDirectories);
+        $child->stringPatterns = $stringPatterns;
+        $child->normalizedStringPatterns = $normalizedStringPatterns;
+        $child->regexPatterns = $regexPatterns;
+
+        return $child;
     }
 }

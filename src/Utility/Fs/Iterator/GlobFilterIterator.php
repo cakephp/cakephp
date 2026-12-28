@@ -33,16 +33,25 @@ use Iterator;
 final class GlobFilterIterator extends FilterIterator
 {
     /**
+     * Compiled glob regexes for the patterns
+     *
+     * @var array<string>
+     */
+    protected array $regexes;
+
+    /**
      * @param \Iterator $iterator The iterator to filter
      * @param array<string> $patterns Glob patterns to match
      * @param string $basePath Base path to calculate relative paths from
      */
     public function __construct(
         Iterator $iterator,
-        protected readonly array $patterns,
+        array $patterns,
         protected readonly string $basePath,
     ) {
         parent::__construct($iterator);
+
+        $this->regexes = array_map(Path::globToRegex(...), $patterns);
     }
 
     /**
@@ -55,8 +64,8 @@ final class GlobFilterIterator extends FilterIterator
             $this->basePath,
         );
 
-        foreach ($this->patterns as $pattern) {
-            if (Path::matches($pattern, $relativePath)) {
+        foreach ($this->regexes as $regex) {
+            if (preg_match($regex, $relativePath) === 1) {
                 return true;
             }
         }

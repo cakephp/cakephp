@@ -418,7 +418,12 @@ class Finder
 
         // Apply path pattern exclusions during recursion
         if ($this->notPathPatterns !== []) {
-            $directory = new ContainsPathFilterIterator($directory, $this->notPathPatterns, negate: true);
+            $directory = new ContainsPathFilterIterator(
+                $directory,
+                $this->notPathPatterns,
+                negate: true,
+                pruneDirectories: $this->mode === FinderMode::FILES,
+            );
         }
 
         // Apply path pattern inclusions during recursion (non-regex patterns only)
@@ -434,9 +439,9 @@ class Finder
 
         $iterator = new RecursiveIteratorIterator($directory, $iteratorMode);
 
-        // Apply file type filtering
-        if ($this->mode !== null && $this->mode !== FinderMode::ALL) {
-            $iterator = new FileTypeFilterIterator($iterator, $this->mode);
+        $maxDepth = $this->computeMaxDepth();
+        if ($maxDepth !== null) {
+            $iterator->setMaxDepth($maxDepth);
         }
 
         // Apply filename filtering
@@ -445,6 +450,11 @@ class Finder
         }
         if ($this->notNames !== []) {
             $iterator = new FilenameFilterIterator($iterator, $this->notNames, negate: true);
+        }
+
+        // Apply file type filtering
+        if ($this->mode !== null && $this->mode !== FinderMode::ALL) {
+            $iterator = new FileTypeFilterIterator($iterator, $this->mode);
         }
 
         // Apply depth filtering (handles non-recursive mode when recursive=false)
@@ -466,5 +476,28 @@ class Finder
         }
 
         return $iterator;
+    }
+
+    /**
+     * Compute the maximum depth that traversal needs to descend to.
+     *
+     * @return int|null Maximum depth to descend to, or null for unlimited.
+     */
+    protected function computeMaxDepth(): ?int
+    {
+        $maxDepth = $this->recursive ? null : 0;
+
+        foreach ($this->depths as [$operator, $level]) {
+            $limit = match ($operator) {
+                DepthOperator::EQUAL, DepthOperator::LESS_THAN_OR_EQUAL => $level,
+                DepthOperator::LESS_THAN => $level - 1,
+                default => null,
+            };
+            if ($limit !== null) {
+                $maxDepth = $maxDepth === null ? $limit : min($maxDepth, $limit);
+            }
+        }
+
+        return $maxDepth === null ? null : max(0, $maxDepth);
     }
 }

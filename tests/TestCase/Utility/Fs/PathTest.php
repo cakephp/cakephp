@@ -28,6 +28,7 @@ class PathTest extends TestCase
     {
         $this->assertSame('path/to/file', Path::normalize('path\to\file'));
         $this->assertSame('path/to/file', Path::normalize('path/to/file'));
+        $this->assertSame('path/to/file', Path::normalize('path//to///file'));
         $this->assertSame('C:/Windows/System', Path::normalize('C:\Windows\System'));
     }
 
@@ -190,6 +191,49 @@ class PathTest extends TestCase
         $this->assertFalse(Path::matches('tests/**', 'src/file.php'));
         $this->assertTrue(Path::matches('src/*/Table.php', 'src/Model/Table.php'));
         $this->assertTrue(Path::matches('**/file.php', 'deep/nested/path/file.php'));
+    }
+
+    public function testGlobToRegexCompilesNormalizedPattern(): void
+    {
+        $regex = Path::globToRegex('*.php');
+
+        $this->assertSame($regex, Path::globToRegex('*.php'));
+        $this->assertMatchesRegularExpression($regex, 'file.php');
+        $this->assertDoesNotMatchRegularExpression($regex, 'dir/file.php');
+        $this->assertMatchesRegularExpression(Path::globToRegex('src/**/*.php'), 'src/Model/Table.php');
+    }
+
+    public function testGlobToRegexUsesSubclassNormalize(): void
+    {
+        $subclass = new class extends Path {
+            /**
+             * Normalizes a path to upper case.
+             *
+             * @param string $path The path to normalize
+             * @param bool $trailing Whether to preserve trailing slashes
+             * @return string
+             */
+            public static function normalize(string $path, bool $trailing = false): string
+            {
+                return strtoupper(parent::normalize($path, $trailing));
+            }
+        };
+
+        $this->assertSame('#^[^/]*\.PHP\z#', $subclass::globToRegex('*.php'));
+        $this->assertSame('#^[^/]*\.php\z#', Path::globToRegex('*.php'));
+    }
+
+    public function testMatchesWithRedundantSeparators(): void
+    {
+        $this->assertTrue(Path::matches('src//*.php', 'src/a.php'));
+        $this->assertTrue(Path::matches('src/*.php/', 'src/a.php'));
+    }
+
+    public function testMakeRelativeSegmentBoundary(): void
+    {
+        $this->assertSame('../bc', Path::makeRelative('/a/bc', '/a/b'));
+        $this->assertSame('c', Path::makeRelative('/a/b/c', '/a/b'));
+        $this->assertSame('', Path::makeRelative('/a/b', '/a/b'));
     }
 
     /**

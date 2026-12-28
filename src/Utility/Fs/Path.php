@@ -38,8 +38,9 @@ class Path
         $path = str_replace('\\', '/', $path);
 
         // Remove duplicate slashes
-        $normalized = preg_replace('#/+#', '/', $path);
-        if ($normalized === null) {
+        if (str_contains($path, '//')) {
+            $normalized = preg_replace('#/+#', '/', $path) ?? $path;
+        } else {
             $normalized = $path;
         }
 
@@ -138,6 +139,10 @@ class Path
         $path = static::normalize($path);
         $from = static::normalize($from);
 
+        if ($from !== '' && ($path === $from || str_starts_with($path, $from . '/'))) {
+            return $path === $from ? '' : substr($path, strlen($from) + 1);
+        }
+
         // Split paths into segments
         $pathParts = explode('/', trim($path, '/'));
         $fromParts = explode('/', trim($from, '/'));
@@ -203,19 +208,24 @@ class Path
      */
     public static function matches(string $pattern, string $path): bool
     {
-        $pattern = static::normalize($pattern);
-        $path = static::normalize($path);
+        return preg_match(static::globToRegex($pattern), static::normalize($path)) === 1;
+    }
 
-        // Convert glob pattern to regex
-        $regex = '#^' . preg_quote($pattern, '#') . '\z#';
+    /**
+     * Compile a glob pattern into an anchored regex.
+     *
+     * @param string $pattern The glob pattern
+     * @return string The compiled regex, matching normalized paths
+     */
+    public static function globToRegex(string $pattern): string
+    {
+        $normalized = static::normalize($pattern);
+        $regex = '#^' . preg_quote($normalized, '#') . '\z#';
 
-        // Replace glob wildcards
-        $regex = str_replace(
+        return str_replace(
             ['\*\*', '\*', '\?'],
             ['.*', '[^/]*', '[^/]'],
             $regex,
         );
-
-        return (bool)preg_match($regex, $path);
     }
 }
