@@ -194,9 +194,19 @@ class Sqlite extends Driver
         return match ($feature) {
             DriverFeature::DISABLE_CONSTRAINT_WITHOUT_TRANSACTION,
             DriverFeature::SAVEPOINT,
-            DriverFeature::TRUNCATE_WITH_CONSTRAINTS => true,
+            DriverFeature::TRUNCATE_WITH_CONSTRAINTS,
+            DriverFeature::GROUP_CONCAT,
+            DriverFeature::INTERSECT,
+            DriverFeature::EXCEPT,
+            DriverFeature::CHECK_CONSTRAINTS,
+            DriverFeature::CASE_SENSITIVE_QUOTED_IDENTIFIERS => true,
 
-            DriverFeature::JSON => false,
+            DriverFeature::JSON,
+            DriverFeature::INTERSECT_ALL,
+            DriverFeature::EXCEPT_ALL,
+            DriverFeature::SET_OPERATIONS_ORDER_BY,
+            DriverFeature::OPTIMIZER_HINT_COMMENT,
+            DriverFeature::SUBQUERY_FILTER_DISTINCT => false,
 
             DriverFeature::CTE,
             DriverFeature::STRING_AGG,
@@ -205,16 +215,6 @@ class Sqlite extends Driver
                 $this->featureVersions[$feature->value],
                 '>=',
             ),
-            DriverFeature::GROUP_CONCAT => true,
-            DriverFeature::INTERSECT => true,
-            DriverFeature::INTERSECT_ALL => false,
-            DriverFeature::EXCEPT => true,
-            DriverFeature::EXCEPT_ALL => false,
-            DriverFeature::SET_OPERATIONS_ORDER_BY => false,
-            DriverFeature::OPTIMIZER_HINT_COMMENT => false,
-            DriverFeature::CHECK_CONSTRAINTS => true,
-            DriverFeature::CASE_SENSITIVE_QUOTED_IDENTIFIERS => true,
-            DriverFeature::SUBQUERY_FILTER_DISTINCT => false,
         };
     }
 

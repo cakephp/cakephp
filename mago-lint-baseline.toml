@@ -398,12 +398,6 @@ count = 1
 
 [[issues]]
 file = "src/Database/Driver/Mysql.php"
-code = "no-duplicate-match-arm"
-message = "This `match` arm has the same result as an earlier arm."
-count = 3
-
-[[issues]]
-file = "src/Database/Driver/Mysql.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
 count = 1
@@ -416,21 +410,9 @@ count = 1
 
 [[issues]]
 file = "src/Database/Driver/Postgres.php"
-code = "no-duplicate-match-arm"
-message = "This `match` arm has the same result as an earlier arm."
-count = 11
-
-[[issues]]
-file = "src/Database/Driver/Postgres.php"
 code = "prefer-static-closure"
 message = "This closure does not use `$this` and should be declared static."
 count = 4
-
-[[issues]]
-file = "src/Database/Driver/Sqlite.php"
-code = "no-duplicate-match-arm"
-message = "This `match` arm has the same result as an earlier arm."
-count = 10
 
 [[issues]]
 file = "src/Database/Driver/Sqlite.php"
@@ -443,12 +425,6 @@ file = "src/Database/Driver/Sqlite.php"
 code = "prefer-static-closure"
 message = "This closure does not use `$this` and should be declared static."
 count = 2
-
-[[issues]]
-file = "src/Database/Driver/Sqlserver.php"
-code = "no-duplicate-match-arm"
-message = "This `match` arm has the same result as an earlier arm."
-count = 10
 
 [[issues]]
 file = "src/Database/Driver/Sqlserver.php"
