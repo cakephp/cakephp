@@ -189,7 +189,27 @@ class IniConfig implements ConfigEngineInterface
             null => 'null',
             true => 'true',
             false => 'false',
-            default => (string)$value
+            default => $this->quote((string)$value)
         };
+    }
+
+    /**
+     * Quotes a string if PHP would not read it back as it is, for example
+     * because it contains a `;` or is the name of a constant.
+     *
+     * @param string $value The string to quote.
+     * @return string The string, quoted if needed.
+     */
+    private function quote(string $value): string
+    {
+        // phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged
+        if (@parse_ini_string("value = {$value}\n") === ['value' => $value]) {
+            return $value;
+        }
+        if (!str_contains($value, "'")) {
+            return "'{$value}'";
+        }
+
+        return '"' . addcslashes($value, '"\\$') . '"';
     }
 }

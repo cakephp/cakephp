@@ -255,4 +255,31 @@ INI;
 
         $this->assertEquals($expected, $result);
     }
+
+    /**
+     * Test that dump() quotes strings that read() would change or fail on.
+     */
+    public function testDumpReadSpecialStrings(): void
+    {
+        $data = [
+            'Strings' => [
+                'dsn' => 'mysql://user:p;ss=w(o)rd!@localhost/app?a=1&b=2',
+                'single_quote' => "it's \"\${HOME}\" \\ done",
+                'double_quote' => 'say "hi"',
+                'variable' => '${HOME}',
+                'trailing_space' => 'value ',
+                'lines' => "first\nsecond = 2",
+                'keyword' => 'no',
+                'constant' => 'PHP_VERSION',
+            ],
+        ];
+        $engine = new IniConfig(TMP);
+        $engine->dump('test', $data);
+        $contents = file_get_contents(TMP . 'test.ini');
+        $result = $engine->read('test');
+        unlink(TMP . 'test.ini');
+
+        $this->assertSame($data, $result);
+        $this->assertStringContainsString("double_quote = 'say \"hi\"'\n", $contents);
+    }
 }
