@@ -217,14 +217,14 @@ class IniConfigTest extends TestCase
 
         $expected = <<<INI
 [One]
-two = value
-three.four = value four
+two = "value"
+three.four = "value four"
 is_null = null
 bool_false = false
 bool_true = true
 
 [Asset]
-timestamp = force
+timestamp = "force"
 INI;
         $file = TMP . 'test.ini';
         $result = file_get_contents($file);
@@ -257,7 +257,7 @@ INI;
     }
 
     /**
-     * Test that dump() quotes strings that read() would change or fail on.
+     * Test that read() returns strings with special characters as they were given to dump().
      */
     public function testDumpReadSpecialStrings(): void
     {
@@ -269,17 +269,17 @@ INI;
                 'variable' => '${HOME}',
                 'trailing_space' => 'value ',
                 'lines' => "first\nsecond = 2",
+                'quote_before_line_break' => "He said \"hi\"\nIt's fine",
+                'windows_path' => 'C:\\path\\',
                 'keyword' => 'no',
                 'constant' => 'PHP_VERSION',
             ],
         ];
         $engine = new IniConfig(TMP);
         $engine->dump('test', $data);
-        $contents = file_get_contents(TMP . 'test.ini');
         $result = $engine->read('test');
         unlink(TMP . 'test.ini');
 
         $this->assertSame($data, $result);
-        $this->assertStringContainsString("double_quote = 'say \"hi\"'\n", $contents);
     }
 }
