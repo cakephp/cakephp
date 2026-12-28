@@ -716,11 +716,7 @@ abstract class Association
         $target = $this->getTarget();
         if (!empty($options['negateMatch'])) {
             $primaryKey = $query->aliasFields((array)$target->getPrimaryKey(), $this->name);
-            $query->andWhere(function ($exp) use ($primaryKey) {
-                array_map($exp->isNull(...), $primaryKey);
-
-                return $exp;
-            });
+            $query->whereNull($primaryKey);
         }
     }
 

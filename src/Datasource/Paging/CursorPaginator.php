@@ -28,6 +28,8 @@ use Cake\Utility\Security;
 use DateTimeInterface;
 use JsonException;
 
+use function Cake\Database\Expression\{greaterThan, greaterThanOrEquals, lessThan, lessThanOrEquals};
+
 /**
  * Keyset (cursor) based paginator.
  *
@@ -274,12 +276,15 @@ class CursorPaginator extends NumericPaginator
         $equal = [];
         $last = array_key_last($order);
         foreach ($order as $field => $direction) {
-            $operator = $direction === SortField::ASC ? '>' : '<';
+            $value = $values[$field];
+            $ascending = $direction === SortField::ASC;
             if ($inclusive && $field === $last) {
-                $operator .= '=';
+                $predicate = $ascending ? greaterThanOrEquals($value) : lessThanOrEquals($value);
+            } else {
+                $predicate = $ascending ? greaterThan($value) : lessThan($value);
             }
-            $conditions[] = $equal + [$field . ' ' . $operator => $values[$field]];
-            $equal[$field] = $values[$field];
+            $conditions[] = $equal + [$field => $predicate];
+            $equal[$field] = $value;
         }
 
         return ['OR' => $conditions];
