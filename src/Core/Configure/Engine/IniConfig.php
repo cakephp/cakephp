@@ -199,7 +199,7 @@ class IniConfig implements ConfigEngineInterface
      * @param string $value The string to quote.
      * @return string The quoted string.
      */
-    private function quote(string $value): string
+    protected function quote(string $value): string
     {
         $value = addcslashes($value, '"\\$');
 
