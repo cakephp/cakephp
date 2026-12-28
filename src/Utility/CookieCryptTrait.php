@@ -108,7 +108,7 @@ trait CookieCryptTrait
     /**
      * Decrypts $value using $hashType method in Security class
      *
-     * @param string $value Value to decrypt
+     * @param string $value Encrypted value
      * @param string|false $encrypt Encryption mode
      * @param string|null $key Used as the security salt if specified.
      * @params string|null $name The name of the cookie.
