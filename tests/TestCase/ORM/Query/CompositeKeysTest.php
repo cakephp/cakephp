@@ -344,7 +344,6 @@ class CompositeKeysTest extends TestCase
         $table = $this->getTableLocator()->get('SiteAuthors');
         $table->hasMany('SiteArticles', [
             'propertyName' => 'articles',
-            'strategy' => 'subquery',
             'sort' => ['SiteArticles.id' => 'asc'],
             'foreignKey' => ['author_id', 'site_id'],
         ]);
@@ -353,7 +352,7 @@ class CompositeKeysTest extends TestCase
         $results = $query
             ->select(['sort_key' => 'SiteAuthors.name'])
             ->enableAutoFields()
-            ->contain('SiteArticles')
+            ->contain(['SiteArticles' => ['strategy' => 'subquery']])
             ->orderBy(['sort_key' => 'ASC'])
             ->limit(2)
             ->enableHydration(false)
@@ -383,7 +382,6 @@ class CompositeKeysTest extends TestCase
         $articles = $this->getTableLocator()->get('SiteArticles');
         $tags = $this->getTableLocator()->get('SiteTags');
         $articles->belongsToMany('SiteTags', [
-            'strategy' => 'subquery',
             'targetTable' => $tags,
             'propertyName' => 'tags',
             'through' => 'SiteArticlesTags',
@@ -396,7 +394,7 @@ class CompositeKeysTest extends TestCase
         $results = $query
             ->select(['sort_key' => 'SiteArticles.title'])
             ->enableAutoFields()
-            ->contain('SiteTags')
+            ->contain(['SiteTags' => ['strategy' => 'subquery']])
             ->orderBy(['sort_key' => 'ASC'])
             ->limit(2)
             ->enableHydration(false)

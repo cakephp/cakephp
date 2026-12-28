@@ -814,7 +814,6 @@ class HasManyTest extends TestCase
     public function testValueBinderUpdateOnSubQueryStrategy(): void
     {
         $Authors = $this->getTableLocator()->get('Authors');
-        $Authors->Articles->setStrategy(Association::STRATEGY_SUBQUERY);
 
         $query = $Authors->find();
         $authorsAndArticles = $query
@@ -825,7 +824,7 @@ class HasManyTest extends TestCase
                     'name' => 'identifier',
                 ]),
             ])
-            ->contain('Articles')
+            ->contain(['Articles' => ['strategy' => Association::STRATEGY_SUBQUERY]])
             ->where(['name' => 'mariano'])
             ->first();
 
@@ -839,11 +838,10 @@ class HasManyTest extends TestCase
     public function testSubqueryWithLimit(): void
     {
         $Authors = $this->getTableLocator()->get('Authors');
-        $Authors->Articles->setStrategy(Association::STRATEGY_SUBQUERY);
 
         $query = $Authors->find();
         $result = $query
-            ->contain('Articles')
+            ->contain(['Articles' => ['strategy' => Association::STRATEGY_SUBQUERY]])
             ->first();
 
         if (in_array($result->name, ['mariano', 'larry'])) {
@@ -862,11 +860,10 @@ class HasManyTest extends TestCase
         $this->skipIf(ConnectionManager::get('test')->getDriver() instanceof Sqlserver, 'Sql Server does not support ORDER BY on field not in GROUP BY');
 
         $Authors = $this->getTableLocator()->get('Authors');
-        $Authors->Articles->setStrategy(Association::STRATEGY_SUBQUERY);
 
         $query = $Authors->find();
         $result = $query
-            ->contain('Articles')
+            ->contain(['Articles' => ['strategy' => Association::STRATEGY_SUBQUERY]])
             ->orderBy(['name' => 'ASC'])
             ->limit(2)
             ->toArray();

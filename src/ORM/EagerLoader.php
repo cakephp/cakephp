@@ -653,20 +653,13 @@ class EagerLoader
             return $results;
         }
 
-        // The strategy depends on this execution of the query, so the cached associations are left untouched.
-        $corrected = [];
-        foreach ($external as $i => $meta) {
-            // Without the binding key in the results, there is nothing the records could be assigned to.
-            if (str_contains($meta->aliasPath(), '.') || $this->hasBindingKey($meta, $query, $results)) {
-                $corrected[$i] = clone $meta;
-            }
-        }
+        // The limit can be different the next time the query runs, so the strategy is corrected on copies.
+        $corrected = array_map(fn(EagerLoadable $meta): EagerLoadable => clone $meta, $external);
         $this->correctSubqueryStrategy($corrected, $query);
-        $external = array_replace($external, $corrected);
 
-        $collected = $this->_collectKeys($external, $query, $results);
+        $collected = $this->_collectKeys($corrected, $query, $results);
 
-        foreach ($external as $meta) {
+        foreach ($corrected as $i => $meta) {
             $contain = $meta->associations();
             $instance = $meta->instance();
             $config = $meta->getConfig();
@@ -682,6 +675,10 @@ class EagerLoader
                     !str_contains($path, '.') &&
                     (!array_key_exists($path, $collected) || !array_key_exists($alias, $collected[$path]))
                 ) {
+                    // The subquery strategy doesn't require the key, the association stays empty without it.
+                    if (!$instance->requiresKeys($external[$i]->getConfig())) {
+                        continue;
+                    }
                     $message = "Unable to load `{$path}` association. Ensure foreign key in `{$alias}` is selected.";
                     throw new InvalidArgumentException($message);
                 }
@@ -802,34 +799,23 @@ class EagerLoader
      * Switches associations away from the subquery strategy when the subquery filter
      * would not describe the rows the query returned.
      *
-     * The filter runs the query a second time, reduced to the source binding key. It can
-     * return other keys, or fail, for queries with:
+     * The filter runs the query a second time, with its LIMIT and grouped by the source
+     * binding key. If rows are equal in the ORDER BY, or the order is random, the database
+     * can return other rows than the first time. If the association hangs off another
+     * association, many rows share one key and the limit cuts keys instead of rows.
      *
-     * - A LIMIT. Rows which are equal in the ORDER BY can be cut differently by both queries,
-     *   and a random order never repeats. If the association hangs off another association,
-     *   many rows share one key and the limit cuts keys instead of rows.
-     * - DISTINCT on some columns. The filter has no ORDER BY to pick the same rows.
-     * - UNION, EXCEPT or INTERSECT. Only the first query is reduced to the binding key.
-     * - An epilog. `FOR UPDATE` for example can't be combined with the GROUP BY of the filter.
+     * For the associations of the query's own repository, a `subquery` strategy set in
+     * contain() is kept. It avoids binding all keys as parameters when the limit is large.
      *
      * @param array<\Cake\ORM\EagerLoadable> $external The list of external associations to be loaded.
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query The query the associations are loaded for.
      */
     protected function correctSubqueryStrategy(array $external, SelectQuery $query): void
     {
-        $limit = $query->clause('limit');
-        $repeatable = !is_array($query->clause('distinct')) &&
-            !$query->clause('union') &&
-            !$query->clause('except') &&
-            !$query->clause('intersect') &&
-            !$query->clause('epilog');
-
-        if ($limit === null && $repeatable) {
+        if ($query->clause('limit') === null) {
             return;
         }
 
-        // Many rows need many queries to select the records by key, so large chunks keep the subquery.
-        $keepSubquery = $repeatable && is_int($limit) && $limit > 1000;
         $primaryAlias = $query->getRepository()->getAlias();
         foreach ($external as $meta) {
             $config = $meta->getConfig();
@@ -837,36 +823,14 @@ class EagerLoader
             $strategy = $config['strategy'] ?? $instance->getStrategy();
             if (
                 $strategy !== Association::STRATEGY_SUBQUERY ||
-                ($keepSubquery && $instance->getSource()->getAlias() === $primaryAlias)
+                (isset($config['strategy']) && $instance->getSource()->getAlias() === $primaryAlias)
             ) {
                 continue;
             }
 
             $config['strategy'] = Association::STRATEGY_SELECT;
-            // The query can have any number of rows, so don't use all keys in one query.
-            $config['keyBatchSize'] = 500;
             $meta->setConfig($config);
         }
-    }
-
-    /**
-     * Checks if the results contain the binding key of an association.
-     *
-     * @param \Cake\ORM\EagerLoadable $meta The association to be loaded.
-     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query The query from which the results were generated.
-     * @param array $results Results array.
-     */
-    private function hasBindingKey(EagerLoadable $meta, SelectQuery $query, array $results): bool
-    {
-        $instance = $meta->instance();
-        $row = reset($results);
-        foreach ((array)$instance->getBindingKey() as $key) {
-            if (!array_key_exists((string)key($query->aliasField($key, $instance->getSource()->getAlias())), $row)) {
-                return false;
-            }
-        }
-
-        return true;
     }
 
     /**
