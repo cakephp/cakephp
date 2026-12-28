@@ -18,8 +18,6 @@ namespace Cake\Utility;
 
 use InvalidArgumentException;
 
-use function Cake\Core\deprecationWarning;
-
 /**
  * Cookie Crypt Trait.
  *
@@ -110,42 +108,18 @@ trait CookieCryptTrait
     /**
      * Decrypts $value using $hashType method in Security class
      *
-     * @param array<string>|string $values Values to decrypt
-     * @param string|false $mode Encryption mode
+     * @param string $value Value to decrypt
+     * @param string|false $encrypt Encryption mode
      * @param string|null $key Used as the security salt if specified.
      * @params string|null $name The name of the cookie.
      * @return array|string Decrypted values
      */
     protected function decrypt(
-        array|string $values,
-        string|false $mode,
+        string $value,
+        string|false $encrypt,
         ?string $key = null,
         ?string $name = null,
     ): array|string {
-        if (is_string($values)) {
-            return $this->decode($values, $mode, $key, $name);
-        }
-
-        deprecationWarning('5.4.7', 'Passing array values to _decrypt is deprecated. Only pass individual values.');
-        $decrypted = [];
-        foreach ($values as $k => $value) {
-            $decrypted[$k] = $this->decode($value, $mode, $key, $name);
-        }
-
-        return $decrypted;
-    }
-
-    /**
-     * Decodes and decrypts a single value.
-     *
-     * @param string $value The value to decode & decrypt.
-     * @param string|false $encrypt The encryption cipher to use.
-     * @param string|null $key Used as the security salt if specified.
-     * @params string|null $name The name of the cookie.
-     * @return array|string Decoded values.
-     */
-    protected function decode(string $value, string|false $encrypt, ?string $key, ?string $name = null): array|string
-    {
         if ($encrypt === false) {
             return $this->explode($value);
         }
