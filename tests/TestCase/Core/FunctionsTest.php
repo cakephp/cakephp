@@ -431,6 +431,10 @@ class FunctionsTest extends TestCase
             '(float) small' => [0.000000000003, '0.000000000003'],
             '(float) small2' => [64321.0000003, '64321.0000003'],
             '(float) fractions' => [-9223372036778.2233, '-9223372036778.223'], //is float: see IEEE 754
+            '(float) large round' => [1e20, '100000000000000000000'],
+            '(float) large negative round' => [-2.5e18, '-2500000000000000000'],
+            '(float) large trailing zero' => [123456789012345680.0, '123456789012345680'],
+            '(float) below precision' => [1e-19, '0'],
             '(float) NaN' => [acos(8), null],
             '(float) INF' => [INF, null],
             '(float) -INF' => [-INF, null],
