@@ -536,7 +536,7 @@ class Client implements EventDispatcherInterface, ClientInterface
      * @link https://datatracker.ietf.org/doc/html/rfc3986#section-5.2
      * @param \Psr\Http\Message\UriInterface $url The URL that was requested.
      * @param string $location The value of the Location header.
-     * @return string A URL, or a location starting with `/`.
+     * @return string A URL, or the unchanged location if it is one or starts with `/`.
      */
     protected function resolveLocation(UriInterface $url, string $location): string
     {
@@ -547,12 +547,13 @@ class Client implements EventDispatcherInterface, ClientInterface
         $length = strcspn($location, '?#');
         $relative = substr($location, 0, $length);
         $suffix = substr($location, $length);
-        $path = $url->getPath();
+        // getPath() can reduce slashes at the start of the path to a single one.
+        $path = (string)parse_url((string)$url, PHP_URL_PATH);
 
         if ($relative !== '') {
-            $segments = explode('/', $path);
-            array_pop($segments);
-            foreach (explode('/', $relative) as $segment) {
+            $segments = [];
+            $path = substr($path, 0, (int)strrpos($path, '/')) . '/' . $relative;
+            foreach (explode('/', substr($path, 1)) as $segment) {
                 if ($segment === '..') {
                     array_pop($segments);
                 } elseif ($segment !== '.') {
@@ -562,12 +563,13 @@ class Client implements EventDispatcherInterface, ClientInterface
             if ($segment === '.' || $segment === '..') {
                 $segments[] = '';
             }
-            $path = implode('/', $segments);
+            $path = '/' . implode('/', $segments);
         } elseif (str_starts_with($suffix, '#')) {
             $suffix = '?' . $url->getQuery() . $suffix;
         }
+        $origin = $url->withUserInfo('')->withPath('')->withQuery('')->withFragment('');
 
-        return '/' . ltrim($path, '/') . $suffix;
+        return $origin . $path . $suffix;
     }
 
     /**
