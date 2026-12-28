@@ -28,14 +28,11 @@ use Cake\TestSuite\Fixture\SchemaLoader;
 use Cake\TestSuite\TestCase;
 use Closure;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 
 class SchemaLoaderTest extends TestCase
 {
-    /**
-     * @var bool|null
-     */
-    protected $restore;
-
     /**
      * @var \Cake\TestSuite\Fixture\SchemaLoader
      */
@@ -47,21 +44,12 @@ class SchemaLoaderTest extends TestCase
     {
         parent::setUp();
 
-        if (isset($GLOBALS['__PHPUNIT_BOOTSTRAP'])) {
-            $this->restore = $GLOBALS['__PHPUNIT_BOOTSTRAP'];
-            unset($GLOBALS['__PHPUNIT_BOOTSTRAP']);
-        }
-
         $this->loader = new SchemaLoader();
     }
 
     protected function tearDown(): void
     {
         parent::tearDown();
-
-        if ($this->restore !== null) {
-            $GLOBALS['__PHPUNIT_BOOTSTRAP'] = $this->restore;
-        }
 
         ConnectionHelper::dropTables('test', ['schema_loader_test_one', 'schema_loader_test_two']);
         ConnectionManager::drop('test_schema_loader');
@@ -98,6 +86,43 @@ class SchemaLoaderTest extends TestCase
         $this->loader->loadSqlFiles('missing_schema_file.sql', 'test', false, false);
     }
 
+    #[PreserveGlobalState(false)]
+    #[RunInSeparateProcess]
+    public function testChildProcessPreservesSharedSchema(): void
+    {
+        $this->skipIf(!extension_loaded('pdo_sqlite'), 'Skipping as SQLite extension is missing');
+        ConnectionManager::setConfig('test_schema_loader', [
+            'className' => Connection::class,
+            'driver' => Sqlite::class,
+            'database' => $this->truncateDbFile,
+        ]);
+        $connection = ConnectionManager::get('test_schema_loader');
+        $connection->execute('CREATE TABLE parent_table (id INTEGER PRIMARY KEY)');
+
+        $this->loader->loadInternalFile(__DIR__ . '/test_schema.php', 'test_schema_loader');
+        $this->assertSame(['parent_table'], $connection->getSchemaCollection()->listTables());
+
+        $this->loader->loadSqlFiles([], 'test_schema_loader');
+        $this->assertSame(['parent_table'], $connection->getSchemaCollection()->listTables());
+    }
+
+    #[PreserveGlobalState(false)]
+    #[RunInSeparateProcess]
+    public function testChildProcessLoadsInMemorySchema(): void
+    {
+        $this->skipIf(!extension_loaded('pdo_sqlite'), 'Skipping as SQLite extension is missing');
+        ConnectionManager::setConfig('test_schema_loader', [
+            'className' => Connection::class,
+            'driver' => Sqlite::class,
+            'database' => ':memory:',
+        ]);
+
+        $this->loader->loadInternalFile(__DIR__ . '/test_schema.php', 'test_schema_loader');
+
+        $connection = ConnectionManager::get('test_schema_loader');
+        $this->assertContains('schema_generator', $connection->getSchemaCollection()->listTables());
+    }
+
     /**
      * Tests dropping and truncating tables during schema load.
      */
@@ -107,7 +132,7 @@ class SchemaLoaderTest extends TestCase
         ConnectionManager::setConfig('test_schema_loader', [
             'className' => Connection::class,
             'driver' => Sqlite::class,
-            'database' => $this->truncateDbFile,
+            'database' => ':memory:',
         ]);
 
         $schemaFile = $this->createSchemaFile('schema_loader_first');
@@ -153,7 +178,7 @@ class SchemaLoaderTest extends TestCase
         ConnectionManager::setConfig('test_schema_loader', [
             'className' => Connection::class,
             'driver' => Sqlite::class,
-            'database' => $this->truncateDbFile,
+            'database' => ':memory:',
         ]);
         $connection = ConnectionManager::get('test_schema_loader');
         assert($connection instanceof Connection);
@@ -178,7 +203,7 @@ class SchemaLoaderTest extends TestCase
         ConnectionManager::setConfig('test_schema_loader', [
             'className' => Connection::class,
             'driver' => Sqlite::class,
-            'database' => $this->truncateDbFile,
+            'database' => ':memory:',
         ]);
 
         $this->loader->loadInternalFile(__DIR__ . '/test_schema.php', 'test_schema_loader');
