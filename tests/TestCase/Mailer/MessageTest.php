@@ -1107,6 +1107,40 @@ HTML;
     }
 
     /**
+     * Ensure that attachment header values do not contain newlines
+     * should they end up there by misfortune.
+     */
+    public function testGetBodyInlineAttachmentFilenameQuotes(): void
+    {
+        $eol = "\r\n";
+        $message = new Message();
+
+        $filePath = CORE_PATH . 'VERSION.txt';
+        $file = new UploadedFile(
+            $filePath,
+            (int)filesize($filePath),
+            0,
+            "blob.txt\r\nInject: 3\u{201C}; name=\u{201D}other",
+            'text/plain',
+        );
+        $lines = $message
+            ->addAttachment($file)
+            ->setBodyText('Attached an uploaded file')
+            ->getBody();
+
+        $result = implode($eol, $lines);
+        $this->assertStringContainsString('Attached an uploaded file' . $eol, $result);
+
+        // UTF-8 encoded filename preserves newlines and smart-quotes, while ascii strips
+        $expected = [
+            'Content-Disposition: attachment; filename="blob.txtInject: 3; name=other";'
+                . " filename*=utf-8''blob.txt%0D%0AInject%3A%203%E2%80%9C%3B%20name%3D%E2%80%9Dother",
+            'Content-Type: text/plain',
+        ];
+        $this->assertStringContainsString(implode($eol, $expected), $result);
+    }
+
+    /**
      * Tests that the body is encoded using the configured charset (Japanese standard encoding)
      */
     public function testBodyEncodingIso2022Jp(): void
