@@ -38,8 +38,7 @@ class Path
         $path = str_replace('\\', '/', $path);
 
         // Remove duplicate slashes
-        $normalized = preg_replace('#/+#', '/', $path);
-        $normalized ??= $path;
+        $normalized = preg_replace('#/+#', '/', $path) ?? $path;
 
         // Handle trailing slash
         if (!$trailing) {
