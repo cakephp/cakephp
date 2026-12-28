@@ -288,7 +288,7 @@ SQL;
                 KEY `author_idx` (`author_id`),
                 UNIQUE KEY `length_idx` (`title`(4)),
                 FOREIGN KEY `author_idx` (`author_id`) REFERENCES `schema_authors`(`id`) ON UPDATE CASCADE ON DELETE RESTRICT
-            ) ENGINE=InnoDB COLLATE=utf8_general_ci
+            ) ENGINE=InnoDB COLLATE=utf8mb4_general_ci
 SQL;
         $connection->execute($table);
 
@@ -359,7 +359,7 @@ SQL;
                 'length' => 20,
                 'precision' => null,
                 'comment' => 'A title',
-                'collate' => 'utf8_general_ci',
+                'collate' => 'utf8mb4_general_ci',
             ],
             'body' => [
                 'type' => 'text',
@@ -368,7 +368,7 @@ SQL;
                 'length' => null,
                 'precision' => null,
                 'comment' => null,
-                'collate' => 'utf8_general_ci',
+                'collate' => 'utf8mb4_general_ci',
             ],
             'author_id' => [
                 'type' => 'integer',
@@ -418,10 +418,6 @@ SQL;
         if ($driver->isMariaDb()) {
             $expected['created_with_precision']['default'] = 'current_timestamp(3)';
             $expected['created_with_precision']['comment'] = '';
-        }
-        if ($driver->isMariaDb() || version_compare($driver->version(), '8.0.30', '>=')) {
-            $expected['title']['collate'] = 'utf8mb3_general_ci';
-            $expected['body']['collate'] = 'utf8mb3_general_ci';
         }
 
         $this->assertEquals(['id'], $result->getPrimaryKey());
