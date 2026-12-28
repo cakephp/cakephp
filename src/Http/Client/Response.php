@@ -134,11 +134,9 @@ class Response extends Message implements ResponseInterface
     /**
      * Uncompress a gzip response.
      *
-     * Looks for gzip signatures, and if gzdecode() exists,
-     * the body will be decompressed.
-     *
      * @param string $body Gzip encoded body.
-     * @throws \Cake\Core\Exception\CakeException When attempting to decode gzip content without gzdecode.
+     * @throws \Cake\Core\Exception\CakeException When attempting to decode gzip content without gzdecode,
+     *   or when the body is not valid gzip data.
      */
     protected function _decodeGzipBody(string $body): string
     {
@@ -149,12 +147,13 @@ class Response extends Message implements ResponseInterface
         if (!function_exists('gzdecode')) {
             throw new CakeException('Cannot decompress gzip response body without gzdecode()');
         }
-        // Look for gzip 'signature' and the format byte
-        if (!str_starts_with($body, "\x1f\x8b\x08")) {
+        // phpcs:ignore
+        $decoded = @gzdecode($body);
+        if ($decoded === false) {
             throw new CakeException('Invalid gzip response');
         }
 
-        return (string)gzdecode($body);
+        return $decoded;
     }
 
     /**

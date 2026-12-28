@@ -478,29 +478,39 @@ XML;
     }
 
     /**
-     * Test that a body whose checksum is wrong gives a warning and an empty body.
+     * Test that compressed data without content is not mistaken for a decoding error.
      */
-    public function testAutoDecodeGzipWrongChecksum(): void
+    public function testAutoDecodeGzipEmptyContent(): void
     {
-        $body = (string)gzencode('Hello world!');
-        // The last 8 bytes are the checksum and the length
-        $body = substr_replace($body, "\0\0\0\0", -8, 4);
-
-        $response = null;
-        $error = $this->captureError(E_WARNING, function () use ($body, &$response): void {
-            $response = new Response(['HTTP/1.1 200 OK', 'Content-Encoding: gzip'], $body);
-        });
-        $this->assertSame('gzdecode(): data error', $error->getMessage());
+        $response = new Response(['HTTP/1.1 200 OK', 'Content-Encoding: gzip'], (string)gzencode(''));
         $this->assertSame('', $response->getStringBody());
     }
 
     /**
-     * Test that a body that is not gzip encoded is rejected.
+     * Bodies that are not valid gzip data
+     *
+     * @return array<string, array<string>>
      */
-    public function testAutoDecodeGzipInvalidBody(): void
+    public static function invalidGzipProvider(): array
+    {
+        $body = (string)gzencode('Hello world!');
+
+        return [
+            'not gzip' => ['Hello world!'],
+            'truncated' => [substr($body, 0, 15)],
+            // The last 8 bytes are the checksum and the length
+            'wrong checksum' => [substr_replace($body, "\0\0\0\0", -8, 4)],
+        ];
+    }
+
+    /**
+     * Test that a body that can't be decoded is rejected.
+     */
+    #[DataProvider('invalidGzipProvider')]
+    public function testAutoDecodeGzipInvalidBody(string $body): void
     {
         $this->expectException(CakeException::class);
         $this->expectExceptionMessage('Invalid gzip response');
-        new Response(['HTTP/1.1 200 OK', 'Content-Encoding: gzip'], 'Hello world!');
+        new Response(['HTTP/1.1 200 OK', 'Content-Encoding: gzip'], $body);
     }
 }
