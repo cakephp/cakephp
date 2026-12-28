@@ -44,7 +44,7 @@ use TypeError;
 
 use function Cake\Database\Expression\{comparison, equals, notEquals};
 
-class CaseStatementExpressionTest extends TestCase
+final class CaseStatementExpressionTest extends TestCase
 {
     // region Type handling
 

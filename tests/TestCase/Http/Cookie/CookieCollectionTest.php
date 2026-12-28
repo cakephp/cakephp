@@ -29,7 +29,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * Cookie collection test.
  */
-class CookieCollectionTest extends TestCase
+final class CookieCollectionTest extends TestCase
 {
     public function testConstructorWithEmptyArray(): void
     {

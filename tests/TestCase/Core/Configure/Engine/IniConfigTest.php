@@ -20,7 +20,7 @@ use Cake\Core\Configure\Engine\IniConfig;
 use Cake\Core\Exception\CakeException;
 use Cake\TestSuite\TestCase;
 
-class IniConfigTest extends TestCase
+final class IniConfigTest extends TestCase
 {
     /**
      * Test data to serialize and unserialize.

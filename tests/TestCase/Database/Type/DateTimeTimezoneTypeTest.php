@@ -28,7 +28,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Test for the DateTimeTimezone type.
  */
 #[AllowMockObjectsWithoutExpectations]
-class DateTimeTimezoneTypeTest extends TestCase
+final class DateTimeTimezoneTypeTest extends TestCase
 {
     /**
      * @var \Cake\Database\Type\DateTimeTimezoneType

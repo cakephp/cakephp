@@ -39,7 +39,7 @@ use TestApp\Event\Listener\PriorityListener;
 /**
  * Tests for AttributeEventListenerConnector.
  */
-class AttributeEventListenerConnectorTest extends TestCase
+final class AttributeEventListenerConnectorTest extends TestCase
 {
     /**
      * @var string Default resolver config name used across tests.

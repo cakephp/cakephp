@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * RedirectResponse test.
  */
-class RedirectResponseTest extends TestCase
+final class RedirectResponseTest extends TestCase
 {
     public function testStringLocation(): void
     {

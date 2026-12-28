@@ -26,7 +26,7 @@ use Cake\Utility\Filesystem;
 /**
  * AttributesWarmCommandTest class
  */
-class AttributesWarmCommandTest extends TestCase
+final class AttributesWarmCommandTest extends TestCase
 {
     use ConsoleIntegrationTestTrait;
 

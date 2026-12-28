@@ -22,7 +22,7 @@ use Cake\TestSuite\TestCase;
 /**
  * MethodVisibility Enum Test
  */
-class MethodVisibilityTest extends TestCase
+final class MethodVisibilityTest extends TestCase
 {
     /**
      * Test that enum has all expected cases

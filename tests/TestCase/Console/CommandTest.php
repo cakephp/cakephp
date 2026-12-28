@@ -45,7 +45,7 @@ use TestApp\Command\NonInteractiveCommand;
 /**
  * Test case for Console\Command
  */
-class CommandTest extends TestCase
+final class CommandTest extends TestCase
 {
     use ConsoleIntegrationTestTrait;
 

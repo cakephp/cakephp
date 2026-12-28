@@ -27,7 +27,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
  * Test for the Binary type.
  */
 #[AllowMockObjectsWithoutExpectations]
-class BinaryTypeTest extends TestCase
+final class BinaryTypeTest extends TestCase
 {
     /**
      * @var \Cake\Database\Type\BinaryType

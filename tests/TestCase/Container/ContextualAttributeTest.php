@@ -21,7 +21,7 @@ use PHPUnit\Framework\TestCase;
  * Covers contextual attribute resolution (port of 22fe318 for 6.x,
  * reimplemented natively in ArgumentResolverTrait without league/container).
  */
-class ContextualAttributeTest extends TestCase
+final class ContextualAttributeTest extends TestCase
 {
     public function testGetResolvesScalarByParameterNameAndAutowiresDependency(): void
     {

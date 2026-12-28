@@ -20,7 +20,7 @@ use Cake\Core\Configure\Engine\PhpConfig;
 use Cake\Core\Exception\CakeException;
 use Cake\TestSuite\TestCase;
 
-class PhpConfigTest extends TestCase
+final class PhpConfigTest extends TestCase
 {
     /**
      * @var string

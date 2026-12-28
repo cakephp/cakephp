@@ -34,7 +34,7 @@ use TestApp\Attribute\Resolver\TestRoute;
 /**
  * Verify attribute scanning across application and plugin paths.
  */
-class ScannerTest extends TestCase
+final class ScannerTest extends TestCase
 {
     private string $scanRoot;
 

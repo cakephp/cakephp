@@ -25,7 +25,7 @@ use Cake\Core\Exception\CakeException;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\Filesystem;
 
-class PotWriterTest extends TestCase
+final class PotWriterTest extends TestCase
 {
     protected string $path;
 

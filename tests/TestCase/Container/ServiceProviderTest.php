@@ -22,7 +22,7 @@ use LogicException;
 use TestApp\ServiceProvider\EmptyServiceProvider;
 use TestApp\ServiceProvider\PersonServiceProvider;
 
-class ServiceProviderTest extends TestCase
+final class ServiceProviderTest extends TestCase
 {
     public function testBootstrapHook(): void
     {

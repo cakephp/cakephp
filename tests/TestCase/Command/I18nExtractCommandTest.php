@@ -32,7 +32,7 @@ use stdClass;
 use TestApp\I18n\CollectingWriter;
 use TestApp\I18n\LineExtractor;
 
-class I18nExtractCommandTest extends TestCase
+final class I18nExtractCommandTest extends TestCase
 {
     use ConsoleIntegrationTestTrait;
 

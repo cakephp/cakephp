@@ -22,7 +22,7 @@ use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use TestApp\Core\CustomContainer;
 
-class ContainerFactoryTest extends TestCase
+final class ContainerFactoryTest extends TestCase
 {
     public function testCreateDefaultsToCakeContainer(): void
     {

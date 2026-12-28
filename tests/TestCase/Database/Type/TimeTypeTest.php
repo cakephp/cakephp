@@ -33,7 +33,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Test for the Time type.
  */
 #[AllowMockObjectsWithoutExpectations]
-class TimeTypeTest extends TestCase
+final class TimeTypeTest extends TestCase
 {
     /**
      * @var \Cake\Database\Type\TimeType

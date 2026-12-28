@@ -22,7 +22,7 @@ use TestApp\Core\PropertyMetadataParent;
 /**
  * Covers the reflection metadata shared by property attribute consumers.
  */
-class PropertyMetadataFactoryTest extends TestCase
+final class PropertyMetadataFactoryTest extends TestCase
 {
     /**
      * Declarations include inherited private properties and order redeclarations by specificity.

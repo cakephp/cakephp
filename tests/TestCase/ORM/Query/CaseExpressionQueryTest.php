@@ -22,7 +22,7 @@ use Cake\TestSuite\TestCase;
 
 use function Cake\Database\Expression\lessThan;
 
-class CaseExpressionQueryTest extends TestCase
+final class CaseExpressionQueryTest extends TestCase
 {
     protected array $fixtures = [
         'core.Products',

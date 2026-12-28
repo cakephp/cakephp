@@ -24,7 +24,7 @@ use Cake\Datasource\Paging\CursorPaginator;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\Security;
 
-class CursorPaginatorTest extends TestCase
+final class CursorPaginatorTest extends TestCase
 {
     /**
      * @var array<string>

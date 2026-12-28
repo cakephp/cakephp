@@ -26,7 +26,7 @@ use Cake\Error\Debug\ScalarNode;
 use Cake\Error\Debug\SpecialNode;
 use Cake\TestSuite\TestCase;
 
-class ConsoleFormatterTest extends TestCase
+final class ConsoleFormatterTest extends TestCase
 {
     /**
      * Test dumping a graph that contains all possible nodes.

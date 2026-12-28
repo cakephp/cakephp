@@ -32,7 +32,7 @@ use Psr\Log\LoggerInterface;
 /**
  * ConsoleIo test.
  */
-class ConsoleIoTest extends TestCase
+final class ConsoleIoTest extends TestCase
 {
     /**
      * @var \Cake\Console\ConsoleIoInterface

@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 use function Cake\Database\Expression\{isDistinctFrom, isNotDistinctFrom};
 
-class NullSafeComparisonTest extends TestCase
+final class NullSafeComparisonTest extends TestCase
 {
     public static function dialectProvider(): array
     {

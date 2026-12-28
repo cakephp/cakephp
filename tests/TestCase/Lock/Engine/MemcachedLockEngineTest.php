@@ -25,7 +25,7 @@ use function Cake\Core\env;
 /**
  * MemcachedLockEngineTest class
  */
-class MemcachedLockEngineTest extends TestCase
+final class MemcachedLockEngineTest extends TestCase
 {
     protected ?MemcachedLockEngine $engine = null;
 

@@ -22,7 +22,7 @@ use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use SimpleXMLElement;
 
-class ConsoleInputOptionTest extends TestCase
+final class ConsoleInputOptionTest extends TestCase
 {
     /**
      * @var \Cake\Console\ConsoleInputOption|\PHPUnit\Framework\MockObject\MockObject

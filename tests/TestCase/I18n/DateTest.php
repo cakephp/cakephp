@@ -30,7 +30,7 @@ use ReflectionProperty;
 /**
  * DateTest class
  */
-class DateTest extends TestCase
+final class DateTest extends TestCase
 {
     /**
      * The JSON encode format before the test, restored after it.

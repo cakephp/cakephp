@@ -28,7 +28,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Test for the Integer type.
  */
 #[AllowMockObjectsWithoutExpectations]
-class IntegerTypeTest extends TestCase
+final class IntegerTypeTest extends TestCase
 {
     /**
      * @var \Cake\Database\Type\IntegerType

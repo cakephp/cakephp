@@ -27,7 +27,7 @@ use Cake\TestSuite\TestCase;
 use Cake\View\Exception\SerializationFailureException;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-class JsonViewTest extends TestCase
+final class JsonViewTest extends TestCase
 {
     protected function setUp(): void
     {

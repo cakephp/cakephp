@@ -29,7 +29,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * Translate behavior test case
  */
-class TreeBehaviorTest extends TestCase
+final class TreeBehaviorTest extends TestCase
 {
     /**
      * fixtures

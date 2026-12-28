@@ -32,7 +32,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 use function Cake\Database\Expression\{greaterThanOrEquals, lessThan};
 
-class CaseExpressionQueryTest extends TestCase
+final class CaseExpressionQueryTest extends TestCase
 {
     protected array $fixtures = [
         ArticlesFixture::class,

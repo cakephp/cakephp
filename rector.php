@@ -49,6 +49,7 @@ return RectorConfig::configure()
         \Rector\PHPUnit\CodeQuality\Rector\MethodCall\UseSpecificWillMethodRector::class,
         \Rector\PHPUnit\CodeQuality\Rector\MethodCall\UseSpecificWithMethodRector::class,
         \Rector\PHPUnit\PHPUnit60\Rector\MethodCall\GetMockBuilderGetMockToCreateMockRector::class,
+        \Rector\Privatization\Rector\Class_\FinalizeTestCaseClassRector::class,
     ])
 
     ->withSkip([

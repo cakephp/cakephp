@@ -22,7 +22,7 @@ use Cake\TestSuite\TestCase;
 /**
  * DeclaringClassType Enum Test
  */
-class DeclaringClassTypeTest extends TestCase
+final class DeclaringClassTypeTest extends TestCase
 {
     /**
      * Test that enum has all expected cases

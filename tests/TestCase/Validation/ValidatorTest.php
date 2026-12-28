@@ -34,7 +34,7 @@ use Traversable;
 /**
  * Tests Validator class
  */
-class ValidatorTest extends TestCase
+final class ValidatorTest extends TestCase
 {
     /**
      * Default providers registered before the test, restored after it.

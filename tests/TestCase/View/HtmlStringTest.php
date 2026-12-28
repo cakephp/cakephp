@@ -29,7 +29,7 @@ use function Cake\Core\h;
 /**
  * Tests trusted HTML values and content escaping.
  */
-class HtmlStringTest extends TestCase
+final class HtmlStringTest extends TestCase
 {
     /**
      * Verify that markup survives rendering and serialization unchanged.

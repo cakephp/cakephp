@@ -22,7 +22,7 @@ use Cake\Console\ConsoleOptionParser;
 use Cake\Console\HelpFormatter;
 use Cake\TestSuite\TestCase;
 
-class HelpFormatterTest extends TestCase
+final class HelpFormatterTest extends TestCase
 {
     /**
      * test that the console max width is respected when generating help.

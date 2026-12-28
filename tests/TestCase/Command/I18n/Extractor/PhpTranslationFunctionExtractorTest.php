@@ -21,7 +21,7 @@ use Cake\Command\I18n\Message;
 use Cake\Command\I18n\MessageCatalog;
 use Cake\TestSuite\TestCase;
 
-class PhpTranslationFunctionExtractorTest extends TestCase
+final class PhpTranslationFunctionExtractorTest extends TestCase
 {
     public function testExtract(): void
     {

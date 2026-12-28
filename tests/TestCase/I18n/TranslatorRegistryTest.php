@@ -32,7 +32,7 @@ use TestApp\Cache\Engine\TestAppCacheEngine;
 /**
  * Tests translator loading and cache key isolation.
  */
-class TranslatorRegistryTest extends TestCase
+final class TranslatorRegistryTest extends TestCase
 {
     /**
      * Test Package null initialization from cache

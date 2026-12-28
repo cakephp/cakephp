@@ -27,7 +27,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
  * Test for the Boolean type.
  */
 #[AllowMockObjectsWithoutExpectations]
-class BoolTypeTest extends TestCase
+final class BoolTypeTest extends TestCase
 {
     /**
      * @var \Cake\Database\Type\BoolType

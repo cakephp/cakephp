@@ -28,7 +28,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
  * Test for the String type.
  */
 #[AllowMockObjectsWithoutExpectations]
-class StringTypeTest extends TestCase
+final class StringTypeTest extends TestCase
 {
     /**
      * @var \Cake\Database\TypeInterface

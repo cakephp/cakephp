@@ -23,7 +23,7 @@ use ReflectionProperty;
 /**
  * Tests MIME type lookup and extension mapping.
  */
-class MimeTypeTest extends TestCase
+final class MimeTypeTest extends TestCase
 {
     /**
      * The mime type map before the test, restored after it.

@@ -20,7 +20,7 @@ use Cake\Command\I18n\MessageCatalog;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 
-class MessageCatalogTest extends TestCase
+final class MessageCatalogTest extends TestCase
 {
     public function testAdd(): void
     {

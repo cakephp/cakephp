@@ -28,7 +28,7 @@ use TestApp\Command\DemoCommand;
 use TestApp\Command\DependencyCommand;
 use TestApp\ReflectionDependency;
 
-class CommandFactoryTest extends TestCase
+final class CommandFactoryTest extends TestCase
 {
     public function testCreateCommand(): void
     {

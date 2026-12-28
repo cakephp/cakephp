@@ -28,7 +28,7 @@ use Transliterator;
 /**
  * TextTest class
  */
-class TextTest extends TestCase
+final class TextTest extends TestCase
 {
     /**
      * The default transliterator and its id before the test, restored after it.

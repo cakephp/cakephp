@@ -34,7 +34,7 @@ use function Cake\Database\Expression\notEquals;
 /**
  * Tests Query class
  */
-class QueryCompilerTest extends TestCase
+final class QueryCompilerTest extends TestCase
 {
     use QueryAssertsTrait;
 

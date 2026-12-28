@@ -24,7 +24,7 @@ use Cake\TestSuite\TestCase;
 /**
  * AttributesInspectCommandTest class
  */
-class AttributesInspectCommandTest extends TestCase
+final class AttributesInspectCommandTest extends TestCase
 {
     use ConsoleIntegrationTestTrait;
 

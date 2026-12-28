@@ -20,7 +20,7 @@ use Cake\Command\I18n\Extractor\EnumLabelAttributeExtractor;
 use Cake\Command\I18n\MessageCatalog;
 use Cake\TestSuite\TestCase;
 
-class EnumLabelAttributeExtractorTest extends TestCase
+final class EnumLabelAttributeExtractorTest extends TestCase
 {
     public function testExtract(): void
     {

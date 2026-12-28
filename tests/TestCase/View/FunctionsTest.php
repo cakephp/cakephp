@@ -27,7 +27,7 @@ use function Cake\View\html;
 /**
  * Tests the namespaced view convenience functions.
  */
-class FunctionsTest extends TestCase
+final class FunctionsTest extends TestCase
 {
     /**
      * Preserve markup, entities, Unicode, and empty content in HTML values.

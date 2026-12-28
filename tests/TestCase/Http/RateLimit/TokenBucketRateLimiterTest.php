@@ -25,7 +25,7 @@ use Cake\TestSuite\TestCase;
 /**
  * TokenBucketRateLimiter test case
  */
-class TokenBucketRateLimiterTest extends TestCase
+final class TokenBucketRateLimiterTest extends TestCase
 {
     protected TokenBucketRateLimiter $limiter;
 

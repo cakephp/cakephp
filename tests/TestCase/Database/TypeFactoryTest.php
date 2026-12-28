@@ -31,7 +31,7 @@ use TestApp\Database\Type\FooType;
  * Tests TypeFactory class
  */
 #[AllowMockObjectsWithoutExpectations]
-class TypeFactoryTest extends TestCase
+final class TypeFactoryTest extends TestCase
 {
     /**
      * Original type map

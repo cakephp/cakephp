@@ -40,7 +40,7 @@ use RuntimeException;
 /**
  * HTTP client test.
  */
-class ClientTest extends TestCase
+final class ClientTest extends TestCase
 {
     public function testCustomAdapterOptionsArePreserved(): void
     {

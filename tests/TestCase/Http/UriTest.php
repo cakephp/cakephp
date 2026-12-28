@@ -30,7 +30,7 @@ use Uri\WhatWg\Url;
 /**
  * Test case for the Uri class.
  */
-class UriTest extends TestCase
+final class UriTest extends TestCase
 {
     protected const string URI = 'https://user:pass@local.example.com:3001/foo?bar=baz#quz';
 

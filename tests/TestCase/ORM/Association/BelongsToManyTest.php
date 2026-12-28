@@ -47,7 +47,7 @@ use function Cake\Database\Expression\greaterThan;
 /**
  * Tests BelongsToMany class
  */
-class BelongsToManyTest extends TestCase
+final class BelongsToManyTest extends TestCase
 {
     /**
      * Fixtures

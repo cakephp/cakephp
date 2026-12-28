@@ -26,7 +26,7 @@ use InvalidArgumentException;
 /**
  * BannerHelper test.
  */
-class BannerHelperTest extends TestCase
+final class BannerHelperTest extends TestCase
 {
     protected BannerHelper $helper;
 

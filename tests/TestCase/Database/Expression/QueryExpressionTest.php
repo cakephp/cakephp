@@ -28,7 +28,7 @@ use function Cake\Database\Expression\{lessThanOrEquals, notEquals};
 /**
  * Tests QueryExpression class
  */
-class QueryExpressionTest extends TestCase
+final class QueryExpressionTest extends TestCase
 {
     /**
      * Test setConjunction()/getConjunction() works.

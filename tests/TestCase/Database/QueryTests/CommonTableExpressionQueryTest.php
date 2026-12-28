@@ -31,7 +31,7 @@ use Cake\TestSuite\TestCase;
 
 use function Cake\Database\Expression\notEquals;
 
-class CommonTableExpressionQueryTest extends TestCase
+final class CommonTableExpressionQueryTest extends TestCase
 {
     /**
      * @inheritDoc

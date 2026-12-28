@@ -22,7 +22,7 @@ use Cake\TestSuite\TestCase;
 /**
  * Tests RulesAwareTrait without EventDispatcherTrait
  */
-class RulesAwareTraitTest extends TestCase
+final class RulesAwareTraitTest extends TestCase
 {
     /**
      * Building rules must not require an event dispatcher.

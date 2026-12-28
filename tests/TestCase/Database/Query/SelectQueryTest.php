@@ -54,7 +54,7 @@ use function Cake\Database\Expression\{lessThanOrEquals, like, notEquals, notIn,
 /**
  * Tests SelectQuery class
  */
-class SelectQueryTest extends TestCase
+final class SelectQueryTest extends TestCase
 {
     use QueryAssertsTrait;
 

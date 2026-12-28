@@ -10,7 +10,7 @@ use Cake\Test\TestCase\Core\Attribute\Configure\FakeClient;
 use Cake\TestSuite\TestCase;
 use TypeError;
 
-class ConfigureTest extends TestCase
+final class ConfigureTest extends TestCase
 {
     public function testValidConfig(): void
     {

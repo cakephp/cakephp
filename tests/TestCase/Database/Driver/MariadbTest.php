@@ -27,7 +27,7 @@ use PDO;
 /**
  * Tests Mariadb driver
  */
-class MariadbTest extends MysqlTest
+final class MariadbTest extends MysqlTest
 {
     protected string $driverClass = Mariadb::class;
 

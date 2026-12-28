@@ -25,7 +25,7 @@ use Cake\Validation\ValidationRule;
 use Cake\Validation\ValidationSet;
 use Closure;
 
-class ValidationSetTest extends TestCase
+final class ValidationSetTest extends TestCase
 {
     /**
      * testGetRule method

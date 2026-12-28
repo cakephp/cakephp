@@ -43,7 +43,7 @@ use TestPluginTwo\Model\Table\CommentsTable as PluginTwoCommentsTable;
  * Test case for TableLocator
  */
 #[AllowMockObjectsWithoutExpectations]
-class TableLocatorTest extends TestCase
+final class TableLocatorTest extends TestCase
 {
     /**
      * TableLocator instance.

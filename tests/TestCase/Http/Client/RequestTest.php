@@ -33,7 +33,7 @@ use Uri\Rfc3986\Uri as Rfc3986Uri;
 /**
  * HTTP request test.
  */
-class RequestTest extends TestCase
+final class RequestTest extends TestCase
 {
     public function testConstructorAcceptsAdaptedNativeUri(): void
     {

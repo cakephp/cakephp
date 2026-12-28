@@ -23,7 +23,7 @@ use Cake\TestSuite\TestCase;
 /**
  * Tests CastExpression class
  */
-class CastExpressionTest extends TestCase
+final class CastExpressionTest extends TestCase
 {
     public function testConstructorWithString(): void
     {

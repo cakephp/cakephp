@@ -23,7 +23,7 @@ use Cake\Datasource\ResultSetInterface;
 use Cake\ORM\ResultSet;
 use Cake\TestSuite\TestCase;
 
-class PaginatedResultSetTest extends TestCase
+final class PaginatedResultSetTest extends TestCase
 {
     public function testConstructor(): void
     {

@@ -28,7 +28,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
  * Test for the Float type.
  */
 #[AllowMockObjectsWithoutExpectations]
-class FloatTypeTest extends TestCase
+final class FloatTypeTest extends TestCase
 {
     /**
      * @var \Cake\Database\Type\FloatType

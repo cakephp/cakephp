@@ -21,7 +21,7 @@ use Cake\Validation\Validator;
 use Cake\Validation\ValidatorAwareInterface;
 use Cake\Validation\ValidatorAwareTrait;
 
-class ValidatorAwareTest extends TestCase
+final class ValidatorAwareTest extends TestCase
 {
     public function testStandaloneObjectCanUseDefaultValidatorWithoutProvider(): void
     {

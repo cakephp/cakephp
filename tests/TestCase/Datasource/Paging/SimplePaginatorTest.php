@@ -23,7 +23,7 @@ use Cake\ORM\Entity;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 
 #[AllowMockObjectsWithoutExpectations]
-class SimplePaginatorTest extends NumericPaginatorTest
+final class SimplePaginatorTest extends NumericPaginatorTest
 {
     protected function setUp(): void
     {

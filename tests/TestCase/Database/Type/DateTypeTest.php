@@ -31,7 +31,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Test for the Date type.
  */
 #[AllowMockObjectsWithoutExpectations]
-class DateTypeTest extends TestCase
+final class DateTypeTest extends TestCase
 {
     /**
      * @var \Cake\Database\Type\DateType

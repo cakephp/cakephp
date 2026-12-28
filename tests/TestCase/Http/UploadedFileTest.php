@@ -33,7 +33,7 @@ use TestApp\Http\Client\Adapter\UploadTargetStream;
 /**
  * UploadedFile test case
  */
-class UploadedFileTest extends TestCase
+final class UploadedFileTest extends TestCase
 {
     protected ?string $orgFile = null;
 

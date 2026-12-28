@@ -32,7 +32,7 @@ require_once __DIR__ . '/server_mocks.php';
 /**
  * Integration tests using a local HTTP server whose body completion is controlled by the test.
  */
-class ClientStreamingTest extends TestCase
+final class ClientStreamingTest extends TestCase
 {
     /**
      * @return array<string, array<string>>

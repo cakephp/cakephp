@@ -31,7 +31,7 @@ use function Cake\Database\Expression\{allOf, anyOf, between, comparison, equals
 /**
  * Verifies SQL function builders, deferred predicates, and independent expression trees.
  */
-class FunctionsTest extends TestCase
+final class FunctionsTest extends TestCase
 {
     /**
      * Checks standalone expressions support fluent methods, raw SQL, and expression operands independently.

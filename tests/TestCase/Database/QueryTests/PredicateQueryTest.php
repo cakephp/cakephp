@@ -26,7 +26,7 @@ use function Cake\Database\Expression\{allOf, anyOf, between, equals, expr, func
 /**
  * Exercises predicates through query compilation, execution, and ORM schema types.
  */
-class PredicateQueryTest extends TestCase
+final class PredicateQueryTest extends TestCase
 {
     /**
      * Records used for select and mutation queries.

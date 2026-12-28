@@ -21,7 +21,7 @@ use Cake\Datasource\ConnectionManager;
 use Cake\TestSuite\Fixture\DeleteStrategy;
 use Cake\TestSuite\TestCase;
 
-class DeleteStrategyTest extends TestCase
+final class DeleteStrategyTest extends TestCase
 {
     /**
      * The tables the strategy is exercised against are declared as fixtures so that

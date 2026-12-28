@@ -36,7 +36,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\StreamInterface;
 
-class ResponseTest extends TestCase
+final class ResponseTest extends TestCase
 {
     /**
      * SERVER variable backup.

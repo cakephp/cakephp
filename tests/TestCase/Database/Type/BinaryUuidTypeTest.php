@@ -28,7 +28,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
  * Test for the Binary uuid type.
  */
 #[AllowMockObjectsWithoutExpectations]
-class BinaryUuidTypeTest extends TestCase
+final class BinaryUuidTypeTest extends TestCase
 {
     /**
      * @var \Cake\Database\Type\BinaryUuidType

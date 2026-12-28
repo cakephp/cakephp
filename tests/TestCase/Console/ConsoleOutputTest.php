@@ -24,7 +24,7 @@ use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 
 #[AllowMockObjectsWithoutExpectations]
-class ConsoleOutputTest extends TestCase
+final class ConsoleOutputTest extends TestCase
 {
     /**
      * @var \Cake\Console\ConsoleOutput|\PHPUnit\Framework\MockObject\MockObject

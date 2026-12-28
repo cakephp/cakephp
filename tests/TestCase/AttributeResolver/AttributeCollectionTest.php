@@ -24,7 +24,7 @@ use Cake\TestSuite\TestCase;
 use Countable;
 use IteratorAggregate;
 
-class AttributeCollectionTest extends TestCase
+final class AttributeCollectionTest extends TestCase
 {
     private function createAttribute(
         string $attributeName,

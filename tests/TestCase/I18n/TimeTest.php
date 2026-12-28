@@ -27,7 +27,7 @@ use IntlDateFormatter;
 use InvalidArgumentException;
 use ReflectionProperty;
 
-class TimeTest extends TestCase
+final class TimeTest extends TestCase
 {
     /**
      * The JSON encode format before the test, restored after it.

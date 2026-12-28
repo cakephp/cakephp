@@ -30,7 +30,7 @@ use stdClass;
 /**
  * Test case for the PSR-7 Stream implementation.
  */
-class StreamTest extends TestCase
+final class StreamTest extends TestCase
 {
     protected Stream $stream;
 

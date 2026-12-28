@@ -25,7 +25,7 @@ use InvalidArgumentException;
 /**
  * Tests FunctionExpression class
  */
-class AggregateExpressionTest extends FunctionExpressionTest
+final class AggregateExpressionTest extends FunctionExpressionTest
 {
     /**
      * @var string The expression class to test with

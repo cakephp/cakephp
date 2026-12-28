@@ -30,7 +30,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * Tests FunctionExpression queries
  */
-class FunctionsQueryTest extends TestCase
+final class FunctionsQueryTest extends TestCase
 {
     protected Connection $connection;
 

@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * Tests StringExpression class
  */
-class StringExpressionTest extends TestCase
+final class StringExpressionTest extends TestCase
 {
     public function testCollation(): void
     {

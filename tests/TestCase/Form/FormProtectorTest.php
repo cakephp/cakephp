@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * FormProtectorTest class
  */
-class FormProtectorTest extends TestCase
+final class FormProtectorTest extends TestCase
 {
     /**
      * @var string

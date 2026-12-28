@@ -20,7 +20,7 @@ use Cake\Core\Configure\Engine\JsonConfig;
 use Cake\Core\Exception\CakeException;
 use Cake\TestSuite\TestCase;
 
-class JsonConfigTest extends TestCase
+final class JsonConfigTest extends TestCase
 {
     /**
      * @var string

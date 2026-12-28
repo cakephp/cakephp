@@ -34,7 +34,7 @@ use Psr\Http\Message\StreamInterface;
 /**
  * Tests for MessageTrait
  */
-class MessageTraitTest extends TestCase
+final class MessageTraitTest extends TestCase
 {
     protected MessageInterface $message;
 

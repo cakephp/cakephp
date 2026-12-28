@@ -39,7 +39,7 @@ use TestApp\Attribute\Resolver\ValueObject\TestConfig;
 /**
  * Verify attribute discovery and reflection metadata for PHP declarations.
  */
-class ParserTest extends TestCase
+final class ParserTest extends TestCase
 {
     private Parser $parser;
     private string $testDataPath;

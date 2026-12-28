@@ -25,7 +25,7 @@ use Cake\TestSuite\TestCase;
 /**
  * FixedWindowRateLimiter test case
  */
-class FixedWindowRateLimiterTest extends TestCase
+final class FixedWindowRateLimiterTest extends TestCase
 {
     /**
      * A timestamp that is a multiple of every window used here.

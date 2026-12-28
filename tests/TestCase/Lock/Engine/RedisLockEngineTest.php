@@ -27,7 +27,7 @@ use function Cake\Core\env;
 /**
  * RedisLockEngineTest class
  */
-class RedisLockEngineTest extends TestCase
+final class RedisLockEngineTest extends TestCase
 {
     protected ?RedisLockEngine $engine = null;
 

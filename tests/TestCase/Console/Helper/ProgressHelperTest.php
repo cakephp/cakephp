@@ -26,7 +26,7 @@ use InvalidArgumentException;
 /**
  * ProgressHelper test.
  */
-class ProgressHelperTest extends TestCase
+final class ProgressHelperTest extends TestCase
 {
     protected ProgressHelper $helper;
 

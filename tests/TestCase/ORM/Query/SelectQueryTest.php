@@ -58,7 +58,7 @@ use function Cake\Database\Expression\{equals, greaterThan, greaterThanOrEquals,
 /**
  * Tests SelectQuery class
  */
-class SelectQueryTest extends TestCase
+final class SelectQueryTest extends TestCase
 {
     /**
      * Fixture to be used

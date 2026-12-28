@@ -30,7 +30,7 @@ use function Cake\Database\Expression\{equals, notEquals, notIn};
 /**
  * Tests DeleteQuery class
  */
-class DeleteQueryTest extends TestCase
+final class DeleteQueryTest extends TestCase
 {
     use QueryAssertsTrait;
 

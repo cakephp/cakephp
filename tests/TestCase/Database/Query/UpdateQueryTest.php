@@ -39,7 +39,7 @@ use function Cake\Database\Expression\{equals, notEquals, notIn};
 /**
  * Tests UpdateQuery class
  */
-class UpdateQueryTest extends TestCase
+final class UpdateQueryTest extends TestCase
 {
     use QueryAssertsTrait;
 

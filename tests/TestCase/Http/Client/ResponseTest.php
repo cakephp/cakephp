@@ -28,7 +28,7 @@ use UnexpectedValueException;
 /**
  * HTTP response test.
  */
-class ResponseTest extends TestCase
+final class ResponseTest extends TestCase
 {
     /**
      * Cached JSON must survive a second read of a non-seekable body.

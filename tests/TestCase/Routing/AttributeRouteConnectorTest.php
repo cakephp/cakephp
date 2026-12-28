@@ -61,7 +61,7 @@ use TestPlugin\Controller\AttributeTestController;
 /**
  * Tests for attribute route parsing and connection connector.
  */
-class AttributeRouteConnectorTest extends TestCase
+final class AttributeRouteConnectorTest extends TestCase
 {
     protected RouteCollection $collection;
 

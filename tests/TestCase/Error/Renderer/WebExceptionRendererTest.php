@@ -65,7 +65,7 @@ use TypeError;
 use function Cake\Core\h;
 
 #[AllowMockObjectsWithoutExpectations]
-class WebExceptionRendererTest extends TestCase
+final class WebExceptionRendererTest extends TestCase
 {
     /**
      * @var bool

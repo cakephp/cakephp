@@ -22,7 +22,7 @@ use Cake\TestSuite\TestCase;
 /**
  * AttributeTargetType Enum Test
  */
-class AttributeTargetTypeTest extends TestCase
+final class AttributeTargetTypeTest extends TestCase
 {
     /**
      * Test that enum has all expected cases

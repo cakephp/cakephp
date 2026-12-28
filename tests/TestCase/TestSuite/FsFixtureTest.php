@@ -19,7 +19,7 @@ namespace Cake\Test\TestCase\TestSuite;
 use Cake\TestSuite\FsFixture;
 use Cake\TestSuite\TestCase;
 
-class FsFixtureTest extends TestCase
+final class FsFixtureTest extends TestCase
 {
     public function testSetupRemovesDirectorySymlinkWithoutRemovingTarget(): void
     {

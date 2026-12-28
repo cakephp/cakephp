@@ -29,7 +29,7 @@ use stdClass;
  * Test for the String type.
  */
 #[AllowMockObjectsWithoutExpectations]
-class JsonTypeTest extends TestCase
+final class JsonTypeTest extends TestCase
 {
     /**
      * @var \Cake\Database\Type\JsonType

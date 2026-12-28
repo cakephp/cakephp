@@ -36,7 +36,7 @@ use function Cake\Database\Expression\greaterThanOrEquals;
 /**
  * Marshaller test case
  */
-class MarshallerTest extends TestCase
+final class MarshallerTest extends TestCase
 {
     protected array $fixtures = [
         'core.Articles',

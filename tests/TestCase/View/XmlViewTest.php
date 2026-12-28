@@ -26,7 +26,7 @@ use Cake\Utility\Xml;
 use Cake\View\HelperRegistry;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-class XmlViewTest extends TestCase
+final class XmlViewTest extends TestCase
 {
     protected array $fixtures = ['core.Authors'];
 

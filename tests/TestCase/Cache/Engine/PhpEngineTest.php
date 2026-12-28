@@ -28,7 +28,7 @@ use stdClass;
  * Tests the PhpEngine cache engine which uses brick/varexporter
  * to generate PHP files for OPcache acceleration.
  */
-class PhpEngineTest extends TestCase
+final class PhpEngineTest extends TestCase
 {
     use EngineEventsTrait;
 

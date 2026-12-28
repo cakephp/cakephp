@@ -53,7 +53,7 @@ class AnotherAttribute
 /**
  * AttributeInfo Value Object Test
  */
-class AttributeInfoTest extends TestCase
+final class AttributeInfoTest extends TestCase
 {
     /**
      * Test constructor and properties

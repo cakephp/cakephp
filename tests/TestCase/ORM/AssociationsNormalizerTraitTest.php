@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * Tests AssociationsNormalizerTrait.
  */
-class AssociationsNormalizerTraitTest extends TestCase
+final class AssociationsNormalizerTraitTest extends TestCase
 {
     /**
      * @return array<string, array{0: array|string, 1: array}>

@@ -27,7 +27,7 @@ use Cake\TestSuite\TestCase;
 use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-class ConsoleOptionParserTest extends TestCase
+final class ConsoleOptionParserTest extends TestCase
 {
     private ConsoleIo $io;
 

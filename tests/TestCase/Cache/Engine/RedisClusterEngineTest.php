@@ -17,7 +17,7 @@ use function Cake\Core\env;
  * RedisClusterEngineTest class
  */
 #[AllowMockObjectsWithoutExpectations]
-class RedisClusterEngineTest extends TestCase
+final class RedisClusterEngineTest extends TestCase
 {
     use LogTestTrait;
 

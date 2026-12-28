@@ -27,7 +27,7 @@ use stdClass;
 use TestApp\Attribute\Resolver\Enum\TestPriority;
 use TestApp\Attribute\Resolver\ValueObject\TestConfig;
 
-class AttributeCacheTest extends TestCase
+final class AttributeCacheTest extends TestCase
 {
     protected function setUp(): void
     {

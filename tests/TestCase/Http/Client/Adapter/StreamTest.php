@@ -30,7 +30,7 @@ use Uri\WhatWg\Url;
 /**
  * HTTP stream adapter test.
  */
-class StreamTest extends TestCase
+final class StreamTest extends TestCase
 {
     public function testCreateResponsesRejectsMissingStatusLine(): void
     {

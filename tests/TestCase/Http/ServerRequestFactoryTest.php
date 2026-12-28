@@ -34,7 +34,7 @@ use Uri\Rfc3986\Uri as Rfc3986Uri;
 /**
  * Test case for the server factory.
  */
-class ServerRequestFactoryTest extends TestCase
+final class ServerRequestFactoryTest extends TestCase
 {
     public function testCreateServerRequestWithAdaptedNativeUri(): void
     {

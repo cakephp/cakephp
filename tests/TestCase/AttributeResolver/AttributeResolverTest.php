@@ -24,7 +24,7 @@ use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use TestApp\Attribute\Resolver\TestRoute;
 
-class AttributeResolverTest extends TestCase
+final class AttributeResolverTest extends TestCase
 {
     protected function setUp(): void
     {

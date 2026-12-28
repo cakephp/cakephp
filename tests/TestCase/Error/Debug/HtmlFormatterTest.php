@@ -27,7 +27,7 @@ use Cake\Error\Debug\SpecialNode;
 use Cake\TestSuite\TestCase;
 use DomDocument;
 
-class HtmlFormatterTest extends TestCase
+final class HtmlFormatterTest extends TestCase
 {
     /**
      * Test dumping a graph that contains all possible nodes.

@@ -28,7 +28,7 @@ use Cake\TestSuite\TestCase;
 /**
  * Database session test.
  */
-class DatabaseSessionTest extends TestCase
+final class DatabaseSessionTest extends TestCase
 {
     protected array $fixtures = ['core.Sessions'];
 

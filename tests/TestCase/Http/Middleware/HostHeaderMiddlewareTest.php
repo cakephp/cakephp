@@ -32,7 +32,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 /**
  * Tests host validation against application URLs and trusted host patterns.
  */
-class HostHeaderMiddlewareTest extends TestCase
+final class HostHeaderMiddlewareTest extends TestCase
 {
     /**
      * Configure a production application with a canonical URL.

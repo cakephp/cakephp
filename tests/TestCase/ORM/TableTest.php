@@ -83,7 +83,7 @@ use function Cake\Database\Expression\{greaterThan, greaterThanOrEquals, in, les
  * Tests Table class
  */
 #[AllowMockObjectsWithoutExpectations]
-class TableTest extends TestCase
+final class TableTest extends TestCase
 {
     /**
      * @var string[]

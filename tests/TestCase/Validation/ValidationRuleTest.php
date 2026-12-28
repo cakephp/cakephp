@@ -20,7 +20,7 @@ use Cake\TestSuite\TestCase;
 use Cake\Validation\ValidationRule;
 use Closure;
 
-class ValidationRuleTest extends TestCase
+final class ValidationRuleTest extends TestCase
 {
     /**
      * Auxiliary method to test custom validators

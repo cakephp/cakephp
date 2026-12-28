@@ -31,7 +31,7 @@ use function Cake\Database\Expression\greaterThanOrEquals;
 /**
  * Tests InsertQuery class
  */
-class InsertQueryTest extends TestCase
+final class InsertQueryTest extends TestCase
 {
     use QueryAssertsTrait;
 

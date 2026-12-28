@@ -29,7 +29,7 @@ use RuntimeException;
 /**
  * Test case for the CallbackStream implementation.
  */
-class CallbackStreamTest extends TestCase
+final class CallbackStreamTest extends TestCase
 {
     public function testToString(): void
     {

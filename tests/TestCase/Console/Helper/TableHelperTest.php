@@ -26,7 +26,7 @@ use UnexpectedValueException;
 /**
  * TableHelper test.
  */
-class TableHelperTest extends TestCase
+final class TableHelperTest extends TestCase
 {
     protected StubConsoleOutput $stub;
 

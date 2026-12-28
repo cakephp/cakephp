@@ -25,7 +25,7 @@ use Cake\TestSuite\TestCase;
 /**
  * AttributeTarget Value Object Test
  */
-class AttributeTargetTest extends TestCase
+final class AttributeTargetTest extends TestCase
 {
     /**
      * Test constructor and properties

@@ -30,7 +30,7 @@ use TestApp\Model\Enum\Priority;
 
 use function Cake\Core\h;
 
-class TreeHelperTest extends TestCase
+final class TreeHelperTest extends TestCase
 {
     /**
      * @inheritDoc

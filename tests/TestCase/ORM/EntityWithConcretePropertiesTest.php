@@ -30,7 +30,7 @@ use TestApp\Model\Entity\UserWithProps;
  * Entity with concrete properties test case.
  */
 // phpcs:ignoreFile - PHPCS barfs on this file for some reason
-class EntityWithConcretePropertiesTest extends TestCase
+final class EntityWithConcretePropertiesTest extends TestCase
 {
     /**
      * Tests setting a single property in an entity without custom setters

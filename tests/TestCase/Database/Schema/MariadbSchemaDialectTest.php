@@ -32,7 +32,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * Test case for Mariadb Schema Dialect.
  */
-class MariadbSchemaDialectTest extends MysqlSchemaDialectTest
+final class MariadbSchemaDialectTest extends MysqlSchemaDialectTest
 {
     protected string $schemaDialectClass = MariadbSchemaDialect::class;
 

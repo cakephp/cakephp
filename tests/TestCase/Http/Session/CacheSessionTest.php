@@ -21,7 +21,7 @@ use Cake\Http\Session\CacheSession;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 
-class CacheSessionTest extends TestCase
+final class CacheSessionTest extends TestCase
 {
     protected static $sessionBackup;
 

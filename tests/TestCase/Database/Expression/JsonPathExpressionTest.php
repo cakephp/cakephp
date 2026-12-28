@@ -22,7 +22,7 @@ use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-class JsonPathExpressionTest extends TestCase
+final class JsonPathExpressionTest extends TestCase
 {
     public function testFullPath(): void
     {

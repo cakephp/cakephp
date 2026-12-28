@@ -47,7 +47,7 @@ use TestPlugin\Model\Table\TestPluginCommentsTable;
 use function Cake\Core\deprecationWarning;
 
 #[AllowMockObjectsWithoutExpectations]
-class TestCaseTest extends TestCase
+final class TestCaseTest extends TestCase
 {
     /**
      * Removes connection aliases created by the test.

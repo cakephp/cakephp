@@ -31,7 +31,7 @@ use function Cake\Database\Expression\greaterThan;
 /**
  * Tests EagerLoader
  */
-class EagerLoaderTest extends TestCase
+final class EagerLoaderTest extends TestCase
 {
     /**
      * @var \Cake\Datasource\ConnectionInterface

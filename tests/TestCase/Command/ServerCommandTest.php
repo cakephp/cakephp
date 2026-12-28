@@ -26,7 +26,7 @@ use Mockery;
 /**
  * ServerShell test.
  */
-class ServerCommandTest extends TestCase
+final class ServerCommandTest extends TestCase
 {
     /**
      * @var \Cake\Command\ServerCommand

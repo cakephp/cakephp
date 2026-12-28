@@ -41,7 +41,7 @@ use function Cake\Database\Expression\{greaterThan, greaterThanOrEquals, in, les
 /**
  * Contains regression test for the Query builder
  */
-class QueryRegressionTest extends TestCase
+final class QueryRegressionTest extends TestCase
 {
     /**
      * Fixture to be used

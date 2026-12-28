@@ -27,7 +27,7 @@ use InvalidArgumentException;
 /**
  * MultiCheckbox test case.
  */
-class MultiCheckboxWidgetTest extends TestCase
+final class MultiCheckboxWidgetTest extends TestCase
 {
     /**
      * @var \Cake\View\Form\NullContext

@@ -24,7 +24,7 @@ use function Cake\Database\Expression\greaterThan;
 /**
  * Integration tests for using the bindingKey in associations
  */
-class BindingKeyTest extends TestCase
+final class BindingKeyTest extends TestCase
 {
     /**
      * Fixture to be used

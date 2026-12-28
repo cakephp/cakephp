@@ -34,7 +34,7 @@ use TestApp\Http\TestRequestHandler;
 /**
  * Test for CsrfProtection
  */
-class CsrfProtectionMiddlewareTest extends TestCase
+final class CsrfProtectionMiddlewareTest extends TestCase
 {
     /**
      * Data provider for HTTP method tests.

@@ -24,7 +24,7 @@ use JsonException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Throwable;
 
-class JsonStreamResponseTest extends TestCase
+final class JsonStreamResponseTest extends TestCase
 {
     protected bool|null $originalDebug = null;
 

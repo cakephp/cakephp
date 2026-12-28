@@ -27,7 +27,7 @@ use TestApp\Attribute\Resolver\TestRoute;
 /**
  * AttributesListCommandTest class
  */
-class AttributesListCommandTest extends TestCase
+final class AttributesListCommandTest extends TestCase
 {
     use ConsoleIntegrationTestTrait;
 
