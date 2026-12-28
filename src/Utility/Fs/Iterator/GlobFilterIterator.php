@@ -55,6 +55,6 @@ final class GlobFilterIterator extends FilterIterator
             $this->basePath,
         );
 
-        return array_any($this->patterns, fn(string $pattern): bool => Path::matches($pattern, $relativePath));
+        return array_any($this->patterns, static fn(string $pattern): bool => Path::matches($pattern, $relativePath));
     }
 }

@@ -953,7 +953,7 @@ class NumericPaginator implements PaginatorInterface
 
         return array_values(array_filter(
             array_map(trim(...), explode(',', $sort)),
-            fn(string $entry): bool => $entry !== '',
+            static fn(string $entry): bool => $entry !== '',
         ));
     }
 

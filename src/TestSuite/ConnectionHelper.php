@@ -124,7 +124,7 @@ class ConnectionHelper
         /** @var array<\Cake\Database\Schema\TableSchema> $schemas Specify type for psalm */
         $schemas = array_map($collection->describe(...), $tables);
 
-        self::runWithoutConstraints($connection, function (Connection $connection) use ($schemas): void {
+        self::runWithoutConstraints($connection, static function (Connection $connection) use ($schemas): void {
             $dialect = $connection->getWriteDriver()->schemaDialect();
             foreach ($schemas as $schema) {
                 foreach ($dialect->truncateTableSql($schema) as $statement) {
@@ -142,10 +142,10 @@ class ConnectionHelper
     public static function runWithoutConstraints(Connection $connection, Closure $callback): void
     {
         if ($connection->getWriteDriver()->supports(DriverFeature::DISABLE_CONSTRAINT_WITHOUT_TRANSACTION)) {
-            $connection->disableConstraints(fn(Connection $connection) => $callback($connection));
+            $connection->disableConstraints(static fn(Connection $connection) => $callback($connection));
         } else {
-            $connection->transactional(function (Connection $connection) use ($callback): void {
-                $connection->disableConstraints(fn(Connection $connection) => $callback($connection));
+            $connection->transactional(static function (Connection $connection) use ($callback): void {
+                $connection->disableConstraints(static fn(Connection $connection) => $callback($connection));
             });
         }
     }

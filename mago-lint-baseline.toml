@@ -49,12 +49,6 @@ message = "Unsafe use of error control operator `@`."
 count = 4
 
 [[issues]]
-file = "src/Cache/Engine/FileEngine.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
 file = "src/Cache/Engine/PhpEngine.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
@@ -235,12 +229,6 @@ message = "Parameters that may contain sensitive information should be marked wi
 count = 1
 
 [[issues]]
-file = "src/Console/ConsoleInput.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
 file = "src/Console/ConsoleIo.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
@@ -292,12 +280,6 @@ count = 1
 file = "src/Container/Container.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
-count = 1
-
-[[issues]]
-file = "src/Container/Container.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
 count = 1
 
 [[issues]]
@@ -415,24 +397,6 @@ message = "Unsafe use of error control operator `@`."
 count = 1
 
 [[issues]]
-file = "src/Database/Driver/Sqlite.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 2
-
-[[issues]]
-file = "src/Database/Driver/Sqlserver.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 8
-
-[[issues]]
-file = "src/Database/Expression/CommonTableExpression.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
 file = "src/Database/Expression/FunctionExpression.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
@@ -451,18 +415,6 @@ message = "Method is too long."
 count = 1
 
 [[issues]]
-file = "src/Database/Expression/QueryExpression.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
-file = "src/Database/Expression/QueryExpression.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
 file = "src/Database/Expression/StringAggExpression.php"
 code = "no-sprintf-concat"
 message = "String concatenation with `sprintf` can be simplified."
@@ -473,18 +425,6 @@ file = "src/Database/Query.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
 count = 9
-
-[[issues]]
-file = "src/Database/Query.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
-file = "src/Database/Query.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 1
 
 [[issues]]
 file = "src/Database/Query/SelectQuery.php"
@@ -499,21 +439,9 @@ message = "Avoid boolean flag parameters."
 count = 1
 
 [[issues]]
-file = "src/Database/QueryCompiler.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
 file = "src/Database/Schema/Index.php"
 code = "tagged-todo"
 message = "TODO should be tagged with (@username) or (#issue)."
-count = 1
-
-[[issues]]
-file = "src/Database/Schema/MariadbSchemaDialect.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
 count = 1
 
 [[issues]]
@@ -553,12 +481,6 @@ message = "Avoid assignments in conditions."
 count = 2
 
 [[issues]]
-file = "src/Database/Schema/SchemaDialect.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
 file = "src/Database/Schema/SqliteSchemaDialect.php"
 code = "excessive-method-length"
 message = "Method is too long."
@@ -580,12 +502,6 @@ count = 2
 file = "src/Database/Schema/SqlserverSchemaDialect.php"
 code = "no-sprintf-concat"
 message = "String concatenation with `sprintf` can be simplified."
-count = 1
-
-[[issues]]
-file = "src/Database/Schema/TableSchema.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
 count = 1
 
 [[issues]]
@@ -703,12 +619,6 @@ message = "Negated ternary condition."
 count = 1
 
 [[issues]]
-file = "src/Datasource/Paging/CursorPaginator.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
 file = "src/Datasource/Paging/NumericPaginator.php"
 code = "excessive-method-length"
 message = "Method is too long."
@@ -718,12 +628,6 @@ count = 1
 file = "src/Datasource/Paging/NumericPaginator.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
-count = 1
-
-[[issues]]
-file = "src/Datasource/Paging/NumericPaginator.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
 count = 1
 
 [[issues]]
@@ -787,18 +691,6 @@ message = "Avoid boolean flag parameters."
 count = 1
 
 [[issues]]
-file = "src/Event/AttributeEventListenerConnector.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
-file = "src/Event/EventList.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
 file = "src/Form/FormProtector.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
@@ -853,28 +745,10 @@ message = "Avoid boolean flag parameters."
 count = 2
 
 [[issues]]
-file = "src/Http/Link/Link.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
-file = "src/Http/Link/LinkProvider.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 2
-
-[[issues]]
 file = "src/Http/Middleware/CsrfProtectionMiddleware.php"
 code = "sensitive-parameter"
 message = "Parameters that may contain sensitive information should be marked with the `#[SensitiveParameter]` attribute."
 count = 4
-
-[[issues]]
-file = "src/Http/Middleware/SecurityHeadersMiddleware.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
 
 [[issues]]
 file = "src/Http/Middleware/SessionCsrfProtectionMiddleware.php"
@@ -952,12 +826,6 @@ count = 1
 file = "src/I18n/RelativeTimeFormatter.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
-count = 1
-
-[[issues]]
-file = "src/I18n/TranslatorRegistry.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
 count = 1
 
 [[issues]]
@@ -1097,12 +965,6 @@ file = "src/ORM/Association/Loader/SelectLoader.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
 count = 1
-
-[[issues]]
-file = "src/ORM/Association/Loader/SelectLoader.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 3
 
 [[issues]]
 file = "src/ORM/AssociationCollection.php"
@@ -1309,18 +1171,6 @@ message = "Avoid boolean flag parameters."
 count = 2
 
 [[issues]]
-file = "src/TestSuite/ConnectionHelper.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 2
-
-[[issues]]
-file = "src/TestSuite/ConnectionHelper.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 2
-
-[[issues]]
 file = "src/TestSuite/Constraint/Email/MailContains.php"
 code = "no-sprintf-concat"
 message = "String concatenation with `sprintf` can be simplified."
@@ -1417,34 +1267,10 @@ message = "Avoid boolean flag parameters."
 count = 6
 
 [[issues]]
-file = "src/TestSuite/TestCase.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 2
-
-[[issues]]
 file = "src/Utility/Filesystem.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
 count = 7
-
-[[issues]]
-file = "src/Utility/Fs/Iterator/ExcludeDirectoryFilterIterator.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
-file = "src/Utility/Fs/Iterator/FilenameFilterIterator.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
-file = "src/Utility/Fs/Iterator/GlobFilterIterator.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
 
 [[issues]]
 file = "src/Utility/Fs/Path.php"
@@ -1555,24 +1381,6 @@ message = "Call to `in_array` must enforce strict comparison."
 count = 1
 
 [[issues]]
-file = "src/Validation/Validator.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 3
-
-[[issues]]
-file = "src/Validation/Validator.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 3
-
-[[issues]]
-file = "src/View/Form/ContextFactory.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 4
-
-[[issues]]
 file = "src/View/Form/EntityContext.php"
 code = "loop-does-not-iterate"
 message = "Loop is unconditionally terminated and will not iterate."
@@ -1607,12 +1415,6 @@ file = "src/View/Helper/FormHelper.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
 count = 1
-
-[[issues]]
-file = "src/View/Helper/FormHelper.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 3
 
 [[issues]]
 file = "src/View/Helper/HtmlHelper.php"
@@ -1667,12 +1469,6 @@ file = "src/View/View.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
 count = 2
-
-[[issues]]
-file = "src/View/View.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
 
 [[issues]]
 file = "src/View/ViewBuilder.php"

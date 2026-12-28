@@ -247,7 +247,7 @@ class CursorPaginator extends NumericPaginator
     protected function invertOrder(array $order): array
     {
         return array_map(
-            fn(string $direction): string => $direction === SortField::ASC ? SortField::DESC : SortField::ASC,
+            static fn(string $direction): string => $direction === SortField::ASC ? SortField::DESC : SortField::ASC,
             $order,
         );
     }

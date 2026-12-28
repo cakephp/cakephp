@@ -608,7 +608,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         $validationSet = $this->field($field);
         $validationSet->add(
             static::NESTED,
-            $extra + ['callable' => function ($value, $context) use ($validator, $message): bool|array {
+            $extra + ['callable' => static function ($value, $context) use ($validator, $message): bool|array {
                 if (!is_array($value)) {
                     return false;
                 }
@@ -1084,7 +1084,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
             return $when === static::WHEN_CREATE ? static::WHEN_UPDATE : static::WHEN_CREATE;
         }
         if ($when instanceof Closure) {
-            return fn($context): bool => !$when($context);
+            return static fn($context): bool => !$when($context);
         }
 
         return $when;
@@ -2157,7 +2157,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         }
 
         if ($message === null) {
-            $cases = array_map(fn(BackedEnum $case): int|string => $case->value, $enumClassName::cases());
+            $cases = array_map(static fn(BackedEnum $case): int|string => $case->value, $enumClassName::cases());
             $caseOptions = implode('`, `', $cases);
             if (!$this->useI18n) {
                 $message = sprintf('The provided value must be one of `%s`', $caseOptions);
@@ -3003,7 +3003,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         $extra = array_filter(['on' => $when, 'message' => $message]);
 
         return $this->add($field, 'hasAtLeast', $extra + [
-            'rule' => function ($value) use ($count): bool {
+            'rule' => static function ($value) use ($count): bool {
                 if (is_array($value) && isset($value['_ids'])) {
                     $value = $value['_ids'];
                 }
@@ -3042,7 +3042,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         $extra = array_filter(['on' => $when, 'message' => $message]);
 
         return $this->add($field, 'hasAtMost', $extra + [
-            'rule' => function ($value) use ($count): bool {
+            'rule' => static function ($value) use ($count): bool {
                 if (is_array($value) && isset($value['_ids'])) {
                     $value = $value['_ids'];
                 }
@@ -3234,7 +3234,7 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
         }
 
         if (is_array($data)) {
-            $allFieldsAreEmpty = array_all($data, fn($field): bool => $field === null || $field === '');
+            $allFieldsAreEmpty = array_all($data, static fn($field): bool => $field === null || $field === '');
             if ($allFieldsAreEmpty) {
                 if (($flags & self::EMPTY_DATE) && isset($data['year'])) {
                     return true;

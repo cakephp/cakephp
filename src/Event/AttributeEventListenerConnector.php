@@ -109,7 +109,7 @@ class AttributeEventListenerConnector
         ksort($classAttributes);
 
         foreach ($classAttributes as $className => $infos) {
-            usort($infos, fn(AttributeInfo $a, AttributeInfo $b): int => $a->lineNumber <=> $b->lineNumber);
+            usort($infos, static fn(AttributeInfo $a, AttributeInfo $b): int => $a->lineNumber <=> $b->lineNumber);
             $this->connectListenerClass($className, $infos);
         }
     }

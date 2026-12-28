@@ -268,7 +268,7 @@ class Sqlite extends Driver
                 $expression
                     ->setName('ROUND')
                     ->setConjunction('-')
-                    ->iterateParts(function ($p): FunctionExpression {
+                    ->iterateParts(static function ($p): FunctionExpression {
                         if (is_string($p)) {
                             return new FunctionExpression('JULIANDAY', [$p => 'literal']);
                         }
@@ -314,7 +314,7 @@ class Sqlite extends Driver
                 $expression
                     ->setName('DATETIME')
                     ->setConjunction(',')
-                    ->iterateParts(function ($p, $key) {
+                    ->iterateParts(static function ($p, $key) {
                         if ($key === 1) {
                             // SQLite has no modifier for weeks
                             if (is_string($p) && preg_match('/^(-?[0-9]+) weeks?$/i', $p, $matches)) {

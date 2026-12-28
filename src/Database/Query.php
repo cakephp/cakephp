@@ -1477,7 +1477,7 @@ abstract class Query implements ExpressionInterface, Stringable
     {
         if (!array_key_exists($name, $this->parts)) {
             $clauses = array_keys($this->parts);
-            array_walk($clauses, fn(string &$x): string => $x = "`{$x}`");
+            array_walk($clauses, static fn(string &$x): string => $x = "`{$x}`");
             $clauses = implode(', ', $clauses);
             throw new InvalidArgumentException(sprintf(
                 'The `%s` clause is not defined. Valid clauses are: %s.',
@@ -1712,7 +1712,7 @@ abstract class Query implements ExpressionInterface, Stringable
     {
         try {
             set_error_handler(
-                function ($errno, $errstr): never {
+                static function ($errno, $errstr): never {
                     throw new CakeException($errstr, $errno);
                 },
                 E_ALL,

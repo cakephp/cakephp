@@ -631,7 +631,7 @@ class SelectLoader
         }
 
         $isAggregate = false;
-        $column->traverse(function ($sub) use (&$isAggregate): void {
+        $column->traverse(static function ($sub) use (&$isAggregate): void {
             if ($sub instanceof AggregateExpression) {
                 $isAggregate = true;
             }
@@ -709,7 +709,7 @@ class SelectLoader
 
         $sourceKey = $sourceKeys[0];
 
-        return function ($row) use ($resultMap, $sourceKey, $nestKey) {
+        return static function ($row) use ($resultMap, $sourceKey, $nestKey) {
             if (isset($row[$sourceKey], $resultMap[$row[$sourceKey]])) {
                 $row[$nestKey] = $resultMap[$row[$sourceKey]];
             }
@@ -729,7 +729,7 @@ class SelectLoader
      */
     protected function multiKeysInjector(array $resultMap, array $sourceKeys, string $nestKey): Closure
     {
-        return function ($row) use ($resultMap, $sourceKeys, $nestKey) {
+        return static function ($row) use ($resultMap, $sourceKeys, $nestKey) {
             $values = [];
             foreach ($sourceKeys as $key) {
                 if ($row[$key] === null) {

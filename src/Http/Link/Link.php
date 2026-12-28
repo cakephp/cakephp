@@ -121,7 +121,7 @@ class Link implements EvolvableLinkInterface
         $new = clone $this;
         $new->rels = array_values(array_filter(
             $new->rels,
-            fn(string $r): bool => $r !== $rel,
+            static fn(string $r): bool => $r !== $rel,
         ));
 
         return $new;

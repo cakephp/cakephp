@@ -129,7 +129,7 @@ abstract class TestCase extends BaseTestCase
 
         $capturedError = null;
         set_error_handler(
-            function (int $code, string $description, string $file, int $line) use (&$capturedError): bool {
+            static function (int $code, string $description, string $file, int $line) use (&$capturedError): bool {
                 $trace = Debugger::trace(['start' => 1, 'format' => 'points']);
                 assert(is_array($trace));
                 $capturedError = new PhpError($code, $description, $file, $line, $trace);
@@ -174,7 +174,7 @@ abstract class TestCase extends BaseTestCase
 
         $previousHandler = get_error_handler();
         set_error_handler(
-            function (
+            static function (
                 $code,
                 $message,
                 $file,

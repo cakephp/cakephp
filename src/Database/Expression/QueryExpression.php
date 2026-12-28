@@ -563,7 +563,7 @@ class QueryExpression implements ExpressionInterface, Countable
      */
     public function equalFields(string $leftField, string $rightField): static
     {
-        $wrapIdentifier = function ($field): ExpressionInterface {
+        $wrapIdentifier = static function ($field): ExpressionInterface {
             if ($field instanceof ExpressionInterface) {
                 return $field;
             }
@@ -650,7 +650,7 @@ class QueryExpression implements ExpressionInterface, Countable
      */
     public function hasNestedExpression(): bool
     {
-        return array_any($this->conditions, fn($c): bool => $c instanceof ExpressionInterface);
+        return array_any($this->conditions, static fn($c): bool => $c instanceof ExpressionInterface);
     }
 
     /**

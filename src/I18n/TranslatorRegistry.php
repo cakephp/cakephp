@@ -424,7 +424,7 @@ class TranslatorRegistry
             return $loader;
         }
 
-        return function () use ($loader, $fallbackDomain) {
+        return static function () use ($loader, $fallbackDomain) {
             /** @var \Cake\I18n\Package|false $package */
             $package = $loader();
             if (!$package) {
