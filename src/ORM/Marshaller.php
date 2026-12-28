@@ -692,21 +692,28 @@ class Marshaller
 
         $indexed = [];
         $new = [];
-        $incompleteKeys = [];
+        // An empty string can be a part of a composite key, so an entity can still have one of these keys.
+        $emptyKeys = [];
+        $missingKeys = [];
         foreach ($data as $i => $element) {
             $keys = [];
-            foreach ($primary as $key) {
-                $keys[] = $element[$key] ?? '';
+            $isMissing = false;
+            foreach ($primary as $column) {
+                $keys[] = (string)($element[$column] ?? '');
+                $isMissing = $isMissing || !isset($element[$column]);
             }
             $key = implode(';', $keys);
-            if (in_array('', $keys, true)) {
-                $new[$i] = $element;
-                if (count($primary) > 1) {
-                    // An empty string can be a part of a composite key, so an entity can still have this key.
-                    $incompleteKeys[$key] ??= $i;
-                }
-            } else {
+            if (!in_array('', $keys, true)) {
                 $indexed[$key] ??= $element;
+                continue;
+            }
+            $new[$i] = $element;
+            if (count($primary) > 1) {
+                if ($isMissing) {
+                    $missingKeys[$key] ??= $i;
+                } else {
+                    $emptyKeys[$key] ??= $i;
+                }
             }
         }
         $output = [];
@@ -716,14 +723,22 @@ class Marshaller
                 continue;
             }
 
-            $key = implode(';', $entity->extract($primary));
+            $keys = $entity->extract($primary);
+            $key = implode(';', $keys);
             if (isset($indexed[$key])) {
                 $output[] = $this->merge($entity, $indexed[$key], $options);
                 unset($indexed[$key]);
-            } elseif (isset($incompleteKeys[$key])) {
-                $i = $incompleteKeys[$key];
+                continue;
+            }
+
+            // A record without all key columns is new, it only belongs to an entity which doesn't have them either.
+            $i = $emptyKeys[$key] ?? null;
+            if (in_array(null, $keys, true)) {
+                $i = $missingKeys[$key] ?? $i;
+            }
+            if ($i !== null && isset($new[$i])) {
                 $output[] = $this->merge($entity, $new[$i], $options);
-                unset($new[$i], $incompleteKeys[$key]);
+                unset($new[$i]);
             }
         }
 

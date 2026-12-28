@@ -2728,21 +2728,31 @@ class MarshallerTest extends TestCase
             'title' => 'string',
             '_constraints' => ['primary' => ['type' => 'primary', 'columns' => ['site_id', 'name']]],
         ]);
-        $entity = new OpenArticleEntity(['site_id' => 1, 'name' => '', 'body' => 'Loaded'], ['markClean' => true, 'markNew' => false]);
-
-        $data = [
+        $marshall = new Marshaller($table);
+        $records = [
             ['site_id' => 1, 'name' => '', 'title' => 'Changed'],
             ['site_id' => 1, 'title' => 'New'],
         ];
-        $marshall = new Marshaller($table);
-        $result = $marshall->mergeMany([$entity], $data, ['validate' => false]);
+        foreach ([$records, array_reverse($records)] as $data) {
+            $entity = new OpenArticleEntity(
+                ['site_id' => 1, 'name' => '', 'body' => 'Loaded'],
+                ['markClean' => true, 'markNew' => false],
+            );
+            $result = $marshall->mergeMany([$entity], $data, ['validate' => false]);
 
-        $this->assertCount(2, $result);
+            $this->assertCount(2, $result);
+            $this->assertSame($entity, $result[0], 'Should retain object');
+            $this->assertSame('Changed', $entity->title);
+            $this->assertSame('Loaded', $entity->body);
+            $this->assertTrue($result[1]->isNew());
+            $this->assertSame('New', $result[1]->title);
+        }
+
+        // An entity that isn't saved yet has no name either.
+        $entity = new OpenArticleEntity(['site_id' => 1, 'body' => 'Not saved']);
+        $result = $marshall->mergeMany([$entity], $records, ['validate' => false]);
         $this->assertSame($entity, $result[0], 'Should retain object');
-        $this->assertSame('Changed', $entity->title);
-        $this->assertSame('Loaded', $entity->body);
-        $this->assertTrue($result[1]->isNew());
-        $this->assertSame('New', $result[1]->title);
+        $this->assertSame(['New', 'Changed'], array_column($result, 'title'));
     }
 
     /**
