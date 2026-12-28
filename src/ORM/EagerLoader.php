@@ -857,7 +857,7 @@ class EagerLoader
             }
             $collectKeys[$meta->aliasPath()] = [$alias, $pkFields, count($pkFields) === 1];
         }
-        if (!$collectKeys) {
+        if ($collectKeys === []) {
             return [];
         }
 
