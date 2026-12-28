@@ -224,6 +224,12 @@ jobs:
         $server = "(localdb)\MSSQLLocalDB"
         $maxAttempts = 3
         for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
+          if ($attempt -eq $maxAttempts) {
+            # Discard a partially initialized instance so the final start creates a fresh one.
+            SqlLocalDB stop MSSQLLocalDB
+            SqlLocalDB delete MSSQLLocalDB
+          }
+
           SqlLocalDB start MSSQLLocalDB && sqlcmd -S $server -b -Q "SELECT 1"
           if ($LASTEXITCODE -eq 0) {
             break
@@ -231,6 +237,8 @@ jobs:
 
           SqlLocalDB info MSSQLLocalDB
           if ($attempt -eq $maxAttempts) {
+            $errorLog = "$env:LOCALAPPDATA\Microsoft\Microsoft SQL Server Local DB\Instances\MSSQLLocalDB\error.log"
+            Get-Content -Path $errorLog -Tail 50 -ErrorAction SilentlyContinue
             throw "LocalDB was not ready after $attempt attempts."
           }
 
