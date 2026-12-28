@@ -560,7 +560,7 @@ class Route
             foreach ($this->extensions as $ext) {
                 $len = strlen($ext) + 1;
                 if (substr($url, -$len) === '.' . $ext) {
-                    return [substr($url, 0, $len * -1), $ext];
+                    return [substr($url, 0, -$len), $ext];
                 }
             }
         }

@@ -123,7 +123,7 @@ class FormProtector
             // Historically, unlocks matched *anywhere* but that been restricted.
             if (
                 $fieldParts === $unlockParts
-                || array_slice($fieldParts, count($unlockParts) * -1) === $unlockParts
+                || array_slice($fieldParts, -count($unlockParts)) === $unlockParts
             ) {
                 return $this;
             }
@@ -199,7 +199,7 @@ class FormProtector
             if (
                 is_int($index)
                 && is_string($field)
-                && array_slice(explode('.', $field), count($nameParts) * -1) === $nameParts
+                && array_slice(explode('.', $field), -count($nameParts)) === $nameParts
             ) {
                 unset($this->fields[$index]);
             }
