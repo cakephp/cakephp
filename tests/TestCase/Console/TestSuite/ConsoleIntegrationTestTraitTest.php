@@ -16,9 +16,14 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Console\TestSuite;
 
 use Cake\Console\CommandInterface;
+use Cake\Console\ConsoleIo;
 use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
 use Cake\Console\TestSuite\MissingConsoleInputException;
+use Cake\Console\TestSuite\StubConsoleInput;
+use Cake\Console\TestSuite\StubConsoleIo;
+use Cake\Console\TestSuite\StubConsoleOutput;
 use Cake\TestSuite\TestCase;
+use Mockery;
 use PHPUnit\Framework\AssertionFailedError;
 use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
@@ -250,7 +255,52 @@ class ConsoleIntegrationTestTraitTest extends TestCase
         $this->cleanupConsoleTrait();
 
         $this->assertSame([], $this->getCreatedFiles());
-        $this->assertFalse($this->_mockCreateFile);
+        $this->assertNull($this->_consoleIoFactory);
+    }
+
+    /**
+     * tests that exec() uses the ConsoleIo created by the mockConsoleIo() factory
+     */
+    public function testMockConsoleIo(): void
+    {
+        $this->mockConsoleIo(function (
+            StubConsoleOutput $out,
+            StubConsoleOutput $err,
+            StubConsoleInput $in,
+        ): ConsoleIo {
+            $io = Mockery::mock(ConsoleIo::class, [$out, $err, $in])->makePartial();
+            $io->shouldReceive('createFile')->twice()->andReturn(false);
+
+            return $io;
+        });
+
+        $this->exec('create_file');
+
+        $this->assertExitError();
+        $this->assertFileDoesNotExist(TMP . 'create_file_command/first.txt');
+        $this->assertSame([], $this->getCreatedFiles());
+    }
+
+    /**
+     * tests that getCreatedFiles() works with a mocked StubConsoleIo
+     */
+    public function testMockConsoleIoWithStubConsoleIo(): void
+    {
+        $this->mockConsoleIo(function (
+            StubConsoleOutput $out,
+            StubConsoleOutput $err,
+            StubConsoleInput $in,
+        ): ConsoleIo {
+            $io = Mockery::mock(StubConsoleIo::class, [$out, $err, $in])->makePartial();
+            $io->shouldReceive('ask')->never();
+
+            return $io;
+        });
+
+        $this->exec('create_file');
+
+        $this->assertExitSuccess();
+        $this->assertCount(2, $this->getCreatedFiles());
     }
 
     /**
