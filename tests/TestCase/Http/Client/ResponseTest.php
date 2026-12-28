@@ -478,6 +478,23 @@ XML;
     }
 
     /**
+     * Test that a body whose checksum is wrong gives a warning and an empty body.
+     */
+    public function testAutoDecodeGzipWrongChecksum(): void
+    {
+        $body = (string)gzencode('Hello world!');
+        // The last 8 bytes are the checksum and the length
+        $body = substr_replace($body, "\0\0\0\0", -8, 4);
+
+        $response = null;
+        $error = $this->captureError(E_WARNING, function () use ($body, &$response): void {
+            $response = new Response(['HTTP/1.1 200 OK', 'Content-Encoding: gzip'], $body);
+        });
+        $this->assertSame('gzdecode(): data error', $error->getMessage());
+        $this->assertSame('', $response->getStringBody());
+    }
+
+    /**
      * Test that a body that is not gzip encoded is rejected.
      */
     public function testAutoDecodeGzipInvalidBody(): void
