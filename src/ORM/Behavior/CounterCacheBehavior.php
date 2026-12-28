@@ -172,6 +172,32 @@ class CounterCacheBehavior extends Behavior
     }
 
     /**
+     * beforeDelete callback.
+     *
+     * Loads the foreign keys that were not selected, they can't be read in afterDelete() anymore.
+     *
+     * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event The beforeDelete event that was fired.
+     * @param \Cake\Datasource\EntityInterface $entity The entity that is going to be deleted.
+     * @param \ArrayObject<string, mixed> $options The options for the query
+     */
+    public function beforeDelete(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
+    {
+        if (isset($options['ignoreCounterCache']) && $options['ignoreCounterCache'] === true) {
+            return;
+        }
+
+        $missing = [];
+        foreach (array_keys($this->_config) as $assoc) {
+            /** @var array<string> $foreignKeys */
+            $foreignKeys = (array)$this->_table->getAssociation($assoc)->getForeignKey();
+            $missing = array_merge($missing, $this->missingColumns($entity, $foreignKeys));
+        }
+        if ($missing !== []) {
+            $this->loadColumns($entity, array_unique($missing));
+        }
+    }
+
+    /**
      * afterDelete callback.
      *
      * Makes sure to update counter cache when a record is deleted.
@@ -312,7 +338,15 @@ class CounterCacheBehavior extends Behavior
         $foreignKeys = (array)$assoc->getForeignKey();
         $primaryKeys = (array)$assoc->getBindingKey();
 
-        $keys = $this->foreignKeyValues($entity, $foreignKeys);
+        $missing = $this->missingColumns($entity, $foreignKeys);
+        // The foreign key of an existing record can't have changed if none of its columns is set.
+        if ($missing !== [] && ($entity->isNew() || count($missing) < count($foreignKeys))) {
+            // Use a copy to leave the saved entity as it is.
+            $entity = clone $entity;
+            $this->loadColumns($entity, $missing);
+        }
+
+        $keys = $entity->extract($foreignKeys);
         $countConditions = $this->keyConditions($foreignKeys, $keys);
         $updateConditions = $this->keyConditions($primaryKeys, $keys);
 
@@ -364,27 +398,36 @@ class CounterCacheBehavior extends Behavior
     }
 
     /**
-     * Returns the values of the foreign key, and reads the columns of a composite key which were not selected.
+     * Returns the columns that the entity doesn't have, because they were not selected
+     * or get their value from the database.
      *
-     * @param \Cake\Datasource\EntityInterface $entity The entity that was saved or deleted.
-     * @param array<string> $foreignKeys The columns of the foreign key.
-     * @return array<string, mixed>
+     * @param \Cake\Datasource\EntityInterface $entity The entity to check.
+     * @param array<string> $columns The columns to look for.
+     * @return array<string>
      */
-    private function foreignKeyValues(EntityInterface $entity, array $foreignKeys): array
+    private function missingColumns(EntityInterface $entity, array $columns): array
     {
-        $values = $entity->extract($foreignKeys);
-        $missing = array_filter($foreignKeys, fn(string $column): bool => !$entity->has($column));
-        if ($missing === [] || count($missing) === count($foreignKeys) || $entity->isNew()) {
-            return $values;
-        }
+        return array_filter($columns, fn(string $column): bool => !$entity->has($column));
+    }
 
+    /**
+     * Sets columns of the entity to the values of the saved record.
+     *
+     * @param \Cake\Datasource\EntityInterface $entity The entity to change.
+     * @param array<string> $columns The columns to read.
+     */
+    private function loadColumns(EntityInterface $entity, array $columns): void
+    {
         $stored = $this->_table->selectQuery()
-            ->select($missing)
+            ->select($columns)
             ->where($entity->extract((array)$this->_table->getPrimaryKey()))
             ->disableHydration()
             ->first();
 
-        return array_replace($values, (array)$stored);
+        foreach ((array)$stored as $column => $value) {
+            $entity->set($column, $value, ['setter' => false]);
+            $entity->setDirty($column, false);
+        }
     }
 
     /**

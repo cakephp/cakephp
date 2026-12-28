@@ -73,6 +73,7 @@ class CounterCacheBehaviorTest extends TestCase
         'core.CounterCacheComments',
         'core.CounterCacheUsers',
         'core.CounterCacheUserCategoryPosts',
+        'core.Articles',
     ];
 
     /**
@@ -595,6 +596,59 @@ class CounterCacheBehaviorTest extends TestCase
         $this->assertNotFalse($this->post->save($post));
         $this->assertSame([0, 2, 1], $counts());
         $this->assertFalse($post->has('user_id'));
+    }
+
+    /**
+     * Tests deleting a record when some or all columns of the foreign key were not selected.
+     */
+    public function testDeleteForeignKeyNotSelected(): void
+    {
+        $counts = $this->setupCompositeKey();
+
+        $this->assertTrue($this->post->delete($this->post->get(1, select: ['id', 'category_id'])));
+        $this->assertSame([0, 1, 1], $counts());
+
+        $this->assertTrue($this->post->delete($this->post->get(2, select: ['id'])));
+        $this->assertSame([0, 0, 1], $counts());
+    }
+
+    /**
+     * Tests that a closure gets the foreign key as well when it was not selected.
+     */
+    public function testDeleteForeignKeyNotSelectedWithClosure(): void
+    {
+        $this->post->belongsTo('Users');
+        $this->post->addBehavior('CounterCache', [
+            'Users' => [
+                'post_count' => fn(EventInterface $event, EntityInterface $entity, Table $table): int => $table
+                    ->find()
+                    ->where(['user_id' => $entity->user_id])
+                    ->count(),
+            ],
+        ]);
+
+        $this->assertTrue($this->post->delete($this->post->get(1, select: ['id'])));
+        $this->assertSame(1, $this->_getUser(1)->get('post_count'));
+    }
+
+    /**
+     * Tests new records with a foreign key that gets its value from the database.
+     */
+    public function testAddWithDefaultForeignKey(): void
+    {
+        // The default of `published` is 'N', the articles of the fixture are published.
+        $this->category->updateAll(['name' => 'N', 'post_count' => 0], ['id' => 1]);
+        $articles = $this->getTableLocator()->get('Articles');
+        $articles->belongsTo('Categories', ['foreignKey' => ['author_id', 'published'], 'bindingKey' => ['id', 'name']]);
+        $articles->addBehavior('CounterCache', ['Categories' => ['post_count']]);
+
+        $articles->saveOrFail($articles->newEntity(['title' => 'Default for one column', 'author_id' => 1]));
+        $this->assertSame(1, $this->_getCategory(1)->get('post_count'));
+
+        $articles->getAssociation('Categories')->setForeignKey('published')->setBindingKey('name');
+        $article = $articles->saveOrFail($articles->newEntity(['title' => 'Default for the whole key']));
+        $this->assertSame(2, $this->_getCategory(1)->get('post_count'));
+        $this->assertFalse($article->has('published'));
     }
 
     /**
