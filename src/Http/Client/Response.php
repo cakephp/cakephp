@@ -134,28 +134,27 @@ class Response extends Message implements ResponseInterface
     /**
      * Uncompress a gzip response.
      *
-     * Looks for gzip signatures, and if gzinflate() exists,
+     * Looks for gzip signatures, and if gzdecode() exists,
      * the body will be decompressed.
      *
      * @param string $body Gzip encoded body.
-     * @throws \Cake\Core\Exception\CakeException When attempting to decode gzip content without gzinflate.
+     * @throws \Cake\Core\Exception\CakeException When attempting to decode gzip content without gzdecode.
      */
     protected function _decodeGzipBody(string $body): string
     {
-        if (!function_exists('gzinflate')) {
-            throw new CakeException('Cannot decompress gzip response body without gzinflate()');
+        // Responses to HEAD requests and 304 responses have the header, but no body.
+        if ($body === '') {
+            return '';
         }
-        $offset = 0;
-        // Look for gzip 'signature'
-        if (str_starts_with($body, "\x1f\x8b")) {
-            $offset = 2;
+        if (!function_exists('gzdecode')) {
+            throw new CakeException('Cannot decompress gzip response body without gzdecode()');
         }
-        // Check the format byte
-        if (substr($body, $offset, 1) === "\x08") {
-            return (string)gzinflate(substr($body, $offset + 8));
+        // Look for gzip 'signature' and the format byte
+        if (!str_starts_with($body, "\x1f\x8b\x08")) {
+            throw new CakeException('Invalid gzip response');
         }
 
-        throw new CakeException('Invalid gzip response');
+        return (string)gzdecode($body);
     }
 
     /**
