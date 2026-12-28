@@ -17,7 +17,7 @@ class DefinitionTest extends TestCase
 {
     public function testDefinitionResolvesClosureWithDefinedArgs(): void
     {
-        $definition = new Definition('callable', function (...$args) {
+        $definition = new Definition('callable', function (...$args): string {
             return implode(' ', $args);
         });
 
@@ -28,7 +28,7 @@ class DefinitionTest extends TestCase
 
     public function testDefinitionResolvesClosureReturningRawArgument(): void
     {
-        $definition = new Definition('callable', function () {
+        $definition = new Definition('callable', function (): StringArgument {
             return new StringArgument('hello world');
         });
 

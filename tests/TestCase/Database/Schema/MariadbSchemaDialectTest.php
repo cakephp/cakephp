@@ -65,7 +65,7 @@ class MariadbSchemaDialectTest extends MysqlSchemaDialectTest
     {
         $driver = Mockery::mock(Mariadb::class)->makePartial();
         $driver->shouldReceive('connect')->once();
-        $driver->shouldReceive('quoteIdentifier')->andReturnUsing(fn($v) => "`{$v}`");
+        $driver->shouldReceive('quoteIdentifier')->andReturnUsing(fn($v): string => "`{$v}`");
 
         $statement = Mockery::mock(StatementInterface::class);
         $statement->shouldReceive('fetchAll')->with('assoc')->andReturn([[
@@ -402,7 +402,7 @@ SQL;
     {
         $cases = array_filter(
             parent::columnSqlProvider(),
-            fn(array $case) => !str_contains($case[2], ' SRID '),
+            fn(array $case): bool => !str_contains($case[2], ' SRID '),
         );
 
         return array_merge($cases, [
@@ -559,7 +559,7 @@ SQL;
 
         $this->pdo = Mockery::mock(PDOMocked::class);
         $this->pdo->shouldReceive('quote')
-            ->andReturnUsing(function ($value) {
+            ->andReturnUsing(function ($value): string {
                 return "'{$value}'";
             });
 

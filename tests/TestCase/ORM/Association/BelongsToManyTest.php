@@ -674,7 +674,7 @@ class BelongsToManyTest extends TestCase
 
         $joint->shouldReceive('save')
             ->once()
-            ->andReturnUsing(function (EntityInterface $e) {
+            ->andReturnUsing(function (EntityInterface $e): EntityInterface {
                 $this->assertSame('Plugin.ArticlesTags', $e->getSource());
 
                 return $e;
@@ -1435,7 +1435,7 @@ class BelongsToManyTest extends TestCase
         $table->belongsToMany('Tags');
         $result = $table
             ->find()
-            ->contain(['Tags' => function (SelectQuery $q) {
+            ->contain(['Tags' => function (SelectQuery $q): SelectQuery {
                 return $q->select(['id']);
             }])
             ->first();
@@ -1468,7 +1468,7 @@ class BelongsToManyTest extends TestCase
         $table->belongsToMany('Tags');
         $result = $table
             ->find()
-            ->contain(['Tags' => function (SelectQuery $q) {
+            ->contain(['Tags' => function (SelectQuery $q): SelectQuery {
                 return $q->select(['two' => $q->expr('1 + 1')])->enableAutoFields();
             }])
             ->first();
@@ -1537,7 +1537,7 @@ class BelongsToManyTest extends TestCase
             'conditions' => ['SpecialTags.highlighted' => true],
             'through' => 'SpecialTags',
         ]);
-        $query = $table->find()->matching('Tags', function (SelectQuery $q) {
+        $query = $table->find()->matching('Tags', function (SelectQuery $q): SelectQuery {
             return $q->where(['Tags.name' => 'tag1']);
         });
         $results = $query->toArray();
@@ -1555,7 +1555,7 @@ class BelongsToManyTest extends TestCase
             'conditions' => [new QueryExpression("name LIKE 'tag%'")],
             'through' => 'SpecialTags',
         ]);
-        $query = $table->find()->matching('Tags', function (SelectQuery $q) {
+        $query = $table->find()->matching('Tags', function (SelectQuery $q): SelectQuery {
             return $q->where(['Tags.name' => 'tag1']);
         });
         $results = $query->toArray();
@@ -1573,7 +1573,7 @@ class BelongsToManyTest extends TestCase
             'conditions' => ['SpecialTags.highlighted' => true],
             'through' => 'SpecialTags',
         ]);
-        $query = $table->Tags->find()->matching('Articles', function (SelectQuery $query) {
+        $query = $table->Tags->find()->matching('Articles', function (SelectQuery $query): SelectQuery {
             return $query->where(['Articles.id' => 1]);
         });
         // The inner join on special_tags excludes the results.

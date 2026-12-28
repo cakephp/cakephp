@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Database\QueryTests;
 
 use Cake\Database\Driver\Postgres;
+use Cake\Database\Expression\CaseStatementExpression;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\Query;
 use Cake\Database\Query\SelectQuery;
@@ -158,13 +159,13 @@ class CaseExpressionQueryTest extends TestCase
             ->select(['article_id', 'user_id'])
             ->from('comments')
             ->orderByAsc('comments.article_id')
-            ->orderByDesc(function (QueryExpression $exp, Query $query) {
+            ->orderByDesc(function (QueryExpression $exp, Query $query): CaseStatementExpression {
                 return $query->expr()
                     ->case($query->identifier('comments.article_id'))
                     ->when(1)
                     ->then($query->identifier('comments.user_id'));
             })
-            ->orderByAsc(function (QueryExpression $exp, Query $query) {
+            ->orderByAsc(function (QueryExpression $exp, Query $query): CaseStatementExpression {
                 return $query->expr()
                     ->case($query->identifier('comments.article_id'))
                     ->when(2)
@@ -208,7 +209,7 @@ class CaseExpressionQueryTest extends TestCase
             ->from('articles')
             ->leftJoin('comments', ['comments.article_id = articles.id'])
             ->groupBy(['articles.id', 'articles.title'])
-            ->having(function (QueryExpression $exp, Query $query) {
+            ->having(function (QueryExpression $exp, Query $query): QueryExpression {
                 $expression = $query->expr()
                     ->case()
                     ->when(['comments.published' => 'Y'])

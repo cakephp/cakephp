@@ -86,7 +86,7 @@ PHP;
             "Caf\xc3\xa9 \303\251",
             "one\ttwo\nthree",
         ];
-        $msgids = array_map(fn(Message $message) => $message->getMsgid(), $catalog->getMessages());
+        $msgids = array_map(fn(Message $message): string => $message->getMsgid(), $catalog->getMessages());
         $this->assertSame($expected, $msgids);
     }
 

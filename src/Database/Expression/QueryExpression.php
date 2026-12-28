@@ -650,7 +650,7 @@ class QueryExpression implements ExpressionInterface, Countable
      */
     public function hasNestedExpression(): bool
     {
-        return array_any($this->conditions, fn($c) => $c instanceof ExpressionInterface);
+        return array_any($this->conditions, fn($c): bool => $c instanceof ExpressionInterface);
     }
 
     /**
