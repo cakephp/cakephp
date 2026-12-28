@@ -148,7 +148,7 @@ trait CookieCryptTrait
      * @params string|null $name The name of the cookie.
      * @return array|string Decoded values.
      */
-    protected function _decode(string $value, $encrypt, ?string $key, ?string $name = null): array|string
+    protected function _decode(string $value, $encrypt, ?string $key, ?string $name = null)
     {
         if (!$encrypt) {
             return $this->_explode($value);
