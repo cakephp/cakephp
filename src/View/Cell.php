@@ -159,12 +159,12 @@ abstract class Cell implements EventDispatcherInterface, Stringable
                 $reflect = new ReflectionMethod($this, $this->action);
                 $reflect->invokeArgs($this, $this->args);
                 $this->dispatchEvent('Cell.afterAction', [$this, $this->action, $this->args]);
-            } catch (ReflectionException) {
+            } catch (ReflectionException $e) {
                 throw new BadMethodCallException(sprintf(
                     'Class `%s` does not have a `%s` method.',
                     static::class,
                     $this->action,
-                ));
+                ), previous: $e);
             }
 
             $builder = $this->viewBuilder();
