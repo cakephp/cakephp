@@ -81,8 +81,6 @@ class EagerLoader
 
     /**
      * Another EagerLoader instance that will be used for 'matching' associations.
-     *
-     * @var \Cake\ORM\EagerLoader|null
      */
     protected ?self $matching = null;
 
