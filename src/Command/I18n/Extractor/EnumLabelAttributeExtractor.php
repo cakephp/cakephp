@@ -122,7 +122,7 @@ class EnumLabelAttributeExtractor implements ExtractorInterface
             }
 
             if ($waitingForName && $type === T_STRING) {
-                return $namespace !== '' ? $namespace . '\\' . $value : $value;
+                return $namespace === '' ? $value : $namespace . '\\' . $value;
             }
 
             if ($waitingForName) {

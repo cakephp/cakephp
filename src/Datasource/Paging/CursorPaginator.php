@@ -187,7 +187,7 @@ class CursorPaginator extends NumericPaginator
         $pagingParams = $this->buildParams($data);
         $pagingParams['hasNextPage'] = $nextCursor !== null;
         $pagingParams['hasPrevPage'] = $prevCursor !== null;
-        $pagingParams['cursor'] = $cursor !== null ? $data['options']['cursor'] : null;
+        $pagingParams['cursor'] = $cursor === null ? null : $data['options']['cursor'];
         $pagingParams['nextCursor'] = $nextCursor;
         $pagingParams['prevCursor'] = $prevCursor;
 

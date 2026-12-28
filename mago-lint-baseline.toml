@@ -61,12 +61,6 @@ message = "Unsafe use of error control operator `@`."
 count = 4
 
 [[issues]]
-file = "src/Cache/Engine/RedisEngine.php"
-code = "no-negated-ternary"
-message = "Negated ternary condition."
-count = 1
-
-[[issues]]
 file = "src/Collection/CollectionInterface.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
@@ -142,12 +136,6 @@ count = 2
 file = "src/Collection/Iterator/TreeIterator.php"
 code = "prefer-static-closure"
 message = "This closure does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
-file = "src/Command/I18n/Extractor/EnumLabelAttributeExtractor.php"
-code = "no-negated-ternary"
-message = "Negated ternary condition."
 count = 1
 
 [[issues]]
@@ -698,12 +686,6 @@ count = 2
 
 [[issues]]
 file = "src/Datasource/Paging/CursorPaginator.php"
-code = "no-negated-ternary"
-message = "Negated ternary condition."
-count = 1
-
-[[issues]]
-file = "src/Datasource/Paging/CursorPaginator.php"
 code = "prefer-static-closure"
 message = "This arrow function does not use `$this` and should be declared static."
 count = 1
@@ -820,12 +802,6 @@ count = 1
 file = "src/Form/FormProtector.php"
 code = "prefer-static-closure"
 message = "This closure does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
-file = "src/Http/Client/Adapter/Curl.php"
-code = "no-nested-ternary"
-message = "Nested ternary expressions are confusing due to PHP's operator associativity rules."
 count = 1
 
 [[issues]]
@@ -1649,12 +1625,6 @@ file = "src/View/Helper/TreeHelper.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
 count = 3
-
-[[issues]]
-file = "src/View/Helper/TreeHelper.php"
-code = "no-negated-ternary"
-message = "Negated ternary condition."
-count = 1
 
 [[issues]]
 file = "src/View/StringTemplate.php"
