@@ -83,9 +83,16 @@
         },
         "policy": {
             "advisories": {
-                "ignore-id": [
-                    "PKSA-yzqp-9p72-qzk2", "PKSA-yg4s-vh6g-jnyh", "PKSA-wdyb-c3m7-9v88"
-                ]
+                "ignore-id": {
+                    "PKSA-yzqp-9p72-qzk2": {
+                        "on-audit": false,
+                        "reason": "No patched Diactoros 2.x release is available."
+                    },
+                    "PKSA-yg4s-vh6g-jnyh": {
+                        "on-audit": false,
+                        "reason": "Diactoros releases with this fix require PHP 8.0 or higher."
+                    }
+                }
             }
         }
     },
