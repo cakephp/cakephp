@@ -21,6 +21,8 @@ use Cake\Database\Query\SelectQuery;
 use Cake\Datasource\ConnectionManager;
 use Cake\TestSuite\TestCase;
 
+use function Cake\Database\Expression\func;
+
 /**
  * Tests AggregateExpression queries
  */
@@ -59,7 +61,7 @@ class AggregatesQueryTest extends TestCase
 
         $query = new SelectQuery($this->connection);
         $result = $query
-            ->select(['num_rows' => $query->func()->count('*')->filter(['article_id' => 2])])
+            ->select(['num_rows' => func()->count('*')->filter(['article_id' => 2])])
             ->from('comments')
             ->execute()
             ->fetchAll('assoc');

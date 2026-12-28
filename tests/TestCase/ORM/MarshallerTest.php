@@ -16,7 +16,6 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\ORM;
 
-use Cake\Database\Expression\IdentifierExpression;
 use Cake\Event\EventInterface;
 use Cake\I18n\DateTime;
 use Cake\ORM\Association;
@@ -31,7 +30,7 @@ use TestApp\Model\Entity\OpenTag;
 use TestApp\Model\Entity\ProtectedArticle;
 use TestApp\Model\Table\GreedyCommentsTable;
 
-use function Cake\Database\Expression\greaterThanOrEquals;
+use function Cake\Database\Expression\{greaterThanOrEquals, identifier};
 
 /**
  * Marshaller test case
@@ -2006,9 +2005,7 @@ class MarshallerTest extends TestCase
 
         // Adding a forced join to have another table with the same column names
         $this->articles->Tags->getEventManager()->on('Model.beforeFind', function ($e, $query): void {
-            $left = new IdentifierExpression('Tags.id');
-            $right = new IdentifierExpression('a.id');
-            $query->leftJoin(['a' => 'tags'], $query->expr()->equals($left, $right));
+            $query->leftJoin(['a' => 'tags'], ['Tags.id' => identifier('a.id')]);
         });
 
         $marshall = new Marshaller($this->articles);

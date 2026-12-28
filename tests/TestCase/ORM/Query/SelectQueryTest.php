@@ -27,7 +27,6 @@ use Cake\Database\Enum\DriverFeature;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\CommonTableExpression;
 use Cake\Database\Expression\FunctionExpression;
-use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Expression\OrderByExpression;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\StatementInterface;
@@ -53,7 +52,7 @@ use TestApp\Model\Table\ArticlesTable;
 use TestApp\Model\Table\AuthorsTable;
 use TestApp\Model\Table\TagsTable;
 
-use function Cake\Database\Expression\{equals, greaterThan, greaterThanOrEquals, notEquals};
+use function Cake\Database\Expression\{equals, expr, func, greaterThan, greaterThanOrEquals, identifier, notEquals};
 
 /**
  * Tests SelectQuery class
@@ -972,13 +971,13 @@ class SelectQueryTest extends TestCase
 
         $this->assertEquals(['field_a', 'field_b'], $query->clause('select'));
 
-        $expected = new QueryExpression($options['conditions'], $typeMap);
+        $expected = expr($options['conditions'], $typeMap);
         $result = $query->clause('where');
         $this->assertEquals($expected, $result);
 
         $this->assertEquals(1, $query->clause('limit'));
 
-        $expected = new QueryExpression(['a > b'], $typeMap);
+        $expected = expr(['a > b'], $typeMap);
         $result = $query->clause('join');
         $this->assertEquals([
             'table_a' => ['alias' => 'table_a', 'type' => 'INNER', 'conditions' => $expected],
@@ -990,7 +989,7 @@ class SelectQueryTest extends TestCase
         $this->assertEquals(5, $query->clause('offset'));
         $this->assertEquals(['field_a'], $query->clause('group'));
 
-        $expected = new QueryExpression($options['having'], $typeMap);
+        $expected = expr($options['having'], $typeMap);
         $this->assertEquals($expected, $query->clause('having'));
 
         $expected = ['articles' => []];
@@ -1016,7 +1015,7 @@ class SelectQueryTest extends TestCase
             'foo__id' => 'integer',
         ]);
 
-        $expected = new QueryExpression($options['where'], $typeMap);
+        $expected = expr($options['where'], $typeMap);
         $result = $query->clause('where');
         $this->assertEquals($expected, $result);
 
@@ -1647,11 +1646,11 @@ class SelectQueryTest extends TestCase
 
         $counter = $table->ArticlesTags->find();
         $counter->select([
-            'total' => $counter->func()->count('*'),
+            'total' => func()->count('*'),
         ])
             ->where([
                 'ArticlesTags.tag_id' => 1,
-                'ArticlesTags.article_id' => new IdentifierExpression('Articles.id'),
+                'ArticlesTags.article_id' => identifier('Articles.id'),
             ]);
 
         $result = $table->find('all')
@@ -1674,7 +1673,7 @@ class SelectQueryTest extends TestCase
         $table = $this->getTableLocator()->get('Articles');
         $query = $table->find();
         $query->select([
-            'title' => $query->func()->concat(
+            'title' => func()->concat(
                 ['title' => 'identifier', 'test'],
                 ['string'],
             ),
@@ -1757,7 +1756,7 @@ class SelectQueryTest extends TestCase
     {
         $table = $this->getTableLocator()->get('articles');
         $query = $table->find('all');
-        $query->select(['author_id', 's' => $query->func()->sum('id')])
+        $query->select(['author_id', 's' => func()->sum('id')])
             ->groupBy(['author_id']);
         $result = $query->count();
         $this->assertSame(2, $result);
@@ -1831,7 +1830,7 @@ class SelectQueryTest extends TestCase
                         ->union($table->find()->select(['grp'])->where(['id' => 3])),
                     'intersect' => $query->select(['grp'])
                         ->intersect($table->find()->select(['grp'])->where(['id' => 3])),
-                    'expression field' => $query->select(['next' => $query->expr('grp + 1')]),
+                    'expression field' => $query->select(['next' => expr('grp + 1')]),
                     'nested order' => $query->orderBy(fn(QueryExpression $exp): QueryExpression => $exp->add(['grp' => 1])),
                 };
                 if ($type === 'nested order') {
@@ -1861,7 +1860,7 @@ class SelectQueryTest extends TestCase
         $table = $this->getTableLocator()->get('articles');
         $query = $table->find('all');
         $query
-            ->select(['author_id', 's' => $query->func()->sum('id')])
+            ->select(['author_id', 's' => func()->sum('id')])
             ->where(['id' => greaterThan(2)])
             ->groupBy(['author_id'])
             ->counter(function ($q) use ($query) {
@@ -1882,7 +1881,7 @@ class SelectQueryTest extends TestCase
         $table = $this->getTableLocator()->get('articles');
         $query = $table->selectQuery();
 
-        $query->select(['s' => $query->func()->rand()]);
+        $query->select(['s' => func()->rand()]);
         $result = $query
             ->all()
             ->extract('s')
@@ -1905,7 +1904,7 @@ class SelectQueryTest extends TestCase
         for ($i = 0; $i < 3; $i++) {
             $query = $table->selectQuery();
             $values[] = $query
-                ->select(['s' => $query->func()->rand()])
+                ->select(['s' => func()->rand()])
                 ->limit(1)
                 ->all()
                 ->extract('s')
@@ -1939,7 +1938,7 @@ class SelectQueryTest extends TestCase
         $table = $this->getTableLocator()->get('articles');
 
         $query = $table->updateQuery();
-        $result = $query->update($query->expr('articles, authors'))
+        $result = $query->update(expr('articles, authors'))
             ->set(['title' => 'First'])
             ->where(['articles.author_id = authors.id'])
             ->andWhere(['authors.name' => 'mariano'])
@@ -2781,7 +2780,7 @@ class SelectQueryTest extends TestCase
         $result = $table->find()
             ->contain(['Authors' => function (SelectQuery $q): SelectQuery {
                 return $q->select([
-                    'author' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
+                    'author' => func()->concat(['Authors.name' => 'identifier', '!']),
                 ]);
             }])
             ->where(['Articles.id' => 1])
@@ -2802,7 +2801,7 @@ class SelectQueryTest extends TestCase
             ->select(['Articles.id', 'Articles.author_id', 'Authors.name'])
             ->contain(['Authors' => function (SelectQuery $q): SelectQuery {
                 return $q->select([
-                    'author_label' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
+                    'author_label' => func()->concat(['Authors.name' => 'identifier', '!']),
                 ]);
             }])
             ->where(['Articles.id' => 1])
@@ -2827,7 +2826,7 @@ class SelectQueryTest extends TestCase
             ->contain([
                 'Articles' => function (SelectQuery $q): SelectQuery {
                     return $q->select([
-                        'article_label' => $q->func()->concat(['Articles.title' => 'identifier', '!']),
+                        'article_label' => func()->concat(['Articles.title' => 'identifier', '!']),
                     ]);
                 },
                 'Articles.Authors',
@@ -2855,7 +2854,7 @@ class SelectQueryTest extends TestCase
                 'Articles' => function (SelectQuery $q): SelectQuery {
                     return $q
                         ->select([
-                            'article_label' => $q->func()->concat(['Articles.title' => 'identifier', '!']),
+                            'article_label' => func()->concat(['Articles.title' => 'identifier', '!']),
                         ])
                         ->contain('Authors');
                 },
@@ -2880,7 +2879,7 @@ class SelectQueryTest extends TestCase
             ->contain(['Authors' => function (SelectQuery $q): SelectQuery {
                 return $q
                     ->select([
-                        'author_label' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
+                        'author_label' => func()->concat(['Authors.name' => 'identifier', '!']),
                     ])
                     ->formatResults(function (CollectionInterface $authors): CollectionInterface {
                         return $authors->map(function (EntityInterface $author): EntityInterface {
@@ -2909,7 +2908,7 @@ class SelectQueryTest extends TestCase
         $result = $table->find()
             ->matching('Authors', function (SelectQuery $q): SelectQuery {
                 return $q->select([
-                    'author_label' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
+                    'author_label' => func()->concat(['Authors.name' => 'identifier', '!']),
                 ]);
             })
             ->where(['Articles.id' => 1])
@@ -2930,7 +2929,7 @@ class SelectQueryTest extends TestCase
         $result = $table->find()
             ->contain(['Authors' => function (SelectQuery $q): SelectQuery {
                 return $q->select([
-                    'Authors__full_name' => $q->func()->concat(['Authors.name' => 'identifier', '!']),
+                    'Authors__full_name' => func()->concat(['Authors.name' => 'identifier', '!']),
                 ]);
             }])
             ->where(['Articles.id' => 1])
@@ -3119,7 +3118,7 @@ class SelectQueryTest extends TestCase
             ->join([
                 'person' => [
                     'table' => 'authors',
-                    'conditions' => [$query->expr()->equalFields('person.id', 'articles.author_id')],
+                    'conditions' => ['person.id' => identifier('articles.author_id')],
                 ],
             ])
             ->orderBy(['articles.id' => 'ASC'])
@@ -3663,9 +3662,7 @@ class SelectQueryTest extends TestCase
         $table->belongsTo('authors');
         $result = $table
             ->find()
-            ->select(function ($q): array {
-                return ['foo' => $q->expr('1 + 1')];
-            })
+            ->select(['foo' => expr('1 + 1')])
             ->select($table)
             ->select($table->authors)
             ->contain(['authors'])
@@ -3673,9 +3670,7 @@ class SelectQueryTest extends TestCase
 
         $expected = $table
             ->find()
-            ->select(function ($q): array {
-                return ['foo' => $q->expr('1 + 1')];
-            })
+            ->select(['foo' => expr('1 + 1')])
             ->enableAutoFields()
             ->contain(['authors'])
             ->first();
@@ -4229,10 +4224,10 @@ class SelectQueryTest extends TestCase
         $results = $query
             ->select([
                 'posts.author_id',
-                'post_count' => $query->func()->count('posts.id'),
+                'post_count' => func()->count('posts.id'),
             ])
             ->groupBy(['posts.author_id'])
-            ->having([$query->expr()->greaterThanOrEquals('post_count', 2, 'integer')])
+            ->having(['post_count' => greaterThanOrEquals(2, 'integer')])
             ->enableHydration(false)
             ->toArray();
 
@@ -4266,20 +4261,13 @@ class SelectQueryTest extends TestCase
 
         $table = $this->getTableLocator()->get('Articles');
 
-        $cteQuery = $table
-            ->find()
-            ->select(function (SelectQuery $query) use ($table): array {
-                $columns = $table->getSchema()->columns();
-
-                return array_combine($columns, $columns) + [
-                    'row_num' => $query
-                        ->func()
-                        ->rowNumber()
-                        ->over()
-                        ->partition('author_id')
-                        ->orderBy(['id' => 'ASC']),
-                ];
-            });
+        $columns = $table->getSchema()->columns();
+        $cteQuery = $table->find()->select(array_combine($columns, $columns) + [
+            'row_num' => func()->rowNumber()
+                ->over()
+                ->partition('author_id')
+                ->orderBy(['id' => 'ASC']),
+        ]);
 
         $query = $table
             ->unhydratedFind()

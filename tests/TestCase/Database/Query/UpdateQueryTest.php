@@ -21,8 +21,6 @@ use Cake\Database\Driver\Postgres;
 use Cake\Database\Driver\Sqlite;
 use Cake\Database\Driver\Sqlserver;
 use Cake\Database\Exception\DatabaseException;
-use Cake\Database\Expression\IdentifierExpression;
-use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ExpressionInterface;
 use Cake\Database\Query\SelectQuery;
 use Cake\Database\Query\UpdateQuery;
@@ -34,7 +32,7 @@ use Cake\TestSuite\TestCase;
 use DateTime;
 use Mockery;
 
-use function Cake\Database\Expression\{equals, notEquals, notIn};
+use function Cake\Database\Expression\{equals, expr, func, identifier, notEquals, notIn};
 
 /**
  * Tests UpdateQuery class
@@ -196,7 +194,7 @@ class UpdateQueryTest extends TestCase
         $subquery
             ->select('created')
             ->from(['c' => 'comments'])
-            ->where(['c.id' => new IdentifierExpression('comments.id')]);
+            ->where(['c.id' => identifier('comments.id')]);
 
         $query = new UpdateQuery($this->connection);
         $query->update('comments')
@@ -278,7 +276,7 @@ class UpdateQueryTest extends TestCase
      */
     public function testUpdateExpression(): void
     {
-        $expression = new QueryExpression(['post_count = post_count + 10']);
+        $expression = expr(['post_count = post_count + 10']);
         $query = new UpdateQuery($this->connection);
         $query
             ->update('counter_cache_users')
@@ -309,7 +307,7 @@ class UpdateQueryTest extends TestCase
                     'AND' => [
                         'b.name' => notIn(['foo', 'bar']),
                         'OR' => [
-                            $query->expr()->equals(new IdentifierExpression('c.name'), 'zap'),
+                            $query->expr()->equals(identifier('c.name'), 'zap'),
                             'd.name' => 'baz',
                             new SelectQuery($this->connection)->select(['e.name'])->where(['e.name' => 'oof']),
                         ],
@@ -399,7 +397,7 @@ class UpdateQueryTest extends TestCase
     public function testCloneUpdateExpression(): void
     {
         $query = new UpdateQuery($this->connection);
-        $query->update($query->expr('update'));
+        $query->update(expr('update'));
 
         $clause = $query->clause('update');
         $clauseClone = (clone $query)->clause('update');
@@ -417,7 +415,7 @@ class UpdateQueryTest extends TestCase
         $query = new UpdateQuery($this->connection);
         $query
             ->update('table')
-            ->set(['column' => $query->expr('value')]);
+            ->set(['column' => expr('value')]);
 
         $clause = $query->clause('set');
         $clauseClone = (clone $query)->clause('set');
@@ -461,7 +459,7 @@ class UpdateQueryTest extends TestCase
         $result = $query
             ->update('authors')
             ->set('name', 'mark')
-            ->modifier([$query->expr('TOP 10 PERCENT')]);
+            ->modifier([expr('TOP 10 PERCENT')]);
         $this->assertQuotedQuery(
             'UPDATE TOP 10 PERCENT <authors> SET <name> = :c0',
             $result->sql(),
@@ -522,7 +520,7 @@ class UpdateQueryTest extends TestCase
 
         $query = new SelectQuery($this->connection);
         $query
-            ->select(['score' => $query->func()->jsonValue('comment', '$.scores[1]')])
+            ->select(['score' => func()->jsonValue('comment', '$.scores[1]')])
             ->from('comments')
             ->where(['id' => 1])
             ->getSelectTypeMap()->setTypes(['score' => 'integer']);

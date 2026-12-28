@@ -18,7 +18,6 @@ namespace Cake\Test\TestCase\ORM\Rule;
 
 use Cake\Core\Configure;
 use Cake\Database\Exception\DatabaseException;
-use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Event\Event;
 use Cake\ORM\Association\HasMany;
@@ -32,6 +31,8 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
 use TestApp\Model\Table\ArticlesTable;
+
+use function Cake\Database\Expression\{identifier, notEquals};
 
 /**
  * Tests the LinkConstraint rule.
@@ -605,12 +606,7 @@ class LinkConstraintTest extends TestCase
                 $subQuery = $connection
                     ->selectQuery(['RecentComments.id'])
                     ->from(['RecentComments' => 'comments'])
-                    ->where(function (QueryExpression $exp): QueryExpression {
-                        return $exp->equals(
-                            new IdentifierExpression('Articles.id'),
-                            new IdentifierExpression('RecentComments.article_id'),
-                        );
-                    })
+                    ->where(['Articles.id' => identifier('RecentComments.article_id')])
                     ->orderBy(['RecentComments.created' => 'DESC'])
                     ->limit(1);
 
@@ -641,12 +637,7 @@ class LinkConstraintTest extends TestCase
                 $subQuery = $connection
                     ->selectQuery(['RecentComments.id'])
                     ->from(['RecentComments' => 'comments'])
-                    ->where(function (QueryExpression $exp): QueryExpression {
-                        return $exp->equals(
-                            new IdentifierExpression('Articles.id'),
-                            new IdentifierExpression('RecentComments.article_id'),
-                        );
-                    })
+                    ->where(['Articles.id' => identifier('RecentComments.article_id')])
                     ->orderBy(['RecentComments.created' => 'DESC'])
                     ->limit(1);
 
@@ -735,12 +726,7 @@ class LinkConstraintTest extends TestCase
     {
         $Articles = $this->getTableLocator()->get('Articles');
         $Articles->hasOne('Comments', [
-            'conditions' => function (QueryExpression $exp): QueryExpression {
-                return $exp->notEquals(
-                    new IdentifierExpression('Comments.published'),
-                    new IdentifierExpression('Articles.published'),
-                );
-            },
+            'conditions' => ['Comments.published' => notEquals(identifier('Articles.published'))],
         ]);
 
         $article = $Articles->save($Articles->newEntity([
@@ -771,12 +757,7 @@ class LinkConstraintTest extends TestCase
     {
         $Articles = $this->getTableLocator()->get('Articles');
         $Articles->hasOne('Comments', [
-            'conditions' => function (QueryExpression $exp): QueryExpression {
-                return $exp->equals(
-                    new IdentifierExpression('Comments.published'),
-                    new IdentifierExpression('Articles.published'),
-                );
-            },
+            'conditions' => ['Comments.published' => identifier('Articles.published')],
         ]);
 
         $rulesChecker = $Articles->rulesChecker();

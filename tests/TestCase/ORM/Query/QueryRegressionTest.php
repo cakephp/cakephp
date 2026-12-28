@@ -20,7 +20,6 @@ use Cake\Database\Driver\Mariadb;
 use Cake\Database\Driver\Sqlserver;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\ComparisonExpression;
-use Cake\Database\Expression\QueryExpression;
 use Cake\Datasource\EntityInterface;
 use Cake\Event\EventInterface;
 use Cake\I18n\DateTime;
@@ -36,7 +35,8 @@ use TestApp\Model\Table\ArticlesTable;
 use TestApp\Model\Table\TagsTable;
 
 use function Cake\Collection\collection;
-use function Cake\Database\Expression\{greaterThan, greaterThanOrEquals, in, lessThan, like, notEquals, notIn};
+use function Cake\Database\Expression\{expr, func, greaterThan, greaterThanOrEquals, identifier};
+use function Cake\Database\Expression\{in, lessThan, like, notEquals, notIn};
 
 /**
  * Contains regression test for the Query builder
@@ -402,7 +402,7 @@ class QueryRegressionTest extends TestCase
     {
         $articles = $this->getTableLocator()->get('Articles');
         $article = $articles->newEmptyEntity();
-        $article->title = new QueryExpression("SELECT 'jose'");
+        $article->title = expr("SELECT 'jose'");
         $this->assertSame($article, $articles->save($article));
     }
 
@@ -801,7 +801,7 @@ class QueryRegressionTest extends TestCase
         $driver->enableAutoQuoting(true);
         $query = $articles->find();
         $query->select([
-            'sumUsers' => $articles->find()->func()->sum('author_id'),
+            'sumUsers' => func()->sum('author_id'),
         ]);
         $driver->enableAutoQuoting($restore);
 
@@ -1007,7 +1007,7 @@ class QueryRegressionTest extends TestCase
         $query = $table->find()->contain([
             'Comments' => function ($q) {
                 return $q->select([
-                    'concat' => $q->func()->concat(['red', 'blue']),
+                    'concat' => func()->concat(['red', 'blue']),
                     'user_id',
                 ]);
             }])
@@ -1068,18 +1068,10 @@ class QueryRegressionTest extends TestCase
     public function testSubqueryInSelectExpression(): void
     {
         $table = $this->getTableLocator()->get('Comments');
+        $allCommentsCount = $table->find()->select(func()->count('*'));
+        $countToFloat = expr([func()->count('*'), '1.0'], conjunction: '*');
         $ratio = $table->find()
-            ->select(function ($query) use ($table): array {
-                $allCommentsCount = $table->find()->select($query->func()->count('*'));
-                $countToFloat = $query->expr([$query->func()->count('*'), '1.0'])->setConjunction('*');
-
-                return [
-                    'ratio' => $query
-                        ->expr($countToFloat)
-                        ->add($allCommentsCount)
-                        ->setConjunction('/'),
-                ];
-            })
+            ->select(['ratio' => expr([$countToFloat, $allCommentsCount], conjunction: '/')])
             ->where(['user_id' => 1])
             ->first()
             ->ratio;
@@ -1117,7 +1109,7 @@ class QueryRegressionTest extends TestCase
         $query = $table->find();
         $query->select([
             'id',
-            'coalesced' => $query->func()->coalesce(
+            'coalesced' => func()->coalesce(
                 ['published' => 'identifier', -1],
                 ['integer'],
             ),
@@ -1139,7 +1131,7 @@ class QueryRegressionTest extends TestCase
         $table = $this->getTableLocator()->get('Comments');
         $query = $table->find();
         $query->select([
-            'max' => $query->func()->max('created', ['datetime']),
+            'max' => func()->max('created', ['datetime']),
         ]);
         $result = $query->all()->first();
         $this->assertEquals(new DateTime('2007-03-18 10:55:23'), $result['max']);
@@ -1156,12 +1148,12 @@ class QueryRegressionTest extends TestCase
         $table = $this->getTableLocator()->get('Comments');
         $query = $table->find();
 
-        $result = $query->select(['id' => $query->func()->min('id')])
+        $result = $query->select(['id' => func()->min('id')])
             ->first();
         $this->assertSame(1.0, $result['id']);
 
         $query = $table->find();
-        $result = $query->select(['id' => $query->func()->min('id', ['boolean'])])
+        $result = $query->select(['id' => func()->min('id', ['boolean'])])
             ->first();
         $this->assertTrue($result['id']);
     }
@@ -1419,7 +1411,7 @@ class QueryRegressionTest extends TestCase
             ->select(['content' => 'comment'])
             ->where(['id' => lessThan(3)]);
 
-        $order = $query->func()->concat(['content' => 'literal', 'test']);
+        $order = func()->concat(['content' => 'literal', 'test']);
 
         $query->select(['inside.content'])
             ->from(['inside' => $inner->unionAll($inner2)])
@@ -1486,7 +1478,7 @@ class QueryRegressionTest extends TestCase
         $table = $this->getTableLocator()->get('Comments');
         $table->updateAll(['updated' => DateTime::now()->addDays(2)], ['id' => 6]);
         $query = $table->find();
-        $result = $query->where(['updated' => greaterThan($query->func()->now('datetime'))])->first();
+        $result = $query->where(['updated' => greaterThan(func()->now('datetime'))])->first();
         $this->assertSame(6, $result->id);
     }
 
@@ -1551,20 +1543,15 @@ class QueryRegressionTest extends TestCase
     {
         $table = $this->getTableLocator()->get('Articles');
 
-        $query = $table
-            ->find()
-            ->select(function (SelectQuery $q) use ($table): array {
-                return [
-                    'value' => $q
-                        ->func()
-                        ->ABS([
-                            $table
-                                ->getConnection()
-                                ->selectQuery(-1),
-                        ])
-                        ->setReturnType('integer'),
-                ];
-            });
+        $query = $table->find()->select([
+            'value' => func()
+                ->ABS([
+                    $table
+                        ->getConnection()
+                        ->selectQuery(-1),
+                ])
+                ->setReturnType('integer'),
+        ]);
 
         $result = $query->first()->get('value');
         $this->assertSame(1, $result);
@@ -1578,21 +1565,15 @@ class QueryRegressionTest extends TestCase
         $table = $this->getTableLocator()->get('Articles');
         $table->belongsTo('Authors');
 
-        $query = $table
-            ->find()
-            ->select(function (SelectQuery $q) use ($table): array {
-                return [
-                    'value' => $q->func()->UPPER([
-                        $table
-                            ->getAssociation('Authors')
-                            ->find()
-                            ->select(['Authors.name'])
-                            ->where(function (QueryExpression $exp): QueryExpression {
-                                return $exp->equalFields('Authors.id', 'Articles.author_id');
-                            }),
-                    ]),
-                ];
-            });
+        $query = $table->find()->select([
+            'value' => func()->UPPER([
+                $table
+                    ->getAssociation('Authors')
+                    ->find()
+                    ->select(['Authors.name'])
+                    ->where(['Authors.id' => identifier('Articles.author_id')]),
+            ]),
+        ]);
 
         $result = $query->first()->get('value');
         $this->assertSame('MARIANO', $result);
@@ -1605,24 +1586,19 @@ class QueryRegressionTest extends TestCase
     {
         $table = $this->getTableLocator()->get('Articles');
 
-        $query = $table
-            ->find()
-            ->select(function (SelectQuery $q) use ($table): array {
-                return [
-                    'value' => $q
-                        ->func()
-                        ->ROUND(
-                            [
-                                $table
-                                    ->getConnection()
-                                    ->selectQuery(1.23456),
-                                2,
-                            ],
-                            [null, 'integer'],
-                        )
-                        ->setReturnType('float'),
-                ];
-            });
+        $query = $table->find()->select([
+            'value' => func()
+                ->ROUND(
+                    [
+                        $table
+                            ->getConnection()
+                            ->selectQuery(1.23456),
+                        2,
+                    ],
+                    [null, 'integer'],
+                )
+                ->setReturnType('float'),
+        ]);
 
         $result = $query->first()->get('value');
         $this->assertSame(1.23, $result);
@@ -1641,22 +1617,16 @@ class QueryRegressionTest extends TestCase
             $table->getAssociation('Authors')->updateAll(['name' => null], ['id' => 3]),
         );
 
-        $query = $table
-            ->find()
-            ->select(function (SelectQuery $q) use ($table): array {
-                return [
-                    'value' => $q->func()->coalesce([
-                        $table
-                            ->getAssociation('Authors')
-                            ->find()
-                            ->select(['Authors.name'])
-                            ->where(function (QueryExpression $exp): QueryExpression {
-                                return $exp->equalFields('Authors.id', 'Articles.author_id');
-                            }),
-                        '1',
-                    ]),
-                ];
-            });
+        $query = $table->find()->select([
+            'value' => func()->coalesce([
+                $table
+                    ->getAssociation('Authors')
+                    ->find()
+                    ->select(['Authors.name'])
+                    ->where(['Authors.id' => identifier('Articles.author_id')]),
+                '1',
+            ]),
+        ]);
 
         $results = $query->all()->extract('value')->toArray();
         $this->assertEquals(['mariano', '1', 'mariano'], $results);
@@ -1670,20 +1640,16 @@ class QueryRegressionTest extends TestCase
         $table = $this->getTableLocator()->get('Articles');
         $table->belongsTo('Authors');
 
-        $query = $table
-            ->find()
-            ->select(function (SelectQuery $q) use ($table): array {
-                return [
-                    'value' => $q->func()->concat([
-                        $table
-                            ->getAssociation('Authors')
-                            ->find()
-                            ->select(['Authors.name'])
-                            ->where(['Authors.id' => 1]),
-                        ' appended',
-                    ]),
-                ];
-            });
+        $query = $table->find()->select([
+            'value' => func()->concat([
+                $table
+                    ->getAssociation('Authors')
+                    ->find()
+                    ->select(['Authors.name'])
+                    ->where(['Authors.id' => 1]),
+                ' appended',
+            ]),
+        ]);
 
         $result = $query->first()->get('value');
         $this->assertSame('mariano appended', $result);
@@ -1697,22 +1663,16 @@ class QueryRegressionTest extends TestCase
         $table = $this->getTableLocator()->get('Articles');
         $table->belongsTo('Authors');
 
-        $query = $table
-            ->find()
-            ->select(function (SelectQuery $q) use ($table): array {
-                return [
-                    'value' => $q->func()->concat([
-                        $table
-                            ->getAssociation('Authors')
-                            ->find()
-                            ->select(['Authors.name'])
-                            ->where(function (QueryExpression $exp): QueryExpression {
-                                return $exp->equalFields('Authors.id', 'Articles.author_id');
-                            }),
-                        ' appended',
-                    ]),
-                ];
-            });
+        $query = $table->find()->select([
+            'value' => func()->concat([
+                $table
+                    ->getAssociation('Authors')
+                    ->find()
+                    ->select(['Authors.name'])
+                    ->where(['Authors.id' => identifier('Articles.author_id')]),
+                ' appended',
+            ]),
+        ]);
 
         $result = $query->first()->get('value');
         $this->assertSame('mariano appended', $result);

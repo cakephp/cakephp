@@ -18,7 +18,6 @@ use Cake\Core\Exception\CakeException;
 use Cake\Database\Connection;
 use Cake\Database\Expression\CommonTableExpression;
 use Cake\Database\Expression\IdentifierExpression;
-use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ExpressionInterface;
 use Cake\Database\Query;
 use Cake\Database\ValueBinder;
@@ -27,6 +26,8 @@ use Cake\TestSuite\TestCase;
 use Closure;
 use InvalidArgumentException;
 use WeakMap;
+
+use function Cake\Database\Expression\expr;
 
 /**
  * Tests Query class
@@ -173,7 +174,7 @@ class QueryTest extends TestCase
 
     public function testCloneModifierExpression(): void
     {
-        $this->query->modifier($this->query->expr('modifier'));
+        $this->query->modifier(expr('modifier'));
 
         $clause = $this->query->clause('modifier');
         $clauseClone = (clone $this->query)->clause('modifier');
@@ -234,8 +235,8 @@ class QueryTest extends TestCase
     public function testCloneWhereExpression(): void
     {
         $this->query
-            ->where($this->query->expr('where'))
-            ->where(['field' => $this->query->expr('where')]);
+            ->where(expr('where'))
+            ->where(['field' => expr('where')]);
 
         $clause = $this->query->clause('where');
         $clauseClone = (clone $this->query)->clause('where');
@@ -249,9 +250,9 @@ class QueryTest extends TestCase
     public function testCloneOrderExpression(): void
     {
         $this->query
-            ->orderBy($this->query->expr('order'))
-            ->orderByAsc($this->query->expr('order_asc'))
-            ->orderByDesc($this->query->expr('order_desc'));
+            ->orderBy(expr('order'))
+            ->orderByAsc(expr('order_asc'))
+            ->orderByDesc(expr('order_desc'));
 
         $clause = $this->query->clause('order');
         $clauseClone = (clone $this->query)->clause('order');
@@ -264,7 +265,7 @@ class QueryTest extends TestCase
 
     public function testCloneLimitExpression(): void
     {
-        $this->query->limit($this->query->expr('1'));
+        $this->query->limit(expr('1'));
 
         $clause = $this->query->clause('limit');
         $clauseClone = (clone $this->query)->clause('limit');
@@ -277,7 +278,7 @@ class QueryTest extends TestCase
 
     public function testCloneOffsetExpression(): void
     {
-        $this->query->offset($this->query->expr('1'));
+        $this->query->offset(expr('1'));
 
         $clause = $this->query->clause('offset');
         $clauseClone = (clone $this->query)->clause('offset');
@@ -290,7 +291,7 @@ class QueryTest extends TestCase
 
     public function testCloneEpilogExpression(): void
     {
-        $this->query->epilog($this->query->expr('epilog'));
+        $this->query->epilog(expr('epilog'));
 
         $clause = $this->query->clause('epilog');
         $clauseClone = (clone $this->query)->clause('epilog');
@@ -356,12 +357,12 @@ class QueryTest extends TestCase
 
     public function testTraverseExpressionsVisitsEachExpressionOnce(): void
     {
-        $leaf = new QueryExpression(['a' => 1]);
+        $leaf = expr(['a' => 1]);
         $conditions = $leaf;
         $expressions = [$leaf];
         for ($i = 0; $i < 10; $i++) {
-            $right = new QueryExpression(["b{$i}" => $i], [], 'OR');
-            $conditions = new QueryExpression([$conditions, $right]);
+            $right = expr(["b{$i}" => $i], conjunction: 'OR');
+            $conditions = expr([$conditions, $right]);
             $expressions[] = $right;
             $expressions[] = $conditions;
         }
@@ -395,8 +396,8 @@ class QueryTest extends TestCase
             }
         };
 
-        $leaf = new QueryExpression(['a' => 1]);
-        $root = new QueryExpression([$leaf]);
+        $leaf = expr(['a' => 1]);
+        $root = expr([$leaf]);
         $visits = [];
         $query->visitExpression($root, function ($expression) use (&$visits): void {
             $id = spl_object_id($expression);
@@ -419,7 +420,7 @@ class QueryTest extends TestCase
         };
 
         $this->expectException(CakeException::class);
-        $query->visitExpression(new QueryExpression(['a' => 1]), function (): void {
+        $query->visitExpression(expr(['a' => 1]), function (): void {
         });
     }
 

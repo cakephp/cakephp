@@ -16,7 +16,6 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\ORM\Behavior;
 
-use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ExpressionInterface;
 use Cake\I18n\I18n;
 use Cake\ORM\Behavior\Translate\ShadowTableStrategy;
@@ -25,6 +24,8 @@ use Cake\ORM\Entity;
 use Cake\Utility\Hash;
 use TestApp\Model\Entity\TranslateArticle;
 use TestApp\Model\Entity\TranslateBakedArticle;
+
+use function Cake\Database\Expression\{expr, func};
 
 /**
  * TranslateBehavior test case
@@ -345,7 +346,7 @@ class TranslateBehaviorShadowTableTest extends TranslateBehaviorEavTest
         $table->getBehavior('Translate')->setLocale('eng');
 
         $query = $table->find()->select()->where(function (ExpressionInterface $exp) {
-            return $exp->lessThan(new QueryExpression('1'), 50);
+            return $exp->lessThan(expr('1'), 50);
         });
 
         $this->assertStringContainsString(
@@ -749,7 +750,7 @@ class TranslateBehaviorShadowTableTest extends TranslateBehaviorEavTest
         $query = $table->find()->select();
         $query->select([
             'title',
-            'function_expression' => $query->func()->concat(['ArticlesTranslation.title' => 'identifier', ' with a suffix']),
+            'function_expression' => func()->concat(['ArticlesTranslation.title' => 'identifier', ' with a suffix']),
             'body',
         ]);
         $result = array_intersect_key(

@@ -26,6 +26,8 @@ use Cake\TestSuite\TestCase;
 use Mockery;
 use PDO;
 
+use function Cake\Database\Expression\{func, greaterThanOrEquals};
+
 /**
  * Tests Postgres driver
  */
@@ -185,10 +187,10 @@ class PostgresTest extends TestCase
         $query
             ->select([
                 'posts.author_id',
-                'post_count' => $query->func()->count('posts.id'),
+                'post_count' => func()->count('posts.id'),
             ])
             ->groupBy(['posts.author_id'])
-            ->having([$query->expr()->greaterThanOrEquals('post_count', 2, 'integer')]);
+            ->having(['post_count' => greaterThanOrEquals(2, 'integer')]);
 
         $expected = 'SELECT posts.author_id, (COUNT(posts.id)) AS "post_count" ' .
             'GROUP BY posts.author_id HAVING COUNT(posts.id) >= :c0';
@@ -215,10 +217,10 @@ class PostgresTest extends TestCase
         $query
             ->select([
                 'posts.author_id',
-                'post_count' => $query->func()->count('posts.id'),
+                'post_count' => func()->count('posts.id'),
             ])
             ->groupBy(['posts.author_id'])
-            ->having([$query->expr()->greaterThanOrEquals('posts.author_id', 2, 'integer')]);
+            ->having(['posts.author_id' => greaterThanOrEquals(2, 'integer')]);
 
         $expected = 'SELECT posts.author_id, (COUNT(posts.id)) AS "post_count" ' .
             'GROUP BY posts.author_id HAVING posts.author_id >= :c0';
@@ -242,7 +244,7 @@ class PostgresTest extends TestCase
         $connection = new Connection(['driver' => $driver, 'log' => false]);
         $query = new SelectQuery($connection);
         $query->select([
-            'names' => $query->func()->stringAgg('name', ',', ['sort_order' => 'DESC']),
+            'names' => func()->stringAgg('name', ',', ['sort_order' => 'DESC']),
         ])->from('authors');
 
         $this->assertSame(
@@ -265,7 +267,7 @@ class PostgresTest extends TestCase
         $connection = new Connection(['driver' => $driver, 'log' => false]);
         $query = new SelectQuery($connection);
         $query->select([
-            'score' => $query->func()->jsonValue('comment', '$.scores[1]'),
+            'score' => func()->jsonValue('comment', '$.scores[1]'),
         ])->from('comments');
 
         $this->assertSame(
@@ -286,7 +288,7 @@ class PostgresTest extends TestCase
         $query = new SelectQuery($connection);
         $query
             ->select([
-                'title' => $query->func()->concat(['title' => 'identifier', "' string'" => 'literal', ' is ', 1]),
+                'title' => func()->concat(['title' => 'identifier', "' string'" => 'literal', ' is ', 1]),
             ])
             ->from('articles')
             ->where(['id' => 1]);
@@ -370,7 +372,7 @@ class PostgresTest extends TestCase
 
         $query = new SelectQuery($connection);
         $query
-            ->select(['score' => $query->func()->jsonValue('comment', '$.scores[1]')])
+            ->select(['score' => func()->jsonValue('comment', '$.scores[1]')])
             ->from('comments')
             ->where(['id' => $id]);
 
@@ -381,7 +383,7 @@ class PostgresTest extends TestCase
 
         $query = new SelectQuery($connection);
         $query
-            ->select(['score' => $query->func()->jsonValue('comment', "x')) > '0' OR (SELECT 1) --")])
+            ->select(['score' => func()->jsonValue('comment', "x')) > '0' OR (SELECT 1) --")])
             ->from('comments')
             ->where(['id' => $id]);
 

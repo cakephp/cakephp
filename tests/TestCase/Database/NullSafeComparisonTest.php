@@ -8,7 +8,6 @@ use Cake\Database\Driver\Mysql;
 use Cake\Database\Driver\Postgres;
 use Cake\Database\Driver\Sqlite;
 use Cake\Database\Driver\Sqlserver;
-use Cake\Database\Expression\QueryExpression;
 use Cake\Database\Query\SelectQuery;
 use Cake\Database\QueryCompiler;
 use Cake\Database\ValueBinder;
@@ -16,7 +15,7 @@ use Cake\TestSuite\TestCase;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-use function Cake\Database\Expression\{isDistinctFrom, isNotDistinctFrom};
+use function Cake\Database\Expression\{expr, isDistinctFrom, isNotDistinctFrom};
 
 class NullSafeComparisonTest extends TestCase
 {
@@ -54,7 +53,7 @@ class NullSafeComparisonTest extends TestCase
         $binder = new ValueBinder();
 
         // IS DISTINCT FROM
-        $expr = new QueryExpression(['col' => isDistinctFrom('val')]);
+        $expr = expr(['col' => isDistinctFrom('val')]);
         if ($driver instanceof Mysql) {
             $query = $connection->selectQuery();
             $query->where($expr);
@@ -66,7 +65,7 @@ class NullSafeComparisonTest extends TestCase
 
         $binder = new ValueBinder();
         // IS NOT DISTINCT FROM
-        $expr = new QueryExpression(['col' => isNotDistinctFrom('val')]);
+        $expr = expr(['col' => isNotDistinctFrom('val')]);
         if ($driver instanceof Mysql) {
             $query = $connection->selectQuery();
             $query->where($expr);

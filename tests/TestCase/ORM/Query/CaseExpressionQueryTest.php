@@ -20,7 +20,7 @@ use Cake\Database\Driver\Postgres;
 use Cake\ORM\Query\SelectQuery;
 use Cake\TestSuite\TestCase;
 
-use function Cake\Database\Expression\lessThan;
+use function Cake\Database\Expression\{func, lessThan};
 
 class CaseExpressionQueryTest extends TestCase
 {
@@ -79,7 +79,7 @@ class CaseExpressionQueryTest extends TestCase
                     ->else(false);
 
                 if ($query->getConnection()->getDriver() instanceof Postgres) {
-                    $expression = $query->func()->cast($expression, 'boolean');
+                    $expression = func()->cast($expression, 'boolean');
                 }
 
                 return [

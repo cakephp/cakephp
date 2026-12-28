@@ -20,7 +20,6 @@ use Cake\Database\Connection;
 use Cake\Database\Driver\Sqlite;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\OrderClauseExpression;
-use Cake\Database\Expression\QueryExpression;
 use Cake\Datasource\ConnectionManager;
 use Cake\Datasource\EntityInterface;
 use Cake\Event\EventInterface;
@@ -42,7 +41,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use TestApp\Model\Entity\ArticlesTag;
 
 use function Cake\Collection\collection;
-use function Cake\Database\Expression\greaterThan;
+use function Cake\Database\Expression\{expr, greaterThan, like};
 
 /**
  * Tests BelongsToMany class
@@ -1469,7 +1468,7 @@ class BelongsToManyTest extends TestCase
         $result = $table
             ->find()
             ->contain(['Tags' => function (SelectQuery $q): SelectQuery {
-                return $q->select(['two' => $q->expr('1 + 1')])->enableAutoFields();
+                return $q->select(['two' => expr('1 + 1')])->enableAutoFields();
             }])
             ->first();
 
@@ -1552,7 +1551,7 @@ class BelongsToManyTest extends TestCase
     {
         $table = $this->getTableLocator()->get('Articles');
         $table->belongsToMany('Tags', [
-            'conditions' => [new QueryExpression("name LIKE 'tag%'")],
+            'conditions' => [expr(['name' => like('tag%')])],
             'through' => 'SpecialTags',
         ]);
         $query = $table->find()->matching('Tags', function (SelectQuery $q): SelectQuery {
