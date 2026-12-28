@@ -1097,7 +1097,7 @@ HTML;
             'text/plain',
         );
         $lines = $message
-            ->addAttachment($file)
+            ->setAttachments([$file])
             ->setBodyText('Attached an uploaded file')
             ->getBody();
 
