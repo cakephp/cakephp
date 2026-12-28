@@ -99,6 +99,10 @@ class EncryptedCookieMiddleware implements MiddlewareInterface
         $cookies = $request->getCookieParams();
         foreach ($this->cookieNames as $name) {
             if (isset($cookies[$name])) {
+                if (!is_string($cookies[$name])) {
+                    $cookies[$name] = '';
+                    continue;
+                }
                 $cookies[$name] = $this->decrypt($cookies[$name], $this->cipherType, $this->key, name: $name);
             }
         }

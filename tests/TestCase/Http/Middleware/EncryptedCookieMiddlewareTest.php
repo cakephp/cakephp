@@ -106,7 +106,7 @@ class EncryptedCookieMiddlewareTest extends TestCase
      * Test decoding malformed cookies
      */
     #[DataProvider('malformedCookies')]
-    public function testDecodeMalformedCookies(string $cookie): void
+    public function testDecodeMalformedCookies(array|string $cookie): void
     {
         $request = new ServerRequest(['url' => '/cookies/nom']);
         $request = $request->withCookieParams(['secret' => $cookie]);
@@ -131,6 +131,7 @@ class EncryptedCookieMiddlewareTest extends TestCase
     {
         return [
             'empty' => [''],
+            'array' => [['not', 'a string']],
             'wrong prefix' => [substr_replace(static::$encryptedString, 'foo', 0, 3)],
             'altered' => [str_replace('M', 'A', static::$encryptedString)],
             'invalid chars' => [str_replace('M', 'M#', static::$encryptedString)],
