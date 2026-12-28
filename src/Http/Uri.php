@@ -60,8 +60,6 @@ class Uri implements UriInterface, Stringable
      * Native URI containing the authority, scheme, query and fragment.
      *
      * An empty host allows PSR-7 user info and port mutations in any order.
-     *
-     * @var \Uri\Rfc3986\Uri
      */
     protected Rfc3986Uri $uri;
 
