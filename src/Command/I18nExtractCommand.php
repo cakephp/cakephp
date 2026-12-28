@@ -99,15 +99,10 @@ class I18nExtractCommand extends Command
     protected int $countMarkerError = 0;
 
     /**
-     * The extractors.
-     *
      * @var list<\Cake\Command\I18n\Extractor\ExtractorInterface>|null
      */
     protected ?array $extractors = null;
 
-    /**
-     * The writer.
-     */
     protected ?WriterInterface $writer = null;
 
     /**

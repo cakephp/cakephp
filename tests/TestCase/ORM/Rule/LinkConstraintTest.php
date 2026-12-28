@@ -40,8 +40,6 @@ use TestApp\Model\Table\ArticlesTable;
 class LinkConstraintTest extends TestCase
 {
     /**
-     * Fixtures.
-     *
      * @var string[]
      */
     protected array $fixtures = [

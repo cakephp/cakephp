@@ -54,8 +54,6 @@ class Form implements EventListenerInterface, EventDispatcherInterface, Validato
     public const string BUILD_VALIDATOR_EVENT = 'Form.buildValidator';
 
     /**
-     * Schema class.
-     *
      * @var class-string<\Cake\Form\Schema>
      */
     protected string $schemaClass = Schema::class;

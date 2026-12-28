@@ -5940,9 +5940,6 @@ class TableTest extends TestCase
         }
     }
 
-    /**
-     * Tests __debugInfo
-     */
     public function testDebugInfo(): void
     {
         $articles = $this->getTableLocator()->get('Articles');

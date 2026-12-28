@@ -652,9 +652,6 @@ class DateTimeTest extends TestCase
         $this->assertSame('4 months', $time->diffForHumans(null, true));
     }
 
-    /**
-     * Tests diffForHumans with now
-     */
     public function testDiffForHumansNow(): void
     {
         DateTime::setTestNow(new DateTime('2015-12-12 10:10:10'));

@@ -71,9 +71,6 @@ class BelongsToMany extends Association
      */
     protected Table $junctionTable;
 
-    /**
-     * Junction table name
-     */
     protected string $junctionTableName;
 
     /**

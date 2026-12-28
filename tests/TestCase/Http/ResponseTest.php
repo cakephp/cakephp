@@ -1642,9 +1642,6 @@ class ResponseTest extends TestCase
         $this->assertCount(2, iterator_to_array($new->getLinks()->getLinks()));
     }
 
-    /**
-     * Tests __debugInfo
-     */
     public function testDebugInfo(): void
     {
         $response = new Response();

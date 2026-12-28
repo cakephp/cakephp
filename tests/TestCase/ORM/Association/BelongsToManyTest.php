@@ -50,8 +50,6 @@ use function Cake\Database\Expression\greaterThan;
 class BelongsToManyTest extends TestCase
 {
     /**
-     * Fixtures
-     *
      * @var array<string>
      */
     protected array $fixtures = [

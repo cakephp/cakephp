@@ -28,8 +28,6 @@ use TestApp\Model\Entity\NumberTree;
 class BehaviorRegressionTest extends TestCase
 {
     /**
-     * fixtures
-     *
      * @var array<string>
      */
     protected array $fixtures = [

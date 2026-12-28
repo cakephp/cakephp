@@ -829,9 +829,6 @@ class CollectionTest extends TestCase
         $this->assertEquals($expected, iterator_to_array($grouped));
     }
 
-    /**
-     * Tests indexBy with an enum
-     */
     public function testIndexByEnum(): void
     {
         $items = [
@@ -849,9 +846,6 @@ class CollectionTest extends TestCase
         $this->assertEquals($expected, iterator_to_array($grouped));
     }
 
-    /**
-     * Tests indexBy with a backed enum
-     */
     public function testIndexByBackedEnum(): void
     {
         $items = [
@@ -969,9 +963,6 @@ class CollectionTest extends TestCase
         $this->assertContains(4, $result);
     }
 
-    /**
-     * Tests shuffle with duplicate keys.
-     */
     public function testShuffleDuplicateKeys(): void
     {
         $collection = new Collection(['a' => 1])->append(['a' => 2])->shuffle();

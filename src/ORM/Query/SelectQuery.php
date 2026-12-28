@@ -125,8 +125,6 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
     protected ?int $resultsCount = null;
 
     /**
-     * Result set factory
-     *
      * @var \Cake\ORM\ResultSetFactory<\Cake\Datasource\EntityInterface|array>
      */
     protected ResultSetFactory $resultSetFactory;

@@ -117,9 +117,6 @@ class Message implements JsonSerializable
      */
     protected array $bcc = [];
 
-    /**
-     * Message ID
-     */
     protected string|bool $messageId = true;
 
     /**
@@ -139,14 +136,8 @@ class Message implements JsonSerializable
      */
     protected array $headers = [];
 
-    /**
-     * Text message
-     */
     protected string $textMessage = '';
 
-    /**
-     * Html message
-     */
     protected string $htmlMessage = '';
 
     /**

@@ -23,8 +23,6 @@ use Cake\View\Cell;
 class ArticlesCell extends Cell
 {
     /**
-     * valid cell options.
-     *
      * @var array<string>
      */
     protected array $validCellOptions = ['limit', 'page'];

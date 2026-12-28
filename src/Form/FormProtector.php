@@ -38,8 +38,6 @@ class FormProtector
     protected array $fields = [];
 
     /**
-     * Unlocked fields.
-     *
      * @var array<string>
      */
     protected array $unlockedFields = [];

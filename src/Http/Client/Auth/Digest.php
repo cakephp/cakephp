@@ -60,14 +60,8 @@ class Digest implements AuthenticationInterface
 
     protected string $algorithm;
 
-    /**
-     * Hash type
-     */
     protected string $hashType;
 
-    /**
-     * Is Sess algorithm
-     */
     protected bool $isSessAlgorithm = false;
 
     /**

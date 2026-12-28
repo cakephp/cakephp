@@ -136,9 +136,6 @@ class QueryTest extends TestCase
         $this->assertSame('title', $identifier->getIdentifier());
     }
 
-    /**
-     * Tests __debugInfo on incomplete query
-     */
     public function testDebugInfoIncompleteQuery(): void
     {
         $this->query = $this->newQuery()

@@ -246,8 +246,6 @@ class View implements EventDispatcherInterface
     protected array $stack = [];
 
     /**
-     * ViewBlock class.
-     *
      * @var class-string<\Cake\View\ViewBlock>
      */
     protected string $viewBlockClass = ViewBlock::class;

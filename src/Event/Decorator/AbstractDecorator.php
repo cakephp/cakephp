@@ -22,8 +22,6 @@ namespace Cake\Event\Decorator;
 abstract class AbstractDecorator
 {
     /**
-     * Callable
-     *
      * @var callable
      */
     protected mixed $callable;

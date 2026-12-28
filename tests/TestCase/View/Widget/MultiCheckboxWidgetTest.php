@@ -539,11 +539,6 @@ class MultiCheckboxWidgetTest extends TestCase
         $this->assertHtml($expected, $result);
     }
 
-    /**
-     * testRenderCustomAttributes method
-     *
-     * Test render with custom attributes
-     */
     public function testRenderCustomAttributes(): void
     {
         $label = new LabelWidget($this->templates);

@@ -128,9 +128,6 @@ class HelperTest extends TestCase
         $this->assertSame($this->View, $Helper->getView());
     }
 
-    /**
-     * Tests __debugInfo
-     */
     public function testDebugInfo(): void
     {
         $Helper = new TestHelper($this->View);

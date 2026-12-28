@@ -94,9 +94,6 @@ class ResultSetFactoryTest extends TestCase
         $this->assertSame($mock::class, $this->factory->getResultSetClass());
     }
 
-    /**
-     * Tests __debugInfo
-     */
     public function testDebugInfo(): void
     {
         $query = $this->table->find('all');

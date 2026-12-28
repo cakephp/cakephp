@@ -2986,9 +2986,6 @@ class SelectQueryTest extends TestCase
         $this->assertSame('tag3', $results[0]->_matchingData['tags']->name);
     }
 
-    /**
-     * Tests __debugInfo
-     */
     public function testDebugInfo(): void
     {
         $table = $this->getTableLocator()->get('authors');

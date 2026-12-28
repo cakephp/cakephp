@@ -756,11 +756,6 @@ class RadioWidgetTest extends TestCase
         $this->assertStringContainsString('two  wrap-var</label>', $result);
     }
 
-    /**
-     * testRenderCustomAttributes method
-     *
-     * Test render with custom attributes.
-     */
     public function testRenderCustomAttributes(): void
     {
         $label = new NestingLabelWidget($this->templates);
