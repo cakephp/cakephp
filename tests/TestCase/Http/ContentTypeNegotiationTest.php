@@ -183,4 +183,51 @@ class ContentTypeNegotiationTest extends TestCase
         $expected = ['en-us', 'en-ca', 'pt-br'];
         $this->assertEquals($expected, $content->acceptedLanguages($request));
     }
+
+    public function testZeroQualityIsNotAccepted(): void
+    {
+        $content = new ContentTypeNegotiation();
+        foreach (['q=0', 'q=0.0', 'q=0.000'] as $quality) {
+            $request = new ServerRequest([
+                'url' => '/dashboard',
+                'environment' => [
+                    'HTTP_ACCEPT' => 'application/json,application/xml;' . $quality,
+                    'HTTP_ACCEPT_LANGUAGE' => 'en-US,fr;' . $quality,
+                ],
+            ]);
+            $this->assertNull($content->preferredType($request, ['application/xml']), $quality);
+            $this->assertFalse($content->acceptLanguage($request, 'fr'), $quality);
+        }
+    }
+
+    public function testZeroQualityOnlyValueGivesNoPreferredType(): void
+    {
+        $content = new ContentTypeNegotiation();
+        $request = new ServerRequest([
+            'url' => '/dashboard',
+            'environment' => ['HTTP_ACCEPT' => 'application/xml;q=0.0'],
+        ]);
+        $this->assertNull($content->preferredType($request));
+    }
+
+    public function testEmptyQualityIsIgnored(): void
+    {
+        $content = new ContentTypeNegotiation();
+        $request = new ServerRequest([
+            'url' => '/dashboard',
+            'environment' => ['HTTP_ACCEPT' => 'application/json,application/xml;q='],
+        ]);
+        $this->assertSame('application/json', $content->preferredType($request));
+        $this->assertNull($content->preferredType($request, ['application/xml']));
+    }
+
+    public function testOtherParametersEndingInQAreNotQuality(): void
+    {
+        $content = new ContentTypeNegotiation();
+        $request = new ServerRequest([
+            'url' => '/dashboard',
+            'environment' => ['HTTP_ACCEPT' => 'application/xml;freq=0.0'],
+        ]);
+        $this->assertSame('application/xml', $content->preferredType($request));
+    }
 }

@@ -41,8 +41,6 @@ use function Cake\Database\Expression\{identifier, notEquals};
 class LinkConstraintTest extends TestCase
 {
     /**
-     * Fixtures.
-     *
      * @var string[]
      */
     protected array $fixtures = [
@@ -603,7 +601,7 @@ class LinkConstraintTest extends TestCase
         $Articles = $this->getTableLocator()->get('Articles');
         $Articles->hasOne('Comments', [
             'foreignKey' => false,
-            'conditions' => function (QueryExpression $exp, SelectQuery $query) {
+            'conditions' => function (QueryExpression $exp, SelectQuery $query): QueryExpression {
                 $connection = $query->getConnection();
                 $subQuery = $connection
                     ->selectQuery(['RecentComments.id'])
@@ -634,7 +632,7 @@ class LinkConstraintTest extends TestCase
         $Articles = $this->getTableLocator()->get('Articles');
         $Articles->hasOne('Comments', [
             'foreignKey' => false,
-            'conditions' => function (QueryExpression $exp, SelectQuery $query) {
+            'conditions' => function (QueryExpression $exp, SelectQuery $query): QueryExpression {
                 $connection = $query->getConnection();
                 $subQuery = $connection
                     ->selectQuery(['RecentComments.id'])

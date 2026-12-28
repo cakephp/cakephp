@@ -76,7 +76,7 @@ Check the [cakephp-codesniffer](https://github.com/cakephp/cakephp-codesniffer)
 repository to set up the CakePHP standard. The [README](https://github.com/cakephp/cakephp-codesniffer/blob/master/README.md) contains installation info
 for the sniff and phpcs.
 
-Install PHPStan, its PHPUnit extension, Psalm and Rector from `tools/composer.lock`.
+Install Mago, PHPStan, its PHPUnit extension, Psalm and Rector from `tools/composer.lock`.
 If you previously used Phive, remove its `tools/phpstan` and `tools/psalm` symlinks
 before the first install.
 
@@ -84,6 +84,7 @@ before the first install.
 
 Run the checks from the repository root.
 
+    tools/mago lint --fail-on-out-of-sync-baseline
     composer stan
     composer stan-tests
     composer rector-check

@@ -38,9 +38,6 @@ class PluginLoadCommand extends Command
      */
     protected static array $cliTags = ['cli', 'command line', 'shell'];
 
-    /**
-     * Config file
-     */
     protected string $configFile = CONFIG . 'plugins.php';
 
     /**

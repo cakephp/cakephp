@@ -50,6 +50,7 @@ use ValueError;
  * @link https://en.wikipedia.org/wiki/HTTP_cookie
  * @see \Cake\Http\Cookie\CookieCollection for working with collections of cookies.
  * @see \Cake\Http\Response::getCookieCollection() for working with response cookies.
+ * @phpstan-consistent-constructor
  */
 class Cookie implements CookieInterface
 {
@@ -79,9 +80,6 @@ class Cookie implements CookieInterface
 
     protected bool $secure = false;
 
-    /**
-     * HTTP only
-     */
     protected bool $httpOnly = false;
 
     protected ?SameSite $sameSite = null;
@@ -110,11 +108,7 @@ class Cookie implements CookieInterface
      * @param string $name Cookie name
      * @param array|string|float|int|bool $value Value of the cookie
      * @param \DateTimeInterface|null $expiresAt Expiration time and date
-     * @param string|null $path Path
-     * @param string|null $domain Domain
      * @param bool|null $secure Is secure
-     * @param bool|null $httpOnly HTTP Only
-     * @param \Cake\Http\Cookie\Enum\SameSite|string|null $sameSite Samesite
      */
     public function __construct(
         string $name,

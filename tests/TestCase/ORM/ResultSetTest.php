@@ -221,9 +221,6 @@ class ResultSetTest extends TestCase
         $this->assertEquals($expected, $results);
     }
 
-    /**
-     * Tests __debugInfo
-     */
     public function testDebugInfo(): void
     {
         $query = $this->table->find('all');

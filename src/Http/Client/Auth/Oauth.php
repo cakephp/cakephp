@@ -243,7 +243,6 @@ class Oauth implements AuthenticationInterface
      * - The HTTP method, URL and request parameters are concatenated and returned.
      *
      * @param \Cake\Http\Client\Request $request The request object.
-     * @param array $oauthValues Oauth values.
      */
     public function baseString(Request $request, array $oauthValues): string
     {
@@ -283,7 +282,6 @@ class Oauth implements AuthenticationInterface
      * - Sort keys & values by byte value.
      *
      * @param \Cake\Http\Client\Request $request The request object.
-     * @param array $oauthValues Oauth values.
      * @return string sorted and normalized values
      */
     protected function normalizedParams(Request $request, array $oauthValues): string

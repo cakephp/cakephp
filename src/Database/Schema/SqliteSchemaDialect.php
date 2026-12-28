@@ -509,8 +509,8 @@ class SqliteSchemaDialect extends SchemaDialect
         foreach ($keys as $id => $data) {
             // sqlite doesn't provide a simple way to get foreign key names, but we
             // can extract them from the normalized create table sql.
-            $name = $this->extractIndexName($createTableSql, 'FOREIGN\s*KEY', $data['columns']);
-            $name ??= implode('_', $data['columns']) . '_' . $id . '_fk';
+            $name = $this->extractIndexName($createTableSql, 'FOREIGN\s*KEY', $data['columns'])
+                ?? implode('_', $data['columns']) . '_' . $id . '_fk';
             $keys[$id]['name'] = $name;
 
             // Collapse single columns to a string.

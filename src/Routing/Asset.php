@@ -28,9 +28,6 @@ use function Cake\Core\pluginSplit;
  */
 class Asset
 {
-    /**
-     * Inflection type.
-     */
     protected static string $inflectionType = 'underscore';
 
     /**

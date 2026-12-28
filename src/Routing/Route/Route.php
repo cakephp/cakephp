@@ -195,7 +195,7 @@ class Route
     /**
      * Normalize method names to upper case and validate that they are valid HTTP methods.
      *
-     * @param array<string>|string $methods Methods.
+     * @param array<string>|string $methods
      * @return array<string>|string
      * @throws \InvalidArgumentException When methods are not in `VALID_METHODS` list.
      */
@@ -787,7 +787,7 @@ class Route
         $defaults = (array)$this->defaults['_method'];
         $methods = (array)$this->normalizeAndValidateMethods($url['_method']);
 
-        return array_any($methods, fn(string $value) => in_array($value, $defaults, true));
+        return array_any($methods, fn(string $value): bool => in_array($value, $defaults, true));
     }
 
     /**
@@ -803,7 +803,7 @@ class Route
      */
     protected function writeUrl(array $params, array $pass = [], array $query = []): string
     {
-        $pass = array_map(function ($value) {
+        $pass = array_map(function ($value): string {
             return rawurlencode((string)$value);
         }, $pass);
         $pass = implode('/', $pass);

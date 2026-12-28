@@ -18,7 +18,6 @@ namespace Cake\ORM\Association;
 
 use Cake\Collection\Collection;
 use Cake\Database\Expression\FieldInterface;
-use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ExpressionInterface;
 use Cake\Datasource\EntityInterface;
 use Cake\Datasource\InvalidPropertyInterface;
@@ -28,6 +27,8 @@ use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
 use Closure;
 use InvalidArgumentException;
+
+use function Cake\Database\Expression\expr;
 
 /**
  * Represents an N - 1 relationship where the target side of the relationship
@@ -290,7 +291,7 @@ class HasMany extends Association
 
                         return array_any(
                             $currentEntities,
-                            fn($cEntity) => $entity->extract($pkFields) === $cEntity->extract($pkFields),
+                            fn($cEntity): bool => $entity->extract($pkFields) === $cEntity->extract($pkFields),
                         );
                     },
                 )
@@ -301,7 +302,9 @@ class HasMany extends Association
 
         $sourceEntity->set($property, $currentEntities);
 
-        $savedEntity = $this->getConnection()->transactional(fn() => $this->saveAssociated($sourceEntity, $options));
+        $savedEntity = $this->getConnection()->transactional(
+            fn(): EntityInterface|false => $this->saveAssociated($sourceEntity, $options),
+        );
         $ok = ($savedEntity instanceof EntityInterface);
 
         $this->setSaveStrategy($saveStrategy);
@@ -373,7 +376,7 @@ class HasMany extends Association
 
         $conditions = [
             'OR' => new Collection($targetEntities)
-                ->map(function (EntityInterface $entity) use ($targetPrimaryKey) {
+                ->map(function (EntityInterface $entity) use ($targetPrimaryKey): array {
                     /** @var array<string> $targetPrimaryKey */
                     return $entity->extract($targetPrimaryKey);
                 })
@@ -487,7 +490,7 @@ class HasMany extends Association
         $primaryKey = (array)$target->getPrimaryKey();
         $exclusions = new Collection($remainingEntities);
         $exclusions = $exclusions->map(
-            function (EntityInterface $ent) use ($primaryKey) {
+            function (EntityInterface $ent) use ($primaryKey): array {
                 return $ent->extract($primaryKey);
             },
         )
@@ -530,7 +533,7 @@ class HasMany extends Association
 
         if ($mustBeDependent) {
             if ($this->cascadeCallbacks) {
-                $conditions = new QueryExpression($conditions);
+                $conditions = expr($conditions);
                 $conditions->traverse(function ($entry) use ($target): void {
                     if ($entry instanceof FieldInterface) {
                         $field = $entry->getField();

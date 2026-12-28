@@ -42,7 +42,6 @@ class ResultSetFactory
     /**
      * Create a result set instance.
      *
-     * @param iterable $results Results.
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array>|null $query Query from where results came.
      * @return \Cake\Datasource\ResultSetInterface<array-key, mixed>
      */
@@ -59,7 +58,7 @@ class ResultSetFactory
                 $results = SplFixedArray::fromArray($results);
             } else {
                 $results = new Collection($results)
-                    ->map(function ($row) use ($data) {
+                    ->map(function ($row) use ($data): EntityInterface|array {
                         return $this->groupResult($row, $data);
                     });
             }
@@ -131,7 +130,7 @@ class ResultSetFactory
      * Hydrate row array into entity if hydration is enabled.
      *
      * @param array $row Array containing columns and values.
-     * @param array $data Array containing table and query metadata
+     * @param array<string, mixed> $data Array containing table and query metadata
      */
     protected function groupResult(array $row, array $data): EntityInterface|array
     {

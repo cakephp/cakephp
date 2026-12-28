@@ -298,7 +298,7 @@ class Mysql extends Driver
      */
     public function supports(DriverFeature $feature): bool
     {
-        $versionCompare = function () use ($feature) {
+        $versionCompare = function () use ($feature): bool {
             return version_compare(
                 $this->version(),
                 $this->featureVersions[$feature->value],
@@ -308,7 +308,10 @@ class Mysql extends Driver
 
         return match ($feature) {
             DriverFeature::DISABLE_CONSTRAINT_WITHOUT_TRANSACTION,
-            DriverFeature::SAVEPOINT => true,
+            DriverFeature::SAVEPOINT,
+            DriverFeature::GROUP_CONCAT,
+            DriverFeature::SET_OPERATIONS_ORDER_BY,
+            DriverFeature::OPTIMIZER_HINT_COMMENT => true,
 
             DriverFeature::TRUNCATE_WITH_CONSTRAINTS,
             DriverFeature::CASE_SENSITIVE_QUOTED_IDENTIFIERS,
@@ -316,16 +319,13 @@ class Mysql extends Driver
 
             DriverFeature::CTE,
             DriverFeature::JSON,
-            DriverFeature::WINDOW => $versionCompare(),
-            DriverFeature::STRING_AGG => $versionCompare(),
-            DriverFeature::GROUP_CONCAT => true,
-            DriverFeature::INTERSECT => $versionCompare(),
-            DriverFeature::INTERSECT_ALL => $versionCompare(),
-            DriverFeature::EXCEPT => $versionCompare(),
-            DriverFeature::EXCEPT_ALL => $versionCompare(),
+            DriverFeature::WINDOW,
+            DriverFeature::STRING_AGG,
+            DriverFeature::INTERSECT,
+            DriverFeature::INTERSECT_ALL,
+            DriverFeature::EXCEPT,
+            DriverFeature::EXCEPT_ALL,
             DriverFeature::CHECK_CONSTRAINTS => $versionCompare(),
-            DriverFeature::SET_OPERATIONS_ORDER_BY => true,
-            DriverFeature::OPTIMIZER_HINT_COMMENT => true,
         };
     }
 }

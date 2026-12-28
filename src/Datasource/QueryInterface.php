@@ -33,7 +33,6 @@ interface QueryInterface
      * If `true` is passed in the second argument, any previous selections will
      * be overwritten with the list passed in the first argument.
      *
-     * @param \Closure|array|string|float|int $fields Fields.
      * @param bool $overwrite whether to reset fields with passed list or not
      * @return $this
      */
@@ -349,50 +348,46 @@ interface QueryInterface
      *
      * The previous example produces:
      *
-     * `WHERE author_id = 1 AND (published = 1 OR posted < '2012-02-01') AND NOT (title = 'Hello')`
+     * `WHERE author_id != 1 AND (published = 1 OR posted < '2012-02-01') AND NOT (title = 'Hello')`
      *
-     * You can nest conditions using conjunctions as much as you like. Sometimes, you
-     * may want to define 2 different options for the same key, in that case, you can
-     * wrap each condition inside a new array:
+     * Use `anyOf()` or `allOf()` to combine predicates on the same field.
+     * For example, this matches articles with fewer than 10 comments or a missing count.
      *
-     * `$query->where(['OR' => [['published' => false], ['published' => true]])`
+     * ```
+     * $query->where(['comments_count' => anyOf(lessThan(10), isNull())]);
+     * ```
      *
      * Keep in mind that every time you call where() with the third param set to false
      * (default), it will join the passed conditions to the previous stored list using
      * the AND operator. Also, using the same array key twice in consecutive calls to
      * this method will not override the previous value.
      *
-     * ### Using expressions objects:
+     * ### Using expression objects:
      *
      * ```
-     *  $exp = $query->expr()->add(['id' => notEquals(100), 'author_id' != 1])->tieWith('OR');
-     *  $query->where(['published' => true], ['published' => 'boolean'])->where($exp);
+     * $exp = expr(['id' => notEquals(100), 'author_id' => notEquals(1)], conjunction: 'OR');
+     * $query->where([$exp, 'published' => true], ['published' => 'boolean']);
      * ```
      *
      * The previous example produces:
      *
      * `WHERE (id != 100 OR author_id != 1) AND published = 1`
      *
-     * Other Query objects that be used as conditions for any field.
-     *
      * ### Adding conditions in multiple steps:
      *
-     * You can use callback to construct complex expressions, functions
-     * receive as first argument a new QueryExpression object and this query instance
-     * as second argument. Functions must return an expression object that will be
-     * added to the list of conditions for the query using the AND operator.
+     * A callback receives a query expression and the query instance. The returned
+     * expression is combined with the previous conditions using `AND`.
      *
      * ```
-     *  $query
-     *  ->where(['title' => notEquals('Hello World')])
-     *  ->where(function ($exp, $query) {
-     *      $or = $exp->or(['id' => 1]);
-     *      $and = $exp->and([['id' => greaterThan(2)], ['id' => lessThan(10)]]);
-     *  return $or->add($and);
-     *  });
+     * $query
+     *     ->where(['title' => notEquals('Hello World')])
+     *     ->where(function ($exp, $query) {
+     *         return $exp->or(['id' => 1])
+     *             ->add(['id' => allOf(greaterThan(2), lessThan(10))]);
+     *     });
      * ```
      *
-     * * The previous example produces:
+     * The previous example produces:
      *
      * `WHERE title != 'Hello World' AND (id = 1 OR (id > 2 AND id < 10))`
      *

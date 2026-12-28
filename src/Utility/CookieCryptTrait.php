@@ -18,6 +18,8 @@ namespace Cake\Utility;
 
 use InvalidArgumentException;
 
+use function Cake\Core\deprecationWarning;
+
 /**
  * Cookie Crypt Trait.
  *
@@ -124,6 +126,7 @@ trait CookieCryptTrait
             return $this->decode($values, $mode, $key, $name);
         }
 
+        deprecationWarning('5.4.7', 'Passing array values to _decrypt is deprecated. Only pass individual values.');
         $decrypted = [];
         foreach ($values as $k => $value) {
             $decrypted[$k] = $this->decode($value, $mode, $key, $name);
@@ -143,7 +146,7 @@ trait CookieCryptTrait
      */
     protected function decode(string $value, string|false $encrypt, ?string $key, ?string $name = null): array|string
     {
-        if (!$encrypt) {
+        if ($encrypt === false) {
             return $this->explode($value);
         }
         $this->checkCipher($encrypt);

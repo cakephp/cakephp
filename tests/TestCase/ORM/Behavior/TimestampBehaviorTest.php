@@ -32,8 +32,6 @@ use UnexpectedValueException;
 class TimestampBehaviorTest extends TestCase
 {
     /**
-     * fixtures
-     *
      * @var array<string>
      */
     protected array $fixtures = [

@@ -24,6 +24,7 @@ use Cake\Event\EventInterface;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
+use Closure;
 
 use function Cake\Database\Expression\{equals, in, notEquals};
 
@@ -162,7 +163,7 @@ class EavStrategy implements TranslateStrategyInterface
      * and adding a formatter to copy the values into the main table records.
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event The beforeFind event that was fired.
-     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query Query
+     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query
      * @param \ArrayObject<string, mixed> $options The options for the query
      */
     public function beforeFind(EventInterface $event, SelectQuery $query, ArrayObject $options): void
@@ -173,8 +174,8 @@ class EavStrategy implements TranslateStrategyInterface
             return;
         }
 
-        $conditions = function (string $field, string $locale, SelectQuery $query, array $select) {
-            return function (SelectQuery $q) use ($field, $locale, $query, $select) {
+        $conditions = function (string $field, string $locale, SelectQuery $query, array $select): Closure {
+            return function (SelectQuery $q) use ($field, $locale, $query, $select): SelectQuery {
                 $table = $q->getRepository();
                 $q->where([$table->aliasField('locale') => $locale]);
 
@@ -218,7 +219,7 @@ class EavStrategy implements TranslateStrategyInterface
 
         $query->contain($contain);
         $query->formatResults(
-            fn(CollectionInterface $results) => $this->rowMapper($results, $locale),
+            fn(CollectionInterface $results): CollectionInterface => $this->rowMapper($results, $locale),
             SelectQuery::PREPEND,
         );
     }
@@ -451,8 +452,6 @@ class EavStrategy implements TranslateStrategyInterface
      * Helper method used to generated multiple translated field entities
      * out of the data found in the `_translations` property in the passed
      * entity. The result will be put into its `_i18n` property.
-     *
-     * @param \Cake\Datasource\EntityInterface $entity Entity
      */
     protected function bundleTranslatedFields(EntityInterface $entity): void
     {

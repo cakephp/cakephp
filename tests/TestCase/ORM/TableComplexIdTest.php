@@ -26,8 +26,6 @@ use DateTime;
 class TableComplexIdTest extends TestCase
 {
     /**
-     * Fixtures
-     *
      * @var array<string>
      */
     protected array $fixtures = [

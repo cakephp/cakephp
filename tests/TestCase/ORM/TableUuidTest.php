@@ -28,8 +28,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 class TableUuidTest extends TestCase
 {
     /**
-     * Fixtures
-     *
      * @var array<string>
      */
     protected array $fixtures = [

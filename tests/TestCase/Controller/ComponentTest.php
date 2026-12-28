@@ -146,9 +146,6 @@ class ComponentTest extends TestCase
         $this->assertInstanceOf(FlashComponent::class, $Controller->SomethingWithFlash->Flash);
     }
 
-    /**
-     * Tests __debugInfo
-     */
     public function testDebugInfo(): void
     {
         $Collection = new ComponentRegistry(new Controller(new ServerRequest()));

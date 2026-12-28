@@ -144,6 +144,24 @@ class DateTimeFractionalTypeTest extends TestCase
     }
 
     /**
+     * Test that manyToPHP() reads fractional timestamps like toPHP() does
+     */
+    public function testManyToPHPFractionalTimestamps(): void
+    {
+        $values = [
+            'a' => '1401906995.123456',
+            'b' => 1401906995.5,
+        ];
+        $result = $this->type->manyToPHP($values, array_keys($values), $this->driver);
+        $this->assertSame('2014-06-04 18:36:35.123456', $result['a']->format('Y-m-d H:i:s.u'));
+        $this->assertSame('2014-06-04 18:36:35.500000', $result['b']->format('Y-m-d H:i:s.u'));
+
+        foreach ($values as $key => $value) {
+            $this->assertEquals($this->type->toPHP($value, $this->driver), $result[$key]);
+        }
+    }
+
+    /**
      * Test converting to database format with microseconds
      */
     public function testToDatabase(): void

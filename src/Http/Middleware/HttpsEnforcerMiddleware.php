@@ -119,8 +119,6 @@ class HttpsEnforcerMiddleware implements MiddlewareInterface
 
     /**
      * Adds Strict-Transport-Security header to response.
-     *
-     * @param \Psr\Http\Message\ResponseInterface $response Response
      */
     protected function addHsts(ResponseInterface $response): ResponseInterface
     {

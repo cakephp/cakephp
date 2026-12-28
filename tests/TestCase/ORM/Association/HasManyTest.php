@@ -50,8 +50,6 @@ use function Cake\I18n\__;
 class HasManyTest extends TestCase
 {
     /**
-     * Fixtures
-     *
      * @var array<string>
      */
     protected array $fixtures = [

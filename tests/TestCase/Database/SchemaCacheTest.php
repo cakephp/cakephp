@@ -28,8 +28,6 @@ use Cake\TestSuite\TestCase;
 class SchemaCacheTest extends TestCase
 {
     /**
-     * Fixtures.
-     *
      * @var array<string>
      */
     protected array $fixtures = ['core.Articles', 'core.Tags'];

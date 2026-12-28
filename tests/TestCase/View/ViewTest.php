@@ -1507,8 +1507,6 @@ class ViewTest extends TestCase
 
     /**
      * Test appending to a block with append.
-     *
-     * @param mixed $value Value
      */
     #[DataProvider('blockValueProvider')]
     public function testBlockAppend(string|float|Stringable $value): void
@@ -1536,8 +1534,6 @@ class ViewTest extends TestCase
 
     /**
      * Test prepending to a block with prepend.
-     *
-     * @param mixed $value Value
      */
     #[DataProvider('blockValueProvider')]
     public function testBlockPrepend(string|float|Stringable $value): void
@@ -1799,7 +1795,7 @@ TEXT;
 
         $e = null;
         try {
-            $this->View->cache(function (): void {
+            $this->View->cache(function (): never {
                 ob_start();
 
                 throw new Exception('Exception with open buffers');

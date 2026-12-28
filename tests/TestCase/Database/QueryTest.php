@@ -137,9 +137,6 @@ class QueryTest extends TestCase
         $this->assertSame('title', $identifier->getIdentifier());
     }
 
-    /**
-     * Tests __debugInfo on incomplete query
-     */
     public function testDebugInfoIncompleteQuery(): void
     {
         $this->query = $this->newQuery()
@@ -158,7 +155,7 @@ class QueryTest extends TestCase
                     $this->newQuery(),
                 ),
             )
-            ->with(function (CommonTableExpression $cte, Query $query) {
+            ->with(function (CommonTableExpression $cte, Query $query): CommonTableExpression {
                 return $cte
                     ->name('cte2')
                     ->query($query);
@@ -348,13 +345,13 @@ class QueryTest extends TestCase
         $this->query->with($cte1);
         $this->assertSame([$cte1], $this->query->clause('with'));
 
-        $this->query->with([$cte2, fn($query) => $cte1]);
+        $this->query->with([$cte2, fn($query): CommonTableExpression => $cte1]);
         $this->assertSame([$cte1, $cte2, $cte1], $this->query->clause('with'));
 
         $this->query->with($cte1, true);
         $this->assertSame([$cte1], $this->query->clause('with'));
 
-        $this->query->with([$cte2, fn($query) => $cte1], true);
+        $this->query->with([$cte2, fn($query): CommonTableExpression => $cte1], true);
         $this->assertSame([$cte2, $cte1], $this->query->clause('with'));
     }
 

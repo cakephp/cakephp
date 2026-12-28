@@ -118,7 +118,7 @@ class AttributeCollectionTest extends TestCase
             $this->createAttribute('App\Attribute\Route', 'App\Controller\UsersController', AttributeTargetType::CONSTANT),
             $this->createAttribute('App\Attribute\Cache', 'App\Controller\UsersController', AttributeTargetType::METHOD),
         ]);
-        $filtered = $collection->filter(fn(AttributeInfo $attr) => $attr->target->type === AttributeTargetType::METHOD);
+        $filtered = $collection->filter(fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::METHOD);
 
         $this->assertInstanceOf(AttributeCollection::class, $filtered);
         $this->assertCount(1, $filtered);
@@ -147,7 +147,7 @@ class AttributeCollectionTest extends TestCase
         $filtered = $collection->withAttribute(['App\Attribute\Route', 'App\Attribute\Cache']);
 
         $this->assertCount(2, $filtered);
-        $names = array_map(fn(AttributeInfo $attr) => $attr->attributeName, $filtered->toList());
+        $names = array_map(fn(AttributeInfo $attr): string => $attr->attributeName, $filtered->toList());
         $this->assertContains('App\Attribute\Route', $names);
         $this->assertContains('App\Attribute\Cache', $names);
     }

@@ -28,7 +28,7 @@ use Stringable;
 use Throwable;
 use WeakMap;
 
-use function Cake\Database\Expression\{equals, in, notEquals, notIn};
+use function Cake\Database\Expression\{in, isNotNull, notIn, notInOrNull};
 
 /**
  * This class represents a Relational database SQL Query. A query can be of
@@ -821,54 +821,46 @@ abstract class Query implements ExpressionInterface, Stringable
      *
      * The previous example produces:
      *
-     * `WHERE author_id = 1 AND (published = 1 OR posted < '2012-02-01') AND NOT (title = 'Hello')`
+     * `WHERE author_id != 1 AND (published = 1 OR posted < '2012-02-01') AND NOT (title = 'Hello')`
      *
-     * You can nest conditions using conjunctions as much as you like. Sometimes, you
-     * may want to define 2 different options for the same key, in that case, you can
-     * wrap each condition inside a new array:
+     * Use `anyOf()` or `allOf()` to combine predicates on the same field.
+     * For example, this matches articles with fewer than 10 comments or a missing count.
      *
-     * `$query->where(['OR' => [['published' => false], ['published' => true]])`
-     *
-     * Would result in:
-     *
-     * `WHERE (published = false) OR (published = true)`
+     * ```
+     * $query->where(['comments_count' => anyOf(lessThan(10), isNull())]);
+     * ```
      *
      * Keep in mind that every time you call where() with the third param set to false
      * (default), it will join the passed conditions to the previous stored list using
      * the `AND` operator. Also, using the same array key twice in consecutive calls to
      * this method will not override the previous value.
      *
-     * ### Using expressions objects:
+     * ### Using expression objects:
      *
      * ```
-     * $exp = $query->expr()->add(['id' => notEquals(100), 'author_id' != 1])->tieWith('OR');
-     * $query->where(['published' => true], ['published' => 'boolean'])->where($exp);
+     * $exp = expr(['id' => notEquals(100), 'author_id' => notEquals(1)], conjunction: 'OR');
+     * $query->where([$exp, 'published' => true], ['published' => 'boolean']);
      * ```
      *
      * The previous example produces:
      *
      * `WHERE (id != 100 OR author_id != 1) AND published = 1`
      *
-     * Other Query objects that be used as conditions for any field.
-     *
      * ### Adding conditions in multiple steps:
      *
-     * You can use callbacks to construct complex expressions, functions
-     * receive as first argument a new QueryExpression object and this query instance
-     * as second argument. Functions must return an expression object, that will be
-     * added the list of conditions for the query using the `AND` operator.
+     * A callback receives a query expression and the query instance. The returned
+     * expression is combined with the previous conditions using `AND`.
      *
      * ```
      * $query
-     *   ->where(['title' => notEquals('Hello World')])
-     *   ->where(function ($exp, $query) {
-     *     $or = $exp->or(['id' => 1]);
-     *     $and = $exp->and([['id' => greaterThan(2)], ['id' => lessThan(10)]]);
-     *    return $or->add($and);
-     *   });
+     *     ->where(['title' => notEquals('Hello World')])
+     *     ->where(function ($exp, $query) {
+     *         return $exp->or(['id' => 1])
+     *             ->add(['id' => allOf(greaterThan(2), lessThan(10))]);
+     *     });
      * ```
      *
-     * * The previous example produces:
+     * The previous example produces:
      *
      * `WHERE title != 'Hello World' AND (id = 1 OR (id > 2 AND id < 10))`
      *
@@ -987,7 +979,7 @@ abstract class Query implements ExpressionInterface, Stringable
      *
      * @param string $field Field. Caution: fields are not sanitized before use.
      * @param array $values Array of values
-     * @param array<string, mixed> $options Options
+     * @param array<string, mixed> $options
      * @return $this
      */
     public function whereInList(string $field, array $values, array $options = []): static
@@ -1005,16 +997,13 @@ abstract class Query implements ExpressionInterface, Stringable
     }
 
     /**
-     * Adds a NOT IN condition or set of conditions to be used in the WHERE clause for this
-     * query.
+     * Matches rows where the field is not in the given list.
      *
-     * This method does allow empty inputs in contrast to where() if you set
-     * 'allowEmpty' to true.
-     * Be careful about using it without proper sanity checks.
+     * With an empty list and `allowEmpty` set to true, only non-null values match.
      *
      * @param string $field Field. Fieldnames are not sanitized.
      * @param array $values Array of values
-     * @param array<string, mixed> $options Options
+     * @param array<string, mixed> $options
      * @return $this
      */
     public function whereNotInList(string $field, array $values, array $options = []): static
@@ -1025,24 +1014,20 @@ abstract class Query implements ExpressionInterface, Stringable
         ];
 
         if ($options['allowEmpty'] && !$values) {
-            return $this->where([$field => notEquals(null)]);
+            return $this->where([$field => isNotNull()]);
         }
 
         return $this->where([$field => notIn($values)], $options['types']);
     }
 
     /**
-     * Adds a NOT IN condition or set of conditions to be used in the WHERE clause for this
-     * query. This also allows the field to be null with a IS NULL condition since the null
-     * value would cause the NOT IN condition to always fail.
+     * Matches rows where the field is null or is not in the given list.
      *
-     * This method does allow empty inputs in contrast to where() if you set
-     * 'allowEmpty' to true.
-     * Be careful about using it without proper sanity checks.
+     * With an empty list and `allowEmpty` set to true, only non-null values match.
      *
      * @param string $field Field. Fieldnames are not sanitized.
      * @param array $values Array of values
-     * @param array<string, mixed> $options Options
+     * @param array<string, mixed> $options
      * @return $this
      */
     public function whereNotInListOrNull(string $field, array $values, array $options = []): static
@@ -1053,15 +1038,10 @@ abstract class Query implements ExpressionInterface, Stringable
         ];
 
         if ($options['allowEmpty'] && !$values) {
-            return $this->where([$field => notEquals(null)]);
+            return $this->where([$field => isNotNull()]);
         }
 
-        return $this->where(
-            [
-                'OR' => [[$field => notIn($values)], [$field => equals(null)]],
-            ],
-            $options['types'],
-        );
+        return $this->where([$field => notInOrNull($values)], $options['types']);
     }
 
     /**
@@ -1092,8 +1072,8 @@ abstract class Query implements ExpressionInterface, Stringable
      *
      * ```
      * $query
-     *   ->where(['OR' => ['published' => false, 'published is NULL']])
-     *   ->andWhere(['author_id' => 1, 'comments_count' => greaterThan(10)])
+     *   ->where(['published' => anyOf(equals(false), isNull())])
+     *   ->andWhere(['author_id' => 1, 'comments_count' => greaterThan(10)]);
      * ```
      *
      * Produces:
@@ -1497,7 +1477,7 @@ abstract class Query implements ExpressionInterface, Stringable
     {
         if (!array_key_exists($name, $this->parts)) {
             $clauses = array_keys($this->parts);
-            array_walk($clauses, fn(string &$x) => $x = "`{$x}`");
+            array_walk($clauses, fn(string &$x): string => $x = "`{$x}`");
             $clauses = implode(', ', $clauses);
             throw new InvalidArgumentException(sprintf(
                 'The `%s` clause is not defined. Valid clauses are: %s.',
@@ -1732,8 +1712,7 @@ abstract class Query implements ExpressionInterface, Stringable
     {
         try {
             set_error_handler(
-                /** @return no-return */
-                function ($errno, $errstr): void {
+                function ($errno, $errstr): never {
                     throw new CakeException($errstr, $errno);
                 },
                 E_ALL,

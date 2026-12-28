@@ -18,8 +18,9 @@ namespace Cake\ORM\Behavior;
 
 use Cake\Collection\CollectionInterface;
 use Cake\Collection\Iterator\TreeIterator;
+use Cake\Collection\Iterator\TreePrinter;
 use Cake\Database\Exception\DatabaseException;
-use Cake\Database\Expression\IdentifierExpression;
+use Cake\Database\Expression\Predicate;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Datasource\EntityInterface;
 use Cake\Datasource\Exception\RecordNotFoundException;
@@ -30,7 +31,8 @@ use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Query\UpdateQuery;
 use Closure;
 
-use function Cake\Database\Expression\{equals, greaterThan, greaterThanOrEquals, lessThan, lessThanOrEquals};
+use function Cake\Database\Expression\{between, equals, expr, greaterThan, greaterThanOrEquals};
+use function Cake\Database\Expression\{identifier, lessThan, lessThanOrEquals};
 
 /**
  * Makes the table to which this is attached to behave like a nested set and
@@ -78,8 +80,8 @@ class TreeBehavior extends Behavior
      */
     public function initialize(array $config): void
     {
-        $this->config['leftField'] = new IdentifierExpression($this->config['left']);
-        $this->config['rightField'] = new IdentifierExpression($this->config['right']);
+        $this->config['leftField'] = identifier($this->config['left']);
+        $this->config['rightField'] = identifier($this->config['right']);
     }
 
     /**
@@ -110,7 +112,7 @@ class TreeBehavior extends Behavior
                 $edge = $parentNode->get($config['right']);
                 $entity->set($config['left'], $edge);
                 $entity->set($config['right'], $edge + 1);
-                $this->sync(2, '+', ">= {$edge}");
+                $this->sync(2, '+', greaterThanOrEquals($edge));
 
                 if ($level) {
                     $entity->set($level, $parentNode[$level] + 1);
@@ -240,16 +242,12 @@ class TreeBehavior extends Behavior
                 $right = $entity->get($config['right']);
             } else {
                 $this->scope($this->table->deleteQuery())
-                    ->where(
-                        fn(QueryExpression $exp) => $exp
-                            ->greaterThanOrEquals($config['leftField'], $left + 1)
-                            ->lessThanOrEquals($config['leftField'], $right - 1),
-                    )
+                    ->where([$config['left'] => between($left + 1, $right - 1)])
                     ->execute();
             }
         }
 
-        $this->sync((int)($right - $left + 1), '-', "> {$right}");
+        $this->sync((int)($right - $left + 1), '-', greaterThan($right));
     }
 
     /**
@@ -296,13 +294,10 @@ class TreeBehavior extends Behavior
         }
 
         if ($right - $left > 1) {
-            // Correcting internal subtree
-            $internalLeft = $left + 1;
-            $internalRight = $right - 1;
-            $this->sync($targetLeft - $left, '+', "BETWEEN {$internalLeft} AND {$internalRight}", true);
+            $this->sync($targetLeft - $left, '+', between($left + 1, $right - 1), true);
         }
 
-        $this->sync($diff, '+', "BETWEEN {$min} AND {$max}");
+        $this->sync($diff, '+', between($min, $max));
 
         if ($right - $left > 1) {
             $this->unmarkInternalTree();
@@ -330,13 +325,10 @@ class TreeBehavior extends Behavior
         $diff = $right - $left;
 
         if ($right - $left > 1) {
-            // Correcting internal subtree
-            $internalLeft = $left + 1;
-            $internalRight = $right - 1;
-            $this->sync($edge - $diff - $left, '+', "BETWEEN {$internalLeft} AND {$internalRight}", true);
+            $this->sync($edge - $diff - $left, '+', between($left + 1, $right - 1), true);
         }
 
-        $this->sync($diff + 1, '-', "> {$right}");
+        $this->sync($diff + 1, '-', greaterThan($right));
 
         if ($right - $left > 1) {
             $this->unmarkInternalTree();
@@ -355,7 +347,7 @@ class TreeBehavior extends Behavior
     {
         $config = $this->getConfig();
         $this->table->updateAll(
-            function (QueryExpression $exp) use ($config) {
+            function (QueryExpression $exp) use ($config): QueryExpression {
                 $leftInverse = clone $exp;
                 $leftInverse->setConjunction('*')->add('-1');
                 $rightInverse = clone $leftInverse;
@@ -364,7 +356,7 @@ class TreeBehavior extends Behavior
                     ->equals($config['leftField'], $leftInverse->add($config['leftField']))
                     ->equals($config['rightField'], $rightInverse->add($config['rightField']));
             },
-            fn(QueryExpression $exp) => $exp->lessThan($config['leftField'], 0),
+            [$config['left'] => lessThan(0)],
         );
     }
 
@@ -426,7 +418,7 @@ class TreeBehavior extends Behavior
      * If the direct option is set to true, only the direct children are returned
      * (based upon the parent_id field).
      *
-     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query Query.
+     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query
      * @param string|int $for The id of the record to read. Can also be an array of options.
      * @param bool $direct Whether to return only the direct (true) or all children (false).
      * @return \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array>
@@ -462,7 +454,7 @@ class TreeBehavior extends Behavior
      * the primary key for the table and the values are the display field for the table.
      * Values are prefixed to visually indicate relative depth in the tree.
      *
-     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query Query.
+     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query
      * @param \Closure|string|null $keyPath A dot separated path to fetch the field to use for the array key, or a closure to
      *   return the key out of the provided row.
      * @param \Closure|string|null $valuePath A dot separated path to fetch the field to use for the array value, or a closure to
@@ -504,7 +496,7 @@ class TreeBehavior extends Behavior
         ?string $spacer = null,
     ): SelectQuery {
         return $query->formatResults(
-            function (CollectionInterface $results) use ($keyPath, $valuePath, $spacer) {
+            function (CollectionInterface $results) use ($keyPath, $valuePath, $spacer): TreePrinter {
                 $keyPath ??= $this->getPrimaryKey();
                 $valuePath ??= $this->table->getDisplayField();
                 $spacer ??= '_';
@@ -531,7 +523,7 @@ class TreeBehavior extends Behavior
      */
     public function removeFromTree(EntityInterface $node): EntityInterface|false
     {
-        return $this->table->getConnection()->transactional(function () use ($node) {
+        return $this->table->getConnection()->transactional(function () use ($node): EntityInterface|false {
             $this->refreshFields($node);
 
             return $this->doRemoveFromTree($node);
@@ -567,14 +559,13 @@ class TreeBehavior extends Behavior
 
         if ($config['level']) {
             $query = $this->scope($this->table->updateQuery());
-            $levelField = new IdentifierExpression($config['level']);
+            $levelField = identifier($config['level']);
             $query
-                ->set($query->expr()->equals($levelField, $query->expr([$levelField, '1'])->setConjunction('-')))
-                ->where(
-                    fn(QueryExpression $exp) => $exp
-                        ->greaterThan($config['leftField'], $left)
-                        ->lessThan($config['rightField'], $right),
-                )
+                ->set($query->expr()->equals($levelField, expr([$levelField, '1'], conjunction: '-')))
+                ->where([
+                    $config['left'] => greaterThan($left),
+                    $config['right'] => lessThan($right),
+                ])
                 ->execute();
 
             $node->set($config['level'], 0);
@@ -582,8 +573,8 @@ class TreeBehavior extends Behavior
         }
 
         $edge = $this->getMax();
-        $this->sync(1, '-', 'BETWEEN ' . ($left + 1) . ' AND ' . ($right - 1));
-        $this->sync(2, '-', "> {$right}");
+        $this->sync(1, '-', between($left + 1, $right - 1));
+        $this->sync(2, '-', greaterThan($right));
         $node->set($config['left'], $edge - 1);
         $node->set($config['right'], $edge);
 
@@ -613,7 +604,7 @@ class TreeBehavior extends Behavior
             return false;
         }
 
-        return $this->table->getConnection()->transactional(function () use ($node, $number) {
+        return $this->table->getConnection()->transactional(function () use ($node, $number): EntityInterface {
             $this->refreshFields($node);
 
             return $this->doMoveUp($node, $number);
@@ -639,8 +630,10 @@ class TreeBehavior extends Behavior
             /** @var \Cake\Datasource\EntityInterface|null $targetNode */
             $targetNode = $this->scope($this->table->find())
                 ->select([$left, $right])
-                ->where(["{$parent}" => equals($nodeParent)])
-                ->where(fn(QueryExpression $exp) => $exp->lessThan($config['rightField'], $nodeLeft))
+                ->where([
+                    $parent => equals($nodeParent),
+                    $right => lessThan($nodeLeft),
+                ])
                 ->orderByDesc($config['leftField'])
                 ->offset($number - 1)
                 ->limit(1)
@@ -650,8 +643,10 @@ class TreeBehavior extends Behavior
             /** @var \Cake\Datasource\EntityInterface|null $targetNode */
             $targetNode = $this->scope($this->table->find())
                 ->select([$left, $right])
-                ->where(["{$parent}" => equals($nodeParent)])
-                ->where(fn(QueryExpression $exp) => $exp->lessThan($config['rightField'], $nodeLeft))
+                ->where([
+                    $parent => equals($nodeParent),
+                    $right => lessThan($nodeLeft),
+                ])
                 ->orderByAsc($config['leftField'])
                 ->limit(1)
                 ->first();
@@ -669,9 +664,9 @@ class TreeBehavior extends Behavior
         $nodeToEdge = $edge - $nodeLeft + 1;
         $shift = $nodeRight - $nodeLeft + 1;
         $nodeToHole = $edge - $leftBoundary + 1;
-        $this->sync($nodeToEdge, '+', "BETWEEN {$nodeLeft} AND {$nodeRight}");
-        $this->sync($shift, '+', "BETWEEN {$leftBoundary} AND {$rightBoundary}");
-        $this->sync($nodeToHole, '-', "> {$edge}");
+        $this->sync($nodeToEdge, '+', between($nodeLeft, $nodeRight));
+        $this->sync($shift, '+', between($leftBoundary, $rightBoundary));
+        $this->sync($nodeToHole, '-', greaterThan($edge));
 
         /** @var string $left */
         $node->set($left, $targetLeft);
@@ -701,7 +696,7 @@ class TreeBehavior extends Behavior
             return false;
         }
 
-        return $this->table->getConnection()->transactional(function () use ($node, $number) {
+        return $this->table->getConnection()->transactional(function () use ($node, $number): EntityInterface {
             $this->refreshFields($node);
 
             return $this->doMoveDown($node, $number);
@@ -728,8 +723,10 @@ class TreeBehavior extends Behavior
             /** @var \Cake\Datasource\EntityInterface|null $targetNode */
             $targetNode = $this->scope($this->table->find())
                 ->select([$left, $right])
-                ->where(["{$parent}" => equals($nodeParent)])
-                ->where(fn(QueryExpression $exp) => $exp->greaterThan($config['leftField'], $nodeRight))
+                ->where([
+                    $parent => equals($nodeParent),
+                    $left => greaterThan($nodeRight),
+                ])
                 ->orderByAsc($config['leftField'])
                 ->offset($number - 1)
                 ->limit(1)
@@ -739,8 +736,10 @@ class TreeBehavior extends Behavior
             /** @var \Cake\Datasource\EntityInterface|null $targetNode */
             $targetNode = $this->scope($this->table->find())
                 ->select([$left, $right])
-                ->where(["{$parent}" => equals($nodeParent)])
-                ->where(fn(QueryExpression $exp) => $exp->greaterThan($config['leftField'], $nodeRight))
+                ->where([
+                    $parent => equals($nodeParent),
+                    $left => greaterThan($nodeRight),
+                ])
                 ->orderByDesc($config['leftField'])
                 ->limit(1)
                 ->first();
@@ -758,9 +757,9 @@ class TreeBehavior extends Behavior
         $nodeToEdge = $edge - $nodeLeft + 1;
         $shift = $nodeRight - $nodeLeft + 1;
         $nodeToHole = $edge - $rightBoundary + $shift;
-        $this->sync($nodeToEdge, '+', "BETWEEN {$nodeLeft} AND {$nodeRight}");
-        $this->sync($shift, '-', "BETWEEN {$leftBoundary} AND {$rightBoundary}");
-        $this->sync($nodeToHole, '-', "> {$edge}");
+        $this->sync($nodeToEdge, '+', between($nodeLeft, $nodeRight));
+        $this->sync($shift, '-', between($leftBoundary, $rightBoundary));
+        $this->sync($nodeToHole, '-', greaterThan($edge));
 
         $node->set($left, $targetRight - ($nodeRight - $nodeLeft));
         $node->set($right, $targetRight);
@@ -869,39 +868,28 @@ class TreeBehavior extends Behavior
     }
 
     /**
-     * Auxiliary function used to automatically alter the value of both the left and
-     * right columns by a certain amount that match the passed conditions
+     * Shifts matching left and right tree boundaries.
      *
-     * @param int $shift the value to use for operating the left and right columns
-     * @param string $dir The operator to use for shifting the value (+/-)
-     * @param string $conditions a SQL snipped to be used for comparing left or right
-     * against it.
-     * @param bool $mark whether to mark the updated values so that they can not be
-     * modified by future calls to this function.
+     * @param int $shift The amount to shift each boundary.
+     * @param string $dir The arithmetic operator to use (+ or -).
+     * @param \Cake\Database\Expression\Predicate $conditions The predicate applied to each boundary.
+     * @param bool $mark Whether to negate shifted values to exclude them from subsequent updates.
      */
-    protected function sync(int $shift, string $dir, string $conditions, bool $mark = false): void
+    protected function sync(int $shift, string $dir, Predicate $conditions, bool $mark = false): void
     {
         $config = $this->config;
 
         /** @var \Cake\Database\Expression\IdentifierExpression $field */
         foreach ([$config['leftField'], $config['rightField']] as $field) {
             $query = $this->scope($this->table->updateQuery());
-            $exp = $query->expr();
-
-            $movement = clone $exp;
-            $movement->add($field)->add((string)$shift)->setConjunction($dir);
-
-            $inverse = clone $exp;
-            $movement = $mark
-                ? $inverse->add($movement)->setConjunction('*')->add('-1')
-                : $movement;
-
-            $where = clone $exp;
-            $where->add($field)->add($conditions)->setConjunction('');
+            $movement = expr($field, conjunction: $dir)->add((string)$shift);
+            if ($mark) {
+                $movement = expr([$movement, '-1'], conjunction: '*');
+            }
 
             $query
-                ->set($exp->equals($field, $movement))
-                ->where($where)
+                ->set($query->expr()->equals($field, $movement))
+                ->where([$field->getIdentifier() => $conditions])
                 ->execute();
         }
     }

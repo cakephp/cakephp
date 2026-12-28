@@ -1,11 +1,15 @@
-#:schema vendor/carthage-software/mago/schema.json
+#:schema tools/vendor/carthage-software/mago/schema.json
 # Welcome to Mago!
 # For full documentation, see https://mago.carthage.software/1.47.6/en/tools/overview/
 
-extends = "vendor/cakephp/mago-rules/cakephp.mago.toml"
+extends = "tools/vendor/cakephp/mago-rules/cakephp.mago.toml"
 
 version = "1"
 php-version = "8.5.0"
+
+# The shared preset assumes the worker is installed in the root vendor directory.
+[extension-hosts.cakephp]
+command = ["php", "tools/vendor/cakephp/mago-rules/bin/mago-cakephp-worker"]
 
 [source]
 workspace = "."

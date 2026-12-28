@@ -87,8 +87,6 @@ class Router
     protected static array $requestContext = [];
 
     /**
-     * Named expressions
-     *
      * @var array<string, string>
      */
     protected static array $namedExpressions = [
@@ -736,8 +734,6 @@ class Router
 
     /**
      * Set the RouteCollection inside the Router
-     *
-     * @param \Cake\Routing\RouteCollection $routeCollection route collection
      */
     public static function setRouteCollection(RouteCollection $routeCollection): void
     {

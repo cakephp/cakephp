@@ -2406,6 +2406,12 @@ class ValidationTest extends TestCase
         $this->assertTrue(Validation::url('http://cakephp.org:2000'));
         $this->assertTrue(Validation::url('http://cakephp.org:27000'));
         $this->assertTrue(Validation::url('http://cakephp.org:65000'));
+        $this->assertTrue(Validation::url('http://cakephp.org:1'));
+        $this->assertTrue(Validation::url('http://cakephp.org:65535'));
+        $this->assertFalse(Validation::url('http://cakephp.org:0'));
+        $this->assertFalse(Validation::url('http://cakephp.org:65536'));
+        $this->assertFalse(Validation::url('http://cakephp.org:99999'));
+        $this->assertFalse(Validation::url('http://cakephp.org:080'));
 
         $this->assertTrue(Validation::url('[2001:0db8::1428:57ab]'));
         $this->assertTrue(Validation::url('[::1]'));

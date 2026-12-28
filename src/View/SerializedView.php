@@ -90,9 +90,6 @@ abstract class SerializedView extends View
         return parent::render($template, false);
     }
 
-    /**
-     * @return array|string|false
-     */
     protected function serializeKeys(): array|string|false
     {
         $serialize = $this->getConfig('serialize', false);

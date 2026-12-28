@@ -32,6 +32,8 @@ use function Cake\Core\triggerWarning;
 
 /**
  * Provides features for building routes and parsing/matching URLs to routes.
+ *
+ * @phpstan-consistent-constructor
  */
 class RouteBuilder
 {
@@ -240,8 +242,6 @@ class RouteBuilder
 
     /**
      * Checks if there is already a route with a given name.
-     *
-     * @param string $name Name.
      */
     public function nameExists(string $name): bool
     {

@@ -81,14 +81,8 @@ class DateTimeType extends BaseType implements BatchCastingInterface
      */
     protected ?DateTimeZone $dbTimezone = null;
 
-    /**
-     * User time zone.
-     */
     protected ?DateTimeZone $userTimezone = null;
 
-    /**
-     * Default time zone.
-     */
     protected DateTimeZone $defaultTimezone;
 
     /**
@@ -243,7 +237,7 @@ class DateTimeType extends BaseType implements BatchCastingInterface
             $value = $values[$field];
 
             $class = $this->className;
-            if (is_int($value)) {
+            if (is_numeric($value)) {
                 $instance = new $class('@' . $value);
             } elseif (str_starts_with($value, '0000-00-00')) {
                 $values[$field] = null;

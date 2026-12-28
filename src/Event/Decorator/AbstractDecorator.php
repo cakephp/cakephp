@@ -22,14 +22,11 @@ namespace Cake\Event\Decorator;
 abstract class AbstractDecorator
 {
     /**
-     * Callable
-     *
      * @var callable
      */
     protected mixed $callable;
 
     /**
-     * @param callable $callable Callable.
      * @param array<string, mixed> $options Decorator options.
      */
     public function __construct(callable $callable, protected array $options = [])

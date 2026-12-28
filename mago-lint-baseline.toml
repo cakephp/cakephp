@@ -398,12 +398,6 @@ count = 1
 
 [[issues]]
 file = "src/Database/Driver/Mysql.php"
-code = "no-duplicate-match-arm"
-message = "This `match` arm has the same result as an earlier arm."
-count = 3
-
-[[issues]]
-file = "src/Database/Driver/Mysql.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
 count = 1
@@ -416,21 +410,9 @@ count = 1
 
 [[issues]]
 file = "src/Database/Driver/Postgres.php"
-code = "no-duplicate-match-arm"
-message = "This `match` arm has the same result as an earlier arm."
-count = 11
-
-[[issues]]
-file = "src/Database/Driver/Postgres.php"
 code = "prefer-static-closure"
 message = "This closure does not use `$this` and should be declared static."
 count = 4
-
-[[issues]]
-file = "src/Database/Driver/Sqlite.php"
-code = "no-duplicate-match-arm"
-message = "This `match` arm has the same result as an earlier arm."
-count = 10
 
 [[issues]]
 file = "src/Database/Driver/Sqlite.php"
@@ -443,12 +425,6 @@ file = "src/Database/Driver/Sqlite.php"
 code = "prefer-static-closure"
 message = "This closure does not use `$this` and should be declared static."
 count = 2
-
-[[issues]]
-file = "src/Database/Driver/Sqlserver.php"
-code = "no-duplicate-match-arm"
-message = "This `match` arm has the same result as an earlier arm."
-count = 10
 
 [[issues]]
 file = "src/Database/Driver/Sqlserver.php"
@@ -991,12 +967,6 @@ message = "Avoid assignments in conditions."
 count = 1
 
 [[issues]]
-file = "src/I18n/PluralRules.php"
-code = "no-nested-ternary"
-message = "Nested ternary expressions are confusing due to PHP's operator associativity rules."
-count = 22
-
-[[issues]]
 file = "src/I18n/RelativeTimeFormatter.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
@@ -1096,7 +1066,7 @@ count = 2
 file = "src/ORM/Association.php"
 code = "prefer-static-closure"
 message = "This closure does not use `$this` and should be declared static."
-count = 3
+count = 2
 
 [[issues]]
 file = "src/ORM/Association/BelongsToMany.php"
@@ -1209,12 +1179,6 @@ count = 3
 [[issues]]
 file = "src/ORM/Behavior/TreeBehavior.php"
 code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 7
-
-[[issues]]
-file = "src/ORM/Behavior/TreeBehavior.php"
-code = "prefer-static-closure"
 message = "This closure does not use `$this` and should be declared static."
 count = 1
 
@@ -1229,12 +1193,6 @@ file = "src/ORM/LazyEagerLoader.php"
 code = "prefer-static-closure"
 message = "This arrow function does not use `$this` and should be declared static."
 count = 2
-
-[[issues]]
-file = "src/ORM/LazyEagerLoader.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 1
 
 [[issues]]
 file = "src/ORM/Marshaller.php"
@@ -1282,7 +1240,7 @@ count = 3
 file = "src/ORM/Table.php"
 code = "inline-variable-return"
 message = "Variable assignment can be inlined into the return statement."
-count = 6
+count = 3
 
 [[issues]]
 file = "src/ORM/Table.php"

@@ -41,8 +41,6 @@ use Traversable;
 class LinkProvider implements EvolvableLinkProviderInterface
 {
     /**
-     * The links.
-     *
      * @var array<\Psr\Link\LinkInterface>
      */
     private array $links;

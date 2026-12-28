@@ -17,7 +17,6 @@ declare(strict_types=1);
 namespace Cake\ORM\Association;
 
 use Cake\Core\App;
-use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ExpressionInterface;
 use Cake\Datasource\EntityInterface;
@@ -31,7 +30,7 @@ use Closure;
 use InvalidArgumentException;
 use SplObjectStorage;
 
-use function Cake\Database\Expression\equals;
+use function Cake\Database\Expression\{equals, expr, identifier};
 
 /**
  * Represents an M - N relationship where there exists a junction - or join - table
@@ -71,9 +70,6 @@ class BelongsToMany extends Association
      */
     protected Table $junctionTable;
 
-    /**
-     * Junction table name
-     */
     protected string $junctionTableName;
 
     /**
@@ -498,18 +494,15 @@ class BelongsToMany extends Association
         $subquery = $this->appendJunctionJoin($subquery);
 
         $query
-            ->andWhere(function (QueryExpression $exp) use ($subquery, $conds) {
-                $identifiers = [];
-                foreach (array_keys($conds) as $field) {
-                    $identifiers[] = new IdentifierExpression($field);
-                }
-                $identifiers = $subquery->expr()->add($identifiers)->setConjunction(',');
+            ->andWhere(function (QueryExpression $exp) use ($subquery, $conds): QueryExpression {
+                $fields = array_keys($conds);
+                $identifiers = expr(array_map(identifier(...), $fields), conjunction: ',');
                 $nullExp = clone $exp;
 
                 return $exp
                     ->or([
                         $exp->notIn($identifiers, $subquery),
-                        $nullExp->and(array_map($nullExp->isNull(...), array_keys($conds))),
+                        $nullExp->and(array_map($nullExp->isNull(...), $fields)),
                     ]);
             });
     }
@@ -551,7 +544,7 @@ class BelongsToMany extends Association
             'junctionProperty' => $this->junctionProperty,
             'junctionAssoc' => $this->getTarget()->getAssociation($name),
             'junctionConditions' => $this->junctionConditions(),
-            'finder' => function () {
+            'finder' => function (): SelectQuery {
                 return $this->appendJunctionJoin($this->find(), []);
             },
         ]);
@@ -861,7 +854,7 @@ class BelongsToMany extends Association
         $sourceEntity->set($property, $links);
 
         return $this->junction()->getConnection()->transactional(
-            function () use ($sourceEntity, $targetEntities, $options) {
+            function () use ($sourceEntity, $targetEntities, $options): bool {
                 return $this->saveLinks($sourceEntity, $targetEntities, $options);
             },
         );
@@ -1188,7 +1181,7 @@ class BelongsToMany extends Association
                 foreach (array_merge($assocForeignKey, $junctionPrimaryKey) as $key) {
                     $aliased = $junction->aliasField($key);
                     $keys[$key] = $aliased;
-                    $matchesConditions[$aliased] = new IdentifierExpression($junctionQueryAlias . '.' . $key);
+                    $matchesConditions[$aliased] = identifier($junctionQueryAlias . '.' . $key);
                 }
 
                 // Use association to create row selection

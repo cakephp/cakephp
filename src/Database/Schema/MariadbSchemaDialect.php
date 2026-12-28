@@ -71,7 +71,7 @@ class MariadbSchemaDialect extends MysqlSchemaDialect
 
         // Unconstrained columns are reported with SRID 0 so there is no way to tell them
         // apart from an explicit 0. Only report SRIDs that were actually set.
-        $columns = array_filter($columns, fn(array $column) => (int)$column['srid'] !== 0);
+        $columns = array_filter($columns, fn(array $column): bool => (int)$column['srid'] !== 0);
 
         return array_combine(array_column($columns, 'name'), $columns);
     }

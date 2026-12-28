@@ -290,6 +290,24 @@ class CursorPaginatorTest extends TestCase
         $this->assertSame([3, 4], $next->items()->extract('id')->toList());
     }
 
+    public function testEmptyPageLinksBackWithMixedSortDirections(): void
+    {
+        $table = $this->getTableLocator()->get('Posts');
+        $settings = ['limit' => 2, 'order' => ['author_id' => 'asc', 'id' => 'desc']];
+        $first = $this->Paginator->paginate($table, [], $settings);
+        $this->assertSame([7, 5], $first->items()->extract('id')->toList());
+
+        // Only the boundary row is visible when following Next.
+        $query = $table->find()->where(['id' => 5]);
+        $empty = $this->Paginator->paginate($query, ['cursor' => $first->nextCursor()], $settings);
+        $this->assertCount(0, $empty);
+        $this->assertNotNull($empty->prevCursor());
+
+        // Previous must exclude posts 3 and 1 even though they have the same author.
+        $prev = $this->Paginator->paginate($table, ['cursor' => $empty->prevCursor()], $settings);
+        $this->assertSame([7, 5], $prev->items()->extract('id')->toList());
+    }
+
     public function testPageParamIsIgnored(): void
     {
         $table = $this->getTableLocator()->get('Posts');

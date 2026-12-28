@@ -155,6 +155,49 @@ class PoFileParserTest extends TestCase
     }
 
     /**
+     * Test parsing a file without empty lines between the messages
+     */
+    public function testParseWithoutEmptyLines(): void
+    {
+        $parser = new PoFileParser();
+        $file = $this->path . 'fr' . DS . 'adjacent.po';
+        $messages = $parser->parse($file);
+
+        $expected = [
+            '{0} file' => [
+                '_context' => [
+                    '' => '{0} fichier',
+                ],
+            ],
+            'p:{0} files' => [
+                '_context' => [
+                    '' => [
+                        '{0} fichier',
+                        '{0} fichiers',
+                    ],
+                ],
+            ],
+            'Save' => [
+                '_context' => [
+                    '' => 'Enregistrer',
+                ],
+            ],
+            'Open' => [
+                '_context' => [
+                    '' => 'Ouvrir',
+                    'state' => 'Ouvert',
+                ],
+            ],
+            'Close' => [
+                '_context' => [
+                    '' => 'Fermer',
+                ],
+            ],
+        ];
+        $this->assertEquals($expected, $messages);
+    }
+
+    /**
      * Test parsing a file with message context on some msgid values.
      *
      * This behavior is not ideal, but more thorough solutions
@@ -167,7 +210,7 @@ class PoFileParserTest extends TestCase
         $file = $this->path . 'en' . DS . 'context.po';
         $messages = $parser->parse($file);
 
-        I18n::setTranslator('default', function () use ($messages) {
+        I18n::setTranslator('default', function () use ($messages): Package {
             $package = new Package('default');
             $package->setMessages($messages);
 
@@ -201,7 +244,7 @@ class PoFileParserTest extends TestCase
         $file = $this->path . 'en' . DS . 'context.po';
         $messages = $parser->parse($file);
 
-        I18n::setTranslator('default', function () use ($messages) {
+        I18n::setTranslator('default', function () use ($messages): Package {
             $package = new Package('default');
             $package->setMessages($messages);
 

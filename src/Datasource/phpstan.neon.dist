@@ -18,6 +18,11 @@ parameters:
 			identifier: missingType.iterableValue
 		- '#Class Cake\\Database\\Driver\\.+ not found.#'
 		- '#Class Cake\\Database\\Connection not found.#'
+		# CursorPaginator requires cakephp/database, which is optional for the rest of Datasource.
+		-
+			identifier: function.notFound
+			message: '#^(Used f|F)unction Cake\\Database\\Expression\\(greater|less)Than(OrEquals)? not found\.$#'
+			path: Paging/CursorPaginator.php
 		-
 			message: '#Cake\\Database\\TypeFactory#'
 			path: Paging/CursorPaginator.php
@@ -26,11 +31,6 @@ parameters:
 			path: Paging/CursorPaginator.php
 		- '#Method Cake\\Datasource\\QueryInterface::aliasFields\(\) has invalid return type Cake\\Database\\Expression\\IdentifierExpression.#'
 		- '#Parameter \$fields of method Cake\\Datasource\\QueryInterface::aliasFields\(\) has invalid type Cake\\Database\\Expression\\IdentifierExpression.#'
-		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
-			count: 2
-			path: Paging/SortableFieldsBuilder.php
 		-
 			message: '#^Template type TKey of method Cake\\Datasource\\QueryInterface\:\:all\(\) is not referenced in a parameter\.$#'
 			identifier: method.templateTypeNotInParameter

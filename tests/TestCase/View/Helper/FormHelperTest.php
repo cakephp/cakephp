@@ -426,7 +426,7 @@ class FormHelperTest extends TestCase
     {
         $entity = new Article();
         $stub = new StubContext();
-        $this->Form->addContextProvider('orm', function ($request, $data) use ($stub) {
+        $this->Form->addContextProvider('orm', function ($request, $data) use ($stub): StubContext {
             return $stub;
         });
         $this->Form->create($entity);

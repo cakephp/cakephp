@@ -40,9 +40,6 @@ class MysqlTest extends TestCase
      */
     protected string $driverClass = Mysql::class;
 
-    /**
-     * The driver name
-     */
     protected string $driverName = 'Mysql';
 
     protected function setup(): void

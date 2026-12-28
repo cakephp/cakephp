@@ -81,8 +81,6 @@ class EagerLoader
 
     /**
      * Another EagerLoader instance that will be used for 'matching' associations.
-     *
-     * @var \Cake\ORM\EagerLoader|null
      */
     protected ?self $matching = null;
 
@@ -125,7 +123,7 @@ class EagerLoader
      * When this method is called multiple times it will merge previous list with
      * the new one.
      * @param \Closure|null $queryBuilder The query builder callback.
-     * @return array Containments.
+     * @return array<string, array> Containments.
      * @throws \InvalidArgumentException When using $queryBuilder with an array of $associations
      */
     public function contain(array|string $associations, ?Closure $queryBuilder = null): array
@@ -159,7 +157,7 @@ class EagerLoader
      * passed to this method must have been previously set as associations using the
      * Table API.
      *
-     * @return array Containments.
+     * @return array<string, array> Containments.
      */
     public function getContain(): array
     {
@@ -236,7 +234,7 @@ class EagerLoader
      */
     public function setMatching(string $associationPath, ?Closure $builder = null, array $options = []): static
     {
-        $this->matching ??= new static();
+        $this->matching ??= new self();
 
         $options += ['joinType' => SelectQuery::JOIN_TYPE_INNER];
         $sharedOptions = ['negateMatch' => false, 'matching' => true] + $options;
@@ -267,7 +265,7 @@ class EagerLoader
      */
     public function getMatching(): array
     {
-        $this->matching ??= new static();
+        $this->matching ??= new self();
 
         return $this->matching->getContain();
     }
@@ -632,7 +630,6 @@ class EagerLoader
      *
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query The query for which to eager load external.
      * associations.
-     * @param iterable $results Results.
      * @throws \RuntimeException
      */
     public function loadExternal(SelectQuery $query, iterable $results): iterable
@@ -857,7 +854,7 @@ class EagerLoader
             }
             $collectKeys[$meta->aliasPath()] = [$alias, $pkFields, count($pkFields) === 1];
         }
-        if (!$collectKeys) {
+        if ($collectKeys === []) {
             return [];
         }
 
@@ -895,6 +892,11 @@ class EagerLoader
                 $collected = [];
                 foreach ($parts[1] as $key) {
                     $collected[] = $result[$key];
+                }
+                // A key with a null part cannot match any row, like a null single key.
+                if (in_array(null, $collected, true)) {
+                    $keys[$nestKey][$parts[0]] ??= [];
+                    continue;
                 }
                 $keys[$nestKey][$parts[0]][implode(';', $collected)] = $collected;
             }

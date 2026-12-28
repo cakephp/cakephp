@@ -1514,7 +1514,7 @@ class QueryRegressionTest extends TestCase
 
         $tags->getTarget()->getEventManager()->on('Model.beforeFind', function ($e, $query): void {
             $query->formatResults(function ($results) {
-                return $results->map(function (Entity $tag) {
+                return $results->map(function (Entity $tag): Entity {
                     $tag->name .= ' - visited';
 
                     return $tag;
@@ -1626,7 +1626,7 @@ class QueryRegressionTest extends TestCase
                     ->where(['Authors.id' => identifier('Articles.author_id')]),
                 '1',
             ]),
-            ]);
+        ]);
 
         $results = $query->all()->extract('value')->toArray();
         $this->assertEquals(['mariano', '1', 'mariano'], $results);

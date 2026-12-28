@@ -84,8 +84,6 @@ class ExceptionTrap
      *
      * This is best effort as we can't know if/when another
      * exception handler is registered.
-     *
-     * @var \Cake\Error\ExceptionTrap|null
      */
     protected static ?self $registeredTrap = null;
 

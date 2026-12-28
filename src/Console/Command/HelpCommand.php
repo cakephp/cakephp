@@ -458,11 +458,11 @@ class HelpCommand extends BaseCommand implements CommandCollectionAwareInterface
     }
 
     /**
-     * @param non-empty-array<string> $names Names
+     * @param non-empty-array<string> $names
      */
     protected function getShortestName(array $names): string
     {
-        usort($names, function ($a, $b) {
+        usort($names, function ($a, $b): int {
             return strlen($a) - strlen($b);
         });
 

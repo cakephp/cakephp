@@ -1362,9 +1362,6 @@ class EntityWithConcretePropertiesTest extends TestCase
         $this->assertSame('Yes', $entity->body, 'Single set should bypass guards.');
     }
 
-    /**
-     * Tests __debugInfo
-     */
     public function testDebugInfo(): void
     {
         $entity = new class (['foo' => 'bar'], ['markClean' => true]) extends Entity {

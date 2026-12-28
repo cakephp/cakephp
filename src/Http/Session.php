@@ -39,6 +39,8 @@ use const PHP_SESSION_ACTIVE;
  * When specific options are omitted, this class will take its defaults from the configuration
  * values from the `session.*` directives in php.ini. This class will also alter such
  * directives when configuration values are provided.
+ *
+ * @phpstan-consistent-constructor
  */
 class Session
 {
@@ -95,7 +97,6 @@ class Session
      * - timeout: The 'idle timeout' in minutes. If not request is received for `timeout`
      *   minutes the session will be regenerated.
      *
-     * @param array $sessionConfig Session config.
      * @see \Cake\Http\Session::__construct()
      */
     public static function create(array $sessionConfig = []): static

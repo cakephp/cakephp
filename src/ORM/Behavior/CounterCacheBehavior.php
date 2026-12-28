@@ -25,7 +25,7 @@ use Cake\ORM\Behavior;
 use Cake\ORM\Query\SelectQuery;
 use Closure;
 
-use function Cake\Database\Expression\equals;
+use function Cake\Database\Expression\{equals, func};
 
 /**
  * CounterCache behavior
@@ -239,7 +239,6 @@ class CounterCacheBehavior extends Behavior
      * @param \Cake\ORM\Association\BelongsTo<\Cake\ORM\Table> $assoc The association object.
      * @param string $field Counter cache field.
      * @param array $config Config array.
-     * @param int $limit Limit.
      * @param int|null $page Page number.
      */
     protected function updateCountForAssociation(
@@ -291,7 +290,6 @@ class CounterCacheBehavior extends Behavior
      * Iterate all associations and update counter caches.
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Event instance.
-     * @param \Cake\Datasource\EntityInterface $entity Entity.
      */
     protected function processAssociations(EventInterface $event, EntityInterface $entity): void
     {
@@ -305,7 +303,6 @@ class CounterCacheBehavior extends Behavior
      * Updates counter cache for a single association
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Event instance.
-     * @param \Cake\Datasource\EntityInterface $entity Entity
      * @param \Cake\ORM\Association $assoc The association object
      * @param array $settings The settings for counter cache for this association
      * @throws \RuntimeException If invalid callable is passed.
@@ -409,7 +406,7 @@ class CounterCacheBehavior extends Behavior
         }
 
         return $query
-            ->select(['count' => $query->func()->count('*')], true)
+            ->select(['count' => func()->count('*')], true)
             ->orderBy([], true);
     }
 }

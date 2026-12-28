@@ -20,7 +20,6 @@ use Cake\Collection\CollectionInterface;
 use Cake\Core\App;
 use Cake\Core\ConventionsTrait;
 use Cake\Database\Exception\DatabaseException;
-use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ExpressionInterface;
 use Cake\Datasource\EntityInterface;
@@ -31,8 +30,8 @@ use Cake\Utility\Inflector;
 use Closure;
 use InvalidArgumentException;
 
-use function Cake\Core\pluginSplit;
-use function Cake\Core\triggerWarning;
+use function Cake\Core\{pluginSplit, triggerWarning};
+use function Cake\Database\Expression\identifier;
 
 /**
  * An Association is a relationship established between two tables and is used
@@ -717,11 +716,7 @@ abstract class Association
         $target = $this->getTarget();
         if (!empty($options['negateMatch'])) {
             $primaryKey = $query->aliasFields((array)$target->getPrimaryKey(), $this->name);
-            $query->andWhere(function ($exp) use ($primaryKey) {
-                array_map($exp->isNull(...), $primaryKey);
-
-                return $exp;
-            });
+            $query->whereNull($primaryKey);
         }
     }
 
@@ -903,7 +898,8 @@ abstract class Association
             foreach ($primaryKeyFields as $pkField) {
                 $found = array_any(
                     $fields,
-                    fn($field) => is_string($field) && ($field === $pkField || str_ends_with($field, '.' . $pkField)),
+                    fn($field): bool => is_string($field)
+                        && ($field === $pkField || str_ends_with($field, '.' . $pkField)),
                 );
                 if (!$found) {
                     $fieldsToAdd[] = $pkField;
@@ -950,7 +946,7 @@ abstract class Association
 
         return array_any(
             $aliases,
-            fn(int|string $alias) => is_string($alias) && str_starts_with($alias, $prefix),
+            fn(int|string $alias): bool => is_string($alias) && str_starts_with($alias, $prefix),
         );
     }
 
@@ -977,7 +973,14 @@ abstract class Association
         $property = $options['propertyPath'];
         $propertyPath = explode('.', $property);
         $query->formatResults(
-            function (CollectionInterface $results, SelectQuery $query) use ($formatters, $property, $propertyPath) {
+            function (
+                CollectionInterface $results,
+                SelectQuery $query,
+            ) use (
+                $formatters,
+                $property,
+                $propertyPath,
+            ): CollectionInterface {
                 $extracted = [];
                 foreach ($results as $result) {
                     foreach ($propertyPath as $propertyPathItem) {
@@ -1000,7 +1003,7 @@ abstract class Association
 
                 $results = $results->insert($property, $extracted);
                 if ($query->isHydrationEnabled()) {
-                    return $results->map(function (EntityInterface $result) {
+                    return $results->map(function (EntityInterface $result): EntityInterface {
                         $result->clean();
 
                         return $result;
@@ -1093,7 +1096,7 @@ abstract class Association
             $bAlias = $targetOwns ? $tAlias : $sAlias;
 
             $field = sprintf('%s.%s', $bAlias, $bindingKey[$k]);
-            $value = new IdentifierExpression(sprintf('%s.%s', $fAlias, $f));
+            $value = identifier(sprintf('%s.%s', $fAlias, $f));
             $conditions[$field] = $value;
         }
 

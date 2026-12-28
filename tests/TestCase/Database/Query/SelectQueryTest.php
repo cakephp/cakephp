@@ -24,6 +24,7 @@ use Cake\Database\Driver\Sqlite;
 use Cake\Database\Driver\Sqlserver;
 use Cake\Database\Enum\DriverFeature;
 use Cake\Database\Exception\DatabaseException;
+use Cake\Database\Expression\CaseStatementExpression;
 use Cake\Database\Expression\CommonTableExpression;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\Expression\StringExpression;
@@ -1680,6 +1681,20 @@ class SelectQueryTest extends TestCase
         $this->assertEquals(['id' => '2'], $result[0]);
     }
 
+    public function testWhereNotInListOrNullWithNullableField(): void
+    {
+        $query = new SelectQuery($this->connection);
+        $rows = $query->select(['id'])
+            ->from('menu_link_trees')
+            ->where(['menu' => 'main-menu'])
+            ->whereNotInListOrNull('parent_id', [1, 6], ['types' => ['parent_id' => 'integer']])
+            ->orderBy(['id'])
+            ->execute()
+            ->fetchAll('assoc');
+
+        $this->assertEquals([1, 4, 5, 6, 8], array_column($rows, 'id'));
+    }
+
     /**
      * Tests whereNotInListOrNull() and empty array input.
      */
@@ -1904,7 +1919,7 @@ class SelectQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $query->select(['id'])
             ->from('articles')
-            ->orderByAsc(function (QueryExpression $exp) {
+            ->orderByAsc(function (QueryExpression $exp): CaseStatementExpression {
                 return $exp
                     ->case()
                     ->when(['author_id' => 1])
@@ -1966,7 +1981,7 @@ class SelectQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $query->select(['id'])
             ->from('articles')
-            ->orderByDesc(function (QueryExpression $exp) {
+            ->orderByDesc(function (QueryExpression $exp): CaseStatementExpression {
                 return $exp
                     ->case()
                     ->when(['author_id' => 1])
@@ -3510,9 +3525,6 @@ class SelectQueryTest extends TestCase
         $this->assertQuotedQuery('SELECT <title> FROM <articles>', $result, !$this->autoQuote);
     }
 
-    /**
-     * Tests __debugInfo
-     */
     public function testDebugInfo(): void
     {
         $query = new SelectQuery($this->connection)->select('*')
@@ -3688,7 +3700,7 @@ class SelectQueryTest extends TestCase
                     new SelectQuery($this->connection),
                 ),
             )
-            ->with(function (CommonTableExpression $cte, Query $query) {
+            ->with(function (CommonTableExpression $cte, Query $query): CommonTableExpression {
                 return $cte
                     ->name('cte2')
                     ->query($query);
@@ -3851,7 +3863,7 @@ class SelectQueryTest extends TestCase
         $query = new SelectQuery($this->connection);
         $query
             ->window('window1', new WindowExpression())
-            ->window('window2', function (WindowExpression $window) {
+            ->window('window2', function (WindowExpression $window): WindowExpression {
                 return $window;
             });
 

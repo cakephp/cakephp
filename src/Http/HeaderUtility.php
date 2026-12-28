@@ -47,9 +47,9 @@ class HeaderUtility
 
         $explodedParams = explode(';', $params);
         foreach ($explodedParams as $param) {
-            $explodedParam = explode('=', $param);
+            $explodedParam = explode('=', $param, 2);
             $trimmedKey = trim($explodedParam[0]);
-            $trimmedValue = trim($explodedParam[1], '"');
+            $trimmedValue = trim($explodedParam[1] ?? '', '"');
             if ($trimmedKey === 'title*') {
                 // See https://www.rfc-editor.org/rfc/rfc8187#section-3.2.3
                 preg_match("/(.*)'(.*)'(.*)/i", $trimmedValue, $matches);
@@ -89,17 +89,16 @@ class HeaderUtility
                 $params = explode(';', $value);
                 $value = trim($params[0]);
                 foreach ($params as $param) {
-                    $qPos = strpos($param, 'q=');
-                    if ($qPos !== false) {
-                        $prefValue = substr($param, $qPos + 2);
+                    if (preg_match('/^\s*q=(.*)$/', $param, $matches)) {
+                        $prefValue = trim($matches[1]);
                     }
                 }
             }
 
-            $accept[$prefValue] ??= [];
-            if ($prefValue) {
-                $accept[$prefValue][] = $value;
+            if ($prefValue === '' || preg_match('/^0(\.0{0,3})?$/', $prefValue)) {
+                continue;
             }
+            $accept[$prefValue][] = $value;
         }
         krsort($accept);
 

@@ -32,9 +32,6 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
 
     protected array $recursiveCheck = [];
 
-    /**
-     * @param mixed|null $concrete
-     */
     public function __construct(string $id, mixed $concrete = null)
     {
         $id = static::normaliseAlias($id);

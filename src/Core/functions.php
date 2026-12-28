@@ -409,7 +409,10 @@ if (!function_exists('Cake\Core\toString')) {
             }
 
             if ($return === null || str_contains($return, 'e')) {
-                return rtrim(sprintf('%.' . (PHP_FLOAT_DIG + 3) . 'F', $value), '.0');
+                $return = sprintf('%.' . (PHP_FLOAT_DIG + 3) . 'F', $value);
+
+                // Only drop zeros after the decimal point, those before it are part of the number.
+                return rtrim(rtrim($return, '0'), '.');
             }
 
             return $return;

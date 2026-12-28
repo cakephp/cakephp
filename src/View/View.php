@@ -246,8 +246,6 @@ class View implements EventDispatcherInterface
     protected array $stack = [];
 
     /**
-     * ViewBlock class.
-     *
      * @var class-string<\Cake\View\ViewBlock>
      */
     protected string $viewBlockClass = ViewBlock::class;
@@ -1141,8 +1139,7 @@ class View implements EventDispatcherInterface
     /**
      * Adds a helper from within `initialize()` method.
      *
-     * @param string $helper Helper.
-     * @param array<string, mixed> $config Config.
+     * @param array<string, mixed> $config
      */
     protected function addHelper(string $helper, array $config = []): void
     {
@@ -1341,7 +1338,7 @@ class View implements EventDispatcherInterface
             return $file;
         }
 
-        $found = array_any($this->paths($plugin), fn(string $path) => str_starts_with($absolute, $path));
+        $found = array_any($this->paths($plugin), fn(string $path): bool => str_starts_with($absolute, $path));
         if (!$found) {
             throw new InvalidArgumentException(sprintf(
                 'Cannot use `%s` as a template, it is not within any view template path.',
@@ -1562,7 +1559,6 @@ class View implements EventDispatcherInterface
      * Generate the cache configuration options for an element.
      *
      * @param string $name Element name
-     * @param array $data Data
      * @param array<string, mixed> $options Element options
      * @return array{key:string, config:string} Element Cache configuration.
      */

@@ -38,8 +38,6 @@ class FormProtector
     protected array $fields = [];
 
     /**
-     * Unlocked fields.
-     *
      * @var array<string>
      */
     protected array $unlockedFields = [];
@@ -52,7 +50,6 @@ class FormProtector
     /**
      * Validate submitted form data.
      *
-     * @param mixed $formData Form data.
      * @param string $url URL form was POSTed to.
      * @param string $sessionId Session id for hash generation.
      */
@@ -173,7 +170,7 @@ class FormProtector
             return Hash::filter(explode('.', $name));
         }
         $parts = explode('[', $name);
-        $parts = array_map(function (string $el) {
+        $parts = array_map(function (string $el): string {
             return trim($el, ']');
         }, $parts);
 
@@ -282,7 +279,7 @@ class FormProtector
     /**
      * Return hash parts for the token generation
      *
-     * @param array<string, array> $formData Form data.
+     * @param array<string, array> $formData
      * @return array{fields: array, unlockedFields: array<string>, ...} Contains 'fields' and 'unlockedFields' keys. Additional keys allowed.
      */
     protected function extractHashParts(array $formData): array
@@ -299,7 +296,7 @@ class FormProtector
     /**
      * Return the fields list for the hash calculation
      *
-     * @param array $formData Data array
+     * @param array<string, mixed> $formData Data array
      */
     protected function extractFields(array $formData): array
     {
@@ -406,7 +403,14 @@ class FormProtector
         foreach ($unlockedFields as $name) {
             $node = 0;
             foreach (array_reverse(explode('.', (string)$name)) as $part) {
-                $children[$node][$part] ??= count($children);
+                if (!isset($children[$node][$part])) {
+                    // Create the node first, then record its index: recording
+                    // count($children) without creating it lets the next
+                    // segment reuse the same index and alias the end marker
+                    // onto an intermediate node.
+                    $children[] = [];
+                    $children[$node][$part] = count($children) - 1;
+                }
                 $node = $children[$node][$part];
             }
             $ends[$node] = true;
@@ -418,7 +422,7 @@ class FormProtector
     /**
      * Get the sorted unlocked string
      *
-     * @param array $formData Data array
+     * @param array<string, mixed> $formData Data array
      * @return array<string>
      */
     protected function sortedUnlockedFields(array $formData): array
@@ -438,7 +442,6 @@ class FormProtector
      * Generate the token data.
      *
      * @param string $url Form URL.
-     * @param string $sessionId Session ID.
      * @return array{fields: string, unlocked: string, debug: string, ...} The token data. Contains 'fields', 'unlocked', and 'debug' keys. Additional keys allowed.
      */
     public function buildTokenData(string $url = '', string $sessionId = ''): array
@@ -485,9 +488,8 @@ class FormProtector
      * Generate validation hash.
      *
      * @param array $fields Fields list.
-     * @param array<string> $unlockedFields Unlocked fields.
+     * @param array<string> $unlockedFields
      * @param string $url Form URL.
-     * @param string $sessionId Session Id.
      */
     protected function generateHash(array $fields, array $unlockedFields, string $url, string $sessionId): string
     {
@@ -504,7 +506,7 @@ class FormProtector
     /**
      * Create a message for humans to understand why Security token is not matching
      *
-     * @param array $formData Data.
+     * @param array<string, mixed> $formData Data.
      * @param array $hashParts Elements used to generate the Token hash
      * @return string Message explaining why the tokens are not matching
      */
@@ -615,7 +617,6 @@ class FormProtector
     /**
      * Generate debug message for the expected fields
      *
-     * @param array $expectedFields Expected fields
      * @param string $missingMessage Message template
      * @return string|null Error message about expected fields
      */

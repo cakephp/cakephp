@@ -30,8 +30,6 @@ use function Cake\I18n\__d;
 class Text
 {
     /**
-     * Default transliterator.
-     *
      * @var \Transliterator|null Transliterator instance.
      */
     protected static ?Transliterator $defaultTransliterator = null;
@@ -234,7 +232,7 @@ class Text
 
         $dataKeys = array_keys($data);
         $hashKeys = array_map(
-            fn(int|string $str) => hash('xxh128', (string)$str),
+            fn(int|string $str): string => hash('xxh128', (string)$str),
             $dataKeys,
         );
         /** @var array<string, string> $tempData */
@@ -679,10 +677,14 @@ class Text
             $ellipsisLength = self::strlen($options['ellipsis'], $options);
         }
 
-        $result = self::substr($text, 0, $length - $ellipsisLength, $options);
+        $cutLength = $length - $ellipsisLength;
+        if ($cutLength < 0) {
+            $cutLength = $options['exact'] ? 0 : $length;
+        }
+        $result = self::substr($text, 0, $cutLength, $options);
 
         if (!$options['exact']) {
-            if (self::substr($text, $length - $ellipsisLength, 1, $options) !== ' ') {
+            if (self::substr($text, $cutLength, 1, $options) !== ' ') {
                 $result = self::removeLastWord($result);
             }
 
@@ -735,7 +737,7 @@ class Text
         $pattern = '/&[0-9a-z]{2,8};|&#[0-9]{1,7};|&#x[0-9a-f]{1,6};/i';
         $replace = (string)preg_replace_callback(
             $pattern,
-            function ($match) use ($strlen) {
+            function ($match) use ($strlen): string {
                 $utf8 = html_entity_decode($match[0], ENT_HTML5 | ENT_QUOTES, 'UTF-8');
 
                 return str_repeat(' ', $strlen($utf8, 'UTF-8'));
@@ -992,7 +994,7 @@ class Text
      * Converts the decimal value of a multibyte character string
      * to a string
      *
-     * @param array<int> $array Array
+     * @param array<int> $array
      */
     public static function ascii(array $array): string
     {
@@ -1263,13 +1265,13 @@ class Text
             throw new InvalidArgumentException('Mask character must be a single character.');
         }
 
-        $escapedForRegex = array_map(function (string $needle) {
+        $escapedForRegex = array_map(function (string $needle): string {
             return preg_quote($needle, '/');
         }, $needles);
 
         $regexPattern = '/' . implode('|', $escapedForRegex) . '/u';
 
-        return (string)preg_replace_callback($regexPattern, function ($matches) use ($maskCharacter) {
+        return (string)preg_replace_callback($regexPattern, function ($matches) use ($maskCharacter): string {
             return str_repeat($maskCharacter, mb_strlen($matches[0]));
         }, $string);
     }
@@ -1301,7 +1303,7 @@ class Text
         }
 
         foreach ($patterns as $regex) {
-            $string = (string)preg_replace_callback($regex, function ($matches) use ($maskCharacter) {
+            $string = (string)preg_replace_callback($regex, function ($matches) use ($maskCharacter): string {
                 return str_repeat($maskCharacter, mb_strlen($matches[0]));
             }, $string);
         }
@@ -1356,7 +1358,7 @@ class Text
         foreach ($patterns as $regex) {
             $string = (string)preg_replace_callback(
                 $regex,
-                function ($matches) use ($maskCharacter, $showLeading, $showTrailing) {
+                function ($matches) use ($maskCharacter, $showLeading, $showTrailing): string {
                     $match = $matches[0];
                     $matchLen = mb_strlen($match);
                     $middleLen = $matchLen - $showLeading - $showTrailing;

@@ -16,11 +16,12 @@ declare(strict_types=1);
  */
 namespace Cake\ORM;
 
-use Cake\Database\Expression\QueryExpression;
 use Cake\Database\Expression\TupleComparison;
 use Cake\Datasource\EntityInterface;
 use Cake\ORM\Query\SelectQuery;
 use Cake\Utility\Hash;
+
+use function Cake\Database\Expression\in;
 
 /**
  * Contains methods that are capable of injecting eagerly loaded associations into
@@ -75,27 +76,22 @@ class LazyEagerLoader
         $primaryKey = $source->getPrimaryKey();
         $method = is_string($primaryKey) ? 'get' : 'extract';
 
-        $keys = Hash::map($entities, '{*}', fn(EntityInterface $entity) => $entity->{$method}($primaryKey));
+        $keys = Hash::map($entities, '{*}', fn(EntityInterface $entity): mixed => $entity->{$method}($primaryKey));
 
-        $query = $source
-            ->find()
-            ->select((array)$primaryKey)
-            ->where(function (QueryExpression $exp, SelectQuery $q) use ($primaryKey, $keys, $source) {
-                if (is_array($primaryKey) && count($primaryKey) === 1) {
-                    $primaryKey = current($primaryKey);
-                }
+        $query = $source->find()->select((array)$primaryKey);
+        if (is_array($primaryKey) && count($primaryKey) === 1) {
+            $primaryKey = array_first($primaryKey);
+        }
 
-                if (is_string($primaryKey)) {
-                    return $exp->in($source->aliasField($primaryKey), $keys);
-                }
+        if (is_string($primaryKey)) {
+            $query->where([$source->aliasField($primaryKey) => in($keys)]);
+        } else {
+            $types = array_intersect_key($query->getDefaultTypes(), array_flip($primaryKey));
+            $fields = array_map($source->aliasField(...), $primaryKey);
+            $query->where(new TupleComparison($fields, $keys, $types, 'IN'));
+        }
 
-                $types = array_intersect_key($q->getDefaultTypes(), array_flip($primaryKey));
-                $primaryKey = array_map($source->aliasField(...), $primaryKey);
-
-                return new TupleComparison($primaryKey, $keys, $types, 'IN');
-            })
-            ->enableAutoFields()
-            ->contain($contain);
+        $query->enableAutoFields()->contain($contain);
 
         foreach ($query->getEagerLoader()->attachableAssociations($source) as $loadable) {
             $config = $loadable->getConfig();
@@ -149,7 +145,7 @@ class LazyEagerLoader
         /** @var array<\Cake\Datasource\EntityInterface> $results */
         $results = $query
             ->all()
-            ->indexBy(fn(EntityInterface $e) => implode(';', $e->extract($primaryKey)))
+            ->indexBy(fn(EntityInterface $e): string => implode(';', $e->extract($primaryKey)))
             ->toArray();
 
         foreach ($entities as $k => $object) {

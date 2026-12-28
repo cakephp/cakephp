@@ -34,8 +34,6 @@ class EventManager implements EventManagerInterface
 
     /**
      * The globally available instance, used for dispatching events attached from any scope
-     *
-     * @var \Cake\Event\EventManager|null
      */
     protected static ?self $generalManager = null;
 
@@ -83,7 +81,7 @@ class EventManager implements EventManagerInterface
         if ($manager instanceof self) {
             static::$generalManager = $manager;
         }
-        static::$generalManager ??= new static();
+        static::$generalManager ??= new self();
         static::$generalManager->isGlobal = true;
 
         return static::$generalManager;
@@ -343,8 +341,6 @@ class EventManager implements EventManagerInterface
 
     /**
      * Returns the listeners for the specified event key indexed by priority
-     *
-     * @param string $eventKey Event key.
      */
     public function prioritisedListeners(string $eventKey): array
     {
