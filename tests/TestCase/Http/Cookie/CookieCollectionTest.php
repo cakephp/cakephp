@@ -190,7 +190,7 @@ class CookieCollectionTest extends TestCase
             'url' => '/app',
             'environment' => [
                 'HTTP_HOST' => 'example.com',
-            ]
+            ],
         ]);
         $response = (new Response())
             ->withAddedHeader('Set-Cookie', 'test=value')
