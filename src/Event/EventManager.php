@@ -83,7 +83,7 @@ class EventManager implements EventManagerInterface
         if ($manager instanceof self) {
             static::$generalManager = $manager;
         }
-        static::$generalManager ??= new static();
+        static::$generalManager ??= new self();
         static::$generalManager->isGlobal = true;
 
         return static::$generalManager;

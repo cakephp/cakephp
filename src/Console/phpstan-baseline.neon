@@ -31,12 +31,6 @@ parameters:
 			path: CommandRunner.php
 
 		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
-			count: 2
-			path: ConsoleOptionParser.php
-
-		-
 			message: '#^Call to method shortenedExport\(\) on an unknown class SebastianBergmann\\Exporter\\Exporter\.$#'
 			identifier: class.notFound
 			count: 1
