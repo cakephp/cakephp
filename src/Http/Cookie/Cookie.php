@@ -79,9 +79,6 @@ class Cookie implements CookieInterface
 
     protected bool $secure = false;
 
-    /**
-     * HTTP only
-     */
     protected bool $httpOnly = false;
 
     protected ?SameSite $sameSite = null;

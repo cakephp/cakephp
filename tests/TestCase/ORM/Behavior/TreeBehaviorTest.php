@@ -32,8 +32,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 class TreeBehaviorTest extends TestCase
 {
     /**
-     * fixtures
-     *
      * @var array<string>
      */
     protected array $fixtures = [

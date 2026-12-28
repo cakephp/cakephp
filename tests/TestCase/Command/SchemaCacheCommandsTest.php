@@ -32,8 +32,6 @@ class SchemaCacheCommandsTest extends TestCase
     use ConsoleIntegrationTestTrait;
 
     /**
-     * Fixtures.
-     *
      * @var array<string>
      */
     protected array $fixtures = ['core.Articles', 'core.Tags'];

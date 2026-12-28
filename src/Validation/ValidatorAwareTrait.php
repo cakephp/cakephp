@@ -43,8 +43,6 @@ use InvalidArgumentException;
 trait ValidatorAwareTrait
 {
     /**
-     * Validator class.
-     *
      * @var class-string<\Cake\Validation\Validator>
      */
     protected string $validatorClass = Validator::class;

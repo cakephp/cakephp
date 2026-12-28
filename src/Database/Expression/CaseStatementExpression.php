@@ -85,9 +85,6 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
      */
     protected ?string $elseType = null;
 
-    /**
-     * The return type.
-     */
     protected ?string $returnType = null;
 
     /**

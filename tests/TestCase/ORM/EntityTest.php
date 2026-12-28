@@ -576,9 +576,6 @@ class EntityTest extends TestCase
         $this->assertFalse($entity->has('foo'));
     }
 
-    /**
-     * Tests isset with array access
-     */
     public function testIssetArrayAccess(): void
     {
         $entity = new Entity(['id' => 1, 'name' => 'Juan', 'foo' => null]);
@@ -607,9 +604,6 @@ class EntityTest extends TestCase
             ->once();
     }
 
-    /**
-     * Tests set with array access
-     */
     public function testSetArrayAccess(): void
     {
         $entity = Mockery::spy(Entity::class)->makePartial();
@@ -627,9 +621,6 @@ class EntityTest extends TestCase
             ->once();
     }
 
-    /**
-     * Tests unset with array access
-     */
     public function testUnsetArrayAccess(): void
     {
         $entity = new Entity(['foo' => 'bar']);
@@ -1548,9 +1539,6 @@ class EntityTest extends TestCase
         $this->assertSame('Yes', $entity->body, 'Single set should bypass guards.');
     }
 
-    /**
-     * Tests __debugInfo
-     */
     public function testDebugInfo(): void
     {
         $entity = new Entity(['foo' => 'bar'], ['markClean' => true]);

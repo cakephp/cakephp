@@ -47,14 +47,8 @@ class ServerCommand extends Command
      */
     protected int $port = self::DEFAULT_PORT;
 
-    /**
-     * document root
-     */
     protected string $documentRoot = WWW_ROOT;
 
-    /**
-     * ini path
-     */
     protected string $iniPath = '';
 
     /**

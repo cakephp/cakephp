@@ -3511,9 +3511,6 @@ class SelectQueryTest extends TestCase
         $this->assertQuotedQuery('SELECT <title> FROM <articles>', $result, !$this->autoQuote);
     }
 
-    /**
-     * Tests __debugInfo
-     */
     public function testDebugInfo(): void
     {
         $query = new SelectQuery($this->connection)->select('*')

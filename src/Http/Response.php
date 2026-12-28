@@ -167,9 +167,6 @@ class Response implements ResponseInterface, Stringable
      */
     protected EvolvableLinkProviderInterface $links;
 
-    /**
-     * Reason Phrase
-     */
     protected string $reasonPhrase = 'OK';
 
     /**

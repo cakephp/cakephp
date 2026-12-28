@@ -41,8 +41,6 @@ use function Cake\Core\h;
 class TextHelper extends Helper
 {
     /**
-     * helpers
-     *
      * @var array<int|string, string|array<string, mixed>>
      */
     protected array $helpers = ['Html'];

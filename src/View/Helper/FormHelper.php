@@ -184,8 +184,6 @@ class FormHelper extends Helper
     ];
 
     /**
-     * Default widgets
-     *
      * @var array<string, array<string>>
      */
     protected array $defaultWidgets = [
@@ -223,9 +221,6 @@ class FormHelper extends Helper
      */
     protected ?ContextInterface $context = null;
 
-    /**
-     * Context factory.
-     */
     protected ?ContextFactory $contextFactory = null;
 
     /**
@@ -254,15 +249,10 @@ class FormHelper extends Helper
     protected array $valueSources = ['data', 'context'];
 
     /**
-     * Grouped input types.
-     *
      * @var array<string>
      */
     protected array $groupedInputTypes = ['radio', 'multicheckbox'];
 
-    /**
-     * Form protector
-     */
     protected ?FormProtector $formProtector = null;
 
     /**

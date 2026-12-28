@@ -87,8 +87,6 @@ class Router
     protected static array $requestContext = [];
 
     /**
-     * Named expressions
-     *
      * @var array<string, string>
      */
     protected static array $namedExpressions = [

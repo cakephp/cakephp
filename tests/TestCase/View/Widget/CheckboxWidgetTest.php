@@ -287,11 +287,6 @@ class CheckboxWidgetTest extends TestCase
         $this->assertHtml($expected, $result);
     }
 
-    /**
-     * testRenderCustomAttributes method
-     *
-     * Test render with custom attributes.
-     */
     public function testRenderCustomAttributes(): void
     {
         $checkbox = new CheckboxWidget($this->templates);

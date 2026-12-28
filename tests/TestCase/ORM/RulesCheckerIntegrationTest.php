@@ -346,9 +346,6 @@ class RulesCheckerIntegrationTest extends TestCase
         $this->assertSame($entity, $table->save($entity));
     }
 
-    /**
-     * Tests isUnique with multiple fields
-     */
     public function testIsUniqueMultipleFields(): void
     {
         $entity = new Entity([
@@ -388,9 +385,6 @@ class RulesCheckerIntegrationTest extends TestCase
         $this->assertEquals(['first_author_id' => ['isUnique' => 'This value is already in use']], $entity->getErrors());
     }
 
-    /**
-     * Tests isUnique with allowMultipleNulls
-     */
     public function testIsUniqueAllowMultipleNulls(): void
     {
         $this->skipIf(ConnectionManager::get('test')->getDriver() instanceof Sqlserver);

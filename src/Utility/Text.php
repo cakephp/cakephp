@@ -30,8 +30,6 @@ use function Cake\I18n\__d;
 class Text
 {
     /**
-     * Default transliterator.
-     *
      * @var \Transliterator|null Transliterator instance.
      */
     protected static ?Transliterator $defaultTransliterator = null;

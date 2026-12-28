@@ -39,8 +39,6 @@ use TestApp\Model\Table\CustomI18nTable;
 class TranslateBehaviorEavTest extends TestCase
 {
     /**
-     * fixtures
-     *
      * @var array<string>
      */
     protected array $fixtures = [

@@ -25,9 +25,6 @@ use Cake\Utility\Hash;
  */
 class PluginUnloadCommand extends Command
 {
-    /**
-     * Config file
-     */
     protected string $configFile = CONFIG . 'plugins.php';
 
     /**

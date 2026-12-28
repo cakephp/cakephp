@@ -62,9 +62,6 @@ class PluginCollection implements Iterator, Countable
      */
     protected array $positions = [];
 
-    /**
-     * Loop depth
-     */
     protected int $loopDepth = -1;
 
     /**
