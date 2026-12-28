@@ -5683,8 +5683,14 @@ class TableTest extends TestCase
         $cache = new ArrayEngine();
         $cache->init();
 
+        $cacheKey = 'get-test-articles-[1]';
+
         $article = $table->get(1, cache: $cache, conditions: ['Articles.title' => 'First Article']);
         $this->assertSame('First Article', $article->title);
+        $this->assertNull($cache->get($cacheKey));
+
+        $table->get(1, cache: $cache);
+        $this->assertNotNull($cache->get($cacheKey));
 
         $this->expectException(RecordNotFoundException::class);
         $table->get(1, cache: $cache, conditions: ['Articles.title' => 'Second Article']);
@@ -5696,8 +5702,15 @@ class TableTest extends TestCase
         $cache = new ArrayEngine();
         $cache->init();
 
+        $cacheKey = 'get-test-articles-[1]';
+
+        $article = $table->get(1, finder: 'withAuthors', cache: $cache);
+        $this->assertInstanceOf(Author::class, $article->author);
+        $this->assertNull($cache->get($cacheKey));
+
         $article = $table->get(1, cache: $cache);
         $this->assertNull($article->author);
+        $this->assertNotNull($cache->get($cacheKey));
 
         $article = $table->get(1, finder: 'withAuthors', cache: $cache);
         $this->assertInstanceOf(Author::class, $article->author);
@@ -5709,11 +5722,15 @@ class TableTest extends TestCase
         $cache = new ArrayEngine();
         $cache->init();
 
+        $cacheKey = 'get-test-articles-[1]';
+
         $article = $table->get(1, cache: $cache, fields: ['id']);
         $this->assertNull($article->title);
+        $this->assertNull($cache->get($cacheKey));
 
         $article = $table->get(1, cache: $cache);
         $this->assertSame('First Article', $article->title);
+        $this->assertNotNull($cache->get($cacheKey));
 
         $article = $table->get(1, cache: $cache, fields: ['id']);
         $this->assertNull($article->title);
