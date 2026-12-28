@@ -166,44 +166,102 @@ class PluralRules
             return static::$callableRulesMap[$locale]($n);
         }
 
-        if (!isset(static::$rulesMap[$locale])) {
-            return 0;
-        }
+        return self::applyRule(static::$rulesMap[$locale] ?? 0, $n);
+    }
 
-        return match (static::$rulesMap[$locale]) {
+    /**
+     * Select the plural form for a built-in rule.
+     *
+     * @throws \Cake\Core\Exception\CakeException If the rule number is unknown.
+     */
+    private static function applyRule(int $rule, int $n): int
+    {
+        $lastDigit = $n % 10;
+        $lastTwoDigits = $n % 100;
+
+        return match ($rule) {
             0 => 0,
             1 => $n === 1 ? 0 : 1,
             2 => $n > 1 ? 1 : 0,
-            3 => $n % 10 === 1 && $n % 100 !== 11 ? 0 :
-                    (($n % 10 >= 2 && $n % 10 <= 4) && ($n % 100 < 10 || $n % 100 >= 20) ? 1 : 2),
-            4 => $n === 1 ? 0 :
-                    ($n >= 2 && $n <= 4 ? 1 : 2),
-            5 => $n === 1 ? 0 :
-                    ($n === 2 ? 1 : ($n < 7 ? 2 : ($n < 11 ? 3 : 4))),
-            6 => $n % 10 === 1 && $n % 100 !== 11 ? 0 :
-                    ($n % 10 >= 2 && ($n % 100 < 10 || $n % 100 >= 20) ? 1 : 2),
-            7 => $n % 100 === 1 ? 1 :
-                    ($n % 100 === 2 ? 2 : ($n % 100 === 3 || $n % 100 === 4 ? 3 : 0)),
-            8 => $n % 10 === 1 ? 0 : ($n % 10 === 2 ? 1 : 2),
-            9 => $n === 1 ? 0 :
-                    ($n === 0 || ($n % 100 > 0 && $n % 100 <= 10) ? 1 :
-                    ($n % 100 > 10 && $n % 100 < 20 ? 2 : 3)),
-            10 => $n % 10 === 1 && $n % 100 !== 11 ? 0 : ($n === 0 ? 2 : 1),
-            11 => $n === 1 ? 0 :
-                    ($n % 10 >= 2 && $n % 10 <= 4 && ($n % 100 < 10 || $n % 100 >= 20) ? 1 : 2),
-            12 => $n === 1 ? 0 :
-                    ($n === 0 || $n % 100 > 0 && $n % 100 < 20 ? 1 : 2),
-            13 => $n === 0 ? 0 :
-                    ($n === 1 ? 1 :
-                    ($n === 2 ? 2 :
-                    ($n % 100 >= 3 && $n % 100 <= 10 ? 3 :
-                    ($n % 100 >= 11 ? 4 : 5)))),
-            14 => $n === 1 ? 0 :
-                    ($n === 2 ? 1 :
-                    ($n !== 8 && $n !== 11 ? 2 : 3)),
-            15 => $n % 10 !== 1 || $n % 100 === 11 ? 1 : 0,
-            16 => $n === 0 || $n === 1 ? 0 : ($n % 1_000_000 === 0 ? 1 : 2),
-            17 => $n === 1 ? 0 : ($n !== 0 && $n % 1_000_000 === 0 ? 1 : 2),
+            3 => match (true) {
+                $lastDigit === 1 && $lastTwoDigits !== 11 => 0,
+                $lastDigit >= 2 && $lastDigit <= 4 && ($lastTwoDigits < 10 || $lastTwoDigits >= 20) => 1,
+                default => 2,
+            },
+            4 => match ($n) {
+                1 => 0,
+                2, 3, 4 => 1,
+                default => 2,
+            },
+            5 => match (true) {
+                $n === 1 => 0,
+                $n === 2 => 1,
+                $n < 7 => 2,
+                $n < 11 => 3,
+                default => 4,
+            },
+            6 => match (true) {
+                $lastDigit === 1 && $lastTwoDigits !== 11 => 0,
+                $lastDigit >= 2 && ($lastTwoDigits < 10 || $lastTwoDigits >= 20) => 1,
+                default => 2,
+            },
+            7 => match ($lastTwoDigits) {
+                1 => 1,
+                2 => 2,
+                3, 4 => 3,
+                default => 0,
+            },
+            8 => match ($lastDigit) {
+                1 => 0,
+                2 => 1,
+                default => 2,
+            },
+            9 => match (true) {
+                $n === 1 => 0,
+                $n === 0 || ($lastTwoDigits > 0 && $lastTwoDigits <= 10) => 1,
+                $lastTwoDigits > 10 && $lastTwoDigits < 20 => 2,
+                default => 3,
+            },
+            10 => match (true) {
+                $lastDigit === 1 && $lastTwoDigits !== 11 => 0,
+                $n === 0 => 2,
+                default => 1,
+            },
+            11 => match (true) {
+                $n === 1 => 0,
+                $lastDigit >= 2 && $lastDigit <= 4 && ($lastTwoDigits < 10 || $lastTwoDigits >= 20) => 1,
+                default => 2,
+            },
+            12 => match (true) {
+                $n === 1 => 0,
+                $n === 0 || ($lastTwoDigits > 0 && $lastTwoDigits < 20) => 1,
+                default => 2,
+            },
+            13 => match (true) {
+                $n === 0 => 0,
+                $n === 1 => 1,
+                $n === 2 => 2,
+                $lastTwoDigits >= 3 && $lastTwoDigits <= 10 => 3,
+                $lastTwoDigits >= 11 => 4,
+                default => 5,
+            },
+            14 => match ($n) {
+                1 => 0,
+                2 => 1,
+                8, 11 => 3,
+                default => 2,
+            },
+            15 => $lastDigit !== 1 || $lastTwoDigits === 11 ? 1 : 0,
+            16 => match (true) {
+                $n === 0 || $n === 1 => 0,
+                $n % 1_000_000 === 0 => 1,
+                default => 2,
+            },
+            17 => match (true) {
+                $n === 1 => 0,
+                $n !== 0 && $n % 1_000_000 === 0 => 1,
+                default => 2,
+            },
             default => throw new CakeException('Unable to find plural rule number.'),
         };
     }

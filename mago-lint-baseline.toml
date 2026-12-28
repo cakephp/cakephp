@@ -991,12 +991,6 @@ message = "Avoid assignments in conditions."
 count = 1
 
 [[issues]]
-file = "src/I18n/PluralRules.php"
-code = "no-nested-ternary"
-message = "Nested ternary expressions are confusing due to PHP's operator associativity rules."
-count = 22
-
-[[issues]]
 file = "src/I18n/RelativeTimeFormatter.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
