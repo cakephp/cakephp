@@ -159,7 +159,7 @@ class MemcachedEngine extends CacheEngine
         $this->setOptions();
 
         $serverList = $this->Memcached->getServerList();
-        if ($serverList) {
+        if ($serverList !== []) {
             if ($this->Memcached->isPersistent()) {
                 foreach ($serverList as $server) {
                     if (!in_array($server['host'] . ':' . $server['port'], $this->config['servers'], true)) {

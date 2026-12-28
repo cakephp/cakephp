@@ -163,7 +163,7 @@ class CursorPaginator extends NumericPaginator
         $nextCursor = null;
         $prevCursor = null;
         $this->pagingParams['alias'] = $data['alias'];
-        if ($rows) {
+        if ($rows !== []) {
             if ($hasNextPage) {
                 $nextCursor = $this->encodeCursor($rows[count($rows) - 1], $order, static::NEXT);
             }
