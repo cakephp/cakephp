@@ -202,6 +202,7 @@ class IniConfig implements ConfigEngineInterface
      */
     private function quote(string $value): string
     {
+        // A value that is not valid INI raises a warning, but here it only means that quotes are needed.
         // phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged
         if (@parse_ini_string("value = {$value}\n") === ['value' => $value]) {
             return $value;
