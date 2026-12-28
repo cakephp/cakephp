@@ -538,7 +538,7 @@ class Client implements EventDispatcherInterface, ClientInterface
      * @param string $location The value of the Location header.
      * @return string A URL, or the unchanged location if it is one or starts with `/`.
      */
-    protected function resolveLocation(UriInterface $url, string $location): string
+    private function resolveLocation(UriInterface $url, string $location): string
     {
         if (preg_match('#^(https?:/)?/#', $location)) {
             return $location;
