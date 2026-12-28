@@ -869,6 +869,56 @@ class ClientTest extends TestCase
     }
 
     /**
+     * Test that a relative Location is resolved against the URL of the request.
+     */
+    #[DataProvider('relativeRedirectProvider')]
+    public function testRedirectsRelativeLocation(string $url, string $location, string $expected): void
+    {
+        $adapter = Mockery::mock(Client\Adapter\Stream::class);
+        $adapter->shouldReceive('send')
+            ->andReturn([new Response(['HTTP/1.0 302', 'Location: ' . $location])])
+            ->once();
+        $adapter->shouldReceive('send')
+            ->withArgs(function (Request $request) use ($expected): bool {
+                $this->assertSame($expected, (string)$request->getUri());
+
+                return true;
+            })
+            ->andReturn([new Response(['HTTP/1.0 200'])])
+            ->once();
+
+        $client = new Client(['adapter' => $adapter]);
+        $result = $client->get($url, [], ['redirect' => 1]);
+        $this->assertTrue($result->isSuccess());
+    }
+
+    /**
+     * @return array<string, array<string>>
+     */
+    public static function relativeRedirectProvider(): array
+    {
+        $url = 'http://cakephp.org/a/b/c?q=1';
+
+        return [
+            'same directory' => [$url, 'd', 'http://cakephp.org/a/b/d'],
+            'current directory' => [$url, './d', 'http://cakephp.org/a/b/d'],
+            'current directory only' => [$url, '.', 'http://cakephp.org/a/b/'],
+            'parent directory' => [$url, '../d', 'http://cakephp.org/a/d'],
+            'parent directory only' => [$url, '..', 'http://cakephp.org/a/'],
+            'above the root' => [$url, '../../../d', 'http://cakephp.org/d'],
+            'double slash' => [$url, '../..//d', 'http://cakephp.org/d'],
+            'query only' => [$url, '?q=2', 'http://cakephp.org/a/b/c?q=2'],
+            'fragment only' => [$url, '#top', 'http://cakephp.org/a/b/c?q=1#top'],
+            'fragment only, no query' => ['http://cakephp.org/a', '#top', 'http://cakephp.org/a#top'],
+            'dots in the query' => [$url, 'd?to=/x/../y', 'http://cakephp.org/a/b/d?to=/x/../y'],
+            'directory url' => ['http://cakephp.org/a/b/', 'd', 'http://cakephp.org/a/b/d'],
+            'url without path' => ['https://cakephp.org:8443', 'd', 'https://cakephp.org:8443/d'],
+            'absolute path' => [$url, '/d', 'http://cakephp.org/d'],
+            'other host' => [$url, '//example.org/d', 'http://example.org/d'],
+        ];
+    }
+
+    /**
      * test that redirects that change domains drop cookies and authorization
      * headers from the original domain, and add matching cookies from the target domain.
      */
