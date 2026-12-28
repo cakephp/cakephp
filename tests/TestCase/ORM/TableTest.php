@@ -5707,6 +5707,7 @@ class TableTest extends TestCase
         $article = $table->get(1, finder: 'withAuthors', cache: $cache);
         $this->assertInstanceOf(Author::class, $article->author);
         $this->assertNull($cache->get($cacheKey));
+        $this->assertNotNull($cache->get($cacheKey . '-withAuthors'));
 
         $article = $table->get(1, cache: $cache);
         $this->assertNull($article->author);
