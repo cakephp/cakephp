@@ -1270,7 +1270,7 @@ count = 3
 file = "src/ORM/Table.php"
 code = "inline-variable-return"
 message = "Variable assignment can be inlined into the return statement."
-count = 6
+count = 3
 
 [[issues]]
 file = "src/ORM/Table.php"

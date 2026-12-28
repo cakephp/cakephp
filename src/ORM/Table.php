@@ -1308,10 +1308,7 @@ class Table implements
      */
     public function find(string $type = 'all', mixed ...$args): SelectQuery
     {
-        /** @var \Cake\ORM\Query\SelectQuery<TEntity> $query */
-        $query = $this->callFinder($type, $this->selectQuery(), ...$args);
-
-        return $query;
+        return $this->callFinder($type, $this->selectQuery(), ...$args);
     }
 
     /**
@@ -1791,10 +1788,7 @@ class Table implements
             $query->cache($cacheKey, $cache);
         }
 
-        /** @var TEntity $entity */
-        $entity = $query->firstOrFail();
-
-        return $entity;
+        return $query->firstOrFail();
     }
 
     /**
@@ -3076,10 +3070,8 @@ class Table implements
     public function newEmptyEntity(): EntityInterface
     {
         $class = $this->getEntityClass();
-        /** @var TEntity $entity */
-        $entity = new $class([], ['source' => $this->getRegistryAlias()]);
 
-        return $entity;
+        return new $class([], ['source' => $this->getRegistryAlias()]);
     }
 
     /**
