@@ -929,6 +929,11 @@ class SelectQuery extends Query implements IteratorAggregate
         return $this;
     }
 
+    /**
+     * Get the list of callbacks registered with `decorateResults()`.
+     *
+     * @return array<\Closure>
+     */
     public function getResultDecorators(): array
     {
         return $this->resultDecorators;

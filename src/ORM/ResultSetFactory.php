@@ -131,7 +131,7 @@ class ResultSetFactory
      * Hydrate row array into entity if hydration is enabled.
      *
      * @param array $row Array containing columns and values.
-     * @param array $data Array containing table and query metadata
+     * @param array<string, mixed> $data Array containing table and query metadata
      */
     protected function groupResult(array $row, array $data): EntityInterface|array
     {

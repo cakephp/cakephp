@@ -125,7 +125,7 @@ class EagerLoader
      * When this method is called multiple times it will merge previous list with
      * the new one.
      * @param \Closure|null $queryBuilder The query builder callback.
-     * @return array Containments.
+     * @return array<string, array> Containments.
      * @throws \InvalidArgumentException When using $queryBuilder with an array of $associations
      */
     public function contain(array|string $associations, ?Closure $queryBuilder = null): array
@@ -159,7 +159,7 @@ class EagerLoader
      * passed to this method must have been previously set as associations using the
      * Table API.
      *
-     * @return array Containments.
+     * @return array<string, array> Containments.
      */
     public function getContain(): array
     {
