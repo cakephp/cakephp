@@ -163,7 +163,7 @@ class EavStrategy implements TranslateStrategyInterface
      * and adding a formatter to copy the values into the main table records.
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event The beforeFind event that was fired.
-     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query Query
+     * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query
      * @param \ArrayObject<string, mixed> $options The options for the query
      */
     public function beforeFind(EventInterface $event, SelectQuery $query, ArrayObject $options): void
@@ -452,8 +452,6 @@ class EavStrategy implements TranslateStrategyInterface
      * Helper method used to generated multiple translated field entities
      * out of the data found in the `_translations` property in the passed
      * entity. The result will be put into its `_i18n` property.
-     *
-     * @param \Cake\Datasource\EntityInterface $entity Entity
      */
     protected function bundleTranslatedFields(EntityInterface $entity): void
     {

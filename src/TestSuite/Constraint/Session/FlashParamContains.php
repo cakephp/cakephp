@@ -28,11 +28,9 @@ class FlashParamContains extends Constraint
     protected Session $session;
 
     /**
-     * @param \Cake\Http\Session|null $session Session
      * @param string $key Flash key
      * @param string $param Param to check
      * @param int|null $at Expected index
-     * @param bool $ignoreCase Ignore case
      */
     public function __construct(
         ?Session $session,

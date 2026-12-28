@@ -88,9 +88,6 @@ class ConsoleIo implements ConsoleIoInterface
         $this->helpers->setIo($this);
     }
 
-    /**
-     * @param bool $value Value
-     */
     public function setInteractive(bool $value): void
     {
         $this->interactive = $value;

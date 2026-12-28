@@ -979,7 +979,7 @@ abstract class Query implements ExpressionInterface, Stringable
      *
      * @param string $field Field. Caution: fields are not sanitized before use.
      * @param array $values Array of values
-     * @param array<string, mixed> $options Options
+     * @param array<string, mixed> $options
      * @return $this
      */
     public function whereInList(string $field, array $values, array $options = []): static
@@ -1003,7 +1003,7 @@ abstract class Query implements ExpressionInterface, Stringable
      *
      * @param string $field Field. Fieldnames are not sanitized.
      * @param array $values Array of values
-     * @param array<string, mixed> $options Options
+     * @param array<string, mixed> $options
      * @return $this
      */
     public function whereNotInList(string $field, array $values, array $options = []): static
@@ -1027,7 +1027,7 @@ abstract class Query implements ExpressionInterface, Stringable
      *
      * @param string $field Field. Fieldnames are not sanitized.
      * @param array $values Array of values
-     * @param array<string, mixed> $options Options
+     * @param array<string, mixed> $options
      * @return $this
      */
     public function whereNotInListOrNull(string $field, array $values, array $options = []): static

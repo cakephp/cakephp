@@ -155,7 +155,6 @@ class TimestampBehavior extends Behavior
      * any pre-existing value.
      *
      * @param \Cake\Datasource\EntityInterface $entity Entity instance.
-     * @param string $eventName Event name.
      * @return bool true if a field is updated, false if no action performed
      */
     public function touch(EntityInterface $entity, string $eventName = 'Model.beforeSave'): bool

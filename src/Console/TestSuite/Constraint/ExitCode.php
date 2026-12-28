@@ -25,7 +25,6 @@ use PHPUnit\Framework\Constraint\Constraint;
 class ExitCode extends Constraint
 {
     /**
-     * @param int|null $exitCode Exit code
      * @param array $out stdout stream
      * @param array $err stderr stream
      */
