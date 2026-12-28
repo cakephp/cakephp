@@ -942,10 +942,12 @@ class CompositeKeysTest extends TestCase
             'targetForeignKey' => ['tag_id', 'site_id'],
         ]);
 
-        $results = $articles->find()
+        $query = $articles->find()
             ->enableHydration(false)
-            ->notMatching('SiteTags')
-            ->toArray();
+            ->notMatching('SiteTags');
+
+        $sql = $query->sql();
+        $this->assertSame(2, substr_count($sql, 'IS NULL'), $sql);
 
         $expected = [
             [
@@ -957,7 +959,7 @@ class CompositeKeysTest extends TestCase
             ],
         ];
 
-        $this->assertEquals($expected, $results);
+        $this->assertEquals($expected, $query->toArray());
     }
 
     /**
