@@ -243,6 +243,38 @@ class FormDataTest extends TestCase
     }
 
     /**
+     * Ensure that part names and filenames can't add headers or parameters.
+     *
+     * @return void
+     */
+    public function testAddFileUploadedFileNameInjection(): void
+    {
+        $file = new UploadedFile(
+            CORE_PATH . 'VERSION.txt',
+            filesize(CORE_PATH . 'VERSION.txt'),
+            0,
+            "VERSION.txt\r\nX-One: 1\nX-Two: 2\rX-Three: 3\u{201C}; name=\u{201D}other",
+            'text/plain',
+        );
+
+        $data = new FormData();
+        $data->add("upload\r\nX-Name: 1", $file);
+        $boundary = $data->boundary();
+
+        $expected = [
+            '--' . $boundary,
+            'Content-Disposition: form-data; name="uploadX-Name: 1"; ' .
+                'filename="VERSION.txtX-One: 1X-Two: 2X-Three: 3; name=other"',
+            'Content-Type: text/plain',
+            '',
+            (string)$file->getStream(),
+            '--' . $boundary . '--',
+            '',
+        ];
+        $this->assertSame(implode("\r\n", $expected), (string)$data);
+    }
+
+    /**
      * Ensure that content-types from uploaded files have newlines removed.
      *
      * @return void

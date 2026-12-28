@@ -253,7 +253,7 @@ class FormDataPart
      */
     protected function _headerParameterToString(string $name, string $value): string
     {
-        $transliterated = Text::transliterate(str_replace('"', '', $value));
+        $transliterated = str_replace(['"', "\r", "\n"], '', Text::transliterate($value));
         $return = sprintf('%s="%s"', $name, $transliterated);
         if ($this->_charset !== null && $value !== $transliterated) {
             $return .= sprintf("; %s*=%s''%s", $name, strtolower($this->_charset), rawurlencode($value));
