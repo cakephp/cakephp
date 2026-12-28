@@ -140,7 +140,7 @@ class MoFileParser
             if ($pluralId !== null) {
                 $pluralMessages[$pluralId][$context] = $plurals;
                 // Another message can have the same text, its translation is a string.
-                if (!is_string($messages[$pluralId]['_context'][$context] ?? null)) {
+                if ($pluralId === $singularId || !is_string($messages[$pluralId]['_context'][$context] ?? null)) {
                     $messages[$pluralId]['_context'][$context] = $plurals;
                 }
             }

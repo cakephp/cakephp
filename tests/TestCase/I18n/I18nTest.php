@@ -153,6 +153,48 @@ class I18nTest extends TestCase
     }
 
     /**
+     * Tests that plurals of a custom translator are used before the ones from the .mo file of the default domain
+     */
+    public function testGetTranslatorPluralBeforeMoFileFallback(): void
+    {
+        I18n::setLocale('ru');
+        I18n::setTranslator('default', new MessagesFileLoader('shared_plural_contexts', 'ru', 'mo'), 'ru');
+        I18n::setTranslator('custom', function () {
+            $package = new Package('default');
+            $package->setMessages([
+                'Pages' => ['{0} лист', '{0} листа', '{0} листов'],
+                'Roles' => ['_context' => ['admin' => ['{0} должность', '{0} должности', '{0} должностей']]],
+                'Users' => 'Люди',
+            ]);
+
+            return $package;
+        }, 'ru');
+
+        $this->assertSame('5 листов', __dn('custom', 'Page', 'Pages', 5, 5));
+        $this->assertSame('5 должностей', __dxn('custom', 'admin', 'Role', 'Roles', 5, 5));
+
+        // `Users` is not a plural in the custom translator, so the forms come from the default domain
+        $this->assertSame('Люди', __d('custom', 'Users'));
+        $this->assertSame('5 администраторов', __dxn('custom', 'admin', 'User', 'Users', 5, 5));
+    }
+
+    /**
+     * Tests that a .mo file can use the same text as the singular and the plural of a message
+     */
+    public function testGetTranslatorLoadMoFileSingularEqualsPlural(): void
+    {
+        I18n::setLocale('ru');
+        $domain = 'shared_plural_contexts';
+
+        $forms = ['{0} рыба', '{0} рыбы', '{0} рыб'];
+        $package = I18n::getTranslator($domain)->getPackage();
+        $this->assertSame(['_context' => ['' => $forms]], $package->getMessage('fish'));
+        $this->assertSame('{0} рыба', __d($domain, 'fish'));
+        $this->assertSame('1 рыба', __dn($domain, 'fish', 'fish', 1, 1));
+        $this->assertSame('5 рыб', __dn($domain, 'fish', 'fish', 5, 5));
+    }
+
+    /**
      * Tests that plural rules are correctly used for the English language
      * using the sprintf formatter
      */
