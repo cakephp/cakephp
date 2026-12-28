@@ -160,10 +160,7 @@ class FunctionExpression extends QueryExpression implements TypedResultInterface
             $parts[] = $condition;
         }
 
-        return $this->name . sprintf('(%s)', implode(
-            $this->conjunction . ' ',
-            $parts,
-        ));
+        return sprintf('%s(%s)', $this->name, implode($this->conjunction . ' ', $parts));
     }
 
     /**
