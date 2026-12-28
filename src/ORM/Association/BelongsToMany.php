@@ -926,7 +926,16 @@ class BelongsToMany extends Association
         $this->_checkPersistenceStatus($sourceEntity, $targetEntities);
         $property = $this->getProperty();
 
-        $links = $this->_collectJointEntities($sourceEntity, $targetEntities);
+        // Neither side is saved here, so the links in the database still have the original binding keys.
+        $bindingKey = (array)$this->getBindingKey();
+        $targetBindingKey = (array)$this->junction()->getAssociation($this->getTarget()->getAlias())->getBindingKey();
+        $links = $this->_collectJointEntities(
+            $this->withOriginalValues($sourceEntity, $bindingKey),
+            array_map(
+                fn(EntityInterface $entity): EntityInterface => $this->withOriginalValues($entity, $targetBindingKey),
+                $targetEntities,
+            ),
+        );
         $return = $this->_junctionTable->deleteMany($links, $options);
         if ($return === false) {
             return false;
@@ -1316,7 +1325,8 @@ class BelongsToMany extends Association
         }
 
         $targetBindingKey = (array)$belongsTo->getBindingKey();
-        $hasCustomBindingKey = $targetBindingKey !== (array)$target->getPrimaryKey();
+        $hasCustomBindingKey = $targetBindingKey !== (array)$target->getPrimaryKey() ||
+            (array)$this->getBindingKey() !== (array)$this->getSource()->getPrimaryKey();
         foreach ($targetEntities as $k => $entity) {
             if (!($entity instanceof EntityInterface)) {
                 continue;
@@ -1370,6 +1380,28 @@ class BelongsToMany extends Association
         }
 
         return true;
+    }
+
+    /**
+     * Returns a copy of the entity with the original values of the given fields.
+     * The entity itself is returned when none of them has changed.
+     *
+     * @param \Cake\Datasource\EntityInterface $entity The entity to copy.
+     * @param array<string> $fields The fields to reset.
+     */
+    private function withOriginalValues(EntityInterface $entity, array $fields): EntityInterface
+    {
+        $original = $entity->extractOriginalChanged($fields);
+        if ($original === []) {
+            return $entity;
+        }
+
+        $entity = clone $entity;
+        foreach ($original as $field => $value) {
+            $entity->set($field, $value, ['setter' => false]);
+        }
+
+        return $entity;
     }
 
     /**

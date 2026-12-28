@@ -1749,6 +1749,22 @@ class BelongsToManyTest extends TestCase
     }
 
     /**
+     * Test that unlink() uses the saved value of a changed binding key
+     */
+    public function testBindingKeyUnlinkDirtyKey(): void
+    {
+        $table = $this->setupTagsWithAuthorIdAsBindingKey();
+        $article = $table->get(2);
+        $article->author_id = 2;
+        $this->assertTrue($table->Tags->unlink($article, [$table->Tags->get(1)]));
+
+        // The new author isn't saved, so the record with `article_id = 2` still belongs to another article.
+        $links = $this->getTableLocator()->get('SpecialTags')->find()->where(['tag_id' => 1])->all();
+        $this->assertSame(['Bar'], $links->extract('extra_info')->toList());
+        $this->assertSame(2, $article->author_id);
+    }
+
+    /**
      * Test that saving keeps existing links when using a custom binding key
      */
     public function testBindingKeySaveKeepsLinks(): void
@@ -1763,6 +1779,47 @@ class BelongsToManyTest extends TestCase
             ->where(['article_id' => 3])
             ->orderBy(['tag_id' => 'ASC']);
         $this->assertSame([1 => 'own', 2 => null], $links->all()->combine('tag_id', 'extra_info')->toArray());
+    }
+
+    /**
+     * Test that changes of an already linked entity are saved when using a custom binding key
+     */
+    public function testBindingKeySavesDirtyLinkedEntity(): void
+    {
+        $table = $this->setupTagsWithAuthorIdAsBindingKey();
+        $tag = $table->Tags->get(1);
+        $tag->description = 'Changed';
+        $article = $table->get(2);
+        $article->tags = [$tag];
+        $this->assertNotFalse($table->save($article));
+
+        $this->assertSame('Changed', $table->Tags->get(1)->description);
+        $links = $this->getTableLocator()->get('SpecialTags')->find()->where(['article_id' => 3])->all();
+        $this->assertSame(['own'], $links->extract('extra_info')->toList());
+    }
+
+    /**
+     * Test that unlink() uses the saved value of a changed binding key of the target table
+     */
+    public function testCustomTargetBindingKeyUnlinkDirtyKey(): void
+    {
+        $junction = $this->getTableLocator()->get('ArticlesTagsBindingKeys');
+        $junction->belongsTo('Tags', [
+            'bindingKey' => 'name',
+            'foreignKey' => 'tagname',
+        ]);
+        $table = $this->getTableLocator()->get('Articles');
+        $table->belongsToMany('Tags', [
+            'through' => 'ArticlesTagsBindingKeys',
+            'targetForeignKey' => 'tagname',
+        ]);
+
+        $tag = $table->Tags->get(1);
+        $tag->name = 'tag2';
+        $this->assertTrue($table->Tags->unlink($table->get(1), [$tag]));
+
+        $links = $junction->find()->where(['article_id' => 1])->all();
+        $this->assertSame(['tag2'], $links->extract('tagname')->toList());
     }
 
     /**
