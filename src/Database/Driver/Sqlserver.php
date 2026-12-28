@@ -290,19 +290,21 @@ class Sqlserver extends Driver
             DriverFeature::DISABLE_CONSTRAINT_WITHOUT_TRANSACTION,
             DriverFeature::SAVEPOINT,
             DriverFeature::TRUNCATE_WITH_CONSTRAINTS,
-            DriverFeature::WINDOW => true,
-            DriverFeature::STRING_AGG => version_compare($this->version(), '14', '>='),
-            DriverFeature::GROUP_CONCAT => false,
-            DriverFeature::INTERSECT => true,
-            DriverFeature::INTERSECT_ALL => false,
-            DriverFeature::EXCEPT => true,
-            DriverFeature::EXCEPT_ALL => false,
-            DriverFeature::JSON => false,
-            DriverFeature::SET_OPERATIONS_ORDER_BY => false,
-            DriverFeature::OPTIMIZER_HINT_COMMENT => false,
-            DriverFeature::CHECK_CONSTRAINTS => false,
+            DriverFeature::WINDOW,
+            DriverFeature::INTERSECT,
+            DriverFeature::EXCEPT,
             DriverFeature::CASE_SENSITIVE_QUOTED_IDENTIFIERS => true,
+
+            DriverFeature::GROUP_CONCAT,
+            DriverFeature::INTERSECT_ALL,
+            DriverFeature::EXCEPT_ALL,
+            DriverFeature::JSON,
+            DriverFeature::SET_OPERATIONS_ORDER_BY,
+            DriverFeature::OPTIMIZER_HINT_COMMENT,
+            DriverFeature::CHECK_CONSTRAINTS,
             DriverFeature::SUBQUERY_FILTER_DISTINCT => false,
+
+            DriverFeature::STRING_AGG => version_compare($this->version(), '14', '>='),
         };
     }
 
