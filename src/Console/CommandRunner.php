@@ -113,7 +113,7 @@ class CommandRunner implements EventDispatcherInterface
             'help' => HelpCommand::class,
         ]);
         if (class_exists(VersionCommand::class)) {
-            $commands->add('version', VersionCommand::class);
+            $commands->add(VersionCommand::class);
         }
         $commands = $this->app->console($commands);
 
