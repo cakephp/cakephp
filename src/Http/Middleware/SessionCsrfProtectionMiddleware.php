@@ -28,6 +28,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use SensitiveParameter;
 
 use function Cake\I18n\__d;
 
@@ -155,7 +156,7 @@ class SessionCsrfProtectionMiddleware implements MiddlewareInterface
      * @param string $token The token to salt.
      * @return string The salted token with the salt appended.
      */
-    public function saltToken(string $token): string
+    public function saltToken(#[SensitiveParameter] string $token): string
     {
         $decoded = base64_decode($token);
         $length = strlen($decoded);
@@ -178,7 +179,7 @@ class SessionCsrfProtectionMiddleware implements MiddlewareInterface
      * @param string $token The token that could be salty.
      * @return string An unsalted token.
      */
-    protected function unsaltToken(string $token): string
+    protected function unsaltToken(#[SensitiveParameter] string $token): string
     {
         $decoded = base64_decode($token, true);
         if ($decoded === false || strlen($decoded) !== static::TOKEN_VALUE_LENGTH * 2) {

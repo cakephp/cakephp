@@ -31,6 +31,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use SensitiveParameter;
 
 use function Cake\I18n\__d;
 
@@ -215,7 +216,7 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      * @param string $token The token to salt.
      * @return string The salted token with the salt appended.
      */
-    public function saltToken(string $token): string
+    public function saltToken(#[SensitiveParameter] string $token): string
     {
         $decoded = base64_decode($token, true);
         if ($decoded === false) {
@@ -242,7 +243,7 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      * @param string $token The token that could be salty.
      * @return string An unsalted token.
      */
-    public function unsaltToken(string $token): string
+    public function unsaltToken(#[SensitiveParameter] string $token): string
     {
         $decoded = base64_decode($token, true);
         if ($decoded === false || strlen($decoded) !== static::TOKEN_WITH_CHECKSUM_LENGTH * 2) {
@@ -265,7 +266,7 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      *
      * @param string $token The CSRF token.
      */
-    protected function verifyToken(string $token): bool
+    protected function verifyToken(#[SensitiveParameter] string $token): bool
     {
         $decoded = base64_decode($token, true);
         if (!$decoded || strlen($decoded) <= static::TOKEN_VALUE_LENGTH) {
@@ -289,7 +290,7 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      * @return \Psr\Http\Message\ResponseInterface $response Modified response.
      */
     protected function addTokenCookie(
-        string $token,
+        #[SensitiveParameter] string $token,
         ServerRequestInterface $request,
         ResponseInterface $response,
     ): ResponseInterface {
@@ -365,8 +366,10 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      * @param string $value Cookie value
      * @param \Psr\Http\Message\ServerRequestInterface $request The request object.
      */
-    protected function createCookie(string $value, ServerRequestInterface $request): CookieInterface
-    {
+    protected function createCookie(
+        #[SensitiveParameter] string $value,
+        ServerRequestInterface $request,
+    ): CookieInterface {
         return Cookie::create(
             $this->config['cookieName'],
             $value,
