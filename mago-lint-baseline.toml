@@ -1209,12 +1209,6 @@ count = 3
 [[issues]]
 file = "src/ORM/Behavior/TreeBehavior.php"
 code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 7
-
-[[issues]]
-file = "src/ORM/Behavior/TreeBehavior.php"
-code = "prefer-static-closure"
 message = "This closure does not use `$this` and should be declared static."
 count = 1
 
