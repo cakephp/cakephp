@@ -255,7 +255,7 @@ class ConsoleIntegrationTestTraitTest extends TestCase
         $this->cleanupConsoleTrait();
 
         $this->assertSame([], $this->getCreatedFiles());
-        $this->assertNull($this->_consoleIoFactory);
+        $this->assertNull($this->consoleIoFactory);
     }
 
     /**

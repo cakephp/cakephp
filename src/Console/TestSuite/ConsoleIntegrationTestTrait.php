@@ -76,12 +76,12 @@ trait ConsoleIntegrationTestTrait
      *
      * @var (\Closure(\Cake\Console\TestSuite\StubConsoleOutput, \Cake\Console\TestSuite\StubConsoleOutput, \Cake\Console\TestSuite\StubConsoleInput): \Cake\Console\ConsoleIo)|null
      */
-    protected ?Closure $_consoleIoFactory = null;
+    protected ?Closure $consoleIoFactory = null;
 
     /**
      * ConsoleIo used by the last `exec()` call.
      */
-    protected ?ConsoleIo $_io = null;
+    protected ?ConsoleIo $consoleIo = null;
 
     /**
      * Runs CLI integration test
@@ -104,14 +104,14 @@ trait ConsoleIntegrationTestTrait
         $this->_err->clear();
 
         $args = $this->commandStringToArgs("cake {$command}");
-        if ($this->_consoleIoFactory !== null) {
-            $this->_io = ($this->_consoleIoFactory)($this->_out, $this->_err, $this->_in);
+        if ($this->consoleIoFactory !== null) {
+            $this->consoleIo = ($this->consoleIoFactory)($this->_out, $this->_err, $this->_in);
         } else {
-            $this->_io = new ConsoleIo($this->_out, $this->_err, $this->_in);
+            $this->consoleIo = new ConsoleIo($this->_out, $this->_err, $this->_in);
         }
 
         try {
-            $this->_exitCode = $runner->run($args, $this->_io);
+            $this->_exitCode = $runner->run($args, $this->consoleIo);
         } catch (MissingConsoleInputException $e) {
             $messages = $this->_out->messages();
             if ($messages !== []) {
@@ -151,7 +151,7 @@ trait ConsoleIntegrationTestTrait
      */
     public function mockConsoleIo(Closure $factory): void
     {
-        $this->_consoleIoFactory = $factory;
+        $this->consoleIoFactory = $factory;
     }
 
     /**
@@ -195,11 +195,11 @@ trait ConsoleIntegrationTestTrait
      */
     public function getCreatedFiles(): array
     {
-        if (!$this->_io instanceof StubConsoleIo) {
+        if (!$this->consoleIo instanceof StubConsoleIo) {
             return [];
         }
 
-        return $this->_io->getCreatedFiles();
+        return $this->consoleIo->getCreatedFiles();
     }
 
     /**
@@ -214,8 +214,8 @@ trait ConsoleIntegrationTestTrait
         $this->_out = null;
         $this->_err = null;
         $this->_in = null;
-        $this->_consoleIoFactory = null;
-        $this->_io = null;
+        $this->consoleIoFactory = null;
+        $this->consoleIo = null;
     }
 
     /**
