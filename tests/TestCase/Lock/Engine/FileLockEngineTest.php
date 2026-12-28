@@ -105,6 +105,20 @@ class FileLockEngineTest extends TestCase
         $this->assertNull($lock2);
     }
 
+    public function testShorterTtlDoesNotReplaceActiveLock(): void
+    {
+        $lock = $this->engine->acquire('test-resource', 60);
+        $this->assertInstanceOf(AcquiredLock::class, $lock);
+        touch($this->lockPath . '/lock_test-resource.lock', time() - 10);
+
+        $other = new FileLockEngine();
+        $other->init(['path' => $this->lockPath]);
+        $this->assertNull($other->acquire('test-resource', 1));
+
+        $this->assertTrue($lock->release());
+        $this->assertInstanceOf(AcquiredLock::class, $other->acquire('test-resource', 1));
+    }
+
     /**
      * Test release() works correctly
      */

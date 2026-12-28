@@ -28,13 +28,13 @@ use Cake\Lock\LockEngine;
  *
  * Note: This engine does not support TTL-based automatic expiration.
  * Locks are held until explicitly released, the acquired lock is destroyed,
- * or the process terminates. A cleanup mechanism is provided for stale lock files.
+ * or the process terminates. Stale files are reused on the next acquisition.
  *
  * ### Configuration options:
  *
  * - `path`: Directory path for lock files (default: system temp directory)
  * - `prefix`: Prefix for lock file names (default: 'lock_')
- * - `ttl`: Default TTL for stale file cleanup (default: 300)
+ * - `ttl`: Default TTL for lock metadata (default: 300)
  */
 class FileLockEngine extends LockEngine
 {
@@ -99,7 +99,7 @@ class FileLockEngine extends LockEngine
      * Uses flock() with LOCK_EX | LOCK_NB for non-blocking exclusive lock.
      *
      * @param string $resource The resource identifier to lock.
-     * @param int $ttl Time-to-live in seconds (used for stale file cleanup).
+     * @param int $ttl Time-to-live in seconds for the lock metadata.
      * @return \Cake\Lock\AcquiredLock|null Returns an AcquiredLock on success, null on failure.
      */
     public function acquire(string $resource, int $ttl = 300): ?AcquiredLock
@@ -107,7 +107,6 @@ class FileLockEngine extends LockEngine
         $file = $this->getLockFile($resource);
         $token = $this->generateToken();
 
-        // Clean up stale lock file if it exists and is old
         $this->cleanupStaleLock($file, $ttl);
 
         $handle = fopen($file, 'c+');
@@ -141,22 +140,15 @@ class FileLockEngine extends LockEngine
     }
 
     /**
-     * Clean up a stale lock file if it's older than TTL.
+     * Retained for compatibility with subclasses.
      *
      * @param string $file The lock file path.
      * @param int $ttl TTL in seconds.
      */
     protected function cleanupStaleLock(string $file, int $ttl): void
     {
-        if (!file_exists($file)) {
-            return;
-        }
-
-        $mtime = filemtime($file);
-        if ($mtime !== false && (time() - $mtime) > $ttl) {
-            // phpcs:disable Generic.PHP.NoSilencedErrors.Discouraged
-            @unlink($file);
-        }
+        // Unlinking a locked file lets another process lock a different file at the same path.
+        // acquire() overwrites stale metadata once it has the exclusive lock.
     }
 
     /**
