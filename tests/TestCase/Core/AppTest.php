@@ -51,7 +51,7 @@ final class AppTest extends TestCase
     #[DataProvider('classNameProvider')]
     public function testClassName(string $class, string $type, string $suffix = '', bool $existsInBase = false, mixed $expected = false): void
     {
-        static::setAppNamespace();
+        self::setAppNamespace();
         $i = 0;
         TestApp::$existsInBaseCallback = function ($name, $namespace) use ($existsInBase, $class, $expected, &$i) {
             if ($i++ === 0) {
@@ -94,7 +94,7 @@ final class AppTest extends TestCase
     #[DataProvider('shortNameProvider')]
     public function testShortName(string $class, string $type, string $suffix = '', mixed $expected = false): void
     {
-        static::setAppNamespace();
+        self::setAppNamespace();
 
         $return = TestApp::shortName($class, $type, $suffix);
         $this->assertSame($expected, $return);
@@ -102,7 +102,7 @@ final class AppTest extends TestCase
 
     public function testShortNameWithNestedAppNamespace(): void
     {
-        static::setAppNamespace('TestApp/Nested');
+        self::setAppNamespace('TestApp/Nested');
 
         $return = TestApp::shortName(
             'TestApp/Nested/Controller/PagesController',
@@ -111,7 +111,7 @@ final class AppTest extends TestCase
         );
         $this->assertSame('Pages', $return);
 
-        static::setAppNamespace();
+        self::setAppNamespace();
     }
 
     /**

@@ -55,7 +55,7 @@ final class TableLocatorTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        static::setAppNamespace();
+        self::setAppNamespace();
 
         $this->locator = new TableLocator();
     }

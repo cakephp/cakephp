@@ -34,10 +34,7 @@ final class DeleteQueryTest extends TestCase
 {
     use QueryAssertsTrait;
 
-    /**
-     * @var int
-     */
-    public const AUTHOR_COUNT = 4;
+    public const int AUTHOR_COUNT = 4;
 
     protected array $fixtures = [
         'core.Articles',

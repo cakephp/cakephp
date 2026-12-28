@@ -549,7 +549,7 @@ TEXT;
         $this->assertTextEquals($expected, $output);
     }
 
-    protected function myCallback(array $data): ?string
+    protected function myCallback(array $data): string
     {
         /** @var \Cake\ORM\Entity $entity */
         $entity = $data['data'];
@@ -557,7 +557,7 @@ TEXT;
         return $entity['name'] . ($data['activePathElement'] ? ' (active)' : '');
     }
 
-    protected function myCallbackSiblings(array $data): ?string
+    protected function myCallbackSiblings(array $data): string
     {
         /** @var \Cake\ORM\Entity $entity */
         $entity = $data['data'];

@@ -66,20 +66,11 @@ final class SelectQueryTest extends TestCase
         'core.MenuLinkTrees',
     ];
 
-    /**
-     * @var int
-     */
-    public const ARTICLE_COUNT = 3;
+    public const int ARTICLE_COUNT = 3;
 
-    /**
-     * @var int
-     */
-    public const AUTHOR_COUNT = 4;
+    public const int AUTHOR_COUNT = 4;
 
-    /**
-     * @var int
-     */
-    public const COMMENT_COUNT = 6;
+    public const int COMMENT_COUNT = 6;
 
     /**
      * @var \Cake\Database\Connection

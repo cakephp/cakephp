@@ -30,7 +30,7 @@ final class FixedWindowRateLimiterTest extends TestCase
     /**
      * A timestamp that is a multiple of every window used here.
      */
-    protected const BOUNDARY = 1800000000;
+    protected const int BOUNDARY = 1800000000;
 
     protected FixedWindowRateLimiter $limiter;
 
@@ -66,7 +66,7 @@ final class FixedWindowRateLimiterTest extends TestCase
      */
     public function testAttemptUsesTestNow(): void
     {
-        DateTime::setTestNow(DateTime::createFromTimestamp(static::BOUNDARY + 119));
+        DateTime::setTestNow(DateTime::createFromTimestamp(self::BOUNDARY + 119));
 
         $this->assertTrue($this->limiter->attempt('test', 2, 120)['allowed']);
         $this->assertTrue($this->limiter->attempt('test', 2, 120)['allowed']);
@@ -74,14 +74,14 @@ final class FixedWindowRateLimiterTest extends TestCase
         $result = $this->limiter->attempt('test', 2, 120);
         $this->assertFalse($result['allowed']);
         $this->assertSame(0, $result['remaining']);
-        $this->assertSame(static::BOUNDARY + 120, $result['reset']);
+        $this->assertSame(self::BOUNDARY + 120, $result['reset']);
 
-        DateTime::setTestNow(DateTime::createFromTimestamp(static::BOUNDARY + 120));
+        DateTime::setTestNow(DateTime::createFromTimestamp(self::BOUNDARY + 120));
 
         $result = $this->limiter->attempt('test', 2, 120);
         $this->assertTrue($result['allowed']);
         $this->assertSame(1, $result['remaining']);
-        $this->assertSame(static::BOUNDARY + 240, $result['reset']);
+        $this->assertSame(self::BOUNDARY + 240, $result['reset']);
     }
 
     /**
@@ -89,7 +89,7 @@ final class FixedWindowRateLimiterTest extends TestCase
      */
     public function testResetUsesTestNow(): void
     {
-        DateTime::setTestNow(DateTime::createFromTimestamp(static::BOUNDARY + 10));
+        DateTime::setTestNow(DateTime::createFromTimestamp(self::BOUNDARY + 10));
 
         $this->assertTrue($this->limiter->attempt('test', 1, 3600)['allowed']);
         $this->assertFalse($this->limiter->attempt('test', 1, 3600)['allowed']);

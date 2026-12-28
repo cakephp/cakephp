@@ -101,6 +101,14 @@ return RectorConfig::configure()
             __DIR__ . '/tests/TestCase/I18n/DateTimeTest.php',
             __DIR__ . '/tests/TestCase/Utility/HashTest.php',
         ],
+        \Rector\Privatization\Rector\Class_\FinalizeTestCaseClassRector::class => [
+            // extended by other tests
+            __DIR__ . '/tests/TestCase/Database/Driver/MysqlTest.php',
+            __DIR__ . '/tests/TestCase/Database/Expression/FunctionExpressionTest.php',
+            __DIR__ . '/tests/TestCase/Database/Schema/MysqlSchemaDialectTest.php',
+            __DIR__ . '/tests/TestCase/Datasource/Paging/NumericPaginatorTest.php',
+            __DIR__ . '/tests/TestCase/ORM/Behavior/TranslateBehaviorEavTest.php',
+        ],
         \Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class => [
             // tests of class names and callables given as strings
             __DIR__ . '/tests/TestCase/Container/Definition/DefinitionAggregateTest.php',

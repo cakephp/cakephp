@@ -308,8 +308,8 @@ final class UriFactoryTest extends TestCase
      */
     public static function httpsDisableParamProvider(): iterable
     {
-        foreach (array_keys(static::httpsParamProvider()) as $key) {
-            $param = static::httpsParamProvider()[$key][0];
+        foreach (array_keys(self::httpsParamProvider()) as $key) {
+            $param = self::httpsParamProvider()[$key][0];
             yield $key . '-lowercase-off' => [$param, 'off'];
             yield $key . '-uppercase-off' => [$param, 'OFF'];
             yield $key . '-empty' => [$param, ''];

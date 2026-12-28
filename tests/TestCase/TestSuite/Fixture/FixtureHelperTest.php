@@ -39,7 +39,7 @@ final class FixtureHelperTest extends TestCase
     /**
      * A table holding a foreign key to itself, created on demand by the delete tests.
      */
-    public const SELF_REFERENCING_TABLE = 'fixture_selves';
+    public const string SELF_REFERENCING_TABLE = 'fixture_selves';
 
     /**
      * The primary key of those tables.
@@ -48,7 +48,7 @@ final class FixtureHelperTest extends TestCase
      * is named `id` into an auto increment column, and sqlserver then rejects the
      * explicit keys these fixtures carry unless IDENTITY_INSERT is switched on.
      */
-    public const PRIMARY_KEY = 'pk';
+    public const string PRIMARY_KEY = 'pk';
 
     /**
      * The chain of tables created on demand by the delete tests, parents first.
@@ -510,7 +510,7 @@ final class FixtureHelperTest extends TestCase
         $connection = ConnectionManager::get('test');
         $this->createNestedTables($connection);
 
-        $table = static::SELF_REFERENCING_TABLE;
+        $table = self::SELF_REFERENCING_TABLE;
         $fixture = new class extends TestFixture {
             public string $table = FixtureHelperTest::SELF_REFERENCING_TABLE;
 
@@ -544,13 +544,13 @@ final class FixtureHelperTest extends TestCase
         $schemas = [];
         $parent = null;
         foreach ($this->nestedTables as $table) {
-            $columns = [static::PRIMARY_KEY => ['type' => 'integer', 'null' => false]];
+            $columns = [self::PRIMARY_KEY => ['type' => 'integer', 'null' => false]];
             if ($parent !== null) {
                 $columns['parent_id'] = ['type' => 'integer', 'null' => false];
             }
 
             $schema = new TableSchema($table, $columns);
-            $schema->addConstraint('primary', ['type' => 'primary', 'columns' => [static::PRIMARY_KEY]]);
+            $schema->addConstraint('primary', ['type' => 'primary', 'columns' => [self::PRIMARY_KEY]]);
             if ($parent !== null) {
                 // No cascades: sqlserver rejects them on self references, and the
                 // point of these tables is that the rows cannot go unless the
@@ -558,7 +558,7 @@ final class FixtureHelperTest extends TestCase
                 $schema->addConstraint("{$table}_parent_id_fk", [
                     'type' => 'foreign',
                     'columns' => ['parent_id'],
-                    'references' => [$parent, static::PRIMARY_KEY],
+                    'references' => [$parent, self::PRIMARY_KEY],
                     'update' => 'noAction',
                     'delete' => 'noAction',
                 ]);
@@ -569,15 +569,15 @@ final class FixtureHelperTest extends TestCase
         }
 
         // A table referencing itself, the other shape a fixture order cannot cover.
-        $self = new TableSchema(static::SELF_REFERENCING_TABLE, [
-            static::PRIMARY_KEY => ['type' => 'integer', 'null' => false],
+        $self = new TableSchema(self::SELF_REFERENCING_TABLE, [
+            self::PRIMARY_KEY => ['type' => 'integer', 'null' => false],
             'parent_id' => ['type' => 'integer', 'null' => true],
         ]);
-        $self->addConstraint('primary', ['type' => 'primary', 'columns' => [static::PRIMARY_KEY]]);
-        $self->addConstraint(static::SELF_REFERENCING_TABLE . '_parent_id_fk', [
+        $self->addConstraint('primary', ['type' => 'primary', 'columns' => [self::PRIMARY_KEY]]);
+        $self->addConstraint(self::SELF_REFERENCING_TABLE . '_parent_id_fk', [
             'type' => 'foreign',
             'columns' => ['parent_id'],
-            'references' => [static::SELF_REFERENCING_TABLE, static::PRIMARY_KEY],
+            'references' => [self::SELF_REFERENCING_TABLE, self::PRIMARY_KEY],
             'update' => 'noAction',
             'delete' => 'noAction',
         ]);
@@ -627,7 +627,7 @@ final class FixtureHelperTest extends TestCase
         $fixtures = [];
         $parent = null;
         foreach ($this->nestedTables as $table) {
-            $record = [static::PRIMARY_KEY => 1];
+            $record = [self::PRIMARY_KEY => 1];
             if ($parent !== null) {
                 $record['parent_id'] = 1;
             }

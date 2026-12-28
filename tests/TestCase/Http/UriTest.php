@@ -36,7 +36,7 @@ final class UriTest extends TestCase
 
     public function testConstructorSetsAllProperties(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $this->assertSame('https', $uri->getScheme());
         $this->assertSame('user:pass', $uri->getUserInfo());
         $this->assertSame('local.example.com', $uri->getHost());
@@ -105,13 +105,13 @@ final class UriTest extends TestCase
 
     public function testCanSerializeToString(): void
     {
-        $uri = new Uri(static::URI);
-        $this->assertSame(static::URI, (string)$uri);
+        $uri = new Uri(self::URI);
+        $this->assertSame(self::URI, (string)$uri);
     }
 
     public function testWithSchemeReturnsNewInstanceWithNewScheme(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withScheme('http');
         $this->assertNotSame($uri, $new);
         $this->assertSame('http', $new->getScheme());
@@ -120,11 +120,11 @@ final class UriTest extends TestCase
 
     public function testWithSchemeReturnsSameInstanceWithSameScheme(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withScheme('https');
         $this->assertSame($uri, $new);
         $this->assertSame('https', $new->getScheme());
-        $this->assertSame(static::URI, (string)$new);
+        $this->assertSame(self::URI, (string)$new);
     }
 
     public function testWithSchemeIsLowercased(): void
@@ -136,7 +136,7 @@ final class UriTest extends TestCase
 
     public function testWithUserInfoReturnsNewInstanceWithProvidedUser(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withUserInfo('matthew');
         $this->assertNotSame($uri, $new);
         $this->assertSame('matthew', $new->getUserInfo());
@@ -145,7 +145,7 @@ final class UriTest extends TestCase
 
     public function testWithUserInfoReturnsNewInstanceWithProvidedUserAndPassword(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withUserInfo('matthew', 'laminas');
         $this->assertNotSame($uri, $new);
         $this->assertSame('matthew:laminas', $new->getUserInfo());
@@ -154,16 +154,16 @@ final class UriTest extends TestCase
 
     public function testWithUserInfoReturnsSameInstanceIfUserAndPasswordAreSameAsBefore(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withUserInfo('user', 'pass');
         $this->assertSame($uri, $new);
         $this->assertSame('user:pass', $new->getUserInfo());
-        $this->assertSame(static::URI, (string)$new);
+        $this->assertSame(self::URI, (string)$new);
     }
 
     public function testWithUserInfoDropsEmptyPassword(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withUserInfo('user', '');
         $this->assertSame('user', $new->getUserInfo());
         $this->assertSame('https://user@local.example.com:3001/foo?bar=baz#quz', (string)$new);
@@ -171,7 +171,7 @@ final class UriTest extends TestCase
 
     public function testWithUserInfoEmptyUserRemovesUserInfo(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withUserInfo('', 'pass');
         $this->assertSame('', $new->getUserInfo());
         $this->assertSame('https://local.example.com:3001/foo?bar=baz#quz', (string)$new);
@@ -195,7 +195,7 @@ final class UriTest extends TestCase
     #[DataProvider('userInfoProvider')]
     public function testWithUserInfoEncodesUsernameAndPassword(string $user, string $credential, string $expected): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withUserInfo($user, $credential);
 
         $this->assertSame($expected, $new->getUserInfo());
@@ -203,7 +203,7 @@ final class UriTest extends TestCase
 
     public function testWithHostReturnsNewInstanceWithProvidedHost(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withHost('getlaminas.org');
         $this->assertNotSame($uri, $new);
         $this->assertSame('getlaminas.org', $new->getHost());
@@ -212,11 +212,11 @@ final class UriTest extends TestCase
 
     public function testWithHostReturnsSameInstanceWithProvidedHostIsSameAsBefore(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withHost('local.example.com');
         $this->assertSame($uri, $new);
         $this->assertSame('local.example.com', $new->getHost());
-        $this->assertSame(static::URI, (string)$new);
+        $this->assertSame(self::URI, (string)$new);
     }
 
     /**
@@ -235,7 +235,7 @@ final class UriTest extends TestCase
     #[DataProvider('validPorts')]
     public function testWithPortReturnsNewInstanceWithProvidedPort(?int $port): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withPort($port);
         $this->assertNotSame($uri, $new);
         $this->assertSame($port, $new->getPort());
@@ -247,7 +247,7 @@ final class UriTest extends TestCase
 
     public function testWithPortReturnsSameInstanceWithProvidedPortIsSameAsBefore(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withPort(3001);
         $this->assertSame($uri, $new);
         $this->assertSame(3001, $new->getPort());
@@ -268,7 +268,7 @@ final class UriTest extends TestCase
     #[DataProvider('invalidPorts')]
     public function testWithPortRaisesExceptionForInvalidPorts(int $port): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
 
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid port');
@@ -278,7 +278,7 @@ final class UriTest extends TestCase
 
     public function testWithPathReturnsNewInstanceWithProvidedPath(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withPath('/bar/baz');
         $this->assertNotSame($uri, $new);
         $this->assertSame('/bar/baz', $new->getPath());
@@ -287,11 +287,11 @@ final class UriTest extends TestCase
 
     public function testWithPathReturnsSameInstanceWithProvidedPathSameAsBefore(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withPath('/foo');
         $this->assertSame($uri, $new);
         $this->assertSame('/foo', $new->getPath());
-        $this->assertSame(static::URI, (string)$new);
+        $this->assertSame(self::URI, (string)$new);
     }
 
     /**
@@ -308,7 +308,7 @@ final class UriTest extends TestCase
     #[DataProvider('pathsContainingDelimiters')]
     public function testWithPathEncodesDelimiters(string $path, string $expected): void
     {
-        $uri = new Uri(static::URI)->withPath($path);
+        $uri = new Uri(self::URI)->withPath($path);
         $this->assertSame($expected, $uri->getPath());
         $this->assertSame('bar=baz', $uri->getQuery());
         $this->assertSame('quz', $uri->getFragment());
@@ -316,7 +316,7 @@ final class UriTest extends TestCase
 
     public function testWithQueryReturnsNewInstanceWithProvidedQuery(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withQuery('baz=bat');
         $this->assertNotSame($uri, $new);
         $this->assertSame('baz=bat', $new->getQuery());
@@ -325,21 +325,21 @@ final class UriTest extends TestCase
 
     public function testWithQueryReturnsSameInstanceWithProvidedQuerySameAsBefore(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withQuery('bar=baz');
         $this->assertSame($uri, $new);
     }
 
     public function testWithQueryEncodesLiteralFragmentDelimiter(): void
     {
-        $uri = new Uri(static::URI)->withQuery('baz=bat#quz');
+        $uri = new Uri(self::URI)->withQuery('baz=bat#quz');
         $this->assertSame('baz=bat%23quz', $uri->getQuery());
         $this->assertSame('quz', $uri->getFragment());
     }
 
     public function testWithFragmentReturnsNewInstanceWithProvidedFragment(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withFragment('qat');
         $this->assertNotSame($uri, $new);
         $this->assertSame('qat', $new->getFragment());
@@ -348,11 +348,11 @@ final class UriTest extends TestCase
 
     public function testWithFragmentReturnsSameInstanceWithProvidedFragmentSameAsBefore(): void
     {
-        $uri = new Uri(static::URI);
+        $uri = new Uri(self::URI);
         $new = $uri->withFragment('quz');
         $this->assertSame($uri, $new);
         $this->assertSame('quz', $new->getFragment());
-        $this->assertSame(static::URI, (string)$new);
+        $this->assertSame(self::URI, (string)$new);
     }
 
     /**

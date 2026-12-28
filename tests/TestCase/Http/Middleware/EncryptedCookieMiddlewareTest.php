@@ -46,7 +46,7 @@ final class EncryptedCookieMiddlewareTest extends TestCase
     {
         parent::setup();
 
-        static::$encryptedString = $this->encrypt('secret data', 'aes');
+        self::$encryptedString = $this->encrypt('secret data', 'aes');
 
         $this->middleware = new EncryptedCookieMiddleware(
             ['secret', 'ninja'],
@@ -106,9 +106,9 @@ final class EncryptedCookieMiddlewareTest extends TestCase
     {
         return [
             'empty' => [''],
-            'wrong prefix' => [substr_replace(static::$encryptedString, 'foo', 0, 3)],
-            'altered' => [str_replace('M', 'A', static::$encryptedString)],
-            'invalid chars' => [str_replace('M', 'M#', static::$encryptedString)],
+            'wrong prefix' => [substr_replace(self::$encryptedString, 'foo', 0, 3)],
+            'altered' => [str_replace('M', 'A', self::$encryptedString)],
+            'invalid chars' => [str_replace('M', 'M#', self::$encryptedString)],
         ];
     }
 

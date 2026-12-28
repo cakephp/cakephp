@@ -39,13 +39,13 @@ final class MiddlewareQueueTest extends TestCase
     {
         parent::setUp();
 
-        $this->previousNamespace = static::setAppNamespace('TestApp');
+        $this->previousNamespace = self::setAppNamespace('TestApp');
     }
 
     protected function tearDown(): void
     {
         parent::tearDown();
-        static::setAppNamespace($this->previousNamespace);
+        self::setAppNamespace($this->previousNamespace);
     }
 
     public function testConstructorAddingMiddleware(): void

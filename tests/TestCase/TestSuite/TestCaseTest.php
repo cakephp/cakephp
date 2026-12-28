@@ -437,7 +437,7 @@ final class TestCaseTest extends TestCase
     {
         $this->skipIf(version_compare(Version::id(), '12.0.0', '>='), 'This test is not compatible with PHPUnit 12');
 
-        static::setAppNamespace();
+        self::setAppNamespace();
         // No methods will be mocked if $methods argument of getMockForModel() is empty.
         $Posts = $this->getMockForModel('Posts');
         $entity = new Entity([]);
@@ -474,7 +474,7 @@ final class TestCaseTest extends TestCase
      */
     public function testGetMockForModelWithPlugin(): void
     {
-        static::setAppNamespace();
+        self::setAppNamespace();
         $this->loadPlugins(['TestPlugin']);
         $TestPluginComment = $this->getMockForModel('TestPlugin.TestPluginComments');
 
@@ -533,7 +533,7 @@ final class TestCaseTest extends TestCase
      */
     public function testGetMockForModelSetTable(): void
     {
-        static::setAppNamespace();
+        self::setAppNamespace();
         ConnectionManager::alias('test', 'custom_i18n_datasource');
 
         $I18n = $this->getMockForModel('CustomI18n', ['save']);
@@ -549,7 +549,7 @@ final class TestCaseTest extends TestCase
      */
     public function testMockModel(): void
     {
-        static::setAppNamespace();
+        self::setAppNamespace();
         $entity = new Entity([]);
 
         $Posts = $this->mockModel('Posts');
@@ -583,7 +583,7 @@ final class TestCaseTest extends TestCase
      */
     public function testMockModelWithPlugin(): void
     {
-        static::setAppNamespace();
+        self::setAppNamespace();
         $this->loadPlugins(['TestPlugin']);
         $TestPluginComment = $this->mockModel('TestPlugin.TestPluginComments');
 
@@ -643,7 +643,7 @@ final class TestCaseTest extends TestCase
      */
     public function testMockModelSetTable(): void
     {
-        static::setAppNamespace();
+        self::setAppNamespace();
         ConnectionManager::alias('test', 'custom_i18n_datasource');
 
         $I18n = $this->mockModel('CustomI18n');

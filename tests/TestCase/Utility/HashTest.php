@@ -268,8 +268,8 @@ final class HashTest extends TestCase
     public static function articleDataSets(): array
     {
         return [
-            [static::articleData()],
-            [static::articleDataObject()],
+            [self::articleData()],
+            [self::articleDataObject()],
         ];
     }
 
@@ -1922,7 +1922,7 @@ final class HashTest extends TestCase
      */
     public function testInsertMulti(): void
     {
-        $data = static::articleData();
+        $data = self::articleData();
 
         $result = Hash::insert($data, '{n}.Article.insert', 'value');
         $this->assertSame('value', $result[0]['Article']['insert']);
@@ -1966,7 +1966,7 @@ final class HashTest extends TestCase
      */
     public function testInsertMultiWord(): void
     {
-        $data = static::articleData();
+        $data = self::articleData();
 
         $result = Hash::insert($data, '{n}.{s}.insert', 'value');
         $this->assertSame('value', $result[0]['Article']['insert']);
@@ -2174,7 +2174,7 @@ final class HashTest extends TestCase
      */
     public function testRemoveMulti(): void
     {
-        $data = static::articleData();
+        $data = self::articleData();
 
         $result = Hash::remove($data, '{n}.Article.title');
         $this->assertFalse(isset($result[0]['Article']['title']));
@@ -2303,7 +2303,7 @@ final class HashTest extends TestCase
         $result = Hash::combine([], '{n}.User.id', '{n}.User.Data');
         $this->assertEmpty($result);
 
-        $a = static::userData();
+        $a = self::userData();
 
         $result = Hash::combine($a, '{n}.User.id');
         $expected = [2 => null, 14 => null, 25 => null];
@@ -2336,7 +2336,7 @@ final class HashTest extends TestCase
         $result = Hash::combine([], null, '{n}.User.Data');
         $this->assertEmpty($result);
 
-        $a = static::userData();
+        $a = self::userData();
 
         $result = Hash::combine($a, null);
         $expected = [0 => null, 1 => null, 2 => null];
@@ -2392,7 +2392,7 @@ final class HashTest extends TestCase
      */
     public function testCombineWithGroupPath(): void
     {
-        $a = static::userData();
+        $a = self::userData();
 
         $result = Hash::combine($a, '{n}.User.id', '{n}.User.Data', '{n}.User.group_id');
         $expected = [
@@ -2496,7 +2496,7 @@ final class HashTest extends TestCase
      */
     public function testCombineWithFormatting(): void
     {
-        $a = static::userData();
+        $a = self::userData();
 
         $result = Hash::combine(
             $a,
@@ -2578,7 +2578,7 @@ final class HashTest extends TestCase
      */
     public function testFormat(): void
     {
-        $data = static::userData();
+        $data = self::userData();
 
         $result = Hash::format(
             $data,
@@ -2636,7 +2636,7 @@ final class HashTest extends TestCase
      */
     public function testMap(): void
     {
-        $data = static::articleData();
+        $data = self::articleData();
 
         $result = Hash::map($data, '{n}.Article.id', $this->mapCallback(...));
         $expected = [2, 4, 6, 8, 10];
@@ -2645,7 +2645,7 @@ final class HashTest extends TestCase
 
     public function testApply(): void
     {
-        $data = static::articleData();
+        $data = self::articleData();
 
         $result = Hash::apply($data, '{n}.Article.id', 'array_sum');
         $this->assertSame(15, $result);
@@ -2656,7 +2656,7 @@ final class HashTest extends TestCase
      */
     public function testReduce(): void
     {
-        $data = static::articleData();
+        $data = self::articleData();
 
         $result = Hash::reduce($data, '{n}.Article.id', $this->reduceCallback(...));
         $this->assertSame(15, $result);
