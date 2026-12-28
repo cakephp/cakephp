@@ -896,6 +896,13 @@ class EagerLoader
                 foreach ($parts[1] as $key) {
                     $collected[] = $result[$key];
                 }
+                // A key with a null part cannot match any row, like a null single key.
+                if (in_array(null, $collected, true)) {
+                    if (!isset($keys[$nestKey][$parts[0]])) {
+                        $keys[$nestKey][$parts[0]] = [];
+                    }
+                    continue;
+                }
                 $keys[$nestKey][$parts[0]][implode(';', $collected)] = $collected;
             }
         }

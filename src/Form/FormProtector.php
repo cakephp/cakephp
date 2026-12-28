@@ -406,7 +406,14 @@ class FormProtector
         foreach ($unlockedFields as $name) {
             $node = 0;
             foreach (array_reverse(explode('.', (string)$name)) as $part) {
-                $children[$node][$part] ??= count($children);
+                if (!isset($children[$node][$part])) {
+                    // Create the node first, then record its index: recording
+                    // count($children) without creating it lets the next
+                    // segment reuse the same index and alias the end marker
+                    // onto an intermediate node.
+                    $children[] = [];
+                    $children[$node][$part] = count($children) - 1;
+                }
                 $node = $children[$node][$part];
             }
             $ends[$node] = true;

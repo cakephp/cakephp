@@ -1353,13 +1353,17 @@ class Validation
         $fragmentAndQuery = '([\?' . $subDelimiters . $alpha . ']|' . $hex . ')';
         // phpcs:disable Generic.Files.LineLength
         $regex = '/^(?:(?:https?|ftps?|sftp|file|news|gopher):\/\/)' . ($strict ? '' : '?') .
-            '(?:' . static::$pattern['IPv4'] . '|\[' . static::$pattern['IPv6'] . '\]|' . static::$pattern['hostname'] . ')(?::[1-9][0-9]{0,4})?' .
+            '(?:' . static::$pattern['IPv4'] . '|\[' . static::$pattern['IPv6'] . '\]|' . static::$pattern['hostname'] . ')(?::(?<port>[1-9][0-9]{0,4}))?' .
             '(?:\/' . $path . '*)?' .
             '(?:\?' . $fragmentAndQuery . '*)?' .
             '(?:#' . $fragmentAndQuery . '*)?\z/iu';
         // phpcs:enable Generic.Files.LineLength
 
-        return static::check($check, $regex);
+        if (!preg_match($regex, $check, $matches)) {
+            return false;
+        }
+
+        return !isset($matches['port']) || $matches['port'] === '' || (int)$matches['port'] <= 65535;
     }
 
     /**

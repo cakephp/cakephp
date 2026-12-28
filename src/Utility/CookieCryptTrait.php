@@ -146,7 +146,7 @@ trait CookieCryptTrait
      */
     protected function decode(string $value, string|false $encrypt, ?string $key, ?string $name = null): array|string
     {
-        if (!$encrypt) {
+        if ($encrypt === false) {
             return $this->explode($value);
         }
         $this->checkCipher($encrypt);
