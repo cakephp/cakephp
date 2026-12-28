@@ -37,7 +37,6 @@ class CommandAttributeReader
      * Read the command identity declared directly on a class.
      *
      * @param class-string<\Cake\Console\BaseCommand> $className Command class.
-     * @return \Cake\Console\Attribute\AsCommand|null
      */
     public static function command(string $className): ?AsCommand
     {
@@ -59,7 +58,6 @@ class CommandAttributeReader
      *
      * @param class-string<\Cake\Console\BaseCommand> $className Command class.
      * @param \Cake\Console\ConsoleOptionParser $parser Parser to configure.
-     * @return void
      */
     public static function configure(string $className, ConsoleOptionParser $parser): void
     {
@@ -137,7 +135,6 @@ class CommandAttributeReader
      * Read supported attributes and reject declarations on unsupported targets.
      *
      * @param class-string $className Class to inspect.
-     * @return \Cake\AttributeResolver\AttributeCollection
      */
     protected static function attributes(string $className): AttributeCollection
     {
@@ -160,7 +157,6 @@ class CommandAttributeReader
      * Instantiate a declaration with its command class included in errors.
      *
      * @param \Cake\AttributeResolver\ValueObject\AttributeInfo $info Attribute metadata.
-     * @return object
      */
     protected static function instantiate(AttributeInfo $info): object
     {

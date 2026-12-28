@@ -88,7 +88,6 @@ class CoreCommands
      * Add core commands while preserving explicitly registered names.
      *
      * @param \Cake\Console\CommandCollection $commands Command registry.
-     * @return \Cake\Console\CommandCollection
      */
     public static function addTo(CommandCollection $commands): CommandCollection
     {

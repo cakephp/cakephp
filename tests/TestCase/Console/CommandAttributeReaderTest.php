@@ -51,8 +51,6 @@ class CommandAttributeReaderTest extends TestCase
 
             /**
              * Read parsed values at the initialization stage.
-             *
-             * @return void
              */
             public function initialize(): void
             {
@@ -221,8 +219,6 @@ class CommandAttributeReaderTest extends TestCase
 
             /**
              * Record whether input validation reached initialization.
-             *
-             * @return void
              */
             public function initialize(): void
             {

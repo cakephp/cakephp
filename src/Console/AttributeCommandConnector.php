@@ -45,7 +45,6 @@ class AttributeCommandConnector
      * Register commands using the same configured discovery as routes and events.
      *
      * @param string $config Attribute resolver configuration name.
-     * @return void
      */
     public function connect(string $config = 'default'): void
     {

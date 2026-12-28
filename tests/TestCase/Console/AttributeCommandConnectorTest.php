@@ -50,8 +50,6 @@ class AttributeCommandConnectorTest extends TestCase
 {
     /**
      * Configure command fixtures independently of application discovery.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -66,8 +64,6 @@ class AttributeCommandConnectorTest extends TestCase
 
     /**
      * Clear configured metadata and loaded plugins between cases.
-     *
-     * @return void
      */
     protected function tearDown(): void
     {
@@ -223,8 +219,6 @@ class AttributeCommandConnectorTest extends TestCase
         $app = new class implements ConsoleApplicationInterface {
             /**
              * Resolver configuration is provided by the test setup.
-             *
-             * @return void
              */
             public function bootstrap(): void
             {

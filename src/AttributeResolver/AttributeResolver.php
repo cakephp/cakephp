@@ -56,7 +56,6 @@ class AttributeResolver
      * class attributes. Scan exclusions and persistent caches do not apply.
      *
      * @param class-string $className Class to resolve.
-     * @return \Cake\AttributeResolver\AttributeCollection
      */
     public static function forClass(string $className): AttributeCollection
     {

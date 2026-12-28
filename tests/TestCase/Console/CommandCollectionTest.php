@@ -99,8 +99,6 @@ class CommandCollectionTest extends TestCase
         $command = new #[AsCommand('attribute name')] class extends Command {
             /**
              * Provide a programmatic name in preference to attribute metadata.
-             *
-             * @return string
              */
             public static function defaultName(): string
             {
@@ -130,8 +128,6 @@ class CommandCollectionTest extends TestCase
         $command = new class extends Command {
             /**
              * Return an invalid name to exercise collection validation.
-             *
-             * @return string
              */
             public static function defaultName(): string
             {
