@@ -17,7 +17,7 @@ readonly class AuthorArrayDto
     /**
      * Create from array data.
      *
-     * @param array $data The data array
+     * @param array<string, mixed> $data The data array
      * @param bool $ignoreMissing Whether to ignore missing fields
      */
     public static function createFromArray(array $data, bool $ignoreMissing = false): self

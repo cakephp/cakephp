@@ -940,6 +940,7 @@ class ServerRequest implements ServerRequestInterface
      * used to create this request.
      *
      * @link https://www.php-fig.org/psr/psr-7/ This method is part of the PSR-7 server request interface.
+     * @return array<string, mixed>
      */
     public function getServerParams(): array
     {

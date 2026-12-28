@@ -299,7 +299,7 @@ class FormProtector
     /**
      * Return the fields list for the hash calculation
      *
-     * @param array $formData Data array
+     * @param array<string, mixed> $formData Data array
      */
     protected function extractFields(array $formData): array
     {
@@ -418,7 +418,7 @@ class FormProtector
     /**
      * Get the sorted unlocked string
      *
-     * @param array $formData Data array
+     * @param array<string, mixed> $formData Data array
      * @return array<string>
      */
     protected function sortedUnlockedFields(array $formData): array
@@ -504,7 +504,7 @@ class FormProtector
     /**
      * Create a message for humans to understand why Security token is not matching
      *
-     * @param array $formData Data.
+     * @param array<string, mixed> $formData Data.
      * @param array $hashParts Elements used to generate the Token hash
      * @return string Message explaining why the tokens are not matching
      */
