@@ -33,8 +33,11 @@ if (preg_match('/Content-Length: (\d+)/i', $headers, $matches)) {
 if (preg_match('# /(gzip-range|gzip-head|gzip-not-modified) #', $headers, $matches)) {
     $representation = gzencode('representation');
     $ranged = $matches[1] === 'gzip-range';
-    $notModified = $matches[1] === 'gzip-not-modified';
-    $status = $ranged ? '206 Partial Content' : ($notModified ? '304 Not Modified' : '200 OK');
+    $status = match ($matches[1]) {
+        'gzip-range' => '206 Partial Content',
+        'gzip-not-modified' => '304 Not Modified',
+        default => '200 OK',
+    };
     $body = $ranged ? substr($representation, 5, 10) : '';
     $length = $ranged ? strlen($body) : strlen($representation);
     fwrite($connection, "HTTP/1.1 {$status}\r\nContent-Encoding: gzip\r\nContent-Length: {$length}\r\n");

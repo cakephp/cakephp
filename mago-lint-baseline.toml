@@ -5228,12 +5228,6 @@ count = 1
 
 [[issues]]
 file = "tests/test_app/TestApp/Http/Client/streaming_server.php"
-code = "no-nested-ternary"
-message = "Nested ternary expressions are confusing due to PHP's operator associativity rules."
-count = 1
-
-[[issues]]
-file = "tests/test_app/TestApp/Http/Client/streaming_server.php"
 code = "readable-literal"
 message = "Numeric literal could use underscore separators for readability."
 count = 1
