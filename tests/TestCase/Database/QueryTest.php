@@ -155,11 +155,10 @@ class QueryTest extends TestCase
                     $this->newQuery(),
                 ),
             )
-            ->with(function (CommonTableExpression $cte, Query $query): CommonTableExpression {
-                return $cte
-                    ->name('cte2')
-                    ->query($query);
-            });
+            ->with(
+                fn(CommonTableExpression $cte, Query $query): CommonTableExpression => $cte->name('cte2')
+                    ->query($query),
+            );
 
         $clause = $this->query->clause('with');
         $clauseClone = (clone $this->query)->clause('with');

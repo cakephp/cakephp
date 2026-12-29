@@ -677,11 +677,9 @@ class ConnectionTest extends TestCase
         $logger = Mockery::mock(AbstractLogger::class);
         $logger->shouldReceive('log')
             ->once()
-            ->withArgs(function (...$args): bool {
-                return isset($args[0], $args[1])
+            ->withArgs(fn(...$args): bool => isset($args[0], $args[1])
                     && $args[0] === 'warning'
-                    && str_contains((string)$args[1], 'The connection is going to be closed');
-            });
+                    && str_contains((string)$args[1], 'The connection is going to be closed'));
 
         $errorConfig = Log::getConfig('error');
         Log::drop('error');
@@ -1071,27 +1069,21 @@ class ConnectionTest extends TestCase
     public function testNestedTransactionRollbackExceptionNotThrown(): void
     {
         $this->connection->transactional(function (): bool {
-            $this->connection->transactional(function (): bool {
-                return true;
-            });
+            $this->connection->transactional(fn(): bool => true);
 
             return true;
         });
         $this->assertFalse($this->connection->inTransaction());
 
         $this->connection->transactional(function (): bool {
-            $this->connection->transactional(function (): bool {
-                return true;
-            });
+            $this->connection->transactional(fn(): bool => true);
 
             return false;
         });
         $this->assertFalse($this->connection->inTransaction());
 
         $this->connection->transactional(function (): bool {
-            $this->connection->transactional(function (): bool {
-                return false;
-            });
+            $this->connection->transactional(fn(): bool => false);
 
             return false;
         });
@@ -1109,10 +1101,8 @@ class ConnectionTest extends TestCase
         $e = null;
         try {
             $this->connection->transactional(function (): bool {
-                $this->connection->transactional(function (): bool {
-                    return false;
-                });
-                $this->rollbackSourceLine = __LINE__ - 3;
+                $this->connection->transactional(fn(): bool => false);
+                $this->rollbackSourceLine = __LINE__ - 1;
 
                 return true;
             });
@@ -1140,26 +1130,20 @@ class ConnectionTest extends TestCase
             $this->connection->transactional(function (): bool {
                 $this->pushNestedTransactionState();
 
-                $this->connection->transactional(function (): bool {
-                    return true;
-                });
+                $this->connection->transactional(fn(): bool => true);
 
                 $this->connection->transactional(function (): bool {
                     $this->pushNestedTransactionState();
 
-                    $this->connection->transactional(function (): bool {
-                        return false;
-                    });
-                    $this->rollbackSourceLine = __LINE__ - 3;
+                    $this->connection->transactional(fn(): bool => false);
+                    $this->rollbackSourceLine = __LINE__ - 1;
 
                     $this->pushNestedTransactionState();
 
                     return true;
                 });
 
-                $this->connection->transactional(function (): bool {
-                    return false;
-                });
+                $this->connection->transactional(fn(): bool => false);
 
                 $this->pushNestedTransactionState();
 

@@ -72,9 +72,7 @@ class CommonTableExpressionQueryTest extends TestCase
     public function testWithCte(): void
     {
         $query = $this->connection->selectQuery()
-            ->with(new CommonTableExpression('cte', function () {
-                return $this->connection->selectQuery(fields: ['col' => 1]);
-            }))
+            ->with(new CommonTableExpression('cte', fn() => $this->connection->selectQuery(fields: ['col' => 1])))
             ->select('col')
             ->from('cte');
 
@@ -101,9 +99,7 @@ class CommonTableExpressionQueryTest extends TestCase
     public function testWithCteOverwrite(): void
     {
         $query = $this->connection->selectQuery()
-            ->with(new CommonTableExpression('cte', function () {
-                return $this->connection->selectQuery(['col' => '1']);
-            }))
+            ->with(new CommonTableExpression('cte', fn() => $this->connection->selectQuery(['col' => '1'])))
             ->select('col')
             ->from('cte');
 
@@ -202,12 +198,9 @@ class CommonTableExpressionQueryTest extends TestCase
 
         $query = $this->connection
             ->insertQuery()
-            ->with(function (CommonTableExpression $cte): CommonTableExpression {
-                return $cte
-                    ->name('cte')
-                    ->field(['title', 'body'])
-                    ->query(expr("SELECT 'Fourth Article', 'Fourth Article Body'"));
-            })
+            ->with(fn(CommonTableExpression $cte): CommonTableExpression => $cte->name('cte')
+                ->field(['title', 'body'])
+                ->query(expr("SELECT 'Fourth Article', 'Fourth Article Body'")))
             ->insert(['title', 'body'])
             ->into('articles')
             ->values(
@@ -255,12 +248,10 @@ class CommonTableExpressionQueryTest extends TestCase
             ->insert(['title', 'body'])
             ->values(
                 $this->connection->selectQuery()
-                    ->with(function (CommonTableExpression $cte): CommonTableExpression {
-                        return $cte
+                    ->with(fn(CommonTableExpression $cte): CommonTableExpression => $cte
                             ->name('cte')
                             ->field(['title', 'body'])
-                            ->query(expr("SELECT 'Fourth Article', 'Fourth Article Body'"));
-                    })
+                            ->query(expr("SELECT 'Fourth Article', 'Fourth Article Body'")))
                     ->select('*')
                     ->from('cte'),
             );

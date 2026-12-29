@@ -248,9 +248,7 @@ class CollectionTest extends TestCase
         $items = ['a' => 1, 'b' => 2, 'c' => 3];
         $collection = new Collection($items);
 
-        $filtered = $collection->filter(function ($value, $key, $iterator): bool {
-            return $value > 2;
-        });
+        $filtered = $collection->filter(fn($value, $key, $iterator): bool => $value > 2);
         $this->assertInstanceOf(Collection::class, $filtered);
 
         $results = [];
@@ -263,9 +261,7 @@ class CollectionTest extends TestCase
     public function testReject(): void
     {
         $collection = new Collection([]);
-        $result = $collection->reject(function ($v): bool {
-            return false;
-        });
+        $result = $collection->reject(fn($v): bool => false);
         $this->assertSame([], iterator_to_array($result));
         $this->assertInstanceOf(Collection::class, $result);
 
@@ -347,9 +343,7 @@ class CollectionTest extends TestCase
     public function testAnyReturnTrue(): void
     {
         $collection = new Collection([]);
-        $result = $collection->any(function ($v): bool {
-            return true;
-        });
+        $result = $collection->any(fn($v): bool => true);
         $this->assertFalse($result);
 
         $items = ['a' => 1, 'b' => 2, 'c' => 3];
@@ -387,9 +381,7 @@ class CollectionTest extends TestCase
     public function testSomeReturnTrue(): void
     {
         $collection = new Collection([]);
-        $result = $collection->some(function ($v): bool {
-            return true;
-        });
+        $result = $collection->some(fn($v): bool => true);
         $this->assertFalse($result);
 
         $items = ['a' => 1, 'b' => 2, 'c' => 3];
@@ -464,18 +456,20 @@ class CollectionTest extends TestCase
     public function testReduceWithInitialValue(iterable $items): void
     {
         $collection = new Collection($items);
-        $this->assertSame(20, $collection->reduce(function ($reduction, $value, $key): float|int|array {
-            return $value + $reduction;
-        }, 10));
+        $this->assertSame(20, $collection->reduce(
+            fn($reduction, $value, $key): float|int|array => $value + $reduction,
+            10,
+        ));
     }
 
     #[DataProvider('simpleProvider')]
     public function testReduceWithoutInitialValue(iterable $items): void
     {
         $collection = new Collection($items);
-        $this->assertSame(10, $collection->reduce(function ($reduction, $value, $key): float|int|array {
-            return $value + $reduction;
-        }));
+        $this->assertSame(
+            10,
+            $collection->reduce(fn($reduction, $value, $key): float|int|array => $value + $reduction),
+        );
     }
 
     /**
@@ -659,9 +653,7 @@ class CollectionTest extends TestCase
                 ['id' => 2, 'name' => 'bar', 'parent_id' => 11],
             ],
         ];
-        $grouped = $collection->groupBy(function ($element) {
-            return $element['parent_id'];
-        });
+        $grouped = $collection->groupBy(fn($element) => $element['parent_id']);
         $this->assertEquals($expected, iterator_to_array($grouped));
     }
 
@@ -817,9 +809,7 @@ class CollectionTest extends TestCase
     public function testIndexByCallback(iterable $items): void
     {
         $collection = new Collection($items);
-        $grouped = $collection->indexBy(function ($element) {
-            return $element['id'];
-        });
+        $grouped = $collection->indexBy(fn($element) => $element['id']);
         $expected = [
             1 => ['id' => 1, 'name' => 'foo', 'parent_id' => 10],
             3 => ['id' => 3, 'name' => 'baz', 'parent_id' => 10],
@@ -835,9 +825,7 @@ class CollectionTest extends TestCase
             ['id' => 2, 'name' => 'bar', 'thing' => NonBacked::Advanced],
         ];
         $collection = new Collection($items);
-        $grouped = $collection->indexBy(function ($element) {
-            return $element['thing'];
-        });
+        $grouped = $collection->indexBy(fn($element) => $element['thing']);
         $expected = [
             NonBacked::Basic->name => ['id' => 1, 'name' => 'foo', 'thing' => NonBacked::Basic],
             NonBacked::Advanced->name => ['id' => 2, 'name' => 'bar', 'thing' => NonBacked::Advanced],
@@ -852,9 +840,7 @@ class CollectionTest extends TestCase
             ['id' => 2, 'name' => 'bar', 'thing' => Priority::High],
         ];
         $collection = new Collection($items);
-        $grouped = $collection->indexBy(function ($element) {
-            return $element['thing'];
-        });
+        $grouped = $collection->indexBy(fn($element) => $element['thing']);
         $expected = [
             Priority::Medium->value => ['id' => 1, 'name' => 'foo', 'thing' => Priority::Medium],
             Priority::High->value => ['id' => 2, 'name' => 'bar', 'thing' => Priority::High],
@@ -914,9 +900,7 @@ class CollectionTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Cannot index by path that does not exist or contains a null value');
 
-        $collection->indexBy(function ($e): null {
-            return null;
-        });
+        $collection->indexBy(fn($e): null => null);
     }
 
     #[DataProvider('groupByProvider')]
@@ -944,9 +928,7 @@ class CollectionTest extends TestCase
             11 => 1,
         ];
         $collection = new Collection($items);
-        $grouped = $collection->countBy(function ($element) {
-            return $element['parent_id'];
-        });
+        $grouped = $collection->countBy(fn($element) => $element['parent_id']);
         $this->assertEquals($expected, iterator_to_array($grouped));
     }
 
@@ -1328,15 +1310,9 @@ class CollectionTest extends TestCase
             '2-3' => ['baz-2-3' => '2-3-baz'],
         ];
         $collection = new Collection($items)->combine(
-            function ($value, $key): string {
-                return $value['name'] . '-' . $key;
-            },
-            function ($value, $key): string {
-                return $key . '-' . $value['name'];
-            },
-            function ($value, $key): string {
-                return $key . '-' . $value['id'];
-            },
+            fn($value, $key): string => $value['name'] . '-' . $key,
+            fn($value, $key): string => $key . '-' . $value['name'],
+            fn($value, $key): string => $key . '-' . $value['id'],
         );
         $this->assertEquals($expected, $collection->toArray());
 
@@ -1812,9 +1788,7 @@ class CollectionTest extends TestCase
             ['id' => 1, 'stuff' => [['id' => 2, 'stuff' => [['id' => 3]]]]],
             ['id' => 4, 'stuff' => [['id' => 5]]],
         ];
-        $collection = new Collection($items)->listNested('desc', function ($item) {
-            return $item['stuff'] ?? [];
-        });
+        $collection = new Collection($items)->listNested('desc', fn($item) => $item['stuff'] ?? []);
         $this->assertEquals(range(1, 5), $collection->extract('id')->toArray(false));
     }
 
@@ -1856,9 +1830,7 @@ class CollectionTest extends TestCase
     #[DataProvider('sumOfProvider')]
     public function testSumOfCallable(iterable $items, int|float $expected): void
     {
-        $sum = new Collection($items)->sumOf(function ($v) {
-            return $v['invoice']['total'];
-        });
+        $sum = new Collection($items)->sumOf(fn($v) => $v['invoice']['total']);
         $this->assertEquals($expected, $sum);
     }
 
@@ -1868,9 +1840,7 @@ class CollectionTest extends TestCase
     #[DataProvider('simpleProvider')]
     public function testStopWhenCallable(iterable $items): void
     {
-        $collection = new Collection($items)->stopWhen(function ($v): bool {
-            return $v > 3;
-        });
+        $collection = new Collection($items)->stopWhen(fn($v): bool => $v > 3);
         $this->assertEquals(['a' => 1, 'b' => 2, 'c' => 3], $collection->toArray());
     }
 
@@ -1930,9 +1900,7 @@ class CollectionTest extends TestCase
     public function testUnfoldWithCallable(): void
     {
         $items = [1, 2, 3];
-        $collection = new Collection($items)->unfold(function ($item): array {
-            return range($item, $item * 2);
-        });
+        $collection = new Collection($items)->unfold(fn($item): array => range($item, $item * 2));
         $expected = [1, 2, 2, 3, 4, 3, 4, 5, 6];
         $this->assertEquals($expected, $collection->toArray(false));
     }
@@ -1943,9 +1911,9 @@ class CollectionTest extends TestCase
     public function testThrough(): void
     {
         $items = [1, 2, 3];
-        $collection = new Collection($items)->through(function ($collection) {
-            return $collection->append($collection->toList());
-        });
+        $collection = new Collection($items)->through(fn($collection) => $collection->append(
+            $collection->toList(),
+        ));
 
         $this->assertEquals([1, 2, 3, 1, 2, 3], $collection->toList());
     }
@@ -1971,13 +1939,10 @@ class CollectionTest extends TestCase
      */
     public function testComplexSortBy(): void
     {
-        $results = collection([3, 7])
-            ->unfold(function ($value): array {
-                return [
-                    ['sorting' => $value * 2],
-                    ['sorting' => $value * 2],
-                ];
-            })
+        $results = collection([3, 7])->unfold(fn($value): array => [
+            ['sorting' => $value * 2],
+            ['sorting' => $value * 2],
+        ])
             ->sortBy('sorting')
             ->extract('sorting')
             ->toList();
@@ -2037,9 +2002,7 @@ class CollectionTest extends TestCase
         $collection = new Collection([1, 2, 3]);
         $this->assertFalse($collection->isEmpty());
 
-        $collection = $collection->map(function (): null {
-            return null;
-        });
+        $collection = $collection->map(fn(): null => null);
         $this->assertFalse($collection->isEmpty());
 
         $collection = $collection->filter();
@@ -2086,14 +2049,10 @@ class CollectionTest extends TestCase
     public function testZipWith(): void
     {
         $collection = new Collection([1, 2]);
-        $zipped = $collection->zipWith([3, 4], function (int $a, int $b): int {
-            return $a * $b;
-        });
+        $zipped = $collection->zipWith([3, 4], fn(int $a, int $b): int => $a * $b);
         $this->assertEquals([3, 8], $zipped->toList());
 
-        $zipped = $collection->zipWith([3, 4], [5, 6, 7], function (int ...$args): int {
-            return array_sum($args);
-        });
+        $zipped = $collection->zipWith([3, 4], [5, 6, 7], fn(int ...$args): int => array_sum($args));
         $this->assertEquals([9, 12], $zipped->toList());
     }
 
@@ -2154,9 +2113,7 @@ class CollectionTest extends TestCase
         $collection = new Collection([1, 2, 3]);
         $this->assertSame(3, $collection->last());
 
-        $collection = $collection->map(function (int $e): int {
-            return $e * 2;
-        });
+        $collection = $collection->map(fn(int $e): int => $e * 2);
         $this->assertSame(6, $collection->last());
     }
 
@@ -2419,13 +2376,9 @@ class CollectionTest extends TestCase
     public function testSerializeWithNestedIterators(): void
     {
         $collection = new Collection([1, 2, 3]);
-        $collection = $collection->map(function (int $e): int {
-            return $e * 3;
-        });
+        $collection = $collection->map(fn(int $e): int => $e * 3);
 
-        $collection = $collection->groupBy(function ($e): int {
-            return $e % 2;
-        });
+        $collection = $collection->groupBy(fn($e): int => $e % 2);
 
         $serialized = serialize($collection);
         $unserialized = unserialize($serialized);
@@ -2566,11 +2519,10 @@ class CollectionTest extends TestCase
 
         $collection = new Collection([[1, 2, 3], ['A', 'B', 'C'], ['a', 'b', 'c']]);
 
-        $result = $collection->cartesianProduct(function ($value): array {
-            return [strval($value[0]) . $value[1] . $value[2]];
-        }, function ($value): bool {
-            return $value[0] >= 2;
-        });
+        $result = $collection->cartesianProduct(
+            fn($value): array => [strval($value[0]) . $value[1] . $value[2]],
+            fn($value): bool => $value[0] >= 2,
+        );
 
         $expected = [
             ['2Aa'],
@@ -2597,11 +2549,10 @@ class CollectionTest extends TestCase
 
         $collection = new Collection([['1', '2', '3', '4'], ['A', 'B', 'C'], ['name', 'surname', 'telephone']]);
 
-        $result = $collection->cartesianProduct(function ($value): array {
-            return [$value[0] => [$value[1] => $value[2]]];
-        }, function ($value): bool {
-            return $value[2] !== 'surname';
-        });
+        $result = $collection->cartesianProduct(
+            fn($value): array => [$value[0] => [$value[1] => $value[2]]],
+            fn($value): bool => $value[2] !== 'surname',
+        );
 
         $expected = [
             [1 => ['A' => 'name']],
@@ -2945,9 +2896,8 @@ class CollectionTest extends TestCase
         $items = [1, 2, 3, 4, 5];
         $collection = new Collection($items);
 
-        $result = $collection->when(true, function ($collection) {
-            return $collection->filter(fn($v): bool => $v > 2);
-        })->toList();
+        $result = $collection->when(true, fn($collection) => $collection->filter(fn($v): bool => $v > 2))
+            ->toList();
 
         $this->assertSame([3, 4, 5], $result);
     }
@@ -2960,9 +2910,8 @@ class CollectionTest extends TestCase
         $items = [1, 2, 3, 4, 5];
         $collection = new Collection($items);
 
-        $result = $collection->when(false, function ($collection) {
-            return $collection->filter(fn($v): bool => $v > 2);
-        })->toList();
+        $result = $collection->when(false, fn($collection) => $collection->filter(fn($v): bool => $v > 2))
+            ->toList();
 
         $this->assertSame([1, 2, 3, 4, 5], $result);
     }
@@ -2975,9 +2924,10 @@ class CollectionTest extends TestCase
         $items = [1, 2, 3, 4, 5];
         $collection = new Collection($items);
 
-        $result = $collection->when(3, function ($collection, $threshold) {
-            return $collection->filter(fn($v): bool => $v > $threshold);
-        })->toList();
+        $result = $collection->when(3, fn($collection, $threshold) => $collection->filter(
+            fn($v): bool => $v > $threshold,
+        ))
+            ->toList();
 
         $this->assertSame([4, 5], $result);
     }
@@ -2990,9 +2940,8 @@ class CollectionTest extends TestCase
         $items = [1, 2, 3];
         $collection = new Collection($items);
 
-        $result = $collection->when(0, function ($collection) {
-            return $collection->filter(fn($v): bool => $v > 1);
-        })->toList();
+        $result = $collection->when(0, fn($collection) => $collection->filter(fn($v): bool => $v > 1))
+            ->toList();
 
         $this->assertSame([1, 2, 3], $result);
     }
@@ -3005,9 +2954,10 @@ class CollectionTest extends TestCase
         $items = [1, 2, 3, 4, 5];
         $collection = new Collection($items);
 
-        $result = $collection->unless(false, function ($collection) {
-            return $collection->filter(fn($v): bool => $v > 2);
-        })->toList();
+        $result = $collection->unless(false, fn($collection) => $collection->filter(
+            fn($v): bool => $v > 2,
+        ))
+            ->toList();
 
         $this->assertSame([3, 4, 5], $result);
     }
@@ -3020,9 +2970,10 @@ class CollectionTest extends TestCase
         $items = [1, 2, 3, 4, 5];
         $collection = new Collection($items);
 
-        $result = $collection->unless(true, function ($collection) {
-            return $collection->filter(fn($v): bool => $v > 2);
-        })->toList();
+        $result = $collection->unless(true, fn($collection) => $collection->filter(
+            fn($v): bool => $v > 2,
+        ))
+            ->toList();
 
         $this->assertSame([1, 2, 3, 4, 5], $result);
     }
@@ -3035,9 +2986,10 @@ class CollectionTest extends TestCase
         $items = [1, 2, 3];
         $collection = new Collection($items);
 
-        $result = $collection->unless(null, function ($collection) {
-            return $collection->filter(fn($v): bool => $v > 1);
-        })->toList();
+        $result = $collection->unless(null, fn($collection) => $collection->filter(
+            fn($v): bool => $v > 1,
+        ))
+            ->toList();
 
         $this->assertSame([2, 3], $result);
     }
@@ -3050,9 +3002,8 @@ class CollectionTest extends TestCase
         $items = [1, 2, 3];
         $collection = new Collection($items);
 
-        $result = $collection->unless('', function ($collection) {
-            return $collection->filter(fn($v): bool => $v > 1);
-        })->toList();
+        $result = $collection->unless('', fn($collection) => $collection->filter(fn($v): bool => $v > 1))
+            ->toList();
 
         $this->assertSame([2, 3], $result);
     }

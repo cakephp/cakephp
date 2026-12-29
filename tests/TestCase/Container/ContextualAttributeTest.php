@@ -62,9 +62,7 @@ class ContextualAttributeTest extends TestCase
     {
         $container = new ReflectionContainer();
 
-        $result = $container->call(function (#[ContextualValueAttribute('cb')] string $name): string {
-            return $name;
-        });
+        $result = $container->call(fn(#[ContextualValueAttribute('cb')] string $name): string => $name);
 
         $this->assertSame('cb:name', $result);
     }

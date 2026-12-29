@@ -1355,9 +1355,7 @@ SQL;
 
         $mock = Mockery::mock(PDO::class);
         $mock->shouldReceive('quote')
-            ->andReturnUsing(function ($value): string {
-                return "'{$value}'";
-            });
+            ->andReturnUsing(fn($value): string => "'{$value}'");
 
         $driver = Mockery::mock(Sqlserver::class)
             ->makePartial()

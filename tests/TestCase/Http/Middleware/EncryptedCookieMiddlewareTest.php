@@ -93,9 +93,7 @@ class EncryptedCookieMiddlewareTest extends TestCase
             $this->getCookieEncryptionKey(),
             '',
         );
-        $handler = new TestRequestHandler(function ($req): Response {
-            return new Response();
-        });
+        $handler = new TestRequestHandler(fn($req): Response => new Response());
 
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid encryption cipher. Must be one of aes or false.');
@@ -194,11 +192,11 @@ class EncryptedCookieMiddlewareTest extends TestCase
     public function testEncodeResponseSetCookieHeader(): void
     {
         $request = new ServerRequest(['url' => '/cookies/nom']);
-        $handler = new TestRequestHandler(function ($req): MessageInterface {
-            return new Response()->withAddedHeader('Set-Cookie', 'secret=be%20quiet')
+        $handler = new TestRequestHandler(
+            fn($req): MessageInterface => new Response()->withAddedHeader('Set-Cookie', 'secret=be%20quiet')
                 ->withAddedHeader('Set-Cookie', 'plain=in%20clear')
-                ->withAddedHeader('Set-Cookie', 'ninja=shuriken');
-        });
+                ->withAddedHeader('Set-Cookie', 'ninja=shuriken'),
+        );
         $response = $this->middleware->process($request, $handler);
         $this->assertStringNotContainsString('ninja=shuriken', $response->getHeaderLine('Set-Cookie'));
         $this->assertStringContainsString('plain=in%20clear', $response->getHeaderLine('Set-Cookie'));
@@ -217,11 +215,12 @@ class EncryptedCookieMiddlewareTest extends TestCase
     public function testEncodeResponseCookieData(): void
     {
         $request = new ServerRequest(['url' => '/cookies/nom']);
-        $handler = new TestRequestHandler(function ($req): Response {
-            return new Response()->withCookie(new Cookie('secret', 'be quiet'))
-                ->withCookie(new Cookie('plain', 'in clear'))
-                ->withCookie(new Cookie('ninja', 'shuriken'));
-        });
+        $handler = new TestRequestHandler(fn($req): Response => new Response()->withCookie(new Cookie(
+            'secret',
+            'be quiet',
+        ))
+            ->withCookie(new Cookie('plain', 'in clear'))
+            ->withCookie(new Cookie('ninja', 'shuriken')));
         $response = $this->middleware->process($request, $handler);
         $this->assertNotSame('shuriken', $response->getCookie('ninja'));
         $this->assertSame(

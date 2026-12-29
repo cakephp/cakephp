@@ -30,14 +30,10 @@ class ConditionDecoratorTest extends TestCase
 {
     public function testCanTriggerIf(): void
     {
-        $callable = function (EventInterface $event): string {
-            return 'success';
-        };
+        $callable = fn(EventInterface $event): string => 'success';
 
         $decorator = new ConditionDecorator($callable, [
-            'if' => function (EventInterface $event) {
-                return $event->getData('canTrigger');
-            },
+            'if' => fn(EventInterface $event): mixed => $event->getData('canTrigger'),
         ]);
 
         $event = new Event('decorator.test', $this);
@@ -62,9 +58,7 @@ class ConditionDecoratorTest extends TestCase
         };
 
         $listener1 = new ConditionDecorator($callable, [
-            'if' => function (EventInterface $event): bool {
-                return false;
-            },
+            'if' => fn(EventInterface $event): bool => false,
         ]);
 
         $listener2 = function (EventInterface $event): void {
@@ -87,9 +81,7 @@ class ConditionDecoratorTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Cake\Event\Decorator\ConditionDecorator the `if` condition is not a callable!');
-        $callable = function (EventInterface $event): string {
-            return 'success';
-        };
+        $callable = fn(EventInterface $event): string => 'success';
 
         $decorator = new ConditionDecorator($callable, [
             'if' => 'not a callable',

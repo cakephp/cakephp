@@ -69,9 +69,7 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
      */
     protected function getRequestHandler(): RequestHandlerInterface
     {
-        return new TestRequestHandler(function (): Response {
-            return new Response();
-        });
+        return new TestRequestHandler(fn(): Response => new Response());
     }
 
     /**

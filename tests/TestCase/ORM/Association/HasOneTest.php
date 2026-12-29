@@ -303,9 +303,7 @@ class HasOneTest extends TestCase
         );
         $association = new HasOne('Profiles', $this->user, $config);
         $query = $this->user->find();
-        $association->attachTo($query, ['queryBuilder' => function ($q) {
-            return $q->applyOptions(['something' => 'more']);
-        }]);
+        $association->attachTo($query, ['queryBuilder' => fn($q) => $q->applyOptions(['something' => 'more'])]);
         $this->assertTrue($this->listenerCalled, 'Event not fired');
     }
 
@@ -412,9 +410,7 @@ class HasOneTest extends TestCase
         $association = new HasOne('Profiles', $this->user, $config);
         $profiles = $association->getTarget();
         $profiles->getEventManager()->on('Model.buildRules', function ($event, $rules): void {
-            $rules->addDelete(function (): bool {
-                return false;
-            });
+            $rules->addDelete(fn(): bool => false);
         });
 
         $user = new Entity(['id' => 1]);

@@ -252,11 +252,10 @@ class UpdateQueryTest extends TestCase
         $query = new UpdateQuery($this->connection);
         $date = new DateTime();
         $query->update('comments')
-            ->set(function ($exp) use ($date) {
-                return $exp
-                    ->equals('comment', 'mark')
-                    ->equals('created', $date, 'date');
-            })
+            ->set(
+                fn($exp) => $exp->equals('comment', 'mark')
+                    ->equals('created', $date, 'date'),
+            )
             ->where(['id' => 1]);
         $result = $query->sql();
 

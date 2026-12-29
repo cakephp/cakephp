@@ -178,9 +178,7 @@ class ConsoleIntegrationTestTraitTest extends TestCase
 
     public function testExecWithMockServiceDependencies(): void
     {
-        $this->mockService(stdClass::class, function (): stdClass {
-            return json_decode('{"console-mock":true}');
-        });
+        $this->mockService(stdClass::class, fn(): stdClass => json_decode('{"console-mock":true}'));
         $this->exec('dependency');
 
         $this->assertOutputContains('constructor inject: {"console-mock":true}');

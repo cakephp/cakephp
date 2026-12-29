@@ -86,10 +86,7 @@ class WindowQueryTest extends TestCase
             ->sql();
         $this->assertRegExpSql('SELECT \* WINDOW <name> AS \(\), <name2> AS \(<name>\)', $sql, !$this->autoQuote);
 
-        $sql = $query
-            ->window('name', function ($window, $query) {
-                return $window->name('name3');
-            }, true)
+        $sql = $query->window('name', fn($window, $query) => $window->name('name3'), true)
             ->sql();
         $this->assertEqualsSql('SELECT * WINDOW name AS (name3)', $sql);
     }
@@ -98,9 +95,7 @@ class WindowQueryTest extends TestCase
     {
         $this->expectException(CakeException::class);
         $this->expectExceptionMessage('You must return a `WindowExpression`');
-        new SelectQuery($this->connection)->window('name', function (): QueryExpression {
-            return expr();
-        });
+        new SelectQuery($this->connection)->window('name', fn(): QueryExpression => expr());
     }
 
     public function testPartitions(): void

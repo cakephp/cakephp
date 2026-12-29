@@ -838,9 +838,7 @@ class RouteCollectionTest extends TestCase
      */
     public function testGetMiddlewarePassesThroughClosures(): void
     {
-        $closure = static function ($request, $handler) {
-            return $handler->handle($request);
-        };
+        $closure = static fn($request, $handler) => $handler->handle($request);
 
         $this->collection->registerMiddleware('named', 'SomeMiddleware');
         $result = $this->collection->getMiddleware(['named', $closure]);

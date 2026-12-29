@@ -1015,9 +1015,7 @@ class AttributeRouteConnectorTest extends TestCase
         $helper = new AttributeRouteConnector($routes);
 
         $className = AttributeRoutingController::class;
-        $closureMiddleware = static function ($request, $handler) {
-            return $handler->handle($request);
-        };
+        $closureMiddleware = static fn($request, $handler) => $handler->handle($request);
         $attributes = [
             new AttributeInfo(
                 className: $className,
@@ -1063,9 +1061,7 @@ class AttributeRouteConnectorTest extends TestCase
         $helper = new AttributeRouteConnector($routes);
 
         $className = AttributeRoutingController::class;
-        $classClosureMiddleware = static function ($request, $handler) {
-            return $handler->handle($request);
-        };
+        $classClosureMiddleware = static fn($request, $handler) => $handler->handle($request);
         $methodClosureMiddleware = static function ($request, $handler) {
             $response = $handler->handle($request);
 

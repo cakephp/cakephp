@@ -1490,9 +1490,7 @@ class ClientTest extends TestCase
     {
         $one = new Response(['HTTP/1.0 200'], 'one');
         Client::addMockResponse('GET', 'http://example.com/info', $one, [
-            'match' => function ($request): bool {
-                return false;
-            },
+            'match' => fn($request): bool => false,
         ]);
 
         $two = new Response(['HTTP/1.0 200'], 'two');
@@ -1583,9 +1581,7 @@ class ClientTest extends TestCase
     {
         $stub = new Response(['HTTP/1.0 200'], 'hello world');
         Client::addMockResponse('POST', 'http://example.com/path', $stub, [
-            'match' => function (): bool {
-                return false;
-            },
+            'match' => fn(): bool => false,
         ]);
 
         $client = new Client();
@@ -1602,9 +1598,7 @@ class ClientTest extends TestCase
     {
         $stub = new Response(['HTTP/1.0 200'], 'hello world');
         Client::addMockResponse('POST', 'http://example.com/path', $stub, [
-            'match' => function ($request): string {
-                return 'invalid';
-            },
+            'match' => fn($request): string => 'invalid',
         ]);
 
         $client = new Client();

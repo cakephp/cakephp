@@ -558,10 +558,7 @@ SQL;
         $this->needsConnection();
 
         $this->pdo = Mockery::mock(PDOMocked::class);
-        $this->pdo->shouldReceive('quote')
-            ->andReturnUsing(function ($value): string {
-                return "'{$value}'";
-            });
+        $this->pdo->shouldReceive('quote')->andReturnUsing(fn($value): string => "'{$value}'");
 
         $driver = Mockery::mock(Mariadb::class)
             ->makePartial()

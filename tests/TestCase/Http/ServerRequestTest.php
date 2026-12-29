@@ -45,9 +45,10 @@ class ServerRequestTest extends TestCase
     public function testCustomArgsDetector(): void
     {
         $request = new ServerRequest();
-        $request->addDetector('controller', function ($request, $name): bool {
-            return $request->getParam('controller') === $name;
-        });
+        $request->addDetector(
+            'controller',
+            fn($request, $name): bool => $request->getParam('controller') === $name,
+        );
 
         $request = $request->withParam('controller', 'cake');
         $this->assertTrue($request->is('controller', 'cake'));
@@ -900,14 +901,10 @@ class ServerRequestTest extends TestCase
     {
         $request = new ServerRequest();
 
-        ServerRequest::addDetector('closure', function ($request): bool {
-            return true;
-        });
+        ServerRequest::addDetector('closure', fn($request): bool => true);
         $this->assertTrue($request->is('closure'));
 
-        ServerRequest::addDetector('get', function ($request): bool {
-            return $request->getEnv('REQUEST_METHOD') === 'GET';
-        });
+        ServerRequest::addDetector('get', fn($request): bool => $request->getEnv('REQUEST_METHOD') === 'GET');
         $request = $request->withEnv('REQUEST_METHOD', 'GET');
         $this->assertTrue($request->is('get'));
 
@@ -952,9 +949,10 @@ class ServerRequestTest extends TestCase
         $request->clearDetectorCache();
         $this->assertFalse($request->isIndex());
 
-        ServerRequest::addDetector('withParams', function ($request, array $params): bool {
-            return array_all($params, fn($value, $name): bool => $request->getParam($name) == $value);
-        });
+        ServerRequest::addDetector('withParams', fn($request, array $params): bool => array_all(
+            $params,
+            fn($value, $name): bool => $request->getParam($name) == $value,
+        ));
 
         $request = $request->withParam('controller', 'Pages')->withParam('action', 'index');
         $request->clearDetectorCache();
@@ -964,9 +962,7 @@ class ServerRequestTest extends TestCase
         $request->clearDetectorCache();
         $this->assertFalse($request->isWithParams(['controller' => 'Pages', 'action' => 'index']));
 
-        ServerRequest::addDetector('callme', function ($request) {
-            return $request->getAttribute('return');
-        });
+        ServerRequest::addDetector('callme', fn($request) => $request->getAttribute('return'));
         $request = $request->withAttribute('return', true);
         $request->clearDetectorCache();
         $this->assertTrue($request->isCallMe());

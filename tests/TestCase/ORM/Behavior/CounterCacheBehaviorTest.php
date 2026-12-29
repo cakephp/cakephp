@@ -460,9 +460,11 @@ class CounterCacheBehaviorTest extends TestCase
 
         $this->post->addBehavior('CounterCache', [
             'Users' => [
-                'posts_published' => function (EventInterface $event, EntityInterface $entity, Table $table): SelectQuery {
-                    return $table->getConnection()->selectQuery(4);
-                },
+                'posts_published' => fn(
+                    EventInterface $event,
+                    EntityInterface $entity,
+                    Table $table,
+                ): SelectQuery => $table->getConnection()->selectQuery(4),
             ],
         ]);
 

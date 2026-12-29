@@ -77,9 +77,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
      */
     protected function getRequestHandler(): RequestHandlerInterface
     {
-        return new TestRequestHandler(function (): Response {
-            return new Response();
-        });
+        return new TestRequestHandler(fn(): Response => new Response());
     }
 
     /**
@@ -192,9 +190,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
         $request = new ServerRequest([
             'environment' => ['REQUEST_METHOD' => 'GET'],
         ]);
-        $handler = new TestRequestHandler(function (): RedirectResponse {
-            return new RedirectResponse('/');
-        });
+        $handler = new TestRequestHandler(fn(): RedirectResponse => new RedirectResponse('/'));
 
         $middleware = new CsrfProtectionMiddleware();
         $response = $middleware->process($request, $handler);
@@ -213,9 +209,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
             'environment' => ['REQUEST_METHOD' => 'GET'],
         ]);
         $request = $request->withAttribute('csrfToken', 'not-good');
-        $handler = new TestRequestHandler(function (): RedirectResponse {
-            return new RedirectResponse('/');
-        });
+        $handler = new TestRequestHandler(fn(): RedirectResponse => new RedirectResponse('/'));
 
         $middleware = new CsrfProtectionMiddleware();
         $this->expectException(CakeException::class);
@@ -230,9 +224,7 @@ class CsrfProtectionMiddlewareTest extends TestCase
         $request = new ServerRequest([
             'environment' => ['REQUEST_METHOD' => 'GET'],
         ]);
-        $handler = new TestRequestHandler(function (): ClientResponse {
-            return new ClientResponse(['HTTP/1.1 200 OK']);
-        });
+        $handler = new TestRequestHandler(fn(): ClientResponse => new ClientResponse(['HTTP/1.1 200 OK']));
 
         $middleware = new CsrfProtectionMiddleware();
         $response = $middleware->process($request, $handler);

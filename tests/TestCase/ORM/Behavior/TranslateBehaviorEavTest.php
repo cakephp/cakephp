@@ -85,9 +85,7 @@ class TranslateBehaviorEavTest extends TestCase
                 return [];
             }
 
-            return array_map(function (EntityInterface $entity): array {
-                return $entity->toArray();
-            }, $translations);
+            return array_map(fn(EntityInterface $entity): array => $entity->toArray(), $translations);
         });
     }
 
@@ -621,9 +619,8 @@ class TranslateBehaviorEavTest extends TestCase
         $table->getBehavior('Translate')->setLocale('eng');
         $comments->getBehavior('Translate')->setLocale('eng');
 
-        $results = $table->find()->contain(['Comments' => function ($q) {
-            return $q->select(['id', 'comment', 'article_id']);
-        }]);
+        $results = $table->find()
+            ->contain(['Comments' => fn($q) => $q->select(['id', 'comment', 'article_id'])]);
 
         $list = new Collection($results->first()->comments);
         $expected = [
@@ -646,11 +643,10 @@ class TranslateBehaviorEavTest extends TestCase
         $comments = $table->associations()->get('Comments')->getTarget();
         $comments->addBehavior('Translate', ['fields' => ['comment']]);
 
-        $results = $table->find('translations')->contain([
-            'Comments' => function ($q) {
-                return $q->find('translations')->select(['id', 'comment', 'article_id']);
-            },
-        ]);
+        $results = $table->find('translations')
+            ->contain([
+                'Comments' => fn($q) => $q->find('translations')->select(['id', 'comment', 'article_id']),
+            ]);
 
         $comments = $results->first()->comments;
         $expected = [
@@ -687,11 +683,10 @@ class TranslateBehaviorEavTest extends TestCase
 
         $table->getBehavior('Translate')->setLocale('cze');
         $comments->getBehavior('Translate')->setLocale('eng');
-        $results = $table->find('translations')->contain([
-            'Comments' => function ($q) {
-                return $q->find('translations')->select(['id', 'comment', 'article_id']);
-            },
-        ]);
+        $results = $table->find('translations')
+            ->contain([
+                'Comments' => fn($q) => $q->find('translations')->select(['id', 'comment', 'article_id']),
+            ]);
 
         $comments = $results->first()->comments;
         $expected = [
@@ -743,9 +738,7 @@ class TranslateBehaviorEavTest extends TestCase
         $results = $table->find()
             ->select(['title', 'body'])
             ->orderBy(['title' => 'asc'])
-            ->contain(['Authors' => function (SelectQuery $q): SelectQuery {
-                return $q->select(['id', 'name']);
-            }]);
+            ->contain(['Authors' => fn(SelectQuery $q): SelectQuery => $q->select(['id', 'name'])]);
 
         $expected = [
             [
@@ -767,9 +760,7 @@ class TranslateBehaviorEavTest extends TestCase
                 '_locale' => 'eng',
             ],
         ];
-        $results = array_map(function (EntityInterface $r): array {
-            return $r->toArray();
-        }, $results->toArray());
+        $results = array_map(fn(EntityInterface $r): array => $r->toArray(), $results->toArray());
         $this->assertEquals($expected, $results);
     }
 
@@ -2087,9 +2078,7 @@ class TranslateBehaviorEavTest extends TestCase
         $result = $table
             ->find()
             ->contain([
-                'Articles' => function ($query) {
-                    return $query->matching('Tags');
-                },
+                'Articles' => fn($query) => $query->matching('Tags'),
                 'Articles.Tags',
             ])
             ->first();

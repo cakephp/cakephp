@@ -1684,10 +1684,7 @@ SQL;
         $this->needsConnection();
 
         $this->pdo = Mockery::mock(PDO::class);
-        $this->pdo->shouldReceive('quote')
-            ->andReturnUsing(function ($value): string {
-                return '"' . $value . '"';
-            });
+        $this->pdo->shouldReceive('quote')->andReturnUsing(fn($value): string => '"' . $value . '"');
 
         $driver = Mockery::mock(Sqlite::class)
             ->makePartial()

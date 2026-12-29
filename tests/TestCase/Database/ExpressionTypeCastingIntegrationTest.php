@@ -135,15 +135,16 @@ class ExpressionTypeCastingIntegrationTest extends TestCase
     public function testSelectWithBetween(): void
     {
         $this->insert();
-        $result = $this->connection->selectQuery(fields: 'id', table: 'ordered_uuid_items')
-            ->where(function (QueryExpression $exp): QueryExpression {
-                return $exp->between(
+        $result = $this->connection
+            ->selectQuery(fields: 'id', table: 'ordered_uuid_items')
+            ->where(
+                fn(QueryExpression $exp): QueryExpression => $exp->between(
                     'id',
                     '482b7756-8da0-419a-b21f-27da40cf8569',
                     '48298a29-81c0-4c26-a7fb-413140cf8569',
                     'ordered_uuid',
-                );
-            })
+                ),
+            )
             ->execute()
             ->fetchAll('assoc');
 
@@ -157,13 +158,11 @@ class ExpressionTypeCastingIntegrationTest extends TestCase
     {
         $this->insert();
         $result = $this->connection->selectQuery(fields: 'id', table: 'ordered_uuid_items')
-            ->where(function (QueryExpression $exp, Query $q): QueryExpression {
-                return $exp->equals(
-                    'id',
-                    $q->func()->concat(['48298a29-81c0-4c26-a7fb', '-413140cf8569'], []),
-                    'ordered_uuid',
-                );
-            })
+            ->where(fn(QueryExpression $exp, Query $q): QueryExpression => $exp->equals(
+                'id',
+                $q->func()->concat(['48298a29-81c0-4c26-a7fb', '-413140cf8569'], []),
+                'ordered_uuid',
+            ))
             ->execute()
             ->fetchAll('assoc');
 

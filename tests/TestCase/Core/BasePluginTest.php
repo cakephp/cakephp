@@ -302,9 +302,7 @@ class BasePluginTest extends TestCase
         {
             public function events(EventManagerInterface $eventManager): EventManagerInterface
             {
-                $eventManager->on('testTrue', function ($event): bool {
-                    return true;
-                });
+                $eventManager->on('testTrue', fn($event): bool => true);
 
                 return $eventManager;
             }
@@ -331,9 +329,7 @@ class BasePluginTest extends TestCase
         {
             public function events(EventManagerInterface $eventManager): EventManagerInterface
             {
-                $eventManager->on('testTrue', function ($event): bool {
-                    return true;
-                });
+                $eventManager->on('testTrue', fn($event): bool => true);
 
                 return $eventManager;
             }
