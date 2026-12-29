@@ -1616,6 +1616,27 @@ class EntityTest extends TestCase
     }
 
     /**
+     * Guarded wins in either attribute order, while Patchable still disables the inherited wildcard.
+     */
+    public function testGuardedTakesPrecedenceOnTheSameProperty(): void
+    {
+        $entity = new class extends Entity {
+            #[Patchable]
+            #[Guarded]
+            public protected(set) int $id;
+
+            #[Guarded]
+            #[Patchable]
+            public protected(set) string $title;
+        };
+
+        $entity->patch(['id' => 1, 'title' => 'Title', 'body' => 'Body']);
+
+        $this->assertSame([], $entity->toArray());
+        $this->assertEquals(['id' => false, 'title' => false], $entity->getPatchable());
+    }
+
+    /**
      * Guarded declarations take precedence over Patchable declarations across the hierarchy.
      */
     public function testGuardedAttributeTakesPrecedenceAcrossDeclarations(): void
