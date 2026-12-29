@@ -182,12 +182,11 @@ class Curl implements AdapterInterface
         return match ($request->getProtocolVersion()) {
             '1.0' => CURL_HTTP_VERSION_1_0,
             '1.1' => CURL_HTTP_VERSION_1_1,
-            '2', '2.0' => defined('CURL_HTTP_VERSION_2TLS')
-                ? CURL_HTTP_VERSION_2TLS
-                : (defined('CURL_HTTP_VERSION_2_0')
-                    ? CURL_HTTP_VERSION_2_0
-                    : throw new HttpException('libcurl 7.33 or greater required for HTTP/2 support')
-                ),
+            '2', '2.0' => match (true) {
+                defined('CURL_HTTP_VERSION_2TLS') => CURL_HTTP_VERSION_2TLS,
+                defined('CURL_HTTP_VERSION_2_0') => CURL_HTTP_VERSION_2_0,
+                default => throw new HttpException('libcurl 7.33 or greater required for HTTP/2 support'),
+            },
             '3', '3.0' => defined('CURL_HTTP_VERSION_3')
                 ? CURL_HTTP_VERSION_3
                 : throw new HttpException(

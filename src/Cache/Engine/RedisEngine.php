@@ -305,9 +305,7 @@ class RedisEngine extends CacheEngine
         $username = $this->config['username'];
         $password = $this->config['password'];
 
-        return $username !== null
-            ? [$username, $password]
-            : $password;
+        return $username === null ? $password : [$username, $password];
     }
 
     /**

@@ -620,7 +620,7 @@ class TreeHelper extends Helper
             while ($ancestors && $ancestors[count($ancestors) - 1][1] < $node[$right]) {
                 array_pop($ancestors);
             }
-            $parents[$i] = $ancestors !== [] ? $ancestors[count($ancestors) - 1][0] : -1;
+            $parents[$i] = array_last($ancestors)[0] ?? -1;
             $levels[$i] = $levelField && isset($node[$levelField])
                 ? (int)$node[$levelField] - $baseLevel
                 : count($ancestors);
