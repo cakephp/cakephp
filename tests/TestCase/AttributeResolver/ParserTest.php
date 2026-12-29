@@ -59,7 +59,10 @@ class ParserTest extends TestCase
         // Should find 1 class attribute + 4 method attributes
         $this->assertCount(5, $results);
 
-        $classAttrs = array_filter($results, fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::CLASS_);
+        $classAttrs = array_filter(
+            $results,
+            static fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::CLASS_,
+        );
         $this->assertCount(1, $classAttrs);
 
         $classAttr = array_first($classAttrs);
@@ -84,7 +87,10 @@ class ParserTest extends TestCase
         $filePath = $this->testDataPath . 'TestController.php';
         $results = iterator_to_array($this->parser->parseFile(new SplFileInfo($filePath)), false);
 
-        $methodAttrs = array_filter($results, fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::METHOD);
+        $methodAttrs = array_filter(
+            $results,
+            static fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::METHOD,
+        );
         $this->assertCount(4, $methodAttrs);
 
         foreach ($methodAttrs as $attr) {
@@ -199,7 +205,10 @@ class ParserTest extends TestCase
 
         // Should find attributes on TestAnonymousClass and its methods
         $this->assertGreaterThan(0, count($results), 'Should find some attributes in file');
-        $hasMainClass = array_any($results, fn(AttributeInfo $result): bool => str_contains($result->target->declaringClass ?? '', 'TestAnonymousClass'));
+        $hasMainClass = array_any($results, static fn(AttributeInfo $result): bool => str_contains(
+            $result->target->declaringClass ?? '',
+            'TestAnonymousClass',
+        ));
         $this->assertTrue($hasMainClass, 'Main class TestAnonymousClass should be found');
     }
 
@@ -232,7 +241,7 @@ class ParserTest extends TestCase
         // Find the method with object argument
         $methodWithObject = array_filter(
             $results,
-            fn(AttributeInfo $attr): bool => $attr->target->name === 'methodWithComplexAttributes',
+            static fn(AttributeInfo $attr): bool => $attr->target->name === 'methodWithComplexAttributes',
         );
         $this->assertCount(1, $methodWithObject);
 
@@ -257,7 +266,7 @@ class ParserTest extends TestCase
         // Find attribute with enum argument
         $withEnum = array_filter(
             $results,
-            fn(AttributeInfo $attr): bool => $attr->target->name === 'methodWithComplexAttributes',
+            static fn(AttributeInfo $attr): bool => $attr->target->name === 'methodWithComplexAttributes',
         );
         $this->assertCount(1, $withEnum);
 
@@ -275,7 +284,7 @@ class ParserTest extends TestCase
         // Find attribute with constant argument
         $withConstant = array_filter(
             $results,
-            fn(AttributeInfo $attr): bool => $attr->target->name === 'methodWithComplexAttributes',
+            static fn(AttributeInfo $attr): bool => $attr->target->name === 'methodWithComplexAttributes',
         );
         $this->assertCount(1, $withConstant);
 
@@ -292,7 +301,7 @@ class ParserTest extends TestCase
         // Find the method with nested objects
         $nestedObjects = array_filter(
             $results,
-            fn(AttributeInfo $attr): bool => $attr->target->name === 'nestedObjects',
+            static fn(AttributeInfo $attr): bool => $attr->target->name === 'nestedObjects',
         );
         $this->assertCount(1, $nestedObjects);
 
@@ -316,7 +325,7 @@ class ParserTest extends TestCase
         // Find method with multiple attributes
         $multipleAttrs = array_filter(
             $results,
-            fn(AttributeInfo $attr): bool => $attr->target->name === 'multipleAttributes',
+            static fn(AttributeInfo $attr): bool => $attr->target->name === 'multipleAttributes',
         );
         $this->assertCount(3, $multipleAttrs);
 
@@ -324,15 +333,18 @@ class ParserTest extends TestCase
         $attrArray = array_values($multipleAttrs);
 
         // One should have constant
-        $hasConstant = array_any($attrArray, fn(AttributeInfo $attr): bool => isset($attr->arguments['constant']));
+        $hasConstant = array_any(
+            $attrArray,
+            static fn(AttributeInfo $attr): bool => isset($attr->arguments['constant']),
+        );
         $this->assertTrue($hasConstant);
 
         // One should have enum
-        $hasEnum = array_any($attrArray, fn(AttributeInfo $attr): bool => isset($attr->arguments['enum']));
+        $hasEnum = array_any($attrArray, static fn(AttributeInfo $attr): bool => isset($attr->arguments['enum']));
         $this->assertTrue($hasEnum);
 
         // One should have object
-        $hasObject = array_any($attrArray, fn(AttributeInfo $attr): bool => isset($attr->arguments['object']));
+        $hasObject = array_any($attrArray, static fn(AttributeInfo $attr): bool => isset($attr->arguments['object']));
         $this->assertTrue($hasObject);
     }
 
@@ -344,14 +356,20 @@ class ParserTest extends TestCase
         // Should find interface-level and method attributes
         $this->assertGreaterThan(0, count($results));
 
-        $interfaceAttrs = array_filter($results, fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::CLASS_);
+        $interfaceAttrs = array_filter(
+            $results,
+            static fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::CLASS_,
+        );
         $this->assertCount(1, $interfaceAttrs);
         $this->assertSame(
             DeclaringClassType::INTERFACE,
             array_first($interfaceAttrs)->target->declaringClassType,
         );
 
-        $methodAttrs = array_filter($results, fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::METHOD);
+        $methodAttrs = array_filter(
+            $results,
+            static fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::METHOD,
+        );
         $this->assertCount(1, $methodAttrs);
     }
 
@@ -363,14 +381,20 @@ class ParserTest extends TestCase
         // Should find trait-level and method attributes
         $this->assertGreaterThan(0, count($results));
 
-        $traitAttrs = array_filter($results, fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::CLASS_);
+        $traitAttrs = array_filter(
+            $results,
+            static fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::CLASS_,
+        );
         $this->assertCount(1, $traitAttrs);
         $this->assertSame(
             DeclaringClassType::TRAIT,
             array_first($traitAttrs)->target->declaringClassType,
         );
 
-        $methodAttrs = array_filter($results, fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::METHOD);
+        $methodAttrs = array_filter(
+            $results,
+            static fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::METHOD,
+        );
         $this->assertCount(1, $methodAttrs);
     }
 
@@ -382,7 +406,10 @@ class ParserTest extends TestCase
         // Should find enum-level and case attributes
         $this->assertGreaterThan(0, count($results));
 
-        $enumAttrs = array_filter($results, fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::CLASS_);
+        $enumAttrs = array_filter(
+            $results,
+            static fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::CLASS_,
+        );
         $this->assertCount(1, $enumAttrs);
         $this->assertSame(
             DeclaringClassType::ENUM,
@@ -390,7 +417,10 @@ class ParserTest extends TestCase
         );
 
         // Enum cases are treated as class constants
-        $caseAttrs = array_filter($results, fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::CONSTANT);
+        $caseAttrs = array_filter(
+            $results,
+            static fn(AttributeInfo $attr): bool => $attr->target->type === AttributeTargetType::CONSTANT,
+        );
         $this->assertCount(2, $caseAttrs);
     }
 

@@ -106,7 +106,7 @@ class ClientStreamingTest extends TestCase
                 ->withBody($body);
             $output = '';
             $released = false;
-            ob_start(function (string $chunk) use (&$output, &$released, $pipes): string {
+            ob_start(static function (string $chunk) use (&$output, &$released, $pipes): string {
                 $output .= $chunk;
                 if (!$released && str_contains($output, "data: first\n\n")) {
                     $released = true;
@@ -142,7 +142,7 @@ class ClientStreamingTest extends TestCase
         $client = new Client(['adapter' => Stream::class, 'timeout' => 2]);
         $redirectBody = null;
         $manager = new EventManager();
-        $manager->on('HttpClient.afterSend', function (ClientEvent $event) use (&$redirectBody): void {
+        $manager->on('HttpClient.afterSend', static function (ClientEvent $event) use (&$redirectBody): void {
             if ($event->getResult()->isRedirect()) {
                 $redirectBody = $event->getResult()->getBody();
             }

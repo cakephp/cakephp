@@ -175,7 +175,7 @@ class I18nTest extends TestCase
      */
     public function testCreateCustomTranslationPackage(): void
     {
-        I18n::setTranslator('custom', function (): Package {
+        I18n::setTranslator('custom', static function (): Package {
             $package = new Package('default');
             $package->setMessages([
                 'Cow' => 'Le moo',
@@ -266,7 +266,7 @@ class I18nTest extends TestCase
      */
     public function testGetTranslatorByDefaultLocale(): void
     {
-        I18n::setTranslator('custom', function (): Package {
+        I18n::setTranslator('custom', static function (): Package {
             $package = new Package('default');
             $package->setMessages([
                 'Cow' => 'Le moo',
@@ -366,7 +366,7 @@ class I18nTest extends TestCase
      */
     public function testBasicDomainFunction(): void
     {
-        I18n::setTranslator('custom', function (): Package {
+        I18n::setTranslator('custom', static function (): Package {
             $package = new Package('default');
             $package->setMessages([
                 'Cow' => 'Le moo',
@@ -405,7 +405,7 @@ class I18nTest extends TestCase
      */
     public function testBasicDomainPluralFunction(): void
     {
-        I18n::setTranslator('custom', function (): Package {
+        I18n::setTranslator('custom', static function (): Package {
             $package = new Package('default');
             $package->setMessages([
                 'Cow' => 'Le Moo',
@@ -432,7 +432,7 @@ class I18nTest extends TestCase
      */
     public function testBasicContextFunction(): void
     {
-        I18n::setTranslator('default', function (): Package {
+        I18n::setTranslator('default', static function (): Package {
             $package = new Package('default');
             $package->setMessages([
                 'letter' => [
@@ -488,7 +488,7 @@ class I18nTest extends TestCase
      */
     public function testBasicContextFunctionNoString(): void
     {
-        I18n::setTranslator('default', function (): Package {
+        I18n::setTranslator('default', static function (): Package {
             $package = new Package('default');
             $package->setMessages([
                 'letter' => [
@@ -510,7 +510,7 @@ class I18nTest extends TestCase
      */
     public function testBasicContextFunctionInvalidContext(): void
     {
-        I18n::setTranslator('default', function (): Package {
+        I18n::setTranslator('default', static function (): Package {
             $package = new Package('default');
             $package->setMessages([
                 'letter' => [
@@ -532,7 +532,7 @@ class I18nTest extends TestCase
      */
     public function testPluralContextFunction(): void
     {
-        I18n::setTranslator('default', function (): Package {
+        I18n::setTranslator('default', static function (): Package {
             $package = new Package('default');
             $package->setMessages([
                 'letter' => [
@@ -584,7 +584,7 @@ class I18nTest extends TestCase
      */
     public function testDomainContextFunction(): void
     {
-        I18n::setTranslator('custom', function (): Package {
+        I18n::setTranslator('custom', static function (): Package {
             $package = new Package('default');
             $package->setMessages([
                 'letter' => [
@@ -637,7 +637,7 @@ class I18nTest extends TestCase
      */
     public function testDomainPluralContextFunction(): void
     {
-        I18n::setTranslator('custom', function (): Package {
+        I18n::setTranslator('custom', static function (): Package {
             $package = new Package('default');
             $package->setMessages([
                 'letter' => [
@@ -759,7 +759,7 @@ class I18nTest extends TestCase
      */
     public function testFallbackLoaderFactory(): void
     {
-        I18n::config(TranslatorRegistry::FALLBACK_LOADER, function (string $name, string $locale): Package {
+        I18n::config(TranslatorRegistry::FALLBACK_LOADER, static function (string $name, string $locale): Package {
             $package = new Package('default');
 
             if ($name === 'custom') {
@@ -787,7 +787,7 @@ class I18nTest extends TestCase
      */
     public function testFallbackTranslator(): void
     {
-        I18n::setTranslator('default', function (): Package {
+        I18n::setTranslator('default', static function (): Package {
             $package = new Package('default');
             $package->setMessages([
                 'Dog' => 'Le bark',
@@ -796,7 +796,7 @@ class I18nTest extends TestCase
             return $package;
         }, 'fr_FR');
 
-        I18n::setTranslator('custom', function (): Package {
+        I18n::setTranslator('custom', static function (): Package {
             $package = new Package('default');
             $package->setMessages([
                 'Cow' => 'Le moo',
@@ -815,7 +815,7 @@ class I18nTest extends TestCase
      */
     public function testFallbackTranslatorWithMissingMessagesFile(): void
     {
-        I18n::setTranslator('default', function (): Package {
+        I18n::setTranslator('default', static function (): Package {
             $package = new Package('default');
             $package->setMessages([
                 'Dog' => 'Le bark',
@@ -838,14 +838,14 @@ class I18nTest extends TestCase
     {
         I18n::useFallback(false);
 
-        I18n::setTranslator('default', function (): Package {
+        I18n::setTranslator('default', static function (): Package {
             $package = new Package('default');
             $package->setMessages(['Dog' => 'Le bark']);
 
             return $package;
         }, 'fr_FR');
 
-        I18n::setTranslator('custom', function (): Package {
+        I18n::setTranslator('custom', static function (): Package {
             $package = new Package('default');
             $package->setMessages(['Cow' => 'Le moo']);
 
@@ -863,7 +863,7 @@ class I18nTest extends TestCase
      */
     public function testFallbackTranslatorWithFactory(): void
     {
-        I18n::setTranslator('default', function (): Package {
+        I18n::setTranslator('default', static function (): Package {
             $package = new Package('default');
             $package->setMessages([
                 'Dog' => 'Le bark',

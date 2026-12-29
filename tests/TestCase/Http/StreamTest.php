@@ -510,7 +510,7 @@ class StreamTest extends TestCase
             'float' => [1.1],
             'array' => [[fopen('php://memory', 'r+')]],
             'object' => [new stdClass()],
-            'closed resource' => [(function () {
+            'closed resource' => [(static function () {
                 $resource = fopen('php://memory', 'r+');
                 fclose($resource);
 

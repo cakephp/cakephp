@@ -115,7 +115,7 @@ class InflectorTest extends TestCase
         $bar = new class {
         };
 
-        $inflector = new Inflector('Type', function ($object) use ($bar): void {
+        $inflector = new Inflector('Type', static function ($object) use ($bar): void {
             $object->setBar($bar);
         });
 

@@ -166,7 +166,7 @@ class JsonStreamResponseTest extends TestCase
         ];
 
         $response = new JsonStreamResponse($data, [
-            'transform' => fn($item): array => ['id' => $item->id, 'name' => $item->name],
+            'transform' => static fn($item): array => ['id' => $item->id, 'name' => $item->name],
         ]);
         $body = $this->getStreamedBody($response);
 
@@ -200,7 +200,7 @@ class JsonStreamResponseTest extends TestCase
 
     public function testGeneratorInput(): void
     {
-        $generator = function () {
+        $generator = static function () {
             yield ['id' => 1];
             yield ['id' => 2];
             yield ['id' => 3];
@@ -261,7 +261,7 @@ class JsonStreamResponseTest extends TestCase
         $resource = fopen('php://memory', 'r');
         $this->assertIsResource($resource);
 
-        $generator = function () use ($resource) {
+        $generator = static function () use ($resource) {
             yield ['id' => 1, 'name' => 'Valid'];
             yield ['id' => 2, 'name' => 'Also valid'];
             yield ['id' => 3, 'resource' => $resource]; // Will fail
@@ -288,7 +288,7 @@ class JsonStreamResponseTest extends TestCase
         $resource = fopen('php://memory', 'r');
         $this->assertIsResource($resource);
 
-        $generator = function () use ($resource) {
+        $generator = static function () use ($resource) {
             yield ['id' => 1];
             yield ['id' => 2, 'resource' => $resource];
         };
@@ -437,7 +437,7 @@ class JsonStreamResponseTest extends TestCase
     public function testCompleteIntegration(): void
     {
         // Simulate a realistic use case with envelope, transform, and generator
-        $generator = function () {
+        $generator = static function () {
             for ($i = 1; $i <= 3; $i++) {
                 yield (object)[
                     'id' => $i,
@@ -450,7 +450,7 @@ class JsonStreamResponseTest extends TestCase
         $response = new JsonStreamResponse($generator(), [
             'envelope' => ['meta' => ['total' => 3, 'page' => 1]],
             'dataKey' => 'articles',
-            'transform' => fn($item): array => [
+            'transform' => static fn($item): array => [
                 'id' => $item->id,
                 'title' => $item->title,
             ],

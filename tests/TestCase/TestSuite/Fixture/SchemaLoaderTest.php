@@ -255,7 +255,7 @@ class SchemaLoaderTest extends TestCase
 
         return array_values(array_filter(
             $queries,
-            fn(string $query): bool => in_array($query, $relevant, true),
+            static fn(string $query): bool => in_array($query, $relevant, true),
         ));
     }
 }

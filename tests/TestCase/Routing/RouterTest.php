@@ -106,7 +106,7 @@ class RouterTest extends TestCase
         Configure::write('App.base', '/cakephp');
         Router::fullBaseUrl('http://example.com');
         Router::createRouteBuilder('/')
-            ->scope('/', function (RouteBuilder $routes): void {
+            ->scope('/', static function (RouteBuilder $routes): void {
                 $routes->get('/{controller}', ['action' => 'index']);
             });
 
@@ -214,7 +214,7 @@ class RouterTest extends TestCase
     public function testGenerateUrlResourceRoute(): void
     {
         Router::createRouteBuilder('/')
-            ->scope('/', function (RouteBuilder $routes): void {
+            ->scope('/', static function (RouteBuilder $routes): void {
                 $routes->resources('Posts');
             });
 
@@ -878,8 +878,8 @@ class RouterTest extends TestCase
     public function testUrlGenerationPrefixedPlugin(): void
     {
         $routes = Router::createRouteBuilder('/');
-        $routes->prefix('admin', function (RouteBuilder $routes): void {
-            $routes->plugin('MyPlugin', function (RouteBuilder $routes): void {
+        $routes->prefix('admin', static function (RouteBuilder $routes): void {
+            $routes->plugin('MyPlugin', static function (RouteBuilder $routes): void {
                 $routes->fallbacks('InflectedRoute');
             });
         });
@@ -897,8 +897,8 @@ class RouterTest extends TestCase
     public function testUrlGenerationMultiplePrefixes(): void
     {
         $routes = Router::createRouteBuilder('/');
-        $routes->prefix('admin', function (RouteBuilder $routes): void {
-            $routes->prefix('backoffice', function (RouteBuilder $routes): void {
+        $routes->prefix('admin', static function (RouteBuilder $routes): void {
+            $routes->prefix('backoffice', static function (RouteBuilder $routes): void {
                 $routes->fallbacks('InflectedRoute');
             });
         });
@@ -1092,13 +1092,13 @@ class RouterTest extends TestCase
         Router::setRequest($request);
 
         $calledCount = 0;
-        Router::addUrlFilter(function ($url, $request) use (&$calledCount) {
+        Router::addUrlFilter(static function ($url, $request) use (&$calledCount) {
             $calledCount++;
             $url['lang'] = $request->getParam('lang');
 
             return $url;
         });
-        Router::addUrlFilter(function ($url, $request) use (&$calledCount) {
+        Router::addUrlFilter(static function ($url, $request) use (&$calledCount) {
             $calledCount++;
             $url[] = '1234';
 
@@ -1131,7 +1131,7 @@ class RouterTest extends TestCase
         ]);
         Router::setRequest($request);
 
-        Router::addUrlFilter(function ($url, $request): never {
+        Router::addUrlFilter(static function ($url, $request): never {
             throw new RuntimeException('nope');
         });
         Router::url(['controller' => 'Posts', 'action' => 'index', 'lang' => 'en']);
@@ -1159,7 +1159,7 @@ class RouterTest extends TestCase
         ]);
         Router::setRequest($request);
 
-        Router::addUrlFilter(function (): never {
+        Router::addUrlFilter(static function (): never {
             throw new Exception();
         });
         Router::url(['controller' => 'Posts', 'action' => 'index', 'lang' => 'en']);
@@ -1711,11 +1711,11 @@ class RouterTest extends TestCase
         Router::extensions(['json']);
 
         $routes = Router::createRouteBuilder('/');
-        $routes->scope('/', function (RouteBuilder $routes): void {
+        $routes->scope('/', static function (RouteBuilder $routes): void {
             $routes->setExtensions('rss');
             $routes->connect('/', ['controller' => 'Pages', 'action' => 'index']);
 
-            $routes->scope('/api', function (RouteBuilder $routes): void {
+            $routes->scope('/api', static function (RouteBuilder $routes): void {
                 $routes->setExtensions('xml');
                 $routes->connect('/docs', ['controller' => 'ApiDocs', 'action' => 'index']);
             });
@@ -1730,7 +1730,7 @@ class RouterTest extends TestCase
     public function testResourcesInScope(): void
     {
         $routes = Router::createRouteBuilder('/');
-        $routes->scope('/api', function (RouteBuilder $routes): void {
+        $routes->scope('/api', static function (RouteBuilder $routes): void {
             $routes->setExtensions(['json']);
             $routes->resources('Articles');
         }, ['prefix' => 'Api']);
@@ -3541,7 +3541,7 @@ class RouterTest extends TestCase
      */
     protected function connectDefaultRoutes(): void
     {
-        Router::scope('/', function (RouteBuilder $routes): void {
+        Router::scope('/', static function (RouteBuilder $routes): void {
             $routes->fallbacks('InflectedRoute');
         });
     }

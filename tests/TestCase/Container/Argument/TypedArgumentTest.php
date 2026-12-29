@@ -21,7 +21,7 @@ class TypedArgumentTest extends TestCase
         $arguments = [
             ArrayArgument::class => [],
             BooleanArgument::class => true,
-            CallableArgument::class => function (): void {
+            CallableArgument::class => static function (): void {
             },
             FloatArgument::class => 1.23,
             IntegerArgument::class => 1,

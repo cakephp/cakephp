@@ -1136,25 +1136,25 @@ class SmtpTransportTest extends TestCase
         $connected = false;
         $writes = new ArrayObject();
 
-        $this->socket->shouldReceive('connect')->andReturnUsing(function () use (&$connected): bool {
+        $this->socket->shouldReceive('connect')->andReturnUsing(static function () use (&$connected): bool {
             $connected = true;
 
             return true;
         });
-        $this->socket->shouldReceive('disconnect')->andReturnUsing(function () use (&$connected): bool {
+        $this->socket->shouldReceive('disconnect')->andReturnUsing(static function () use (&$connected): bool {
             $connected = false;
 
             return true;
         });
-        $this->socket->shouldReceive('isConnected')->andReturnUsing(function () use (&$connected): bool {
+        $this->socket->shouldReceive('isConnected')->andReturnUsing(static function () use (&$connected): bool {
             return $connected;
         });
-        $this->socket->shouldReceive('write')->andReturnUsing(function (string $data) use ($writes): int {
+        $this->socket->shouldReceive('write')->andReturnUsing(static function (string $data) use ($writes): int {
             $writes[] = $data;
 
             return strlen($data);
         });
-        $this->socket->shouldReceive('read')->andReturnUsing(function () use (&$reads): ?string {
+        $this->socket->shouldReceive('read')->andReturnUsing(static function () use (&$reads): ?string {
             return array_shift($reads);
         });
 

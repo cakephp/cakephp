@@ -126,8 +126,8 @@ class ConnectionHelperTest extends TestCase
         );
 
         $called = false;
-        $queries = $this->captureQueries($driver, function () use ($connection, &$called): void {
-            ConnectionHelper::runWithoutConstraints($connection, function () use (&$called): void {
+        $queries = $this->captureQueries($driver, static function () use ($connection, &$called): void {
+            ConnectionHelper::runWithoutConstraints($connection, static function () use (&$called): void {
                 $called = true;
             });
         });
@@ -158,8 +158,8 @@ class ConnectionHelperTest extends TestCase
         );
 
         $called = false;
-        $queries = $this->captureQueries($driver, function () use ($connection, &$called): void {
-            ConnectionHelper::runWithoutConstraints($connection, function () use (&$called): void {
+        $queries = $this->captureQueries($driver, static function () use ($connection, &$called): void {
+            ConnectionHelper::runWithoutConstraints($connection, static function () use (&$called): void {
                 $called = true;
             });
         });
@@ -207,7 +207,7 @@ class ConnectionHelperTest extends TestCase
 
         return array_values(array_filter(
             $queries,
-            fn(string $query): bool => in_array($query, $relevant, true),
+            static fn(string $query): bool => in_array($query, $relevant, true),
         ));
     }
 }

@@ -1903,28 +1903,10 @@ message = "Missing `declare(strict_types=1);` statement at the beginning of the 
 count = 1
 
 [[issues]]
-file = "tests/TestCase/AttributeResolver/AttributeCollectionTest.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 2
-
-[[issues]]
-file = "tests/TestCase/AttributeResolver/ParserTest.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 17
-
-[[issues]]
 file = "tests/TestCase/AttributeResolver/ScannerTest.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
 count = 1
-
-[[issues]]
-file = "tests/TestCase/AttributeResolver/ScannerTest.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 2
 
 [[issues]]
 file = "tests/TestCase/AttributeResolver/ValueObject/AttributeInfoTest.php"
@@ -1975,12 +1957,6 @@ message = "Numeric literal could use underscore separators for readability."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Cache/Engine/EngineEventsTrait.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/Cache/Engine/FileEngineTest.php"
 code = "explicit-octal"
 message = "Use explicit octal numeral notation."
@@ -2014,12 +1990,6 @@ count = 2
 file = "tests/TestCase/Cache/Engine/RedisClusterEngineTest.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Cache/Engine/RedisClusterEngineTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
 count = 1
 
 [[issues]]
@@ -2143,12 +2113,6 @@ message = "Use explicit octal numeral notation."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Command/I18n/Extractor/PhpTranslationFunctionExtractorTest.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/Command/I18nCommandTest.php"
 code = "explicit-octal"
 message = "Use explicit octal numeral notation."
@@ -2165,12 +2129,6 @@ file = "tests/TestCase/Command/PluginListCommandTest.php"
 code = "explicit-octal"
 message = "Use explicit octal numeral notation."
 count = 2
-
-[[issues]]
-file = "tests/TestCase/Command/RoutesCommandTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 3
 
 [[issues]]
 file = "tests/TestCase/Console/BaseCommandTest.php"
@@ -2195,12 +2153,6 @@ file = "tests/TestCase/Console/ConsoleIoTest.php"
 code = "explicit-octal"
 message = "Use explicit octal numeral notation."
 count = 2
-
-[[issues]]
-file = "tests/TestCase/Console/ConsoleIoTest.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
 
 [[issues]]
 file = "tests/TestCase/Console/ConsoleOptionParserTest.php"
@@ -2254,12 +2206,6 @@ count = 8
 file = "tests/TestCase/Container/Argument/TypedArgumentTest.php"
 code = "assertion-style"
 message = "Inconsistent assertions style."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Container/Argument/TypedArgumentTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
 count = 1
 
 [[issues]]
@@ -2327,12 +2273,6 @@ file = "tests/TestCase/Container/Inflector/InflectorTest.php"
 code = "assertion-style"
 message = "Inconsistent assertions style."
 count = 5
-
-[[issues]]
-file = "tests/TestCase/Container/Inflector/InflectorTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 1
 
 [[issues]]
 file = "tests/TestCase/Container/ReflectionContainerTest.php"
@@ -2483,12 +2423,6 @@ file = "tests/TestCase/Core/PluginCollectionTest.php"
 code = "no-empty-loop"
 message = "Loop body is empty."
 count = 2
-
-[[issues]]
-file = "tests/TestCase/Core/Retry/CommandRetryTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 3
 
 [[issues]]
 file = "tests/TestCase/Core/StaticConfigTraitTest.php"
@@ -3025,12 +2959,6 @@ message = "Numeric literal could use underscore separators for readability."
 count = 4
 
 [[issues]]
-file = "tests/TestCase/Database/Type/EnumLabelTraitTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 3
-
-[[issues]]
 file = "tests/TestCase/Database/Type/FloatTypeTest.php"
 code = "readable-literal"
 message = "Numeric literal could use underscore separators for readability."
@@ -3265,12 +3193,6 @@ message = "Method is too long."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Error/Renderer/WebExceptionRendererTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 2
-
-[[issues]]
 file = "tests/TestCase/Event/AttributeEventListenerConnectorTest.php"
 code = "prefer-first-class-callable"
 message = "Use first-class callable syntax `...` instead of a arrow function."
@@ -3361,12 +3283,6 @@ message = "Do not use empty `catch` blocks."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Http/Client/Adapter/StreamTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 2
-
-[[issues]]
 file = "tests/TestCase/Http/Client/Auth/DigestTest.php"
 code = "excessive-method-length"
 message = "Method is too long."
@@ -3389,12 +3305,6 @@ file = "tests/TestCase/Http/ClientStreamingTest.php"
 code = "no-global"
 message = "Unsafe use of `$GLOBALS` variable."
 count = 6
-
-[[issues]]
-file = "tests/TestCase/Http/ClientStreamingTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 2
 
 [[issues]]
 file = "tests/TestCase/Http/ClientStreamingTest.php"
@@ -3589,18 +3499,6 @@ message = "Numeric literal could use underscore separators for readability."
 count = 2
 
 [[issues]]
-file = "tests/TestCase/Http/Response/JsonStreamResponseTest.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 2
-
-[[issues]]
-file = "tests/TestCase/Http/Response/JsonStreamResponseTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 4
-
-[[issues]]
 file = "tests/TestCase/Http/ResponseEmitterTest.php"
 code = "no-global"
 message = "Unsafe use of `$GLOBALS` variable."
@@ -3685,12 +3583,6 @@ message = "Unsafe use of `$GLOBALS` variable."
 count = 4
 
 [[issues]]
-file = "tests/TestCase/Http/ServerTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 2
-
-[[issues]]
 file = "tests/TestCase/Http/Session/CacheSessionTest.php"
 code = "strict-assertions"
 message = "Use strict assertions in PHPUnit tests."
@@ -3700,12 +3592,6 @@ count = 1
 file = "tests/TestCase/Http/Session/DatabaseSessionTest.php"
 code = "strict-assertions"
 message = "Use strict assertions in PHPUnit tests."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Http/SessionTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
 count = 1
 
 [[issues]]
@@ -3731,12 +3617,6 @@ file = "tests/TestCase/Http/StreamTest.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
 count = 2
-
-[[issues]]
-file = "tests/TestCase/Http/StreamTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 1
 
 [[issues]]
 file = "tests/TestCase/Http/UploadedFileFactoryTest.php"
@@ -3800,12 +3680,6 @@ count = 4
 
 [[issues]]
 file = "tests/TestCase/I18n/I18nTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 17
-
-[[issues]]
-file = "tests/TestCase/I18n/I18nTest.php"
 code = "readable-literal"
 message = "Numeric literal could use underscore separators for readability."
 count = 8
@@ -3821,18 +3695,6 @@ file = "tests/TestCase/I18n/NumberTest.php"
 code = "readable-literal"
 message = "Numeric literal could use underscore separators for readability."
 count = 10
-
-[[issues]]
-file = "tests/TestCase/I18n/Parser/PoFileParserTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 2
-
-[[issues]]
-file = "tests/TestCase/I18n/PluralRulesTest.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 2
 
 [[issues]]
 file = "tests/TestCase/I18n/PluralRulesTest.php"
@@ -3929,12 +3791,6 @@ file = "tests/TestCase/Mailer/Transport/SmtpTransportTest.php"
 code = "no-empty-catch-clause"
 message = "Do not use empty `catch` blocks."
 count = 7
-
-[[issues]]
-file = "tests/TestCase/Mailer/Transport/SmtpTransportTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 5
 
 [[issues]]
 file = "tests/TestCase/Mailer/Transport/SmtpTransportTest.php"
@@ -4118,12 +3974,6 @@ count = 2
 
 [[issues]]
 file = "tests/TestCase/ORM/MarshallerTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 8
-
-[[issues]]
-file = "tests/TestCase/ORM/MarshallerTest.php"
 code = "readable-literal"
 message = "Numeric literal could use underscore separators for readability."
 count = 1
@@ -4303,12 +4153,6 @@ message = "File contains multiple class-like definitions; found class `Implement
 count = 1
 
 [[issues]]
-file = "tests/TestCase/ORM/TableRegressionTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/ORM/TableTest.php"
 code = "excessive-method-length"
 message = "Method is too long."
@@ -4429,33 +4273,9 @@ message = "Method is too long."
 count = 5
 
 [[issues]]
-file = "tests/TestCase/Routing/RouterTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 14
-
-[[issues]]
 file = "tests/TestCase/TestSuite/AssertHtmlTest.php"
 code = "readable-literal"
 message = "Numeric literal could use underscore separators for readability."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/TestSuite/ConnectionHelperTest.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/TestSuite/ConnectionHelperTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 4
-
-[[issues]]
-file = "tests/TestCase/TestSuite/Fixture/FixtureHelperTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
 count = 1
 
 [[issues]]
@@ -4463,12 +4283,6 @@ file = "tests/TestCase/TestSuite/Fixture/SchemaLoaderTest.php"
 code = "no-global"
 message = "Unsafe use of `$GLOBALS` variable."
 count = 4
-
-[[issues]]
-file = "tests/TestCase/TestSuite/Fixture/SchemaLoaderTest.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
 
 [[issues]]
 file = "tests/TestCase/TestSuite/FsFixtureTest.php"
@@ -4507,22 +4321,10 @@ message = "Do not use empty `catch` blocks."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/TestSuite/TestCaseTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
-count = 9
-
-[[issues]]
 file = "tests/TestCase/Utility/FilesystemTest.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
 count = 3
-
-[[issues]]
-file = "tests/TestCase/Utility/FilesystemTest.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
 
 [[issues]]
 file = "tests/TestCase/Utility/FilesystemTest.php"
@@ -4559,12 +4361,6 @@ file = "tests/TestCase/Utility/Fs/FinderTest.php"
 code = "strict-behavior"
 message = "Call to `array_keys` must enforce strict comparison."
 count = 2
-
-[[issues]]
-file = "tests/TestCase/Utility/Fs/Iterator/FilterIteratorTest.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 1
 
 [[issues]]
 file = "tests/TestCase/Utility/Fs/Iterator/FilterIteratorTest.php"
@@ -4625,12 +4421,6 @@ file = "tests/TestCase/Validation/ValidationSetTest.php"
 code = "no-redundant-string-concat"
 message = "String concatenation can be simplified."
 count = 22
-
-[[issues]]
-file = "tests/TestCase/Validation/ValidationSetTest.php"
-code = "prefer-static-closure"
-message = "This arrow function does not use `$this` and should be declared static."
-count = 3
 
 [[issues]]
 file = "tests/TestCase/Validation/ValidationTest.php"
@@ -4798,12 +4588,6 @@ count = 1
 file = "tests/TestCase/View/ViewTest.php"
 code = "no-empty-catch-clause"
 message = "Do not use empty `catch` blocks."
-count = 2
-
-[[issues]]
-file = "tests/TestCase/View/ViewTest.php"
-code = "prefer-static-closure"
-message = "This closure does not use `$this` and should be declared static."
 count = 2
 
 [[issues]]

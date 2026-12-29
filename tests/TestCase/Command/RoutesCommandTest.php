@@ -134,7 +134,7 @@ class RoutesCommandTest extends TestCase
      */
     public function testRouteListSorted(): void
     {
-        Configure::write('TestApp.routes', function ($routes): void {
+        Configure::write('TestApp.routes', static function ($routes): void {
             $routes->add(
                 new Route('/a/route/sorted', [], ['_name' => '_aRoute']),
             );
@@ -295,7 +295,7 @@ class RoutesCommandTest extends TestCase
 
     public function testGenerateNameWithColon(): void
     {
-        Configure::write('TestApp.routes', function ($routes): void {
+        Configure::write('TestApp.routes', static function ($routes): void {
             $routes->connect(
                 '/example/update',
                 ['controller' => 'Example', 'action' => 'update'],
@@ -322,7 +322,7 @@ class RoutesCommandTest extends TestCase
      */
     public function testRouteDuplicateWarning(): void
     {
-        Configure::write('TestApp.routes', function ($builder): void {
+        Configure::write('TestApp.routes', static function ($builder): void {
             $builder->add(
                 new Route('/unique-path', [], ['_name' => '_aRoute']),
             );

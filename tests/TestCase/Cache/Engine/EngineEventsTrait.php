@@ -189,7 +189,7 @@ trait EngineEventsTrait
     {
         $eventIsCalled = false;
         $manager = Cache::pool($this->engine)->getEventManager();
-        $manager->on(CacheClearedEvent::NAME, function (CacheClearedEvent $e) use (&$eventIsCalled): void {
+        $manager->on(CacheClearedEvent::NAME, static function (CacheClearedEvent $e) use (&$eventIsCalled): void {
             $eventIsCalled = true;
         });
 

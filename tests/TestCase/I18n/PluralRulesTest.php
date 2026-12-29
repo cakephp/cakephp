@@ -164,7 +164,7 @@ class PluralRulesTest extends TestCase
     #[DataProvider('customResolverProvider')]
     public function testCalculateCustomResolver(string $ruleLocale, string $calcLocale, int $number, int $expected): void
     {
-        PluralRules::setRule($ruleLocale, fn(int $n): int => $n * 2);
+        PluralRules::setRule($ruleLocale, static fn(int $n): int => $n * 2);
         $this->assertSame($expected, PluralRules::calculate($calcLocale, $number));
     }
 
@@ -176,6 +176,6 @@ class PluralRulesTest extends TestCase
         $invalidLocale = str_repeat('a', INTL_MAX_LOCALE_LEN + 1);
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage("Invalid locale `{$invalidLocale}` provided");
-        PluralRules::setRule($invalidLocale, fn(int $n): int => 42);
+        PluralRules::setRule($invalidLocale, static fn(int $n): int => 42);
     }
 }

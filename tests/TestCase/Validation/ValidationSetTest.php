@@ -232,16 +232,16 @@ class ValidationSetTest extends TestCase
     public function testAddDuplicateName(): void
     {
         $rules = new ValidationSet();
-        $rules->add('myUniqueName', ['callable' => fn(): false => false]);
+        $rules->add('myUniqueName', ['callable' => static fn(): false => false]);
 
         $this->expectException(CakeException::class);
-        $rules->add('myUniqueName', ['callable' => fn(): true => true]);
+        $rules->add('myUniqueName', ['callable' => static fn(): true => true]);
     }
 
     public function testHasName(): void
     {
         $rules = new ValidationSet();
-        $rules->add('myUniqueName', ['callable' => fn(): false => false]);
+        $rules->add('myUniqueName', ['callable' => static fn(): false => false]);
 
         $this->assertTrue($rules->has('myUniqueName'));
         $this->assertFalse($rules->has('myMadeUpName'));
