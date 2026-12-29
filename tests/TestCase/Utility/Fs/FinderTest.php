@@ -1506,7 +1506,7 @@ class FinderTest extends TestCase
 
         // The link to the directory being searched is returned, but it is not descended into
         $this->assertContains('up', $filenames);
-        $this->assertCount(1, array_keys($filenames, 'webroot'));
+        $this->assertCount(1, array_keys($filenames, 'webroot', true));
 
         $finder = new Finder();
         $files = $finder
@@ -1519,6 +1519,6 @@ class FinderTest extends TestCase
             $filenames[] = $file->getFilename();
         }
 
-        $this->assertCount(1, array_keys($filenames, 'index.php'));
+        $this->assertCount(1, array_keys($filenames, 'index.php', true));
     }
 }

@@ -694,7 +694,7 @@ class AttributeEventListenerConnectorTest extends TestCase
         $manager = new EventManager();
         $manager->registerAttributeListeners(
             'container-di-listener-test',
-            static fn(string $className): object => $container->get($className),
+            $container->get(...),
         );
 
         $manager->dispatch(new Event('Order.afterPlace', $this));

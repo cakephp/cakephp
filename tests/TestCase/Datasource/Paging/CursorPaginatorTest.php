@@ -176,7 +176,7 @@ class CursorPaginatorTest extends TestCase
         $this->assertSame([4, 5, 6], $result->items()->extract('id')->toList());
 
         // A modified payload with the original signature is rejected.
-        $data = json_decode(base64_decode(strtr($payload, '-_', '+/')), true);
+        $data = json_decode(base64_decode(strtr($payload, '-_', '+/'), true), true);
         $data['v'] = [5];
         $forged = rtrim(strtr(base64_encode(json_encode($data)), '+/', '-_'), '=');
         $invalid = [

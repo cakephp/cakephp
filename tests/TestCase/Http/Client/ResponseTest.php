@@ -646,7 +646,7 @@ XML;
             'Content-Length: 32',
             'Content-Type: text/html; charset=UTF-8',
         ];
-        $body = base64_decode('H4sIAAAAAAAAA/NIzcnJVyjPL8pJUQQAlRmFGwwAAAA=');
+        $body = base64_decode('H4sIAAAAAAAAA/NIzcnJVyjPL8pJUQQAlRmFGwwAAAA=', true);
         $response = new Response($headers, $body);
         $this->assertSame('Hello world!', $response->getBody()->getContents());
     }

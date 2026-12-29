@@ -825,7 +825,7 @@ class HasManyTest extends TestCase
             ->contain('Articles')
             ->first();
 
-        if (in_array($result->name, ['mariano', 'larry'])) {
+        if (in_array($result->name, ['mariano', 'larry'], true)) {
             $this->assertNotEmpty($result->articles);
         } else {
             $this->assertEmpty($result->articles);

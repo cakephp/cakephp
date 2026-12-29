@@ -306,7 +306,7 @@ class FunctionsTest extends TestCase
             $expression = new QueryExpression([$field => $predicate], [$field => $type]);
             $binder = new ValueBinder();
             $this->assertSame(
-                "($field > :c0 AND ($field < :c1 OR ($field) IS NULL))",
+                "({$field} > :c0 AND ({$field} < :c1 OR ({$field}) IS NULL))",
                 $expression->sql($binder),
             );
             $this->assertSame([$type, 'float'], array_column($binder->bindings(), 'type'));
