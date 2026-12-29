@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace TestApp\Error\Renderer;
 
 use Cake\Controller\Controller;
+use Cake\Controller\ControllerContext;
 use Cake\Error\Renderer\WebExceptionRenderer;
 use Cake\Http\ServerRequest;
 use Cake\Routing\Router;
@@ -20,10 +21,10 @@ class TestAppsExceptionRenderer extends WebExceptionRenderer
         $request = $this->request ?: Router::getRequest();
         $request ??= new ServerRequest();
         try {
-            $controller = new TestAppsErrorController($request);
+            $controller = new TestAppsErrorController(new ControllerContext($request));
             $controller->viewBuilder()->setLayout('banana');
         } catch (Exception) {
-            $controller = new Controller($request);
+            $controller = new Controller(new ControllerContext($request));
             $controller->viewBuilder()->setTemplatePath('Error');
         }
 

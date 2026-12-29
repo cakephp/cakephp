@@ -3,9 +3,8 @@ declare(strict_types=1);
 
 namespace TestApp\Controller;
 
-use Cake\Controller\ComponentRegistry;
 use Cake\Controller\Controller;
-use Cake\Http\ServerRequest;
+use Cake\Controller\ControllerContext;
 use stdClass;
 use TestApp\ReflectionDependency;
 
@@ -15,12 +14,11 @@ use TestApp\ReflectionDependency;
 class PromotedDependenciesController extends Controller
 {
     public function __construct(
-        ServerRequest $serverRequest,
-        ComponentRegistry $registry,
+        ControllerContext $context,
         public readonly stdClass $service,
         public readonly ReflectionDependency $dependency,
     ) {
-        parent::__construct($serverRequest, $registry);
+        parent::__construct($context);
     }
 
     public function initialize(): void

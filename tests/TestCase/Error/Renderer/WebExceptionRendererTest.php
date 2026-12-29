@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Error\Renderer;
 
 use Cake\Controller\Controller;
+use Cake\Controller\ControllerContext;
 use Cake\Controller\ErrorController;
 use Cake\Controller\Exception\InvalidParameterException;
 use Cake\Controller\Exception\MissingActionException;
@@ -782,7 +783,7 @@ class WebExceptionRendererTest extends TestCase
         $exception = new TypeError('Bad type');
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception);
 
-        $controller = new class (new ServerRequest()) extends Controller {
+        $controller = new class (new ControllerContext(new ServerRequest())) extends Controller {
             public function render(?string $template = null, ?string $layout = null): Response
             {
                 if ($template === 'typeError') {
@@ -814,7 +815,7 @@ class WebExceptionRendererTest extends TestCase
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception);
 
         $request = new ServerRequest();
-        $controller = new class ($request) extends Controller {
+        $controller = new class (new ControllerContext($request)) extends Controller {
             public function beforeRender(EventInterface $event): never
             {
                 throw new NotFoundException('Not there, sorry');
@@ -836,7 +837,7 @@ class WebExceptionRendererTest extends TestCase
         $exception = new NotFoundException();
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception);
 
-        $controller = new Controller(new ServerRequest());
+        $controller = new Controller(new ControllerContext(new ServerRequest()));
         $controller->viewBuilder()->setHelpers(['Fail', 'Boom']);
         $controller->getEventManager()->on(
             'Controller.beforeRender',
@@ -865,7 +866,7 @@ class WebExceptionRendererTest extends TestCase
         $exception = new NotFoundException();
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception);
 
-        $controller = new Controller(new ServerRequest());
+        $controller = new Controller(new ControllerContext(new ServerRequest()));
         $controller->getEventManager()->on(
             'Controller.beforeRender',
             function (EventInterface $event): void {

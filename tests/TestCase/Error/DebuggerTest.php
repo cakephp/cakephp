@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Error;
 
 use Cake\Controller\Controller;
+use Cake\Controller\ControllerContext;
 use Cake\Core\Configure;
 use Cake\Error\Debug\ConsoleFormatter;
 use Cake\Error\Debug\HtmlFormatter;
@@ -172,7 +173,7 @@ object(stdClass) id:0 {
 TEXT;
         $this->assertTextEquals($expected, $result);
 
-        $Controller = new Controller(new ServerRequest());
+        $Controller = new Controller(new ControllerContext(new ServerRequest()));
         $Controller->viewBuilder()->setHelpers(['Html', 'Form']);
         $View = $Controller->createView();
 

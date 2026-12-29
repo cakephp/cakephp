@@ -18,6 +18,7 @@ namespace Cake\Test\TestCase\Controller;
 use Cake\Controller\Component\FlashComponent;
 use Cake\Controller\ComponentRegistry;
 use Cake\Controller\Controller;
+use Cake\Controller\ControllerContext;
 use Cake\Controller\Exception\MissingComponentException;
 use Cake\Core\Exception\CakeException;
 use Cake\Event\EventListenerInterface;
@@ -51,7 +52,7 @@ class ComponentTest extends TestCase
      */
     public function testInnerComponentConstruction(): void
     {
-        $Collection = new ComponentRegistry(new Controller(new ServerRequest()));
+        $Collection = new ComponentRegistry(new Controller(new ControllerContext(new ServerRequest())));
         $Component = new AppleComponent($Collection);
 
         $this->assertInstanceOf(OrangeComponent::class, $Component->Orange, 'class is wrong');
@@ -62,7 +63,7 @@ class ComponentTest extends TestCase
      */
     public function testNestedComponentLoading(): void
     {
-        $Collection = new ComponentRegistry(new Controller(new ServerRequest()));
+        $Collection = new ComponentRegistry(new Controller(new ControllerContext(new ServerRequest())));
         $Apple = new AppleComponent($Collection);
 
         $this->assertInstanceOf(OrangeComponent::class, $Apple->Orange, 'class is wrong');
@@ -89,7 +90,7 @@ class ComponentTest extends TestCase
                 return $this;
             }
         };
-        $controller = new Controller(new ServerRequest());
+        $controller = new Controller(new ControllerContext(new ServerRequest()));
         $controller->setEventManager($eventManager);
 
         $Collection = new ComponentRegistry($controller);
@@ -105,7 +106,7 @@ class ComponentTest extends TestCase
      */
     public function testMultipleComponentInitialize(): void
     {
-        $Collection = new ComponentRegistry(new Controller(new ServerRequest()));
+        $Collection = new ComponentRegistry(new Controller(new ControllerContext(new ServerRequest())));
         $Banana = $Collection->load('Banana');
         $Orange = $Collection->load('Orange');
 
@@ -122,7 +123,7 @@ class ComponentTest extends TestCase
     {
         $this->expectException(CakeException::class);
         $this->expectExceptionMessage('The `Banana` alias has already been loaded. The `property` key');
-        $Collection = new ComponentRegistry(new Controller(new ServerRequest()));
+        $Collection = new ComponentRegistry(new Controller(new ControllerContext(new ServerRequest())));
         $Collection->load('Banana', ['property' => ['closure' => function (): void {
         }]]);
         $Collection->load('Banana', ['property' => ['closure' => function (): void {
@@ -138,7 +139,7 @@ class ComponentTest extends TestCase
      */
     public function testSomethingReferencingFlashComponent(): void
     {
-        $Controller = new ComponentTestController(new ServerRequest());
+        $Controller = new ComponentTestController(new ControllerContext(new ServerRequest()));
         $Controller->loadComponent('SomethingWithFlash');
         $Controller->startupProcess();
 
@@ -148,7 +149,7 @@ class ComponentTest extends TestCase
 
     public function testDebugInfo(): void
     {
-        $Collection = new ComponentRegistry(new Controller(new ServerRequest()));
+        $Collection = new ComponentRegistry(new Controller(new ControllerContext(new ServerRequest())));
         $Component = new AppleComponent($Collection);
 
         $expected = [
@@ -169,14 +170,14 @@ class ComponentTest extends TestCase
      */
     public function testMagicReturnsNull(): void
     {
-        $Component = new AppleComponent(new ComponentRegistry(new Controller(new ServerRequest())));
+        $Component = new AppleComponent(new ComponentRegistry(new Controller(new ControllerContext(new ServerRequest()))));
         $this->assertNull($Component->ShouldBeNull);
     }
 
     public function testConfigViaConstructor(): void
     {
         $Component = new ConfiguredComponent(
-            new ComponentRegistry(new Controller(new ServerRequest())),
+            new ComponentRegistry(new Controller(new ControllerContext(new ServerRequest()))),
             ['chicken' => 'soup'],
         );
         $this->assertEquals(['chicken' => 'soup'], $Component->configCopy);
@@ -189,7 +190,7 @@ class ComponentTest extends TestCase
     public function testLazyLoading(): void
     {
         $Component = new ConfiguredComponent(
-            new ComponentRegistry(new Controller(new ServerRequest())),
+            new ComponentRegistry(new Controller(new ControllerContext(new ServerRequest()))),
             [],
             ['Apple', 'Banana', 'Orange'],
         );
@@ -205,7 +206,7 @@ class ComponentTest extends TestCase
     {
         $this->expectException(MissingComponentException::class);
         $this->expectExceptionMessage('Component class `YouHaveNoBananasComponent` could not be found.');
-        $Component = new ConfiguredComponent(new ComponentRegistry(new Controller(new ServerRequest())), [], ['YouHaveNoBananas']);
+        $Component = new ConfiguredComponent(new ComponentRegistry(new Controller(new ControllerContext(new ServerRequest()))), [], ['YouHaveNoBananas']);
         $Component->YouHaveNoBananas;
     }
 
@@ -215,7 +216,7 @@ class ComponentTest extends TestCase
     public function testConfiguringInnerComponent(): void
     {
         $Component = new ConfiguredComponent(
-            new ComponentRegistry(new Controller(new ServerRequest())),
+            new ComponentRegistry(new Controller(new ControllerContext(new ServerRequest()))),
             [],
             ['Configured' => ['foo' => 'bar']],
         );
@@ -243,7 +244,7 @@ class ComponentTest extends TestCase
             }
         };
 
-        $controller = new Controller(new ServerRequest());
+        $controller = new Controller(new ControllerContext(new ServerRequest()));
         $controller->setEventManager($eventManager);
 
         $Collection = new ComponentRegistry($controller);
@@ -267,7 +268,7 @@ class ComponentTest extends TestCase
             }
         };
 
-        $controller = new Controller(new ServerRequest());
+        $controller = new Controller(new ControllerContext(new ServerRequest()));
         $controller->setEventManager($eventManager);
 
         $Collection = new ComponentRegistry($controller);

@@ -19,6 +19,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\View;
 
 use Cake\Controller\Controller;
+use Cake\Controller\ControllerContext;
 use Cake\Core\Configure;
 use Cake\Http\ServerRequest;
 use Cake\TestSuite\TestCase;
@@ -42,7 +43,7 @@ class XmlViewTest extends TestCase
     public function testRenderWithoutView(): void
     {
         $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = new Controller(new ControllerContext($Request));
         $data = ['users' => ['user' => ['user1', 'user2']]];
         $Controller->set(['users' => $data]);
         $Controller->viewBuilder()
@@ -92,7 +93,7 @@ class XmlViewTest extends TestCase
     public function testRenderSerializeNoHelpers(): void
     {
         $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = new Controller(new ControllerContext($Request));
         $Controller->set([
             'tags' => ['cakephp', 'framework'],
         ]);
@@ -110,7 +111,7 @@ class XmlViewTest extends TestCase
     public function testRenderSerializeWithOptions(): void
     {
         $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = new Controller(new ControllerContext($Request));
         $data = [
             'tags' => [
                 'tag' => [
@@ -145,7 +146,7 @@ class XmlViewTest extends TestCase
     public function testRenderSerializeWithString(): void
     {
         $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = new Controller(new ControllerContext($Request));
         $data = [
             'tags' => [
                 'tags' => [
@@ -182,7 +183,7 @@ class XmlViewTest extends TestCase
     public function testRenderWithoutViewMultiple(): void
     {
         $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = new Controller(new ControllerContext($Request));
         $data = ['no' => 'nope', 'user' => 'fake', 'list' => ['item1', 'item2']];
         $Controller->set($data);
         $Controller->viewBuilder()
@@ -213,7 +214,7 @@ class XmlViewTest extends TestCase
     public function testRenderWithoutViewMultipleAndAlias(): void
     {
         $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = new Controller(new ControllerContext($Request));
         $data = ['original_name' => 'my epic name', 'user' => 'fake', 'list' => ['item1', 'item2']];
         $Controller->set($data);
         $Controller->viewBuilder()
@@ -244,7 +245,7 @@ class XmlViewTest extends TestCase
     public function testRenderWithSerializeTrue(): void
     {
         $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = new Controller(new ControllerContext($Request));
         $data = ['users' => ['user' => ['user1', 'user2']]];
         $Controller->set(['users' => $data]);
         $Controller->viewBuilder()
@@ -257,7 +258,7 @@ class XmlViewTest extends TestCase
         $this->assertSame('application/xml', $View->getResponse()->getType());
 
         $data = ['no' => 'nope', 'user' => 'fake', 'list' => ['item1', 'item2']];
-        $Controller = new Controller($Request);
+        $Controller = new Controller(new ControllerContext($Request));
         $Controller->viewBuilder()
             ->setClassName('Xml')
             ->setOption('serialize', true);
@@ -292,7 +293,7 @@ class XmlViewTest extends TestCase
     public function testRenderSerializeWithFalseyValue(mixed $value, string $expectedString): void
     {
         $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = new Controller(new ControllerContext($Request));
         $data = [
             'testing' => $value,
         ];
@@ -314,7 +315,7 @@ class XmlViewTest extends TestCase
     public function testRenderWithView(): void
     {
         $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = new Controller(new ControllerContext($Request));
         $Controller->setName('Posts');
 
         $data = [
@@ -347,7 +348,7 @@ class XmlViewTest extends TestCase
     public function testSerializingResultSet(): void
     {
         $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = new Controller(new ControllerContext($Request));
 
         $data = $this->getTableLocator()->get('Authors')
             ->find('all')

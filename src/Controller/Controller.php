@@ -153,7 +153,7 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * Instance of ComponentRegistry used to create Components
      */
-    protected ?ComponentRegistry $components = null;
+    protected ComponentRegistry $components;
 
     /**
      * Automatically set to the name of a plugin.
@@ -176,11 +176,10 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
 
     /**
      * Derives the controller name and default table from the request and class name.
-     * Forward the component registry when overriding this constructor so components
-     * can use the application container during initialize().
      */
-    public function __construct(ServerRequest $request, ?ComponentRegistry $components = null)
+    public function __construct(ControllerContext $context)
     {
+        $request = $context->request;
         if (!isset($this->name)) {
             $controller = $request->getParam('controller');
             if ($controller) {
@@ -196,10 +195,10 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
         $this->setRequest($request);
         $this->response = new Response();
 
-        if ($components !== null) {
-            $this->components = $components;
-            $components->setController($this);
-        }
+        $this->setEventManager($context->eventManager);
+        $this->components = $context->components;
+        $this->components->setController($this);
+
         if ($this->defaultTable === null) {
             $plugin = $this->request->getParam('plugin');
             $tableAlias = ($plugin ? $plugin . '.' : '') . $this->name;
@@ -226,7 +225,7 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      */
     public function components(): ComponentRegistry
     {
-        return $this->components ??= new ComponentRegistry($this);
+        return $this->components;
     }
 
     /**

@@ -20,8 +20,11 @@ use Cake\Container\Container;
 use Cake\Container\Exception\NotFoundException;
 use Cake\Controller\Component\FlashComponent;
 use Cake\Controller\ComponentRegistry;
+use Cake\Controller\ControllerContext;
 use Cake\Controller\ControllerFactory;
 use Cake\Controller\Exception\InvalidParameterException;
+use Cake\Event\EventManager;
+use Cake\Event\EventManagerInterface;
 use Cake\Http\Exception\MissingControllerException;
 use Cake\Http\Response;
 use Cake\Http\ServerRequest;
@@ -253,6 +256,34 @@ class ControllerFactoryTest extends TestCase
         $this->factory->create($request);
     }
 
+    public function testControllerContextUsesRegisteredDependencies(): void
+    {
+        $components = new ComponentRegistry();
+        $events = new EventManager();
+        $this->container->addShared(ComponentRegistry::class, $components);
+        $this->container->addShared(EventManagerInterface::class, $events);
+        $request = new ServerRequest(['params' => ['controller' => 'Cakes']]);
+
+        $controller = $this->factory->create($request);
+
+        $this->assertSame($components, $controller->components());
+        $this->assertSame($events, $controller->getEventManager());
+        $this->assertSame($events, $components->getEventManager());
+        $this->assertSame($controller, $components->getController());
+    }
+
+    public function testControllerContextDefaultsArePerController(): void
+    {
+        $request = new ServerRequest(['params' => ['controller' => 'Cakes']]);
+        $first = $this->factory->create($request);
+        $second = $this->factory->create($request);
+
+        $this->assertNotSame($first->components(), $second->components());
+        $this->assertNotSame($first->getEventManager(), $second->getEventManager());
+        $this->assertSame($first, $first->components()->getController());
+        $this->assertSame($second->components(), $this->container->get(ComponentRegistry::class));
+    }
+
     public function testPromotedConstructorDependencies(): void
     {
         $service = new stdClass();
@@ -315,7 +346,7 @@ class ControllerFactoryTest extends TestCase
         $this->container->add(stdClass::class, json_decode('{"key":"value"}'));
         $this->container->add(ServerRequest::class, $request);
         $this->container->add(DependenciesController::class)
-            ->addArgument(ServerRequest::class)
+            ->addArgument(ControllerContext::class)
             ->addArgument(stdClass::class);
 
         $controller = $this->factory->create($request);

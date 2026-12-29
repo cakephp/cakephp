@@ -19,6 +19,7 @@ namespace Cake\Test\TestCase\Controller\Component;
 use Cake\Controller\Component\FlashComponent;
 use Cake\Controller\ComponentRegistry;
 use Cake\Controller\Controller;
+use Cake\Controller\ControllerContext;
 use Cake\Http\ServerRequest;
 use Cake\Http\Session;
 use Cake\TestSuite\TestCase;
@@ -51,7 +52,7 @@ class FlashComponentTest extends TestCase
     {
         parent::setUp();
         static::setAppNamespace();
-        $this->Controller = new Controller(new ServerRequest(['session' => new Session()]));
+        $this->Controller = new Controller(new ControllerContext(new ServerRequest(['session' => new Session()])));
         $ComponentRegistry = new ComponentRegistry($this->Controller);
         $this->Flash = new FlashComponent($ComponentRegistry);
         $this->Session = new Session();

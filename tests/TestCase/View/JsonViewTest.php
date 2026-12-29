@@ -20,6 +20,7 @@ namespace Cake\Test\TestCase\View;
 
 use ArrayIterator;
 use Cake\Controller\Controller;
+use Cake\Controller\ControllerContext;
 use Cake\Core\Configure;
 use Cake\Datasource\Paging\PaginatedResultSet;
 use Cake\Http\ServerRequest;
@@ -220,7 +221,7 @@ class JsonViewTest extends TestCase
     public function testRenderWithoutView(array $data, string|array|bool $serialize, int|bool|null $jsonOptions, string|bool $expected): void
     {
         $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = new Controller(new ControllerContext($Request));
 
         $Controller->set($data);
         $Controller->viewBuilder()
@@ -238,7 +239,7 @@ class JsonViewTest extends TestCase
     public function testRenderSerializeNoHelpers(): void
     {
         $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = new Controller(new ControllerContext($Request));
 
         $Controller->set([
             'tags' => ['cakephp', 'framework'],
@@ -258,7 +259,7 @@ class JsonViewTest extends TestCase
     public function testJsonpResponse(): void
     {
         $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = new Controller(new ControllerContext($Request));
 
         $data = ['user' => 'fake', 'list' => ['item1', 'item2']];
         $Controller->set([
@@ -293,7 +294,7 @@ class JsonViewTest extends TestCase
     public function testRenderWithView(): void
     {
         $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = new Controller(new ControllerContext($Request));
         $Controller->setName('Posts');
 
         $data = [
@@ -322,7 +323,7 @@ class JsonViewTest extends TestCase
         $this->expectExceptionMessage('Serialization of View data failed.');
 
         $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = new Controller(new ControllerContext($Request));
 
         $data = "\xB1\x31";
         $Controller->set('data', $data);

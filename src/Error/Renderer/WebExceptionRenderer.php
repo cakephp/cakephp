@@ -18,6 +18,7 @@ namespace Cake\Error\Renderer;
 
 use Cake\Container\Container;
 use Cake\Controller\Controller;
+use Cake\Controller\ControllerContext;
 use Cake\Controller\ControllerFactory;
 use Cake\Core\App;
 use Cake\Core\Configure;
@@ -138,7 +139,7 @@ class WebExceptionRenderer implements ExceptionRendererInterface
             }
 
             assert(is_subclass_of($class, Controller::class));
-            $controller = new $class($request);
+            $controller = new $class(new ControllerContext($request));
             $controller->startupProcess();
         } catch (Throwable $e) {
             Log::warning(
@@ -151,7 +152,7 @@ class WebExceptionRenderer implements ExceptionRendererInterface
         }
 
         if ($controller === null) {
-            return new Controller($request);
+            return new Controller(new ControllerContext($request));
         }
 
         return $controller;

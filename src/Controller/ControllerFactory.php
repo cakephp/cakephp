@@ -20,6 +20,8 @@ use Cake\Container\ContainerInterface;
 use Cake\Controller\Attribute\ParameterAttributeInterface;
 use Cake\Controller\Exception\InvalidParameterException;
 use Cake\Core\App;
+use Cake\Event\EventManager;
+use Cake\Event\EventManagerInterface;
 use Cake\Http\ControllerFactoryInterface;
 use Cake\Http\Exception\MissingControllerException;
 use Cake\Http\MiddlewareQueue;
@@ -72,43 +74,50 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
         if ($reflection->isAbstract()) {
             throw $this->missingController($request);
         }
-        $this->container->addShared(
-            ComponentRegistry::class,
-            new ComponentRegistry(container: $this->container),
-        );
+
+        $container = $this->container;
+        if (!$container->hasDefinition(ComponentRegistry::class)) {
+            $container->addShared(
+                ComponentRegistry::class,
+                static fn(): ComponentRegistry => new ComponentRegistry(container: $container),
+            );
+        }
+        // Refresh the shared registry so components resolve the current controller's instance.
+        $components = $container->getNew(ComponentRegistry::class);
+        if ($container->has(EventManagerInterface::class)) {
+            $events = $container->get(EventManagerInterface::class);
+        } else {
+            $events = new EventManager();
+        }
+        $context = new ControllerContext($request, $components, $events);
+        $container->addShared(ControllerContext::class, $context);
 
         // Get the controller from the container if the user explicitly defined it.
         // `has()` also returns true for any existing class due to auto-wiring,
         // so `hasDefinition()` is used here to check for an explicit registration only.
-        if ($this->container->hasDefinition($className)) {
-            return $this->container->get($className);
+        if ($container->hasDefinition($className)) {
+            return $container->get($className);
         }
 
         $constructor = $reflection->getConstructor();
         assert($constructor !== null);
         if ($constructor->getDeclaringClass()->getName() === Controller::class) {
-            return new $className($request, $this->container->get(ComponentRegistry::class));
+            return new $className($context);
         }
 
         $arguments = [];
         foreach ($constructor->getParameters() as $parameter) {
-            $name = $parameter->getName();
             $type = $parameter->getType();
-            // Older controllers may accept an untyped request as their first argument.
-            if ($type === null && $parameter->getPosition() === 0) {
-                $arguments[$name] = $request;
-                continue;
-            }
-            if (!$type instanceof ReflectionNamedType || $type->isBuiltin()) {
+            if ($parameter->isOptional() || !$type instanceof ReflectionNamedType || $type->isBuiltin()) {
                 continue;
             }
 
             $typeName = $type->getName();
-            if ($typeName === ServerRequest::class || $typeName === ServerRequestInterface::class) {
-                $arguments[$name] = $request;
-            } elseif ($typeName === ComponentRegistry::class || !$parameter->isOptional()) {
-                $arguments[$name] = $this->container->get($typeName);
-            }
+            $arguments[$parameter->getName()] = match ($typeName) {
+                ControllerContext::class => $context,
+                ServerRequest::class, ServerRequestInterface::class => $request,
+                default => $container->get($typeName),
+            };
         }
 
         return $reflection->newInstanceArgs($arguments);

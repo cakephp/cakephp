@@ -18,6 +18,7 @@ namespace Cake\Test\TestCase\Controller\Component;
 
 use Cake\Controller\Component\FormProtectionComponent;
 use Cake\Controller\Controller;
+use Cake\Controller\ControllerContext;
 use Cake\Controller\Exception\FormProtectionException;
 use Cake\Event\Event;
 use Cake\Http\Exception\NotFoundException;
@@ -60,7 +61,7 @@ class FormProtectionComponentTest extends TestCase
             'params' => ['controller' => 'Articles', 'action' => 'index'],
         ]);
 
-        $this->Controller = new Controller($request);
+        $this->Controller = new Controller(new ControllerContext($request));
         $this->Controller->loadComponent('FormProtection');
         $this->FormProtection = $this->Controller->FormProtection;
 
