@@ -865,22 +865,10 @@ message = "This arrow function does not use `$this` and should be declared stati
 count = 2
 
 [[issues]]
-file = "src/Http/Middleware/CsrfProtectionMiddleware.php"
-code = "sensitive-parameter"
-message = "Parameters that may contain sensitive information should be marked with the `#[SensitiveParameter]` attribute."
-count = 4
-
-[[issues]]
 file = "src/Http/Middleware/SecurityHeadersMiddleware.php"
 code = "prefer-static-closure"
 message = "This arrow function does not use `$this` and should be declared static."
 count = 1
-
-[[issues]]
-file = "src/Http/Middleware/SessionCsrfProtectionMiddleware.php"
-code = "sensitive-parameter"
-message = "Parameters that may contain sensitive information should be marked with the `#[SensitiveParameter]` attribute."
-count = 2
 
 [[issues]]
 file = "src/Http/Middleware/SessionCsrfProtectionMiddleware.php"
