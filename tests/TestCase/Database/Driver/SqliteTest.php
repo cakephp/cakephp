@@ -24,6 +24,7 @@ use Cake\Datasource\ConnectionManager;
 use Cake\TestSuite\TestCase;
 use Mockery;
 use PDO;
+use Pdo\Sqlite as PdoSqlite;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 use function Cake\Database\Expression\func;
@@ -38,6 +39,21 @@ class SqliteTest extends TestCase
         parent::tearDown();
         ConnectionManager::drop('test_shared_cache');
         ConnectionManager::drop('test_shared_cache2');
+    }
+
+    public function testConnectUsesDriverSpecificPdo(): void
+    {
+        $this->skipIf(!extension_loaded('pdo_sqlite'), 'Skipping as SQLite extension is missing');
+
+        $driver = new class extends Sqlite {
+            public function getConnection(): ?PDO
+            {
+                return $this->pdo;
+            }
+        };
+        $driver->connect();
+
+        $this->assertInstanceOf(PdoSqlite::class, $driver->getConnection());
     }
 
     /**
