@@ -18,7 +18,6 @@ namespace Cake\Test\TestCase\View;
 
 use Cake\Cache\Cache;
 use Cake\Controller\ComponentRegistry;
-use Cake\Controller\Controller;
 use Cake\Core\App;
 use Cake\Core\Configure;
 use Cake\Core\Exception\CakeException;
@@ -28,6 +27,7 @@ use Cake\Event\EventInterface;
 use Cake\Event\EventManager;
 use Cake\Http\Response;
 use Cake\Http\ServerRequest;
+use Cake\Test\TestCase\Controller\ControllerTestTrait;
 use Cake\TestSuite\TestCase;
 use Cake\View\Exception\MissingElementException;
 use Cake\View\Exception\MissingLayoutException;
@@ -60,6 +60,8 @@ use function Cake\Core\env;
  */
 class ViewTest extends TestCase
 {
+    use ControllerTestTrait;
+
     /**
      * Fixtures used in this test.
      *
@@ -101,7 +103,7 @@ class ViewTest extends TestCase
         $this->View->setTemplatePath('Posts');
 
         $themeRequest = new ServerRequest(['url' => 'posts/index']);
-        $this->ThemeController = new Controller($themeRequest, new ComponentRegistry(), new EventManager());
+        $this->ThemeController = $this->createController($themeRequest);
         $this->ThemePostsController = new ThemePostsController(
             $themeRequest,
             new ComponentRegistry(),

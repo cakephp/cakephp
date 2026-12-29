@@ -16,8 +16,6 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\Error;
 
-use Cake\Controller\ComponentRegistry;
-use Cake\Controller\Controller;
 use Cake\Core\Configure;
 use Cake\Error\Debug\ConsoleFormatter;
 use Cake\Error\Debug\HtmlFormatter;
@@ -26,11 +24,10 @@ use Cake\Error\Debug\ScalarNode;
 use Cake\Error\Debug\SpecialNode;
 use Cake\Error\Debug\TextFormatter;
 use Cake\Error\Debugger;
-use Cake\Event\EventManager;
 use Cake\Form\Form;
-use Cake\Http\ServerRequest;
 use Cake\Log\Log;
 use Cake\ORM\Table;
+use Cake\Test\TestCase\Controller\ControllerTestTrait;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use MyClass;
@@ -51,6 +48,8 @@ use TestApp\Utility\ThrowsDebugInfo;
 #[AllowMockObjectsWithoutExpectations]
 class DebuggerTest extends TestCase
 {
+    use ControllerTestTrait;
+
     /**
      * The export formatter before the test, restored after it.
      */
@@ -174,7 +173,7 @@ object(stdClass) id:0 {
 TEXT;
         $this->assertTextEquals($expected, $result);
 
-        $Controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController();
         $Controller->viewBuilder()->setHelpers(['Html', 'Form']);
         $View = $Controller->createView();
 

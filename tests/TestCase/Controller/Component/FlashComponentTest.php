@@ -18,10 +18,9 @@ namespace Cake\Test\TestCase\Controller\Component;
 
 use Cake\Controller\Component\FlashComponent;
 use Cake\Controller\ComponentRegistry;
-use Cake\Controller\Controller;
-use Cake\Event\EventManager;
 use Cake\Http\ServerRequest;
 use Cake\Http\Session;
+use Cake\Test\TestCase\Controller\ControllerTestTrait;
 use Cake\TestSuite\TestCase;
 use Exception;
 
@@ -30,6 +29,8 @@ use Exception;
  */
 class FlashComponentTest extends TestCase
 {
+    use ControllerTestTrait;
+
     /**
      * @var \Cake\Controller\Component\FlashComponent
      */
@@ -53,7 +54,7 @@ class FlashComponentTest extends TestCase
         parent::setUp();
         static::setAppNamespace();
         $request = new ServerRequest(['session' => new Session()]);
-        $this->Controller = new Controller($request, new ComponentRegistry(), new EventManager());
+        $this->Controller = $this->createController($request);
         $ComponentRegistry = new ComponentRegistry($this->Controller);
         $this->Flash = new FlashComponent($ComponentRegistry);
         $this->Session = new Session();

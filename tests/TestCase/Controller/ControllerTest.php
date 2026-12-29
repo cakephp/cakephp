@@ -61,6 +61,8 @@ use TestPlugin\Model\Table\TestPluginCommentsTable;
  */
 class ControllerTest extends TestCase
 {
+    use ControllerTestTrait;
+
     /**
      * fixtures property
      *
@@ -95,7 +97,7 @@ class ControllerTest extends TestCase
     {
         $request = new ServerRequest(['url' => 'controller/posts/index']);
         $request = $request->withParam('controller', 'Articles');
-        $Controller = new Controller($request, new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController($request);
 
         $this->assertInstanceOf(
             ArticlesTable::class,
@@ -105,10 +107,13 @@ class ControllerTest extends TestCase
 
     public function testUndefinedPropertyError(): void
     {
-        $this->expectNoticeMessageMatches('/Undefined property `Controller::\$Foo` in `.*` on line \d+/', function (): void {
-            $controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
-            $controller->Foo->baz();
-        });
+        $controller = $this->createController();
+        $this->expectNoticeMessageMatches(
+            '/Undefined property `Controller::\$Foo` in `.*` on line \d+/',
+            function () use ($controller): void {
+                $controller->Foo->baz();
+            },
+        );
     }
 
     /**
@@ -117,7 +122,7 @@ class ControllerTest extends TestCase
     public function testGetTable(): void
     {
         $request = new ServerRequest(['url' => 'controller/posts/index']);
-        $Controller = new Controller($request, new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController($request);
 
         $this->assertFalse(isset($Controller->Articles));
 
@@ -213,7 +218,7 @@ class ControllerTest extends TestCase
             ],
         ]);
 
-        $Controller = new Controller($request, new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController($request);
         $Controller->viewBuilder()->setTemplatePath('Posts');
 
         $result = $Controller->render('index');
@@ -420,7 +425,7 @@ class ControllerTest extends TestCase
             ],
         ]);
 
-        $controller = new Controller($request, new ComponentRegistry(), new EventManager());
+        $controller = $this->createController($request);
         $controller->viewBuilder()->setTemplatePath('Posts');
 
         $result = $controller->render('header');
@@ -434,7 +439,7 @@ class ControllerTest extends TestCase
      */
     public function testBeforeRenderCallbackChangingViewClass(): void
     {
-        $Controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController();
 
         $Controller->getEventManager()->on('Controller.beforeRender', function (EventInterface $event): void {
             $controller = $event->getSubject();
@@ -457,7 +462,7 @@ class ControllerTest extends TestCase
      */
     public function testBeforeRenderEventCancelsRender(): void
     {
-        $Controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController();
 
         $Controller->getEventManager()->on('Controller.beforeRender', function (EventInterface $event): void {
             $event->stopPropagation();
@@ -469,12 +474,12 @@ class ControllerTest extends TestCase
 
     public function testControllerRedirect(): void
     {
-        $Controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController();
         $uri = new Uri('/foo/bar');
         $response = $Controller->redirect($uri);
         $this->assertSame('http://localhost/foo/bar', $response->getHeaderLine('Location'));
 
-        $Controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController();
         $uri = new Uri('http://cakephp.org/foo/bar');
         $response = $Controller->redirect($uri);
         $this->assertSame('http://cakephp.org/foo/bar', $response->getHeaderLine('Location'));
@@ -502,7 +507,7 @@ class ControllerTest extends TestCase
     #[DataProvider('statusCodeProvider')]
     public function testRedirectByCode(int $code, string $msg): void
     {
-        $Controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController();
 
         $response = $Controller->redirect('http://cakephp.org', $code);
         $this->assertSame($response, $Controller->getResponse());
@@ -516,7 +521,7 @@ class ControllerTest extends TestCase
      */
     public function testRedirectBeforeRedirectModifyingUrl(): void
     {
-        $Controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController();
 
         $Controller->getEventManager()->on('Controller.beforeRedirect', function (EventInterface $event, $url, Response $response): void {
             $controller = $event->getSubject();
@@ -533,7 +538,7 @@ class ControllerTest extends TestCase
      */
     public function testRedirectBeforeRedirectModifyingStatusCode(): void
     {
-        $Controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController();
 
         $Controller->getEventManager()->on('Controller.beforeRedirect', function (EventInterface $event, $url, Response $response): void {
             $controller = $event->getSubject();
@@ -548,7 +553,7 @@ class ControllerTest extends TestCase
 
     public function testRedirectBeforeRedirectListenerReturnResponse(): void
     {
-        $Controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController();
 
         $newResponse = new Response();
         $Controller->getEventManager()->on('Controller.beforeRedirect', function (EventInterface $event, $url, Response $response) use ($newResponse): void {
@@ -562,7 +567,7 @@ class ControllerTest extends TestCase
 
     public function testRedirectWithInvalidStatusCode(): void
     {
-        $Controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController();
         $uri = new Uri('/foo/bar');
         $this->expectException(InvalidArgumentException::class);
         $Controller->redirect($uri, 200);
@@ -576,25 +581,25 @@ class ControllerTest extends TestCase
         $request = new ServerRequest([
             'environment' => ['HTTP_REFERER' => 'http://localhost/posts/index'],
         ]);
-        $Controller = new Controller($request, new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController($request);
         $result = $Controller->referer();
         $this->assertSame('/posts/index', $result);
 
         $request = new ServerRequest([
             'environment' => ['HTTP_REFERER' => 'http://localhost/posts/index'],
         ]);
-        $Controller = new Controller($request, new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController($request);
         $result = $Controller->referer(['controller' => 'Posts', 'action' => 'index'], true);
         $this->assertSame('/posts/index', $result);
 
         $request = new ServerRequest([
             'environment' => ['HTTP_REFERER' => 'http://localhost/posts/index'],
         ]);
-        $Controller = new Controller($request, new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController($request);
         $result = $Controller->referer(null, false);
         $this->assertSame('http://localhost/posts/index', $result);
 
-        $Controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController();
         $result = $Controller->referer('/', false);
         $this->assertSame('http://localhost/', $result);
     }
@@ -610,11 +615,11 @@ class ControllerTest extends TestCase
         $request = $request->withAttribute('base', '/base');
         Router::setRequest($request);
 
-        $controller = new Controller($request, new ComponentRegistry(), new EventManager());
+        $controller = $this->createController($request);
         $result = $controller->referer('/', true);
         $this->assertSame('/', $result);
 
-        $controller = new Controller($request, new ComponentRegistry(), new EventManager());
+        $controller = $this->createController($request);
         $result = $controller->referer('/some/path', true);
         $this->assertSame('/some/path', $result);
     }
@@ -656,7 +661,7 @@ class ControllerTest extends TestCase
     {
         $request = new ServerRequest(['url' => 'controller_posts/index']);
 
-        $Controller = new Controller($request, new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController($request);
         $Controller->setRequest($Controller->getRequest()->withQueryParams([
             'posts' => [
                 'page' => 2,
@@ -713,7 +718,7 @@ class ControllerTest extends TestCase
         ]);
 
         $request = $request->withParam('controller', 'Posts');
-        $Controller = new Controller($request, new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController($request);
         $results = $Controller->paginate();
 
         $this->assertInstanceOf(PaginatedInterface::class, $results);
@@ -726,7 +731,7 @@ class ControllerTest extends TestCase
         $request = new ServerRequest(['url' => 'controller_posts/index?page=2&limit=100']);
 
         $request = $request->withParam('controller', 'Posts');
-        $Controller = new Controller($request, new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController($request);
 
         $Controller->paginate();
     }
@@ -1073,7 +1078,7 @@ class ControllerTest extends TestCase
      */
     public function testBeforeRenderTemplateAndLayout(): void
     {
-        $Controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
+        $Controller = $this->createController();
         $Controller->getEventManager()->on('Controller.beforeRender', function ($event): void {
             $this->assertSame(
                 '/Element/test_element',

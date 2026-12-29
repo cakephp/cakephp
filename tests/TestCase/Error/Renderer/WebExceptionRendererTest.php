@@ -44,6 +44,7 @@ use Cake\Log\Log;
 use Cake\Mailer\Exception\MissingActionException as MissingMailerActionException;
 use Cake\ORM\Exception\MissingBehaviorException;
 use Cake\Routing\Router;
+use Cake\Test\TestCase\Controller\ControllerTestTrait;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\Exception\XmlException;
 use Cake\View\Exception\MissingHelperException;
@@ -68,6 +69,8 @@ use function Cake\Core\h;
 #[AllowMockObjectsWithoutExpectations]
 class WebExceptionRendererTest extends TestCase
 {
+    use ControllerTestTrait;
+
     /**
      * @var bool
      */
@@ -837,7 +840,7 @@ class WebExceptionRendererTest extends TestCase
         $exception = new NotFoundException();
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception);
 
-        $controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
+        $controller = $this->createController();
         $controller->viewBuilder()->setHelpers(['Fail', 'Boom']);
         $controller->getEventManager()->on(
             'Controller.beforeRender',
@@ -866,7 +869,7 @@ class WebExceptionRendererTest extends TestCase
         $exception = new NotFoundException();
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception);
 
-        $controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
+        $controller = $this->createController();
         $controller->getEventManager()->on(
             'Controller.beforeRender',
             function (EventInterface $event): void {
