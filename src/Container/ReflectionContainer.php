@@ -24,6 +24,14 @@ class ReflectionContainer implements ArgumentResolverInterface, ContainerInterfa
     }
 
     /**
+     * Discard cached autowired instances.
+     */
+    public function clear(): void
+    {
+        $this->cache = [];
+    }
+
+    /**
      * @inheritDoc
      */
     public function get(string $id, array $args = [])

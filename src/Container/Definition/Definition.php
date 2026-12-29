@@ -9,6 +9,7 @@ use Cake\Container\Argument\ArgumentResolverTrait;
 use Cake\Container\Argument\LiteralArgumentInterface;
 use Cake\Container\ContainerAwareTrait;
 use Cake\Container\Exception\ContainerException;
+use Cake\Container\ResetInterface;
 use ReflectionClass;
 
 class Definition implements ArgumentResolverInterface, DefinitionInterface
@@ -21,6 +22,8 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     protected mixed $concrete;
 
     protected bool $shared = false;
+
+    protected bool $scoped = false;
 
     protected array $tags = [];
 
@@ -95,6 +98,31 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
         $this->shared = $shared;
 
         return $this;
+    }
+
+    /**
+     * @internal
+     */
+    public function setScoped(): void
+    {
+        $this->scoped = true;
+    }
+
+    /**
+     * Drop cached resolutions and return any shared service requiring cleanup.
+     *
+     * @internal
+     */
+    public function resetScope(): ?ResetInterface
+    {
+        $this->recursiveCheck = [];
+        if ($this->scoped || !$this->shared) {
+            $this->resolved = null;
+
+            return null;
+        }
+
+        return $this->resolved instanceof ResetInterface ? $this->resolved : null;
     }
 
     /**

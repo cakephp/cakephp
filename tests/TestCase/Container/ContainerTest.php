@@ -9,6 +9,7 @@ use Cake\Container\ContainerAwareTrait;
 use Cake\Container\Exception\ContainerException;
 use Cake\Container\Exception\NotFoundException;
 use Cake\Container\ReflectionContainer;
+use Cake\Container\ResetInterface;
 use Cake\Container\ServiceProvider\AbstractServiceProvider;
 use Cake\Test\TestCase\Container\Asset\Bar;
 use Cake\Test\TestCase\Container\Asset\BarInterface;
@@ -17,6 +18,45 @@ use PHPUnit\Framework\TestCase;
 
 class ContainerTest extends TestCase
 {
+    public function testResetScope(): void
+    {
+        $container = new Container();
+        $container->addScoped('local', Foo::class)->addTag('group');
+        $container->addShared('shared', Bar::class);
+        $local = $container->get('local');
+        $shared = $container->get('shared');
+        $auto = $container->get(Foo::class);
+        $this->assertSame([$local], $container->get('group'));
+        $this->assertSame($auto, $container->get(Foo::class));
+
+        $container->resetScope();
+        $this->assertNotSame($local, $container->get('local'));
+        $this->assertNotSame($auto, $container->get(Foo::class));
+        $this->assertSame($shared, $container->get('shared'));
+    }
+
+    public function testResetOnlyResolvedSharedServicesOnce(): void
+    {
+        $container = new Container();
+        $service = new class implements ResetInterface {
+            public int $calls = 0;
+
+            public function reset(): void
+            {
+                $this->calls++;
+            }
+        };
+        $container->addShared('one', $service);
+        $container->addShared('two', $service);
+        $container->addShared('unused', static fn(): never => self::fail('Unexpected resolution'));
+        $container->resetScope();
+        $this->assertSame(0, $service->calls);
+        $container->get('one');
+        $container->get('two');
+        $container->resetScope();
+        $this->assertSame(1, $service->calls);
+    }
+
     public function testContainerAddsAndGets(): void
     {
         $container = new Container();

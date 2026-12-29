@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Cake\Container;
 
+use Cake\Container\Definition\Definition;
 use Cake\Container\Definition\DefinitionAggregate;
 use Cake\Container\Definition\DefinitionAggregateInterface;
 use Cake\Container\Definition\DefinitionInterface;
@@ -16,7 +17,7 @@ use Cake\Container\ServiceProvider\ServiceProviderAggregateInterface;
 use Cake\Container\ServiceProvider\ServiceProviderInterface;
 use Psr\Container\ContainerInterface as PsrContainerInterface;
 
-class Container implements ContainerInterface
+class Container implements ScopedContainerInterface
 {
     protected bool $defaultToShared = false;
 
@@ -59,6 +60,41 @@ class Container implements ContainerInterface
         $concrete ??= $id;
 
         return $this->definitions->addShared($id, $concrete);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function addScoped(string $id, mixed $concrete = null): DefinitionInterface
+    {
+        $definition = new Definition($id, $concrete);
+        $definition->setScoped();
+
+        return $this->definitions->addShared($id, $definition);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function resetScope(): void
+    {
+        $services = [];
+        foreach ($this->definitions as $definition) {
+            if ($definition instanceof Definition) {
+                $service = $definition->resetScope();
+                if ($service !== null) {
+                    $services[spl_object_id($service)] = $service;
+                }
+            }
+        }
+        foreach ($this->delegates as $delegate) {
+            if ($delegate instanceof ReflectionContainer) {
+                $delegate->clear();
+            }
+        }
+        foreach ($services as $service) {
+            $service->reset();
+        }
     }
 
     /**

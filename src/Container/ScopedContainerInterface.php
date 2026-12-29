@@ -1,0 +1,19 @@
+<?php
+declare(strict_types=1);
+
+namespace Cake\Container;
+
+use Cake\Container\Definition\DefinitionInterface;
+
+interface ScopedContainerInterface extends ContainerInterface
+{
+    /**
+     * Share a service until the next reset. Use a class name or factory to create fresh instances.
+     */
+    public function addScoped(string $id, mixed $concrete = null): DefinitionInterface;
+
+    /**
+     * Release scoped instances and reset instantiated shared services.
+     */
+    public function resetScope(): void;
+}
