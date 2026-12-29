@@ -119,13 +119,13 @@ class DecimalTypeTest extends TestCase
         $result = $this->type->toDatabase('2.51', $this->driver);
         $this->assertSame('2.51', $result);
 
-        $result = $this->type->toDatabase(0.123456789, $this->driver);
-        $this->assertSame(0.123456789, $result);
+        $result = $this->type->toDatabase(0.123_456_789, $this->driver);
+        $this->assertSame(0.123_456_789, $result);
 
         $result = $this->type->toDatabase('1234567890123456789.2', $this->driver);
         $this->assertSame('1234567890123456789.2', $result);
 
-        $result = $this->type->toDatabase(1234567890123456789.2, $this->driver);
+        $result = $this->type->toDatabase(1_234_567_890_123_456_789.2, $this->driver);
         $this->assertSame('1.2345678901235E+18', (string)$result);
     }
 
@@ -177,7 +177,7 @@ class DecimalTypeTest extends TestCase
         // This test is to indicate the problem that will occur if you use
         // float/double values which get converted to scientific notation by PHP.
         // To avoid this problem always using strings to indicate decimals values.
-        $result = $this->type->marshal(1234567890123456789.2);
+        $result = $this->type->marshal(1_234_567_890_123_456_789.2);
         $this->assertSame('1.2345678901235E+18', $result);
     }
 

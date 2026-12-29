@@ -120,7 +120,7 @@ class DateTimeTypeTest extends TestCase
     {
         $values = [
             'a' => null,
-            'b' => 978610394,
+            'b' => 978_610_394,
             'c' => '2001-01-04 12:13:14',
         ];
         $expected = [
@@ -194,7 +194,7 @@ class DateTimeTypeTest extends TestCase
         $this->assertSame('2013-08-12 20:46:17', $result);
         $this->type->setDatabaseTimezone(null);
 
-        $date = 1401906995;
+        $date = 1_401_906_995;
         $result = $this->type->toDatabase($date, $this->driver);
         $this->assertSame('2014-06-04 18:36:35', $result);
 
@@ -219,7 +219,7 @@ class DateTimeTypeTest extends TestCase
 
             // valid string types
             ['1392387900', new DateTime('@1392387900')],
-            [1392387900, new DateTime('@1392387900')],
+            [1_392_387_900, new DateTime('@1392387900')],
             ['2014-02-14', new DateTime('2014-02-14 00:00:00')],
             ['2014-02-14 12:02', new DateTime('2014-02-14 12:02')],
             ['2014-02-14 00:00:00', new DateTime('2014-02-14 00:00:00')],

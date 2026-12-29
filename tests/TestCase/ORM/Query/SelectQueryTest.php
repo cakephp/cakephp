@@ -3636,7 +3636,7 @@ class SelectQueryTest extends TestCase
         $this->assertInstanceOf(EntityInterface::class, $out, 'Should get a record');
         $this->assertMatchesRegularExpression('/^0?\.1234567890123456789$/', $out->fraction);
 
-        $small = 0.1234567890123456789;
+        $small = 0.123_456_789_012_345_678_9;
         $entity = $table->newEntity(['fraction' => $small]);
 
         $table->save($entity);

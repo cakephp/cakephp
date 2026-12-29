@@ -87,7 +87,7 @@ class DateTypeTest extends TestCase
     {
         $values = [
             'a' => null,
-            'b' => 978606794,
+            'b' => 978_606_794,
             'c' => '2001-01-04',
             'd' => '2001-01-04 12:13:14.12345',
         ];
@@ -140,7 +140,7 @@ class DateTypeTest extends TestCase
 
             // valid string types
             ['1392387900', $date],
-            [1392387900, $date],
+            [1_392_387_900, $date],
             ['2014-02-14', new Date('2014-02-14')],
 
             [new Date('2014-02-14'), new Date('2014-02-14')],

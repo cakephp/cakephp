@@ -74,7 +74,7 @@ class UnhydratedSelectQueryTest extends TestCase
         $this->assertIsArray($row);
         $this->assertSame(1, $row['id']);
 
-        $missing = $this->articles->unhydratedFind()->where(['id' => 99999])->first();
+        $missing = $this->articles->unhydratedFind()->where(['id' => 99_999])->first();
         $this->assertNull($missing);
     }
 
@@ -89,7 +89,7 @@ class UnhydratedSelectQueryTest extends TestCase
         $this->assertSame(1, $row['id']);
 
         $this->expectException(RecordNotFoundException::class);
-        $this->articles->unhydratedFind()->where(['id' => 99999])->firstOrFail();
+        $this->articles->unhydratedFind()->where(['id' => 99_999])->firstOrFail();
     }
 
     /**

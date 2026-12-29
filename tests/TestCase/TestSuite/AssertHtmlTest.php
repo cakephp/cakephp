@@ -176,7 +176,7 @@ HTML;
 
     public function testNumericValuesInExpectationForAssertHtml(): void
     {
-        $value = 220985;
+        $value = 220_985;
 
         $input = '<p><strong>' . $value . '</strong></p>';
         $pattern = [

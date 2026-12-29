@@ -1488,7 +1488,7 @@ class ViewTest extends TestCase
      */
     public function testBlockSetDecimal(): void
     {
-        $this->View->assign('testWithDecimal', 1.23456789);
+        $this->View->assign('testWithDecimal', 1.234_567_89);
         $result = $this->View->fetch('testWithDecimal');
         $this->assertSame('1.23456789', $result);
     }
@@ -1500,7 +1500,7 @@ class ViewTest extends TestCase
     {
         return [
             'string' => ['A string value'],
-            'decimal' => [1.23456],
+            'decimal' => [1.234_56],
             'object with __toString' => [new TestObjectWithToString()],
         ];
     }
@@ -1833,7 +1833,7 @@ TEXT;
             $View->element('test_element');
         }
         $end = memory_get_usage();
-        $this->assertLessThanOrEqual($start + 15000, $end);
+        $this->assertLessThanOrEqual($start + 15_000, $end);
     }
 
     /**

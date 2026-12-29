@@ -1592,7 +1592,7 @@ class QueryRegressionTest extends TestCase
                     [
                         $table
                             ->getConnection()
-                            ->selectQuery(1.23456),
+                            ->selectQuery(1.234_56),
                         2,
                     ],
                     [null, 'integer'],

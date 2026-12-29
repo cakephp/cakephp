@@ -171,7 +171,7 @@ class SqliteTest extends TestCase
             [null, 'NULL'],
             [false, 'FALSE'],
             [true, 'TRUE'],
-            [3.14159, '3.14159'],
+            [3.141_59, '3.14159'],
             ['33', '33'],
             [66, 66],
             [0, 0],

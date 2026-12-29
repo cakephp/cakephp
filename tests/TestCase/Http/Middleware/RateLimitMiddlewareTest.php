@@ -423,7 +423,7 @@ class RateLimitMiddlewareTest extends TestCase
     public function testRetryAfterUsesTestNow(): void
     {
         // A multiple of the window, so the fixed window starts here.
-        DateTime::setTestNow(DateTime::createFromTimestamp(1800000000 + 10));
+        DateTime::setTestNow(DateTime::createFromTimestamp(1_800_000_000 + 10));
 
         $middleware = new RateLimitMiddleware([
             'limit' => 1,

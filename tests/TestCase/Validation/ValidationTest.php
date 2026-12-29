@@ -1948,7 +1948,7 @@ class ValidationTest extends TestCase
         $this->assertTrue(Validation::localizedDecimal(1.54), '1.54 should be considered a valid decimal');
         $this->assertTrue(Validation::localizedDecimal('1.54'), '"1.54" should be considered a valid decimal');
 
-        $this->assertTrue(Validation::localizedDecimal(12345.67), '12345.67 should be considered a valid decimal');
+        $this->assertTrue(Validation::localizedDecimal(12_345.67), '12345.67 should be considered a valid decimal');
         $this->assertTrue(Validation::localizedDecimal('12,345.67'), '"12,345.67" should be considered a valid decimal');
 
         $this->skipIf(Locale::setDefault('pl_PL') === false, "The Polish locale isn't available.");

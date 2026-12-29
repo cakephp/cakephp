@@ -16,7 +16,7 @@ class CacheEngineTest extends TestCase
             [null, 10],
             [2, 2],
             [new DateInterval('PT1S'), 1],
-            [new DateInterval('P1D'), 86400],
+            [new DateInterval('P1D'), 86_400],
         ];
     }
 

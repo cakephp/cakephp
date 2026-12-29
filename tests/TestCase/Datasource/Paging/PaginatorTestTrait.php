@@ -1094,7 +1094,7 @@ trait PaginatorTestTrait
     {
         return [
             'out of bounds' => [
-                ['limit' => 1000000, 'maxLimit' => 100],
+                ['limit' => 1_000_000, 'maxLimit' => 100],
                 100,
             ],
             'limit is nan' => [

@@ -91,7 +91,7 @@ do {
     if ($release !== false || feof(STDIN)) {
         break;
     }
-    usleep(10000);
+    usleep(10_000);
 } while (microtime(true) < $deadline);
 if ($release === false) {
     exit(7);

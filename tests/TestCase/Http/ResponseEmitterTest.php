@@ -262,7 +262,7 @@ class ResponseEmitterTest extends TestCase
                 'name' => 'a',
                 'value' => 'b',
                 'path' => '',
-                'expires' => 1610576581,
+                'expires' => 1_610_576_581,
                 'domain' => 'www.example.com',
                 'secure' => false,
                 'httponly' => false,

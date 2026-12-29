@@ -825,10 +825,10 @@ class MemcachedEngineTest extends TestCase
         $this->assertSame('yay', Cache::read('duration_test', 'long_memcached'), 'Value was not read %s');
         $this->assertSame('boo', Cache::read('short_duration_test', 'short_memcached'), 'Value was not read %s');
 
-        usleep(500000);
+        usleep(500_000);
         $this->assertSame('yay', Cache::read('duration_test', 'long_memcached'), 'Value was not read %s');
 
-        usleep(3000000);
+        usleep(3_000_000);
         $this->assertNull(Cache::read('short_duration_test', 'short_memcached'), 'Cache was not invalidated %s');
         $this->assertNull(Cache::read('duration_test', 'long_memcached'), 'Value did not expire %s');
 

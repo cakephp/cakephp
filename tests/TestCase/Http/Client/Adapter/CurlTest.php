@@ -517,7 +517,7 @@ class CurlTest extends TestCase
                 if ($address !== false || !proc_get_status($process)['running']) {
                     break;
                 }
-                usleep(10000);
+                usleep(10_000);
             } while (microtime(true) < $deadline);
             $this->assertIsString($address, 'Local HTTP server did not start.');
 

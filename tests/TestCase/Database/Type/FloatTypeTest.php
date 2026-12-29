@@ -164,7 +164,7 @@ class FloatTypeTest extends TestCase
         $this->assertSame($expected, $result);
 
         I18n::setLocale('pt_BR');
-        $expected = 5987123.231;
+        $expected = 5_987_123.231;
         $result = $this->type->marshal('5.987.123,231');
         $this->assertSame($expected, $result);
 

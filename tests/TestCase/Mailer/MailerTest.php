@@ -893,7 +893,7 @@ class MailerTest extends TestCase
         $this->mailer->setSubject('My title');
         $this->mailer->setProfile(['empty']);
         $this->mailer->viewBuilder()->setTemplate('custom');
-        $this->mailer->setViewVars(['value' => 12345]);
+        $this->mailer->setViewVars(['value' => 12_345]);
         $result = $this->mailer->send();
 
         $this->assertStringContainsString('Here is your value: 12345', $result['message']);
@@ -1017,7 +1017,7 @@ class MailerTest extends TestCase
 
         $this->assertStringContainsString('Into TestPlugin. (themed)', $result['message']);
 
-        $this->mailer->setViewVars(['value' => 12345]);
+        $this->mailer->setViewVars(['value' => 12_345]);
         $this->mailer->viewBuilder()
             ->setTemplate('custom')
             ->setLayout('TestPlugin.plug_default');
@@ -1054,7 +1054,7 @@ class MailerTest extends TestCase
         $this->mailer->setSubject('My title');
         $this->mailer->viewBuilder()->setTemplate('custom');
         $this->mailer->setProfile([]);
-        $this->mailer->setViewVars(['value' => 12345]);
+        $this->mailer->setViewVars(['value' => 12_345]);
         $this->mailer->setEmailFormat('both');
         $this->mailer->send();
 

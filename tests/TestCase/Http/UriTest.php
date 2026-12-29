@@ -228,7 +228,7 @@ class UriTest extends TestCase
             'null' => [null],
             'int' => [3000],
             'min' => [1],
-            'max' => [65535],
+            'max' => [65_535],
         ];
     }
 
@@ -261,7 +261,7 @@ class UriTest extends TestCase
         return [
             'zero' => [0],
             'too-small' => [-1],
-            'too-big' => [65536],
+            'too-big' => [65_536],
         ];
     }
 

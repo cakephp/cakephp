@@ -213,7 +213,7 @@ class ClientStreamingTest extends TestCase
             if ($address !== false || !proc_get_status($process)['running']) {
                 break;
             }
-            usleep(10000);
+            usleep(10_000);
         } while (microtime(true) < $deadline);
         if ($address === false) {
             $this->stopServer($process, $pipes);

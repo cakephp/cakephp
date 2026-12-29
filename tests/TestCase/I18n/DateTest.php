@@ -470,7 +470,7 @@ class DateTest extends TestCase
     public function testGetTimestamp(): void
     {
         $date2000 = new Date('2000-01-01');
-        $this->assertSame(946684800, $date2000->getTimestamp());
+        $this->assertSame(946_684_800, $date2000->getTimestamp());
 
         $date1970 = new Date('1970-01-01');
         $this->assertSame(0, $date1970->getTimestamp());

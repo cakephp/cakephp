@@ -1645,7 +1645,7 @@ class TreeBehaviorTest extends TestCase
         $result = $this->table->getBehavior('Tree')->getLevel(5);
         $this->assertSame(2, $result);
 
-        $result = $this->table->getBehavior('Tree')->getLevel(99999);
+        $result = $this->table->getBehavior('Tree')->getLevel(99_999);
         $this->assertFalse($result);
     }
 

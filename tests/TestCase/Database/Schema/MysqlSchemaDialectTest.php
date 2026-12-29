@@ -316,7 +316,7 @@ SQL;
         // MariaDB aliases JSON to LONGTEXT
         // https://mariadb.com/kb/en/json/
         if ($type === 'JSON' && $driver instanceof Mariadb) {
-            $expected = ['type' => 'text', 'length' => 4294967295];
+            $expected = ['type' => 'text', 'length' => 4_294_967_295];
         }
 
         // Collations are a mess in MySQL

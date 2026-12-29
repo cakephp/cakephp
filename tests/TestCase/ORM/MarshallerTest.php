@@ -203,7 +203,7 @@ class MarshallerTest extends TestCase
         $result = $marshall->one($data, []);
         $this->assertEquals(new DateTime('2014-02-14 09:25:00'), $result->created);
 
-        $data['created'] = 1392387900;
+        $data['created'] = 1_392_387_900;
         $result = $marshall->one($data, []);
         $this->assertSame($data['created'], $result->created->getTimestamp());
     }

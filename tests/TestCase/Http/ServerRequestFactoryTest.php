@@ -1212,7 +1212,7 @@ class ServerRequestFactoryTest extends TestCase
                 'type' => ['file' => 'text/plain'],
                 'tmp_name' => ['file' => __FILE__],
                 'error' => ['file' => 0],
-                'size' => ['file' => 17178],
+                'size' => ['file' => 17_178],
             ],
             0 => [
                 'name' => ['image' => 'scratch.text'],
@@ -1239,7 +1239,7 @@ class ServerRequestFactoryTest extends TestCase
                     1 => ['file' => 0],
                 ],
                 'size' => [
-                    0 => ['file' => 17188],
+                    0 => ['file' => 17_188],
                     1 => ['file' => 2010],
                 ],
             ],
@@ -1260,7 +1260,7 @@ class ServerRequestFactoryTest extends TestCase
             'image_main' => [
                 'file' => new UploadedFile(
                     __FILE__,
-                    17178,
+                    17_178,
                     0,
                     'born on.txt',
                     'text/plain',
@@ -1271,7 +1271,7 @@ class ServerRequestFactoryTest extends TestCase
                     'name' => 'A cat',
                     'file' => new UploadedFile(
                         __FILE__,
-                        17188,
+                        17_188,
                         0,
                         'a-file.png',
                         'image/png',
@@ -1416,8 +1416,8 @@ class ServerRequestFactoryTest extends TestCase
                     1 => ['file' => 0],
                 ],
                 'size' => [
-                    0 => ['file' => 12345],
-                    1 => ['file' => 123456],
+                    0 => ['file' => 12_345],
+                    1 => ['file' => 123_456],
                 ],
             ],
         ];
@@ -1465,7 +1465,7 @@ class ServerRequestFactoryTest extends TestCase
                     'name' => 'deep 1',
                     'file' => new UploadedFile(
                         __FILE__,
-                        12345,
+                        12_345,
                         0,
                         'deep-1.txt',
                         'text/plain',
@@ -1475,7 +1475,7 @@ class ServerRequestFactoryTest extends TestCase
                     'name' => 'deep 2',
                     'file' => new UploadedFile(
                         __FILE__,
-                        123456,
+                        123_456,
                         0,
                         'deep-2.txt',
                         'text/plain',
@@ -1518,7 +1518,7 @@ class ServerRequestFactoryTest extends TestCase
                     'avatar' => [
                         'tmp_name' => 'phpUxcOty',
                         'name' => 'my-avatar.png',
-                        'size' => 90996,
+                        'size' => 90_996,
                         'type' => 'image/png',
                         'error' => 0,
                     ],
@@ -1534,7 +1534,7 @@ class ServerRequestFactoryTest extends TestCase
         $this->assertInstanceOf(UploadedFileInterface::class, $avatar);
         $this->assertSame('my-avatar.png', $avatar->getClientFilename());
         $this->assertSame('image/png', $avatar->getClientMediaType());
-        $this->assertSame(90996, $avatar->getSize());
+        $this->assertSame(90_996, $avatar->getSize());
         $this->assertSame(0, $avatar->getError());
     }
 

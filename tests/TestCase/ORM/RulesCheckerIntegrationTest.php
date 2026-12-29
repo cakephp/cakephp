@@ -973,7 +973,7 @@ class RulesCheckerIntegrationTest extends TestCase
     {
         $entity = new Entity([
             'id' => 10,
-            'author_id' => 99999999,
+            'author_id' => 99_999_999,
             'site_id' => 1,
             'name' => 'New Site Article with Author',
         ]);
@@ -996,8 +996,8 @@ class RulesCheckerIntegrationTest extends TestCase
     {
         $entity = new Entity([
             'id' => 10,
-            'author_id' => 99999999,
-            'site_id' => 99999999,
+            'author_id' => 99_999_999,
+            'site_id' => 99_999_999,
             'name' => 'New Site Article with Author',
         ]);
         $table = $this->getTableLocator()->get('SiteArticles');
@@ -1020,7 +1020,7 @@ class RulesCheckerIntegrationTest extends TestCase
         $entity = new Entity([
             'id' => 10,
             'author_id' => 1,
-            'site_id' => 99999999,
+            'site_id' => 99_999_999,
             'name' => 'New Site Article with Author',
         ]);
         $table = $this->getTableLocator()->get('SiteArticles');
@@ -1115,7 +1115,7 @@ class RulesCheckerIntegrationTest extends TestCase
     {
         $entity = new Entity([
             'id' => 10,
-            'author_id' => 99999999,
+            'author_id' => 99_999_999,
             'site_id' => 1,
             'name' => 'New Site Article with Invalid Author',
         ]);
@@ -1135,7 +1135,7 @@ class RulesCheckerIntegrationTest extends TestCase
     {
         $entity = new Entity([
             'id' => 10,
-            'author_id' => 99999999,
+            'author_id' => 99_999_999,
             'site_id' => 1,
             'name' => 'New Site Article',
         ]);
@@ -1343,7 +1343,7 @@ class RulesCheckerIntegrationTest extends TestCase
         $entity->tags = 'string';
         $this->assertFalse($table->save($entity));
 
-        $entity->tags = 123456;
+        $entity->tags = 123_456;
         $this->assertFalse($table->save($entity));
 
         $entity->tags = 0.512;
