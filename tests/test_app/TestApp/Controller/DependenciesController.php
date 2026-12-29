@@ -24,6 +24,11 @@ class DependenciesController extends Controller
         parent::__construct($context);
     }
 
+    public function context(ControllerContext $context): Response
+    {
+        return $this->response->withStringBody($context->request->getParam('controller'));
+    }
+
     public function requiredString(string $str): Response
     {
         return $this->response->withStringBody(json_encode(compact('str')));

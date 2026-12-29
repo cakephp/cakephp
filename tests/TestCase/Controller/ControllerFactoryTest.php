@@ -346,6 +346,18 @@ class ControllerFactoryTest extends TestCase
         $this->assertNotSame($first->getEventManager(), $second->getEventManager());
     }
 
+    public function testActionReceivesCurrentContextAfterRegisteredController(): void
+    {
+        $this->container->add(CakesController::class)->addArgument(ControllerContext::class);
+        $this->factory->create(new ServerRequest(['params' => ['controller' => 'Cakes']]));
+
+        $request = new ServerRequest(['params' => ['controller' => 'Dependencies', 'action' => 'context']]);
+        $controller = $this->factory->create($request);
+        $response = $this->factory->invoke($controller);
+
+        $this->assertSame('Dependencies', (string)$response->getBody());
+    }
+
     public function testPromotedConstructorDependencies(): void
     {
         $service = new stdClass();

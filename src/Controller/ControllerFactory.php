@@ -95,11 +95,10 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
             $events = new EventManager();
         }
         $context = new ControllerContext($request, $components, $events);
+        $container->addShared(ControllerContext::class, $context);
 
         // Only explicitly registered controllers are built by the container.
         if ($container->hasDefinition($className)) {
-            $container->addShared(ControllerContext::class, $context);
-
             return $container->get($className);
         }
 
