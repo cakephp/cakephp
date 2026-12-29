@@ -256,6 +256,8 @@ class ComponentRegistry extends ObjectRegistry implements EventDispatcherInterfa
             );
         }
 
-        return $this->resolveArguments($arguments);
+        // Resolve services when the component is built so the definition does not
+        // retain the first controller's registry across requests.
+        return $arguments;
     }
 }

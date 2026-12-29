@@ -27,7 +27,6 @@ use Cake\Event\EventDispatcherInterface;
 use Cake\Event\EventDispatcherTrait;
 use Cake\Event\EventInterface;
 use Cake\Event\EventListenerInterface;
-use Cake\Event\EventManagerInterface;
 use Cake\Http\ContentTypeNegotiation;
 use Cake\Http\Exception\NotFoundException;
 use Cake\Http\MimeType;
@@ -152,6 +151,11 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     protected bool $autoRender = true;
 
     /**
+     * Instance of ComponentRegistry used to create Components
+     */
+    protected ComponentRegistry $components;
+
+    /**
      * Automatically set to the name of a plugin.
      */
     protected ?string $plugin = null;
@@ -173,11 +177,9 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * Derives the controller name and default table from the request and class name.
      */
-    public function __construct(
-        ServerRequest $request,
-        protected ComponentRegistry $components,
-        EventManagerInterface $eventManager,
-    ) {
+    public function __construct(ControllerContext $context)
+    {
+        $request = $context->request;
         if (!isset($this->name)) {
             $controller = $request->getParam('controller');
             if ($controller) {
@@ -193,7 +195,8 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
         $this->setRequest($request);
         $this->response = new Response();
 
-        $this->setEventManager($eventManager);
+        $this->setEventManager($context->eventManager);
+        $this->components = $context->components;
         $this->components->setController($this);
 
         if ($this->defaultTable === null) {

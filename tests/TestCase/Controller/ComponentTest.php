@@ -17,6 +17,7 @@ namespace Cake\Test\TestCase\Controller;
 
 use Cake\Controller\Component\FlashComponent;
 use Cake\Controller\ComponentRegistry;
+use Cake\Controller\ControllerContext;
 use Cake\Controller\Exception\MissingComponentException;
 use Cake\Core\Exception\CakeException;
 use Cake\Event\EventListenerInterface;
@@ -139,7 +140,7 @@ class ComponentTest extends TestCase
      */
     public function testSomethingReferencingFlashComponent(): void
     {
-        $Controller = new ComponentTestController(new ServerRequest(), new ComponentRegistry(), new EventManager());
+        $Controller = new ComponentTestController(new ControllerContext(new ServerRequest()));
         $Controller->loadComponent('SomethingWithFlash');
         $Controller->startupProcess();
 

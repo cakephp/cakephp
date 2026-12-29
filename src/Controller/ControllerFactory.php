@@ -76,47 +76,52 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
         }
 
         $container = $this->container;
+        $components = $this->createComponentRegistry();
+        if ($container->has(EventManagerInterface::class)) {
+            $events = $container->get(EventManagerInterface::class);
+        } else {
+            $events = new EventManager();
+        }
+        $context = new ControllerContext($request, $components, $events);
+
+        // Only explicitly registered controllers are built by the container.
+        if ($container->hasDefinition($className)) {
+            $container->addShared(ControllerContext::class, $context);
+
+            return $container->get($className);
+        }
+
+        return new $className($context);
+    }
+
+    /**
+     * Share one registry between a controller and its components for each dispatch.
+     */
+    private function createComponentRegistry(): ComponentRegistry
+    {
+        $container = $this->container;
         if (!$container->hasDefinition(ComponentRegistry::class)) {
             $container->addShared(
                 ComponentRegistry::class,
                 static fn(): ComponentRegistry => new ComponentRegistry(container: $container),
             );
-        }
-        // Refresh the shared registry so components resolve the current controller's instance.
-        $components = $container->getNew(ComponentRegistry::class);
-        if (!$container->has(EventManagerInterface::class)) {
-            $container->add(EventManagerInterface::class, EventManager::class)->setShared(false);
-        }
+        } else {
+            $definition = $container->extend(ComponentRegistry::class);
+            $definition->setShared(true);
+            $registry = $definition->getConcrete();
+            if ($registry instanceof ComponentRegistry) {
+                // getNew() returns a registered object as-is. Save a clean copy before
+                // the controller attaches itself and loads components.
+                $definition->setConcrete(static function () use (&$registry): ComponentRegistry {
+                    $current = $registry;
+                    $registry = clone $current;
 
-        // Get the controller from the container if the user explicitly defined it.
-        // `has()` also returns true for any existing class due to auto-wiring,
-        // so `hasDefinition()` is used here to check for an explicit registration only.
-        if ($container->hasDefinition($className)) {
-            return $container->get($className);
-        }
-
-        $constructor = $reflection->getConstructor();
-        assert($constructor !== null);
-        if ($constructor->getDeclaringClass()->getName() === Controller::class) {
-            return new $className($request, $components, $container->get(EventManagerInterface::class));
-        }
-
-        $arguments = [];
-        foreach ($constructor->getParameters() as $parameter) {
-            $type = $parameter->getType();
-            if ($parameter->isOptional() || !$type instanceof ReflectionNamedType || $type->isBuiltin()) {
-                continue;
+                    return $current;
+                });
             }
-
-            $typeName = $type->getName();
-            $arguments[$parameter->getName()] = match ($typeName) {
-                ComponentRegistry::class => $components,
-                ServerRequest::class, ServerRequestInterface::class => $request,
-                default => $container->get($typeName),
-            };
         }
 
-        return $reflection->newInstanceArgs($arguments);
+        return $container->getNew(ComponentRegistry::class);
     }
 
     /**
