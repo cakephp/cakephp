@@ -169,7 +169,7 @@ abstract class Driver implements LoggerAwareInterface
      */
     protected function createPdo(string $dsn, #[SensitiveParameter] array $config): PDO
     {
-        $action = fn(): PDO => new PDO(
+        $action = fn(): PDO => PDO::connect(
             $dsn,
             $config['username'] ?: null,
             $config['password'] ?: null,
