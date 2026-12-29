@@ -1122,4 +1122,49 @@ SQL;
 
         return $prefix . ' (' . implode(', ', $columns) . ')';
     }
+
+    /**
+     * @inheritDoc
+     */
+    public function acquireLockSql(string $name, int $timeout = 0): array
+    {
+        return ['SELECT COALESCE(GET_LOCK(?, ?), 0)', [$this->lockName($name), $timeout]];
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function releaseLockSql(string $name): array
+    {
+        return ['SELECT COALESCE(RELEASE_LOCK(?), 0)', [$this->lockName($name)]];
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function lockStatusSql(string $name): array
+    {
+        return [
+            'SELECT CASE WHEN holder IS NULL THEN 0 WHEN holder = CONNECTION_ID() THEN 1 ELSE 2 END '
+            . 'FROM (SELECT IS_USED_LOCK(?) AS holder) AS named_lock',
+            [$this->lockName($name)],
+        ];
+    }
+
+    /**
+     * Get the server side name of a lock.
+     *
+     * MySQL lock names are global to the server, so the name contains the
+     * database name to keep applications sharing a server apart. Names are
+     * limited to 64 characters.
+     *
+     * @param string $name The lock name.
+     * @return string
+     */
+    protected function lockName(string $name): string
+    {
+        $database = (string)($this->_driver->config()['database'] ?? '');
+
+        return $this->shortenLockName($database . ':' . $name, 64);
+    }
 }

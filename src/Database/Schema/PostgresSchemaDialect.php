@@ -1108,4 +1108,93 @@ class PostgresSchemaDialect extends SchemaDialect
 
         return [$sql];
     }
+
+    /**
+     * Generate the SQL to acquire a named lock for the current session.
+     *
+     * The query returns one column: 1 if the lock was acquired, 0 otherwise.
+     *
+     * @param string $name The lock name.
+     * @param int $timeout Ignored. PostgreSQL cannot wait for an advisory lock
+     *   with a timeout, so the query returns right away.
+     * @return array<mixed> An array of (sql, params) to execute.
+     */
+    public function acquireLockSql(string $name, int $timeout = 0): array
+    {
+        return [
+            'SELECT CASE WHEN pg_try_advisory_lock(CAST(? AS BIGINT)) THEN 1 ELSE 0 END',
+            [$this->lockKey($name)],
+        ];
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function releaseLockSql(string $name): array
+    {
+        $key = $this->lockKey($name);
+
+        // Check first, pg_advisory_unlock() raises a warning for locks the session doesn't hold.
+        return [
+            'SELECT CASE WHEN EXISTS (' . $this->heldLockSql('pid = pg_backend_pid()') . ') '
+            . 'THEN CASE WHEN pg_advisory_unlock(CAST(? AS BIGINT)) THEN 1 ELSE 0 END ELSE 0 END',
+            [...$this->lockKeyParts($key), $key],
+        ];
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function lockStatusSql(string $name): array
+    {
+        return [
+            'SELECT COALESCE(MAX(CASE WHEN pid = pg_backend_pid() THEN 1 ELSE 2 END), 0) '
+            . 'FROM (' . $this->heldLockSql('TRUE', 'pid') . ') AS named_lock',
+            $this->lockKeyParts($this->lockKey($name)),
+        ];
+    }
+
+    /**
+     * Get the 64 bit advisory lock key for a lock name.
+     *
+     * @param string $name The lock name.
+     * @return int
+     */
+    protected function lockKey(string $name): int
+    {
+        $unpacked = unpack('J', substr(sha1($name, true), 0, 8));
+        assert($unpacked !== false);
+
+        return (int)$unpacked[1];
+    }
+
+    /**
+     * Split a lock key into the two 32 bit parts listed in `pg_locks`.
+     *
+     * Session level advisory locks on a bigint key are listed with the upper
+     * 32 bits in `classid`, the lower 32 bits in `objid` and `objsubid` = 1.
+     *
+     * @param int $key The lock key.
+     * @return array{int, int}
+     */
+    protected function lockKeyParts(int $key): array
+    {
+        return [($key >> 32) & 0xFFFFFFFF, $key & 0xFFFFFFFF];
+    }
+
+    /**
+     * Get the SQL selecting the granted advisory lock for the two key parts.
+     *
+     * @param string $condition An additional condition.
+     * @param string $fields The fields to select.
+     * @return string
+     */
+    protected function heldLockSql(string $condition, string $fields = '1'): string
+    {
+        return "SELECT {$fields} FROM pg_locks "
+            . "WHERE locktype = 'advisory' AND granted "
+            . 'AND database = (SELECT oid FROM pg_database WHERE datname = current_database()) '
+            . 'AND classid::BIGINT = CAST(? AS BIGINT) AND objid::BIGINT = CAST(? AS BIGINT) '
+            . "AND objsubid = 1 AND {$condition}";
+    }
 }

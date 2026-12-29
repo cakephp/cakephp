@@ -72,6 +72,7 @@ class Lock
      * @phpstan-var array<string, class-string>
      */
     protected static array $_dsnClassMap = [
+        'database' => Engine\DatabaseLockEngine::class,
         'file' => Engine\FileLockEngine::class,
         'memcached' => Engine\MemcachedLockEngine::class,
         'null' => Engine\NullLockEngine::class,

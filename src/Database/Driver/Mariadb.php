@@ -46,6 +46,7 @@ class Mariadb extends Mysql
         'except' => '10.3.0',
         'except-all' => '10.5.0',
         'check-constraints' => '10.2.1',
+        'named-locks' => '10.0.2',
     ];
 
     /**
@@ -85,6 +86,7 @@ class Mariadb extends Mysql
             DriverFeatureEnum::EXCEPT => $versionCompare(),
             DriverFeatureEnum::EXCEPT_ALL => $versionCompare(),
             DriverFeatureEnum::CHECK_CONSTRAINTS => $versionCompare(),
+            DriverFeatureEnum::NAMED_LOCKS => $versionCompare(),
             DriverFeatureEnum::SET_OPERATIONS_ORDER_BY => true,
             DriverFeatureEnum::OPTIMIZER_HINT_COMMENT => true,
             DriverFeatureEnum::CASE_SENSITIVE_QUOTED_IDENTIFIERS => false,

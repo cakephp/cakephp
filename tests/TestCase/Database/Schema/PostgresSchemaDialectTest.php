@@ -40,6 +40,25 @@ use PHPUnit\Framework\Attributes\DataProvider;
 class PostgresSchemaDialectTest extends TestCase
 {
     /**
+     * Test lock names are hashed to stable 64 bit keys.
+     */
+    public function testLockSql(): void
+    {
+        $dialect = new PostgresSchemaDialect($this->createStub(Postgres::class));
+
+        [$sql, $params] = $dialect->acquireLockSql('lock_name', 5);
+        $this->assertStringContainsString('pg_try_advisory_lock', $sql);
+        $this->assertCount(1, $params);
+        $this->assertIsInt($params[0]);
+        $this->assertSame($params, $dialect->acquireLockSql('lock_name')[1]);
+        $this->assertNotSame($params, $dialect->acquireLockSql('other_name')[1]);
+
+        // pg_locks lists the key as two 32 bit halves.
+        [, $status] = $dialect->lockStatusSql('lock_name');
+        $this->assertSame([($params[0] >> 32) & 0xFFFFFFFF, $params[0] & 0xFFFFFFFF], $status);
+    }
+
+    /**
      * Helper method for skipping tests that need a real connection.
      */
     protected function _needsConnection(): void

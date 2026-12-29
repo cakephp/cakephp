@@ -41,6 +41,28 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class MysqlSchemaDialectTest extends TestCase
 {
+    /**
+     * Test lock names contain the database name and are limited to 64 characters.
+     */
+    public function testLockSql(): void
+    {
+        $driver = $this->createStub(Mysql::class);
+        $driver->method('config')->willReturn(['database' => 'app']);
+        $dialect = new MysqlSchemaDialect($driver);
+
+        [$sql, $params] = $dialect->acquireLockSql('lock_name', 5);
+        $this->assertSame('SELECT COALESCE(GET_LOCK(?, ?), 0)', $sql);
+        $this->assertSame(['app:lock_name', 5], $params);
+
+        [, $params] = $dialect->releaseLockSql('lock_name');
+        $this->assertSame(['app:lock_name'], $params);
+
+        [, $params] = $dialect->lockStatusSql(str_repeat('a', 100));
+        $this->assertSame(64, strlen($params[0]));
+        $this->assertStringStartsWith('app:aaa', $params[0]);
+        $this->assertNotSame($params, $dialect->lockStatusSql(str_repeat('a', 99) . 'b')[1]);
+    }
+
     protected PDO $pdo;
 
     protected string $schemaDialectClass = MysqlSchemaDialect::class;
