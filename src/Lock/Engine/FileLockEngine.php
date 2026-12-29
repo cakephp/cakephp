@@ -27,8 +27,8 @@ use Cake\Lock\LockEngine;
  * deployments but NOT for distributed systems.
  *
  * Note: This engine does not support TTL-based automatic expiration.
- * Locks are held until explicitly released, the acquired lock is destroyed,
- * or the process terminates. Stale files are reused on the next acquisition.
+ * The OS releases the lock when the last descriptor for the locked handle
+ * closes, even if the worker is killed. Normal release keeps the file for reuse.
  *
  * ### Configuration options:
  *
@@ -107,8 +107,6 @@ class FileLockEngine extends LockEngine
         $file = $this->getLockFile($resource);
         $token = $this->generateToken();
 
-        $this->cleanupStaleLock($file, $ttl);
-
         $handle = fopen($file, 'c+');
         if ($handle === false) {
             return null;
@@ -140,18 +138,6 @@ class FileLockEngine extends LockEngine
     }
 
     /**
-     * Retained for compatibility with subclasses.
-     *
-     * @param string $file The lock file path.
-     * @param int $ttl TTL in seconds.
-     */
-    protected function cleanupStaleLock(string $file, int $ttl): void
-    {
-        // Unlinking a locked file lets another process lock a different file at the same path.
-        // acquire() overwrites stale metadata once it has the exclusive lock.
-    }
-
-    /**
      * Release a lock.
      *
      * @param \Cake\Lock\AcquiredLock $lock The lock instance to release.
@@ -180,14 +166,10 @@ class FileLockEngine extends LockEngine
             }
         }
 
-        // Close handle to release the advisory lock.
+        // Another worker may already have the file open. Unlinking it would
+        // let a third worker lock a different file at the same path.
         fclose($handle);
         unset($this->_handles[$resource]);
-
-        // Remove lock file
-        $file = $this->getLockFile($resource);
-        // phpcs:disable Generic.PHP.NoSilencedErrors.Discouraged
-        @unlink($file);
 
         return true;
     }
@@ -249,9 +231,6 @@ class FileLockEngine extends LockEngine
         assert($data !== false);
         fwrite($handle, $data);
         fflush($handle);
-
-        // Touch the file to update mtime for stale detection
-        touch($this->getLockFile($resource));
 
         return true;
     }
