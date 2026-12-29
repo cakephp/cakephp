@@ -29,6 +29,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use SensitiveParameter;
 use function Cake\I18n\__d;
 
 /**
@@ -211,7 +212,7 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      *
      * @param string $token The token to test.
      */
-    protected function isHexadecimalToken(string $token): bool
+    protected function isHexadecimalToken(#[SensitiveParameter] string $token): bool
     {
         return preg_match('/^[a-f0-9]{' . static::TOKEN_WITH_CHECKSUM_LENGTH . '}$/', $token) === 1;
     }
@@ -236,7 +237,7 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      * @param string $token The token to salt.
      * @return string The salted token with the salt appended.
      */
-    public function saltToken(string $token): string
+    public function saltToken(#[SensitiveParameter] string $token): string
     {
         if ($this->isHexadecimalToken($token)) {
             return $token;
@@ -266,7 +267,7 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      * @param string $token The token that could be salty.
      * @return string An unsalted token.
      */
-    public function unsaltToken(string $token): string
+    public function unsaltToken(#[SensitiveParameter] string $token): string
     {
         if ($this->isHexadecimalToken($token)) {
             return $token;
@@ -292,7 +293,7 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      *
      * @param string $token The CSRF token.
      */
-    protected function _verifyToken(string $token): bool
+    protected function _verifyToken(#[SensitiveParameter] string $token): bool
     {
         // If we have a hexadecimal value we're in a compatibility mode from before
         // tokens were salted on each request.
@@ -322,7 +323,7 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      * @return \Psr\Http\Message\ResponseInterface $response Modified response.
      */
     protected function _addTokenCookie(
-        string $token,
+        #[SensitiveParameter] string $token,
         ServerRequestInterface $request,
         ResponseInterface $response,
     ): ResponseInterface {
@@ -397,8 +398,10 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      * @param string $value Cookie value
      * @param \Psr\Http\Message\ServerRequestInterface $request The request object.
      */
-    protected function _createCookie(string $value, ServerRequestInterface $request): CookieInterface
-    {
+    protected function _createCookie(
+        #[SensitiveParameter] string $value,
+        ServerRequestInterface $request,
+    ): CookieInterface {
         return Cookie::create(
             $this->_config['cookieName'],
             $value,
