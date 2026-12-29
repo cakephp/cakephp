@@ -79,6 +79,20 @@ class ControllerFactoryTest extends TestCase
         $this->assertSame($request, $result->getRequest());
     }
 
+    public function testCreateFromClassPreservesOriginalRequest(): void
+    {
+        $request = new ServerRequest(['params' => ['controller' => 'Articles']]);
+        $events = new EventManager();
+        $this->container->addShared(EventManagerInterface::class, $events);
+
+        $controller = $this->factory->createFromClass(CakesController::class, $request);
+
+        $this->assertInstanceOf(CakesController::class, $controller);
+        $this->assertSame($request, $controller->getRequest());
+        $this->assertSame($events, $controller->getEventManager());
+        $this->assertSame($controller, $controller->components()->getController());
+    }
+
     /**
      * Test building a prefixed app controller.
      */

@@ -118,10 +118,9 @@ class WebExceptionRendererTest extends TestCase
 
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception, $request);
 
-        $this->assertInstanceOf(
-            PrefixErrorController::class,
-            $ExceptionRenderer->__debugInfo()['controller'],
-        );
+        $controller = $ExceptionRenderer->__debugInfo()['controller'];
+        $this->assertInstanceOf(PrefixErrorController::class, $controller);
+        $this->assertSame($request, $controller->getRequest());
     }
 
     /**
@@ -142,10 +141,23 @@ class WebExceptionRendererTest extends TestCase
 
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception, $request);
 
-        $this->assertInstanceOf(
-            PluginErrorController::class,
-            $ExceptionRenderer->__debugInfo()['controller'],
-        );
+        $controller = $ExceptionRenderer->__debugInfo()['controller'];
+        $this->assertInstanceOf(PluginErrorController::class, $controller);
+        $this->assertSame($request, $controller->getRequest());
+    }
+
+    public function testStartupFailureFallsBackToBareController(): void
+    {
+        $request = new ServerRequest(['params' => ['controller' => 'Articles']]);
+        EventManager::instance()->on('Controller.startup', static function (): never {
+            throw new RuntimeException('Error controller startup failed');
+        });
+
+        $renderer = new WebExceptionRenderer(new NotFoundException(), $request);
+
+        $controller = $renderer->__debugInfo()['controller'];
+        $this->assertSame(Controller::class, $controller::class);
+        $this->assertSame($request, $controller->getRequest());
     }
 
     public function testTemplatePath(): void

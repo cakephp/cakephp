@@ -139,7 +139,7 @@ class WebExceptionRenderer implements ExceptionRendererInterface
             }
 
             assert(is_subclass_of($class, Controller::class));
-            $controller = new $class(new ControllerContext($request));
+            $controller = $factory->createFromClass($class, $request);
             $controller->startupProcess();
         } catch (Throwable $e) {
             Log::warning(

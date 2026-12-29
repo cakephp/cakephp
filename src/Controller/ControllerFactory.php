@@ -70,6 +70,18 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
             throw $this->missingController($request);
         }
 
+        return $this->createFromClass($className, $request);
+    }
+
+    /**
+     * Build a controller from an already resolved class without routing the request again.
+     *
+     * @param class-string<\Cake\Controller\Controller> $className The controller class to instantiate.
+     * @param \Cake\Http\ServerRequest $request The original request.
+     * @throws \Cake\Http\Exception\MissingControllerException If the controller is abstract.
+     */
+    public function createFromClass(string $className, ServerRequest $request): Controller
+    {
         $reflection = new ReflectionClass($className);
         if ($reflection->isAbstract()) {
             throw $this->missingController($request);
