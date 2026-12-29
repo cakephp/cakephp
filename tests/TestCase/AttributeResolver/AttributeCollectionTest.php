@@ -122,6 +122,7 @@ class AttributeCollectionTest extends TestCase
 
         $this->assertInstanceOf(AttributeCollection::class, $filtered);
         $this->assertCount(1, $filtered);
+        $this->assertSame('App\Attribute\Cache', $filtered->first()?->attributeName);
     }
 
     public function testWithAttributeFiltersByExactName(): void
@@ -160,6 +161,7 @@ class AttributeCollectionTest extends TestCase
         $filtered = $collection->withAttribute('App\Attribute\NonExistent');
 
         $this->assertCount(0, $filtered);
+        $this->assertNull($filtered->first());
     }
 
     public function testWithNamespaceFiltersWithWildcards(): void
@@ -329,6 +331,7 @@ class AttributeCollectionTest extends TestCase
 
         $filtered = $collection->withAttribute('NonExistent');
         $this->assertCount(0, $filtered);
+        $this->assertNull($collection->first());
 
         $chained = $collection
             ->withNamespace('App\*')
