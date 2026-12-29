@@ -3091,8 +3091,8 @@ class ValidationTest extends TestCase
         $this->assertTrue(Validation::isInteger(-10));
         $this->assertTrue(Validation::isInteger(0));
         $this->assertTrue(Validation::isInteger(10));
-        $this->assertTrue(Validation::isInteger(012));
-        $this->assertTrue(Validation::isInteger(-012));
+        $this->assertTrue(Validation::isInteger(0o12));
+        $this->assertTrue(Validation::isInteger(-0o12));
         $this->assertTrue(Validation::isInteger('-10'));
         $this->assertTrue(Validation::isInteger('0'));
         $this->assertTrue(Validation::isInteger('10'));

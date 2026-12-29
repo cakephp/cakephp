@@ -291,7 +291,7 @@ class DateTimeTimezoneTypeTest extends TestCase
             [
                 [
                     'year' => 2014, 'month' => 2, 'day' => 14,
-                    'hour' => 12, 'minute' => 04, 'second' => 15, 'microsecond' => 123_456,
+                    'hour' => 12, 'minute' => 4, 'second' => 15, 'microsecond' => 123_456,
                     'meridian' => 'pm',
                 ],
                 new DateTime('2014-02-14 12:04:15.123456'),
@@ -370,7 +370,7 @@ class DateTimeTimezoneTypeTest extends TestCase
             [
                 [
                     'year' => 2014, 'month' => 2, 'day' => 14,
-                    'hour' => 12, 'minute' => 04, 'second' => 15,
+                    'hour' => 12, 'minute' => 4, 'second' => 15,
                     'meridian' => 'pm',
                 ],
                 new DateTime('2014-02-14 12:04:15'),

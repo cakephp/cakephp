@@ -66,7 +66,7 @@ class I18nCommandTest extends TestCase
     {
         $deDir = $this->localeDir . 'de_DE' . DS;
         if (!is_dir($deDir)) {
-            mkdir($deDir, 0770, true);
+            mkdir($deDir, 0o770, true);
         }
         file_put_contents($this->localeDir . 'default.pot', 'Testing POT file.');
         file_put_contents($this->localeDir . 'cake.pot', 'Testing POT file.');
@@ -95,7 +95,7 @@ class I18nCommandTest extends TestCase
     {
         $deDir = $this->localeDir . 'de_DE' . DS;
         if (!is_dir($deDir)) {
-            mkdir($deDir, 0770, true);
+            mkdir($deDir, 0o770, true);
         }
         file_put_contents($this->localeDir . 'default.pot', 'Testing POT file.');
         file_put_contents($this->localeDir . 'cake.pot', 'Testing POT file.');

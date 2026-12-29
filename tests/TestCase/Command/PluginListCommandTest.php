@@ -197,10 +197,10 @@ PHP;
         $chronosPath = $pluginsPath . DS . 'chronos';
         $codeSnifferPath = $pluginsPath . DS . 'cakephp-codesniffer';
         if (!is_dir($chronosPath)) {
-            mkdir($chronosPath, 0777, true);
+            mkdir($chronosPath, 0o777, true);
         }
         if (!is_dir($codeSnifferPath)) {
-            mkdir($codeSnifferPath, 0777, true);
+            mkdir($codeSnifferPath, 0o777, true);
         }
         file_put_contents(
             $chronosPath . DS . 'composer.json',

@@ -913,21 +913,9 @@ message = "This closure can be simplified to a more concise arrow function."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Cache/Engine/FileEngineTest.php"
-code = "explicit-octal"
-message = "Use explicit octal numeral notation."
-count = 3
-
-[[issues]]
 file = "tests/TestCase/Cache/Engine/MemcachedEngineTest.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Cache/Engine/PhpEngineTest.php"
-code = "explicit-octal"
-message = "Use explicit octal numeral notation."
 count = 1
 
 [[issues]]
@@ -973,36 +961,6 @@ message = "This closure can be simplified to a more concise arrow function."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Command/AttributesListCommandTest.php"
-code = "explicit-octal"
-message = "Use explicit octal numeral notation."
-count = 3
-
-[[issues]]
-file = "tests/TestCase/Command/AttributesWarmCommandTest.php"
-code = "explicit-octal"
-message = "Use explicit octal numeral notation."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Command/I18nCommandTest.php"
-code = "explicit-octal"
-message = "Use explicit octal numeral notation."
-count = 2
-
-[[issues]]
-file = "tests/TestCase/Command/PluginAssetsCommandsTest.php"
-code = "explicit-octal"
-message = "Use explicit octal numeral notation."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Command/PluginListCommandTest.php"
-code = "explicit-octal"
-message = "Use explicit octal numeral notation."
-count = 2
-
-[[issues]]
 file = "tests/TestCase/Console/BaseCommandTest.php"
 code = "combine-consecutive-issets"
 message = "Consecutive isset calls can be combined."
@@ -1013,12 +971,6 @@ file = "tests/TestCase/Console/CommandRunnerTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
 count = 1
-
-[[issues]]
-file = "tests/TestCase/Console/ConsoleIoTest.php"
-code = "explicit-octal"
-message = "Use explicit octal numeral notation."
-count = 2
 
 [[issues]]
 file = "tests/TestCase/Console/ConsoleOutputTest.php"
@@ -1115,12 +1067,6 @@ file = "tests/TestCase/Database/ConnectionTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
 count = 8
-
-[[issues]]
-file = "tests/TestCase/Database/Driver/SqliteTest.php"
-code = "explicit-octal"
-message = "Use explicit octal numeral notation."
-count = 1
 
 [[issues]]
 file = "tests/TestCase/Database/Driver/SqliteTest.php"
@@ -1279,24 +1225,6 @@ message = "TODO should be tagged with (@username) or (#issue)."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Database/Type/DateTimeFractionalTypeTest.php"
-code = "explicit-octal"
-message = "Use explicit octal numeral notation."
-count = 2
-
-[[issues]]
-file = "tests/TestCase/Database/Type/DateTimeTimezoneTypeTest.php"
-code = "explicit-octal"
-message = "Use explicit octal numeral notation."
-count = 2
-
-[[issues]]
-file = "tests/TestCase/Database/Type/DateTimeTypeTest.php"
-code = "explicit-octal"
-message = "Use explicit octal numeral notation."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/Database/Type/IntegerTypeTest.php"
 code = "mago-cakephp/docblock-tag-spacing"
 message = "Docblock tags must be followed by one space."
@@ -1396,12 +1324,6 @@ count = 4
 file = "tests/TestCase/Event/Decorator/SubjectFilterDecoratorTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Http/BaseApplicationTest.php"
-code = "explicit-octal"
-message = "Use explicit octal numeral notation."
 count = 1
 
 [[issues]]
@@ -1589,12 +1511,6 @@ file = "tests/TestCase/Log/Engine/ConsoleLogTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
 count = 1
-
-[[issues]]
-file = "tests/TestCase/Log/Engine/FileLogTest.php"
-code = "explicit-octal"
-message = "Use explicit octal numeral notation."
-count = 4
 
 [[issues]]
 file = "tests/TestCase/Mailer/MessageTest.php"
@@ -1819,12 +1735,6 @@ message = "This closure can be simplified to a more concise arrow function."
 count = 5
 
 [[issues]]
-file = "tests/TestCase/TestSuite/PluginBootstrapTest.php"
-code = "explicit-octal"
-message = "Use explicit octal numeral notation."
-count = 2
-
-[[issues]]
 file = "tests/TestCase/TestSuite/TestCaseTest.php"
 code = "no-empty-catch-clause"
 message = "Do not use empty `catch` blocks."
@@ -1871,12 +1781,6 @@ file = "tests/TestCase/Validation/ValidationSetTest.php"
 code = "no-redundant-string-concat"
 message = "String concatenation can be simplified."
 count = 22
-
-[[issues]]
-file = "tests/TestCase/Validation/ValidationTest.php"
-code = "explicit-octal"
-message = "Use explicit octal numeral notation."
-count = 2
 
 [[issues]]
 file = "tests/TestCase/Validation/ValidationTest.php"

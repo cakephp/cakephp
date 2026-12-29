@@ -470,7 +470,7 @@ class BaseApplicationTest extends TestCase
         Router::reload();
 
         $configDir = TMP . 'cake-routes-' . uniqid() . DS;
-        mkdir($configDir, 0777, true);
+        mkdir($configDir, 0o777, true);
         file_put_contents(
             $configDir . 'routes.php',
             <<<'PHP'

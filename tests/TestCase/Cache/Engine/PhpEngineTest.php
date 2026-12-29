@@ -40,7 +40,7 @@ class PhpEngineTest extends TestCase
 
         $this->cachePath = TMP . 'tests' . DS . 'php_cache' . DS;
         if (!is_dir($this->cachePath)) {
-            mkdir($this->cachePath, 0777, true);
+            mkdir($this->cachePath, 0o777, true);
         }
 
         Cache::setConfig('php_test', [

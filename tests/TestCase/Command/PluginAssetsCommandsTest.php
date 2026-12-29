@@ -352,7 +352,7 @@ class PluginAssetsCommandsTest extends TestCase
         $this->assertNotSame($filectime, $newfilectime);
 
         $path = $this->wwwRoot . 'company' . DS . 'test_plugin_three';
-        mkdir($path, 0777, true);
+        mkdir($path, 0o777, true);
         $filectime = filectime($path);
 
         sleep(1);

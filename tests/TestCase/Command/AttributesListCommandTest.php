@@ -123,7 +123,7 @@ class AttributesListCommandTest extends TestCase
     public function testEmptyResultsShowsWarning(): void
     {
         $emptyDir = TMP . 'empty_list_test_' . uniqid() . DS;
-        mkdir($emptyDir, 0777, true);
+        mkdir($emptyDir, 0o777, true);
 
         // Drop first to ensure fresh config
         AttributeResolver::drop('emptylist');
@@ -144,7 +144,7 @@ class AttributesListCommandTest extends TestCase
     public function testEmptyResultsReturnsSuccess(): void
     {
         $emptyDir = TMP . 'empty_list_test_' . uniqid() . DS;
-        mkdir($emptyDir, 0777, true);
+        mkdir($emptyDir, 0o777, true);
 
         // Drop first to ensure fresh config
         AttributeResolver::drop('emptylist2');
@@ -502,7 +502,7 @@ class AttributesListCommandTest extends TestCase
     public function testJsonFormatEmptyResults(): void
     {
         $emptyDir = TMP . 'empty_json_test_' . uniqid() . DS;
-        mkdir($emptyDir, 0777, true);
+        mkdir($emptyDir, 0o777, true);
 
         AttributeResolver::drop('emptyjson');
         AttributeResolver::setConfig('emptyjson', [
