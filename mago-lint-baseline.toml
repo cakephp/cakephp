@@ -949,28 +949,10 @@ message = "This closure does not use `$this` and should be declared static."
 count = 1
 
 [[issues]]
-file = "src/Lock/AcquiredLock.php"
-code = "sensitive-parameter"
-message = "Parameters that may contain sensitive information should be marked with the `#[SensitiveParameter]` attribute."
-count = 1
-
-[[issues]]
 file = "src/Lock/Engine/FileLockEngine.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
 count = 3
-
-[[issues]]
-file = "src/Lock/Engine/FileLockEngine.php"
-code = "no-insecure-comparison"
-message = "Insecure comparison of sensitive data."
-count = 1
-
-[[issues]]
-file = "src/Lock/Engine/MemcachedLockEngine.php"
-code = "no-insecure-comparison"
-message = "Insecure comparison of sensitive data."
-count = 2
 
 [[issues]]
 file = "src/Mailer/Message.php"
