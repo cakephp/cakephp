@@ -1021,12 +1021,6 @@ message = "This closure can be simplified to a more concise arrow function."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Mailer/MessageTest.php"
-code = "no-sprintf-concat"
-message = "String concatenation with `sprintf` can be simplified."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/Mailer/Transport/SmtpTransportTest.php"
 code = "no-empty-catch-clause"
 message = "Do not use empty `catch` blocks."
