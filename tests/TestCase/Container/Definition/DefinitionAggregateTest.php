@@ -32,7 +32,7 @@ class DefinitionAggregateTest extends TestCase
         $aggregate = new DefinitionAggregate()->setContainer($container);
         $definition = $aggregate->add('alias', $definition);
 
-        self::assertInstanceOf(DefinitionInterface::class, $definition);
+        $this->assertInstanceOf(DefinitionInterface::class, $definition);
     }
 
     public function testAggregateCreatesDefinition(): void
@@ -40,7 +40,7 @@ class DefinitionAggregateTest extends TestCase
         $container = new Container();
         $aggregate = new DefinitionAggregate()->setContainer($container);
         $definition = $aggregate->add('alias', Foo::class);
-        self::assertSame('alias', $definition->getAlias());
+        $this->assertSame('alias', $definition->getAlias());
     }
 
     public function testAggregateHasDefinition(): void
@@ -48,8 +48,8 @@ class DefinitionAggregateTest extends TestCase
         $container = new Container();
         $aggregate = new DefinitionAggregate()->setContainer($container);
         $aggregate->add('alias', Foo::class);
-        self::assertTrue($aggregate->has('alias'));
-        self::assertFalse($aggregate->has('nope'));
+        $this->assertTrue($aggregate->has('alias'));
+        $this->assertFalse($aggregate->has('nope'));
     }
 
     public function testAggregateAddsAndIteratesMultipleDefinitions(): void
@@ -64,7 +64,7 @@ class DefinitionAggregateTest extends TestCase
         }
 
         $iterated = iterator_to_array($aggregate->getIterator(), false);
-        self::assertSame($definitions, $iterated);
+        $this->assertSame($definitions, $iterated);
     }
 
     public function testAggregateAddsSameIdTwiceWithDifferentDefinition(): void
@@ -75,9 +75,9 @@ class DefinitionAggregateTest extends TestCase
         $aggregate->add('alias', Foo::class);
         $returned = $aggregate->add('alias', Bar::class);
 
-        self::assertInstanceOf(Definition::class, $returned);
-        self::assertSame(Bar::class, $returned->getConcrete());
-        self::assertInstanceOf(Bar::class, $aggregate->resolve('alias'));
+        $this->assertInstanceOf(Definition::class, $returned);
+        $this->assertSame(Bar::class, $returned->getConcrete());
+        $this->assertInstanceOf(Bar::class, $aggregate->resolve('alias'));
     }
 
     public function testAggregateIteratesAndResolvesDefinition(): void
@@ -132,7 +132,7 @@ class DefinitionAggregateTest extends TestCase
         $aggregate->addShared('alias2', $definition2);
 
         $resolved = $aggregate->resolve('alias2');
-        self::assertSame($definition2, $resolved);
+        $this->assertSame($definition2, $resolved);
     }
 
     public function testAggregateCanResolveArrayOfTaggedDefinitions(): void
@@ -184,9 +184,9 @@ class DefinitionAggregateTest extends TestCase
         $aggregate = new DefinitionAggregate([$definition1, $definition2]);
 
         $aggregate->setContainer($container);
-        self::assertTrue($aggregate->hasTag('tag'));
+        $this->assertTrue($aggregate->hasTag('tag'));
         $resolved = $aggregate->resolveTagged('tag');
-        self::assertSame(['definition1', 'definition2'], $resolved);
+        $this->assertSame(['definition1', 'definition2'], $resolved);
     }
 
     public function testAggregateThrowsExceptionWhenCannotResolve(): void
@@ -245,7 +245,7 @@ class DefinitionAggregateTest extends TestCase
 
         $definition = $aggregate->getDefinition(Foo::class);
 
-        self::assertInstanceOf(Definition::class, $definition);
+        $this->assertInstanceOf(Definition::class, $definition);
     }
 
     public function testGetPrecedingSlash(): void
@@ -259,7 +259,7 @@ class DefinitionAggregateTest extends TestCase
 
         $definition = $aggregate->getDefinition('\\Cake\\Test\\TestCase\\Container\\Asset\\Foo');
 
-        self::assertInstanceOf(Definition::class, $definition);
+        $this->assertInstanceOf(Definition::class, $definition);
     }
 
     public function testDefinitionPrecedingSlashSingularQuotes(): void
@@ -273,7 +273,7 @@ class DefinitionAggregateTest extends TestCase
 
         $definition = $aggregate->getDefinition(Foo::class);
 
-        self::assertInstanceOf(Definition::class, $definition);
+        $this->assertInstanceOf(Definition::class, $definition);
     }
 
     public function testGetPrecedingSlashSingularQuote(): void
@@ -287,6 +287,6 @@ class DefinitionAggregateTest extends TestCase
 
         $definition = $aggregate->getDefinition('\\Cake\\Test\\TestCase\\Container\\Asset\\Foo');
 
-        self::assertInstanceOf(Definition::class, $definition);
+        $this->assertInstanceOf(Definition::class, $definition);
     }
 }

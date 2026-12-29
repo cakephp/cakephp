@@ -16,7 +16,7 @@ class InflectorAggregateTest extends TestCase
     {
         $aggregate = new InflectorAggregate();
         $inflector = $aggregate->add('Some\Type');
-        self::assertSame('Some\Type', $inflector->getType());
+        $this->assertSame('Some\Type', $inflector->getType());
     }
 
     public function testAggregateAddsAndIteratesMultipleInflectors(): void
@@ -29,7 +29,7 @@ class InflectorAggregateTest extends TestCase
         }
 
         foreach ($aggregate->getIterator() as $key => $inflector) {
-            self::assertSame($inflectors[$key], $inflector);
+            $this->assertSame($inflectors[$key], $inflector);
         }
     }
 
@@ -56,7 +56,7 @@ class InflectorAggregateTest extends TestCase
         $aggregate->add('Ignored\Type');
         $aggregate->setContainer($container);
         $aggregate->inflect($containerAware);
-        self::assertSame($container, $containerAware->container);
+        $this->assertSame($container, $containerAware->container);
     }
 
     public function testNoInflectionIsAttemptedOnNonObjects(): void
@@ -81,7 +81,7 @@ class InflectorAggregateTest extends TestCase
                 $concrete = $concrete();
             }
 
-            self::assertSame($container->get($alias), $concrete);
+            $this->assertSame($container->get($alias), $concrete);
         }
     }
 }

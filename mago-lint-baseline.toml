@@ -1081,40 +1081,10 @@ message = "This closure can be simplified to a more concise arrow function."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Container/Argument/ArgumentResolverTest.php"
-code = "assertion-style"
-message = "Inconsistent assertions style."
-count = 8
-
-[[issues]]
-file = "tests/TestCase/Container/Argument/TypedArgumentTest.php"
-code = "assertion-style"
-message = "Inconsistent assertions style."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Container/ContainerTest.php"
-code = "assertion-style"
-message = "Inconsistent assertions style."
-count = 74
-
-[[issues]]
 file = "tests/TestCase/Container/ContextualAttributeTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
 count = 1
-
-[[issues]]
-file = "tests/TestCase/Container/Definition/DefinitionAggregateTest.php"
-code = "assertion-style"
-message = "Inconsistent assertions style."
-count = 15
-
-[[issues]]
-file = "tests/TestCase/Container/Definition/DefinitionTest.php"
-code = "assertion-style"
-message = "Inconsistent assertions style."
-count = 24
 
 [[issues]]
 file = "tests/TestCase/Container/Definition/DefinitionTest.php"
@@ -1124,27 +1094,9 @@ count = 2
 
 [[issues]]
 file = "tests/TestCase/Container/Inflector/InflectorAggregateTest.php"
-code = "assertion-style"
-message = "Inconsistent assertions style."
-count = 4
-
-[[issues]]
-file = "tests/TestCase/Container/Inflector/InflectorAggregateTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
 count = 1
-
-[[issues]]
-file = "tests/TestCase/Container/Inflector/InflectorTest.php"
-code = "assertion-style"
-message = "Inconsistent assertions style."
-count = 5
-
-[[issues]]
-file = "tests/TestCase/Container/ReflectionContainerTest.php"
-code = "assertion-style"
-message = "Inconsistent assertions style."
-count = 28
 
 [[issues]]
 file = "tests/TestCase/Container/ReflectionContainerTest.php"
@@ -1160,21 +1112,9 @@ count = 1
 
 [[issues]]
 file = "tests/TestCase/Container/ServiceProvider/ServiceProviderAggregateTest.php"
-code = "assertion-style"
-message = "Inconsistent assertions style."
-count = 5
-
-[[issues]]
-file = "tests/TestCase/Container/ServiceProvider/ServiceProviderAggregateTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
 count = 1
-
-[[issues]]
-file = "tests/TestCase/Container/ServiceProvider/ServiceProviderTest.php"
-code = "assertion-style"
-message = "Inconsistent assertions style."
-count = 3
 
 [[issues]]
 file = "tests/TestCase/Container/ServiceProvider/ServiceProviderTest.php"

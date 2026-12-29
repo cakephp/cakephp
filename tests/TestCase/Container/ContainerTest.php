@@ -21,9 +21,9 @@ class ContainerTest extends TestCase
     {
         $container = new Container();
         $container->add(Foo::class);
-        self::assertTrue($container->has(Foo::class));
+        $this->assertTrue($container->has(Foo::class));
         $foo = $container->get(Foo::class);
-        self::assertInstanceOf(Foo::class, $foo);
+        $this->assertInstanceOf(Foo::class, $foo);
     }
 
     public function testContainerAddsAndGetsRecursively(): void
@@ -31,9 +31,9 @@ class ContainerTest extends TestCase
         $container = new Container();
         $container->add(Bar::class, Foo::class);
         $container->add(Foo::class);
-        self::assertTrue($container->has(Foo::class));
+        $this->assertTrue($container->has(Foo::class));
         $foo = $container->get(Bar::class);
-        self::assertInstanceOf(Foo::class, $foo);
+        $this->assertInstanceOf(Foo::class, $foo);
     }
 
     public function testContainerAddsMultipleAndGets(): void
@@ -43,12 +43,12 @@ class ContainerTest extends TestCase
             Foo::class,
             Bar::class,
         ]);
-        self::assertTrue($container->has(Foo::class));
-        self::assertTrue($container->has(Bar::class));
+        $this->assertTrue($container->has(Foo::class));
+        $this->assertTrue($container->has(Bar::class));
         $foo = $container->get(Foo::class);
         $bar = $container->get(Bar::class);
-        self::assertInstanceOf(Foo::class, $foo);
-        self::assertInstanceOf(Bar::class, $bar);
+        $this->assertInstanceOf(Foo::class, $foo);
+        $this->assertInstanceOf(Bar::class, $bar);
     }
 
     public function testContainerAddsMultipleWithArgsAndGets(): void
@@ -58,13 +58,13 @@ class ContainerTest extends TestCase
             Foo::class => [Bar::class],
             Bar::class,
         ]);
-        self::assertTrue($container->has(Foo::class));
-        self::assertTrue($container->has(Bar::class));
+        $this->assertTrue($container->has(Foo::class));
+        $this->assertTrue($container->has(Bar::class));
         $foo = $container->get(Foo::class);
         $bar = $container->get(Bar::class);
-        self::assertInstanceOf(Foo::class, $foo);
-        self::assertInstanceOf(Bar::class, $bar);
-        self::assertInstanceOf(Bar::class, $foo->bar);
+        $this->assertInstanceOf(Foo::class, $foo);
+        $this->assertInstanceOf(Bar::class, $bar);
+        $this->assertInstanceOf(Bar::class, $foo->bar);
     }
 
     public function testContainerAddsMultipleWithCustomNamesAndGets(): void
@@ -74,69 +74,69 @@ class ContainerTest extends TestCase
             'foo' => Foo::class,
             'bar' => Bar::class,
         ]);
-        self::assertTrue($container->has('foo'));
-        self::assertTrue($container->has('bar'));
+        $this->assertTrue($container->has('foo'));
+        $this->assertTrue($container->has('bar'));
         $foo = $container->get('foo');
         $bar = $container->get('bar');
-        self::assertInstanceOf(Foo::class, $foo);
-        self::assertInstanceOf(Bar::class, $bar);
+        $this->assertInstanceOf(Foo::class, $foo);
+        $this->assertInstanceOf(Bar::class, $bar);
     }
 
     public function testContainerAddsAndGetsShared(): void
     {
         $container = new Container();
         $container->addShared(Foo::class);
-        self::assertTrue($container->has(Foo::class));
+        $this->assertTrue($container->has(Foo::class));
 
         $fooOne = $container->get(Foo::class);
         $fooTwo = $container->get(Foo::class);
 
-        self::assertInstanceOf(Foo::class, $fooOne);
-        self::assertInstanceOf(Foo::class, $fooTwo);
-        self::assertSame($fooOne, $fooTwo);
+        $this->assertInstanceOf(Foo::class, $fooOne);
+        $this->assertInstanceOf(Foo::class, $fooTwo);
+        $this->assertSame($fooOne, $fooTwo);
     }
 
     public function testContainerAddsAndGetsSharedByDefault(): void
     {
         $container = new Container()->defaultToShared();
         $container->add(Foo::class);
-        self::assertTrue($container->has(Foo::class));
+        $this->assertTrue($container->has(Foo::class));
 
         $fooOne = $container->get(Foo::class);
         $fooTwo = $container->get(Foo::class);
 
-        self::assertInstanceOf(Foo::class, $fooOne);
-        self::assertInstanceOf(Foo::class, $fooTwo);
-        self::assertSame($fooOne, $fooTwo);
+        $this->assertInstanceOf(Foo::class, $fooOne);
+        $this->assertInstanceOf(Foo::class, $fooTwo);
+        $this->assertSame($fooOne, $fooTwo);
     }
 
     public function testContainerConfigurationIsFluent(): void
     {
         $container = new Container();
 
-        self::assertSame($container, $container->defaultToShared()->disableAutoWiring());
-        self::assertFalse($container->has(Foo::class));
+        $this->assertSame($container, $container->defaultToShared()->disableAutoWiring());
+        $this->assertFalse($container->has(Foo::class));
 
         $container->add(Foo::class);
-        self::assertSame($container->get(Foo::class), $container->get(Foo::class));
+        $this->assertSame($container->get(Foo::class), $container->get(Foo::class));
 
         $container->defaultToShared(false)->add(Bar::class);
-        self::assertNotSame($container->get(Bar::class), $container->get(Bar::class));
+        $this->assertNotSame($container->get(Bar::class), $container->get(Bar::class));
     }
 
     public function testContainerCanEnableAutoWiringFluently(): void
     {
         $container = new Container();
 
-        self::assertSame($container, $container->disableAutoWiring()->enableAutoWiring());
+        $this->assertSame($container, $container->disableAutoWiring()->enableAutoWiring());
         $foo = $container->get(Foo::class);
-        self::assertInstanceOf(Foo::class, $foo);
-        self::assertSame($foo, $container->get(Foo::class));
+        $this->assertInstanceOf(Foo::class, $foo);
+        $this->assertSame($foo, $container->get(Foo::class));
 
         $container->disableAutoWiring()->enableAutoWiring(false);
         $foo = $container->get(Foo::class);
-        self::assertInstanceOf(Foo::class, $foo);
-        self::assertNotSame($foo, $container->get(Foo::class));
+        $this->assertInstanceOf(Foo::class, $foo);
+        $this->assertNotSame($foo, $container->get(Foo::class));
     }
 
     public function testContainerAddsAndGetsFromTag(): void
@@ -144,15 +144,15 @@ class ContainerTest extends TestCase
         $container = new Container();
         $container->add(Foo::class)->addTag('foobar');
         $container->add(Bar::class)->addTag('foobar');
-        self::assertTrue($container->has(Foo::class));
+        $this->assertTrue($container->has(Foo::class));
 
         $arrayOf = $container->get('foobar');
 
-        self::assertTrue($container->has('foobar'));
-        self::assertIsArray($arrayOf);
-        self::assertCount(2, $arrayOf);
-        self::assertInstanceOf(Foo::class, $arrayOf[0]);
-        self::assertInstanceOf(Bar::class, $arrayOf[1]);
+        $this->assertTrue($container->has('foobar'));
+        $this->assertIsArray($arrayOf);
+        $this->assertCount(2, $arrayOf);
+        $this->assertInstanceOf(Foo::class, $arrayOf[0]);
+        $this->assertInstanceOf(Bar::class, $arrayOf[1]);
     }
 
     public function testContainerAddsAndGetsNewFromTag(): void
@@ -160,18 +160,18 @@ class ContainerTest extends TestCase
         $container = new Container();
         $container->add(Foo::class)->addTag('foobar');
         $container->add(Bar::class)->addTag('foobar');
-        self::assertTrue($container->has(Foo::class));
+        $this->assertTrue($container->has(Foo::class));
 
         $arrayOf = $container->get('foobar');
 
-        self::assertTrue($container->has('foobar'));
-        self::assertIsArray($arrayOf);
-        self::assertCount(2, $arrayOf);
-        self::assertInstanceOf(Foo::class, $arrayOf[0]);
-        self::assertInstanceOf(Bar::class, $arrayOf[1]);
+        $this->assertTrue($container->has('foobar'));
+        $this->assertIsArray($arrayOf);
+        $this->assertCount(2, $arrayOf);
+        $this->assertInstanceOf(Foo::class, $arrayOf[0]);
+        $this->assertInstanceOf(Bar::class, $arrayOf[1]);
 
         $arrayOfTwo = $container->getNew('foobar');
-        self::assertNotSame($arrayOfTwo, $arrayOf);
+        $this->assertNotSame($arrayOfTwo, $arrayOf);
     }
 
     public function testContainerAddsAndGetsWithServiceProvider(): void
@@ -192,10 +192,10 @@ class ContainerTest extends TestCase
         $container = new Container();
 
         $container->addServiceProvider($provider);
-        self::assertTrue($container->has(Foo::class));
+        $this->assertTrue($container->has(Foo::class));
 
         $foo = $container->get(Foo::class);
-        self::assertInstanceOf(Foo::class, $foo);
+        $this->assertInstanceOf(Foo::class, $foo);
     }
 
     public function testThrowsWhenServiceProviderLies(): void
@@ -215,7 +215,7 @@ class ContainerTest extends TestCase
         $container = new Container();
 
         $container->addServiceProvider($liar);
-        self::assertTrue($container->has('lie'));
+        $this->assertTrue($container->has('lie'));
 
         $this->expectException(ContainerException::class);
         $container->get('lie');
@@ -227,7 +227,7 @@ class ContainerTest extends TestCase
         $container = new Container();
         $container->delegate($delegate);
         $foo = $container->get(Foo::class);
-        self::assertInstanceOf(Foo::class, $foo);
+        $this->assertInstanceOf(Foo::class, $foo);
     }
 
     public function testContainerThrowsWhenCannotGetService(): void
@@ -235,7 +235,7 @@ class ContainerTest extends TestCase
         $this->expectException(NotFoundException::class);
         $container = new Container();
         $container->disableAutoWiring();
-        self::assertFalse($container->has(Foo::class));
+        $this->assertFalse($container->has(Foo::class));
         $container->get(Foo::class);
     }
 
@@ -244,8 +244,8 @@ class ContainerTest extends TestCase
         $container = new Container();
         $container->add(Foo::class);
         $definition = $container->extend(Foo::class);
-        self::assertSame(Foo::class, $definition->getAlias());
-        self::assertSame(Foo::class, $definition->getConcrete());
+        $this->assertSame(Foo::class, $definition->getAlias());
+        $this->assertSame(Foo::class, $definition->getConcrete());
     }
 
     public function testContainerCanExtendDefinitionFromServiceProvider(): void
@@ -266,8 +266,8 @@ class ContainerTest extends TestCase
         $container = new Container();
         $container->addServiceProvider($provider);
         $definition = $container->extend(Foo::class);
-        self::assertSame(Foo::class, $definition->getAlias());
-        self::assertSame(Foo::class, $definition->getConcrete());
+        $this->assertSame(Foo::class, $definition->getAlias());
+        $this->assertSame(Foo::class, $definition->getConcrete());
     }
 
     public function testContainerThrowsWhenCannotGetDefinitionToExtend(): void
@@ -275,7 +275,7 @@ class ContainerTest extends TestCase
         $this->expectException(NotFoundException::class);
         $container = new Container();
         $container->disableAutoWiring();
-        self::assertFalse($container->has(Foo::class));
+        $this->assertFalse($container->has(Foo::class));
         $container->extend(Foo::class);
     }
 
@@ -286,8 +286,8 @@ class ContainerTest extends TestCase
         $container->add(Foo::class);
         $container->add(Bar::class);
         $foo = $container->get(Foo::class);
-        self::assertInstanceOf(Foo::class, $foo);
-        self::assertInstanceOf(Bar::class, $foo->bar);
+        $this->assertInstanceOf(Foo::class, $foo);
+        $this->assertInstanceOf(Bar::class, $foo->bar);
     }
 
     public function testContainerAwareCannotBeUsedWithoutImplementingInterface(): void
@@ -308,8 +308,8 @@ class ContainerTest extends TestCase
         $nonExistent = 'Cake\Test\TestCase\Container\NonExistent';
         $container->add($nonExistent);
 
-        self::assertTrue($container->has($nonExistent));
-        self::assertSame($nonExistent, $container->get($nonExistent));
+        $this->assertTrue($container->has($nonExistent));
+        $this->assertSame($nonExistent, $container->get($nonExistent));
     }
 
     /**
@@ -324,20 +324,20 @@ class ContainerTest extends TestCase
         $container->add(Foo::class)
             ->addArgument(Bar::class, 'bar')
             ->addArgument('something', 'myString');
-        self::assertTrue($container->has(Foo::class));
+        $this->assertTrue($container->has(Foo::class));
         $foo = $container->get(Foo::class);
-        self::assertInstanceOf(Foo::class, $foo);
-        self::assertInstanceOf(Bar::class, $foo->bar);
-        self::assertSame('something', $foo->myString);
+        $this->assertInstanceOf(Foo::class, $foo);
+        $this->assertInstanceOf(Bar::class, $foo->bar);
+        $this->assertSame('something', $foo->myString);
     }
 
     public function testContainerMakeWithArgs(): void
     {
         $container = new Container();
         $foo = $container->make(Foo::class, ['myString' => 'hello world']);
-        self::assertInstanceOf(Foo::class, $foo);
-        self::assertInstanceOf(Bar::class, $foo->bar);
-        self::assertSame('hello world', $foo->myString);
+        $this->assertInstanceOf(Foo::class, $foo);
+        $this->assertInstanceOf(Bar::class, $foo->bar);
+        $this->assertSame('hello world', $foo->myString);
     }
 
     public function testContainerMakeAlwaysReturnsNewInstance(): void
@@ -345,7 +345,7 @@ class ContainerTest extends TestCase
         $container = new Container();
         $fooOne = $container->make(Foo::class);
         $fooTwo = $container->make(Foo::class);
-        self::assertNotSame($fooOne, $fooTwo);
+        $this->assertNotSame($fooOne, $fooTwo);
     }
 
     public function testInterfaceToImplementationUsesExistingDefinition(): void
@@ -361,9 +361,9 @@ class ContainerTest extends TestCase
         $barFromInterface = $container->get(BarInterface::class);
         $barDirect = $container->get(Bar::class);
 
-        self::assertInstanceOf(Bar::class, $barFromInterface);
+        $this->assertInstanceOf(Bar::class, $barFromInterface);
         // Should be the same instance because Bar is shared
-        self::assertSame($barDirect, $barFromInterface);
+        $this->assertSame($barDirect, $barFromInterface);
     }
 
     public function testHasDefinitionOnlyChecksExplicitDefinitions(): void
@@ -372,12 +372,12 @@ class ContainerTest extends TestCase
         $container->add(Foo::class);
 
         // hasDefinition should return true for explicitly added definitions
-        self::assertTrue($container->hasDefinition(Foo::class));
+        $this->assertTrue($container->hasDefinition(Foo::class));
 
         // hasDefinition should return false for autowirable classes not explicitly added
-        self::assertFalse($container->hasDefinition(Bar::class));
+        $this->assertFalse($container->hasDefinition(Bar::class));
 
         // but has() should return true because autowiring can resolve it
-        self::assertTrue($container->has(Bar::class));
+        $this->assertTrue($container->has(Bar::class));
     }
 }

@@ -64,13 +64,13 @@ class ArgumentResolverTest extends TestCase
         $container
             ->expects($this->once())
             ->method('has')
-            ->with(self::equalTo('alias1'))
+            ->with('alias1')
             ->willReturn(true);
 
         $container
             ->expects($this->once())
             ->method('get')
-            ->with(self::equalTo('alias1'))
+            ->with('alias1')
             ->willReturn(new StringArgument('value1'));
 
         /** @var Container $container */
@@ -78,8 +78,8 @@ class ArgumentResolverTest extends TestCase
 
         $args = $resolver->resolveArguments(['alias1', new StringArgument('value2')]);
 
-        self::assertSame('value1', $args[0]);
-        self::assertSame('value2', $args[1]);
+        $this->assertSame('value1', $args[0]);
+        $this->assertSame('value2', $args[1]);
     }
 
     public function testResolverResolvesArgumentsViaReflection(): void
@@ -117,9 +117,9 @@ class ArgumentResolverTest extends TestCase
 
         $args = $resolver->reflectArguments($method, ['param3' => 'value3']);
 
-        self::assertSame('classObject', $args[0]);
-        self::assertSame('value2', $args[1]);
-        self::assertSame('value3', $args[2]);
+        $this->assertSame('classObject', $args[0]);
+        $this->assertSame('value2', $args[1]);
+        $this->assertSame('value3', $args[2]);
     }
 
     public function testResolvesDefaultValueArgument(): void
@@ -130,7 +130,7 @@ class ArgumentResolverTest extends TestCase
         };
 
         $result = $resolver->reflectArguments(new ReflectionClass(Baz::class)->getConstructor());
-        self::assertSame([null], $result);
+        $this->assertSame([null], $result);
     }
 
     public function testResolverThrowsExceptionWhenReflectionDoesNotResolve(): void
