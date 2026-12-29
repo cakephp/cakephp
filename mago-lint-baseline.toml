@@ -2228,15 +2228,9 @@ count = 1
 
 [[issues]]
 file = "tests/TestCase/Collection/CollectionTest.php"
-code = "no-redundant-math"
-message = "Redundant multiplication by `-1`: multiplication by -1 is equivalent to negation."
-count = 2
-
-[[issues]]
-file = "tests/TestCase/Collection/CollectionTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
-count = 40
+count = 38
 
 [[issues]]
 file = "tests/TestCase/Collection/CollectionTest.php"
@@ -2248,7 +2242,7 @@ count = 17
 file = "tests/TestCase/Collection/CollectionTest.php"
 code = "prefer-static-closure"
 message = "This closure does not use `$this` and should be declared static."
-count = 52
+count = 50
 
 [[issues]]
 file = "tests/TestCase/Collection/Iterator/ExtractIteratorTest.php"
@@ -2270,15 +2264,9 @@ count = 6
 
 [[issues]]
 file = "tests/TestCase/Collection/Iterator/SortIteratorTest.php"
-code = "no-redundant-math"
-message = "Redundant multiplication by `-1`: multiplication by -1 is equivalent to negation."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Collection/Iterator/SortIteratorTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
-count = 5
+count = 4
 
 [[issues]]
 file = "tests/TestCase/Collection/Iterator/SortIteratorTest.php"
@@ -2290,7 +2278,7 @@ count = 2
 file = "tests/TestCase/Collection/Iterator/SortIteratorTest.php"
 code = "prefer-static-closure"
 message = "This closure does not use `$this` and should be declared static."
-count = 5
+count = 4
 
 [[issues]]
 file = "tests/TestCase/Collection/Iterator/TreeIteratorTest.php"
