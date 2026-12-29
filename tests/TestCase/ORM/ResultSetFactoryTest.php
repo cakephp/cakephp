@@ -205,6 +205,22 @@ class ResultSetFactoryTest extends TestCase
         $this->assertNotEmpty($results);
     }
 
+    public function testMatchingWithNestedContain(): void
+    {
+        $comments = $this->getTableLocator()->get('Comments');
+        $comments->belongsTo('Commenters', ['className' => 'Authors', 'foreignKey' => 'user_id']);
+        $comments->belongsTo('Articles')->getTarget()->belongsTo('Authors');
+
+        $result = $comments->find()
+            ->matching('Commenters')
+            ->contain('Articles.Authors')
+            ->where(['Comments.id' => 1])
+            ->firstOrFail();
+
+        $this->assertSame('nate', $result->_matchingData['Commenters']->name);
+        $this->assertSame('mariano', $result->article->author->name);
+    }
+
     /**
      * Test that associations have source() correctly set.
      */
