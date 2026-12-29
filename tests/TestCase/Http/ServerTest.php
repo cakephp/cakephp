@@ -385,6 +385,22 @@ class ServerTest extends TestCase
         $this->assertInstanceOf(ResponseInterface::class, $server->run($request));
     }
 
+    public function testTerminateAfterExternalEmission(): void
+    {
+        $server = new Server(new MiddlewareApplication($this->config));
+        $request = new ServerRequest();
+        $response = new Response();
+        $received = [];
+        $server->getEventManager()->on(
+            'Server.terminate',
+            static function ($event, $request, $response) use (&$received): void {
+                $received[] = [$request, $response];
+            },
+        );
+        $server->terminate($request, $response);
+        $this->assertSame([[$request, $response]], $received);
+    }
+
     public function testTerminateEvent(): void
     {
         $request = new ServerRequest();

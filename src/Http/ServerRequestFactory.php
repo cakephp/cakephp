@@ -25,6 +25,7 @@ use Cake\Http\Exception\BadRequestException;
 use Cake\Utility\Hash;
 use InvalidArgumentException;
 use Psr\Http\Message\ServerRequestFactoryInterface;
+use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\UploadedFileInterface;
 use Psr\Http\Message\UriInterface;
 
@@ -37,6 +38,61 @@ use Psr\Http\Message\UriInterface;
  */
 class ServerRequestFactory implements ServerRequestFactoryInterface
 {
+    /**
+     * Adapt a PSR-7 request without reading the body stream or replacing request globals.
+     */
+    public static function fromPsr7(ServerRequestInterface $source, ?Session $session = null): ServerRequest
+    {
+        if ($source instanceof ServerRequest && $session === null) {
+            return $source;
+        }
+
+        $uri = $source->getUri();
+        $server = $source->getServerParams();
+        // PSR-7 middleware may have removed or replaced headers since the request was created.
+        foreach ($server as $key => $value) {
+            if (is_string($key) && (str_starts_with($key, 'HTTP_') || str_starts_with($key, 'CONTENT_'))) {
+                unset($server[$key]);
+            }
+        }
+        $server['REQUEST_METHOD'] = $source->getMethod();
+        $server['REQUEST_URI'] = $source->getRequestTarget();
+        $server['QUERY_STRING'] = $uri->getQuery();
+        $secure = $uri->getScheme() === 'https';
+        $server['HTTPS'] = $secure ? 'on' : '';
+        $defaultPort = $secure ? 443 : 80;
+        $server['SERVER_PORT'] = (string)($uri->getPort() ?? $defaultPort);
+        $server['HTTP_HOST'] = $uri->getHost();
+        if ($uri->getPort() !== null) {
+            $server['HTTP_HOST'] .= ':' . $uri->getPort();
+        }
+
+        $request = new ServerRequest([
+            'environment' => $server,
+            'uri' => $uri,
+            'session' => $session ?? Session::create((array)Configure::read('Session')),
+            'query' => $source->getQueryParams(),
+            'post' => $source->getParsedBody(),
+            'cookies' => $source->getCookieParams(),
+            'webroot' => '/',
+            'input' => '',
+        ]);
+        $request = $request->withBody($source->getBody())
+            ->withProtocolVersion($source->getProtocolVersion())
+            ->withRequestTarget($server['REQUEST_URI']);
+        foreach ($source->getHeaders() as $name => $values) {
+            $request = $request->withHeader($name, $values);
+        }
+        foreach ($source->getAttributes() as $name => $value) {
+            // These attributes are managed by CakePHP and must match its session and URI.
+            if (!in_array($name, ['session', 'flash', 'here'], true)) {
+                $request = $request->withAttribute($name, $value);
+            }
+        }
+
+        return static::marshalFiles($source->getUploadedFiles(), $request);
+    }
+
     /**
      * Create a request from the supplied superglobal values.
      *

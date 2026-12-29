@@ -25,9 +25,11 @@ use Cake\Http\UploadedFile;
 use Cake\Http\Uri;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
+use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\UploadedFileInterface;
 use Uri\Rfc3986\Uri as Rfc3986Uri;
 
@@ -36,6 +38,47 @@ use Uri\Rfc3986\Uri as Rfc3986Uri;
  */
 class ServerRequestFactoryTest extends TestCase
 {
+    public function testFromPsr7(): void
+    {
+        $source = Mockery::mock(ServerRequestInterface::class);
+        $body = new ServerRequest(['input' => 'raw'])->getBody();
+        $file = Mockery::mock(UploadedFileInterface::class);
+        $source->allows([
+            'getMethod' => 'PATCH',
+            'getUri' => new Uri(new Rfc3986Uri('https://example.org:8443/path?q=1')),
+            'getServerParams' => ['REMOTE_ADDR' => '127.0.0.1', 'HTTP_AUTHORIZATION' => 'old'],
+            'getProtocolVersion' => '2',
+            'getHeaders' => ['X-Test' => ['one', 'two']],
+            'getRequestTarget' => '/path?q=1',
+            'getBody' => $body,
+            'getParsedBody' => ['title' => 'new'],
+            'getQueryParams' => ['q' => '1'],
+            'getCookieParams' => ['key' => 'value'],
+            'getAttributes' => ['tenant' => 42],
+            'getUploadedFiles' => ['image' => $file],
+        ]);
+
+        $session = new Session();
+        $request = ServerRequestFactory::fromPsr7($source, $session);
+        $this->assertSame($session, $request->getSession());
+        $this->assertSame('PATCH', $request->getMethod());
+        $this->assertSame('https', $request->scheme());
+        $this->assertSame('example.org:8443', $request->host());
+        $this->assertSame('8443', $request->port());
+        $this->assertSame('127.0.0.1', $request->clientIp());
+        $this->assertSame('2', $request->getProtocolVersion());
+        $this->assertSame('/path?q=1', $request->getRequestTarget());
+        $this->assertSame(['one', 'two'], $request->getHeader('X-Test'));
+        $this->assertFalse($request->hasHeader('Authorization'));
+        $this->assertSame($body, $request->getBody());
+        $this->assertSame('new', $request->getData('title'));
+        $this->assertSame('1', $request->getQuery('q'));
+        $this->assertSame('value', $request->getCookie('key'));
+        $this->assertSame(42, $request->getAttribute('tenant'));
+        $this->assertSame($file, $request->getUploadedFile('image'));
+        $this->assertSame($file, $request->getData('image'));
+    }
+
     public function testCreateServerRequestWithAdaptedNativeUri(): void
     {
         $request = new ServerRequestFactory()->createServerRequest('GET', new Uri(new Rfc3986Uri('https://example.com/a%2fb')));

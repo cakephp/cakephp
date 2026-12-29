@@ -136,6 +136,14 @@ class Server implements EventDispatcherInterface
         if (!$request) {
             $request = Router::getRequest();
         }
+        $this->terminate($request, $response);
+    }
+
+    /**
+     * Dispatch the termination event after a runtime has sent the response.
+     */
+    public function terminate(?ServerRequestInterface $request, ResponseInterface $response): void
+    {
         $this->dispatchEvent('Server.terminate', compact('request', 'response'));
     }
 
