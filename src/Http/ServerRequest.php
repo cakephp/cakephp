@@ -1055,7 +1055,7 @@ class ServerRequest implements ServerRequestInterface
         }
 
         $segments = explode('.', $host);
-        $domain = array_slice($segments, -1 * ($tldLength + 1));
+        $domain = array_slice($segments, -($tldLength + 1));
 
         return implode('.', $domain);
     }
@@ -1076,7 +1076,7 @@ class ServerRequest implements ServerRequestInterface
 
         $segments = explode('.', $host);
 
-        return array_slice($segments, 0, -1 * ($tldLength + 1));
+        return array_slice($segments, 0, -($tldLength + 1));
     }
 
     /**

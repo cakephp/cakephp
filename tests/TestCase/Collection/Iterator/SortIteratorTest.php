@@ -59,9 +59,7 @@ class SortIteratorTest extends TestCase
     public function testSortNumbersCustom(): void
     {
         $items = new ArrayObject([3, 5, 1, 2, 4]);
-        $callback = function (int $a): int {
-            return $a * -1;
-        };
+        $callback = static fn(int $a): int => -$a;
         $sorted = new SortIterator($items, $callback);
         $expected = range(1, 5);
         $this->assertEquals($expected, $sorted->toList());

@@ -548,9 +548,7 @@ class CollectionTest extends TestCase
     public function testMaxCallback(iterable $items): void
     {
         $collection = new Collection($items);
-        $callback = function (array $e): int {
-            return $e['a']['b']['c'] * -1;
-        };
+        $callback = static fn(array $e): int => -$e['a']['b']['c'];
         $this->assertEquals(['a' => ['b' => ['c' => 4]]], $collection->max($callback));
     }
 
@@ -561,9 +559,10 @@ class CollectionTest extends TestCase
     public function testMaxCallable(iterable $items): void
     {
         $collection = new Collection($items);
-        $this->assertEquals(['a' => ['b' => ['c' => 4]]], $collection->max(function (array $e): int {
-            return $e['a']['b']['c'] * -1;
-        }));
+        $this->assertEquals(
+            ['a' => ['b' => ['c' => 4]]],
+            $collection->max(static fn(array $e): int => -$e['a']['b']['c']),
+        );
     }
 
     /**
