@@ -59,7 +59,7 @@ class DtoMapper
     /**
      * Cached reflection info per class.
      *
-     * @var array<string, array{params: array<string, array{name: string, nullable: bool, hasDefault: bool, default: mixed, dtoClass: class-string|null, collectionOf: class-string|null}>}>
+     * @var array<string, array{params: array<string, array{name: string, nullable: bool, hasDefault: bool, dtoClass: class-string|null, collectionOf: class-string|null}>}>
      */
     protected static array $cache = [];
 
@@ -95,15 +95,9 @@ class DtoMapper
                 }
 
                 $args[$name] = $value;
-            } elseif (array_key_exists($name, $data)) {
-                // Value is explicitly null in data
-                $args[$name] = null;
-            } elseif ($paramInfo['hasDefault']) {
-                $args[$name] = $paramInfo['default'];
-            } elseif ($paramInfo['nullable']) {
+            } elseif (array_key_exists($name, $data) || (!$paramInfo['hasDefault'] && $paramInfo['nullable'])) {
                 $args[$name] = null;
             }
-            // If required and not provided, let PHP throw the error
         }
 
         return new $dtoClass(...$args);
@@ -113,7 +107,7 @@ class DtoMapper
      * Get cached class info via reflection.
      *
      * @param class-string $class The class to analyze
-     * @return array{params: array<string, array{name: string, nullable: bool, hasDefault: bool, default: mixed, dtoClass: class-string|null, collectionOf: class-string|null}>}
+     * @return array{params: array<string, array{name: string, nullable: bool, hasDefault: bool, dtoClass: class-string|null, collectionOf: class-string|null}>}
      */
     protected function getClassInfo(string $class): array
     {
@@ -140,7 +134,7 @@ class DtoMapper
      * Analyze a constructor parameter for DTO mapping info.
      *
      * @param \ReflectionParameter $param The parameter to analyze
-     * @return array{name: string, nullable: bool, hasDefault: bool, default: mixed, dtoClass: class-string|null, collectionOf: class-string|null}
+     * @return array{name: string, nullable: bool, hasDefault: bool, dtoClass: class-string|null, collectionOf: class-string|null}
      */
     protected function analyzeParameter(ReflectionParameter $param): array
     {
@@ -150,7 +144,6 @@ class DtoMapper
             'name' => $param->getName(),
             'nullable' => $param->allowsNull(),
             'hasDefault' => $param->isDefaultValueAvailable(),
-            'default' => $param->isDefaultValueAvailable() ? $param->getDefaultValue() : null,
             'dtoClass' => null,
             'collectionOf' => null,
         ];
