@@ -185,7 +185,7 @@ class AttributeCollection implements IteratorAggregate, Countable
      */
     public function count(): int
     {
-        return count($this->getActiveIds());
+        return count($this->activeIds ?? $this->data);
     }
 
     /**
@@ -193,12 +193,9 @@ class AttributeCollection implements IteratorAggregate, Countable
      */
     public function first(): ?AttributeInfo
     {
-        $ids = $this->getActiveIds();
-        if ($ids === []) {
-            return null;
-        }
+        $id = $this->activeIds === null ? array_key_first($this->data) : array_first($this->activeIds);
 
-        return $this->hydrate(array_first($ids));
+        return $id === null ? null : $this->hydrate($id);
     }
 
     /**
