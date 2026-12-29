@@ -31,7 +31,7 @@ class SimplePaginatorTest extends NumericPaginatorTest
 
         Configure::write('App.namespace', 'TestApp');
 
-        $this->Paginator = new class extends SimplePaginator {
+        $this->Paginator = new class () extends SimplePaginator {
             public function getDefaults(string $alias, array $settings): array
             {
                 return parent::getDefaults($alias, $settings);

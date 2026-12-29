@@ -119,7 +119,7 @@ class ModelAwareTraitTest extends TestCase
         $stub = new Stub();
         $stub->setProps('Articles');
 
-        $table = new class extends Table {
+        $table = new class () extends Table {
             public function getAlias(): string
             {
                 return 'Magic';
@@ -135,7 +135,7 @@ class ModelAwareTraitTest extends TestCase
         $this->assertSame('Magic', $result->getAlias());
 
         $locator = new StubFactory();
-        $table2 = new class extends Table {
+        $table2 = new class () extends Table {
             public function getAlias(): string
             {
                 return 'Foo';

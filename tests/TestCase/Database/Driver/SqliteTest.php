@@ -45,7 +45,7 @@ class SqliteTest extends TestCase
     {
         $this->skipIf(!extension_loaded('pdo_sqlite'), 'Skipping as SQLite extension is missing');
 
-        $driver = new class extends Sqlite {
+        $driver = new class () extends Sqlite {
             public function getConnection(): ?PDO
             {
                 return $this->pdo;

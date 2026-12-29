@@ -112,7 +112,7 @@ class AssociationsNormalizerTraitTest extends TestCase
     #[DataProvider('normalizeAssociationsProvider')]
     public function testNormalizeAssociations(array|string $associations, array $expected): void
     {
-        $normalizer = new class {
+        $normalizer = new class () {
             use AssociationsNormalizerTrait {
                 normalizeAssociations as public;
             }

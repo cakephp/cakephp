@@ -78,8 +78,8 @@ class JsonStreamResponse extends AbstractStreamResponse
     /**
      * Default JSON encoding flags (consistent with JsonView).
      */
-    public const int DEFAULT_JSON_FLAGS =
-        JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_THROW_ON_ERROR;
+    public const int DEFAULT_JSON_FLAGS
+        = JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_THROW_ON_ERROR;
 
     /**
      * JSON format constant.

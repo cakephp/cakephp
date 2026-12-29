@@ -138,7 +138,7 @@ class DefinitionAggregateTest extends TestCase
 
     public function testHasTagRespectsCustomIterator(): void
     {
-        $aggregate = new class extends DefinitionAggregate {
+        $aggregate = new class () extends DefinitionAggregate {
             public function getIterator(): Generator
             {
                 yield 'visible' => $this->definitions['visible'];

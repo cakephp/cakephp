@@ -76,8 +76,8 @@ class Parser
                         continue;
                     }
                     assert(
-                        class_exists($className) || interface_exists($className) ||
-                        trait_exists($className) || enum_exists($className),
+                        class_exists($className) || interface_exists($className)
+                        || trait_exists($className) || enum_exists($className),
                     );
                     $reflection = new ReflectionClass($className);
 

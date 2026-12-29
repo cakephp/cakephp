@@ -111,8 +111,8 @@ class WhenThenExpression implements ExpressionInterface
                 && !is_array($type)
             ) {
                 throw new InvalidArgumentException(sprintf(
-                    'When using an array for the `$when` argument, the `$type` argument must be an ' .
-                    'array too, `%s` given.',
+                    'When using an array for the `$when` argument, the `$type` argument must be an '
+                    . 'array too, `%s` given.',
                     get_debug_type($type),
                 ));
             }
@@ -133,8 +133,8 @@ class WhenThenExpression implements ExpressionInterface
                 && !is_string($type)
             ) {
                 throw new InvalidArgumentException(sprintf(
-                    'When using a non-array value for the `$when` argument, the `$type` argument must ' .
-                    'be a string, `%s` given.',
+                    'When using a non-array value for the `$when` argument, the `$type` argument must '
+                    . 'be a string, `%s` given.',
                     get_debug_type($type),
                 ));
             }
@@ -170,8 +170,8 @@ class WhenThenExpression implements ExpressionInterface
             || $result instanceof Closure)
         ) {
             throw new InvalidArgumentException(sprintf(
-                'The `$result` argument must be either `null`, a scalar value, an object, ' .
-                'or an instance of `\%s`, `%s` given.',
+                'The `$result` argument must be either `null`, a scalar value, an object, '
+                . 'or an instance of `\%s`, `%s` given.',
                 ExpressionInterface::class,
                 get_debug_type($result),
             ));

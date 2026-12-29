@@ -49,7 +49,7 @@ class DecimalTypeTest extends TestCase
     {
         parent::setUp();
         $this->type = new DecimalType();
-        $this->driver = new class extends Driver {
+        $this->driver = new class () extends Driver {
             use BaseDriverTrait;
         };
         $this->numberClass = DecimalType::$numberClass;

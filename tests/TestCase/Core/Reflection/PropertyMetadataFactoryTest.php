@@ -29,7 +29,7 @@ class PropertyMetadataFactoryTest extends TestCase
      */
     public function testForClassIndexesInstancePropertyDeclarations(): void
     {
-        $child = new class extends PropertyMetadataParent {
+        $child = new class () extends PropertyMetadataParent {
             /**
              * Redeclare the parent's title property.
              */
@@ -52,7 +52,7 @@ class PropertyMetadataFactoryTest extends TestCase
      */
     public function testForClassCachesDeclarationsByClass(): void
     {
-        $child = new class extends PropertyMetadataParent {
+        $child = new class () extends PropertyMetadataParent {
             /**
              * A property specific to this subclass.
              */

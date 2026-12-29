@@ -205,7 +205,7 @@ class PathTest extends TestCase
 
     public function testGlobToRegexUsesSubclassNormalize(): void
     {
-        $subclass = new class extends Path {
+        $subclass = new class () extends Path {
             /**
              * Normalizes a path to upper case.
              *

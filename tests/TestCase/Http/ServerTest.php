@@ -77,8 +77,7 @@ class ServerTest extends TestCase
     public function testAppGetSet(): void
     {
         $eventManager = new EventManager();
-        $app = new class ($this->config, $eventManager) extends BaseApplication
-        {
+        $app = new class ($this->config, $eventManager) extends BaseApplication {
             public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
             {
                 return $middlewareQueue;
@@ -291,8 +290,7 @@ class ServerTest extends TestCase
      */
     public function testEventManagerProxies(): void
     {
-        $app = new class ($this->config) extends BaseApplication
-        {
+        $app = new class ($this->config) extends BaseApplication {
             public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
             {
                 return $middlewareQueue;
@@ -308,7 +306,7 @@ class ServerTest extends TestCase
      */
     public function testGetEventManagerNonEventedApplication(): void
     {
-        $app = new class implements HttpApplicationInterface {
+        $app = new class () implements HttpApplicationInterface {
             public function bootstrap(): void
             {
             }
@@ -333,7 +331,7 @@ class ServerTest extends TestCase
      */
     public function testSetEventManagerNonEventedApplication(): void
     {
-        $app = new class implements HttpApplicationInterface {
+        $app = new class () implements HttpApplicationInterface {
             public function bootstrap(): void
             {
             }
@@ -362,7 +360,7 @@ class ServerTest extends TestCase
      */
     public function testAppWithoutContainerApplicationInterface(): void
     {
-        $app = new class implements HttpApplicationInterface {
+        $app = new class () implements HttpApplicationInterface {
             public function bootstrap(): void
             {
             }
@@ -400,7 +398,7 @@ class ServerTest extends TestCase
             },
         );
 
-        $emitter = new class extends ResponseEmitter {
+        $emitter = new class () extends ResponseEmitter {
             public function emit(ResponseInterface $response, $stream = null): void
             {
             }

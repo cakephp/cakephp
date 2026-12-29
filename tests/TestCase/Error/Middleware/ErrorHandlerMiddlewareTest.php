@@ -93,8 +93,7 @@ class ErrorHandlerMiddlewareTest extends TestCase
         $factory = function ($exception): ExceptionRendererInterface {
             $this->assertInstanceOf('LogicException', $exception);
 
-            return new class implements ExceptionRendererInterface
-            {
+            return new class () implements ExceptionRendererInterface {
                 public function render(): Response
                 {
                     return new Response();
@@ -360,7 +359,7 @@ class ErrorHandlerMiddlewareTest extends TestCase
     {
         $request = ServerRequestFactory::fromGlobals();
 
-        $factory = fn(): ExceptionRendererInterface => new class implements ExceptionRendererInterface {
+        $factory = fn(): ExceptionRendererInterface => new class () implements ExceptionRendererInterface {
             public function render(): ResponseInterface|string
             {
                 throw new LogicException('Rendering failed');

@@ -275,7 +275,7 @@ TEXT;
 
     public function testExportVarTypedProperty(): void
     {
-        $obj = new class {
+        $obj = new class () {
             protected string $field;
         };
         $out = Debugger::exportVar($obj);
@@ -603,8 +603,8 @@ TEXT;
         $result = Debugger::trace(['format' => 'shortPoints']);
         $this->assertIsArray($result);
         $this->assertEquals(
-            'CORE' . DS . 'vendor' . DS . 'phpunit' . DS . 'phpunit' . DS . 'src' . DS .
-                'Framework' . DS . 'TestCase.php',
+            'CORE' . DS . 'vendor' . DS . 'phpunit' . DS . 'phpunit' . DS . 'src' . DS
+                . 'Framework' . DS . 'TestCase.php',
             $result[0]['file'],
         );
     }

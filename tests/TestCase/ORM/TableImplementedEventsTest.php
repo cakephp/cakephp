@@ -25,7 +25,7 @@ class TableImplementedEventsTest extends TestCase
      */
     public function testImplementedEvents(): void
     {
-        $table = new class extends Table {
+        $table = new class () extends Table {
             public function buildValidator(): void
             {
             }
@@ -74,7 +74,7 @@ class TableImplementedEventsTest extends TestCase
 
     public function testImplementedEventsWithTableEventsTrait(): void
     {
-        $table = new class extends Table {
+        $table = new class () extends Table {
             use TableEventsTrait;
         };
         $result = $table->implementedEvents();

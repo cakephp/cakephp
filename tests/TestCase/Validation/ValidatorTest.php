@@ -1560,7 +1560,7 @@ class ValidatorTest extends TestCase
      */
     public function testMethodsWithExtraArguments(): void
     {
-        $thing = new class {
+        $thing = new class () {
             public $args = [];
 
             public function isCool($data, $a, $b, $context): string
@@ -3086,7 +3086,7 @@ class ValidatorTest extends TestCase
 
     protected function getValidator(): Validator
     {
-        $thing = new class {
+        $thing = new class () {
             public $args = [];
 
             public function isCool($data, $context): string

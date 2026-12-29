@@ -272,14 +272,14 @@ class Hash
                 if (!preg_match($val, $prop)) {
                     return false;
                 }
-                // phpcs:disable
+            // phpcs:disable
             } elseif (
-                ($op === '=' && $prop != $val) ||
-                ($op === '!=' && $prop == $val) ||
-                ($op === '>' && $prop <= $val) ||
-                ($op === '<' && $prop >= $val) ||
-                ($op === '>=' && $prop < $val) ||
-                ($op === '<=' && $prop > $val)
+                ($op === '=' && $prop != $val)
+                || ($op === '!=' && $prop == $val)
+                || ($op === '>' && $prop <= $val)
+                || ($op === '<' && $prop >= $val)
+                || ($op === '>=' && $prop < $val)
+                || ($op === '<=' && $prop > $val)
                 // phpcs:enable
             ) {
                 return false;

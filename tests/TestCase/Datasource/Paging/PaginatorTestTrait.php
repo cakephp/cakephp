@@ -43,7 +43,7 @@ trait PaginatorTestTrait
 
         Configure::write('App.namespace', 'TestApp');
 
-        $this->Paginator = new class extends NumericPaginator {
+        $this->Paginator = new class () extends NumericPaginator {
             public function getDefaults(string $alias, array $settings): array
             {
                 return parent::getDefaults($alias, $settings);
