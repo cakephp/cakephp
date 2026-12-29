@@ -10,6 +10,7 @@ use Cake\Container\Definition\DefinitionInterface;
 use Cake\Container\Exception\NotFoundException;
 use Cake\Test\TestCase\Container\Asset\Bar;
 use Cake\Test\TestCase\Container\Asset\Foo;
+use Generator;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 
@@ -133,6 +134,21 @@ class DefinitionAggregateTest extends TestCase
 
         $resolved = $aggregate->resolve('alias2');
         self::assertSame($definition2, $resolved);
+    }
+
+    public function testHasTagRespectsCustomIterator(): void
+    {
+        $aggregate = new class extends DefinitionAggregate {
+            public function getIterator(): Generator
+            {
+                yield 'visible' => $this->definitions['visible'];
+            }
+        };
+        $aggregate->add('visible', Foo::class)->addTag('first');
+        $aggregate->add('hidden', Bar::class)->addTag('second');
+
+        self::assertTrue($aggregate->hasTag('first'));
+        self::assertFalse($aggregate->hasTag('second'));
     }
 
     public function testAggregateCanResolveArrayOfTaggedDefinitions(): void
