@@ -97,7 +97,7 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
     /**
      * Share one registry between a controller and its components for each dispatch.
      */
-    private function createComponentRegistry(): ComponentRegistry
+    protected function createComponentRegistry(): ComponentRegistry
     {
         $container = $this->container;
         if (!$container->hasDefinition(ComponentRegistry::class)) {
