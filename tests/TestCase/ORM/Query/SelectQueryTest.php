@@ -975,7 +975,7 @@ class SelectQueryTest extends TestCase
         $result = $query->clause('where');
         $this->assertEquals($expected, $result);
 
-        $this->assertEquals(1, $query->clause('limit'));
+        $this->assertSame(1, $query->clause('limit'));
 
         $expected = expr(['a > b'], $typeMap);
         $result = $query->clause('join');
@@ -986,7 +986,7 @@ class SelectQueryTest extends TestCase
         $expected = new OrderByExpression(['a' => 'ASC']);
         $this->assertEquals($expected, $query->clause('order'));
 
-        $this->assertEquals(5, $query->clause('offset'));
+        $this->assertSame(5, $query->clause('offset'));
         $this->assertEquals(['field_a'], $query->clause('group'));
 
         $expected = expr($options['having'], $typeMap);
@@ -1037,8 +1037,8 @@ class SelectQueryTest extends TestCase
             'limit' => 5,
         ];
         $query->applyOptions($opts);
-        $this->assertEquals(5, $query->clause('limit'));
-        $this->assertEquals(10, $query->clause('offset'));
+        $this->assertSame(5, $query->clause('limit'));
+        $this->assertSame(10, $query->clause('offset'));
     }
 
     /**
@@ -1186,7 +1186,7 @@ class SelectQueryTest extends TestCase
         $query = new SelectQuery($table);
         $result = $query->select(['id'])->enableHydration(false)->first();
         $this->assertEquals(['id' => 1], $result);
-        $this->assertEquals(1, $query->clause('limit'));
+        $this->assertSame(1, $query->clause('limit'));
         $result = $query->select(['id'])->first();
         $this->assertEquals(['id' => 1], $result);
     }
@@ -1202,7 +1202,7 @@ class SelectQueryTest extends TestCase
 
         $first = $query->enableHydration(false)->first();
         $this->assertEquals(['id' => 1], $first);
-        $this->assertEquals(1, $query->clause('limit'));
+        $this->assertSame(1, $query->clause('limit'));
     }
 
     /**
@@ -1239,7 +1239,7 @@ class SelectQueryTest extends TestCase
             ->mapReduce($map, $reduce);
 
         $first = $query->first();
-        $this->assertEquals(1, $first);
+        $this->assertSame(1, $first);
     }
 
     /**
@@ -1269,8 +1269,8 @@ class SelectQueryTest extends TestCase
         $this->assertContainsOnlyInstancesOf(Entity::class, $results);
 
         $first = $results[0];
-        $this->assertEquals(1, $first->id);
-        $this->assertEquals(1, $first->author_id);
+        $this->assertSame(1, $first->id);
+        $this->assertSame(1, $first->author_id);
         $this->assertSame('First Article', $first->title);
         $this->assertSame('First Article Body', $first->body);
         $this->assertSame('Y', $first->published);
@@ -1505,8 +1505,8 @@ class SelectQueryTest extends TestCase
         $this->assertContainsOnlyInstancesOf($class, $results);
 
         $first = $results[0];
-        $this->assertEquals(1, $first->id);
-        $this->assertEquals(1, $first->author_id);
+        $this->assertSame(1, $first->id);
+        $this->assertSame(1, $first->author_id);
         $this->assertSame('First Article', $first->title);
         $this->assertSame('First Article Body', $first->body);
         $this->assertSame('Y', $first->published);
@@ -1591,7 +1591,7 @@ class SelectQueryTest extends TestCase
 
         $result = $query->all();
         $this->assertCount(1, $result);
-        $this->assertEquals(2, $result->first()->id);
+        $this->assertSame(2, $result->first()->id);
     }
 
     /**
@@ -2225,8 +2225,8 @@ class SelectQueryTest extends TestCase
                 ],
             ]);
         $result = $query->toArray();
-        $this->assertEquals(1, $result[0]->article->id);
-        $this->assertEquals(1, $result[1]->article->id);
+        $this->assertSame(1, $result[0]->article->id);
+        $this->assertSame(1, $result[1]->article->id);
 
         $articles = $this->getTableLocator()->get('Articles');
         $articles->belongsTo('Authors');
@@ -2241,7 +2241,7 @@ class SelectQueryTest extends TestCase
                 ],
             ]);
         $result = $query->toArray();
-        $this->assertEquals(1, $result[0]->author->id);
+        $this->assertSame(1, $result[0]->author->id);
     }
 
     /**
@@ -2761,11 +2761,11 @@ class SelectQueryTest extends TestCase
 
         // The primary key should have been automatically added even though we didn't select it
         $this->assertTrue($result->author->has('id'));
-        $this->assertEquals(1, $result->author->id);
+        $this->assertSame(1, $result->author->id);
 
         // The name field we selected should also be present
         $this->assertTrue($result->author->has('name'));
-        $this->assertEquals('mariano', $result->author->name);
+        $this->assertSame('mariano', $result->author->name);
     }
 
     /**
@@ -3506,7 +3506,7 @@ class SelectQueryTest extends TestCase
         });
         $query->bind(':author', 1, 'integer');
         $this->assertSame(1, $query->count());
-        $this->assertEquals(3, $query->first()->id);
+        $this->assertSame(3, $query->first()->id);
     }
 
     /**
@@ -3527,7 +3527,7 @@ class SelectQueryTest extends TestCase
             ])
             ->toArray();
         $this->assertCount(1, $articles);
-        $this->assertEquals(3, $articles[0]->author->id);
+        $this->assertSame(3, $articles[0]->author->id);
     }
 
     /**
@@ -3551,7 +3551,7 @@ class SelectQueryTest extends TestCase
             ])
             ->toArray();
         $this->assertCount(3, $articles);
-        $this->assertEquals(3, $articles[1]->author->id);
+        $this->assertSame(3, $articles[1]->author->id);
 
         $this->assertNull($articles[0]->author);
         $this->assertNull($articles[2]->author);
@@ -3563,22 +3563,20 @@ class SelectQueryTest extends TestCase
      */
     public function testMatchingWithContain(): void
     {
-        $query = new SelectQuery($this->table);
         $table = $this->getTableLocator()->get('authors');
         $table->hasMany('articles');
         $this->getTableLocator()->get('articles')->belongsToMany('tags');
 
-        $result = $query->setRepository($table)
-            ->select()
+        $result = $table->find()
             ->matching('articles.tags', function ($q) {
                 return $q->where(['tags.id' => 2]);
             })
             ->contain('articles')
             ->first();
 
-        $this->assertEquals(1, $result->id);
+        $this->assertSame(1, $result->id);
         $this->assertCount(2, $result->articles);
-        $this->assertEquals(2, $result->_matchingData['tags']->id);
+        $this->assertSame(2, $result->_matchingData['tags']->id);
     }
 
     /**
@@ -3597,9 +3595,9 @@ class SelectQueryTest extends TestCase
             ->contain('tags')
             ->first();
 
-        $this->assertEquals(1, $result->id);
+        $this->assertSame(1, $result->id);
         $this->assertCount(2, $result->tags);
-        $this->assertEquals(2, $result->_matchingData['tags']->id);
+        $this->assertSame(2, $result->_matchingData['tags']->id);
     }
 
     /**
@@ -4398,8 +4396,8 @@ class SelectQueryTest extends TestCase
             ->where(['Comments.id' => 1])
             ->toArray();
 
-        $this->assertEquals(2, $result[0]['author']['id']);
-        $this->assertEquals(1, $result[0]['article']['author']['id']);
+        $this->assertSame(2, $result[0]['author']['id']);
+        $this->assertSame(1, $result[0]['article']['author']['id']);
     }
 
     public function testJoinWithConflictingAliases(): void

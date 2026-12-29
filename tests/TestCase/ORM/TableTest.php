@@ -296,8 +296,8 @@ class TableTest extends TestCase
             ->orderBy(['Authors.id' => 'ASC']);
 
         $results = $query->all()->toList();
-        $this->assertEquals(1, $results[0]->id);
-        $this->assertEquals(2, $results[0]->total_articles);
+        $this->assertSame(1, $results[0]->id);
+        $this->assertSame(2, $results[0]->total_articles);
     }
 
     public function testTableMethod(): void

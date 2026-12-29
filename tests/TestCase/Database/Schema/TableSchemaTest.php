@@ -432,7 +432,7 @@ class TableSchemaTest extends TestCase
         $this->assertEquals(['age_check'], $table->constraints());
 
         $check = $table->getConstraint('age_check');
-        $this->assertEquals('age > 19', $check['expression']);
+        $this->assertSame('age > 19', $check['expression']);
 
         $check = $table->constraint('age_check');
         $this->assertInstanceOf(CheckConstraint::class, $check);
@@ -750,7 +750,7 @@ class TableSchemaTest extends TestCase
         $this->assertCount(2, $schema->indexes());
         $this->assertCount(1, $schema->constraints());
         $this->assertSame('string', $schema->column('title')->getType());
-        $this->assertEquals('string', $schema->getColumn('title')['type']);
+        $this->assertSame('string', $schema->getColumn('title')['type']);
         $this->assertEquals(['id'], $schema->constraint('primary')->getColumns());
         $this->assertEquals(['id'], $schema->getConstraint('primary')['columns']);
         $this->assertEquals(['id'], $schema->getPrimaryKey());

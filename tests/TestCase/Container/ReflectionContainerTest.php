@@ -159,7 +159,7 @@ class ReflectionContainerTest extends TestCase
         $container = new ReflectionContainer();
         $container->call(Foo::class . '::staticSetBar');
         $this->assertInstanceOf(Bar::class, Foo::$staticBar);
-        $this->assertEquals('hello world', Foo::$staticHello);
+        $this->assertSame('hello world', Foo::$staticHello);
     }
 
     public function testCallThrowsWhenArgumentCannotBeResolved(): void

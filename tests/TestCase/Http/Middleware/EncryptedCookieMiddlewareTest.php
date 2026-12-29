@@ -67,7 +67,7 @@ class EncryptedCookieMiddlewareTest extends TestCase
             'plain' => 'always plain',
             'secret' => $this->encrypt('decoded', 'aes'),
         ]);
-        $this->assertNotEquals('decoded', $request->getCookie('decoded'));
+        $this->assertNotSame('decoded', $request->getCookie('secret'));
 
         $handler = new TestRequestHandler(function ($req): MessageInterface {
             $this->assertSame('decoded', $req->getCookie('secret'));

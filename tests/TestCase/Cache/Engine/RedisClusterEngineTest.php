@@ -329,16 +329,16 @@ class RedisClusterEngineTest extends TestCase
         $this->assertTrue($result);
 
         $result = Cache::decrement('test_decrement', 1, 'redis');
-        $this->assertEquals(4, $result);
+        $this->assertSame(4, $result);
 
         $result = Cache::read('test_decrement', 'redis');
-        $this->assertEquals(4, $result);
+        $this->assertSame(4, $result);
 
         $result = Cache::decrement('test_decrement', 2, 'redis');
-        $this->assertEquals(2, $result);
+        $this->assertSame(2, $result);
 
         $result = Cache::read('test_decrement', 'redis');
-        $this->assertEquals(2, $result);
+        $this->assertSame(2, $result);
     }
 
     /**
@@ -348,16 +348,16 @@ class RedisClusterEngineTest extends TestCase
     {
         Cache::delete('test_increment', 'redis');
         $result = Cache::increment('test_increment', 1, 'redis');
-        $this->assertEquals(1, $result);
+        $this->assertSame(1, $result);
 
         $result = Cache::read('test_increment', 'redis');
-        $this->assertEquals(1, $result);
+        $this->assertSame(1, $result);
 
         $result = Cache::increment('test_increment', 2, 'redis');
-        $this->assertEquals(3, $result);
+        $this->assertSame(3, $result);
 
         $result = Cache::read('test_increment', 'redis');
-        $this->assertEquals(3, $result);
+        $this->assertSame(3, $result);
     }
 
     /**
@@ -370,12 +370,12 @@ class RedisClusterEngineTest extends TestCase
         Cache::delete('test_decrement', 'redis');
 
         $result = Cache::increment('test_increment', 1, 'redis');
-        $this->assertEquals(1, $result);
+        $this->assertSame(1, $result);
 
         $result = Cache::decrement('test_decrement', 1, 'redis');
         $this->assertEquals(-1, $result);
 
-        $this->assertEquals(1, Cache::read('test_increment', 'redis'));
+        $this->assertSame(1, Cache::read('test_increment', 'redis'));
         $this->assertEquals(-1, Cache::read('test_decrement', 'redis'));
     }
 
@@ -459,7 +459,7 @@ class RedisClusterEngineTest extends TestCase
 
         $this->assertTrue($result);
         $result = Cache::read('test_key', 'redis');
-        $this->assertEquals('written!', $result);
+        $this->assertSame('written!', $result);
     }
 
     /**
@@ -508,7 +508,7 @@ class RedisClusterEngineTest extends TestCase
             'password' => null,
         ]);
         $this->assertTrue(Cache::write('test_groups', 'value', 'redis_groups'));
-        $this->assertEquals('value', Cache::read('test_groups', 'redis_groups'));
+        $this->assertSame('value', Cache::read('test_groups', 'redis_groups'));
         $this->assertTrue(Cache::delete('test_groups', 'redis_groups'));
 
         $this->assertNull(Cache::read('test_groups', 'redis_groups'));

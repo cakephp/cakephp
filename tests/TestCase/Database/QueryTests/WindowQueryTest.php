@@ -122,7 +122,8 @@ class WindowQueryTest extends TestCase
             ->orderBy(['article_id'])
             ->execute()
             ->fetchAll('assoc');
-        $this->assertEquals(4, $result[0]['num_rows']);
+        $isSqlServer = $this->connection->getDriver() instanceof Sqlserver;
+        $this->assertSame($isSqlServer ? '4' : 4, $result[0]['num_rows']);
 
         $query = new SelectQuery($this->connection);
         $result = $query
@@ -131,9 +132,9 @@ class WindowQueryTest extends TestCase
             ->orderBy(['updated'])
             ->execute()
             ->fetchAll('assoc');
-        $this->assertEquals(1, $result[0]['num_rows']);
-        $this->assertEquals(4, $result[3]['num_rows']);
-        $this->assertEquals(1, $result[4]['num_rows']);
+        $this->assertSame($isSqlServer ? '1' : 1, $result[0]['num_rows']);
+        $this->assertSame($isSqlServer ? '4' : 4, $result[3]['num_rows']);
+        $this->assertSame($isSqlServer ? '1' : 1, $result[4]['num_rows']);
     }
 
     /**
@@ -155,7 +156,7 @@ class WindowQueryTest extends TestCase
             ->orderBy(['article_id'])
             ->execute()
             ->fetchAll('assoc');
-        $this->assertEquals(4, $result[0]['num_rows']);
+        $this->assertSame(4, $result[0]['num_rows']);
     }
 
     public function testWindowChaining(): void
@@ -179,6 +180,6 @@ class WindowQueryTest extends TestCase
             ->orderBy(['article_id'])
             ->execute()
             ->fetchAll('assoc');
-        $this->assertEquals(4, $result[0]['num_rows']);
+        $this->assertSame(4, $result[0]['num_rows']);
     }
 }

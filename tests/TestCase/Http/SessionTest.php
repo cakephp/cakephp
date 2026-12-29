@@ -218,7 +218,7 @@ class SessionTest extends TestCase
         ];
 
         Session::create($config);
-        $this->assertEquals(86400, ini_get('session.gc_maxlifetime'), 'ini value unchanged when timeout disabled');
+        $this->assertSame('86400', ini_get('session.gc_maxlifetime'), 'ini value unchanged when timeout disabled');
     }
 
     /**

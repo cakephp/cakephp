@@ -619,7 +619,7 @@ class FormHelperTest extends TestCase
             'templates' => ['input' => 'custom input element'],
         ]);
         $this->Form->end();
-        $this->assertNotEquals('custom input element', $this->Form->templater()->get('input'));
+        $this->assertNotSame('custom input element', $this->Form->templater()->get('input'));
     }
 
     /**
@@ -8900,7 +8900,7 @@ class FormHelperTest extends TestCase
         $this->assertSame('<input/>', $this->Form->templater()->get('input'));
 
         $this->Form->resetTemplates();
-        $this->assertNotEquals('<input/>', $this->Form->templater()->get('input'));
+        $this->assertNotSame('<input/>', $this->Form->templater()->get('input'));
     }
 
     /**

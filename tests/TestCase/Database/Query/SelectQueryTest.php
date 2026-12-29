@@ -1352,9 +1352,8 @@ class SelectQueryTest extends TestCase
 
         $rows = $result->fetchAll('assoc');
         $this->assertCount(2, $rows);
-        $this->assertEquals(5, $rows[0]['id']);
-
-        $this->assertEquals(6, $rows[1]['id']);
+        $expected = $this->connection->getDriver() instanceof Sqlserver ? ['5', '6'] : [5, 6];
+        $this->assertSame($expected, array_column($rows, 'id'));
         $result->closeCursor();
     }
 
@@ -1378,9 +1377,8 @@ class SelectQueryTest extends TestCase
 
         $rows = $result->fetchAll('assoc');
         $this->assertCount(2, $rows);
-        $this->assertEquals(4, $rows[0]['id']);
-
-        $this->assertEquals(5, $rows[1]['id']);
+        $expected = $this->connection->getDriver() instanceof Sqlserver ? ['4', '5'] : [4, 5];
+        $this->assertSame($expected, array_column($rows, 'id'));
         $result->closeCursor();
     }
 
@@ -1403,9 +1401,8 @@ class SelectQueryTest extends TestCase
 
         $rows = $result->fetchAll('assoc');
         $this->assertCount(2, $rows);
-        $this->assertEquals(5, $rows[0]['id']);
-
-        $this->assertEquals(6, $rows[1]['id']);
+        $expected = $this->connection->getDriver() instanceof Sqlserver ? ['5', '6'] : [5, 6];
+        $this->assertSame($expected, array_column($rows, 'id'));
         $result->closeCursor();
     }
 
@@ -1429,9 +1426,8 @@ class SelectQueryTest extends TestCase
 
         $rows = $result->fetchAll('assoc');
         $this->assertCount(2, $rows);
-        $this->assertEquals(4, $rows[0]['id']);
-
-        $this->assertEquals(5, $rows[1]['id']);
+        $expected = $this->connection->getDriver() instanceof Sqlserver ? ['4', '5'] : [4, 5];
+        $this->assertSame($expected, array_column($rows, 'id'));
         $result->closeCursor();
     }
 
@@ -2363,17 +2359,17 @@ class SelectQueryTest extends TestCase
 
         $query = new SelectQuery($this->connection);
         $query->select('id')->from('comments')->page(3, 10);
-        $this->assertEquals(10, $query->clause('limit'));
-        $this->assertEquals(20, $query->clause('offset'));
+        $this->assertSame(10, $query->clause('limit'));
+        $this->assertSame(20, $query->clause('offset'));
 
         $query = new SelectQuery($this->connection);
         $query->select('id')->from('comments')->page(1);
-        $this->assertEquals(25, $query->clause('limit'));
-        $this->assertEquals(0, $query->clause('offset'));
+        $this->assertSame(25, $query->clause('limit'));
+        $this->assertSame(0, $query->clause('offset'));
 
         $query->select('id')->from('comments')->page(2);
-        $this->assertEquals(25, $query->clause('limit'));
-        $this->assertEquals(25, $query->clause('offset'));
+        $this->assertSame(25, $query->clause('limit'));
+        $this->assertSame(25, $query->clause('offset'));
     }
 
     /**

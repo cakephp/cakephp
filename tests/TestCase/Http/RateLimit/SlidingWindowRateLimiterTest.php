@@ -74,8 +74,8 @@ class SlidingWindowRateLimiterTest extends TestCase
         $result = $this->limiter->attempt('test_user', 5, 60);
 
         $this->assertTrue($result['allowed']);
-        $this->assertEquals(5, $result['limit']);
-        $this->assertEquals(4, $result['remaining']);
+        $this->assertSame(5, $result['limit']);
+        $this->assertSame(4, $result['remaining']);
         $this->assertGreaterThan(DateTime::now()->getTimestamp(), $result['reset']);
     }
 
@@ -95,7 +95,7 @@ class SlidingWindowRateLimiterTest extends TestCase
         // Next attempt should fail
         $result = $this->limiter->attempt($identifier, $limit, $window);
         $this->assertFalse($result['allowed']);
-        $this->assertEquals(0, $result['remaining']);
+        $this->assertSame(0, $result['remaining']);
     }
 
     /**
@@ -105,11 +105,11 @@ class SlidingWindowRateLimiterTest extends TestCase
     {
         $result1 = $this->limiter->attempt('user1', 1, 60);
         $this->assertTrue($result1['allowed']);
-        $this->assertEquals(0, $result1['remaining']);
+        $this->assertSame(0, $result1['remaining']);
 
         $result2 = $this->limiter->attempt('user2', 1, 60);
         $this->assertTrue($result2['allowed']);
-        $this->assertEquals(0, $result2['remaining']);
+        $this->assertSame(0, $result2['remaining']);
 
         // First user should be blocked
         $result3 = $this->limiter->attempt('user1', 1, 60);
@@ -132,22 +132,22 @@ class SlidingWindowRateLimiterTest extends TestCase
         // First request with cost 3
         $result = $this->limiter->attempt($identifier, $limit, $window, 3);
         $this->assertTrue($result['allowed']);
-        $this->assertEquals(7, $result['remaining']);
+        $this->assertSame(7, $result['remaining']);
 
         // Second request with cost 5
         $result = $this->limiter->attempt($identifier, $limit, $window, 5);
         $this->assertTrue($result['allowed']);
-        $this->assertEquals(2, $result['remaining']);
+        $this->assertSame(2, $result['remaining']);
 
         // Third request with cost 3 should fail
         $result = $this->limiter->attempt($identifier, $limit, $window, 3);
         $this->assertFalse($result['allowed']);
-        $this->assertEquals(2, $result['remaining']);
+        $this->assertSame(2, $result['remaining']);
 
         // But cost 2 should work
         $result = $this->limiter->attempt($identifier, $limit, $window, 2);
         $this->assertTrue($result['allowed']);
-        $this->assertEquals(0, $result['remaining']);
+        $this->assertSame(0, $result['remaining']);
     }
 
     /**
@@ -172,7 +172,7 @@ class SlidingWindowRateLimiterTest extends TestCase
         // Should be able to make requests again
         $result = $this->limiter->attempt($identifier, $limit, $window);
         $this->assertTrue($result['allowed']);
-        $this->assertEquals(1, $result['remaining']);
+        $this->assertSame(1, $result['remaining']);
     }
 
     /**

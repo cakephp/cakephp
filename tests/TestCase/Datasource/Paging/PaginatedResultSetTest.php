@@ -74,7 +74,7 @@ class PaginatedResultSetTest extends TestCase
             [],
         );
 
-        $this->assertEquals('{"1":"a","2":"b","3":"c"}', json_encode($paginatedResults));
+        $this->assertSame('{"1":"a","2":"b","3":"c"}', json_encode($paginatedResults));
     }
 
     public function testSerialization(): void

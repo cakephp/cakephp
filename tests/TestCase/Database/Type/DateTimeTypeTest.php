@@ -332,7 +332,7 @@ class DateTimeTypeTest extends TestCase
         $expected = new DateTime('2020-05-01 23:28:00', 'Europe/Paris');
 
         $result = $this->type->marshal($expected);
-        $this->assertEquals('UTC', $result->getTimezone()->getName());
+        $this->assertSame('UTC', $result->getTimezone()->getName());
         $this->assertEquals($expected->toDateTimeString(), $result->addHours(2)->toDateTimeString());
         $this->assertSame('Europe/Paris', $expected->getTimezone()->getName());
     }
@@ -345,7 +345,7 @@ class DateTimeTypeTest extends TestCase
         $expected = new DateTime($value);
 
         $result = $this->type->marshal($value);
-        $this->assertEquals('UTC', $result->getTimezone()->getName());
+        $this->assertSame('UTC', $result->getTimezone()->getName());
         $this->assertEquals($expected, $result->addHours(2));
 
         $expected = new DateTime('2020-05-01 21:28:00', 'UTC');
@@ -353,7 +353,7 @@ class DateTimeTypeTest extends TestCase
             'year' => 2020, 'month' => 5, 'day' => 1,
             'hour' => 23, 'minute' => 28, 'second' => 0,
         ]);
-        $this->assertEquals('UTC', $result->getTimezone()->getName());
+        $this->assertSame('UTC', $result->getTimezone()->getName());
         $this->assertEquals($expected, $result);
 
         $this->type->setUserTimezone(null);
@@ -389,7 +389,7 @@ class DateTimeTypeTest extends TestCase
 
         $this->type->setUserTimezone('+0200');
         $result = $this->type->marshal('10/13/2013 11:28pm');
-        $this->assertEquals('UTC', $result->getTimezone()->getName());
+        $this->assertSame('UTC', $result->getTimezone()->getName());
         $this->assertEquals($expected, $result->addHours(2));
         $this->type->setUserTimezone(null);
 
@@ -418,6 +418,6 @@ class DateTimeTypeTest extends TestCase
 
         $result = $this->type->marshal($value);
         $this->assertEquals($value->format('Y-m-d'), $result->format('Y-m-d'));
-        $this->assertEquals('Europe/Vienna', $result->getTimezone()->getName());
+        $this->assertSame('Europe/Vienna', $result->getTimezone()->getName());
     }
 }

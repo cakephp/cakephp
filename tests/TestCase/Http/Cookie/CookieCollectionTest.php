@@ -137,8 +137,8 @@ class CookieCollectionTest extends TestCase
         $this->assertTrue(isset($collection->remember_me));
         $this->assertTrue(isset($collection->REMEMBER_me));
 
-        $this->assertEquals('a', $collection->remember_me->getValue());
-        $this->assertEquals('b', $collection->GTM->getValue());
+        $this->assertSame('a', $collection->remember_me->getValue());
+        $this->assertSame('b', $collection->GTM->getValue());
         $this->assertNull($collection->nope);
     }
 

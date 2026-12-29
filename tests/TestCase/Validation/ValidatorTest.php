@@ -3048,7 +3048,7 @@ class ValidatorTest extends TestCase
     public function testGetDefaultProvider(): void
     {
         Validator::addDefaultProvider('test-provider', 'MyNameSpace\Validation\MyProvider');
-        $this->assertEquals('MyNameSpace\Validation\MyProvider', Validator::getDefaultProvider('test-provider'), 'Default provider `test-provider` is missing');
+        $this->assertSame('MyNameSpace\Validation\MyProvider', Validator::getDefaultProvider('test-provider'), 'Default provider `test-provider` is missing');
 
         $this->assertNull(Validator::getDefaultProvider('invalid-provider'), 'Default provider (`invalid-provider`) should be missing');
 
@@ -3142,7 +3142,7 @@ class ValidatorTest extends TestCase
         $this->assertNotNull($contextCapture);
         $this->assertArrayHasKey('parentContext', $contextCapture);
         $this->assertArrayHasKey('data', $contextCapture['parentContext']);
-        $this->assertEquals('invalid', $contextCapture['parentContext']['data']['parent_field']);
+        $this->assertSame('invalid', $contextCapture['parentContext']['data']['parent_field']);
 
         // Should have validation error because parent_field is 'invalid'
         $this->assertArrayHasKey('nested', $errors);
@@ -3199,7 +3199,7 @@ class ValidatorTest extends TestCase
             $this->assertArrayHasKey('nestedManyIndex', $context);
             $this->assertEquals($i, $context['nestedManyIndex']);
             $this->assertArrayHasKey('parentContext', $context);
-            $this->assertEquals('My List', $context['parentContext']['data']['list_name']);
+            $this->assertSame('My List', $context['parentContext']['data']['list_name']);
         }
 
         // Should have error only for first item

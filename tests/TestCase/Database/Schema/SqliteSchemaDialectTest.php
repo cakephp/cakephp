@@ -770,12 +770,12 @@ SQL;
 
         $this->assertCount(1, $indexes);
         $primary = $indexes[0];
-        $this->assertEquals('sqlite_autoindex_t_1', $primary['name']);
+        $this->assertSame('sqlite_autoindex_t_1', $primary['name']);
         $this->assertEquals(TableSchema::CONSTRAINT_PRIMARY, $primary['type']);
         $this->assertEquals(['a'], $primary['columns']);
 
         $primary = $table->constraint('sqlite_autoindex_t_1');
-        $this->assertEquals('sqlite_autoindex_t_1', $primary->getName());
+        $this->assertSame('sqlite_autoindex_t_1', $primary->getName());
         $this->assertEquals(TableSchema::CONSTRAINT_PRIMARY, $primary->getType());
         $this->assertEquals(['a'], $primary->getColumns());
     }

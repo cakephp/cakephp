@@ -1311,6 +1311,6 @@ class RedisEngineTest extends TestCase
     {
         $engine = Cache::pool('redis');
         $result = $engine->__debugInfo();
-        $this->assertEquals('*****', $result['config']['password']);
+        $this->assertSame('*****', $result['config']['password']);
     }
 }

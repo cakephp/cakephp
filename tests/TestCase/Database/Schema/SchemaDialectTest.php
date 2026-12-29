@@ -80,7 +80,7 @@ class SchemaDialectTest extends TestCase
     {
         $result = $this->dialect->describe('users');
         $this->assertNotEmpty($result);
-        $this->assertEquals('users', $result->name());
+        $this->assertSame('users', $result->name());
         $this->assertTrue($result->hasColumn('username'));
     }
 

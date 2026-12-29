@@ -726,7 +726,7 @@ class ViewTest extends TestCase
     {
         $this->View->setRequest($this->View->getRequest()->withParam('plugin', 'TestPlugin'));
         $result = $this->View->element('../Tests/index');
-        $this->assertEquals('test plugin index', $result);
+        $this->assertSame('test plugin index', $result);
     }
 
     /**
@@ -970,8 +970,8 @@ class ViewTest extends TestCase
     {
         $view = new View(null, null, null, ['plugin' => 'TestPlugin']);
 
-        $this->assertEquals('hello other', $view->OtherHelper->hello());
-        $this->assertEquals('hello plugged, hello other', $view->PluggedHelper->hello());
+        $this->assertSame('hello other', $view->OtherHelper->hello());
+        $this->assertSame('hello plugged, hello other', $view->PluggedHelper->hello());
     }
 
     /**

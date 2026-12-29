@@ -199,8 +199,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('name', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('name', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
         $this->assertEquals(['PaginatorPosts.title' => 'asc'], $pagingParams['completeSort']);
 
        // Test sorting by mapped key 'content' with desc direction
@@ -208,8 +208,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('content', $pagingParams['sort']);
-        $this->assertEquals('desc', $pagingParams['direction']);
+        $this->assertSame('content', $pagingParams['sort']);
+        $this->assertSame('desc', $pagingParams['direction']);
         $this->assertEquals(['PaginatorPosts.body' => 'desc'], $pagingParams['completeSort']);
     }
 
@@ -232,8 +232,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('title', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('title', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
        // Shorthand fields still get prefixed with table name for actual query
         $this->assertEquals(['PaginatorPosts.title' => 'asc'], $pagingParams['completeSort']);
 
@@ -242,8 +242,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('body', $pagingParams['sort']);
-        $this->assertEquals('desc', $pagingParams['direction']);
+        $this->assertSame('body', $pagingParams['sort']);
+        $this->assertSame('desc', $pagingParams['direction']);
        // Shorthand fields still get prefixed with table name for actual query
         $this->assertEquals(['PaginatorPosts.body' => 'desc'], $pagingParams['completeSort']);
 
@@ -252,8 +252,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('name', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('name', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
         $this->assertEquals(['PaginatorPosts.title' => 'asc'], $pagingParams['completeSort']);
     }
 
@@ -275,8 +275,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('titleauthor', $pagingParams['sort']);
-        $this->assertEquals('desc', $pagingParams['direction']);
+        $this->assertSame('titleauthor', $pagingParams['sort']);
+        $this->assertSame('desc', $pagingParams['direction']);
         $this->assertEquals([
             'PaginatorPosts.title' => 'desc',
             'PaginatorPosts.author_id' => 'desc',
@@ -287,8 +287,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('relevance', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('relevance', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
         $this->assertEquals([
             'PaginatorPosts.id' => 'asc',
             'PaginatorPosts.body' => 'asc',
@@ -319,8 +319,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('fresh', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']); // The first non-locked field's direction
+        $this->assertSame('fresh', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']); // The first non-locked field's direction
         $this->assertEquals([
             'PaginatorPosts.title' => 'asc', // Uses querystring direction
             'PaginatorPosts.body' => 'desc', // Locked direction
@@ -331,7 +331,7 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('popularity', $pagingParams['sort']);
+        $this->assertSame('popularity', $pagingParams['sort']);
         $this->assertEquals([
             'PaginatorPosts.id' => 'desc',
             'PaginatorPosts.author_id' => 'asc',
@@ -362,7 +362,7 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('custom', $pagingParams['sort']);
+        $this->assertSame('custom', $pagingParams['sort']);
         $this->assertEquals([
             'PaginatorPosts.title' => 'asc', // Uses default
             'PaginatorPosts.body' => 'desc', // Uses default
@@ -444,8 +444,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('title', $pagingParams['sort']);
-        $this->assertEquals('desc', $pagingParams['direction']);
+        $this->assertSame('title', $pagingParams['sort']);
+        $this->assertSame('desc', $pagingParams['direction']);
         $this->assertEquals(['PaginatorPosts.title' => 'desc'], $pagingParams['completeSort']);
     }
 
@@ -470,8 +470,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($query, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('author', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('author', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
         $this->assertEquals(['Authors.name' => 'asc'], $pagingParams['completeSort']);
     }
 
@@ -500,8 +500,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('name', $pagingParams['sort']);
-        $this->assertEquals('desc', $pagingParams['direction']);
+        $this->assertSame('name', $pagingParams['sort']);
+        $this->assertSame('desc', $pagingParams['direction']);
         $this->assertEquals(['PaginatorPosts.title' => 'desc'], $pagingParams['completeSort']);
 
         // Test multi-field sorting with locked direction
@@ -509,8 +509,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('popularity', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('popularity', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
         $this->assertEquals([
             'PaginatorPosts.id' => 'desc', // Locked direction
             'PaginatorPosts.title' => 'asc', // Uses requested direction
@@ -521,8 +521,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('simple_author', $pagingParams['sort']);
-        $this->assertEquals('desc', $pagingParams['direction']);
+        $this->assertSame('simple_author', $pagingParams['sort']);
+        $this->assertSame('desc', $pagingParams['direction']);
         $this->assertEquals(['PaginatorPosts.author_id' => 'desc'], $pagingParams['completeSort']);
     }
 
@@ -538,8 +538,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('title', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('title', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
         $this->assertEquals(['PaginatorPosts.title' => 'asc'], $pagingParams['completeSort']);
 
         // Test descending with combined format
@@ -547,8 +547,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('body', $pagingParams['sort']);
-        $this->assertEquals('desc', $pagingParams['direction']);
+        $this->assertSame('body', $pagingParams['sort']);
+        $this->assertSame('desc', $pagingParams['direction']);
         $this->assertEquals(['PaginatorPosts.body' => 'desc'], $pagingParams['completeSort']);
 
         // Test that traditional format still works
@@ -556,8 +556,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('title', $pagingParams['sort']);
-        $this->assertEquals('desc', $pagingParams['direction']);
+        $this->assertSame('title', $pagingParams['sort']);
+        $this->assertSame('desc', $pagingParams['direction']);
         $this->assertEquals(['PaginatorPosts.title' => 'desc'], $pagingParams['completeSort']);
 
         // Test combined format with hyphenated field names
@@ -565,8 +565,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('author_id', $pagingParams['sort']);
-        $this->assertEquals('desc', $pagingParams['direction']);
+        $this->assertSame('author_id', $pagingParams['sort']);
+        $this->assertSame('desc', $pagingParams['direction']);
         $this->assertEquals(['PaginatorPosts.author_id' => 'desc'], $pagingParams['completeSort']);
     }
 
@@ -609,8 +609,8 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('name', $pagingParams['sort']);
-        $this->assertEquals('desc', $pagingParams['direction']);
+        $this->assertSame('name', $pagingParams['sort']);
+        $this->assertSame('desc', $pagingParams['direction']);
         $this->assertEquals(['PaginatorPosts.title' => 'desc'], $pagingParams['completeSort']);
 
         // Test that unmapped fields with combined format are still rejected
@@ -627,7 +627,7 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('newest', $pagingParams['sort']);
+        $this->assertSame('newest', $pagingParams['sort']);
         $this->assertEquals([
             'PaginatorPosts.id' => 'desc', // Locked direction
             'PaginatorPosts.title' => 'asc', // Uses combined format direction
@@ -638,7 +638,7 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('custom', $pagingParams['sort']);
+        $this->assertSame('custom', $pagingParams['sort']);
         $this->assertEquals([
             'PaginatorPosts.author_id' => 'asc', // Default is asc
             'PaginatorPosts.body' => 'desc', // Default is desc
@@ -649,7 +649,7 @@ class NumericPaginatorTest extends TestCase
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('custom', $pagingParams['sort']);
+        $this->assertSame('custom', $pagingParams['sort']);
         $this->assertEquals([
             'PaginatorPosts.author_id' => 'desc', // Default asc, inverted to desc
             'PaginatorPosts.body' => 'asc', // Default desc, inverted to asc

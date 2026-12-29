@@ -967,12 +967,6 @@ message = "Unsafe use of error control operator `@`."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Cache/Engine/RedisClusterEngineTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 12
-
-[[issues]]
 file = "tests/TestCase/Cache/Engine/RedisEngineTest.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
@@ -983,12 +977,6 @@ file = "tests/TestCase/Cache/Engine/RedisEngineTest.php"
 code = "sensitive-parameter"
 message = "Parameters that may contain sensitive information should be marked with the `#[SensitiveParameter]` attribute."
 count = 3
-
-[[issues]]
-file = "tests/TestCase/Cache/Engine/RedisEngineTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 1
 
 [[issues]]
 file = "tests/TestCase/Collection/CollectionTest.php"
@@ -1063,12 +1051,6 @@ message = "Use explicit octal numeral notation."
 count = 2
 
 [[issues]]
-file = "tests/TestCase/Console/ConsoleOptionParserTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 3
-
-[[issues]]
 file = "tests/TestCase/Console/ConsoleOutputTest.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
@@ -1102,12 +1084,6 @@ count = 1
 file = "tests/TestCase/Container/ReflectionContainerTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Container/ReflectionContainerTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
 count = 1
 
 [[issues]]
@@ -1175,18 +1151,6 @@ file = "tests/TestCase/Database/ConnectionTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
 count = 8
-
-[[issues]]
-file = "tests/TestCase/Database/ConnectionTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 2
-
-[[issues]]
-file = "tests/TestCase/Database/Driver/PostgresTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 1
 
 [[issues]]
 file = "tests/TestCase/Database/Driver/SqliteTest.php"
@@ -1273,21 +1237,9 @@ message = "This closure can be simplified to a more concise arrow function."
 count = 51
 
 [[issues]]
-file = "tests/TestCase/Database/Query/SelectQueryTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 14
-
-[[issues]]
 file = "tests/TestCase/Database/Query/UpdateQueryTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Database/Query/UpdateQueryTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
 count = 1
 
 [[issues]]
@@ -1321,12 +1273,6 @@ message = "This closure can be simplified to a more concise arrow function."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Database/QueryTests/WindowQueryTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 6
-
-[[issues]]
 file = "tests/TestCase/Database/Schema/MariadbSchemaDialectTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
@@ -1357,34 +1303,16 @@ message = "File contains multiple class-like definitions; found class `PDOMocked
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Database/Schema/MysqlSchemaDialectTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 14
-
-[[issues]]
 file = "tests/TestCase/Database/Schema/PostgresSchemaDialectTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
 count = 2
 
 [[issues]]
-file = "tests/TestCase/Database/Schema/SchemaDialectTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/Database/Schema/SqliteSchemaDialectTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
 count = 1
-
-[[issues]]
-file = "tests/TestCase/Database/Schema/SqliteSchemaDialectTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 2
 
 [[issues]]
 file = "tests/TestCase/Database/Schema/SqliteSchemaDialectTest.php"
@@ -1397,12 +1325,6 @@ file = "tests/TestCase/Database/Schema/SqlserverSchemaDialectTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
 count = 1
-
-[[issues]]
-file = "tests/TestCase/Database/Schema/TableSchemaTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 2
 
 [[issues]]
 file = "tests/TestCase/Database/Schema/TableSchemaTest.php"
@@ -1447,12 +1369,6 @@ message = "Numeric literal could use underscore separators for readability."
 count = 3
 
 [[issues]]
-file = "tests/TestCase/Database/Type/DateTimeTypeTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 5
-
-[[issues]]
 file = "tests/TestCase/Database/Type/DateTypeTest.php"
 code = "readable-literal"
 message = "Numeric literal could use underscore separators for readability."
@@ -1495,27 +1411,9 @@ message = "Call to `base64_decode` must enforce strict comparison."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Datasource/Paging/NumericPaginatorSortFieldTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 29
-
-[[issues]]
 file = "tests/TestCase/Datasource/Paging/NumericPaginatorTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Datasource/Paging/NumericPaginatorTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 41
-
-[[issues]]
-file = "tests/TestCase/Datasource/Paging/PaginatedResultSetTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
 count = 1
 
 [[issues]]
@@ -1529,12 +1427,6 @@ file = "tests/TestCase/Datasource/Paging/PaginatorTestTrait.php"
 code = "readable-literal"
 message = "Numeric literal could use underscore separators for readability."
 count = 1
-
-[[issues]]
-file = "tests/TestCase/Datasource/Paging/PaginatorTestTrait.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 22
 
 [[issues]]
 file = "tests/TestCase/Datasource/Paging/SortableFieldsBuilderTest.php"
@@ -1571,12 +1463,6 @@ file = "tests/TestCase/Error/DebuggerTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
 count = 1
-
-[[issues]]
-file = "tests/TestCase/Error/DebuggerTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 2
 
 [[issues]]
 file = "tests/TestCase/Error/ExceptionTrapTest.php"
@@ -1681,12 +1567,6 @@ message = "This closure can be simplified to a more concise arrow function."
 count = 3
 
 [[issues]]
-file = "tests/TestCase/Http/Cookie/CookieCollectionTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 2
-
-[[issues]]
 file = "tests/TestCase/Http/Middleware/BodyParserMiddlewareTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
@@ -1711,12 +1591,6 @@ message = "This closure can be simplified to a more concise arrow function."
 count = 3
 
 [[issues]]
-file = "tests/TestCase/Http/Middleware/EncryptedCookieMiddlewareTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/Http/Middleware/HttpsEnforcerMiddlewareTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
@@ -1741,12 +1615,6 @@ message = "Numeric literal could use underscore separators for readability."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Http/Middleware/RateLimitMiddlewareTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 7
-
-[[issues]]
 file = "tests/TestCase/Http/Middleware/SecurityHeadersMiddlewareTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
@@ -1763,12 +1631,6 @@ file = "tests/TestCase/Http/RateLimit/FixedWindowRateLimiterTest.php"
 code = "readable-literal"
 message = "Numeric literal could use underscore separators for readability."
 count = 1
-
-[[issues]]
-file = "tests/TestCase/Http/RateLimit/SlidingWindowRateLimiterTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 10
 
 [[issues]]
 file = "tests/TestCase/Http/RateLimit/TokenBucketRateLimiterTest.php"
@@ -1801,12 +1663,6 @@ message = "Unsafe use of `$GLOBALS` variable."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Http/ResponseTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 2
-
-[[issues]]
 file = "tests/TestCase/Http/RunnerTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
@@ -1831,28 +1687,10 @@ message = "Unsafe use of `$GLOBALS` variable."
 count = 4
 
 [[issues]]
-file = "tests/TestCase/Http/Session/CacheSessionTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Http/Session/DatabaseSessionTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/Http/SessionTest.php"
 code = "readable-literal"
 message = "Numeric literal could use underscore separators for readability."
-count = 5
-
-[[issues]]
-file = "tests/TestCase/Http/SessionTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 1
+count = 4
 
 [[issues]]
 file = "tests/TestCase/Http/StreamFactoryTest.php"
@@ -1993,12 +1831,6 @@ message = "Do not use empty `catch` blocks."
 count = 7
 
 [[issues]]
-file = "tests/TestCase/Mailer/Transport/SmtpTransportTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 2
-
-[[issues]]
 file = "tests/TestCase/Network/SocketTest.php"
 code = "no-empty-catch-clause"
 message = "Do not use empty `catch` blocks."
@@ -2023,21 +1855,9 @@ message = "This closure can be simplified to a more concise arrow function."
 count = 12
 
 [[issues]]
-file = "tests/TestCase/ORM/Association/BelongsToManyTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 4
-
-[[issues]]
 file = "tests/TestCase/ORM/Association/BelongsToTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/ORM/Association/BelongsToTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
 count = 1
 
 [[issues]]
@@ -2095,12 +1915,6 @@ message = "This closure can be simplified to a more concise arrow function."
 count = 3
 
 [[issues]]
-file = "tests/TestCase/ORM/EntityTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 4
-
-[[issues]]
 file = "tests/TestCase/ORM/EntityWithConcretePropertiesTest.php"
 code = "no-fully-qualified-global-class-like"
 message = "Fully-qualified class-like reference detected."
@@ -2119,21 +1933,9 @@ message = "Numeric literal could use underscore separators for readability."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/ORM/MarshallerTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/ORM/Query/CaseExpressionQueryTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/ORM/Query/CompositeKeysTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
 count = 1
 
 [[issues]]
@@ -2149,12 +1951,6 @@ message = "Numeric literal could use underscore separators for readability."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/ORM/Query/QueryRegressionTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/ORM/Query/SelectQueryTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
@@ -2165,12 +1961,6 @@ file = "tests/TestCase/ORM/Query/SelectQueryTest.php"
 code = "readable-literal"
 message = "Numeric literal could use underscore separators for readability."
 count = 1
-
-[[issues]]
-file = "tests/TestCase/ORM/Query/SelectQueryTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 26
 
 [[issues]]
 file = "tests/TestCase/ORM/Query/UnhydratedSelectQueryTest.php"
@@ -2233,12 +2023,6 @@ message = "This closure can be simplified to a more concise arrow function."
 count = 7
 
 [[issues]]
-file = "tests/TestCase/ORM/TableTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 2
-
-[[issues]]
 file = "tests/TestCase/ORM/TableValidationWithBadDefinerTest.php"
 code = "single-class-per-file"
 message = "File contains multiple class-like definitions; found class `ValidationWithBadDefinerTable` but class `TableValidationWithBadDefinerTest` is already defined in this file."
@@ -2273,12 +2057,6 @@ file = "tests/TestCase/Routing/RouteBuilderTest.php"
 code = "prefer-first-class-callable"
 message = "Use first-class callable syntax `...` instead of a arrow function."
 count = 1
-
-[[issues]]
-file = "tests/TestCase/Routing/RouteBuilderTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 27
 
 [[issues]]
 file = "tests/TestCase/Routing/RouteCollectionTest.php"
@@ -2335,22 +2113,10 @@ message = "Unsafe use of error control operator `@`."
 count = 3
 
 [[issues]]
-file = "tests/TestCase/Utility/FilesystemTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/Utility/Fs/FinderTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
 count = 2
-
-[[issues]]
-file = "tests/TestCase/Utility/Fs/FinderTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 3
 
 [[issues]]
 file = "tests/TestCase/Utility/Fs/FinderTest.php"
@@ -2362,12 +2128,6 @@ count = 2
 file = "tests/TestCase/Utility/Fs/Iterator/FilterIteratorTest.php"
 code = "strict-behavior"
 message = "Call to `array_keys` must enforce strict comparison."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Utility/HashTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
 count = 1
 
 [[issues]]
@@ -2419,12 +2179,6 @@ message = "This closure can be simplified to a more concise arrow function."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Validation/ValidatorTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 3
-
-[[issues]]
 file = "tests/TestCase/View/CellTest.php"
 code = "no-empty-catch-clause"
 message = "Do not use empty `catch` blocks."
@@ -2449,22 +2203,10 @@ message = "This closure can be simplified to a more concise arrow function."
 count = 3
 
 [[issues]]
-file = "tests/TestCase/View/Helper/FormHelperTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 2
-
-[[issues]]
 file = "tests/TestCase/View/Helper/HtmlHelperTest.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
 count = 2
-
-[[issues]]
-file = "tests/TestCase/View/Helper/HtmlHelperTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
-count = 3
 
 [[issues]]
 file = "tests/TestCase/View/Helper/PaginatorHelperTest.php"
@@ -2488,12 +2230,6 @@ count = 2
 file = "tests/TestCase/View/ViewTest.php"
 code = "readable-literal"
 message = "Numeric literal could use underscore separators for readability."
-count = 3
-
-[[issues]]
-file = "tests/TestCase/View/ViewTest.php"
-code = "strict-assertions"
-message = "Use strict assertions in PHPUnit tests."
 count = 3
 
 [[issues]]

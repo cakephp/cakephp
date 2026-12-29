@@ -337,7 +337,7 @@ class FinderTest extends TestCase
 
         $count = 0;
         foreach ($jsFiles as $file) {
-            $this->assertEquals('js', $file->getExtension());
+            $this->assertSame('js', $file->getExtension());
             $count++;
         }
         $this->assertSame(1, $count);
@@ -351,7 +351,7 @@ class FinderTest extends TestCase
 
         $count = 0;
         foreach ($cssFiles as $file) {
-            $this->assertEquals('css', $file->getExtension());
+            $this->assertSame('css', $file->getExtension());
             $count++;
         }
         $this->assertSame(1, $count);
@@ -458,7 +458,7 @@ class FinderTest extends TestCase
 
         $count = 0;
         foreach ($files as $file) {
-            $this->assertEquals('css', $file->getExtension());
+            $this->assertSame('css', $file->getExtension());
             $count++;
         }
 

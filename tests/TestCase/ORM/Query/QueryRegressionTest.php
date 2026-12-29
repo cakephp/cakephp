@@ -1806,7 +1806,7 @@ class QueryRegressionTest extends TestCase
 
         // If these assertions fail, the query is likely malformed
         $this->assertCount(1, $result);
-        $this->assertEquals('First Article', $result[0]->title);
+        $this->assertSame('First Article', $result[0]->title);
         $this->assertNotEmpty($result[0]->user);
     }
 

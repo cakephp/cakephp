@@ -92,7 +92,7 @@ class CacheSessionTest extends TestCase
     public function testUpdateTimestamp(): void
     {
         $this->storage->updateTimestamp('abc123', 'some data');
-        $this->assertEquals('some data', $this->storage->read('abc123'));
+        $this->assertSame('some data', $this->storage->read('abc123'));
     }
 
     public function testValidateId(): void

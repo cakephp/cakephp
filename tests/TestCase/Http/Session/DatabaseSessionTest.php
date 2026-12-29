@@ -167,7 +167,7 @@ class DatabaseSessionTest extends TestCase
         $storage = new DatabaseSession();
         $storage->updateTimestamp('abc123', 'some data');
         $data = $this->getTableLocator()->get('Sessions')->get('abc123')->data;
-        $this->assertEquals('some data', stream_get_contents($data));
+        $this->assertSame('some data', stream_get_contents($data));
     }
 
     public function testValidateId(): void
