@@ -13,8 +13,8 @@ command = ["php", "tools/vendor/cakephp/mago-rules/bin/mago-cakephp-worker"]
 
 [source]
 workspace = "."
-paths = ["config/", "src/"]
-includes = ["vendor", "tests/bootstrap.php"]
+paths = ["config/", "src/", "tests/"]
+includes = ["vendor"]
 excludes = [
     "vendor/**/tests/**",
     "vendor/**/test/**",
@@ -25,7 +25,7 @@ excludes = [
 literal-separator = true
 
 [linter]
-excludes = ["tests"]
+excludes = ["tests/test_app/**/templates/**"]
 baseline = "mago-lint-baseline.toml"
 
 [linter.rules]

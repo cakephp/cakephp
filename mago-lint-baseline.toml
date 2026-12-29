@@ -1721,3 +1721,3687 @@ file = "src/View/Widget/SelectBoxWidget.php"
 code = "strict-behavior"
 message = "Call to `in_array` must enforce strict comparison."
 count = 2
+
+[[issues]]
+file = "tests/Fixture/AliasedArticlesFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/ArticlesFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/ArticlesMoreTranslationsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/ArticlesTagsBindingKeysFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/ArticlesTagsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/ArticlesTranslationsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/AttachmentsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/AuthUsersFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/AuthorsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/AuthorsTagsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/AuthorsTranslationsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/BinaryUuidItemsBinaryUuidTagsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/BinaryUuidItemsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/BinaryUuidTagsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/CakeSessionsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/CategoriesFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/CommentsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/CommentsTranslationsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/CompositeIncrementsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/CompositeKeyArticlesFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/CompositeKeyArticlesTagsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/CounterCacheCategoriesFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/CounterCacheCommentsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/CounterCachePostsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/CounterCacheUserCategoryPostsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/CounterCacheUsersFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/DatatypesFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/DateKeysFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/EquipmentFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/FeaturedTagsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/FixturizedTestCase.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/MembersFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/MenuLinkTreesFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/NullableAuthorsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/NumberTreesArticlesFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/NumberTreesFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/OrderedUuidItemsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/OrdersFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/OtherArticlesFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/PolymorphicTaggedFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/PostsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/ProductsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/ProfilesFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/SectionsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/SectionsMembersFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/SectionsTranslationsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/SessionsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/SiteArticlesFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/SiteArticlesTagsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/SiteAuthorsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/SiteTagsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/SpecialPkFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/SpecialTagsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/SpecialTagsTranslationsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/StateChangingTestCase.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/TagsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/TagsShadowTranslationsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/TagsTranslationsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/TestPluginCommentsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/ThingsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/TranslatesFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/UniqueAuthorsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/UsersFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/Fixture/UuidItemsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/AttributeResolver/AttributeCollectionTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/AttributeResolver/ParserTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 17
+
+[[issues]]
+file = "tests/TestCase/AttributeResolver/ScannerTest.php"
+code = "no-error-control-operator"
+message = "Unsafe use of error control operator `@`."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/AttributeResolver/ScannerTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/AttributeResolver/ValueObject/AttributeInfoTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 9
+
+[[issues]]
+file = "tests/TestCase/AttributeResolver/ValueObject/AttributeInfoTest.php"
+code = "single-class-per-file"
+message = "File contains multiple class-like definitions; found class `AnotherAttribute` but class `TestAttribute` is already defined in this file."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/AttributeResolver/ValueObject/AttributeInfoTest.php"
+code = "single-class-per-file"
+message = "File contains multiple class-like definitions; found class `AttributeInfoTest` but class `TestAttribute` is already defined in this file."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Cache/CacheTest.php"
+code = "no-empty-catch-clause"
+message = "Do not use empty `catch` blocks."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Cache/CacheTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Cache/CacheTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 6
+
+[[issues]]
+file = "tests/TestCase/Cache/CacheTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Cache/Engine/CacheEngineTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Cache/Engine/EngineEventsTrait.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Cache/Engine/FileEngineTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Cache/Engine/MemcachedEngineTest.php"
+code = "no-error-control-operator"
+message = "Unsafe use of error control operator `@`."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Cache/Engine/MemcachedEngineTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Cache/Engine/PhpEngineTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Cache/Engine/PhpEngineTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Cache/Engine/RedisClusterEngineTest.php"
+code = "no-error-control-operator"
+message = "Unsafe use of error control operator `@`."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Cache/Engine/RedisClusterEngineTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Cache/Engine/RedisClusterEngineTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 12
+
+[[issues]]
+file = "tests/TestCase/Cache/Engine/RedisEngineTest.php"
+code = "no-error-control-operator"
+message = "Unsafe use of error control operator `@`."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Cache/Engine/RedisEngineTest.php"
+code = "sensitive-parameter"
+message = "Parameters that may contain sensitive information should be marked with the `#[SensitiveParameter]` attribute."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Cache/Engine/RedisEngineTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Collection/CollectionTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Collection/CollectionTest.php"
+code = "no-redundant-math"
+message = "Redundant multiplication by `-1`: multiplication by -1 is equivalent to negation."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Collection/CollectionTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 40
+
+[[issues]]
+file = "tests/TestCase/Collection/CollectionTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 17
+
+[[issues]]
+file = "tests/TestCase/Collection/CollectionTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 52
+
+[[issues]]
+file = "tests/TestCase/Collection/Iterator/ExtractIteratorTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Collection/Iterator/ExtractIteratorTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Collection/Iterator/MapReduceTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 6
+
+[[issues]]
+file = "tests/TestCase/Collection/Iterator/SortIteratorTest.php"
+code = "no-redundant-math"
+message = "Redundant multiplication by `-1`: multiplication by -1 is equivalent to negation."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Collection/Iterator/SortIteratorTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Collection/Iterator/SortIteratorTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Collection/Iterator/SortIteratorTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Collection/Iterator/TreeIteratorTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Collection/Iterator/TreeIteratorTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Command/AttributesListCommandTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Command/AttributesWarmCommandTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Command/I18n/Extractor/PhpTranslationFunctionExtractorTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Command/I18nCommandTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Command/PluginAssetsCommandsTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Command/PluginListCommandTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Command/RoutesCommandTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Console/BaseCommandTest.php"
+code = "combine-consecutive-issets"
+message = "Consecutive isset calls can be combined."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Console/CommandRunnerTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Console/CommandRunnerTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Console/ConsoleIoTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Console/ConsoleIoTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Console/ConsoleOptionParserTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Console/ConsoleOutputTest.php"
+code = "no-error-control-operator"
+message = "Unsafe use of error control operator `@`."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Console/ConsoleOutputTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Console/Helper/ProgressHelperTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Console/Helper/TreeHelperTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Console/TestSuite/ConsoleIntegrationTestTraitTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Console/TestSuite/ConsoleIntegrationTestTraitTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Container/Argument/ArgumentResolverTest.php"
+code = "assertion-style"
+message = "Inconsistent assertions style."
+count = 8
+
+[[issues]]
+file = "tests/TestCase/Container/Argument/TypedArgumentTest.php"
+code = "assertion-style"
+message = "Inconsistent assertions style."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Container/Argument/TypedArgumentTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Container/ContainerTest.php"
+code = "assertion-style"
+message = "Inconsistent assertions style."
+count = 74
+
+[[issues]]
+file = "tests/TestCase/Container/ContextualAttributeTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Container/ContextualAttributeTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Container/Definition/DefinitionAggregateTest.php"
+code = "assertion-style"
+message = "Inconsistent assertions style."
+count = 15
+
+[[issues]]
+file = "tests/TestCase/Container/Definition/DefinitionTest.php"
+code = "assertion-style"
+message = "Inconsistent assertions style."
+count = 24
+
+[[issues]]
+file = "tests/TestCase/Container/Definition/DefinitionTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Container/Definition/DefinitionTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Container/Inflector/InflectorAggregateTest.php"
+code = "assertion-style"
+message = "Inconsistent assertions style."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Container/Inflector/InflectorAggregateTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Container/Inflector/InflectorAggregateTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Container/Inflector/InflectorTest.php"
+code = "assertion-style"
+message = "Inconsistent assertions style."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Container/Inflector/InflectorTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Container/ReflectionContainerTest.php"
+code = "assertion-style"
+message = "Inconsistent assertions style."
+count = 28
+
+[[issues]]
+file = "tests/TestCase/Container/ReflectionContainerTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Container/ReflectionContainerTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Container/ReflectionContainerTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Container/ServiceProvider/ServiceProviderAggregateTest.php"
+code = "assertion-style"
+message = "Inconsistent assertions style."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Container/ServiceProvider/ServiceProviderAggregateTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Container/ServiceProvider/ServiceProviderAggregateTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Container/ServiceProvider/ServiceProviderTest.php"
+code = "assertion-style"
+message = "Inconsistent assertions style."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Container/ServiceProvider/ServiceProviderTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Container/ServiceProvider/ServiceProviderTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Controller/Component/FormProtectionComponentTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Controller/Component/FormProtectionComponentTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Controller/ComponentTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Controller/ControllerFactoryTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Controller/ControllerFactoryTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Controller/ControllerTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Controller/ControllerTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 15
+
+[[issues]]
+file = "tests/TestCase/Core/AppTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Core/Attribute/Configure/FakeClient.php"
+code = "sensitive-parameter"
+message = "Parameters that may contain sensitive information should be marked with the `#[SensitiveParameter]` attribute."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Core/BasePluginTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Core/BasePluginTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Core/FunctionsGlobalTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Core/FunctionsTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Core/FunctionsTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 108
+
+[[issues]]
+file = "tests/TestCase/Core/PluginCollectionTest.php"
+code = "no-empty-loop"
+message = "Loop body is empty."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Core/Retry/CommandRetryTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Core/StaticConfigTraitTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/ConnectionTest.php"
+code = "no-empty-catch-clause"
+message = "Do not use empty `catch` blocks."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Database/ConnectionTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 8
+
+[[issues]]
+file = "tests/TestCase/Database/ConnectionTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 26
+
+[[issues]]
+file = "tests/TestCase/Database/ConnectionTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/Driver/MysqlTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Driver/PostgresTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Driver/SqliteTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Driver/SqliteTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Driver/SqliteTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Driver/SqliteTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Driver/SqlserverTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/DriverTest.php"
+code = "no-empty-catch-clause"
+message = "Do not use empty `catch` blocks."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/DriverTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/Expression/AggregateExpressionTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Expression/AggregateExpressionTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/Expression/BetweenExpressionTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Expression/CaseStatementExpressionTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 13
+
+[[issues]]
+file = "tests/TestCase/Database/Expression/CaseStatementExpressionTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 20
+
+[[issues]]
+file = "tests/TestCase/Database/Expression/CastExpressionTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Expression/CommonTableExpressionTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Database/Expression/CommonTableExpressionTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Expression/FunctionsTest.php"
+code = "braced-string-interpolation"
+message = "Unbraced variable in string interpolation."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Expression/JsonPathExpressionTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Database/Expression/QueryExpressionTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Expression/TupleComparisonTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Expression/WindowExpressionTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Database/Expression/WindowExpressionTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Database/ExpressionTypeCastingIntegrationTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/ExpressionTypeCastingIntegrationTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/ExpressionTypeCastingTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Database/Log/LoggedQueryTest.php"
+code = "braced-string-interpolation"
+message = "Unbraced variable in string interpolation."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/Log/LoggedQueryTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Database/NullSafeComparisonTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/NullSafeComparisonTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Query/SelectQueryTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/Query/SelectQueryTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 51
+
+[[issues]]
+file = "tests/TestCase/Database/Query/SelectQueryTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 65
+
+[[issues]]
+file = "tests/TestCase/Database/Query/SelectQueryTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 14
+
+[[issues]]
+file = "tests/TestCase/Database/Query/UpdateQueryTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Query/UpdateQueryTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Query/UpdateQueryTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/QueryTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/QueryTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/QueryTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 7
+
+[[issues]]
+file = "tests/TestCase/Database/QueryTests/CaseExpressionQueryTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Database/QueryTests/CaseExpressionQueryTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 6
+
+[[issues]]
+file = "tests/TestCase/Database/QueryTests/CommonTableExpressionQueryTest.php"
+code = "no-redundant-parentheses"
+message = "Redundant parentheses around expression."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/QueryTests/CommonTableExpressionQueryTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Database/QueryTests/CommonTableExpressionQueryTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Database/QueryTests/WindowQueryTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/QueryTests/WindowQueryTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/QueryTests/WindowQueryTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 6
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/MariadbSchemaDialectTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/MariadbSchemaDialectTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/MariadbSchemaDialectTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/MariadbSchemaDialectTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/MariadbSchemaDialectTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/MysqlSchemaDialectTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/MysqlSchemaDialectTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/MysqlSchemaDialectTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/MysqlSchemaDialectTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/MysqlSchemaDialectTest.php"
+code = "single-class-per-file"
+message = "File contains multiple class-like definitions; found class `PDOMocked` but class `MysqlSchemaDialectTest` is already defined in this file."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/MysqlSchemaDialectTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 14
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/PostgresSchemaDialectTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/PostgresSchemaDialectTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/PostgresSchemaDialectTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/PostgresSchemaDialectTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/SchemaDialectTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/SchemaDialectTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/SqliteSchemaDialectTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 6
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/SqliteSchemaDialectTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/SqliteSchemaDialectTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/SqliteSchemaDialectTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/SqliteSchemaDialectTest.php"
+code = "strict-behavior"
+message = "Call to `in_array` must enforce strict comparison."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/SqlserverSchemaDialectTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/SqlserverSchemaDialectTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/SqlserverSchemaDialectTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/TableSchemaTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/Schema/TableSchemaTest.php"
+code = "tagged-todo"
+message = "TODO should be tagged with (@username) or (#issue)."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Type/DateTimeFractionalTypeTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/Type/DateTimeFractionalTypeTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 9
+
+[[issues]]
+file = "tests/TestCase/Database/Type/DateTimeTimezoneTypeTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/Type/DateTimeTimezoneTypeTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 7
+
+[[issues]]
+file = "tests/TestCase/Database/Type/DateTimeTypeTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Type/DateTimeTypeTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Database/Type/DateTimeTypeTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Database/Type/DateTypeTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Database/Type/DecimalTypeTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Database/Type/EnumLabelTraitTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Database/Type/FloatTypeTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Type/IntegerTypeTest.php"
+code = "mago-cakephp/docblock-tag-spacing"
+message = "Docblock tags must be followed by one space."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/Type/IntegerTypeTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Database/TypeFactoryTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Datasource/ConnectionManagerTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Datasource/Paging/CursorPaginatorTest.php"
+code = "strict-behavior"
+message = "Call to `base64_decode` must enforce strict comparison."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Datasource/Paging/NumericPaginatorSortFieldTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 29
+
+[[issues]]
+file = "tests/TestCase/Datasource/Paging/NumericPaginatorTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Datasource/Paging/NumericPaginatorTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Datasource/Paging/NumericPaginatorTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 41
+
+[[issues]]
+file = "tests/TestCase/Datasource/Paging/PaginatedResultSetTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Datasource/Paging/PaginatorTestTrait.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Datasource/Paging/PaginatorTestTrait.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Datasource/Paging/PaginatorTestTrait.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Datasource/Paging/PaginatorTestTrait.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 22
+
+[[issues]]
+file = "tests/TestCase/Datasource/Paging/SimplePaginatorTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Datasource/Paging/SortableFieldsBuilderTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Datasource/Paging/SortableFieldsBuilderTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Datasource/QueryCacherTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Datasource/QueryCacherTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Datasource/RuleInvokerTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Datasource/RuleInvokerTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Datasource/RulesCheckerTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 12
+
+[[issues]]
+file = "tests/TestCase/Datasource/RulesCheckerTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 8
+
+[[issues]]
+file = "tests/TestCase/Datasource/RulesCheckerTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 12
+
+[[issues]]
+file = "tests/TestCase/Error/DebuggerTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Error/DebuggerTest.php"
+code = "no-eval"
+message = "Unsafe use of `eval` construct."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Error/DebuggerTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Error/DebuggerTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Error/DebuggerTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Error/ErrorTrapTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Error/ExceptionTrapTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Error/ExceptionTrapTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Error/FunctionsGlobalTest.php"
+code = "no-debug-symbols"
+message = "Do not commit debug functions."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Error/FunctionsGlobalTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Error/Middleware/ErrorHandlerMiddlewareTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Error/Middleware/ErrorHandlerMiddlewareTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 14
+
+[[issues]]
+file = "tests/TestCase/Error/PhpErrorTest.php"
+code = "inline-variable-return"
+message = "Variable assignment can be inlined into the return statement."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Error/Renderer/WebExceptionRendererTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Error/Renderer/WebExceptionRendererTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Event/AttributeEventListenerConnectorTest.php"
+code = "prefer-first-class-callable"
+message = "Use first-class callable syntax `...` instead of a arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Event/AttributeEventListenerConnectorTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Event/Decorator/ConditionDecoratorTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Event/Decorator/ConditionDecoratorTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 6
+
+[[issues]]
+file = "tests/TestCase/Event/Decorator/SubjectFilterDecoratorTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Event/Decorator/SubjectFilterDecoratorTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Event/EventManagerTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 8
+
+[[issues]]
+file = "tests/TestCase/Http/BaseApplicationTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/BaseApplicationTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Http/BaseApplicationTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Http/CallbackStreamTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/CallbackStreamTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Http/CallbackStreamTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 15
+
+[[issues]]
+file = "tests/TestCase/Http/Client/Adapter/CurlTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/Client/Adapter/StreamTest.php"
+code = "no-empty-catch-clause"
+message = "Do not use empty `catch` blocks."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/Client/Adapter/StreamTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Http/Client/Auth/DigestTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/Client/RequestTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/Client/ResponseTest.php"
+code = "strict-behavior"
+message = "Call to `base64_decode` must enforce strict comparison."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/ClientStreamingTest.php"
+code = "no-global"
+message = "Unsafe use of `$GLOBALS` variable."
+count = 6
+
+[[issues]]
+file = "tests/TestCase/Http/ClientStreamingTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Http/ClientStreamingTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/ClientTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/ClientTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Http/ClientTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 7
+
+[[issues]]
+file = "tests/TestCase/Http/Cookie/CookieCollectionTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/Cookie/CookieCollectionTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/BodyParserMiddlewareTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/BodyParserMiddlewareTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/CspMiddlewareTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/CspMiddlewareTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/CsrfProtectionMiddlewareTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/CsrfProtectionMiddlewareTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 6
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/EncryptedCookieMiddlewareTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/EncryptedCookieMiddlewareTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/EncryptedCookieMiddlewareTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/HostHeaderMiddlewareTest.php"
+code = "no-boolean-flag-parameter"
+message = "Avoid boolean flag parameters."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/HttpsEnforcerMiddlewareTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 10
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/HttpsEnforcerMiddlewareTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 10
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/HttpsEnforcerMiddlewareTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/RateLimitMiddlewareTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/RateLimitMiddlewareTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/RateLimitMiddlewareTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/RateLimitMiddlewareTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/RateLimitMiddlewareTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 7
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/SecurityHeadersMiddlewareTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/SecurityHeadersMiddlewareTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/SessionCsrfProtectionMiddlewareTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/Middleware/SessionCsrfProtectionMiddlewareTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Http/MiddlewareQueueTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 26
+
+[[issues]]
+file = "tests/TestCase/Http/RateLimit/FixedWindowRateLimiterTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/RateLimit/SlidingWindowRateLimiterTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 10
+
+[[issues]]
+file = "tests/TestCase/Http/RateLimit/TokenBucketRateLimiterTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Http/Response/JsonStreamResponseTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Http/Response/JsonStreamResponseTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Http/ResponseEmitterTest.php"
+code = "no-global"
+message = "Unsafe use of `$GLOBALS` variable."
+count = 22
+
+[[issues]]
+file = "tests/TestCase/Http/ResponseEmitterTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/ResponseEmitterTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Http/ResponseEmitterTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/ResponseTest.php"
+code = "no-global"
+message = "Unsafe use of `$GLOBALS` variable."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/ResponseTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Http/RunnerTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Http/RunnerTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 7
+
+[[issues]]
+file = "tests/TestCase/Http/ServerRequestFactoryTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Http/ServerRequestFactoryTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 10
+
+[[issues]]
+file = "tests/TestCase/Http/ServerRequestTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Http/ServerRequestTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/ServerRequestTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Http/ServerTest.php"
+code = "no-global"
+message = "Unsafe use of `$GLOBALS` variable."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Http/ServerTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Http/Session/CacheSessionTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/Session/DatabaseSessionTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/SessionTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/SessionTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Http/SessionTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/StreamFactoryTest.php"
+code = "no-error-control-operator"
+message = "Unsafe use of error control operator `@`."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/StreamTest.php"
+code = "no-boolean-flag-parameter"
+message = "Avoid boolean flag parameters."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Http/StreamTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/UploadedFileFactoryTest.php"
+code = "no-error-control-operator"
+message = "Unsafe use of error control operator `@`."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/UploadedFileTest.php"
+code = "no-error-control-operator"
+message = "Unsafe use of error control operator `@`."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Http/UriTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Http/server_mocks.php"
+code = "no-global"
+message = "Unsafe use of `$GLOBALS` variable."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/I18n/DateTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/I18n/DateTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/I18n/DateTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/I18n/DateTimeTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/I18n/DateTimeTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/I18n/FunctionsTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/I18n/I18nTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 17
+
+[[issues]]
+file = "tests/TestCase/I18n/I18nTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 8
+
+[[issues]]
+file = "tests/TestCase/I18n/NumberTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/I18n/NumberTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 10
+
+[[issues]]
+file = "tests/TestCase/I18n/Parser/PoFileParserTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/I18n/PluralRulesTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/I18n/PluralRulesTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/I18n/TimeTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/I18n/TranslatorRegistryTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/I18n/TranslatorRegistryTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/I18n/TranslatorRegistryTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Lock/Engine/FileLockEngineTest.php"
+code = "no-error-control-operator"
+message = "Unsafe use of error control operator `@`."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Lock/Engine/MemcachedLockEngineTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Lock/Engine/RedisLockEngineTest.php"
+code = "no-empty-catch-clause"
+message = "Do not use empty `catch` blocks."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Lock/LockTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Lock/LockTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Log/Engine/BaseLogTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Log/Engine/ConsoleLogTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Log/Engine/FileLogTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Mailer/MailerTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Mailer/MessageTest.php"
+code = "no-sprintf-concat"
+message = "String concatenation with `sprintf` can be simplified."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Mailer/Transport/SmtpTransportTest.php"
+code = "no-empty-catch-clause"
+message = "Do not use empty `catch` blocks."
+count = 7
+
+[[issues]]
+file = "tests/TestCase/Mailer/Transport/SmtpTransportTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Mailer/Transport/SmtpTransportTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Network/SocketTest.php"
+code = "no-empty-catch-clause"
+message = "Do not use empty `catch` blocks."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Network/SocketTest.php"
+code = "no-redundant-string-concat"
+message = "String concatenation can be simplified."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/ORM/Association/BelongsToManySaveAssociatedOnlyEntitiesAppendTest.php"
+code = "single-class-per-file"
+message = "File contains multiple class-like definitions; found class `MockedTable` but class `BelongsToManySaveAssociatedOnlyEntitiesAppendTest` is already defined in this file."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/Association/BelongsToManyTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 12
+
+[[issues]]
+file = "tests/TestCase/ORM/Association/BelongsToManyTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 15
+
+[[issues]]
+file = "tests/TestCase/ORM/Association/BelongsToManyTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/ORM/Association/BelongsToTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/Association/BelongsToTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/Association/BelongsToTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/Association/HasManyTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/ORM/Association/HasManyTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/Association/HasManyTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 6
+
+[[issues]]
+file = "tests/TestCase/ORM/Association/HasManyTest.php"
+code = "strict-behavior"
+message = "Call to `in_array` must enforce strict comparison."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/Association/HasOneTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/ORM/Association/HasOneTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/ORM/Behavior/CounterCacheBehaviorTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/Behavior/CounterCacheBehaviorTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/ORM/Behavior/TranslateBehaviorEavTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 7
+
+[[issues]]
+file = "tests/TestCase/ORM/Behavior/TranslateBehaviorEavTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 10
+
+[[issues]]
+file = "tests/TestCase/ORM/Behavior/TranslateBehaviorShadowTableTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/ORM/Behavior/TranslateBehaviorShadowTableTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/ORM/Behavior/TreeBehaviorTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/ORM/Behavior/TreeBehaviorTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/ORM/Behavior/TreeBehaviorTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/EagerLoaderTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/ORM/EagerLoaderTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 6
+
+[[issues]]
+file = "tests/TestCase/ORM/EntityTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/ORM/EntityWithConcretePropertiesTest.php"
+code = "no-fully-qualified-global-class-like"
+message = "Fully-qualified class-like reference detected."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/ORM/EntityWithConcretePropertiesTest.php"
+code = "no-redundant-parentheses"
+message = "Redundant parentheses around expression."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/ORM/MarshallerTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 8
+
+[[issues]]
+file = "tests/TestCase/ORM/MarshallerTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/MarshallerTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/Query/CaseExpressionQueryTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/Query/CaseExpressionQueryTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/ORM/Query/CompositeKeysTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/Query/QueryRegressionTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 24
+
+[[issues]]
+file = "tests/TestCase/ORM/Query/QueryRegressionTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 8
+
+[[issues]]
+file = "tests/TestCase/ORM/Query/QueryRegressionTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 28
+
+[[issues]]
+file = "tests/TestCase/ORM/Query/QueryRegressionTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/Query/QueryRegressionTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/Query/SelectQueryTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/Query/SelectQueryTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 62
+
+[[issues]]
+file = "tests/TestCase/ORM/Query/SelectQueryTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/ORM/Query/SelectQueryTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 103
+
+[[issues]]
+file = "tests/TestCase/ORM/Query/SelectQueryTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/Query/SelectQueryTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 26
+
+[[issues]]
+file = "tests/TestCase/ORM/Query/UnhydratedSelectQueryTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/ORM/ResultSetFactoryTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/ORM/ResultSetFactoryTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/ResultSetFactoryTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/ORM/ResultSetTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/ResultSetTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/Rule/ExistsInNullableTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/ORM/Rule/LinkConstraintTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/ORM/RulesCheckerIntegrationTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 8
+
+[[issues]]
+file = "tests/TestCase/ORM/RulesCheckerIntegrationTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 12
+
+[[issues]]
+file = "tests/TestCase/ORM/RulesCheckerIntegrationTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 7
+
+[[issues]]
+file = "tests/TestCase/ORM/TableGetWithCustomFinderTest.php"
+code = "single-class-per-file"
+message = "File contains multiple class-like definitions; found class `GetWithCustomFinderTable` but class `TableGetWithCustomFinderTest` is already defined in this file."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/TableImplementedEventsTest.php"
+code = "single-class-per-file"
+message = "File contains multiple class-like definitions; found class `ImplementedAllEventsTable` but class `TableImplementedEventsTest` is already defined in this file."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/TableImplementedEventsTest.php"
+code = "single-class-per-file"
+message = "File contains multiple class-like definitions; found class `ImplementedEventsTable` but class `TableImplementedEventsTest` is already defined in this file."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/TableRegressionTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/TableTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/TableTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 7
+
+[[issues]]
+file = "tests/TestCase/ORM/TableTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/ORM/TableTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 54
+
+[[issues]]
+file = "tests/TestCase/ORM/TableTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/ORM/TableValidationWithBadDefinerTest.php"
+code = "single-class-per-file"
+message = "File contains multiple class-like definitions; found class `ValidationWithBadDefinerTable` but class `TableValidationWithBadDefinerTest` is already defined in this file."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/ORM/TableValidationWithDefinerTest.php"
+code = "single-class-per-file"
+message = "File contains multiple class-like definitions; found class `ValidationWithDefinerTable` but class `TableValidationWithDefinerTest` is already defined in this file."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Routing/AttributeRouteConnectorTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Routing/Middleware/RoutingMiddlewareTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Routing/Middleware/RoutingMiddlewareTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 9
+
+[[issues]]
+file = "tests/TestCase/Routing/Route/DashedRouteTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Routing/Route/InflectedRouteTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Routing/RouteBuilderTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Routing/RouteBuilderTest.php"
+code = "prefer-first-class-callable"
+message = "Use first-class callable syntax `...` instead of a arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Routing/RouteBuilderTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Routing/RouteBuilderTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 20
+
+[[issues]]
+file = "tests/TestCase/Routing/RouteBuilderTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 27
+
+[[issues]]
+file = "tests/TestCase/Routing/RouteCollectionTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Routing/RouteCollectionTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Routing/RouterTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/Routing/RouterTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 14
+
+[[issues]]
+file = "tests/TestCase/TestSuite/AssertHtmlTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/TestSuite/ConnectionHelperTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/TestSuite/ConnectionHelperTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/TestSuite/Fixture/FixtureHelperTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/TestSuite/Fixture/SchemaLoaderTest.php"
+code = "no-global"
+message = "Unsafe use of `$GLOBALS` variable."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/TestSuite/Fixture/SchemaLoaderTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/TestSuite/FsFixtureTest.php"
+code = "no-error-control-operator"
+message = "Unsafe use of error control operator `@`."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/TestSuite/IntegrationTestTraitTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/TestSuite/IntegrationTestTraitTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 12
+
+[[issues]]
+file = "tests/TestCase/TestSuite/IntegrationTestTraitTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/TestSuite/PluginBootstrapTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/TestSuite/TestCaseTest.php"
+code = "no-empty-catch-clause"
+message = "Do not use empty `catch` blocks."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/TestSuite/TestCaseTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 9
+
+[[issues]]
+file = "tests/TestCase/Utility/FilesystemTest.php"
+code = "no-error-control-operator"
+message = "Unsafe use of error control operator `@`."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Utility/FilesystemTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Utility/FilesystemTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Utility/Fs/FinderTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Utility/Fs/FinderTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Utility/Fs/FinderTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Utility/Fs/FinderTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Utility/Fs/FinderTest.php"
+code = "strict-behavior"
+message = "Call to `array_keys` must enforce strict comparison."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Utility/Fs/Iterator/FilterIteratorTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Utility/Fs/Iterator/FilterIteratorTest.php"
+code = "strict-behavior"
+message = "Call to `array_keys` must enforce strict comparison."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Utility/HashTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 8
+
+[[issues]]
+file = "tests/TestCase/Utility/HashTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Utility/TextTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/Utility/TextTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Utility/TextTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Utility/TextTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1512
+
+[[issues]]
+file = "tests/TestCase/Utility/XmlTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Utility/XmlTest.php"
+code = "no-redundant-string-concat"
+message = "String concatenation can be simplified."
+count = 6
+
+[[issues]]
+file = "tests/TestCase/Validation/ValidationSetTest.php"
+code = "no-redundant-string-concat"
+message = "String concatenation can be simplified."
+count = 22
+
+[[issues]]
+file = "tests/TestCase/Validation/ValidationSetTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Validation/ValidationTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Validation/ValidationTest.php"
+code = "explicit-octal"
+message = "Use explicit octal numeral notation."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/Validation/ValidationTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Validation/ValidationTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Validation/ValidationTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Validation/ValidatorTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/Validation/ValidatorTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/Validation/ValidatorTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/View/CellTest.php"
+code = "no-empty-catch-clause"
+message = "Do not use empty `catch` blocks."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/View/Form/EntityContextTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/View/Form/EntityContextTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/View/Helper/FormHelperTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 13
+
+[[issues]]
+file = "tests/TestCase/View/Helper/FormHelperTest.php"
+code = "no-redundant-string-concat"
+message = "String concatenation can be simplified."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/View/Helper/FormHelperTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/View/Helper/FormHelperTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/View/Helper/FormHelperTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/View/Helper/HtmlHelperTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/View/Helper/HtmlHelperTest.php"
+code = "no-error-control-operator"
+message = "Unsafe use of error control operator `@`."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/View/Helper/HtmlHelperTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/View/Helper/PaginatorHelperTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/View/Helper/PaginatorHelperTest.php"
+code = "no-boolean-flag-parameter"
+message = "Avoid boolean flag parameters."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/View/Helper/PaginatorHelperTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 5
+
+[[issues]]
+file = "tests/TestCase/View/Helper/TextHelperTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/View/Helper/TreeHelperTest.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/View/Helper/TreeHelperTest.php"
+code = "prefer-static-closure"
+message = "This arrow function does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/View/Helper/TreeHelperTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 4
+
+[[issues]]
+file = "tests/TestCase/View/JsonViewTest.php"
+code = "excessive-method-length"
+message = "Method is too long."
+count = 1
+
+[[issues]]
+file = "tests/TestCase/View/ViewTest.php"
+code = "no-empty-catch-clause"
+message = "Do not use empty `catch` blocks."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/View/ViewTest.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/TestCase/View/ViewTest.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 3
+
+[[issues]]
+file = "tests/TestCase/View/ViewTest.php"
+code = "strict-assertions"
+message = "Use strict assertions in PHPUnit tests."
+count = 3
+
+[[issues]]
+file = "tests/bootstrap.php"
+code = "no-error-control-operator"
+message = "Unsafe use of error control operator `@`."
+count = 5
+
+[[issues]]
+file = "tests/schema.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 2
+
+[[issues]]
+file = "tests/test_app/Plugin/Company/TestPluginFive/config/bootstrap.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/Plugin/Company/TestPluginThree/config/bootstrap.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/Plugin/Company/TestPluginThree/tests/Fixture/ArticlesFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/Plugin/PluginJs/config/bootstrap.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/Plugin/TestPlugin/config/bootstrap.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/Plugin/TestPlugin/config/custom_config.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/Plugin/TestPlugin/config/load.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/Plugin/TestPlugin/config/more.load.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/Plugin/TestPlugin/config/routes.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/Plugin/TestPlugin/config/test_templates.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/Plugin/TestPlugin/config/test_widgets.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/Plugin/TestPlugin/src/TestPluginPlugin.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/test_app/Plugin/TestPlugin/src/TestPluginPlugin.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/test_app/Plugin/TestPlugin/tests/Fixture/ArticlesFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/Plugin/TestPlugin/tests/Fixture/Blog/CommentsFixture.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/Plugin/TestPluginFour/config/bootstrap.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/Plugin/TestPluginTwo/config/bootstrap.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Application.php"
+code = "no-empty-catch-clause"
+message = "Do not use empty `catch` blocks."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Application.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Application.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/test_app/TestApp/ApplicationWithPluginRoutes.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Collection/CountableIterator.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Config/ReadOnlyTestInstanceConfig.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Config/TestEmailStaticConfig.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Config/TestInstanceConfig.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Config/TestLogStaticConfig.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Controller/InterfaceController.php"
+code = "interface-name"
+message = "Interface name `InterfaceController` should be suffixed with `Interface`."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Controller/PostsController.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 3
+
+[[issues]]
+file = "tests/test_app/TestApp/Controller/PostsController.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/test_app/TestApp/Controller/RequestActionController.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Controller/RequestActionController.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Controller/TestController.php"
+code = "mago-cakephp/public-method-underscore"
+message = 'Public method name "_hidden" must not be prefixed with underscore.'
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Database/Driver/RetryDriver.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Database/Type/OrderedUuidType.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Database/Type/OrderedUuidType.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Http/Client/http_server.php"
+code = "no-empty-loop"
+message = "Loop body is empty."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Http/Client/streaming_server.php"
+code = "no-empty-loop"
+message = "Loop body is empty."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Http/Client/streaming_server.php"
+code = "no-nested-ternary"
+message = "Nested ternary expressions are confusing due to PHP's operator associativity rules."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Http/Client/streaming_server.php"
+code = "readable-literal"
+message = "Numeric literal could use underscore separators for readability."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Http/EventApplication.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Http/MiddlewareApplication.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/test_app/TestApp/Http/MiddlewareApplication.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 3
+
+[[issues]]
+file = "tests/test_app/TestApp/Http/TestRequestHandler.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Http/TestRequestHandler.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Http/live_emitter.php"
+code = "no-global"
+message = "Unsafe use of `global` keyword."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Model/Table/ArticlesTable.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/test_app/TestApp/Model/Table/ArticlesTable.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/test_app/TestApp/Model/Table/AuthorsTable.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 1
+
+[[issues]]
+file = "tests/test_app/TestApp/Model/Table/AuthorsTable.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/test_app/TestApp/Model/Table/TagsTable.php"
+code = "prefer-arrow-function"
+message = "This closure can be simplified to a more concise arrow function."
+count = 2
+
+[[issues]]
+file = "tests/test_app/TestApp/Model/Table/TagsTable.php"
+code = "prefer-static-closure"
+message = "This closure does not use `$this` and should be declared static."
+count = 2
+
+[[issues]]
+file = "tests/test_app/config/acl.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/config/bootstrap.php"
+code = "no-redundant-file"
+message = "Redundant file with no executable code or declarations."
+count = 1
+
+[[issues]]
+file = "tests/test_app/config/empty.php"
+code = "no-redundant-file"
+message = "Redundant file with no executable code or declarations."
+count = 1
+
+[[issues]]
+file = "tests/test_app/config/htmlhelper_tags.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/config/plugins.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/config/routes.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/config/test_templates.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/config/test_widgets.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/config/var_test.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/config/var_test2.php"
+code = "strict-types"
+message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
+count = 1
+
+[[issues]]
+file = "tests/test_app/config_plugins/bootstrap.php"
+code = "no-redundant-file"
+message = "Redundant file with no executable code or declarations."
+count = 1
