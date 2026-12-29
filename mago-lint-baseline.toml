@@ -157,12 +157,6 @@ message = "Insecure comparison of sensitive data."
 count = 2
 
 [[issues]]
-file = "src/Command/I18n/MessageCatalog.php"
-code = "no-multi-assignments"
-message = "Avoid multiple assignments in a single statement."
-count = 1
-
-[[issues]]
 file = "src/Command/I18n/Writer/PotWriter.php"
 code = "no-boolean-flag-parameter"
 message = "Avoid boolean flag parameters."
@@ -937,21 +931,9 @@ message = "Variable assignment can be inlined into the return statement."
 count = 1
 
 [[issues]]
-file = "src/I18n/Date.php"
-code = "no-multi-assignments"
-message = "Avoid multiple assignments in a single statement."
-count = 1
-
-[[issues]]
 file = "src/I18n/DateTime.php"
 code = "inline-variable-return"
 message = "Variable assignment can be inlined into the return statement."
-count = 1
-
-[[issues]]
-file = "src/I18n/DateTime.php"
-code = "no-multi-assignments"
-message = "Avoid multiple assignments in a single statement."
 count = 1
 
 [[issues]]

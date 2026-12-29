@@ -176,8 +176,9 @@ class Date extends ChronosDate implements JsonSerializable, Stringable
             return static::$diffFormatter = $formatter;
         }
 
+        static::$diffFormatter ??= new RelativeTimeFormatter();
         /** @var \Cake\I18n\RelativeTimeFormatter $formatter */
-        $formatter = static::$diffFormatter ??= new RelativeTimeFormatter();
+        $formatter = static::$diffFormatter;
 
         return $formatter;
     }
