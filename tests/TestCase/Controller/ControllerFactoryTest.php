@@ -20,7 +20,6 @@ use Cake\Container\Container;
 use Cake\Container\Exception\NotFoundException;
 use Cake\Controller\Component\FlashComponent;
 use Cake\Controller\ComponentRegistry;
-use Cake\Controller\ControllerContext;
 use Cake\Controller\ControllerFactory;
 use Cake\Controller\Exception\InvalidParameterException;
 use Cake\Event\EventManager;
@@ -256,7 +255,7 @@ class ControllerFactoryTest extends TestCase
         $this->factory->create($request);
     }
 
-    public function testControllerContextUsesRegisteredDependencies(): void
+    public function testCreateUsesRegisteredDependencies(): void
     {
         $components = new ComponentRegistry();
         $events = new EventManager();
@@ -272,7 +271,7 @@ class ControllerFactoryTest extends TestCase
         $this->assertSame($controller, $components->getController());
     }
 
-    public function testControllerContextDefaultsArePerController(): void
+    public function testCreateUsesFreshDefaultsPerController(): void
     {
         $request = new ServerRequest(['params' => ['controller' => 'Cakes']]);
         $first = $this->factory->create($request);
@@ -346,7 +345,9 @@ class ControllerFactoryTest extends TestCase
         $this->container->add(stdClass::class, json_decode('{"key":"value"}'));
         $this->container->add(ServerRequest::class, $request);
         $this->container->add(DependenciesController::class)
-            ->addArgument(ControllerContext::class)
+            ->addArgument(ServerRequest::class)
+            ->addArgument(ComponentRegistry::class)
+            ->addArgument(EventManagerInterface::class)
             ->addArgument(stdClass::class);
 
         $controller = $this->factory->create($request);

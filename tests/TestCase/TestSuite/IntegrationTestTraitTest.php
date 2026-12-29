@@ -16,8 +16,8 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\TestSuite;
 
+use Cake\Controller\ComponentRegistry;
 use Cake\Controller\Controller;
-use Cake\Controller\ControllerContext;
 use Cake\Core\Configure;
 use Cake\Event\EventManager;
 use Cake\Http\Cookie\Cookie;
@@ -2021,7 +2021,7 @@ class IntegrationTestTraitTest extends TestCase
      */
     public function testViewVariableNotFoundShouldReturnNull(): void
     {
-        $this->controller = new Controller(new ControllerContext(new ServerRequest()));
+        $this->controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
         $this->assertNull($this->viewVariable('notFound'));
     }
 

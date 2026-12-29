@@ -18,7 +18,8 @@ namespace Cake\Test\TestCase\View;
 
 use BadMethodCallException;
 use Cake\Cache\Cache;
-use Cake\Controller\ControllerContext;
+use Cake\Controller\ComponentRegistry;
+use Cake\Event\EventManager;
 use Cake\Http\Response;
 use Cake\Http\ServerRequest;
 use Cake\TestSuite\TestCase;
@@ -389,7 +390,7 @@ class CellTest extends TestCase
     public function testCellInheritsController(): void
     {
         $request = new ServerRequest();
-        $controller = new CellTraitTestController(new ControllerContext($request));
+        $controller = new CellTraitTestController($request, new ComponentRegistry(), new EventManager());
         $controller->viewBuilder()->setTheme('Pretty');
         $controller->viewBuilder()->setClassName('Json');
         $cell = $controller->cell('Articles');

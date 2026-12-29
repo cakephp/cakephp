@@ -23,7 +23,6 @@ use Cake\Controller\Component\FlashComponent;
 use Cake\Controller\Component\FormProtectionComponent;
 use Cake\Controller\ComponentRegistry;
 use Cake\Controller\Controller;
-use Cake\Controller\ControllerContext;
 use Cake\Controller\Exception\MissingComponentException;
 use Cake\Core\Exception\CakeException;
 use Cake\Event\EventManager;
@@ -50,7 +49,7 @@ class ComponentRegistryTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $controller = new Controller(new ControllerContext(new ServerRequest()));
+        $controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
         $this->Components = new ComponentRegistry($controller);
     }
 
@@ -82,7 +81,7 @@ class ComponentRegistryTest extends TestCase
      */
     public function testLoadWithContainer(): void
     {
-        $controller = new Controller(new ControllerContext(new ServerRequest()));
+        $controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
         $container = new Container();
         $components = new ComponentRegistry($controller, $container);
         $this->assertEquals([], $components->loaded());
@@ -108,7 +107,7 @@ class ComponentRegistryTest extends TestCase
 
     public function testLoadWithContainerAutoWiring(): void
     {
-        $controller = new Controller(new ControllerContext(new ServerRequest()));
+        $controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
         $container = new Container();
         $container->delegate(new ReflectionContainer());
         $components = new ComponentRegistry($controller, $container);
@@ -127,7 +126,7 @@ class ComponentRegistryTest extends TestCase
      */
     public function testLoadWithManualDependencyInjection(): void
     {
-        $controller = new Controller(new ControllerContext(new ServerRequest()));
+        $controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
         $container = new Container();
         $components = new ComponentRegistry($controller, $container);
 
@@ -153,8 +152,8 @@ class ComponentRegistryTest extends TestCase
      */
     public function testLoadWithSharedInstance(): void
     {
-        $controller1 = new Controller(new ControllerContext(new ServerRequest()));
-        $controller2 = new Controller(new ControllerContext(new ServerRequest()));
+        $controller1 = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
+        $controller2 = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
         $container = new Container();
 
         $components1 = new ComponentRegistry($controller1, $container);

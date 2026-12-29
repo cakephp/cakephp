@@ -84,13 +84,9 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
         }
         // Refresh the shared registry so components resolve the current controller's instance.
         $components = $container->getNew(ComponentRegistry::class);
-        if ($container->has(EventManagerInterface::class)) {
-            $events = $container->get(EventManagerInterface::class);
-        } else {
-            $events = new EventManager();
+        if (!$container->has(EventManagerInterface::class)) {
+            $container->add(EventManagerInterface::class, EventManager::class)->setShared(false);
         }
-        $context = new ControllerContext($request, $components, $events);
-        $container->addShared(ControllerContext::class, $context);
 
         // Get the controller from the container if the user explicitly defined it.
         // `has()` also returns true for any existing class due to auto-wiring,
@@ -102,7 +98,7 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
         $constructor = $reflection->getConstructor();
         assert($constructor !== null);
         if ($constructor->getDeclaringClass()->getName() === Controller::class) {
-            return new $className($context);
+            return new $className($request, $components, $container->get(EventManagerInterface::class));
         }
 
         $arguments = [];
@@ -114,7 +110,7 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
 
             $typeName = $type->getName();
             $arguments[$parameter->getName()] = match ($typeName) {
-                ControllerContext::class => $context,
+                ComponentRegistry::class => $components,
                 ServerRequest::class, ServerRequestInterface::class => $request,
                 default => $container->get($typeName),
             };

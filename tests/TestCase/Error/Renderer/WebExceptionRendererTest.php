@@ -16,8 +16,8 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\Error\Renderer;
 
+use Cake\Controller\ComponentRegistry;
 use Cake\Controller\Controller;
-use Cake\Controller\ControllerContext;
 use Cake\Controller\ErrorController;
 use Cake\Controller\Exception\InvalidParameterException;
 use Cake\Controller\Exception\MissingActionException;
@@ -783,7 +783,7 @@ class WebExceptionRendererTest extends TestCase
         $exception = new TypeError('Bad type');
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception);
 
-        $controller = new class (new ControllerContext(new ServerRequest())) extends Controller {
+        $controller = new class (new ServerRequest(), new ComponentRegistry(), new EventManager()) extends Controller {
             public function render(?string $template = null, ?string $layout = null): Response
             {
                 if ($template === 'typeError') {
@@ -815,7 +815,7 @@ class WebExceptionRendererTest extends TestCase
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception);
 
         $request = new ServerRequest();
-        $controller = new class (new ControllerContext($request)) extends Controller {
+        $controller = new class ($request, new ComponentRegistry(), new EventManager()) extends Controller {
             public function beforeRender(EventInterface $event): never
             {
                 throw new NotFoundException('Not there, sorry');
@@ -837,7 +837,7 @@ class WebExceptionRendererTest extends TestCase
         $exception = new NotFoundException();
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception);
 
-        $controller = new Controller(new ControllerContext(new ServerRequest()));
+        $controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
         $controller->viewBuilder()->setHelpers(['Fail', 'Boom']);
         $controller->getEventManager()->on(
             'Controller.beforeRender',
@@ -866,7 +866,7 @@ class WebExceptionRendererTest extends TestCase
         $exception = new NotFoundException();
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception);
 
-        $controller = new Controller(new ControllerContext(new ServerRequest()));
+        $controller = new Controller(new ServerRequest(), new ComponentRegistry(), new EventManager());
         $controller->getEventManager()->on(
             'Controller.beforeRender',
             function (EventInterface $event): void {

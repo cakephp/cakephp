@@ -17,8 +17,8 @@ declare(strict_types=1);
 namespace Cake\Error\Renderer;
 
 use Cake\Container\Container;
+use Cake\Controller\ComponentRegistry;
 use Cake\Controller\Controller;
-use Cake\Controller\ControllerContext;
 use Cake\Controller\ControllerFactory;
 use Cake\Core\App;
 use Cake\Core\Configure;
@@ -27,6 +27,7 @@ use Cake\Core\Exception\HttpErrorCodeInterface;
 use Cake\Core\Exception\MissingPluginException;
 use Cake\Error\Debugger;
 use Cake\Error\ExceptionRendererInterface;
+use Cake\Event\EventManager;
 use Cake\Http\Exception\HttpException;
 use Cake\Http\Response;
 use Cake\Http\ResponseEmitter;
@@ -139,7 +140,7 @@ class WebExceptionRenderer implements ExceptionRendererInterface
             }
 
             assert(is_subclass_of($class, Controller::class));
-            $controller = new $class(new ControllerContext($request));
+            $controller = new $class($request, new ComponentRegistry(), new EventManager());
             $controller->startupProcess();
         } catch (Throwable $e) {
             Log::warning(
@@ -152,7 +153,7 @@ class WebExceptionRenderer implements ExceptionRendererInterface
         }
 
         if ($controller === null) {
-            return new Controller(new ControllerContext($request));
+            return new Controller($request, new ComponentRegistry(), new EventManager());
         }
 
         return $controller;
