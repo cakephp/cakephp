@@ -337,15 +337,15 @@ abstract class BaseApplication implements
         $container->add(ServerRequest::class, $request);
         $container->add(ContainerInterface::class, $container);
 
-        $this->controllerFactory ??= new ControllerFactory($container);
+        $factory = $this->controllerFactory ?? new ControllerFactory($container);
 
         if (Router::getRequest() !== $request) {
             assert($request instanceof ServerRequest);
             Router::setRequest($request);
         }
 
-        $controller = $this->controllerFactory->create($request);
+        $controller = $factory->create($request);
 
-        return $this->controllerFactory->invoke($controller);
+        return $factory->invoke($controller);
     }
 }

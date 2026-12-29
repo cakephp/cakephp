@@ -196,6 +196,33 @@ class Router
     }
 
     /**
+     * Capture bootstrap routing settings so a worker can discard request-specific routes and URL state.
+     *
+     * @internal
+     * @return \Closure(): void
+     */
+    public static function requestResetter(): Closure
+    {
+        $routes = clone static::$collection;
+        $filters = static::$urlFilters;
+        $extensions = static::$defaultExtensions;
+        $routeClass = static::$defaultRouteClass;
+        $base = static::$fullBaseUrl;
+        $context = static::$requestContext;
+
+        return static function () use ($routes, $filters, $extensions, $routeClass, $base, $context): void {
+            static::$request = null;
+            static::$requestContext = $context;
+            static::$fullBaseUrl = $base;
+            static::$collection = clone $routes;
+            static::$routePaths = [];
+            static::$urlFilters = $filters;
+            static::$defaultExtensions = $extensions;
+            static::$defaultRouteClass = $routeClass;
+        };
+    }
+
+    /**
      * Reloads default Router settings. Resets all class variables and
      * removes all connected routes.
      */

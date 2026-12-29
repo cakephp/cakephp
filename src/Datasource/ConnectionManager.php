@@ -55,6 +55,24 @@ class ConnectionManager
     protected static ConnectionRegistry $registry;
 
     /**
+     * Roll back unfinished transactions without opening unused connections.
+     *
+     * @internal
+     */
+    public static function rollbackTransactions(): void
+    {
+        if (!isset(static::$registry) || !class_exists(Connection::class)) {
+            return;
+        }
+
+        foreach (static::$registry as $connection) {
+            if ($connection instanceof Connection && $connection->inTransaction()) {
+                $connection->rollback(true);
+            }
+        }
+    }
+
+    /**
      * Returns the default DSN class map.
      *
      * @return array<string, class-string>

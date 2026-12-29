@@ -66,6 +66,21 @@ class Server implements EventDispatcherInterface
 
         $request = $request ?: ServerRequestFactory::fromGlobals();
 
+        $response = $this->process($request, $middlewareQueue);
+        if ($request instanceof ServerRequest) {
+            $request->getSession()->close();
+        }
+
+        return $response;
+    }
+
+    /**
+     * Run a request against an already bootstrapped application.
+     */
+    protected function process(
+        ServerRequestInterface $request,
+        ?MiddlewareQueue $middlewareQueue = null,
+    ): ResponseInterface {
         if ($middlewareQueue === null) {
             if ($this->app instanceof ContainerApplicationInterface) {
                 $middlewareQueue = new MiddlewareQueue([], $this->app->getContainer());
@@ -81,13 +96,7 @@ class Server implements EventDispatcherInterface
 
         $this->dispatchEvent('Server.buildMiddleware', ['middleware' => $middleware]);
 
-        $response = $this->runner->run($middleware, $request, $this->app);
-
-        if ($request instanceof ServerRequest) {
-            $request->getSession()->close();
-        }
-
-        return $response;
+        return $this->runner->run($middleware, $request, $this->app);
     }
 
     /**
