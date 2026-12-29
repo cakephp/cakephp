@@ -32,7 +32,7 @@ class ValidationSetTest extends TestCase
      */
     public function testGetRule(): void
     {
-        $callable = Closure::fromCallable(Validation::class . '::' . 'notBlank');
+        $callable = Validation::notBlank(...);
         $field = new ValidationSet();
         $field->add('notBlank', ['callable' => $callable, 'message' => 'Can not be empty']);
         $result = $field->rule('notBlank');
@@ -46,7 +46,7 @@ class ValidationSetTest extends TestCase
     public function testGetRules(): void
     {
         $field = new ValidationSet();
-        $field->add('notBlank', ['callable' => Closure::fromCallable(Validation::class . '::' . 'notBlank'), 'message' => 'Can not be empty']);
+        $field->add('notBlank', ['callable' => Validation::notBlank(...), 'message' => 'Can not be empty']);
 
         $result = $field->rules();
         $this->assertEquals(['notBlank'], array_keys($result));
@@ -58,9 +58,9 @@ class ValidationSetTest extends TestCase
      */
     public function testArrayAccessGet(): void
     {
-        $notBlank = Closure::fromCallable(Validation::class . '::' . 'notBlank');
-        $numeric = Closure::fromCallable(Validation::class . '::' . 'numeric');
-        $email = Closure::fromCallable(Validation::class . '::' . 'email');
+        $notBlank = Validation::notBlank(...);
+        $numeric = Validation::numeric(...);
+        $email = Validation::email(...);
 
         $set = new ValidationSet()
             ->add('notBlank', ['callable' => $notBlank])
@@ -86,9 +86,9 @@ class ValidationSetTest extends TestCase
     public function testArrayAccessExists(): void
     {
         $set = new ValidationSet()
-            ->add('notBlank', ['callable' => Closure::fromCallable(Validation::class . '::' . 'notBlank')])
-            ->add('numeric', ['callable' => Closure::fromCallable(Validation::class . '::' . 'numeric')])
-            ->add('other', ['callable' => Closure::fromCallable(Validation::class . '::' . 'email')]);
+            ->add('notBlank', ['callable' => Validation::notBlank(...)])
+            ->add('numeric', ['callable' => Validation::numeric(...)])
+            ->add('other', ['callable' => Validation::email(...)]);
 
         $this->assertArrayHasKey('notBlank', $set);
         $this->assertArrayHasKey('numeric', $set);
@@ -102,10 +102,10 @@ class ValidationSetTest extends TestCase
     public function testArrayAccessSet(): void
     {
         $set = new ValidationSet()
-            ->add('notBlank', ['callable' => Closure::fromCallable(Validation::class . '::' . 'notBlank')]);
+            ->add('notBlank', ['callable' => Validation::notBlank(...)]);
 
         $this->assertArrayNotHasKey('other', $set);
-        $callable = Closure::fromCallable(Validation::class . '::' . 'email');
+        $callable = Validation::email(...);
         $set['other'] = ['callable' => $callable];
         $rule = $set['other'];
         $this->assertInstanceOf(ValidationRule::class, $rule);
@@ -118,9 +118,9 @@ class ValidationSetTest extends TestCase
     public function testArrayAccessUnset(): void
     {
         $set = new ValidationSet()
-            ->add('notBlank', ['callable' => Closure::fromCallable(Validation::class . '::' . 'notBlank')])
-            ->add('numeric', ['callable' => Closure::fromCallable(Validation::class . '::' . 'numeric')])
-            ->add('other', ['callable' => Closure::fromCallable(Validation::class . '::' . 'email')]);
+            ->add('notBlank', ['callable' => Validation::notBlank(...)])
+            ->add('numeric', ['callable' => Validation::numeric(...)])
+            ->add('other', ['callable' => Validation::email(...)]);
 
         unset($set['notBlank']);
         $this->assertArrayNotHasKey('notBlank', $set);
@@ -138,9 +138,9 @@ class ValidationSetTest extends TestCase
     public function testIterator(): void
     {
         $set = new ValidationSet()
-            ->add('notBlank', ['callable' => Closure::fromCallable(Validation::class . '::' . 'notBlank')])
-            ->add('numeric', ['callable' => Closure::fromCallable(Validation::class . '::' . 'numeric')])
-            ->add('other', ['callable' => Closure::fromCallable(Validation::class . '::' . 'email')]);
+            ->add('notBlank', ['callable' => Validation::notBlank(...)])
+            ->add('numeric', ['callable' => Validation::numeric(...)])
+            ->add('other', ['callable' => Validation::email(...)]);
 
         $i = 0;
         foreach ($set as $name => $rule) {
@@ -165,9 +165,9 @@ class ValidationSetTest extends TestCase
     public function testCount(): void
     {
         $set = new ValidationSet()
-            ->add('notBlank', ['callable' => Closure::fromCallable(Validation::class . '::' . 'notBlank')])
-            ->add('numeric', ['callable' => Closure::fromCallable(Validation::class . '::' . 'numeric')])
-            ->add('other', ['callable' => Closure::fromCallable(Validation::class . '::' . 'email')]);
+            ->add('notBlank', ['callable' => Validation::notBlank(...)])
+            ->add('numeric', ['callable' => Validation::numeric(...)])
+            ->add('other', ['callable' => Validation::email(...)]);
         $this->assertCount(3, $set);
 
         unset($set['other']);
@@ -180,9 +180,9 @@ class ValidationSetTest extends TestCase
     public function testRemoveRule(): void
     {
         $set = new ValidationSet()
-            ->add('notBlank', ['callable' => Closure::fromCallable(Validation::class . '::' . 'notBlank')])
-            ->add('numeric', ['callable' => Closure::fromCallable(Validation::class . '::' . 'numeric')])
-            ->add('other', ['callable' => Closure::fromCallable(Validation::class . '::' . 'email')]);
+            ->add('notBlank', ['callable' => Validation::notBlank(...)])
+            ->add('numeric', ['callable' => Validation::numeric(...)])
+            ->add('other', ['callable' => Validation::email(...)]);
 
         $this->assertArrayHasKey('notBlank', $set);
         $set->remove('notBlank');

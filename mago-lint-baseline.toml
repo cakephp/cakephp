@@ -1531,12 +1531,6 @@ message = "Do not use empty `catch` blocks."
 count = 2
 
 [[issues]]
-file = "tests/TestCase/Network/SocketTest.php"
-code = "no-redundant-string-concat"
-message = "String concatenation can be simplified."
-count = 2
-
-[[issues]]
 file = "tests/TestCase/ORM/Association/BelongsToManySaveAssociatedOnlyEntitiesAppendTest.php"
 code = "single-class-per-file"
 message = "File contains multiple class-like definitions; found class `MockedTable` but class `BelongsToManySaveAssociatedOnlyEntitiesAppendTest` is already defined in this file."
@@ -1771,18 +1765,6 @@ message = "This closure can be simplified to a more concise arrow function."
 count = 3
 
 [[issues]]
-file = "tests/TestCase/Utility/XmlTest.php"
-code = "no-redundant-string-concat"
-message = "String concatenation can be simplified."
-count = 6
-
-[[issues]]
-file = "tests/TestCase/Validation/ValidationSetTest.php"
-code = "no-redundant-string-concat"
-message = "String concatenation can be simplified."
-count = 22
-
-[[issues]]
 file = "tests/TestCase/Validation/ValidationTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
@@ -1805,12 +1787,6 @@ file = "tests/TestCase/View/Form/EntityContextTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
 count = 3
-
-[[issues]]
-file = "tests/TestCase/View/Helper/FormHelperTest.php"
-code = "no-redundant-string-concat"
-message = "String concatenation can be simplified."
-count = 2
 
 [[issues]]
 file = "tests/TestCase/View/Helper/FormHelperTest.php"

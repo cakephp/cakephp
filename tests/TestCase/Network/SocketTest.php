@@ -198,7 +198,7 @@ class SocketTest extends TestCase
             $this->Socket = new Socket($config);
             $this->assertTrue($this->Socket->connect());
             $this->assertNull($this->Socket->read(26));
-            $this->assertSame('2: ' . 'Connection timed out', $this->Socket->lastError());
+            $this->assertSame('2: Connection timed out', $this->Socket->lastError());
         } catch (SocketException) {
             $this->markTestSkipped('Cannot test network, skipping.');
         }
@@ -216,7 +216,7 @@ class SocketTest extends TestCase
 
             $this->Socket = new Socket($config);
             $this->assertNull($this->Socket->read(1024 * 1024));
-            $this->assertSame('2: ' . 'Connection timed out', $this->Socket->lastError());
+            $this->assertSame('2: Connection timed out', $this->Socket->lastError());
         } catch (SocketException) {
             $this->markTestSkipped('Cannot test network, skipping.');
         }
