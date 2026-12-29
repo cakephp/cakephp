@@ -53,9 +53,7 @@ class MailTransport extends AbstractTransport
                 'bcc',
             ],
             $eol,
-            function ($val): array|string {
-                return str_replace(["\r", "\n"], '', $val);
-            },
+            fn($val): array|string => str_replace(["\r", "\n"], '', $val),
         );
 
         $message = $message->getBodyString($eol);

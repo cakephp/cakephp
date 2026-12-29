@@ -544,9 +544,7 @@ class BelongsToMany extends Association
             'junctionProperty' => $this->junctionProperty,
             'junctionAssoc' => $this->getTarget()->getAssociation($name),
             'junctionConditions' => $this->junctionConditions(),
-            'finder' => function (): SelectQuery {
-                return $this->appendJunctionJoin($this->find(), []);
-            },
+            'finder' => fn(): SelectQuery => $this->appendJunctionJoin($this->find(), []),
         ]);
 
         return $loader->buildEagerLoader($options);
@@ -854,9 +852,7 @@ class BelongsToMany extends Association
         $sourceEntity->set($property, $links);
 
         return $this->junction()->getConnection()->transactional(
-            function () use ($sourceEntity, $targetEntities, $options): bool {
-                return $this->saveLinks($sourceEntity, $targetEntities, $options);
-            },
+            fn(): bool => $this->saveLinks($sourceEntity, $targetEntities, $options),
         );
     }
 

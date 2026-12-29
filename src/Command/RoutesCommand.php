@@ -85,9 +85,7 @@ class RoutesCommand extends Command
         }
 
         if ($this->args->getOption('sort')) {
-            usort($output, function (array $a, array $b): int {
-                return strcasecmp($a[0], $b[0]);
-            });
+            usort($output, fn(array $a, array $b): int => strcasecmp($a[0], $b[0]));
         }
 
         array_unshift($output, $header);

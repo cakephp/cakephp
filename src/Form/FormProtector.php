@@ -170,9 +170,7 @@ class FormProtector
             return Hash::filter(explode('.', $name));
         }
         $parts = explode('[', $name);
-        $parts = array_map(function (string $el): string {
-            return trim($el, ']');
-        }, $parts);
+        $parts = array_map(fn(string $el): string => trim($el, ']'), $parts);
 
         return Hash::filter($parts, 'strlen');
     }

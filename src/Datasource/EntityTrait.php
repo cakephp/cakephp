@@ -1094,9 +1094,7 @@ trait EntityTrait
         $this->hasBeenVisited = true;
         try {
             $errors = $this->errors + new Collection($values)
-                ->filter(function ($value): bool {
-                    return is_array($value) || $value instanceof EntityInterface;
-                })
+                ->filter(fn($value): bool => is_array($value) || $value instanceof EntityInterface)
                 ->map(function ($value) {
                     // @mago-expect lint:prefer-first-class-callable
                     return $this->readError($value);

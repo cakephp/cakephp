@@ -13,12 +13,6 @@ message = "Missing `declare(strict_types=1);` statement at the beginning of the 
 count = 1
 
 [[issues]]
-file = "src/AttributeResolver/AttributeCollection.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 4
-
-[[issues]]
 file = "src/Cache/Engine/FileEngine.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
@@ -49,18 +43,6 @@ message = "Loop body is empty."
 count = 1
 
 [[issues]]
-file = "src/Collection/CollectionTrait.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 2
-
-[[issues]]
-file = "src/Collection/ExtractTrait.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 2
-
-[[issues]]
 file = "src/Command/I18n/Extractor/PhpTranslationFunctionExtractor.php"
 code = "no-insecure-comparison"
 message = "Insecure comparison of sensitive data."
@@ -85,18 +67,6 @@ message = "Unsafe use of error control operator `@`."
 count = 1
 
 [[issues]]
-file = "src/Command/RoutesCommand.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "src/Console/Command/HelpCommand.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
 file = "src/Console/CommandRunner.php"
 code = "sensitive-parameter"
 message = "Parameters that may contain sensitive information should be marked with the `#[SensitiveParameter]` attribute."
@@ -115,39 +85,15 @@ message = "Variable assignment can be inlined into the return statement."
 count = 1
 
 [[issues]]
-file = "src/Console/TestSuite/Constraint/ContentsContainRow.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
 file = "src/Controller/ControllerFactory.php"
 code = "tagged-todo"
 message = "TODO should be tagged with (@username) or (#issue)."
 count = 1
 
 [[issues]]
-file = "src/Core/Configure.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
 file = "src/Core/PluginConfig.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
-count = 1
-
-[[issues]]
-file = "src/Core/StaticConfigTrait.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "src/Database/Driver/Mysql.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
 count = 1
 
 [[issues]]
@@ -199,21 +145,9 @@ message = "Parameters that may contain sensitive information should be marked wi
 count = 1
 
 [[issues]]
-file = "src/Datasource/EntityTrait.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
 file = "src/Datasource/Paging/CursorPaginator.php"
 code = "inline-variable-return"
 message = "Variable assignment can be inlined into the return statement."
-count = 1
-
-[[issues]]
-file = "src/Form/FormProtector.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
 count = 1
 
 [[issues]]
@@ -259,58 +193,10 @@ message = "Unsafe use of error control operator `@`."
 count = 3
 
 [[issues]]
-file = "src/Mailer/Message.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
 file = "src/Mailer/Transport/MailTransport.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
 count = 1
-
-[[issues]]
-file = "src/Mailer/Transport/MailTransport.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "src/Mailer/Transport/SmtpTransport.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "src/ORM/Association/BelongsToMany.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 2
-
-[[issues]]
-file = "src/ORM/Association/HasMany.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 4
-
-[[issues]]
-file = "src/ORM/Behavior/CounterCacheBehavior.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "src/ORM/Behavior/Translate/EavStrategy.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "src/ORM/Marshaller.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 2
 
 [[issues]]
 file = "src/ORM/Query/SelectQuery.php"
@@ -319,46 +205,16 @@ message = "Variable assignment can be inlined into the return statement."
 count = 1
 
 [[issues]]
-file = "src/ORM/ResultSetFactory.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 3
-
-[[issues]]
 file = "src/ORM/Table.php"
 code = "inline-variable-return"
 message = "Variable assignment can be inlined into the return statement."
 count = 3
 
 [[issues]]
-file = "src/ORM/Table.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 2
-
-[[issues]]
-file = "src/Routing/Route/Route.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "src/TestSuite/Constraint/EventFiredWith.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
 file = "src/TestSuite/Fixture/SchemaLoader.php"
 code = "no-global"
 message = "Unsafe use of `$GLOBALS` variable."
 count = 2
-
-[[issues]]
-file = "src/TestSuite/IntegrationTestTrait.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
 
 [[issues]]
 file = "src/Utility/Filesystem.php"
@@ -385,18 +241,6 @@ message = "Parameters that may contain sensitive information should be marked wi
 count = 2
 
 [[issues]]
-file = "src/Utility/Text.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 3
-
-[[issues]]
-file = "src/Validation/Validation.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
 file = "src/Validation/Validation.php"
 code = "strict-behavior"
 message = "Call to `in_array` must enforce strict comparison."
@@ -407,24 +251,6 @@ file = "src/View/Form/EntityContext.php"
 code = "loop-does-not-iterate"
 message = "Loop is unconditionally terminated and will not iterate."
 count = 2
-
-[[issues]]
-file = "src/View/Form/EntityContext.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 2
-
-[[issues]]
-file = "src/View/Helper/PaginatorHelper.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "src/View/ViewBuilder.php"
-code = "prefer-arrow-function"
-message = "This closure can be simplified to a more concise arrow function."
-count = 1
 
 [[issues]]
 file = "src/View/Widget/MultiCheckboxWidget.php"
