@@ -511,6 +511,9 @@ XML;
     {
         $this->expectException(CakeException::class);
         $this->expectExceptionMessage('Invalid gzip response');
-        new Response(['HTTP/1.1 200 OK', 'Content-Encoding: gzip'], $body);
+        // gzdecode() also gives a warning for these bodies.
+        $this->captureError(E_WARNING, function () use ($body): void {
+            new Response(['HTTP/1.1 200 OK', 'Content-Encoding: gzip'], $body);
+        });
     }
 }

@@ -147,8 +147,7 @@ class Response extends Message implements ResponseInterface
         if (!function_exists('gzdecode')) {
             throw new CakeException('Cannot decompress gzip response body without gzdecode()');
         }
-        // phpcs:ignore
-        $decoded = @gzdecode($body);
+        $decoded = gzdecode($body);
         if ($decoded === false) {
             throw new CakeException('Invalid gzip response');
         }
