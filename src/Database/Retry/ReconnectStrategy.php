@@ -43,6 +43,7 @@ class ReconnectStrategy implements RetryStrategyInterface
         'closed unexpectedly',
         'deadlock avoided',
         'decryption failed or bad record mac',
+        'disconnected by the server because of inactivity',
         'is dead or not enabled',
         'no connection to the server',
         'query_wait_timeout',
