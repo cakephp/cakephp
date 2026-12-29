@@ -10,12 +10,12 @@ use Cake\Http\ServerRequest;
 /**
  * Framework dependencies for a single controller instance.
  */
-class ControllerContext
+readonly class ControllerContext
 {
     public function __construct(
-        public readonly ServerRequest $request,
-        public readonly ComponentRegistry $components = new ComponentRegistry(),
-        public readonly EventManagerInterface $eventManager = new EventManager(),
+        public ServerRequest $request,
+        public ComponentRegistry $components = new ComponentRegistry(),
+        public EventManagerInterface $eventManager = new EventManager(),
     ) {
     }
 }
