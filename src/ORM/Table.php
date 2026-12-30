@@ -2583,6 +2583,9 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * first if you iterate the result: otherwise the callbacks run again, which can
      * create other entities or fail.
      *
+     * For a generator the result is an array of the deleted entities. If the caller has
+     * an open transaction, it is the generator itself, which can't be iterated again.
+     *
      * @template TDeletedEntity of \Cake\Datasource\EntityInterface
      * @param iterable<TDeletedEntity> $entities Entities to delete.
      * @param array<string, mixed> $options Options used when calling Table::save() for each entity.
@@ -2592,15 +2595,16 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      */
     public function deleteMany(iterable $entities, array $options = []): iterable|false
     {
-        // Generators can't be iterated again.
-        $buffered = $entities instanceof Generator ? new BufferedIterator($entities) : $entities;
-        $failed = $this->_deleteMany($buffered, $options);
+        // Generators can't be iterated again. Don't buffer them in a transaction of the caller, which can be large.
+        $buffer = $entities instanceof Generator && !$this->getConnection()->inTransaction();
+        $iterable = $buffer ? new BufferedIterator($entities) : $entities;
+        $failed = $this->_deleteMany($iterable, $options);
 
         if ($failed !== null) {
             return false;
         }
 
-        return $entities instanceof Generator ? iterator_to_array($buffered, false) : $entities;
+        return $buffer ? iterator_to_array($iterable, false) : $entities;
     }
 
     /**
@@ -2614,6 +2618,9 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * first if you iterate the result: otherwise the callbacks run again, which can
      * create other entities or fail.
      *
+     * For a generator the result is an array of the deleted entities. If the caller has
+     * an open transaction, it is the generator itself, which can't be iterated again.
+     *
      * @template TDeletedEntity of \Cake\Datasource\EntityInterface
      * @param iterable<TDeletedEntity> $entities Entities to delete.
      * @param array<string, mixed> $options Options used when calling Table::save() for each entity.
@@ -2623,15 +2630,16 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      */
     public function deleteManyOrFail(iterable $entities, array $options = []): iterable
     {
-        // Generators can't be iterated again.
-        $buffered = $entities instanceof Generator ? new BufferedIterator($entities) : $entities;
-        $failed = $this->_deleteMany($buffered, $options);
+        // Generators can't be iterated again. Don't buffer them in a transaction of the caller, which can be large.
+        $buffer = $entities instanceof Generator && !$this->getConnection()->inTransaction();
+        $iterable = $buffer ? new BufferedIterator($entities) : $entities;
+        $failed = $this->_deleteMany($iterable, $options);
 
         if ($failed !== null) {
             throw new PersistenceFailedException($failed, ['deleteMany']);
         }
 
-        return $entities instanceof Generator ? iterator_to_array($buffered, false) : $entities;
+        return $buffer ? iterator_to_array($iterable, false) : $entities;
     }
 
     /**
@@ -2650,14 +2658,18 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
         $failed = null;
         // Lazy collections create other objects when they are iterated again.
         $deletedEntities = [];
-        $this->_executeTransaction(function () use ($entities, $options, &$deletedEntities, &$failed): bool {
+        // In a transaction of the caller there is no afterDeleteCommit, so don't keep the entities.
+        $collect = !$this->getConnection()->inTransaction();
+        $this->_executeTransaction(function () use ($entities, $options, $collect, &$deletedEntities, &$failed): bool {
             foreach ($entities as $entity) {
                 if (!$this->_processDelete($entity, $options)) {
                     $failed = $entity;
 
                     return false;
                 }
-                $deletedEntities[] = $entity;
+                if ($collect) {
+                    $deletedEntities[] = $entity;
+                }
             }
 
             return true;

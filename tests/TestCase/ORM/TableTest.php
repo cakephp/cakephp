@@ -80,6 +80,7 @@ use TestApp\Model\Table\UsersTable;
 use TestPlugin\Model\Table\CommentsTable;
 use Throwable;
 use TypeError;
+use WeakReference;
 
 /**
  * Tests Table class
@@ -3831,6 +3832,43 @@ class TableTest extends TestCase
         $this->assertSame($entities, $result);
         $this->assertSame($entities, $committed);
         $this->assertSame(0, $table->find()->where(['id IN' => array_column($entities, 'id')])->count());
+    }
+
+    /**
+     * Test that deleteMany() and deleteManyOrFail() don't keep the entities of a generator in memory
+     * when the caller has an open transaction, as afterDeleteCommit is not dispatched then
+     */
+    #[TestWith(['deleteMany'])]
+    #[TestWith(['deleteManyOrFail'])]
+    public function testDeleteManyGeneratorInTransaction(string $method): void
+    {
+        $table = $this->getTableLocator()->get('users');
+        $committed = 0;
+        $table->getEventManager()->on('Model.afterDeleteCommit', function () use (&$committed): void {
+            $committed++;
+        });
+
+        $references = [];
+        $kept = [];
+        $entities = (function () use ($table, &$references, &$kept): Generator {
+            foreach ([1, 2, 3] as $id) {
+                $kept[] = count(array_filter($references, fn(WeakReference $reference) => $reference->get() !== null));
+                $entity = $table->get($id);
+                $references[] = WeakReference::create($entity);
+                yield $entity;
+                unset($entity);
+            }
+        })();
+
+        $this->connection->begin();
+        $result = $table->{$method}($entities);
+        $this->connection->commit();
+
+        $this->assertSame($entities, $result);
+        // The loop in _deleteMany() still holds the last entity while the next one is read.
+        $this->assertSame([0, 1, 1], $kept);
+        $this->assertSame(0, $committed);
+        $this->assertSame(0, $table->find()->where(['id IN' => [1, 2, 3]])->count());
     }
 
     /**
