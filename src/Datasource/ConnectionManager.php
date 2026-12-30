@@ -55,12 +55,14 @@ class ConnectionManager
     protected static ConnectionRegistry $registry;
 
     /**
-     * Roll back unfinished transactions without opening unused connections.
+     * Restore the worker's aliases and roll back unfinished transactions without opening unused connections.
      *
      * @internal
+     * @param array<string, string> $aliases Aliases from before the request.
      */
-    public static function rollbackTransactions(): void
+    public static function resetRequest(array $aliases): void
     {
+        static::$aliasMap = $aliases;
         if (!isset(static::$registry) || !class_exists(Connection::class)) {
             return;
         }

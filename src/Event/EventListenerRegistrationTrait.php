@@ -52,6 +52,10 @@ trait EventListenerRegistrationTrait
                 ));
             }
 
+            if ($eventManager instanceof EventManager && $eventManager->deferListener($listener)) {
+                continue;
+            }
+
             $eventManager->on($container->get($listener));
         }
     }

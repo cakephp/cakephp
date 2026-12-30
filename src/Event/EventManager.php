@@ -62,6 +62,43 @@ class EventManager implements EventManagerInterface
     protected bool $trackEvents = false;
 
     /**
+     * @var list<class-string<\Cake\Event\EventListenerInterface>>
+     */
+    protected array $deferredListeners;
+
+    /**
+     * Collect declarative listeners during worker bootstrap for resolution inside each request.
+     *
+     * @internal
+     * @return list<class-string<\Cake\Event\EventListenerInterface>>
+     */
+    public function collectListeners(Closure $bootstrap): array
+    {
+        $this->deferredListeners = [];
+        try {
+            $bootstrap();
+
+            return $this->deferredListeners;
+        } finally {
+            unset($this->deferredListeners);
+        }
+    }
+
+    /**
+     * @internal
+     * @param class-string<\Cake\Event\EventListenerInterface> $listener Listener class.
+     */
+    public function deferListener(string $listener): bool
+    {
+        if (!isset($this->deferredListeners)) {
+            return false;
+        }
+        $this->deferredListeners[] = $listener;
+
+        return true;
+    }
+
+    /**
      * Returns the globally available instance of a Cake\Event\EventManager
      * this is used for dispatching events attached from outside the scope
      * other managers were created. Usually for creating hook systems or inter-class

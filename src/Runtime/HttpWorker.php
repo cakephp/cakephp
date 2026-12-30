@@ -8,6 +8,7 @@ use Cake\Controller\ComponentRegistry;
 use Cake\Core\Configure;
 use Cake\Datasource\ConnectionManager;
 use Cake\Datasource\FactoryLocator;
+use Cake\Event\EventList;
 use Cake\Event\EventManager;
 use Cake\Http\BaseApplication;
 use Cake\Http\ResponseEmitter;
@@ -36,12 +37,21 @@ class HttpWorker extends Server
      */
     protected Closure $resetRouter;
 
+    /**
+     * @var list<class-string<\Cake\Event\EventListenerInterface>>
+     */
+    protected array $listeners;
+
     protected bool $busy = false;
 
     public function __construct(BaseApplication $app)
     {
         parent::__construct($app);
-        $this->bootstrap();
+        $manager = $app->getEventManager();
+        if (!$manager instanceof EventManager) {
+            throw new LogicException('HTTP workers require the CakePHP event manager.');
+        }
+        $this->listeners = $manager->collectListeners($this->bootstrap(...));
         $container = $app->getContainer();
         if (!$container instanceof ScopedContainerInterface) {
             throw new LogicException('HTTP workers require a scoped container.');
@@ -60,6 +70,7 @@ class HttpWorker extends Server
         if ($this->busy) {
             throw new LogicException('Cannot handle overlapping requests.');
         }
+        $aliases = ConnectionManager::aliases();
         $config = Configure::read();
         $locale = I18n::getLocale();
         $events = EventManager::instance();
@@ -67,8 +78,9 @@ class HttpWorker extends Server
         $tables = FactoryLocator::get('Table');
         $this->busy = true;
         try {
-            $global = EventManager::instance(clone $events);
-            $this->setEventManager($manager === $events ? $global : clone $manager);
+            $global = EventManager::instance($this->requestManager($events));
+            assert($manager instanceof EventManager);
+            $this->setEventManager($manager === $events ? $global : $this->requestManager($manager));
             if ($tables instanceof TableLocator) {
                 $locator = clone $tables;
                 $locator->clear();
@@ -84,6 +96,9 @@ class HttpWorker extends Server
             Router::setRequest($request);
             $this->container->add(ServerRequest::class, $request);
             try {
+                foreach ($this->listeners as $listener) {
+                    $this->getEventManager()->on($this->container->get($listener));
+                }
                 $response = $this->process($request);
             } finally {
                 $request->getSession()->close();
@@ -92,28 +107,39 @@ class HttpWorker extends Server
             $send($response);
             $this->terminate(Router::getRequest() ?? $request, $response);
         } finally {
-            $this->runner = new Runner();
-            $this->container->add(ServerRequest::class);
-            if ($this->container->hasDefinition(ComponentRegistry::class)) {
-                $this->container->add(ComponentRegistry::class);
-            }
-            if ($tables instanceof TableLocator) {
-                FactoryLocator::add('Table', $tables);
-            }
-            EventManager::instance($events);
-            $this->setEventManager($manager);
-            ($this->resetRouter)();
-            Configure::clear();
-            Configure::write($config);
-            I18n::setLocale($locale);
-            unset($_SESSION);
-            // A failed reset leaves this worker unavailable for subsequent requests.
             try {
                 $this->container->resetScope();
             } finally {
-                ConnectionManager::rollbackTransactions();
+                $this->runner = new Runner();
+                $this->container->add(ServerRequest::class);
+                if ($this->container->hasDefinition(ComponentRegistry::class)) {
+                    $this->container->add(ComponentRegistry::class);
+                }
+                if ($tables instanceof TableLocator) {
+                    FactoryLocator::add('Table', $tables);
+                }
+                EventManager::instance($events);
+                $this->setEventManager($manager);
+                ($this->resetRouter)();
+                Configure::clear();
+                Configure::write($config);
+                I18n::setLocale($locale);
+                unset($_SESSION);
+                ConnectionManager::resetRequest($aliases);
             }
+            // A failed reset leaves this worker unavailable for subsequent requests.
             $this->busy = false;
         }
+    }
+
+    protected function requestManager(EventManager $manager): EventManager
+    {
+        $copy = clone $manager;
+        if ($manager->getEventList() !== null) {
+            $copy->setEventList(new EventList());
+            $copy->trackEvents($manager->isTrackingEvents());
+        }
+
+        return $copy;
     }
 }

@@ -7,6 +7,8 @@ use Cake\Container\ScopedContainerInterface;
 use Cake\Core\Configure;
 use Cake\Database\Connection;
 use Cake\Datasource\ConnectionManager;
+use Cake\Event\EventList;
+use Cake\Event\EventListenerInterface;
 use Cake\Event\EventManager;
 use Cake\Http\BaseApplication;
 use Cake\Http\MiddlewareQueue;
@@ -22,9 +24,108 @@ use Mockery;
 use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
 use stdClass;
+use TestApp\Http\MiddlewareApplication;
+use WeakReference;
 
 class HttpWorkerTest extends TestCase
 {
+    public function testConnectionAliasesAreRestoredAfterFailure(): void
+    {
+        $app = new class ('') extends MiddlewareApplication {
+            public function bootstrap(): void
+            {
+            }
+        };
+        $worker = new HttpWorker($app);
+        $aliases = ConnectionManager::aliases();
+        try {
+            $worker->serve(new ServerRequest(), static function (): void {
+                ConnectionManager::alias('tenant', 'default');
+                ConnectionManager::alias('tenant', 'temporary');
+                throw new RuntimeException('send');
+            });
+        } catch (RuntimeException $exception) {
+            $this->assertSame('send', $exception->getMessage());
+        }
+        try {
+            $worker->serve(new ServerRequest(), function () use ($aliases): void {
+                $this->assertSame($aliases, ConnectionManager::aliases());
+            });
+        } finally {
+            ConnectionManager::dropAlias('temporary');
+            ConnectionManager::dropAlias('default');
+            foreach ($aliases as $alias => $source) {
+                ConnectionManager::alias($source, $alias);
+            }
+        }
+    }
+
+    public function testRequestEventTrackingReleasesRequests(): void
+    {
+        $events = new EventManager();
+        $events->setEventList(new EventList());
+        $app = new class ('', $events) extends MiddlewareApplication {
+            public function bootstrap(): void
+            {
+            }
+        };
+        $worker = new HttpWorker($app);
+        $request = new ServerRequest();
+        $reference = WeakReference::create($request);
+        $worker->serve($request, function () use ($app): void {
+            $manager = $app->getEventManager();
+            $this->assertInstanceOf(EventManager::class, $manager);
+            $this->assertTrue($manager->isTrackingEvents());
+            $this->assertTrue($manager->getEventList()->hasEvent('Server.buildMiddleware'));
+        });
+        unset($request);
+        gc_collect_cycles();
+        $this->assertNull($reference->get());
+        $this->assertTrue($events->getEventList()->hasEvent('Application.buildContainer'));
+        $this->assertFalse($events->getEventList()->hasEvent('Server.terminate'));
+    }
+
+    public function testScopedListenerResolvedForEachRequest(): void
+    {
+        $listener = new class implements EventListenerInterface {
+            public int $calls = 0;
+
+            public function implementedEvents(): array
+            {
+                return ['Server.terminate' => 'terminate'];
+            }
+
+            public function terminate(): void
+            {
+                $this->calls++;
+            }
+        };
+        $app = new class ('', new EventManager()) extends MiddlewareApplication {
+            public string $listener;
+
+            public function eventListeners(): array
+            {
+                return [$this->listener];
+            }
+
+            public function bootstrap(): void
+            {
+                $this->registerEvents();
+            }
+        };
+        $app->listener = $listener::class;
+        $container = $app->getContainer();
+        $this->assertInstanceOf(ScopedContainerInterface::class, $container);
+        $container->addScoped($listener::class);
+        $worker = new HttpWorker($app);
+        for ($i = 0; $i < 3; $i++) {
+            $worker->serve(new ServerRequest(), static function () use ($container, &$current, $listener): void {
+                $current = $container->get($listener::class);
+            });
+            $this->assertSame(1, $current->calls);
+        }
+    }
+
     public function testSequentialRequests(): void
     {
         Configure::delete('App.fullBaseUrl');
