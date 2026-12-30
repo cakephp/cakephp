@@ -81,19 +81,28 @@ class Container implements ScopedContainerInterface
         $services = [];
         foreach ($this->definitions as $definition) {
             if ($definition instanceof Definition) {
-                $service = $definition->resetScope();
+                $service = $definition->getResettableService();
                 if ($service !== null) {
                     $services[spl_object_id($service)] = $service;
                 }
             }
         }
-        foreach ($this->delegates as $delegate) {
-            if ($delegate instanceof ReflectionContainer) {
-                $delegate->clear();
+        try {
+            foreach ($services as $service) {
+                $service->reset();
             }
-        }
-        foreach ($services as $service) {
-            $service->reset();
+        } finally {
+            // Include services resolved by the reset callbacks themselves.
+            foreach ($this->definitions as $definition) {
+                if ($definition instanceof Definition) {
+                    $definition->resetScope();
+                }
+            }
+            foreach ($this->delegates as $delegate) {
+                if ($delegate instanceof ReflectionContainer) {
+                    $delegate->clear();
+                }
+            }
         }
     }
 

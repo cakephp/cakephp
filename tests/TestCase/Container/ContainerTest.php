@@ -18,6 +18,33 @@ use PHPUnit\Framework\TestCase;
 
 class ContainerTest extends TestCase
 {
+    public function testResetCanFlushCurrentScope(): void
+    {
+        $container = new Container();
+        $container->addScoped('buffer', Foo::class);
+        $service = new class ($container) implements ResetInterface {
+            public array $flushed = [];
+
+            public function __construct(private Container $container)
+            {
+            }
+
+            public function reset(): void
+            {
+                $this->flushed = [$this->container->get('buffer'), $this->container->get(Bar::class)];
+            }
+        };
+        $container->addShared('logger', $service);
+        $container->get('logger');
+        $buffer = $container->get('buffer');
+        $auto = $container->get(Bar::class);
+        $container->resetScope();
+
+        $this->assertSame([$buffer, $auto], $service->flushed);
+        $this->assertNotSame($buffer, $container->get('buffer'));
+        $this->assertNotSame($auto, $container->get(Bar::class));
+    }
+
     public function testResetScope(): void
     {
         $container = new Container();

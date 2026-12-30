@@ -109,20 +109,28 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     }
 
     /**
-     * Drop cached resolutions and return any shared service requiring cleanup.
+     * Return a shared service without instantiating an unused definition.
      *
      * @internal
      */
-    public function resetScope(): ?ResetInterface
+    public function getResettableService(): ?ResetInterface
+    {
+        if ($this->shared && !$this->scoped && $this->resolved instanceof ResetInterface) {
+            return $this->resolved;
+        }
+
+        return null;
+    }
+
+    /**
+     * @internal
+     */
+    public function resetScope(): void
     {
         $this->recursiveCheck = [];
         if ($this->scoped || !$this->shared) {
             $this->resolved = null;
-
-            return null;
         }
-
-        return $this->resolved instanceof ResetInterface ? $this->resolved : null;
     }
 
     /**
