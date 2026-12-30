@@ -494,6 +494,19 @@ class CookieCollectionTest extends TestCase
     }
 
     /**
+     * Test that a domain attribute with only a dot doesn't match a host with a trailing dot
+     */
+    public function testAddFromResponseDomainOnlyDot(): void
+    {
+        $request = new ClientRequest('http://www.example.com./login');
+        $response = (new Response())
+            ->withAddedHeader('Set-Cookie', 'dot=no; Domain=.; Path=/');
+
+        $collection = (new CookieCollection())->addFromResponse($response, $request);
+        $this->assertCount(0, $collection);
+    }
+
+    /**
      * Test adding cookies from the collection to request.
      */
     public function testAddToRequest(): void
