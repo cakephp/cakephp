@@ -196,8 +196,8 @@ trait PaginatorTestTrait
 
         $result = $this->Paginator->paginate($table, [], $settings)->pagingParams();
 
-        $this->assertEquals('PaginatorPosts.id', $result['sort']);
-        $this->assertEquals('DESC', $result['direction']);
+        $this->assertSame('PaginatorPosts.id', $result['sort']);
+        $this->assertSame('DESC', $result['direction']);
     }
 
     /**
@@ -227,8 +227,8 @@ trait PaginatorTestTrait
         $result = $this->Paginator->paginate($table, [], $settings);
 
         $pagingParams = $result->pagingParams();
-        $this->assertEquals('PaginatorPosts.id', $pagingParams['sortDefault']);
-        $this->assertEquals('DESC', $pagingParams['directionDefault']);
+        $this->assertSame('PaginatorPosts.id', $pagingParams['sortDefault']);
+        $this->assertSame('DESC', $pagingParams['directionDefault']);
     }
 
     /**
@@ -258,8 +258,8 @@ trait PaginatorTestTrait
 
         $result = $this->Paginator->paginate($table, [], $settings);
         $pagingParams = $result->pagingParams();
-        $this->assertEquals('PaginatorPosts.id', $pagingParams['sortDefault']);
-        $this->assertEquals('DESC', $pagingParams['directionDefault']);
+        $this->assertSame('PaginatorPosts.id', $pagingParams['sortDefault']);
+        $this->assertSame('DESC', $pagingParams['directionDefault']);
     }
 
     /**
@@ -641,8 +641,8 @@ trait PaginatorTestTrait
         ];
         $result = $this->Paginator->paginate($table, $params);
         $pagingParams = $result->pagingParams();
-        $this->assertEquals('id', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('id', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
     }
 
     /**
@@ -657,7 +657,7 @@ trait PaginatorTestTrait
         $options = ['sort' => 'something', 'direction' => 'boogers'];
         $result = $this->Paginator->validateSort($model, $options);
 
-        $this->assertEquals('asc', $result['order']['model.something']);
+        $this->assertSame('asc', $result['order']['model.something']);
     }
 
     /**
@@ -690,8 +690,8 @@ trait PaginatorTestTrait
         $result = $this->Paginator->paginate($table, [], $options);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('id', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('id', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
     }
 
     /**
@@ -729,11 +729,11 @@ trait PaginatorTestTrait
         $result = $this->Paginator->paginate($table, $queryParams, $options);
         $pagingParams = $result->pagingParams();
 
-        $this->assertEquals('title', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('title', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
 
-        $this->assertEquals('Articles.title', $pagingParams['sortDefault']);
-        $this->assertEquals('desc', $pagingParams['directionDefault']);
+        $this->assertSame('Articles.title', $pagingParams['sortDefault']);
+        $this->assertSame('desc', $pagingParams['directionDefault']);
     }
 
     /**
@@ -766,7 +766,7 @@ trait PaginatorTestTrait
         ];
         $result = $this->Paginator->paginate($table, $params, $options);
         $pagingParams = $result->pagingParams();
-        $this->assertEquals('id', $pagingParams['sort']);
+        $this->assertSame('id', $pagingParams['sort']);
     }
 
     /**
@@ -1094,7 +1094,7 @@ trait PaginatorTestTrait
     {
         return [
             'out of bounds' => [
-                ['limit' => 1000000, 'maxLimit' => 100],
+                ['limit' => 1_000_000, 'maxLimit' => 100],
                 100,
             ],
             'limit is nan' => [
@@ -1157,16 +1157,16 @@ trait PaginatorTestTrait
         ];
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
-        $this->assertEquals(100, $pagingParams['limit']);
-        $this->assertEquals(100, $pagingParams['perPage']);
+        $this->assertSame(100, $pagingParams['limit']);
+        $this->assertSame(100, $pagingParams['perPage']);
 
         $params = [
             'limit' => '10',
         ];
         $result = $this->Paginator->paginate($table, $params, $settings);
         $pagingParams = $result->pagingParams();
-        $this->assertEquals(10, $pagingParams['limit']);
-        $this->assertEquals(10, $pagingParams['perPage']);
+        $this->assertSame(10, $pagingParams['limit']);
+        $this->assertSame(10, $pagingParams['perPage']);
     }
 
     /**
@@ -1211,8 +1211,8 @@ trait PaginatorTestTrait
 
         $result = $results->toArray();
         $this->assertCount(2, $result);
-        $this->assertEquals('First Post', $result[0]->title);
-        $this->assertEquals('Third Post', $result[1]->title);
+        $this->assertSame('First Post', $result[0]->title);
+        $this->assertSame('Third Post', $result[1]->title);
     }
 
     /**

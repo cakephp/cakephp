@@ -40,7 +40,7 @@ class PhpEngineTest extends TestCase
 
         $this->cachePath = TMP . 'tests' . DS . 'php_cache' . DS;
         if (!is_dir($this->cachePath)) {
-            mkdir($this->cachePath, 0777, true);
+            mkdir($this->cachePath, 0o777, true);
         }
 
         Cache::setConfig('php_test', [
@@ -214,8 +214,8 @@ class PhpEngineTest extends TestCase
      */
     public function testSetAndGetFloat(): void
     {
-        Cache::write('float_key', 3.14159, 'php_test');
-        $this->assertSame(3.14159, Cache::read('float_key', 'php_test'));
+        Cache::write('float_key', 3.141_59, 'php_test');
+        $this->assertSame(3.141_59, Cache::read('float_key', 'php_test'));
     }
 
     /**

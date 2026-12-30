@@ -838,7 +838,7 @@ return [
             ],
             'description' => [
                 'type' => 'text',
-                'length' => 16777215,
+                'length' => 16_777_215,
             ],
             'created' => [
                 'type' => 'datetime',
@@ -1001,7 +1001,7 @@ return [
             ],
             'data' => [
                 'type' => 'binary',
-                'length' => 16777215,
+                'length' => 16_777_215,
                 'null' => true,
             ],
             'expires' => [

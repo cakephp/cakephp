@@ -74,7 +74,7 @@ class HttpsEnforcerMiddlewareTest extends TestCase
             return new Response(['body' => 'success']);
         });
 
-        $middleware = new HttpsEnforcerMiddleware(['hsts' => ['maxAge' => 63072000]]);
+        $middleware = new HttpsEnforcerMiddleware(['hsts' => ['maxAge' => 63_072_000]]);
 
         $result = $middleware->process($request, $handler);
         $this->assertInstanceOf(Response::class, $result);
@@ -91,7 +91,7 @@ class HttpsEnforcerMiddlewareTest extends TestCase
             return new Response(['body' => 'success']);
         });
 
-        $middleware = new HttpsEnforcerMiddleware(['hsts' => ['maxAge' => 63072000, 'includeSubDomains' => true, 'preload' => true]]);
+        $middleware = new HttpsEnforcerMiddleware(['hsts' => ['maxAge' => 63_072_000, 'includeSubDomains' => true, 'preload' => true]]);
 
         $result = $middleware->process($request, $handler);
         $this->assertInstanceOf(Response::class, $result);

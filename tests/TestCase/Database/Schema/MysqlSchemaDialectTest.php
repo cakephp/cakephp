@@ -316,7 +316,7 @@ SQL;
         // MariaDB aliases JSON to LONGTEXT
         // https://mariadb.com/kb/en/json/
         if ($type === 'JSON' && $driver instanceof Mariadb) {
-            $expected = ['type' => 'text', 'length' => 4294967295];
+            $expected = ['type' => 'text', 'length' => 4_294_967_295];
         }
 
         // Collations are a mess in MySQL
@@ -426,7 +426,7 @@ SQL;
         $connection->execute('DROP TABLE convert_columns');
 
         $column = $table->column('reflection');
-        $this->assertEquals('json', $column->getType());
+        $this->assertSame('json', $column->getType());
         $this->assertNull($column->getLength());
     }
 
@@ -455,7 +455,7 @@ SQL;
         $connection->execute('DROP TABLE convert_columns');
 
         $column = $table->column('reflection');
-        $this->assertEquals('nativeuuid', $column->getType());
+        $this->assertSame('nativeuuid', $column->getType());
     }
 
     /**
@@ -1005,7 +1005,7 @@ SQL;
 
         $constraint = $result->getConstraint('unique_index');
         $this->assertNotEmpty($constraint);
-        $this->assertEquals('unique', $constraint['type']);
+        $this->assertSame('unique', $constraint['type']);
         $this->assertEquals(['config_id'], $constraint['columns']);
     }
 
@@ -1038,11 +1038,11 @@ SQL;
 
         $column = $result->getColumn('child_ids');
         $this->assertNotEmpty($column, 'Virtual property column should be reflected');
-        $this->assertEquals('string', $column['type']);
+        $this->assertSame('string', $column['type']);
 
         $index = $result->getIndex('child_ids_idx');
         $this->assertNotEmpty($index);
-        $this->assertEquals('index', $index['type']);
+        $this->assertSame('index', $index['type']);
         $this->assertEquals([], $index['columns']);
     }
 
@@ -1139,19 +1139,19 @@ SQL;
             $result = $dialect->describe('test_decimal_precision');
 
             $amountSmall = $result->getColumn('amount_small');
-            $this->assertEquals('decimal', $amountSmall['type'], 'Type should be decimal');
-            $this->assertEquals(5, $amountSmall['length'], 'Length should be 5 for DECIMAL(5,2)');
-            $this->assertEquals(2, $amountSmall['precision'], 'Precision should be 2 for DECIMAL(5,2)');
+            $this->assertSame('decimal', $amountSmall['type'], 'Type should be decimal');
+            $this->assertSame(5, $amountSmall['length'], 'Length should be 5 for DECIMAL(5,2)');
+            $this->assertSame(2, $amountSmall['precision'], 'Precision should be 2 for DECIMAL(5,2)');
 
             $amountMedium = $result->getColumn('amount_medium');
-            $this->assertEquals('decimal', $amountMedium['type'], 'Type should be decimal');
-            $this->assertEquals(10, $amountMedium['length'], 'Length should be 10 for DECIMAL(10,4)');
-            $this->assertEquals(4, $amountMedium['precision'], 'Precision should be 4 for DECIMAL(10,4)');
+            $this->assertSame('decimal', $amountMedium['type'], 'Type should be decimal');
+            $this->assertSame(10, $amountMedium['length'], 'Length should be 10 for DECIMAL(10,4)');
+            $this->assertSame(4, $amountMedium['precision'], 'Precision should be 4 for DECIMAL(10,4)');
 
             $amountLarge = $result->getColumn('amount_large');
-            $this->assertEquals('decimal', $amountLarge['type'], 'Type should be decimal');
-            $this->assertEquals(15, $amountLarge['length'], 'Length should be 15 for DECIMAL(15,6)');
-            $this->assertEquals(6, $amountLarge['precision'], 'Precision should be 6 for DECIMAL(15,6)');
+            $this->assertSame('decimal', $amountLarge['type'], 'Type should be decimal');
+            $this->assertSame(15, $amountLarge['length'], 'Length should be 15 for DECIMAL(15,6)');
+            $this->assertSame(6, $amountLarge['precision'], 'Precision should be 6 for DECIMAL(15,6)');
         } finally {
             $connection->execute('DROP TABLE IF EXISTS test_decimal_precision');
         }

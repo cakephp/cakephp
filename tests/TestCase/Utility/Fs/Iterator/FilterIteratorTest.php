@@ -265,6 +265,6 @@ class FilterIteratorTest extends TestCase
 
         // The link is returned, but the parent directory is not traversed a second time
         $this->assertContains('up', $files);
-        $this->assertCount(1, array_keys($files, 'visible.txt'));
+        $this->assertCount(1, array_keys($files, 'visible.txt', true));
     }
 }

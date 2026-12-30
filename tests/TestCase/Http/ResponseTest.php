@@ -801,10 +801,10 @@ class ResponseTest extends TestCase
         $this->assertSame('abc123', $new->getCookie('testing')['value']);
 
         $new = $response->withCookie(new Cookie('testing', 0.99));
-        $this->assertEquals(0.99, $new->getCookie('testing')['value']);
+        $this->assertSame('0.99', $new->getCookie('testing')['value']);
 
         $new = $response->withCookie(new Cookie('testing', 99));
-        $this->assertEquals(99, $new->getCookie('testing')['value']);
+        $this->assertSame('99', $new->getCookie('testing')['value']);
 
         $new = $response->withCookie(new Cookie('testing', false));
         $this->assertSame('', $new->getCookie('testing')['value']);

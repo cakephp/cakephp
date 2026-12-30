@@ -650,12 +650,12 @@ class ConsoleIoTest extends TestCase
         if (!is_dir($path)) {
             mkdir($path);
         }
-        chmod($path, 0444);
+        chmod($path, 0o444);
 
         $this->io->createFile($file, 'testing');
         $this->assertFileDoesNotExist($file);
 
-        chmod($path, 0744);
+        chmod($path, 0o744);
         rmdir($path);
     }
 

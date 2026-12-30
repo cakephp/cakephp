@@ -169,7 +169,7 @@ class SessionTest extends TestCase
             $config = [
                 'cookie' => 'test',
                 'checkAgent' => false,
-                'timeout' => 86400,
+                'timeout' => 86_400,
                 'ini' => [
                     'session.referer_check' => 'example.com',
                     'session.use_trans_sid' => false,
@@ -211,14 +211,14 @@ class SessionTest extends TestCase
     {
         $_SESSION = null;
 
-        ini_set('session.gc_maxlifetime', 86400);
+        ini_set('session.gc_maxlifetime', 86_400);
         $config = [
             'defaults' => 'php',
             'timeout' => 0,
         ];
 
         Session::create($config);
-        $this->assertEquals(86400, ini_get('session.gc_maxlifetime'), 'ini value unchanged when timeout disabled');
+        $this->assertSame('86400', ini_get('session.gc_maxlifetime'), 'ini value unchanged when timeout disabled');
     }
 
     /**
@@ -230,7 +230,7 @@ class SessionTest extends TestCase
     {
         $_SESSION = null;
 
-        ini_set('session.gc_maxlifetime', 86400);
+        ini_set('session.gc_maxlifetime', 86_400);
         $config = [
             'defaults' => 'php',
             'timeout' => 30,
@@ -846,7 +846,7 @@ class SessionTest extends TestCase
     {
         $_SESSION = null;
 
-        ini_set('session.gc_maxlifetime', 86400);
+        ini_set('session.gc_maxlifetime', 86_400);
         $config = [
             'defaults' => 'php',
         ];

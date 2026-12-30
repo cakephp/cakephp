@@ -521,7 +521,7 @@ class CacheTest extends TestCase
         $this->assertEquals(['posts' => ['latest']], $result);
 
         Cache::setConfig('page', [
-            'duration' => 86400,
+            'duration' => 86_400,
             'engine' => 'File',
             'groups' => ['posts', 'archive'],
         ]);
@@ -544,7 +544,7 @@ class CacheTest extends TestCase
         $this->assertEquals(['archive' => ['page']], $result);
 
         Cache::setConfig('archive', [
-            'duration' => 86400 * 30,
+            'duration' => 86_400 * 30,
             'engine' => 'File',
             'groups' => ['posts', 'archive', 'comments'],
         ]);

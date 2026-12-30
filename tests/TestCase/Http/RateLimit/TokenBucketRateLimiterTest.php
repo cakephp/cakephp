@@ -61,7 +61,7 @@ class TokenBucketRateLimiterTest extends TestCase
      */
     public function testAttemptUsesTestNow(): void
     {
-        $start = DateTime::createFromTimestamp(1800000000);
+        $start = DateTime::createFromTimestamp(1_800_000_000);
         DateTime::setTestNow($start);
 
         $this->assertTrue($this->limiter->attempt('test', 2, 10)['allowed']);
@@ -69,7 +69,7 @@ class TokenBucketRateLimiterTest extends TestCase
 
         $result = $this->limiter->attempt('test', 2, 10);
         $this->assertFalse($result['allowed']);
-        $this->assertSame(1800000010, $result['reset']);
+        $this->assertSame(1_800_000_010, $result['reset']);
 
         // One token refills every 5 seconds.
         DateTime::setTestNow($start->modify('+4900 milliseconds'));

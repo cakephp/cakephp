@@ -197,7 +197,7 @@ class AttributesWarmCommandTest extends TestCase
     public function testEmptyResultsShowsZeroCount(): void
     {
         $emptyDir = TMP . 'empty_test_' . uniqid() . DS;
-        mkdir($emptyDir, 0777, true);
+        mkdir($emptyDir, 0o777, true);
 
         $emptyCacheConfig = '_cake_attributes_empty_test_';
         Cache::setConfig($emptyCacheConfig, [

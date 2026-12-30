@@ -94,12 +94,12 @@ class DebuggerTest extends TestCase
     public function testDocRef(): void
     {
         ini_set('docref_root', '');
-        $this->assertEquals('', ini_get('docref_root'));
+        $this->assertSame('', ini_get('docref_root'));
         // Force a new instance.
         Debugger::getInstance(TestDebugger::class);
         Debugger::getInstance(Debugger::class);
 
-        $this->assertEquals('https://secure.php.net/', ini_get('docref_root'));
+        $this->assertSame('https://secure.php.net/', ini_get('docref_root'));
     }
 
     /**

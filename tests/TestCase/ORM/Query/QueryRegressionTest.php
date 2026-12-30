@@ -1592,7 +1592,7 @@ class QueryRegressionTest extends TestCase
                     [
                         $table
                             ->getConnection()
-                            ->selectQuery(1.23456),
+                            ->selectQuery(1.234_56),
                         2,
                     ],
                     [null, 'integer'],
@@ -1806,7 +1806,7 @@ class QueryRegressionTest extends TestCase
 
         // If these assertions fail, the query is likely malformed
         $this->assertCount(1, $result);
-        $this->assertEquals('First Article', $result[0]->title);
+        $this->assertSame('First Article', $result[0]->title);
         $this->assertNotEmpty($result[0]->user);
     }
 

@@ -1472,7 +1472,7 @@ class HtmlHelperTest extends TestCase
         echo '<script type="module">import {foo} from "./module.js";</script>';
         $result = $this->Html->scriptEnd();
         // When script tag with attributes is not stripped, we get double nesting
-        $this->assertEquals(
+        $this->assertSame(
             '<script><script type="module">import {foo} from "./module.js";</script></script>',
             $result,
         );
@@ -1481,7 +1481,7 @@ class HtmlHelperTest extends TestCase
         $this->Html->scriptStart();
         echo '<script src="external.js">console.log("test");</script>';
         $result = $this->Html->scriptEnd();
-        $this->assertEquals(
+        $this->assertSame(
             '<script><script src="external.js">console.log("test");</script></script>',
             $result,
         );
@@ -1490,7 +1490,7 @@ class HtmlHelperTest extends TestCase
         $this->Html->scriptStart();
         echo '<script async defer>console.log("async");</script>';
         $result = $this->Html->scriptEnd();
-        $this->assertEquals(
+        $this->assertSame(
             '<script><script async defer>console.log("async");</script></script>',
             $result,
         );

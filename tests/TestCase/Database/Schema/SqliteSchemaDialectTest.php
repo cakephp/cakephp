@@ -78,8 +78,8 @@ class SqliteSchemaDialectTest extends TestCase
         $schema = new SchemaCollection($connection);
         $result = $schema->listTables();
         if (
-            in_array('schema_articles', $result)
-            && in_array('schema_authors', $result)
+            in_array('schema_articles', $result, true)
+            && in_array('schema_authors', $result, true)
         ) {
             return;
         }
@@ -770,12 +770,12 @@ SQL;
 
         $this->assertCount(1, $indexes);
         $primary = $indexes[0];
-        $this->assertEquals('sqlite_autoindex_t_1', $primary['name']);
+        $this->assertSame('sqlite_autoindex_t_1', $primary['name']);
         $this->assertEquals(TableSchema::CONSTRAINT_PRIMARY, $primary['type']);
         $this->assertEquals(['a'], $primary['columns']);
 
         $primary = $table->constraint('sqlite_autoindex_t_1');
-        $this->assertEquals('sqlite_autoindex_t_1', $primary->getName());
+        $this->assertSame('sqlite_autoindex_t_1', $primary->getName());
         $this->assertEquals(TableSchema::CONSTRAINT_PRIMARY, $primary->getType());
         $this->assertEquals(['a'], $primary->getColumns());
     }

@@ -908,7 +908,7 @@ class RouteBuilderTest extends TestCase
     {
         Configure::write('debug', false);
         $routes = new RouteBuilder($this->collection, '/api', ['prefix' => 'Api']);
-        $this->expectWarningMessageMatches('/is dangerous/', fn(): RouteBuilder => $routes->fallbacks());
+        $this->expectWarningMessageMatches('/is dangerous/', $routes->fallbacks(...));
 
         $all = $this->collection->routes();
         $this->assertSame('/api/{controller}', $all[0]->template);
@@ -1035,15 +1035,15 @@ class RouteBuilderTest extends TestCase
             'url' => '/admin/secret',
         ]));
         $this->assertEquals(['gate'], $result['_route']->getMiddleware());
-        $this->assertEquals('/admin/secret', $result['_route']->template);
+        $this->assertSame('/admin/secret', $result['_route']->template);
 
         // Encoded / will not match path prefix. It will match /controller though
         $result = $this->collection->parseRequest(new ServerRequest([
             'url' => '/admin%2Fsecret',
         ]));
-        $this->assertEquals('/{controller}', $result['_route']->template);
-        $this->assertEquals('Admin%2fsecret', $result['controller']);
-        $this->assertEquals('index', $result['action']);
+        $this->assertSame('/{controller}', $result['_route']->template);
+        $this->assertSame('Admin%2fsecret', $result['controller']);
+        $this->assertSame('index', $result['action']);
     }
 
     /**
@@ -1075,9 +1075,9 @@ class RouteBuilderTest extends TestCase
             'url' => '/admin/secret',
         ]));
         $this->assertEquals(['gate'], $result['_route']->getMiddleware());
-        $this->assertEquals('/admin/{action}', $result['_route']->template);
-        $this->assertEquals('Admin', $result['controller']);
-        $this->assertEquals('secret', $result['action']);
+        $this->assertSame('/admin/{action}', $result['_route']->template);
+        $this->assertSame('Admin', $result['controller']);
+        $this->assertSame('secret', $result['action']);
 
         // Camelcase prefix (hits fallback routes)
         // This is an application configuration issue, not a framework security issue.
@@ -1085,18 +1085,18 @@ class RouteBuilderTest extends TestCase
             'url' => '/Admin/secret',
         ]));
         $this->assertEquals([], $result['_route']->getMiddleware());
-        $this->assertEquals('/{controller}/{action}/*', $result['_route']->template);
-        $this->assertEquals('Admin', $result['controller']);
-        $this->assertEquals('secret', $result['action']);
+        $this->assertSame('/{controller}/{action}/*', $result['_route']->template);
+        $this->assertSame('Admin', $result['controller']);
+        $this->assertSame('secret', $result['action']);
 
         // Hyphen suffix, hits fallback route with invalid controller name.
         $result = $this->collection->parseRequest(new ServerRequest([
             'url' => '/admin-/secret',
         ]));
         $this->assertEquals([], $result['_route']->getMiddleware());
-        $this->assertEquals('/{controller}/{action}/*', $result['_route']->template);
-        $this->assertEquals('Admin-', $result['controller']);
-        $this->assertEquals('secret', $result['action']);
+        $this->assertSame('/{controller}/{action}/*', $result['_route']->template);
+        $this->assertSame('Admin-', $result['controller']);
+        $this->assertSame('secret', $result['action']);
     }
 
     /**
@@ -1343,7 +1343,7 @@ class RouteBuilderTest extends TestCase
         $routes->connect('/{controller}', ['action' => 'index']);
         $route = $this->collection->routes()[0];
 
-        $this->assertEquals('example.com', $route->options['_host']);
+        $this->assertSame('example.com', $route->options['_host']);
     }
 
     /**
@@ -1361,9 +1361,9 @@ class RouteBuilderTest extends TestCase
         $routes->connect('/{controller}/{action}');
         $route = $this->collection->routes()[0];
 
-        $this->assertEquals('example.com', $route->options['_host']);
+        $this->assertSame('example.com', $route->options['_host']);
         $this->assertTrue($route->options['_https']);
-        $this->assertEquals(8080, $route->options['_port']);
+        $this->assertSame(8080, $route->options['_port']);
     }
 
     /**
@@ -1381,8 +1381,8 @@ class RouteBuilderTest extends TestCase
         $postRoute = $this->collection->routes()[0];
         $getRoute = $this->collection->routes()[1];
 
-        $this->assertEquals('api.example.com', $getRoute->options['_host']);
-        $this->assertEquals('api.example.com', $postRoute->options['_host']);
+        $this->assertSame('api.example.com', $getRoute->options['_host']);
+        $this->assertSame('api.example.com', $postRoute->options['_host']);
     }
 
     /**
@@ -1400,8 +1400,8 @@ class RouteBuilderTest extends TestCase
         $userRoute = $this->collection->routes()[0];
         $adminRoute = $this->collection->routes()[1];
 
-        $this->assertEquals('admin.example.com', $adminRoute->options['_host']);
-        $this->assertEquals('example.com', $userRoute->options['_host']);
+        $this->assertSame('admin.example.com', $adminRoute->options['_host']);
+        $this->assertSame('example.com', $userRoute->options['_host']);
     }
 
     /**
@@ -1417,7 +1417,7 @@ class RouteBuilderTest extends TestCase
         });
 
         $route = $this->collection->routes()[0];
-        $this->assertEquals('example.com', $route->options['_host']);
+        $this->assertSame('example.com', $route->options['_host']);
     }
 
     /**
@@ -1439,8 +1439,8 @@ class RouteBuilderTest extends TestCase
         $pageRoute = $this->collection->routes()[0];
         $apiRoute = $this->collection->routes()[1];
 
-        $this->assertEquals('api.example.com', $apiRoute->options['_host']);
-        $this->assertEquals('example.com', $pageRoute->options['_host']);
+        $this->assertSame('api.example.com', $apiRoute->options['_host']);
+        $this->assertSame('example.com', $pageRoute->options['_host']);
     }
 
     /**
@@ -1455,8 +1455,8 @@ class RouteBuilderTest extends TestCase
         });
 
         $route = $this->collection->routes()[0];
-        $this->assertEquals('admin.example.com', $route->options['_host']);
-        $this->assertEquals('Admin', $route->defaults['prefix']);
+        $this->assertSame('admin.example.com', $route->options['_host']);
+        $this->assertSame('Admin', $route->defaults['prefix']);
     }
 
     /**
@@ -1471,8 +1471,8 @@ class RouteBuilderTest extends TestCase
         });
 
         $route = $this->collection->routes()[0];
-        $this->assertEquals('plugin.example.com', $route->options['_host']);
-        $this->assertEquals('MyPlugin', $route->defaults['plugin']);
+        $this->assertSame('plugin.example.com', $route->options['_host']);
+        $this->assertSame('MyPlugin', $route->defaults['plugin']);
     }
 
     /**

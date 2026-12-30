@@ -656,9 +656,9 @@ class EntityTest extends TestCase
         };
 
         $entity = $entity->set('foo', 'Someone');
-        $this->assertEquals('Dr. Someone', $entity->get('foo'));
+        $this->assertSame('Dr. Someone', $entity->get('foo'));
         $entity2 = $entity2->set('bar', 'Someone');
-        $this->assertEquals('DrDr. Someone', $entity2->get('bar'));
+        $this->assertSame('DrDr. Someone', $entity2->get('bar'));
     }
 
     /**
@@ -677,9 +677,9 @@ class EntityTest extends TestCase
                 return 'Dir. ' . $veryLongProperty;
             }
         };
-        $this->assertEquals('Dir. ', $entity->get('very_long_property'));
+        $this->assertSame('Dir. ', $entity->get('very_long_property'));
         $entity->set('very_long_property', 'Someone');
-        $this->assertEquals('Dir. Dr. Someone', $entity->get('very_long_property'));
+        $this->assertSame('Dir. Dr. Someone', $entity->get('very_long_property'));
     }
 
     /**

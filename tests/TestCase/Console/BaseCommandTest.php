@@ -87,7 +87,7 @@ class BaseCommandTest extends TestCase
 
             public function execute(): int
             {
-                $this->propsAvailable = isset($this->args) && isset($this->io);
+                $this->propsAvailable = isset($this->args, $this->io);
 
                 return static::CODE_SUCCESS;
             }

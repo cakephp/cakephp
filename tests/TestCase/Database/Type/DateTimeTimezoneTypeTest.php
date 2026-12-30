@@ -237,7 +237,7 @@ class DateTimeTimezoneTypeTest extends TestCase
         $this->assertSame('2013-08-12 20:46:17.000000+05:30', $result);
         $this->type->setDatabaseTimezone(null);
 
-        $date = 1401906995;
+        $date = 1_401_906_995;
         $result = $this->type->toDatabase($date, $this->driver);
         $this->assertSame('2014-06-04 18:36:35.000000+00:00', $result);
     }
@@ -277,13 +277,13 @@ class DateTimeTimezoneTypeTest extends TestCase
                 null,
             ],
             [
-                ['year' => 2014, 'month' => 2, 'day' => 14, 'hour' => 13, 'minute' => 14, 'second' => 15, 'microsecond' => 123456],
+                ['year' => 2014, 'month' => 2, 'day' => 14, 'hour' => 13, 'minute' => 14, 'second' => 15, 'microsecond' => 123_456],
                 new DateTime('2014-02-14 13:14:15.123456'),
             ],
             [
                 [
                     'year' => 2014, 'month' => 2, 'day' => 14,
-                    'hour' => 1, 'minute' => 14, 'second' => 15, 'microsecond' => 123456,
+                    'hour' => 1, 'minute' => 14, 'second' => 15, 'microsecond' => 123_456,
                     'meridian' => 'am',
                 ],
                 new DateTime('2014-02-14 01:14:15.123456'),
@@ -291,7 +291,7 @@ class DateTimeTimezoneTypeTest extends TestCase
             [
                 [
                     'year' => 2014, 'month' => 2, 'day' => 14,
-                    'hour' => 12, 'minute' => 04, 'second' => 15, 'microsecond' => 123456,
+                    'hour' => 12, 'minute' => 4, 'second' => 15, 'microsecond' => 123_456,
                     'meridian' => 'pm',
                 ],
                 new DateTime('2014-02-14 12:04:15.123456'),
@@ -299,14 +299,14 @@ class DateTimeTimezoneTypeTest extends TestCase
             [
                 [
                     'year' => 2014, 'month' => 2, 'day' => 14,
-                    'hour' => 1, 'minute' => 14, 'second' => 15, 'microsecond' => 123456,
+                    'hour' => 1, 'minute' => 14, 'second' => 15, 'microsecond' => 123_456,
                     'meridian' => 'pm',
                 ],
                 new DateTime('2014-02-14 13:14:15.123456'),
             ],
             [
                 [
-                    'year' => 2014, 'month' => 2, 'day' => 14, 'hour' => 12, 'minute' => 30, 'microsecond' => 123456, 'timezone' => 'Europe/Paris',
+                    'year' => 2014, 'month' => 2, 'day' => 14, 'hour' => 12, 'minute' => 30, 'microsecond' => 123_456, 'timezone' => 'Europe/Paris',
                 ],
                 new DateTime('2014-02-14 11:30:00.123456', 'UTC'),
             ],
@@ -343,7 +343,7 @@ class DateTimeTimezoneTypeTest extends TestCase
 
             // valid string types
             ['1392387900', new DateTime('@1392387900')],
-            [1392387900, new DateTime('@1392387900')],
+            [1_392_387_900, new DateTime('@1392387900')],
             ['2014-02-14', new DateTime('2014-02-14 00:00:00')],
             ['2014-02-14 00:00:00', new DateTime('2014-02-14 00:00:00')],
             ['2014-02-14 13:14:15', new DateTime('2014-02-14 13:14:15')],
@@ -370,7 +370,7 @@ class DateTimeTimezoneTypeTest extends TestCase
             [
                 [
                     'year' => 2014, 'month' => 2, 'day' => 14,
-                    'hour' => 12, 'minute' => 04, 'second' => 15,
+                    'hour' => 12, 'minute' => 4, 'second' => 15,
                     'meridian' => 'pm',
                 ],
                 new DateTime('2014-02-14 12:04:15'),

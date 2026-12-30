@@ -79,12 +79,12 @@ class NumberTest extends TestCase
         $expected = '100.100.100';
         $this->assertSame($expected, $result);
 
-        $value = 0.00001;
+        $value = 0.000_01;
         $result = $this->Number->format($value, ['places' => 1, 'before' => '$']);
         $expected = '$0.0';
         $this->assertSame($expected, $result);
 
-        $value = -0.00001;
+        $value = -0.000_01;
         $result = $this->Number->format($value, ['places' => 1, 'before' => '$']);
         $expected = '$-0.0';
         $this->assertSame($expected, $result);
@@ -115,7 +115,7 @@ class NumberTest extends TestCase
         I18n::setLocale('de_DE');
         $value = '1.234.567,891';
         $result = $this->Number->parseFloat($value);
-        $expected = 1234567.891;
+        $expected = 1_234_567.891;
         $this->assertSame($expected, $result);
 
         I18n::setLocale('pt_BR');
@@ -284,7 +284,7 @@ class NumberTest extends TestCase
         $expected = '£0.00';
         $this->assertSame($expected, $result);
 
-        $result = $this->Number->currency(0.00000, 'GBP');
+        $result = $this->Number->currency(0.000_00, 'GBP');
         $expected = '£0.00';
         $this->assertSame($expected, $result);
 
@@ -632,7 +632,7 @@ class NumberTest extends TestCase
     public function testReadableSizeLocalized(): void
     {
         I18n::setLocale('fr_FR');
-        $result = $this->Number->toReadableSize(1321205);
+        $result = $this->Number->toReadableSize(1_321_205);
         $this->assertSame('1,32 MB', $result);
 
         $result = $this->Number->toReadableSize(512.05 * 1024 * 1024 * 1024);
@@ -640,7 +640,7 @@ class NumberTest extends TestCase
 
         $this->Number->setUseIecUnits(true);
 
-        $result = $this->Number->toReadableSize(1321205);
+        $result = $this->Number->toReadableSize(1_321_205);
         $this->assertSame('1,26 MiB', $result);
 
         $result = $this->Number->toReadableSize(512.05 * 1024 * 1024 * 1024);
@@ -652,14 +652,14 @@ class NumberTest extends TestCase
      */
     public function testConfig(): void
     {
-        $result = $this->Number->currency(150000, 'USD', ['locale' => 'en_US']);
+        $result = $this->Number->currency(150_000, 'USD', ['locale' => 'en_US']);
         $this->assertSame('$150,000.00', $result);
 
         Number::config('en_US', NumberFormatter::CURRENCY, [
             'pattern' => '¤ #,##,##0',
         ]);
 
-        $result = $this->Number->currency(150000, 'USD', ['locale' => 'en_US']);
+        $result = $this->Number->currency(150_000, 'USD', ['locale' => 'en_US']);
         $this->assertSame('$ 1,50,000', $result);
     }
 
@@ -671,10 +671,10 @@ class NumberTest extends TestCase
         Number::config('en_US', NumberFormatter::CURRENCY, [
             'pattern' => '¤ #,##,##0',
         ]);
-        $this->assertSame('$ 1,50,000', $this->Number->currency(150000, 'USD', ['locale' => 'en_US']));
+        $this->assertSame('$ 1,50,000', $this->Number->currency(150_000, 'USD', ['locale' => 'en_US']));
 
         Number::resetFormatters();
-        $this->assertSame('$150,000.00', $this->Number->currency(150000, 'USD', ['locale' => 'en_US']));
+        $this->assertSame('$150,000.00', $this->Number->currency(150_000, 'USD', ['locale' => 'en_US']));
     }
 
     /**

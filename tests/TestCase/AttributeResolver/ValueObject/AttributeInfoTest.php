@@ -73,7 +73,7 @@ class AttributeInfoTest extends TestCase
             filePath: '/app/src/Controller/UsersController.php',
             lineNumber: 42,
             target: $target,
-            fileTime: 1234567890,
+            fileTime: 1_234_567_890,
             pluginName: 'MyPlugin',
         );
 
@@ -83,7 +83,7 @@ class AttributeInfoTest extends TestCase
         $this->assertSame('/app/src/Controller/UsersController.php', $info->filePath);
         $this->assertSame(42, $info->lineNumber);
         $this->assertSame($target, $info->target);
-        $this->assertSame(1234567890, $info->fileTime);
+        $this->assertSame(1_234_567_890, $info->fileTime);
         $this->assertSame('MyPlugin', $info->pluginName);
     }
 
@@ -125,7 +125,7 @@ class AttributeInfoTest extends TestCase
             filePath: '/app/src/Model/Entity/Article.php',
             lineNumber: 25,
             target: $target,
-            fileTime: 9876543210,
+            fileTime: 9_876_543_210,
             pluginName: 'Blog',
         );
 
@@ -143,7 +143,7 @@ class AttributeInfoTest extends TestCase
                 'declaringClassType' => 'class',
                 'methodVisibility' => null,
             ],
-            'fileTime' => 9876543210,
+            'fileTime' => 9_876_543_210,
             'pluginName' => 'Blog',
         ];
 
@@ -166,7 +166,7 @@ class AttributeInfoTest extends TestCase
                 'name' => 'index',
                 'declaringClass' => 'App\Controller\ArticlesController',
             ],
-            'fileTime' => 1111111111,
+            'fileTime' => 1_111_111_111,
             'pluginName' => 'Admin',
         ];
 
@@ -179,7 +179,7 @@ class AttributeInfoTest extends TestCase
         $this->assertSame(50, $info->lineNumber);
         $this->assertSame(AttributeTargetType::METHOD, $info->target->type);
         $this->assertSame('index', $info->target->name);
-        $this->assertSame(1111111111, $info->fileTime);
+        $this->assertSame(1_111_111_111, $info->fileTime);
         $this->assertSame('Admin', $info->pluginName);
     }
 
@@ -198,7 +198,7 @@ class AttributeInfoTest extends TestCase
             filePath: '/app/src/Controller/UsersController.php',
             lineNumber: 100,
             target: $target,
-            fileTime: 3333333333,
+            fileTime: 3_333_333_333,
             pluginName: 'Users',
         );
 
@@ -349,7 +349,7 @@ class AttributeInfoTest extends TestCase
             filePath: '/app/src/Controller/ArticlesController.php',
             lineNumber: 100,
             target: $target,
-            fileTime: 1111111111,
+            fileTime: 1_111_111_111,
             pluginName: 'Articles',
         );
 
@@ -418,7 +418,7 @@ class AttributeInfoTest extends TestCase
             filePath: '/app/src/Controller/UsersController.php',
             lineNumber: 50,
             target: $target,
-            fileTime: 1234567890,
+            fileTime: 1_234_567_890,
             pluginName: 'MyPlugin',
         );
 

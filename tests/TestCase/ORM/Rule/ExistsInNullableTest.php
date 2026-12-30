@@ -102,7 +102,7 @@ class ExistsInNullableTest extends TestCase
     {
         $entity = new Entity([
             'id' => 10,
-            'author_id' => 99999999,
+            'author_id' => 99_999_999,
             'site_id' => 1,
             'name' => 'New Site Article with Author',
         ]);
@@ -126,8 +126,8 @@ class ExistsInNullableTest extends TestCase
     {
         $entity = new Entity([
             'id' => 10,
-            'author_id' => 99999999,
-            'site_id' => 99999999,
+            'author_id' => 99_999_999,
+            'site_id' => 99_999_999,
             'name' => 'New Site Article with Author',
         ]);
         $table = $this->getTableLocator()->get('SiteArticles');
@@ -202,7 +202,7 @@ class ExistsInNullableTest extends TestCase
     {
         $entity = new Entity([
             'id' => 10,
-            'author_id' => 99999999,
+            'author_id' => 99_999_999,
             'site_id' => 1,
             'name' => 'New Site Article with Author',
         ]);
@@ -246,7 +246,7 @@ class ExistsInNullableTest extends TestCase
     {
         $entity = new Entity([
             'id' => 10,
-            'author_id' => 99999999,
+            'author_id' => 99_999_999,
             'site_id' => 1,
             'name' => 'New Site Article with invalid author',
         ]);

@@ -391,7 +391,7 @@ class UpdateQueryTest extends TestCase
             ->where(['id' => 1])
             ->rowCountAndClose();
 
-        $this->assertEquals(500, $rowCount);
+        $this->assertSame(500, $rowCount);
     }
 
     public function testCloneUpdateExpression(): void

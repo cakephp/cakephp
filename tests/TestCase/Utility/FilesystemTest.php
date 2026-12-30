@@ -58,7 +58,7 @@ class FilesystemTest extends TestCase
         $path = $this->vfsPath . DS . 'foo.txt';
 
         $this->fs->dumpFile($path, 'bar');
-        $this->assertEquals('bar', file_get_contents($path));
+        $this->assertSame('bar', file_get_contents($path));
 
         $path = $this->vfsPath . DS . 'empty.txt';
         $this->fs->dumpFile($path, '');

@@ -74,7 +74,7 @@ class FileLogTest extends TestCase
         $path = TMP . 'tests' . DS;
         // FileLog creates the directory, but the seed file is written before it exists
         if (!is_dir($path)) {
-            mkdir($path, 0777, true);
+            mkdir($path, 0o777, true);
         }
         $this->deleteLogs($path);
 
@@ -161,21 +161,21 @@ class FileLogTest extends TestCase
         $path = TMP . 'tests' . DS;
         $this->deleteLogs($path);
 
-        $log = new FileLog(['path' => $path, 'mask' => 0666]);
+        $log = new FileLog(['path' => $path, 'mask' => 0o666]);
         $log->log('warning', 'Test warning one');
         $result = substr(sprintf('%o', fileperms($path . 'error.log')), -4);
         $expected = '0666';
         $this->assertSame($expected, $result);
         unlink($path . 'error.log');
 
-        $log = new FileLog(['path' => $path, 'mask' => 0644]);
+        $log = new FileLog(['path' => $path, 'mask' => 0o644]);
         $log->log('warning', 'Test warning two');
         $result = substr(sprintf('%o', fileperms($path . 'error.log')), -4);
         $expected = '0644';
         $this->assertSame($expected, $result);
         unlink($path . 'error.log');
 
-        $log = new FileLog(['path' => $path, 'mask' => 0640]);
+        $log = new FileLog(['path' => $path, 'mask' => 0o640]);
         $log->log('warning', 'Test warning three');
         $result = substr(sprintf('%o', fileperms($path . 'error.log')), -4);
         $expected = '0640';

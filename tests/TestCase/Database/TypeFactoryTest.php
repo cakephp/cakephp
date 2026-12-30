@@ -250,7 +250,7 @@ class TypeFactoryTest extends TestCase
         $driver = $this->createStub(Driver::class);
 
         $this->assertSame('3.14159', $type->toPHP('3.14159', $driver));
-        $this->assertSame('3.14159', $type->toPHP(3.14159, $driver));
+        $this->assertSame('3.14159', $type->toPHP(3.141_59, $driver));
         $this->assertSame('3', $type->toPHP(3, $driver));
     }
 

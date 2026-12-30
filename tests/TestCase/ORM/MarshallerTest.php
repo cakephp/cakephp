@@ -203,7 +203,7 @@ class MarshallerTest extends TestCase
         $result = $marshall->one($data, []);
         $this->assertEquals(new DateTime('2014-02-14 09:25:00'), $result->created);
 
-        $data['created'] = 1392387900;
+        $data['created'] = 1_392_387_900;
         $result = $marshall->one($data, []);
         $this->assertSame($data['created'], $result->created->getTimestamp());
     }
@@ -1946,7 +1946,7 @@ class MarshallerTest extends TestCase
         $this->assertCount(1, $result->comments);
         $this->assertTrue($result->isDirty('comments'), 'Updated prop should be dirty');
         $this->assertInstanceOf(Entity::class, $result->comments[0]);
-        $this->assertNotEquals('Nope', $result->comments[0]->comment);
+        $this->assertNotSame('Nope', $result->comments[0]->comment);
     }
 
     /**

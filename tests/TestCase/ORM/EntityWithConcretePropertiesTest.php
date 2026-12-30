@@ -23,6 +23,7 @@ use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use Mockery;
 use ReflectionClass;
+use ReflectionProperty;
 use stdClass;
 use TestApp\Model\Entity\UserWithProps;
 
@@ -1178,7 +1179,7 @@ class EntityWithConcretePropertiesTest extends TestCase
      */
     public function testDirtyRemovesError(): void
     {
-        $entity = new class ((['a' => 'b'])) extends Entity {
+        $entity = new class (['a' => 'b']) extends Entity {
             protected $a;
         };
         $entity->setError('a', 'is not good');
@@ -1195,7 +1196,7 @@ class EntityWithConcretePropertiesTest extends TestCase
      */
     public function testCleanRemovesErrors(): void
     {
-        $entity = new class ((['a' => 'b'])) extends Entity {
+        $entity = new class (['a' => 'b']) extends Entity {
             protected $a;
         };
         $entity->setError('a', 'is not good');
@@ -1701,8 +1702,8 @@ class EntityWithConcretePropertiesTest extends TestCase
         $ref = new ReflectionClass($entity);
         $method = $ref->getMethod('getReflectionProperty');
 
-        $this->assertInstanceOf(\ReflectionProperty::class, $method->invoke(null, 'id'));
-        $this->assertInstanceOf(\ReflectionProperty::class, $method->invoke(null, 'title'));
+        $this->assertInstanceOf(ReflectionProperty::class, $method->invoke(null, 'id'));
+        $this->assertInstanceOf(ReflectionProperty::class, $method->invoke(null, 'title'));
         $this->assertFalse($method->invoke(null, 'nonexistent'));
         // Restricted properties should return false
         $this->assertFalse($method->invoke(null, 'dirty'));

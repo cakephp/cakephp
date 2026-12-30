@@ -189,7 +189,7 @@ class CommonTableExpressionQueryTest extends TestCase
     public function testWithInsertQuery(): void
     {
         $this->skipIf(
-            ($this->connection->getDriver() instanceof Mysql),
+            $this->connection->getDriver() instanceof Mysql,
             '`WITH ... INSERT INTO` syntax is not supported in MySQL.',
         );
 
@@ -247,7 +247,7 @@ class CommonTableExpressionQueryTest extends TestCase
     public function testWithInInsertWithValuesQuery(): void
     {
         $this->skipIf(
-            ($this->connection->getDriver() instanceof Sqlserver),
+            $this->connection->getDriver() instanceof Sqlserver,
             '`INSERT INTO ... WITH` syntax is not supported in SQL Server.',
         );
 

@@ -367,7 +367,7 @@ class PostgresTest extends TestCase
             ['article_id' => 1, 'user_id' => 1, 'comment' => ['scores' => [25, 36]]],
             ['comment' => 'json'],
         );
-        $this->assertEquals(1, $stmt->rowCount());
+        $this->assertSame(1, $stmt->rowCount());
         $id = $stmt->fetch('assoc')['id'];
 
         $query = new SelectQuery($connection);

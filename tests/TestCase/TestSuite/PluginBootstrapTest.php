@@ -39,7 +39,7 @@ class PluginBootstrapTest extends TestCase
         // Create a test plugins.php file
         $testConfigDir = TMP . 'test_config' . DS;
         if (!is_dir($testConfigDir)) {
-            mkdir($testConfigDir, 0777, true);
+            mkdir($testConfigDir, 0o777, true);
         }
 
         file_put_contents(
@@ -116,7 +116,7 @@ class PluginBootstrapTest extends TestCase
         // Create a test plugins.php file that returns non-array
         $testConfigDir = TMP . 'test_invalid_config' . DS;
         if (!is_dir($testConfigDir)) {
-            mkdir($testConfigDir, 0777, true);
+            mkdir($testConfigDir, 0o777, true);
         }
 
         file_put_contents(

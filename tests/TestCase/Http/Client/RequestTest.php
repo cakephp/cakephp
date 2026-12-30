@@ -587,7 +587,7 @@ class RequestTest extends TestCase
 
         $uri = new Uri()
             ->withHost('www.example.com')
-            ->withPort(10081);
+            ->withPort(10_081);
         $new = $request->withUri($uri);
 
         $this->assertSame('www.example.com:10081', $new->getHeaderLine('Host'));

@@ -622,7 +622,7 @@ class CompositeKeysTest extends TestCase
         ]);
         $table = $this->getTableLocator()->get('SiteArticles');
         $this->assertSame($entity, $table->save($entity));
-        $this->assertEquals(5, $entity->id);
+        $this->assertSame(5, $entity->id);
 
         $row = $table->find('all')->where(['id' => 5, 'site_id' => 1])->first();
         $this->assertEquals($entity->toArray(), $row->toArray());

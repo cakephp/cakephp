@@ -337,7 +337,7 @@ class FinderTest extends TestCase
 
         $count = 0;
         foreach ($jsFiles as $file) {
-            $this->assertEquals('js', $file->getExtension());
+            $this->assertSame('js', $file->getExtension());
             $count++;
         }
         $this->assertSame(1, $count);
@@ -351,7 +351,7 @@ class FinderTest extends TestCase
 
         $count = 0;
         foreach ($cssFiles as $file) {
-            $this->assertEquals('css', $file->getExtension());
+            $this->assertSame('css', $file->getExtension());
             $count++;
         }
         $this->assertSame(1, $count);
@@ -458,7 +458,7 @@ class FinderTest extends TestCase
 
         $count = 0;
         foreach ($files as $file) {
-            $this->assertEquals('css', $file->getExtension());
+            $this->assertSame('css', $file->getExtension());
             $count++;
         }
 
@@ -1506,7 +1506,7 @@ class FinderTest extends TestCase
 
         // The link to the directory being searched is returned, but it is not descended into
         $this->assertContains('up', $filenames);
-        $this->assertCount(1, array_keys($filenames, 'webroot'));
+        $this->assertCount(1, array_keys($filenames, 'webroot', true));
 
         $finder = new Finder();
         $files = $finder
@@ -1519,6 +1519,6 @@ class FinderTest extends TestCase
             $filenames[] = $file->getFilename();
         }
 
-        $this->assertCount(1, array_keys($filenames, 'index.php'));
+        $this->assertCount(1, array_keys($filenames, 'index.php', true));
     }
 }

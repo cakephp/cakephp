@@ -151,10 +151,10 @@ class I18nTest extends TestCase
         $result = $translator->translate('{0} apples', ['_count' => 2, 2]);
         $this->assertSame('2 pommes', $result);
 
-        $result = $translator->translate('{0} apples', ['_count' => 1000000, 1000000]);
+        $result = $translator->translate('{0} apples', ['_count' => 1_000_000, 1_000_000]);
         $this->assertSame('1000000 de pommes', $result);
 
-        $result = $translator->translate('{0} apples', ['_count' => 1000001, 1000001]);
+        $result = $translator->translate('{0} apples', ['_count' => 1_000_001, 1_000_001]);
         $this->assertSame('1000001 pommes', $result);
 
         $result = $translator->translate('{0} bananas', ['_count' => 1, 1]);
@@ -163,10 +163,10 @@ class I18nTest extends TestCase
         $result = $translator->translate('{0} bananas', ['_count' => 2, 2]);
         $this->assertSame('2 bananas fr', $result);
 
-        $result = $translator->translate('{0} bananas', ['_count' => 1000000, 1000000]);
+        $result = $translator->translate('{0} bananas', ['_count' => 1_000_000, 1_000_000]);
         $this->assertSame('1000000 bananas fr', $result);
 
-        $result = $translator->translate('{0} bananas', ['_count' => 1000001, 1000001]);
+        $result = $translator->translate('{0} bananas', ['_count' => 1_000_001, 1_000_001]);
         $this->assertSame('1000001 bananas fr', $result);
     }
 

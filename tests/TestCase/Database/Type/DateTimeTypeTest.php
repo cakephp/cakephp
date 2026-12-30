@@ -120,7 +120,7 @@ class DateTimeTypeTest extends TestCase
     {
         $values = [
             'a' => null,
-            'b' => 978610394,
+            'b' => 978_610_394,
             'c' => '2001-01-04 12:13:14',
         ];
         $expected = [
@@ -194,7 +194,7 @@ class DateTimeTypeTest extends TestCase
         $this->assertSame('2013-08-12 20:46:17', $result);
         $this->type->setDatabaseTimezone(null);
 
-        $date = 1401906995;
+        $date = 1_401_906_995;
         $result = $this->type->toDatabase($date, $this->driver);
         $this->assertSame('2014-06-04 18:36:35', $result);
 
@@ -219,7 +219,7 @@ class DateTimeTypeTest extends TestCase
 
             // valid string types
             ['1392387900', new DateTime('@1392387900')],
-            [1392387900, new DateTime('@1392387900')],
+            [1_392_387_900, new DateTime('@1392387900')],
             ['2014-02-14', new DateTime('2014-02-14 00:00:00')],
             ['2014-02-14 12:02', new DateTime('2014-02-14 12:02')],
             ['2014-02-14 00:00:00', new DateTime('2014-02-14 00:00:00')],
@@ -254,7 +254,7 @@ class DateTimeTypeTest extends TestCase
             [
                 [
                     'year' => 2014, 'month' => 2, 'day' => 14,
-                    'hour' => 12, 'minute' => 04, 'second' => 15,
+                    'hour' => 12, 'minute' => 4, 'second' => 15,
                     'meridian' => 'pm',
                 ],
                 new DateTime('2014-02-14 12:04:15'),
@@ -332,7 +332,7 @@ class DateTimeTypeTest extends TestCase
         $expected = new DateTime('2020-05-01 23:28:00', 'Europe/Paris');
 
         $result = $this->type->marshal($expected);
-        $this->assertEquals('UTC', $result->getTimezone()->getName());
+        $this->assertSame('UTC', $result->getTimezone()->getName());
         $this->assertEquals($expected->toDateTimeString(), $result->addHours(2)->toDateTimeString());
         $this->assertSame('Europe/Paris', $expected->getTimezone()->getName());
     }
@@ -345,7 +345,7 @@ class DateTimeTypeTest extends TestCase
         $expected = new DateTime($value);
 
         $result = $this->type->marshal($value);
-        $this->assertEquals('UTC', $result->getTimezone()->getName());
+        $this->assertSame('UTC', $result->getTimezone()->getName());
         $this->assertEquals($expected, $result->addHours(2));
 
         $expected = new DateTime('2020-05-01 21:28:00', 'UTC');
@@ -353,7 +353,7 @@ class DateTimeTypeTest extends TestCase
             'year' => 2020, 'month' => 5, 'day' => 1,
             'hour' => 23, 'minute' => 28, 'second' => 0,
         ]);
-        $this->assertEquals('UTC', $result->getTimezone()->getName());
+        $this->assertSame('UTC', $result->getTimezone()->getName());
         $this->assertEquals($expected, $result);
 
         $this->type->setUserTimezone(null);
@@ -389,7 +389,7 @@ class DateTimeTypeTest extends TestCase
 
         $this->type->setUserTimezone('+0200');
         $result = $this->type->marshal('10/13/2013 11:28pm');
-        $this->assertEquals('UTC', $result->getTimezone()->getName());
+        $this->assertSame('UTC', $result->getTimezone()->getName());
         $this->assertEquals($expected, $result->addHours(2));
         $this->type->setUserTimezone(null);
 
@@ -418,6 +418,6 @@ class DateTimeTypeTest extends TestCase
 
         $result = $this->type->marshal($value);
         $this->assertEquals($value->format('Y-m-d'), $result->format('Y-m-d'));
-        $this->assertEquals('Europe/Vienna', $result->getTimezone()->getName());
+        $this->assertSame('Europe/Vienna', $result->getTimezone()->getName());
     }
 }

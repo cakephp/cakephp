@@ -77,7 +77,7 @@ class FunctionsTest extends TestCase
             // int input types
             '(int) valid timestamp' => [$timestamp, DateTimeInterface::ATOM, $date],
             '(int) negative timestamp' => [-1000, DateTimeInterface::ATOM, DateTime::createFromTimestamp(-1000)],
-            '(int) large timestamp' => [2147483647, DateTimeInterface::ATOM, DateTime::createFromTimestamp(2147483647)],
+            '(int) large timestamp' => [2_147_483_647, DateTimeInterface::ATOM, DateTime::createFromTimestamp(2_147_483_647)],
             '(int) zero' => [0, DateTimeInterface::ATOM, DateTime::createFromTimestamp(0)],
 
             // float input types
@@ -97,7 +97,7 @@ class FunctionsTest extends TestCase
 
             // mixed valid cases
             '(mixed) DateTimeImmutable string input' => ['2024-07-01T14:30:00Z', DateTimeInterface::ATOM, DateTime::createFromFormat(DateTimeInterface::ATOM, '2024-07-01T14:30:00Z')],
-            '(mixed) integer string input' => ['1719844200', DateTimeInterface::ATOM, DateTime::createFromTimestamp(1719844200)],
+            '(mixed) integer string input' => ['1719844200', DateTimeInterface::ATOM, DateTime::createFromTimestamp(1_719_844_200)],
 
             // Custom format cases
             '(custom format) valid date' => ['01-07-2024', 'd-m-Y', DateTime::createFromFormat('d-m-Y', '01-07-2024')],
@@ -152,7 +152,7 @@ class FunctionsTest extends TestCase
             // int input types
             '(int) valid timestamp' => [$timestamp, 'Y-m-d', Date::create(2024, 7, 1)],
             '(int) negative timestamp' => [-1000, 'Y-m-d', Date::create(1969, 12, 31)],
-            '(int) large timestamp' => [2147483647, 'Y-m-d', Date::create(2038, 1, 19)],
+            '(int) large timestamp' => [2_147_483_647, 'Y-m-d', Date::create(2038, 1, 19)],
             '(int) zero' => [0, 'Y-m-d', Date::create(1970, 1, 1)],
 
             // float input types

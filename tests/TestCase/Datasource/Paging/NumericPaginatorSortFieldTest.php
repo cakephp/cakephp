@@ -76,7 +76,7 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.published' => 'desc',
         ];
 
-        $this->assertEquals('newest', $pagingParams['sort']);
+        $this->assertSame('newest', $pagingParams['sort']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
     }
 
@@ -109,8 +109,8 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.published' => 'asc',// Reverse desc
         ];
 
-        $this->assertEquals('newest', $pagingParams['sort']);
-        $this->assertEquals('desc', $pagingParams['direction']);
+        $this->assertSame('newest', $pagingParams['sort']);
+        $this->assertSame('desc', $pagingParams['direction']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
 
         // On asc
@@ -127,8 +127,8 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.published' => 'desc',
         ];
 
-        $this->assertEquals('newest', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('newest', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
     }
 
@@ -161,8 +161,8 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.title' => 'asc', // Toggleable, uses requested 'asc'
         ];
 
-        $this->assertEquals('popular', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('popular', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
 
         // On Desc
@@ -179,8 +179,8 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.title' => 'desc', // Toggleable, uses requested 'desc'
         ];
 
-        $this->assertEquals('popular', $pagingParams['sort']);
-        $this->assertEquals('desc', $pagingParams['direction']);
+        $this->assertSame('popular', $pagingParams['sort']);
+        $this->assertSame('desc', $pagingParams['direction']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
     }
 
@@ -352,7 +352,7 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.title' => 'asc',
         ];
 
-        $this->assertEquals('newest', $pagingParams['sort']);
+        $this->assertSame('newest', $pagingParams['sort']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
     }
 
@@ -385,8 +385,8 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.title' => 'asc', // Toggleable, uses requested 'asc'
         ];
 
-        $this->assertEquals('custom', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('custom', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
 
         // Reverse on desc
@@ -403,8 +403,8 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.title' => 'desc', // Toggleable, uses requested 'desc'
         ];
 
-        $this->assertEquals('custom', $pagingParams['sort']);
-        $this->assertEquals('desc', $pagingParams['direction']);
+        $this->assertSame('custom', $pagingParams['sort']);
+        $this->assertSame('desc', $pagingParams['direction']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
     }
 
@@ -436,8 +436,8 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.published' => 'desc',
         ];
 
-        $this->assertEquals('popular', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('popular', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
     }
 
@@ -477,7 +477,7 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.title' => 'asc',
         ];
 
-        $this->assertEquals('newest', $pagingParams['sort']);
+        $this->assertSame('newest', $pagingParams['sort']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
 
         // Test popular sort with locked field and initial desc
@@ -490,7 +490,7 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.author_id' => 'desc', // DESC is defined as defaultDirection(initial)
         ];
 
-        $this->assertEquals('popular', $pagingParams['sort']);
+        $this->assertSame('popular', $pagingParams['sort']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
 
         // Test popular sort with locked field and reversed desc (desc direction)
@@ -503,7 +503,7 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.author_id' => 'asc',// Reverse on direction desc
         ];
 
-        $this->assertEquals('popular', $pagingParams['sort']);
+        $this->assertSame('popular', $pagingParams['sort']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
     }
 
@@ -537,8 +537,8 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.title' => 'desc',
         ];
 
-        $this->assertEquals('title', $pagingParams['sort']);
-        $this->assertEquals('desc', $pagingParams['direction']);
+        $this->assertSame('title', $pagingParams['sort']);
+        $this->assertSame('desc', $pagingParams['direction']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
 
         // Test published sort
@@ -550,8 +550,8 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.published' => 'asc',
         ];
 
-        $this->assertEquals('published', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('published', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
     }
 
@@ -578,8 +578,8 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.title' => 'asc',
         ];
 
-        $this->assertEquals('name', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('name', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
 
         // Test newest sort
@@ -591,8 +591,8 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.published' => 'desc',
         ];
 
-        $this->assertEquals('newest', $pagingParams['sort']);
-        $this->assertEquals('asc', $pagingParams['direction']);
+        $this->assertSame('newest', $pagingParams['sort']);
+        $this->assertSame('asc', $pagingParams['direction']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
 
         // Test newest sort on desc
@@ -604,8 +604,8 @@ class NumericPaginatorSortFieldTest extends TestCase
             'Articles.published' => 'asc',
         ];
 
-        $this->assertEquals('newest', $pagingParams['sort']);
-        $this->assertEquals('desc', $pagingParams['direction']);
+        $this->assertSame('newest', $pagingParams['sort']);
+        $this->assertSame('desc', $pagingParams['direction']);
         $this->assertEquals($expected, $pagingParams['completeSort']);
     }
 

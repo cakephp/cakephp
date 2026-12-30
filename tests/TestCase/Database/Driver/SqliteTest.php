@@ -104,7 +104,7 @@ class SqliteTest extends TestCase
             'flags' => [1 => true, 2 => false],
             'encoding' => 'a-language',
             'init' => ['Execute this', 'this too'],
-            'mask' => 0666,
+            'mask' => 0o666,
         ];
         $driver = Mockery::mock(Sqlite::class)
             ->makePartial()
@@ -171,7 +171,7 @@ class SqliteTest extends TestCase
             [null, 'NULL'],
             [false, 'FALSE'],
             [true, 'TRUE'],
-            [3.14159, '3.14159'],
+            [3.141_59, '3.14159'],
             ['33', '33'],
             [66, 66],
             [0, 0],

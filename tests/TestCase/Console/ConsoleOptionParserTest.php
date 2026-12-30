@@ -681,7 +681,7 @@ class ConsoleOptionParserTest extends TestCase
         $result = $parser->addArgument('name', ['help' => 'An argument', 'default' => 'foo']);
         $args = $parser->arguments();
         $this->assertEquals($parser, $result, 'Should return this');
-        $this->assertEquals('foo', $args[0]->defaultValue());
+        $this->assertSame('foo', $args[0]->defaultValue());
     }
 
     /**
@@ -695,8 +695,8 @@ class ConsoleOptionParserTest extends TestCase
             ->addArgument('second', ['help' => 'An argument', 'choices' => [1, 2]]);
         $args = $parser->arguments();
         $this->assertCount(2, $args);
-        $this->assertEquals('first', $args[0]->name());
-        $this->assertEquals('second', $args[1]->name());
+        $this->assertSame('first', $args[0]->name());
+        $this->assertSame('second', $args[1]->name());
     }
 
     public function testAddArgumentObject(): void

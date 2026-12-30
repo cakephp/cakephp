@@ -86,13 +86,13 @@ class RateLimitMiddlewareTest extends TestCase
         // First request should pass
         $response = $middleware->process($request, $this->handler);
         $this->assertInstanceOf(Response::class, $response);
-        $this->assertEquals('2', $response->getHeaderLine('X-RateLimit-Limit'));
-        $this->assertEquals('1', $response->getHeaderLine('X-RateLimit-Remaining'));
+        $this->assertSame('2', $response->getHeaderLine('X-RateLimit-Limit'));
+        $this->assertSame('1', $response->getHeaderLine('X-RateLimit-Remaining'));
 
         // Second request should pass
         $response = $middleware->process($request, $this->handler);
         $this->assertInstanceOf(Response::class, $response);
-        $this->assertEquals('0', $response->getHeaderLine('X-RateLimit-Remaining'));
+        $this->assertSame('0', $response->getHeaderLine('X-RateLimit-Remaining'));
 
         // Third request should fail
         $this->expectException(TooManyRequestsException::class);
@@ -202,11 +202,11 @@ class RateLimitMiddlewareTest extends TestCase
 
         // GET request costs 1
         $response = $middleware->process($getRequest, $this->handler);
-        $this->assertEquals('9', $response->getHeaderLine('X-RateLimit-Remaining'));
+        $this->assertSame('9', $response->getHeaderLine('X-RateLimit-Remaining'));
 
         // POST request costs 5
         $response = $middleware->process($postRequest, $this->handler);
-        $this->assertEquals('4', $response->getHeaderLine('X-RateLimit-Remaining'));
+        $this->assertSame('4', $response->getHeaderLine('X-RateLimit-Remaining'));
     }
 
     /**
@@ -287,7 +287,7 @@ class RateLimitMiddlewareTest extends TestCase
         ])->withAttribute('identity', $identity);
 
         $response = $middleware->process($request, $this->handler);
-        $this->assertEquals('0', $response->getHeaderLine('X-RateLimit-Remaining'));
+        $this->assertSame('0', $response->getHeaderLine('X-RateLimit-Remaining'));
 
         // Second request should fail
         $this->expectException(TooManyRequestsException::class);
@@ -314,7 +314,7 @@ class RateLimitMiddlewareTest extends TestCase
         ]);
 
         $response = $middleware->process($request, $this->handler);
-        $this->assertEquals('0', $response->getHeaderLine('X-RateLimit-Remaining'));
+        $this->assertSame('0', $response->getHeaderLine('X-RateLimit-Remaining'));
 
         // Different route should work
         $request2 = new ServerRequest([
@@ -423,7 +423,7 @@ class RateLimitMiddlewareTest extends TestCase
     public function testRetryAfterUsesTestNow(): void
     {
         // A multiple of the window, so the fixed window starts here.
-        DateTime::setTestNow(DateTime::createFromTimestamp(1800000000 + 10));
+        DateTime::setTestNow(DateTime::createFromTimestamp(1_800_000_000 + 10));
 
         $middleware = new RateLimitMiddleware([
             'limit' => 1,

@@ -135,7 +135,7 @@ class IntegrationTestTraitTest extends TestCase
                     ['file' => 0],
                 ],
                 'size' => [
-                    ['file' => 17188],
+                    ['file' => 17_188],
                     ['file' => 2010],
                 ],
             ],
@@ -520,7 +520,7 @@ class IntegrationTestTraitTest extends TestCase
                         ['file' => 0],
                     ],
                     'size' => [
-                        ['file' => 17188],
+                        ['file' => 17_188],
                         ['file' => 2010],
                     ],
                 ],

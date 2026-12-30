@@ -197,7 +197,7 @@ class IntegerTypeTest extends TestCase
         $this->assertNull($result);
 
         $result = $this->type->marshal('+0123.45e2');
-        $this->assertSame(12345, $result);
+        $this->assertSame(12_345, $result);
     }
 
     /**

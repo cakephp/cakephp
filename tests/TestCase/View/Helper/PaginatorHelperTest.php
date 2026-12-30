@@ -2119,7 +2119,7 @@ class PaginatorHelperTest extends TestCase
         $this->setPaginatedResult([
             'currentPage' => 4895,
             'count' => 10,
-            'totalCount' => 48962,
+            'totalCount' => 48_962,
             'hasPrevPage' => true,
             'hasNextPage' => true,
             'pageCount' => 4897,
@@ -2398,7 +2398,7 @@ class PaginatorHelperTest extends TestCase
         $this->setPaginatedResult([
             'currentPage' => 3,
             'count' => 10,
-            'totalCount' => 48962,
+            'totalCount' => 48_962,
             'hasPrevPage' => true,
             'hasNextPage' => true,
             'pageCount' => 4897,
@@ -2774,7 +2774,7 @@ class PaginatorHelperTest extends TestCase
         $this->setPaginatedResult([
             'currentPage' => 1523,
             'count' => 3000,
-            'totalCount' => 4800001,
+            'totalCount' => 4_800_001,
             'perPage' => 3000,
             'hasPrevPage' => false,
             'hasNextPage' => true,
@@ -2782,8 +2782,8 @@ class PaginatorHelperTest extends TestCase
             'limit' => 5000,
             'sort' => 'Client.name',
             'order' => 'DESC',
-            'start' => 4566001,
-            'end' => 4569001,
+            'start' => 4_566_001,
+            'end' => 4_569_001,
             'alias' => 'Client',
         ], false);
 

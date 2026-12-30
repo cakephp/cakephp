@@ -30,7 +30,7 @@ class FixedWindowRateLimiterTest extends TestCase
     /**
      * A timestamp that is a multiple of every window used here.
      */
-    protected const BOUNDARY = 1800000000;
+    protected const BOUNDARY = 1_800_000_000;
 
     protected FixedWindowRateLimiter $limiter;
 

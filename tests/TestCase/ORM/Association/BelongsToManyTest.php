@@ -1132,15 +1132,15 @@ class BelongsToManyTest extends TestCase
         // Check in memory entity.
         $this->assertNotEmpty($result);
         $this->assertCount(2, $result->tags);
-        $this->assertEquals('tag1', $result->tags[0]->name);
-        $this->assertEquals('tag2', $result->tags[1]->name);
+        $this->assertSame('tag1', $result->tags[0]->name);
+        $this->assertSame('tag2', $result->tags[1]->name);
 
         // Reload to check persisted state.
         $result = $findArticle($article);
         $this->assertNotEmpty($result);
         $this->assertCount(2, $result->tags);
-        $this->assertEquals('tag1', $result->tags[0]->name);
-        $this->assertEquals('tag2', $result->tags[1]->name);
+        $this->assertSame('tag1', $result->tags[0]->name);
+        $this->assertSame('tag2', $result->tags[1]->name);
     }
 
     public function testReplaceLinksMissingKeyData(): void

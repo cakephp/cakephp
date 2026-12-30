@@ -452,14 +452,16 @@ class ConnectionTest extends TestCase
      */
     public function testStatementReusing(): void
     {
+        // PDO_SQLSRV returns raw integer columns as strings by default.
+        $expected = $this->connection->getDriver() instanceof Sqlserver ? '2' : 2;
         $total = $this->connection->execute('SELECT COUNT(*) AS total FROM things');
         $result = $total->fetch('assoc');
-        $this->assertEquals(2, $result['total']);
+        $this->assertSame($expected, $result['total']);
         $total->closeCursor();
 
         $total->execute();
         $result = $total->fetch('assoc');
-        $this->assertEquals(2, $result['total']);
+        $this->assertSame($expected, $result['total']);
         $total->closeCursor();
 
         $result = $this->connection->execute('SELECT title, body  FROM things');

@@ -1982,7 +1982,7 @@ class HashTest extends TestCase
             6 => ['arrayish' => new ArrayObject(['val']), 'Item' => ['id' => 6, 'title' => 'sixth']],
         ];
         $result = Hash::insert($data, '{n}.{s}[id=4].new', 'value');
-        $this->assertEquals('value', $result[4]['Item']['new']);
+        $this->assertSame('value', $result[4]['Item']['new']);
     }
 
     /**

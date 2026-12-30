@@ -44,7 +44,7 @@ class MemcachedLockEngineTest extends TestCase
         $result = $this->engine->init([
             'servers' => [[
                 env('MEMCACHED_HOST', '127.0.0.1'),
-                (int)env('MEMCACHED_PORT', 11211),
+                (int)env('MEMCACHED_PORT', 11_211),
             ]],
             'prefix' => 'test_lock_',
         ]);
@@ -65,7 +65,7 @@ class MemcachedLockEngineTest extends TestCase
      */
     public function testInitReplacesDefaultServers(): void
     {
-        $servers = [[env('MEMCACHED_HOST', '127.0.0.1'), (int)env('MEMCACHED_PORT', 11211)]];
+        $servers = [[env('MEMCACHED_HOST', '127.0.0.1'), (int)env('MEMCACHED_PORT', 11_211)]];
 
         $engine = new MemcachedLockEngine();
         $this->assertTrue($engine->init(['servers' => $servers]));

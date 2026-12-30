@@ -36,23 +36,21 @@ class PhpErrorTest extends TestCase
     public static function errorCodeProvider(): array
     {
         // [php error code, label, log-level]
-        $return = [
+        return [
             [E_ERROR, 'error', LOG_ERR],
             [E_WARNING, 'warning', LOG_WARNING],
             [E_NOTICE, 'notice', LOG_NOTICE],
             [E_USER_DEPRECATED, 'deprecated', LOG_NOTICE],
         ];
-
-        return $return;
     }
 
     #[DataProvider('errorCodeProvider')]
-    public function testMappings($phpCode, $label, $logLevel): void
+    public function testMappings(int $phpCode, string $label, int $logLevel): void
     {
         $error = new PhpError($phpCode, 'something bad');
-        $this->assertEquals($phpCode, $error->getCode());
-        $this->assertEquals($label, $error->getLabel());
-        $this->assertEquals($logLevel, $error->getLogLevel());
+        $this->assertSame($phpCode, $error->getCode());
+        $this->assertSame($label, $error->getLabel());
+        $this->assertSame($logLevel, $error->getLogLevel());
     }
 
     public function testGetTraceAsString(): void
