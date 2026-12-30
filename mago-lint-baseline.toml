@@ -157,18 +157,6 @@ message = "Unsafe use of error control operator `@`."
 count = 1
 
 [[issues]]
-file = "src/Database/Expression/FunctionExpression.php"
-code = "no-sprintf-concat"
-message = "String concatenation with `sprintf` can be simplified."
-count = 1
-
-[[issues]]
-file = "src/Database/Expression/StringAggExpression.php"
-code = "no-sprintf-concat"
-message = "String concatenation with `sprintf` can be simplified."
-count = 3
-
-[[issues]]
 file = "src/Database/Schema/Index.php"
 code = "tagged-todo"
 message = "TODO should be tagged with (@username) or (#issue)."
@@ -176,21 +164,9 @@ count = 1
 
 [[issues]]
 file = "src/Database/Schema/MysqlSchemaDialect.php"
-code = "no-sprintf-concat"
-message = "String concatenation with `sprintf` can be simplified."
-count = 1
-
-[[issues]]
-file = "src/Database/Schema/MysqlSchemaDialect.php"
 code = "tagged-todo"
 message = "TODO should be tagged with (@username) or (#issue)."
 count = 2
-
-[[issues]]
-file = "src/Database/Schema/PostgresSchemaDialect.php"
-code = "no-sprintf-concat"
-message = "String concatenation with `sprintf` can be simplified."
-count = 1
 
 [[issues]]
 file = "src/Database/Schema/SchemaDialect.php"
@@ -202,12 +178,6 @@ count = 2
 file = "src/Database/Schema/SqliteSchemaDialect.php"
 code = "tagged-todo"
 message = "TODO should be tagged with (@username) or (#issue)."
-count = 1
-
-[[issues]]
-file = "src/Database/Schema/SqlserverSchemaDialect.php"
-code = "no-sprintf-concat"
-message = "String concatenation with `sprintf` can be simplified."
 count = 1
 
 [[issues]]
@@ -370,30 +340,6 @@ count = 2
 file = "src/Routing/Route/Route.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "src/TestSuite/Constraint/Email/MailContains.php"
-code = "no-sprintf-concat"
-message = "String concatenation with `sprintf` can be simplified."
-count = 1
-
-[[issues]]
-file = "src/TestSuite/Constraint/Email/MailContainsHtml.php"
-code = "no-sprintf-concat"
-message = "String concatenation with `sprintf` can be simplified."
-count = 1
-
-[[issues]]
-file = "src/TestSuite/Constraint/Email/MailContainsText.php"
-code = "no-sprintf-concat"
-message = "String concatenation with `sprintf` can be simplified."
-count = 1
-
-[[issues]]
-file = "src/TestSuite/Constraint/Email/MailSubjectContains.php"
-code = "no-sprintf-concat"
-message = "String concatenation with `sprintf` can be simplified."
 count = 1
 
 [[issues]]
@@ -1072,12 +1018,6 @@ count = 2
 file = "tests/TestCase/Log/Engine/ConsoleLogTest.php"
 code = "prefer-arrow-function"
 message = "This closure can be simplified to a more concise arrow function."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Mailer/MessageTest.php"
-code = "no-sprintf-concat"
-message = "String concatenation with `sprintf` can be simplified."
 count = 1
 
 [[issues]]

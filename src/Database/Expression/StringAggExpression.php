@@ -114,20 +114,23 @@ class StringAggExpression extends AggregateExpression
         [$value, $separator] = $parts + [null, null];
 
         $sql = match ($this->syntax) {
-            static::SYNTAX_GROUP_CONCAT => $this->name . sprintf(
-                '(%s%s SEPARATOR %s)',
+            static::SYNTAX_GROUP_CONCAT => sprintf(
+                '%s(%s%s SEPARATOR %s)',
+                $this->name,
                 $value,
                 $this->aggregateOrderBy ? ' ' . $this->aggregateOrderBy->sql($binder) : '',
                 $separator,
             ),
-            static::SYNTAX_WITHIN_GROUP => $this->name . sprintf(
-                '(%s, %s)%s',
+            static::SYNTAX_WITHIN_GROUP => sprintf(
+                '%s(%s, %s)%s',
+                $this->name,
                 $value,
                 $separator,
                 $this->aggregateOrderBy ? ' WITHIN GROUP (' . $this->aggregateOrderBy->sql($binder) . ')' : '',
             ),
-            default => $this->name . sprintf(
-                '(%s, %s%s)',
+            default => sprintf(
+                '%s(%s, %s%s)',
+                $this->name,
                 $value,
                 $separator,
                 $this->aggregateOrderBy ? ' ' . $this->aggregateOrderBy->sql($binder) : '',

@@ -171,7 +171,12 @@ class MessageTest extends TestCase
         $this->message->setBodyText($message);
 
         $result = $transort->send($this->message);
-        $expected = $str1 . str_repeat('x', Message::LINE_LENGTH_MUST - $length + 1) . sprintf("\r\n%s\r\n\r\n", trim($str2));
+        $expected = sprintf(
+            "%s%s\r\n%s\r\n\r\n",
+            $str1,
+            str_repeat('x', Message::LINE_LENGTH_MUST - $length + 1),
+            trim($str2),
+        );
         $this->assertSame($expected, $result['message']);
         $this->assertLineLengths($result['message']);
     }

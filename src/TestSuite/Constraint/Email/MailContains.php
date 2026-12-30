@@ -78,7 +78,7 @@ class MailContains extends MailConstraintBase
     public function toString(): string
     {
         if ($this->at) {
-            return sprintf('is in email #%d', $this->at) . $this->getAssertedMessages();
+            return sprintf('is in email #%d%s', $this->at, $this->getAssertedMessages());
         }
 
         return 'is in an email' . $this->getAssertedMessages();
