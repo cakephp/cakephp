@@ -1663,6 +1663,9 @@ HTML;
             [['size' => '1.5G', 'default' => false], 1610612736],
             [['size' => '512', 'default' => 'Unknown type'], 512],
             [['size' => '2VB', 'default' => 'Unknown type'], 'Unknown type'],
+            [['size' => 'MB', 'default' => 'Unknown type'], 'Unknown type'],
+            [['size' => 'bogusMB', 'default' => 'Unknown type'], 'Unknown type'],
+            [['size' => '1.5.2MB', 'default' => 'Unknown type'], 'Unknown type'],
         ];
     }
 

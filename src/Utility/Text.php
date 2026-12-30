@@ -1042,9 +1042,10 @@ class Text
             $i = array_search(substr($size, -1), ['K', 'M', 'G', 'T', 'P'], true);
         }
         if ($i !== false) {
-            $size = (float)substr($size, 0, $l);
-
-            return (int)($size * pow(1024, $i + 1));
+            $number = substr($size, 0, $l);
+            if (is_numeric($number)) {
+                return (int)((float)$number * pow(1024, $i + 1));
+            }
         }
 
         if (str_ends_with($size, 'B') && ctype_digit(substr($size, 0, -1))) {
