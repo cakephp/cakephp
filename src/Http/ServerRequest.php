@@ -77,6 +77,8 @@ class ServerRequest implements ServerRequestInterface
      */
     protected array $environment = [];
 
+    protected bool $environmentFallback = true;
+
     /**
      * Base URL path.
      */
@@ -197,6 +199,7 @@ class ServerRequest implements ServerRequestInterface
      * - `cookies` Cookies for this request.
      * - `environment` $_SERVER and $_ENV data.
      * - `url` The URL without the base path for the request.
+     * - `environmentFallback` Whether missing environment keys can be read from process globals.
      * - `uri` The PSR7 UriInterface object. If null, one will be created from `url` or `environment`.
      * - `base` The base URL for the request.
      * - `webroot` The webroot directory for the request.
@@ -256,6 +259,7 @@ class ServerRequest implements ServerRequestInterface
             ['uri' => $uri] = UriFactory::marshalUriAndBaseFromSapi($config['environment']);
         }
 
+        $this->environmentFallback = $config['environmentFallback'] ?? true;
         $this->environment = $config['environment'];
 
         $this->uri = $uri;
@@ -1398,6 +1402,9 @@ class ServerRequest implements ServerRequestInterface
     {
         $key = strtoupper($key);
         if (!array_key_exists($key, $this->environment)) {
+            if (!$this->environmentFallback) {
+                return $default;
+            }
             $this->environment[$key] = env($key);
         }
 

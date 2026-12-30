@@ -43,12 +43,17 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
      */
     public static function fromPsr7(ServerRequestInterface $source, ?Session $session = null): ServerRequest
     {
-        if ($source instanceof ServerRequest && $session === null) {
-            return $source;
+        if ($source instanceof ServerRequest) {
+            if ($session === null || $session === $source->getSession()) {
+                return $source;
+            }
+
+            return $source->withAttribute('session', $session)->withAttribute('flash', new FlashMessage($session));
         }
 
-        $uri = $source->getUri();
         $server = $source->getServerParams();
+        $paths = UriFactory::marshalUriAndBase($source->getUri(), $server);
+        $uri = $paths['uri'];
         // PSR-7 middleware may have removed or replaced headers since the request was created.
         foreach ($server as $key => $value) {
             if (is_string($key) && (str_starts_with($key, 'HTTP_') || str_starts_with($key, 'CONTENT_'))) {
@@ -68,17 +73,23 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
         }
 
         $request = new ServerRequest([
+            'environmentFallback' => false,
             'environment' => $server,
             'uri' => $uri,
-            'session' => $session ?? Session::create((array)Configure::read('Session')),
+            'session' => $session ?? static::createSession($paths['webroot']),
             'query' => $source->getQueryParams(),
             'post' => $source->getParsedBody(),
             'cookies' => $source->getCookieParams(),
-            'webroot' => '/',
+            'webroot' => $paths['webroot'],
+            'base' => $paths['base'],
             'input' => '',
         ]);
+        $protocol = $source->getProtocolVersion();
+        if (in_array($protocol, ['2.0', '3.0'], true)) {
+            $protocol = $protocol[0];
+        }
         $request = $request->withBody($source->getBody())
-            ->withProtocolVersion($source->getProtocolVersion())
+            ->withProtocolVersion($protocol)
             ->withRequestTarget($server['REQUEST_URI']);
         foreach ($source->getHeaders() as $name => $values) {
             $request = $request->withHeader($name, $values);
@@ -89,6 +100,8 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
                 $request = $request->withAttribute($name, $value);
             }
         }
+
+        $request = static::applyMethodOverride($request->getParsedBody(), $request);
 
         return static::marshalFiles($source->getUploadedFiles(), $request);
     }
@@ -116,12 +129,6 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
         $server = static::normalizeServer($server ?? $_SERVER);
         ['uri' => $uri, 'base' => $base, 'webroot' => $webroot] = UriFactory::marshalUriAndBaseFromSapi($server);
 
-        $sessionConfig = (array)Configure::read('Session') + [
-            'defaults' => 'php',
-            'cookiePath' => $webroot,
-        ];
-        $session = Session::create($sessionConfig);
-
         $request = new ServerRequest([
             'environment' => $server,
             'uri' => $uri,
@@ -129,7 +136,7 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
             'query' => $query ?? $_GET,
             'webroot' => $webroot,
             'base' => $base,
-            'session' => $session,
+            'session' => static::createSession($webroot),
             'input' => $server['CAKEPHP_INPUT'] ?? null,
         ]);
 
@@ -142,6 +149,14 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
         $request = $request->withUri($uri, true);
 
         return static::marshalFiles($files ?? $_FILES, $request);
+    }
+
+    protected static function createSession(string $webroot): Session
+    {
+        return Session::create((array)Configure::read('Session') + [
+            'defaults' => 'php',
+            'cookiePath' => $webroot,
+        ]);
     }
 
     /**
@@ -160,7 +175,6 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
     protected static function marshalBodyAndRequestMethod(array $parsedBody, ServerRequest $request): ServerRequest
     {
         $method = $request->getMethod();
-        $override = false;
 
         if (
             in_array($method, ['PUT', 'DELETE', 'PATCH'], true)
@@ -169,23 +183,26 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
             $data = (string)$request->getBody();
             parse_str($data, $parsedBody);
         }
-        if ($request->hasHeader('X-Http-Method-Override')) {
-            $parsedBody['_method'] = $request->getHeaderLine('X-Http-Method-Override');
-            $override = true;
-        }
 
-        $request = $request->withEnv('ORIGINAL_REQUEST_METHOD', $method);
-        if (isset($parsedBody['_method'])) {
-            $request = $request->withEnv('REQUEST_METHOD', static::normalizeOverrideMethod($parsedBody['_method']));
+        return static::applyMethodOverride($parsedBody, $request);
+    }
+
+    protected static function applyMethodOverride(array|object|null $parsedBody, ServerRequest $request): ServerRequest
+    {
+        $request = $request->withEnv('ORIGINAL_REQUEST_METHOD', $request->getMethod());
+        $override = null;
+        if (is_array($parsedBody) && isset($parsedBody['_method'])) {
+            $override = $parsedBody['_method'];
             unset($parsedBody['_method']);
-            $override = true;
         }
-
-        if (
-            $override
-            && !in_array($request->getMethod(), ['PUT', 'POST', 'DELETE', 'PATCH'], true)
-        ) {
-            $parsedBody = [];
+        if ($request->hasHeader('X-Http-Method-Override')) {
+            $override = $request->getHeaderLine('X-Http-Method-Override');
+        }
+        if ($override !== null) {
+            $request = $request->withEnv('REQUEST_METHOD', static::normalizeOverrideMethod($override));
+            if (!in_array($request->getMethod(), ['PUT', 'POST', 'DELETE', 'PATCH'], true)) {
+                $parsedBody = [];
+            }
         }
 
         return $request->withParsedBody($parsedBody);

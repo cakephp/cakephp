@@ -38,6 +38,57 @@ use Uri\Rfc3986\Uri as Rfc3986Uri;
  */
 class ServerRequestFactoryTest extends TestCase
 {
+    public function testReplaceSessionWithoutMergingFilesAgain(): void
+    {
+        $file = Mockery::mock(UploadedFileInterface::class);
+        $files = ['pictures' => [$file]];
+        $source = new ServerRequest(['post' => $files, 'files' => $files]);
+        $session = new Session();
+        $request = ServerRequestFactory::fromPsr7($source, $session);
+
+        $this->assertSame($files, $request->getParsedBody());
+        $this->assertSame($session, $request->getSession());
+        $this->assertNotSame($source->getFlash(), $request->getFlash());
+    }
+
+    public function testPsr7RequestNormalization(): void
+    {
+        Configure::write('App.base', '/shop');
+        $source = Mockery::mock(ServerRequestInterface::class);
+        $source->allows([
+            'getMethod' => 'POST',
+            'getUri' => new Uri(new Rfc3986Uri('https://example.org/shop/articles/42')),
+            'getServerParams' => [],
+            'getHeaders' => [],
+            'getRequestTarget' => '/shop/articles/42',
+            'getBody' => new ServerRequest(['input' => ''])->getBody(),
+            'getParsedBody' => ['_method' => 'DELETE', 'id' => 42],
+            'getQueryParams' => [],
+            'getCookieParams' => [],
+            'getAttributes' => [],
+            'getUploadedFiles' => [],
+        ]);
+        $source->allows('getProtocolVersion')->andReturn('1.1', '2.0', '3.0');
+        $server = $_SERVER;
+        $_SERVER['HTTP_X_REQUESTED_WITH'] = 'XMLHttpRequest';
+        try {
+            foreach (['1.1', '2', '3'] as $protocol) {
+                $request = ServerRequestFactory::fromPsr7($source);
+                $this->assertSame('DELETE', $request->getMethod());
+                $this->assertSame('POST', $request->getEnv('ORIGINAL_REQUEST_METHOD'));
+                $this->assertSame(['id' => 42], $request->getParsedBody());
+                $this->assertSame('/articles/42', $request->getUri()->getPath());
+                $this->assertSame('/shop', $request->getAttribute('base'));
+                $this->assertSame('/shop/', $request->getAttribute('webroot'));
+                $this->assertSame($protocol, $request->getProtocolVersion());
+                $this->assertFalse($request->is('ajax'));
+                $this->assertFalse($request->hasHeader('X-Requested-With'));
+            }
+        } finally {
+            $_SERVER = $server;
+        }
+    }
+
     public function testFromPsr7(): void
     {
         $source = Mockery::mock(ServerRequestInterface::class);

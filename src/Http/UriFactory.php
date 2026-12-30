@@ -52,7 +52,18 @@ class UriFactory implements UriFactoryInterface
     public static function marshalUriAndBaseFromSapi(?array $server = null): array
     {
         $server ??= $_SERVER;
-        $uri = static::createFromSapi($server);
+
+        return static::marshalUriAndBase(static::createFromSapi($server), $server);
+    }
+
+    /**
+     * Apply the application's base and webroot settings to an incoming URI.
+     *
+     * @internal
+     * @return array{uri: \Psr\Http\Message\UriInterface, base: string, webroot: string}
+     */
+    public static function marshalUriAndBase(UriInterface $uri, array $server): array
+    {
         ['base' => $base, 'webroot' => $webroot] = static::getBase($uri, $server);
 
         $uri = static::updatePath($base, $uri);
