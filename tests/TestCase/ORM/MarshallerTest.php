@@ -504,6 +504,30 @@ class MarshallerTest extends TestCase
         $this->assertEquals($data['user'], $result->user);
     }
 
+    public function testOneBelongsToManyLoadsOnlyMatchingCompositeKeys(): void
+    {
+        $this->users->belongsToMany('ArticlesTags', ['targetForeignKey' => ['article_id', 'tag_id']]);
+        $this->articleTags->getEventManager()->on('Model.beforeFind', function (EventInterface $event, $query): void {
+            $query->formatResults(function ($results) {
+                // Check the rows before the marshaller discards unrelated records.
+                $this->assertCount(2, $results);
+
+                return $results;
+            });
+        });
+
+        $data = [
+            'articles_tags' => [
+                ['article_id' => 1, 'tag_id' => 2],
+                ['article_id' => 2, 'tag_id' => 1],
+            ],
+        ];
+        $marshaller = new Marshaller($this->users);
+        $user = $marshaller->one($data, ['associated' => ['ArticlesTags']]);
+
+        $this->assertSame($data, $user->toArray());
+    }
+
     /**
      * Test building the _joinData entity for belongstomany associations.
      */

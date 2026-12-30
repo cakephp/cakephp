@@ -429,14 +429,14 @@ class Marshaller
                 if (count($keys) === $primaryCount) {
                     $rowConditions = [];
                     foreach ($keys as $key => $value) {
-                        $rowConditions[][$target->aliasField($key)] = $value;
+                        $rowConditions[$target->aliasField($key)] = $value;
                     }
 
                     if ($forceNew && !$target->exists($rowConditions)) {
                         $records[$i] = $this->one($row, $options);
                     }
 
-                    $conditions = array_merge($conditions, $rowConditions);
+                    $conditions[] = $rowConditions;
                 }
             } else {
                 $records[$i] = $this->one($row, $options);
