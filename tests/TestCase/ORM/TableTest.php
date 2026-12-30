@@ -78,6 +78,8 @@ use TestApp\Model\Entity\VirtualUser;
 use TestApp\Model\Table\ArticlesTable;
 use TestApp\Model\Table\UsersTable;
 use TestPlugin\Model\Table\CommentsTable;
+use Throwable;
+use TypeError;
 
 /**
  * Tests Table class
@@ -3199,28 +3201,61 @@ class TableTest extends TestCase
     }
 
     /**
-     * Test that saveMany() passes on an exception thrown by a generator
+     * Test that saveMany() passes on an exception thrown by a generator and resets the entities
      */
-    public function testSaveManyGeneratorException(): void
+    #[TestWith([new Exception('Oh noes')])]
+    #[TestWith([new TypeError('Oh noes')])]
+    public function testSaveManyGeneratorException(Throwable $error): void
     {
         $table = $this->getTableLocator()->get('Authors');
         $expectedCount = $table->find()->count();
         $entity = new Entity(['name' => 'mark']);
-        $generator = function () use ($entity): Generator {
+        $generator = function () use ($entity, $error): Generator {
             yield $entity;
+            $this->assertNotNull($entity->id);
 
-            throw new Exception('Oh noes');
+            throw $error;
         };
 
+        $caught = null;
         try {
             $table->saveMany($generator());
-            $this->fail('Exception was not thrown');
-        } catch (Exception $e) {
-            $this->assertSame('Oh noes', $e->getMessage());
+        } catch (Throwable $e) {
+            $caught = $e;
         }
 
+        $this->assertSame($error, $caught);
         $this->assertTrue($entity->isNew());
+        $this->assertFalse($entity->has('id'));
         $this->assertSame($expectedCount, $table->find()->count());
+    }
+
+    /**
+     * Test that the result of saveMany() and deleteMany() can be iterated for a buffered collection
+     */
+    public function testSaveManyDeleteManyBufferedCollection(): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $names = function (): Generator {
+            yield 'admad';
+            yield 'dakota';
+        };
+        $entities = (new Collection($names()))
+            ->map(fn(string $name): EntityInterface => $table->newEntity(['name' => $name]))
+            ->buffered();
+
+        $result = $table->saveMany($entities);
+
+        $this->assertSame($entities, $result);
+        $saved = $result->toList();
+        $this->assertSame(['admad', 'dakota'], array_column($saved, 'name'));
+        foreach ($saved as $entity) {
+            $this->assertFalse($entity->isNew());
+            $this->assertNotNull($entity->id);
+        }
+
+        $this->assertSame($saved, $table->deleteMany($entities)->toList());
+        $this->assertSame(0, $table->find()->where(['name IN' => ['admad', 'dakota']])->count());
     }
 
     /**
