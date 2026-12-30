@@ -28,6 +28,7 @@ use Cake\TestSuite\Fixture\SchemaLoader;
 use Cake\TestSuite\TestCase;
 use Closure;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 
@@ -106,16 +107,29 @@ class SchemaLoaderTest extends TestCase
         $this->assertSame(['parent_table'], $connection->getSchemaCollection()->listTables());
     }
 
+    public static function inMemoryDatabaseProvider(): array
+    {
+        return [
+            'private' => [['database' => ':memory:']],
+            'named with shared cache' => [['database' => 'schema_loader', 'mode' => 'memory', 'cache' => 'shared']],
+        ];
+    }
+
+    /**
+     * Even a named in-memory database can only be shared within the same process.
+     *
+     * @param array<string, string> $config SQLite database settings.
+     */
+    #[DataProvider('inMemoryDatabaseProvider')]
     #[PreserveGlobalState(false)]
     #[RunInSeparateProcess]
-    public function testChildProcessLoadsInMemorySchema(): void
+    public function testChildProcessLoadsInMemorySchema(array $config): void
     {
         $this->skipIf(!extension_loaded('pdo_sqlite'), 'Skipping as SQLite extension is missing');
         ConnectionManager::setConfig('test_schema_loader', [
             'className' => Connection::class,
             'driver' => Sqlite::class,
-            'database' => ':memory:',
-        ]);
+        ] + $config);
 
         $this->loader->loadInternalFile(__DIR__ . '/test_schema.php', 'test_schema_loader');
 
