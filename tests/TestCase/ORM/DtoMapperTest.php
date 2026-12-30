@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\ORM;
 
+use ArrayObject;
 use Cake\I18n\DateTime;
 use Cake\ORM\DtoMapper;
 use Cake\TestSuite\TestCase;
@@ -87,6 +88,22 @@ class DtoMapperTest extends TestCase
 
         $this->assertInstanceOf(ArticleDto::class, $dto);
         $this->assertSame([], $dto->comments);
+    }
+
+    public function testObjectDefaultsAreNotSharedBetweenDtos(): void
+    {
+        $dto = new class {
+            public function __construct(public ?ArrayObject $notes = new ArrayObject())
+            {
+            }
+        };
+
+        $first = $this->mapper->map([], $dto::class);
+        $second = $this->mapper->map([], $dto::class);
+        $this->assertNotSame($first->notes, $second->notes);
+
+        $explicitNull = $this->mapper->map(['notes' => null], $dto::class);
+        $this->assertNull($explicitNull->notes);
     }
 
     public function testMapNestedDto(): void
