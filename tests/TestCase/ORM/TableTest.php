@@ -61,11 +61,13 @@ use Cake\TestSuite\TestCase;
 use Cake\Utility\Hash;
 use Cake\Validation\Validator;
 use Exception;
+use Generator;
 use InvalidArgumentException;
 use Mockery;
 use PDOException;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use RuntimeException;
 use TestApp\Model\Entity\Article;
 use TestApp\Model\Entity\ArticlesTag;
@@ -3077,6 +3079,151 @@ class TableTest extends TestCase
     }
 
     /**
+     * Test saveMany() with a generator, which can only be iterated once
+     */
+    public function testSaveManyGenerator(): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $committed = [];
+        $table->getEventManager()->on(
+            'Model.afterSaveCommit',
+            function (EventInterface $event, EntityInterface $entity) use (&$committed): void {
+                $committed[] = $entity;
+            },
+        );
+        $generator = function (): Generator {
+            $first = new Entity(['name' => 'admad']);
+            // Both arrays have the same keys
+            yield from [$first];
+            $this->assertNotNull($first->id, 'Should be saved before the next entity is created');
+            yield from [new Entity(['name' => 'dakota'])];
+        };
+
+        $result = $table->saveMany($generator());
+
+        $this->assertIsArray($result);
+        $saved = [];
+        foreach ($result as $entity) {
+            $this->assertFalse($entity->isNew());
+            $this->assertFalse($entity->isDirty());
+            $saved[] = $entity;
+        }
+        $this->assertSame($committed, $saved);
+        $this->assertSame(['admad', 'dakota'], array_column($saved, 'name'));
+        $this->assertSame(2, $table->find()->where(['name IN' => ['admad', 'dakota']])->count());
+    }
+
+    /**
+     * Test that saveMany() iterates a lazy collection once, and between the saves
+     */
+    public function testSaveManyLazyCollection(): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $count = $table->find()->count();
+        $committed = [];
+        $table->getEventManager()->on(
+            'Model.afterSaveCommit',
+            function (EventInterface $event, EntityInterface $entity) use (&$committed): void {
+                $committed[] = $entity;
+            },
+        );
+        $created = [];
+        $counts = [];
+        $entities = (new Collection(['admad', 'dakota']))
+            ->map(function (string $name) use ($table, &$created, &$counts): EntityInterface {
+                $counts[] = $table->find()->count();
+                $created[] = $table->newEntity(['name' => $name]);
+
+                return end($created);
+            });
+
+        $result = $table->saveMany($entities);
+
+        $this->assertSame($entities, $result);
+        $this->assertCount(2, $created);
+        $this->assertSame($created, $committed);
+        $this->assertSame([$count, $count + 1], $counts);
+        foreach ($created as $entity) {
+            $this->assertFalse($entity->isNew());
+            $this->assertFalse($entity->isDirty());
+            $this->assertTrue($table->exists(['id' => $entity->id, 'name' => $entity->name]));
+        }
+    }
+
+    /**
+     * Test that deleteMany() iterates a lazy collection once
+     */
+    public function testDeleteManyLazyCollection(): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $committed = [];
+        $table->getEventManager()->on(
+            'Model.afterDeleteCommit',
+            function (EventInterface $event, EntityInterface $entity) use (&$committed): void {
+                $committed[] = $entity->id;
+            },
+        );
+        $entities = (new Collection([1, 2]))->map(fn(int $id): EntityInterface => $table->get($id));
+
+        $this->assertSame($entities, $table->deleteMany($entities));
+        $this->assertSame([1, 2], $committed);
+        $this->assertFalse($table->exists(['id IN' => [1, 2]]));
+    }
+
+    /**
+     * Test saveMany() with a generator and a failed save
+     */
+    public function testSaveManyGeneratorFailed(): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $expectedCount = $table->find()->count();
+        $existing = $table->get(1);
+        $existing->name = 'changed';
+        $new = new Entity(['name' => 'mark']);
+        $invalid = new Entity(['name' => 'jose']);
+        $invalid->setErrors(['name' => ['message']]);
+        $generator = function () use ($existing, $new, $invalid): Generator {
+            yield from [$existing];
+            yield from [$new];
+            yield from [$invalid];
+        };
+
+        $this->assertFalse($table->saveMany($generator()));
+
+        $this->assertSame($expectedCount, $table->find()->count());
+        $this->assertFalse($existing->isNew());
+        $this->assertSame(1, $existing->id);
+        $this->assertTrue($new->isNew());
+        $this->assertFalse($new->has('id'));
+        $this->assertTrue($invalid->isNew());
+    }
+
+    /**
+     * Test that saveMany() passes on an exception thrown by a generator
+     */
+    public function testSaveManyGeneratorException(): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $expectedCount = $table->find()->count();
+        $entity = new Entity(['name' => 'mark']);
+        $generator = function () use ($entity): Generator {
+            yield $entity;
+
+            throw new Exception('Oh noes');
+        };
+
+        try {
+            $table->saveMany($generator());
+            $this->fail('Exception was not thrown');
+        } catch (Exception $e) {
+            $this->assertSame('Oh noes', $e->getMessage());
+        }
+
+        $this->assertTrue($entity->isNew());
+        $this->assertSame($expectedCount, $table->find()->count());
+    }
+
+    /**
      * Test saveMany() with failed save
      */
     public function testSaveManyFailed(): void
@@ -3624,6 +3771,31 @@ class TableTest extends TestCase
 
         $count = $table->find()->where(['id IN' => Hash::extract($entities, '{n}.id')])->count();
         $this->assertSame(0, $count, 'Find should not return > 0.');
+    }
+
+    /**
+     * Test deleteMany() and deleteManyOrFail() with a generator, which can only be iterated once
+     */
+    #[TestWith(['deleteMany'])]
+    #[TestWith(['deleteManyOrFail'])]
+    public function testDeleteManyGenerator(string $method): void
+    {
+        $table = $this->getTableLocator()->get('users');
+        $committed = [];
+        $table->getEventManager()->on(
+            'Model.afterDeleteCommit',
+            function (EventInterface $event, EntityInterface $entity) use (&$committed): void {
+                $committed[] = $entity;
+            },
+        );
+        $entities = $table->find()->limit(2)->all()->toList();
+        $generator = fn(): Generator => yield from $entities;
+
+        $result = $table->{$method}($generator());
+
+        $this->assertSame($entities, $result);
+        $this->assertSame($entities, $committed);
+        $this->assertSame(0, $table->find()->where(['id IN' => array_column($entities, 'id')])->count());
     }
 
     /**

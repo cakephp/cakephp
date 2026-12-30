@@ -55,6 +55,7 @@ use Cake\Validation\ValidatorAwareInterface;
 use Cake\Validation\ValidatorAwareTrait;
 use Closure;
 use Exception;
+use Generator;
 use InvalidArgumentException;
 use Psr\SimpleCache\CacheInterface;
 use ReflectionFunction;
@@ -2437,15 +2438,14 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
         );
         $options['_cleanOnSuccess'] = false;
 
-        /** @var array<bool> $isNew */
-        $isNew = [];
-        $cleanupOnFailure = function ($entities) use (&$isNew): void {
-            /** @var iterable<\Cake\Datasource\EntityInterface> $entities */
-            foreach ($entities as $key => $entity) {
-                if (isset($isNew[$key]) && $isNew[$key]) {
-                    $entity->unset($this->getPrimaryKey());
-                    $entity->setNew(true);
-                }
+        // Lazy collections create other objects when they are iterated again.
+        $savedEntities = [];
+        /** @var array<\Cake\Datasource\EntityInterface> $newEntities */
+        $newEntities = [];
+        $cleanupOnFailure = function () use (&$newEntities): void {
+            foreach ($newEntities as $entity) {
+                $entity->unset($this->getPrimaryKey());
+                $entity->setNew(true);
             }
         };
 
@@ -2453,26 +2453,29 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
         $failed = null;
         try {
             $this->getConnection()
-                ->transactional(function () use ($entities, $options, &$isNew, &$failed) {
+                ->transactional(function () use ($entities, $options, &$savedEntities, &$newEntities, &$failed) {
                     // Cache array cast since options are the same for each entity
                     $options = (array)$options;
-                    foreach ($entities as $key => $entity) {
-                        $isNew[$key] = $entity->isNew();
+                    foreach ($entities as $entity) {
+                        if ($entity->isNew()) {
+                            $newEntities[] = $entity;
+                        }
                         if ($this->save($entity, $options) === false) {
                             $failed = $entity;
 
                             return false;
                         }
+                        $savedEntities[] = $entity;
                     }
                 });
         } catch (Exception $e) {
-            $cleanupOnFailure($entities);
+            $cleanupOnFailure();
 
             throw $e;
         }
 
         if ($failed !== null) {
-            $cleanupOnFailure($entities);
+            $cleanupOnFailure();
 
             throw new PersistenceFailedException($failed, ['saveMany']);
         }
@@ -2495,7 +2498,7 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
         };
 
         if ($this->_transactionCommitted($options['atomic'], $options['_primary'])) {
-            foreach ($entities as $entity) {
+            foreach ($savedEntities as $entity) {
                 $this->dispatchEvent('Model.afterSaveCommit', compact('entity', 'options'));
                 if ($options['atomic'] || $options['_primary']) {
                     $cleanupOnSuccess($entity);
@@ -2503,7 +2506,8 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
             }
         }
 
-        return $entities;
+        // Generators can't be iterated again.
+        return $entities instanceof Generator ? $savedEntities : $entities;
     }
 
     /**
@@ -2575,13 +2579,14 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      */
     public function deleteMany(iterable $entities, array $options = []): iterable|false
     {
-        $failed = $this->_deleteMany($entities, $options);
+        $deletedEntities = [];
+        $failed = $this->_deleteMany($entities, $options, $deletedEntities);
 
         if ($failed !== null) {
             return false;
         }
 
-        return $entities;
+        return $entities instanceof Generator ? $deletedEntities : $entities;
     }
 
     /**
@@ -2600,21 +2605,27 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      */
     public function deleteManyOrFail(iterable $entities, array $options = []): iterable
     {
-        $failed = $this->_deleteMany($entities, $options);
+        $deletedEntities = [];
+        $failed = $this->_deleteMany($entities, $options, $deletedEntities);
 
         if ($failed !== null) {
             throw new PersistenceFailedException($failed, ['deleteMany']);
         }
 
-        return $entities;
+        return $entities instanceof Generator ? $deletedEntities : $entities;
     }
 
     /**
-     * @param iterable<\Cake\Datasource\EntityInterface> $entities Entities to delete.
+     * @template TDeletedEntity of \Cake\Datasource\EntityInterface
+     * @param iterable<TDeletedEntity> $entities Entities to delete.
      * @param array<string, mixed> $options Options used.
+     * @param array<TDeletedEntity> $deletedEntities Set to the entities that were deleted.
      */
-    protected function _deleteMany(iterable $entities, array $options = []): ?EntityInterface
-    {
+    protected function _deleteMany(
+        iterable $entities,
+        array $options = [],
+        array &$deletedEntities = [],
+    ): ?EntityInterface {
         $options = new ArrayObject($options + [
                 'atomic' => true,
                 'checkRules' => true,
@@ -2623,20 +2634,22 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
 
         /** @var \Cake\Datasource\EntityInterface|null $failed */
         $failed = null;
-        $this->_executeTransaction(function () use ($entities, $options, &$failed): bool {
+        $deletedEntities = [];
+        $this->_executeTransaction(function () use ($entities, $options, &$deletedEntities, &$failed): bool {
             foreach ($entities as $entity) {
                 if (!$this->_processDelete($entity, $options)) {
                     $failed = $entity;
 
                     return false;
                 }
+                $deletedEntities[] = $entity;
             }
 
             return true;
         }, $options['atomic']);
 
         if ($failed === null && $this->_transactionCommitted($options['atomic'], $options['_primary'])) {
-            foreach ($entities as $entity) {
+            foreach ($deletedEntities as $entity) {
                 $this->dispatchEvent('Model.afterDeleteCommit', [
                     'entity' => $entity,
                     'options' => $options,
