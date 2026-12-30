@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 return [
     'Read' => 'value2',
     'Deep' => [
