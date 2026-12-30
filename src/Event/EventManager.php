@@ -64,7 +64,7 @@ class EventManager implements EventManagerInterface
     /**
      * @var list<class-string<\Cake\Event\EventListenerInterface>>
      */
-    protected array $deferredListeners;
+    private array $deferredListeners;
 
     /**
      * Collect declarative listeners during worker bootstrap for resolution inside each request.
