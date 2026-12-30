@@ -3855,6 +3855,36 @@ class TableTest extends TestCase
     }
 
     /**
+     * Test that deleteMany() and deleteManyOrFail() don't read a generator past the first failed delete
+     */
+    #[TestWith(['deleteMany'])]
+    #[TestWith(['deleteManyOrFail'])]
+    public function testDeleteManyGeneratorFailed(string $method): void
+    {
+        $table = $this->getTableLocator()->get('users');
+        $table->rulesChecker()->addDelete(fn(EntityInterface $entity) => $entity->id !== 2);
+        $expectedCount = $table->find()->count();
+
+        $read = [];
+        $generator = function () use ($table, &$read): Generator {
+            foreach ([1, 2, 999] as $id) {
+                $read[] = $id;
+                yield $table->get($id);
+            }
+        };
+
+        try {
+            $this->assertFalse($table->{$method}($generator()));
+        } catch (PersistenceFailedException $e) {
+            $this->assertSame('deleteManyOrFail', $method);
+            $this->assertSame(2, $e->getEntity()->id);
+        }
+
+        $this->assertSame([1, 2], $read);
+        $this->assertSame($expectedCount, $table->find()->count());
+    }
+
+    /**
      * Test that deleteManyOrFail() keeps all the records when one of them can't be deleted.
      */
     public function testDeleteManyOrFailFailed(): void

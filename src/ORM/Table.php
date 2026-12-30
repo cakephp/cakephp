@@ -19,6 +19,7 @@ namespace Cake\ORM;
 use ArrayObject;
 use BadMethodCallException;
 use Cake\Collection\CollectionInterface;
+use Cake\Collection\Iterator\BufferedIterator;
 use Cake\Core\App;
 use Cake\Core\Configure;
 use Cake\Core\Exception\CakeException;
@@ -2591,16 +2592,15 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      */
     public function deleteMany(iterable $entities, array $options = []): iterable|false
     {
-        if ($entities instanceof Generator) {
-            $entities = iterator_to_array($entities, false);
-        }
-        $failed = $this->_deleteMany($entities, $options);
+        // Generators can't be iterated again.
+        $buffered = $entities instanceof Generator ? new BufferedIterator($entities) : $entities;
+        $failed = $this->_deleteMany($buffered, $options);
 
         if ($failed !== null) {
             return false;
         }
 
-        return $entities;
+        return $entities instanceof Generator ? iterator_to_array($buffered, false) : $entities;
     }
 
     /**
@@ -2623,16 +2623,15 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      */
     public function deleteManyOrFail(iterable $entities, array $options = []): iterable
     {
-        if ($entities instanceof Generator) {
-            $entities = iterator_to_array($entities, false);
-        }
-        $failed = $this->_deleteMany($entities, $options);
+        // Generators can't be iterated again.
+        $buffered = $entities instanceof Generator ? new BufferedIterator($entities) : $entities;
+        $failed = $this->_deleteMany($buffered, $options);
 
         if ($failed !== null) {
             throw new PersistenceFailedException($failed, ['deleteMany']);
         }
 
-        return $entities;
+        return $entities instanceof Generator ? iterator_to_array($buffered, false) : $entities;
     }
 
     /**
