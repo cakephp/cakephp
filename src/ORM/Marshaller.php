@@ -18,6 +18,7 @@ namespace Cake\ORM;
 
 use ArrayObject;
 use Cake\Collection\Collection;
+use Cake\Core\Reflection\PropertyMetadataFactory;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\Expression\TupleComparison;
 use Cake\Database\TypeFactory;
@@ -25,8 +26,10 @@ use Cake\Datasource\EntityInterface;
 use Cake\Datasource\Enum\GuardMode;
 use Cake\Datasource\InvalidPropertyInterface;
 use Cake\ORM\Association\BelongsToMany;
+use Cake\ORM\Attribute\Marshal\NormalizerInterface;
 use Cake\Utility\Hash;
 use InvalidArgumentException;
+use ReflectionAttribute;
 use Throwable;
 
 use function Cake\Database\Expression\in;
@@ -45,6 +48,13 @@ use function Cake\Database\Expression\in;
 class Marshaller
 {
     use AssociationsNormalizerTrait;
+
+    /**
+     * Cache declarations so each record gets its own invokable objects.
+     *
+     * @var array<class-string, array<string, list<\ReflectionAttribute<\Cake\ORM\Attribute\Marshal\NormalizerInterface>>>>
+     */
+    private static array $normalizers = [];
 
     /**
      * @param \Cake\ORM\Table<array<string, \Cake\ORM\Behavior>, TEntity> $table The table this marshaller is for.
@@ -212,23 +222,24 @@ class Marshaller
             }
         }
 
+        $normalized = $this->normalizeFields($entity, $data, $options['fields'] ?? null);
         $fieldsToValidate = $options['strictFields'] ? (array)$options['fields'] : [];
         $context = [
             'entity' => $entity,
             'fields' => $fieldsToValidate,
         ];
-        $errors = $this->validate($data, $options['validate'], true, $context);
+        $errors = $this->validate($normalized, $options['validate'], true, $context);
 
         $options['isMerge'] = false;
-        $propertyMap = $this->buildPropertyMap($data, $options);
+        $propertyMap = $this->buildPropertyMap($normalized, $options);
         $properties = [];
         /**
          * @var string $key
          */
-        foreach ($data as $key => $value) {
+        foreach ($normalized as $key => $value) {
             if (!empty($errors[$key])) {
                 if ($entity instanceof InvalidPropertyInterface) {
-                    $entity->setInvalidField($key, $value);
+                    $entity->setInvalidField($key, $data[$key]);
                 }
                 continue;
             }
@@ -269,6 +280,69 @@ class Marshaller
         $this->dispatchAfterMarshal($entity, $data, $options);
 
         return $entity;
+    }
+
+    /**
+     * Normalize submitted strings eligible for assignment, before validation and type conversion.
+     *
+     * @param \Cake\Datasource\EntityInterface $entity The destination entity.
+     * @param array<string, mixed> $data Input after Model.beforeMarshal.
+     * @param list<string>|null $fields Explicit assignment allowlist, if supplied.
+     * @return array<string, mixed>
+     */
+    protected function normalizeFields(EntityInterface $entity, array $data, ?array $fields): array
+    {
+        $class = $entity::class;
+        self::$normalizers[$class] ??= self::collectNormalizers($class);
+        $normalizers = self::$normalizers[$class];
+        if ($normalizers === []) {
+            return $data;
+        }
+
+        // Bulk marshalling has already used the primary key to match records.
+        $primaryKey = (array)$this->table->getPrimaryKey();
+        foreach ($normalizers as $field => $attributes) {
+            $value = $data[$field] ?? null;
+            if (!is_string($value) || in_array($field, $primaryKey, true)) {
+                continue;
+            }
+
+            $allowed = $fields === null ? $entity->isPatchable($field) : in_array($field, $fields, true);
+            if (!$allowed) {
+                continue;
+            }
+
+            foreach ($attributes as $attribute) {
+                $value = $attribute->newInstance()->normalize($value);
+            }
+            $data[$field] = $value;
+        }
+
+        return $data;
+    }
+
+    /**
+     * Redeclaring a property replaces the inherited normalizers.
+     *
+     * @param class-string $class The concrete entity class.
+     * @return array<string, list<\ReflectionAttribute<\Cake\ORM\Attribute\Marshal\NormalizerInterface>>>
+     */
+    private static function collectNormalizers(string $class): array
+    {
+        $normalizers = [];
+        foreach (PropertyMetadataFactory::forClass($class) as $field => $declarations) {
+            $property = $declarations[0];
+            if ($property->isPrivate() && $property->class !== $class) {
+                continue;
+            }
+
+            $attributes = $property->getAttributes(NormalizerInterface::class, ReflectionAttribute::IS_INSTANCEOF);
+            if ($attributes !== []) {
+                $normalizers[$field] = $attributes;
+            }
+        }
+
+        return $normalizers;
     }
 
     /**
@@ -600,12 +674,13 @@ class Marshaller
                 $entity->setPatchable($key, $value);
             }
 
+            $normalized = $this->normalizeFields($entity, $data, $options['fields'] ?? null);
             $fieldsToValidate = $options['strictFields'] ? (array)$options['fields'] : [];
             $context = [
                 'entity' => $entity,
                 'fields' => $fieldsToValidate,
             ];
-            $errors = $this->validate($data + $keys, $options['validate'], $isNew, $context);
+            $errors = $this->validate($normalized + $keys, $options['validate'], $isNew, $context);
 
             // Plain column conversions leave the entity untouched until patch() checks the fields.
             // Check earlier when recording invalid values or running association or custom mappers.
@@ -622,15 +697,15 @@ class Marshaller
             }
 
             $options['isMerge'] = true;
-            $propertyMap = $this->buildPropertyMap($data, $options);
+            $propertyMap = $this->buildPropertyMap($normalized, $options);
             $properties = [];
             /**
              * @var string $key
              */
-            foreach ($data as $key => $value) {
+            foreach ($normalized as $key => $value) {
                 if (!empty($errors[$key])) {
                     if ($entity instanceof InvalidPropertyInterface) {
-                        $entity->setInvalidField($key, $value);
+                        $entity->setInvalidField($key, $data[$key]);
                     }
                     continue;
                 }

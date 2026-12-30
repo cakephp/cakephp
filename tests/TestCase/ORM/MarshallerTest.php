@@ -21,17 +21,21 @@ use Cake\Datasource\Exception\GuardedFieldException;
 use Cake\Event\EventInterface;
 use Cake\I18n\DateTime;
 use Cake\ORM\Association;
+use Cake\ORM\Attribute\Marshal\Lowercase;
+use Cake\ORM\Attribute\Marshal\Using;
 use Cake\ORM\Entity;
 use Cake\ORM\Marshaller;
 use Cake\TestSuite\TestCase;
 use Cake\Validation\Validator;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
+use TestApp\Model\Entity\MarshalledArticle;
 use TestApp\Model\Entity\OpenArticleEntity;
 use TestApp\Model\Entity\OpenTag;
 use TestApp\Model\Entity\PatchableArticle;
 use TestApp\Model\Entity\ProtectedArticle;
 use TestApp\Model\Table\GreedyCommentsTable;
+use TypeError;
 
 use function Cake\Database\Expression\{greaterThanOrEquals, identifier};
 
@@ -352,6 +356,195 @@ class MarshallerTest extends TestCase
         $persistedArticle = $this->articles->get(1);
         $this->assertSame(1, $persistedArticle->get('id'));
         $this->assertFalse($persistedArticle->isPatchable('id'));
+    }
+
+    /**
+     * Both create and patch validate normalized input and retain the submitted value on failure.
+     */
+    public function testNormalizeBeforeValidation(): void
+    {
+        $this->articles->setEntityClass(MarshalledArticle::class);
+        $this->articles->getValidator()->notEmptyString('title')->maxLength('title', 5);
+
+        $article = $this->articles->newEntity(['title' => '  hello  ']);
+        $this->assertSame([], $article->getErrors());
+        $this->assertSame('Hello', $article->get('title'));
+
+        $this->articles->patchEntity($article, ['title' => '   ']);
+        $this->assertArrayHasKey('_empty', $article->getError('title'));
+        $this->assertSame('   ', $article->getInvalidField('title'));
+        $this->assertSame('Hello', $article->get('title'));
+
+        $invalid = $this->articles->newEntity(['title' => '   ']);
+        $this->assertSame('   ', $invalid->getInvalidField('title'));
+        $this->assertFalse($invalid->has('title'));
+    }
+
+    /**
+     * Event listeners see the input, while the entity gets the normalized value.
+     */
+    public function testNormalizeBetweenMarshalEvents(): void
+    {
+        $this->articles->setEntityClass(MarshalledArticle::class);
+        $events = $this->articles->getEventManager();
+        $events->on('Model.beforeMarshal', function ($event, $data): void {
+            $data['title'] = '  ' . $data['title'] . '  ';
+        });
+        $events->on('Model.afterMarshal', function ($event, $entity, $data): void {
+            $this->assertSame('  title  ', $data['title']);
+            $this->assertSame('Title', $entity->get('title'));
+        });
+
+        $article = $this->articles->newEntity(['title' => 'title'], ['validate' => false]);
+        $this->articles->patchEntity($article, ['title' => 'title'], ['fields' => ['title']]);
+    }
+
+    /**
+     * Normalization follows the same field selection as assignment.
+     */
+    public function testNormalizePatchableFields(): void
+    {
+        $this->articles->setEntityClass(MarshalledArticle::class);
+        $this->articles->getValidator()->equals('body', 'lower')->equals('title', '  raw  ');
+        $article = $this->articles->newEntity(['title' => '  raw  ', 'body' => 'lower'], [
+            'patchableFields' => ['title' => false],
+        ]);
+        $this->assertSame([], $article->getErrors());
+        $this->assertFalse($article->has('body'));
+        $this->assertFalse($article->has('title'));
+
+        $this->articles->patchEntity($article, ['body' => 'lower'], [
+            'patchableFields' => ['body' => true],
+            'validate' => false,
+        ]);
+        $this->assertSame('LOWER', $article->get('body'));
+
+        $selected = $this->articles->newEntity(['title' => '  raw  ', 'body' => 'lower'], [
+            'fields' => ['body'],
+            'validate' => false,
+        ]);
+        $this->assertSame('LOWER', $selected->get('body'));
+        $this->assertFalse($selected->has('title'));
+    }
+
+    /**
+     * Direct writes, saves and hydration do not run the marshalling attributes.
+     */
+    public function testNormalizeOnlyDuringMarshalling(): void
+    {
+        $this->articles->setEntityClass(MarshalledArticle::class);
+        $article = $this->articles->get(1);
+        $this->articles->patchEntity($article, ['title' => '  first Article  ']);
+        $this->assertFalse($article->isDirty('title'));
+
+        $this->articles->patchEntity($article, ['title' => '  edited  ']);
+        $this->articles->saveOrFail($article);
+        $this->assertSame('Edited', $this->articles->get(1)->get('title'));
+
+        $article->set('title', '  raw  ');
+        $this->articles->saveOrFail($article);
+        $this->assertSame('  raw  ', $this->articles->get(1)->get('title'));
+    }
+
+    /**
+     * Custom callbacks run once in declaration order, including for bulk and associated records.
+     */
+    public function testNormalizeCustomCallbacks(): void
+    {
+        $this->articles->setEntityClass(MarshalledArticle::class);
+        $records = $this->articles->newEntities([['reference' => ' REF-REF-A '], ['reference' => '0']]);
+        $this->assertSame('REF-A', $records[0]->get('reference'));
+        $this->assertSame('0', $records[1]->get('reference'));
+
+        $comment = $this->comments->newEntity(['article' => ['reference' => 'REF-B']]);
+        $this->assertSame('B', $comment->get('article')->get('reference'));
+    }
+
+    /**
+     * Only strings are processed. Missing fields are left out, even on patch.
+     */
+    public function testNormalizeInputTypes(): void
+    {
+        $entity = new class extends Entity {
+            #[Using(static function (string $value): string {
+                return '[' . $value . ']';
+            })]
+            public protected(set) mixed $reference;
+        };
+        $this->articles->setEntityClass($entity::class);
+
+        $article = $this->articles->newEntity([]);
+        $this->assertFalse($article->has('reference'));
+        foreach ([null, false, 0, ['invalid']] as $value) {
+            $this->articles->patchEntity($article, ['reference' => $value]);
+            $this->assertSame($value, $article->get('reference'));
+        }
+        $this->articles->patchEntity($article, ['reference' => '0']);
+        $this->assertSame('[0]', $article->get('reference'));
+        $this->articles->patchEntity($article, ['reference' => '']);
+        $this->assertSame('[]', $article->get('reference'));
+    }
+
+    /**
+     * A misconfigured callback must not silently coerce its result to a string.
+     */
+    public function testNormalizeRejectsInvalidReturnType(): void
+    {
+        $entity = new class extends Entity {
+            #[Using(strlen(...))]
+            public protected(set) string $title;
+        };
+        $this->articles->setEntityClass($entity::class);
+
+        $this->expectException(TypeError::class);
+        $this->articles->newEntity(['title' => 'Article']);
+    }
+
+    /**
+     * Normalizer exceptions propagate even if validation is disabled.
+     */
+    public function testNormalizeCallbackException(): void
+    {
+        $entity = new class extends Entity {
+            #[Using(static function (string $value): string {
+                throw new InvalidArgumentException('Cannot normalize ' . $value);
+            })]
+            public protected(set) string $title;
+        };
+        $this->articles->setEntityClass($entity::class);
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Cannot normalize title');
+        $this->articles->patchEntity($entity, ['title' => 'title'], ['validate' => false]);
+    }
+
+    /**
+     * A child can replace a normalizer while retaining other inherited attributes.
+     */
+    public function testNormalizeInheritedProperties(): void
+    {
+        $entity = new class extends MarshalledArticle {
+            #[Lowercase]
+            public protected(set) string $title;
+        };
+        $this->articles->setEntityClass($entity::class);
+        $article = $this->articles->newEntity(['title' => ' A ', 'reference' => 'REF-A']);
+        $this->assertSame(' a ', $article->get('title'));
+        $this->assertSame('A', $article->get('reference'));
+    }
+
+    /**
+     * Matching and assigning a primary key must agree on its value.
+     */
+    public function testNormalizeSkipsPrimaryKeys(): void
+    {
+        $entity = new class extends Entity {
+            #[Using(strrev(...))]
+            public protected(set) int $id;
+        };
+        $this->articles->setEntityClass($entity::class);
+        $article = $this->articles->newEntity(['id' => '12']);
+        $this->assertSame(12, $article->get('id'));
     }
 
     /**
