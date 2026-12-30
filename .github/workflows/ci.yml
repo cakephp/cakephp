@@ -40,6 +40,10 @@ jobs:
             db-type: 'mysql'
             dependencies: highest
 
+          - php-version: '8.2'
+            db-type: 'sqlsrv'
+            dependencies: highest
+
           - php-version: '8.3'
             db-type: 'mysql'
             dependencies: highest
@@ -75,6 +79,18 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+      sqlserver:
+        image: ${{ matrix.db-type == 'sqlsrv' && 'mcr.microsoft.com/mssql/server:2019-latest' || '' }}
+        env:
+          ACCEPT_EULA: 'Y'
+          MSSQL_SA_PASSWORD: CakePHP_Test1
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd="/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P $MSSQL_SA_PASSWORD -C -b -Q 'SELECT 1'"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=12
 
     steps:
     - name: Setup MySQL 8.4
@@ -94,6 +110,17 @@ jobs:
     - name: Setup PostgreSQL with PostGIS
       if: matrix.db-type == 'pgsql'
       run: docker run --rm --name=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=cakephp -p 5432:5432 -d postgis/postgis:18-3.6
+
+    - name: Setup SQL Server
+      if: matrix.db-type == 'sqlsrv'
+      run: |
+        curl -fsSLo /tmp/packages-microsoft-prod.deb https://packages.microsoft.com/config/ubuntu/24.04/packages-microsoft-prod.deb
+        sudo dpkg -i /tmp/packages-microsoft-prod.deb
+        sudo apt-get update
+        sudo ACCEPT_EULA=Y apt-get install -y msodbcsql18
+
+        docker exec ${{ job.services.sqlserver.id }} /opt/mssql-tools18/bin/sqlcmd \
+          -S localhost -U sa -P CakePHP_Test1 -C -b -Q 'CREATE DATABASE cakephp'
 
     - name: Setup MariaDB 11.8
       if: matrix.db-type == 'mariadb'
@@ -155,6 +182,7 @@ jobs:
         if [[ ${{ matrix.db-type }} == 'mysql' ]]; then export DB_URL='mysql://root:root@127.0.0.1/cakephp'; fi
         if [[ ${{ matrix.db-type }} == 'mariadb' ]]; then export DB_URL='mysql://root:root@127.0.0.1/cakephp'; fi
         if [[ ${{ matrix.db-type }} == 'pgsql' ]]; then export DB_URL='postgres://postgres:postgres@127.0.0.1/postgres'; fi
+        if [[ ${{ matrix.db-type }} == 'sqlsrv' ]]; then export DB_URL='sqlserver://sa:CakePHP_Test1@127.0.0.1/cakephp?trustServerCertificate=1'; fi
 
         if [[ ${{ matrix.php-version }} == '8.2' && ${{ matrix.dependencies }} == 'highest' ]]; then
           export CODECOVERAGE=1
@@ -179,11 +207,12 @@ jobs:
 
   testsuite-windows:
     runs-on: windows-2022
-    name: Windows - PHP 8.2 & SQL Server
+    name: Windows - PHP 8.2 & SQLite
 
     env:
-      EXTENSIONS: mbstring, intl, apcu, redis, pdo_sqlsrv
+      EXTENSIONS: mbstring, intl, apcu, redis, pdo_sqlite
       PHP_VERSION: '8.2'
+      DB_URL: 'sqlite:///:memory:'
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -217,58 +246,23 @@ jobs:
         ini-values: apc.enable_cli = 1, zend.assertions = 1, extension = php_fileinfo.dll
         coverage: pcov
 
-    - name: Setup SQLServer
-      shell: pwsh
-      run: |
-        # LocalDB can time out while creating the default instance on a fresh runner.
-        $server = "(localdb)\MSSQLLocalDB"
-        $maxAttempts = 3
-        for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
-          if ($attempt -eq $maxAttempts) {
-            # Discard a partially initialized instance so the final start creates a fresh one.
-            SqlLocalDB stop MSSQLLocalDB
-            SqlLocalDB delete MSSQLLocalDB
-          }
-
-          SqlLocalDB start MSSQLLocalDB && sqlcmd -S $server -b -Q "SELECT 1"
-          if ($LASTEXITCODE -eq 0) {
-            break
-          }
-
-          SqlLocalDB info MSSQLLocalDB
-          if ($attempt -eq $maxAttempts) {
-            $errorLog = "$env:LOCALAPPDATA\Microsoft\Microsoft SQL Server Local DB\Instances\MSSQLLocalDB\error.log"
-            Get-Content -Path $errorLog -Tail 50 -ErrorAction SilentlyContinue
-            throw "LocalDB was not ready after $attempt attempts."
-          }
-
-          Write-Warning "LocalDB is not ready. Retrying in 5 seconds."
-          Start-Sleep -Seconds 5
-        }
-
-        sqlcmd -S $server -b -Q "create database cakephp;"
-
     - name: Composer install
       uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
 
     - name: Run PHPUnit
       env:
-        DB_URL: 'sqlserver://@(localdb)\MSSQLLocalDB/cakephp'
-      run: |
-          set CAKE_DISABLE_GLOBAL_FUNCS=1
-          vendor/bin/phpunit --display-incomplete --coverage-clover=coverage-sqlserver.xml
+        CAKE_DISABLE_GLOBAL_FUNCS: '1'
+      run: vendor/bin/phpunit --display-incomplete --coverage-clover=coverage-windows.xml
 
     - name: Run PHPUnit (autoquote enabled)
       env:
-        DB_URL: 'sqlserver://@(localdb)\MSSQLLocalDB/cakephp'
-      run: |
-          set CAKE_TEST_AUTOQUOTE=1
-          vendor/bin/phpunit --display-incomplete --testsuite=database
+        CAKE_TEST_AUTOQUOTE: '1'
+      run: vendor/bin/phpunit --display-incomplete --testsuite=database
 
     - name: Submit code coverage
       uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
       with:
-        files: coverage-sqlserver.xml
+        files: coverage-windows.xml
         token: ${{ secrets.CODECOV_TOKEN }}
 
   cs-stan:
