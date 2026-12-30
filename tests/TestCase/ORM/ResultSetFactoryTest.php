@@ -205,6 +205,10 @@ class ResultSetFactoryTest extends TestCase
         $this->assertNotEmpty($results);
     }
 
+    /**
+     * The commenter and the article's author both come from Authors.
+     * The commenter should stay in _matchingData while the author is nested under the article.
+     */
     public function testMatchingWithNestedContain(): void
     {
         $comments = $this->getTableLocator()->get('Comments');
