@@ -27,7 +27,7 @@ readonly class Trim implements NormalizerInterface
     /**
      * @inheritDoc
      */
-    public function normalize(string $value): string
+    public function normalize(string $value, array $context = []): string
     {
         return trim($value);
     }

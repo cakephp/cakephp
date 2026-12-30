@@ -25,6 +25,9 @@ interface NormalizerInterface
 {
     /**
      * Return the value to pass to the next normalizer or to validation.
+     *
+     * @param array{data: array<string, mixed>, field: string, newRecord: bool}|array{} $context Input before normalization,
+     *   the field name and whether the record is new.
      */
-    public function normalize(string $value): string;
+    public function normalize(string $value, array $context = []): string;
 }

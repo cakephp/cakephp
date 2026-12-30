@@ -27,7 +27,7 @@ readonly class Uppercase implements NormalizerInterface
     /**
      * @inheritDoc
      */
-    public function normalize(string $value): string
+    public function normalize(string $value, array $context = []): string
     {
         return strtoupper($value);
     }

@@ -18,22 +18,28 @@ namespace Cake\ORM\Attribute\Marshal;
 
 use Attribute;
 use Closure;
+use ReflectionFunction;
 
 /**
  * Apply a custom string normalizer in declaration order during marshalling.
  *
+ * A second parameter named $context receives the submitted data after beforeMarshal,
+ * the current field name and the newRecord flag.
+ *
  * Example: #[Using(Reference::normalize(...))]
+ *
+ * @phpstan-type Context array{data: array<string, mixed>, field: string, newRecord: bool}
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 readonly class Using implements NormalizerInterface
 {
     /**
-     * @var \Closure(string): string
+     * @var (\Closure(string): string)|(\Closure(string, Context): string)
      */
     private Closure $normalizer;
 
     /**
-     * @param callable(string): string $normalizer Receives the submitted string.
+     * @param (callable(string): string)|(callable(string, Context): string) $normalizer The callback to apply.
      */
     public function __construct(callable $normalizer)
     {
@@ -43,8 +49,14 @@ readonly class Using implements NormalizerInterface
     /**
      * @inheritDoc
      */
-    public function normalize(string $value): string
+    public function normalize(string $value, array $context = []): string
     {
-        return ($this->normalizer)($value);
+        $args = [$value];
+        $parameters = new ReflectionFunction($this->normalizer)->getParameters();
+        if ($context !== [] && isset($parameters[1]) && $parameters[1]->getName() === 'context') {
+            $args[] = $context;
+        }
+
+        return ($this->normalizer)(...$args);
     }
 }

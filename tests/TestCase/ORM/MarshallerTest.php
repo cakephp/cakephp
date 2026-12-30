@@ -461,6 +461,61 @@ class MarshallerTest extends TestCase
     }
 
     /**
+     * The current value follows the chain but context data stays as beforeMarshal left it.
+     */
+    public function testNormalizeWithContext(): void
+    {
+        $entity = new class extends Entity {
+            #[Lowercase]
+            public protected(set) string $title;
+
+            #[Using(trim(...))]
+            #[Using(static function (string $value, array $context): string {
+                return implode('|', [
+                    $context['field'],
+                    $context['newRecord'] ? 'new' : 'existing',
+                    $context['data']['title'],
+                    $context['data']['reference'],
+                    $value,
+                ]);
+            })]
+            public protected(set) string $reference;
+        };
+        $this->articles->setEntityClass($entity::class);
+        $this->articles->getEventManager()->on('Model.beforeMarshal', function ($event, $data): void {
+            $data['title'] = 'Edited';
+        });
+
+        $article = $this->articles->newEntity(['title' => 'Original', 'reference' => ' A ']);
+        $this->assertSame('edited', $article->get('title'));
+        $this->assertSame('reference|new|Edited| A |A', $article->get('reference'));
+
+        $this->articles->patchEntity($article, ['reference' => ' B '], ['validate' => false]);
+        $this->assertSame('reference|new|Edited| B |B', $article->get('reference'));
+
+        $existing = $this->articles->get(1);
+        $this->articles->patchEntity($existing, ['reference' => ' C '], ['fields' => ['reference']]);
+        $this->assertSame('reference|existing|Edited| C |C', $existing->get('reference'));
+    }
+
+    /**
+     * Only a parameter named $context opts in. Other optional arguments retain their defaults.
+     */
+    public function testNormalizeOptionalCallbackParameters(): void
+    {
+        $entity = new class extends Entity {
+            #[Using(strtoupper(...))]
+            #[Using(static function (string $value, string $suffix = '!'): string {
+                return $value . $suffix;
+            })]
+            public protected(set) string $title;
+        };
+        $this->articles->setEntityClass($entity::class);
+        $article = $this->articles->newEntity(['title' => 'title']);
+        $this->assertSame('TITLE!', $article->get('title'));
+    }
+
+    /**
      * Only strings are processed. Missing fields are left out, even on patch.
      */
     public function testNormalizeInputTypes(): void

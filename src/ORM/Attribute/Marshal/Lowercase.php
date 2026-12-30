@@ -27,7 +27,7 @@ readonly class Lowercase implements NormalizerInterface
     /**
      * @inheritDoc
      */
-    public function normalize(string $value): string
+    public function normalize(string $value, array $context = []): string
     {
         return strtolower($value);
     }
