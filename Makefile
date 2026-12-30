@@ -163,27 +163,27 @@ components-tag: $(foreach component, $(COMPONENTS), tag-component-$(component))
 
 component-%:
 	git checkout $(CURRENT_BRANCH) > /dev/null
-	- (git remote add $* git@github.com:$(OWNER)/$*.git -f 2> /dev/null)
-	- (git branch -D $* 2> /dev/null)
-	git checkout -b $*
-	git filter-branch --prune-empty --subdirectory-filter src/$(shell php -r "echo ucfirst('$*');") -f $*
-	git push -f $* $*:$(CURRENT_BRANCH)
+	- (git remote add remote-$* git@github.com:$(OWNER)/$*.git -f 2> /dev/null)
+	- (git branch -D branch-$* 2> /dev/null)
+	git checkout -b branch-$*
+	git filter-branch --prune-empty --subdirectory-filter src/$(shell php -r "echo ucfirst('$*');") -f branch-$*
+	git push -f remote-$* branch-$*:$(CURRENT_BRANCH)
 	git checkout $(CURRENT_BRANCH) > /dev/null
 
 tag-component-%: component-% guard-VERSION guard-GITHUB_TOKEN
 	@echo "Creating tag for the $* component"
-	git checkout $*
-	curl $(AUTH) -XPOST $(API_HOST)/repos/$(OWNER)/$*/git/refs -d '{"ref": "refs\/tags\/$(VERSION)", "sha": "$(shell git rev-parse $*)"}'
+	git checkout branch-$*
+	curl $(AUTH) -XPOST $(API_HOST)/repos/$(OWNER)/$*/git/refs -d '{"ref": "refs\/tags\/$(VERSION)", "sha": "$(shell git rev-parse branch-$*)"}'
 	git checkout $(CURRENT_BRANCH) > /dev/null
-	git branch -D $*
-	git remote rm $*
+	git branch -D branch-$*
+	git remote rm remote-$*
 
 # Tasks for cleaning up branches created by security fixes to old branches.
 components-clean: $(foreach component, $(COMPONENTS), clean-component-$(component))
 clean-component-%:
-	- (git remote add $* git@github.com:$(OWNER)/$*.git -f 2> /dev/null)
-	- (git branch -D $* 2> /dev/null)
-	- git push -f $* :$(CURRENT_BRANCH)
+	- (git remote add remote-$* git@github.com:$(OWNER)/$*.git -f 2> /dev/null)
+	- (git branch -D branch-$* 2> /dev/null)
+	- git push -f branch-$* :$(CURRENT_BRANCH)
 
 # Top level alias for doing a release.
 release: guard-VERSION tag-release components-tag package publish
