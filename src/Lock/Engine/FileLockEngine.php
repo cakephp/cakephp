@@ -18,6 +18,7 @@ namespace Cake\Lock\Engine;
 
 use Cake\Lock\AcquiredLock;
 use Cake\Lock\LockEngine;
+use Cake\Utility\Security;
 
 /**
  * File-based lock engine using flock().
@@ -158,7 +159,7 @@ class FileLockEngine extends LockEngine
         $content = stream_get_contents($handle);
         if ($content !== false) {
             $data = json_decode($content, true);
-            if (isset($data['token']) && $data['token'] !== $lock->getToken()) {
+            if (isset($data['token']) && !Security::constantEquals($data['token'], $lock->getToken())) {
                 fclose($handle);
                 unset($this->_handles[$resource]);
 
