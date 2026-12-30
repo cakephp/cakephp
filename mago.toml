@@ -35,6 +35,9 @@ cyclomatic-complexity = { enabled = false }
 too-many-properties = { enabled = false }
 too-many-methods = { enabled = false }
 excessive-parameter-list = { enabled = false }
+excessive-method-length = { enabled = false }
+no-boolean-flag-parameter = { enabled = false }
+prefer-static-closure = { enabled = false }
 
 # These should probably be moved into the common cakephp.mago.toml
 no-ini-set = { enabled = false }
