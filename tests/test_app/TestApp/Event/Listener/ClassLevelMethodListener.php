@@ -9,7 +9,7 @@ use Cake\Event\EventInterface;
 /**
  * Fixture: class-level EventListener attribute with an explicit method name.
  */
-#[EventListener('Order.afterPlace', method: 'handleOrder')]
+#[EventListener(event: 'Order.afterPlace', method: 'handleOrder')]
 class ClassLevelMethodListener
 {
     /**

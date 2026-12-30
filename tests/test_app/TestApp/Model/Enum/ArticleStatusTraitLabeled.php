@@ -30,6 +30,6 @@ enum ArticleStatusTraitLabeled: string implements EnumLabelInterface
 
     case PendingReview = 'P';
 
-    #[Label('Article is a draft', context: 'ArticleStatus')]
+    #[Label(label: 'Article is a draft', context: 'ArticleStatus')]
     case Draft = 'D';
 }

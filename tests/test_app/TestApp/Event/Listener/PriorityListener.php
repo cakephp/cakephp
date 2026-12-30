@@ -23,7 +23,7 @@ class PriorityListener
      *
      * @param \Cake\Event\EventInterface $event Dispatched event.
      */
-    #[EventListener('Model.afterSave', priority: 5)]
+    #[EventListener(event: 'Model.afterSave', priority: 5)]
     public function highPriority(EventInterface $event): void
     {
         $this->called[] = 'highPriority';
@@ -34,7 +34,7 @@ class PriorityListener
      *
      * @param \Cake\Event\EventInterface $event Dispatched event.
      */
-    #[EventListener('Model.afterSave', priority: 100)]
+    #[EventListener(event: 'Model.afterSave', priority: 100)]
     public function lowPriority(EventInterface $event): void
     {
         $this->called[] = 'lowPriority';

@@ -24,6 +24,6 @@ enum ArticleStatusExtract: string
     #[Label('Unpublished')]
     case Unpublished = 'N';
 
-    #[Label('Archived', context: 'article_status')]
+    #[Label(label: 'Archived', context: 'article_status')]
     case Archived = 'A';
 }

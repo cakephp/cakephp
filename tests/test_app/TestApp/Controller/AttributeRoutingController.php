@@ -29,8 +29,8 @@ class AttributeRoutingController extends AttributeRoutingBaseController
     /**
      * Action fixture used to verify GET and POST attribute shortcuts.
      */
-    #[Get('/index', 'index')]
-    #[Post('/index', 'index-post')]
+    #[Get(path: '/index', name: 'index')]
+    #[Post(path: '/index', name: 'index-post')]
     public function index(): void
     {
     }
@@ -38,8 +38,8 @@ class AttributeRoutingController extends AttributeRoutingBaseController
     /**
      * Action fixture used to verify repeated route and middleware attributes.
      */
-    #[Get('/repeated', 'repeated')]
-    #[Get('/repeated-alias', 'repeated-alias')]
+    #[Get(path: '/repeated', name: 'repeated')]
+    #[Get(path: '/repeated-alias', name: 'repeated-alias')]
     #[Middleware('first')]
     #[Middleware('second')]
     public function repeated(): void
@@ -51,7 +51,7 @@ class AttributeRoutingController extends AttributeRoutingBaseController
      *
      * @param int $id Route parameter value.
      */
-    #[Route('/view/{id}', name: 'view', patterns: ['id' => '\\d+'], pass: ['id'])]
+    #[Route(path: '/view/{id}', name: 'view', patterns: ['id' => '\\d+'], pass: ['id'])]
     #[Middleware('rate-limit')]
     public function view(int $id): void
     {
@@ -60,7 +60,7 @@ class AttributeRoutingController extends AttributeRoutingBaseController
     /**
      * Action fixture used to verify method-level extension overrides.
      */
-    #[Route('/feed', name: 'feed')]
+    #[Route(path: '/feed', name: 'feed')]
     #[Extensions(['xml'])]
     public function feed(): void
     {

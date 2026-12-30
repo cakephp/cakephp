@@ -17,8 +17,8 @@ abstract class AttributeRoutingBaseController extends AppController
     /**
      * Parent action used to verify inherited method-level routes.
      */
-    #[Get('/parent', 'parent')]
-    #[Get('/parent-alias', 'parent-alias')]
+    #[Get(path: '/parent', name: 'parent')]
+    #[Get(path: '/parent-alias', name: 'parent-alias')]
     public function parentRoute(): void
     {
     }
