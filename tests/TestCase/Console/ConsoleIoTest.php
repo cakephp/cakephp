@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\Console;
 
+use Cake\Console\CommandInterface;
 use Cake\Console\ConsoleInput;
 use Cake\Console\ConsoleIo;
 use Cake\Console\ConsoleOutput;
@@ -119,6 +120,57 @@ class ConsoleIoTest extends TestCase
 
         $result = $this->io->askChoice('Just a test?', $choices);
         $this->assertSame('Y', $result);
+    }
+
+    /**
+     * Test that askChoice() asks again after an invalid answer
+     */
+    public function testAskChoiceInvalidAnswer(): void
+    {
+        $this->in->shouldReceive('read')->andReturn('maybe', '', 'n')->times(3);
+
+        $this->assertSame('n', $this->io->askChoice('Just a test?', ['y', 'n']));
+    }
+
+    /**
+     * Test that askChoice() stops when there is no input, e.g. in a cron job
+     */
+    #[TestWith([null])]
+    #[TestWith(['invalid'])]
+    public function testAskChoiceEndOfInput(?string $default): void
+    {
+        $this->in->shouldReceive('read')->andReturn(null)->once();
+        $this->err->shouldReceive('write')
+            ->with('<error>`Just a test?` needs an answer, but there is no input to read.</error>', 1)
+            ->once();
+
+        $this->expectException(StopException::class);
+        $this->expectExceptionCode(CommandInterface::CODE_ERROR);
+        $this->io->askChoice('Just a test?', ['y', 'n'], $default);
+    }
+
+    /**
+     * Test that askChoice() uses the default when there is no input
+     */
+    public function testAskChoiceEndOfInputDefault(): void
+    {
+        $this->in->shouldReceive('read')->andReturn(null)->once();
+
+        $this->assertSame('n', $this->io->askChoice('Just a test?', ['y', 'n'], 'n'));
+    }
+
+    /**
+     * Test askChoice() when prompts are disabled, e.g. with `--quiet`
+     */
+    public function testAskChoiceNotInteractive(): void
+    {
+        $this->in->shouldReceive('read')->never();
+        $this->io->setInteractive(false);
+
+        $this->assertSame('n', $this->io->askChoice('Just a test?', ['y', 'n'], 'n'));
+
+        $this->expectException(StopException::class);
+        $this->io->askChoice('Just a test?', ['y', 'n']);
     }
 
     /**
