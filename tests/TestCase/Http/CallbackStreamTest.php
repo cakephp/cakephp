@@ -51,9 +51,7 @@ class CallbackStreamTest extends TestCase
 
     public function testDetach(): void
     {
-        $callback = function (): string {
-            return 'foo';
-        };
+        $callback = fn(): string => 'foo';
         $stream = new CallbackStream($callback);
 
         $result = $stream->detach();

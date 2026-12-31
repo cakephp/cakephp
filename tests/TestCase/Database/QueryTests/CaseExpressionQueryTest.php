@@ -70,18 +70,16 @@ class CaseExpressionQueryTest extends TestCase
     public function testSimpleCase(): void
     {
         $query = $this->query
-            ->select(function (Query $query): array {
-                return [
-                    'name',
-                    'category_name' => $query->expr()
-                        ->case(identifier('products.category'))
-                        ->when(1)
-                        ->then('Touring')
-                        ->when(2)
-                        ->then('Urban')
-                        ->else('Other'),
-                ];
-            })
+            ->select(fn(Query $query): array => [
+                'name',
+                'category_name' => $query->expr()
+                    ->case(identifier('products.category'))
+                    ->when(1)
+                    ->then('Touring')
+                    ->when(2)
+                    ->then('Urban')
+                    ->else('Other'),
+            ])
             ->from('products')
             ->orderByAsc('category')
             ->orderByAsc('name');
@@ -110,19 +108,17 @@ class CaseExpressionQueryTest extends TestCase
         ]);
 
         $query = $this->query
-            ->select(function (Query $query): array {
-                return [
-                    'name',
-                    'price',
-                    'price_range' => $query->expr()
-                        ->case()
-                        ->when(['price' => lessThan(20)])
-                        ->then('Under $20')
-                        ->when([['price' => greaterThanOrEquals(20)], ['price' => lessThan(30)]])
-                        ->then('Under $30')
-                        ->else('$30 and above'),
-                ];
-            })
+            ->select(fn(Query $query): array => [
+                'name',
+                'price',
+                'price_range' => $query->expr()
+                    ->case()
+                    ->when(['price' => lessThan(20)])
+                    ->then('Under $20')
+                    ->when([['price' => greaterThanOrEquals(20)], ['price' => lessThan(30)]])
+                    ->then('Under $30')
+                    ->else('$30 and above'),
+            ])
             ->from('products')
             ->orderByAsc('price')
             ->orderByAsc('name')
@@ -159,16 +155,16 @@ class CaseExpressionQueryTest extends TestCase
             ->select(['article_id', 'user_id'])
             ->from('comments')
             ->orderByAsc('comments.article_id')
-            ->orderByDesc(function (QueryExpression $exp): CaseStatementExpression {
-                return $exp->case(identifier('comments.article_id'))
-                    ->when(1)
-                    ->then(identifier('comments.user_id'));
-            })
-            ->orderByAsc(function (QueryExpression $exp): CaseStatementExpression {
-                return $exp->case(identifier('comments.article_id'))
-                    ->when(2)
-                    ->then(identifier('comments.user_id'));
-            })
+            ->orderByDesc(fn(QueryExpression $exp): CaseStatementExpression => $exp->case(identifier(
+                'comments.article_id',
+            ))
+                ->when(1)
+                ->then(identifier('comments.user_id')))
+            ->orderByAsc(fn(QueryExpression $exp): CaseStatementExpression => $exp->case(identifier(
+                'comments.article_id',
+            ))
+                ->when(2)
+                ->then(identifier('comments.user_id')))
             ->setSelectTypeMap($typeMap);
 
         $expected = [
@@ -293,15 +289,13 @@ class CaseExpressionQueryTest extends TestCase
         ]);
 
         $query = $this->query
-            ->select(function (Query $query): array {
-                return [
-                    'val' => $query->expr()
-                        ->case(expr(':value'))
-                        ->when(expr(':when'))
-                        ->then(expr(':then'))
-                        ->else(expr(':else')),
-                ];
-            })
+            ->select(fn(Query $query): array => [
+                'val' => $query->expr()
+                    ->case(expr(':value'))
+                    ->when(expr(':when'))
+                    ->then(expr(':then'))
+                    ->else(expr(':else')),
+            ])
             ->from('products')
             ->bind(':value', $value, 'integer')
             ->bind(':when', $when, 'integer')

@@ -37,9 +37,7 @@ class RulesCheckerTest extends TestCase
 
         $rules = new RulesChecker();
         $rules->add(
-            function (): bool {
-                return false;
-            },
+            fn(): bool => false,
             'ruleName',
             ['errorField' => 'name'],
         );
@@ -67,9 +65,7 @@ class RulesCheckerTest extends TestCase
 
         $rules = new RulesChecker();
         $rules->addDelete(
-            function (): bool {
-                return false;
-            },
+            fn(): bool => false,
             'ruleName',
             ['errorField' => 'name'],
         );
@@ -91,9 +87,7 @@ class RulesCheckerTest extends TestCase
 
         $rules = new RulesChecker();
         $rules->addUpdate(
-            function (): bool {
-                return false;
-            },
+            fn(): bool => false,
             'ruleName',
             ['errorField' => 'name'],
         );
@@ -115,9 +109,7 @@ class RulesCheckerTest extends TestCase
 
         $rules = new RulesChecker();
         $rules->addCreate(
-            function (): bool {
-                return false;
-            },
+            fn(): bool => false,
             'ruleName',
             ['errorField' => 'name'],
         );
@@ -139,9 +131,7 @@ class RulesCheckerTest extends TestCase
 
         $rules = new RulesChecker();
         $rules->add(
-            function (): bool {
-                return false;
-            },
+            fn(): bool => false,
             'ruleName',
             ['errorField' => 'name'],
         );
@@ -161,9 +151,7 @@ class RulesCheckerTest extends TestCase
 
         $rules = new RulesChecker();
         $rules->add(
-            function (): string {
-                return 'worst thing ever';
-            },
+            fn(): string => 'worst thing ever',
             ['errorField' => 'name'],
         );
 
@@ -182,9 +170,7 @@ class RulesCheckerTest extends TestCase
 
         $rules = new RulesChecker();
         $rules->add(
-            function (): bool {
-                return false;
-            },
+            fn(): bool => false,
             ['message' => 'this is bad', 'errorField' => 'name'],
         );
 
@@ -202,9 +188,7 @@ class RulesCheckerTest extends TestCase
         ]);
 
         $rules = new RulesChecker();
-        $rules->add(function (): bool {
-            return false;
-        });
+        $rules->add(fn(): bool => false);
 
         $this->assertFalse($rules->check($entity, RulesChecker::CREATE));
         // When no errorField is specified, errors are set on '_rule' field
@@ -219,9 +203,7 @@ class RulesCheckerTest extends TestCase
 
         $rules = new RulesChecker();
         $rules->add(
-            function (): bool {
-                return false;
-            },
+            fn(): bool => false,
             'ruleName',
         );
 
@@ -235,9 +217,7 @@ class RulesCheckerTest extends TestCase
     {
         $rules = new RulesChecker();
         $rules->addCreate(
-            function (): bool {
-                return false;
-            },
+            fn(): bool => false,
             'ruleName',
         );
 
@@ -252,9 +232,7 @@ class RulesCheckerTest extends TestCase
     {
         $rules = new RulesChecker();
         $rules->addUpdate(
-            function (): bool {
-                return false;
-            },
+            fn(): bool => false,
             'ruleName',
         );
 
@@ -269,9 +247,7 @@ class RulesCheckerTest extends TestCase
     {
         $rules = new RulesChecker();
         $rules->addDelete(
-            function (): bool {
-                return false;
-            },
+            fn(): bool => false,
             'ruleName',
         );
 

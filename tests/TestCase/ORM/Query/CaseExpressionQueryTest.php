@@ -30,20 +30,19 @@ class CaseExpressionQueryTest extends TestCase
 
     public function testOverwrittenReturnType(): void
     {
-        $query = $this->getTableLocator()->get('Products')
+        $query = $this->getTableLocator()
+            ->get('Products')
             ->unhydratedFind()
-            ->select(function (SelectQuery $query): array {
-                return [
-                    'name',
-                    'price',
-                    'is_cheap' => $query->expr()
-                        ->case()
-                        ->when(['price' => lessThan(20)])
-                        ->then(1)
-                        ->else(0)
-                        ->setReturnType('boolean'),
-                ];
-            })
+            ->select(fn(SelectQuery $query): array => [
+                'name',
+                'price',
+                'is_cheap' => $query->expr()
+                    ->case()
+                    ->when(['price' => lessThan(20)])
+                    ->then(1)
+                    ->else(0)
+                    ->setReturnType('boolean'),
+            ])
             ->orderByAsc('price')
             ->orderByAsc('name');
 

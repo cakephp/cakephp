@@ -137,9 +137,7 @@ class ReflectionContainerTest extends TestCase
     {
         $container = new ReflectionContainer();
 
-        $foo = $container->call(function (Foo $foo): Foo {
-            return $foo;
-        });
+        $foo = $container->call(fn(Foo $foo): Foo => $foo);
 
         $this->assertInstanceOf(Foo::class, $foo);
         $this->assertInstanceOf(Bar::class, $foo->bar);

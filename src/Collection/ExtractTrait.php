@@ -131,13 +131,9 @@ trait ExtractTrait
         $matchers = [];
         foreach ($conditions as $property => $value) {
             $extractor = $this->propertyExtractor($property);
-            $matchers[] = function ($v) use ($extractor, $value): bool {
-                return $extractor($v) == $value;
-            };
+            $matchers[] = fn($v): bool => $extractor($v) == $value;
         }
 
-        return function ($value) use ($matchers): bool {
-            return array_all($matchers, fn(Closure $match): bool => $match($value));
-        };
+        return fn($value): bool => array_all($matchers, fn(Closure $match): bool => $match($value));
     }
 }

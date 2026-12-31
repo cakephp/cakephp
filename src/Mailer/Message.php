@@ -1820,9 +1820,10 @@ class Message implements JsonSerializable
             }
         });
 
-        return array_filter($array, function ($i): bool {
-            return $i !== null && !is_array($i) && !is_bool($i) && strlen($i) || !empty($i);
-        });
+        return array_filter(
+            $array,
+            fn($i): bool => $i !== null && !is_array($i) && !is_bool($i) && strlen($i) || !empty($i),
+        );
     }
 
     /**

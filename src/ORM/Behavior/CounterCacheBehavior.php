@@ -377,9 +377,7 @@ class CounterCacheBehavior extends Behavior
      */
     protected function shouldUpdateCount(array $conditions): bool
     {
-        return !empty(array_filter($conditions, function ($value): bool {
-            return $value !== null;
-        }));
+        return !empty(array_filter($conditions, fn($value): bool => $value !== null));
     }
 
     /**

@@ -17,9 +17,7 @@ class DefinitionTest extends TestCase
 {
     public function testDefinitionResolvesClosureWithDefinedArgs(): void
     {
-        $definition = new Definition('callable', function (...$args): string {
-            return implode(' ', $args);
-        });
+        $definition = new Definition('callable', fn(...$args): string => implode(' ', $args));
 
         $definition->addArguments(['hello', 'world']);
         $actual = $definition->resolve();
@@ -28,9 +26,7 @@ class DefinitionTest extends TestCase
 
     public function testDefinitionResolvesClosureReturningRawArgument(): void
     {
-        $definition = new Definition('callable', function (): StringArgument {
-            return new StringArgument('hello world');
-        });
+        $definition = new Definition('callable', fn(): StringArgument => new StringArgument('hello world'));
 
         $actual = $definition->resolve();
         $this->assertSame('hello world', $actual);

@@ -180,9 +180,7 @@ trait StaticConfigTrait
     {
         $configurations = array_keys(static::$config);
 
-        return array_map(function (int|string $key): string {
-            return (string)$key;
-        }, $configurations);
+        return array_map(fn(int|string $key): string => (string)$key, $configurations);
     }
 
     /**

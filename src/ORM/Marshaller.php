@@ -687,9 +687,7 @@ class Marshaller
 
                 return implode(';', $keys);
             })
-            ->map(function ($element, $key) {
-                return $key === '' ? $element : $element[0];
-            })
+            ->map(fn($element, $key) => $key === '' ? $element : $element[0])
             ->toArray();
 
         $new = $indexed[''] ?? [];
@@ -711,9 +709,7 @@ class Marshaller
         }
 
         $conditions = new Collection($indexed)
-            ->map(function ($data, $key): array {
-                return explode(';', (string)$key);
-            })
+            ->map(fn($data, $key): array => explode(';', (string)$key))
             ->filter(fn($keys): bool => count(Hash::filter($keys)) === count($primary))
             ->reduce(function ($conditions, $keys) use ($primary) {
                 $fields = array_map($this->table->aliasField(...), $primary);

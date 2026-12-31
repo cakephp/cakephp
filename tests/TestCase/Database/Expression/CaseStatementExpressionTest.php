@@ -321,9 +321,7 @@ class CaseStatementExpressionTest extends TestCase
     {
         $expression = new CaseStatementExpressionStub()
             ->setTypeMap(new TypeMap(['Table.column' => 'boolean']))
-            ->when(function (WhenThenExpression $whenThen): WhenThenExpression {
-                return $whenThen;
-            });
+            ->when(fn(WhenThenExpression $whenThen): WhenThenExpression => $whenThen);
 
         $this->assertNull($expression->clause('when')[0]->getResultType());
 
@@ -468,18 +466,19 @@ class CaseStatementExpressionTest extends TestCase
             'Table.column_b' => 'string',
         ]);
 
-        $expression = new CaseStatementExpression()
-            ->setTypeMap($typeMap)
-            ->when(function (WhenThenExpression $whenThen): WhenThenExpression {
-                return $whenThen
-                    ->when(['Table.column_a' => true])
-                    ->then(1);
-            })
-            ->when(function (WhenThenExpression $whenThen): WhenThenExpression {
-                return $whenThen
-                    ->when(['Table.column_b' => 'foo'])
-                    ->then(2);
-            })
+        $expression = new CaseStatementExpression()->setTypeMap($typeMap)
+            ->when(
+                fn(WhenThenExpression $whenThen): WhenThenExpression => $whenThen->when([
+                    'Table.column_a' => true,
+                ])
+                    ->then(1),
+            )
+            ->when(
+                fn(WhenThenExpression $whenThen): WhenThenExpression => $whenThen->when([
+                    'Table.column_b' => 'foo',
+                ])
+                    ->then(2),
+            )
             ->else(3);
 
         $valueBinder = new ValueBinder();
@@ -527,18 +526,19 @@ class CaseStatementExpressionTest extends TestCase
             'Table.column_b' => 'string',
         ]);
 
-        $expression = new CaseStatementExpression()
-            ->setTypeMap($typeMap)
-            ->when(function (WhenThenExpression $whenThen): WhenThenExpression {
-                return $whenThen
-                    ->when(['Table.column_a' => 123], ['Table.column_a' => 'integer'])
-                    ->then(1);
-            })
-            ->when(function (WhenThenExpression $whenThen): WhenThenExpression {
-                return $whenThen
-                    ->when(['Table.column_b' => 'foo'])
-                    ->then(2);
-            })
+        $expression = new CaseStatementExpression()->setTypeMap($typeMap)
+            ->when(
+                fn(WhenThenExpression $whenThen): WhenThenExpression => $whenThen->when([
+                    'Table.column_a' => 123,
+                ], ['Table.column_a' => 'integer'])
+                    ->then(1),
+            )
+            ->when(
+                fn(WhenThenExpression $whenThen): WhenThenExpression => $whenThen->when([
+                    'Table.column_b' => 'foo',
+                ])
+                    ->then(2),
+            )
             ->else(3);
 
         $valueBinder = new ValueBinder();
@@ -1036,9 +1036,7 @@ class CaseStatementExpressionTest extends TestCase
     public function testWhenGetThenClause(): void
     {
         $expression = new CaseStatementExpression()
-            ->when(function (WhenThenExpression $whenThen): WhenThenExpression {
-                return $whenThen;
-            });
+            ->when(fn(WhenThenExpression $whenThen): WhenThenExpression => $whenThen);
 
         $this->assertNull($expression->clause('when')[0]->clause('then'));
 
@@ -1121,23 +1119,20 @@ class CaseStatementExpressionTest extends TestCase
 
     public function testWhenCallables(): void
     {
-        $expression = new CaseStatementExpression()
-            ->when(function (WhenThenExpression $whenThen): WhenThenExpression {
-                return $whenThen
-                    ->when([
-                        'Table.column_a' => true,
-                        'Table.column_b' => equals(null),
-                    ])
-                    ->then(1);
-            })
-            ->when(function (WhenThenExpression $whenThen): WhenThenExpression {
-                return $whenThen
-                    ->when([
-                        'Table.column_c' => true,
-                        'Table.column_d' => notEquals(null),
-                    ])
-                    ->then(2);
-            })
+        $expression = new CaseStatementExpression()->when(
+            fn(WhenThenExpression $whenThen): WhenThenExpression => $whenThen->when([
+                'Table.column_a' => true,
+                'Table.column_b' => equals(null),
+            ])
+                ->then(1),
+        )
+            ->when(
+                fn(WhenThenExpression $whenThen): WhenThenExpression => $whenThen->when([
+                    'Table.column_c' => true,
+                    'Table.column_d' => notEquals(null),
+                ])
+                    ->then(2),
+            )
             ->else(3);
 
         $valueBinder = new ValueBinder();
@@ -1154,23 +1149,20 @@ class CaseStatementExpressionTest extends TestCase
 
     public function testWhenCallablesWithCustomWhenThenExpressions(): void
     {
-        $expression = new CaseStatementExpression()
-            ->when(function (): CustomWhenThenExpression {
-                return new CustomWhenThenExpression()
-                    ->when([
-                        'Table.column_a' => true,
-                        'Table.column_b' => equals(null),
-                    ])
-                    ->then(1);
-            })
-            ->when(function (): CustomWhenThenExpression {
-                return new CustomWhenThenExpression()
-                    ->when([
-                        'Table.column_c' => true,
-                        'Table.column_d' => notEquals(null),
-                    ])
-                    ->then(2);
-            })
+        $expression = new CaseStatementExpression()->when(
+            fn(): CustomWhenThenExpression => new CustomWhenThenExpression()->when([
+                'Table.column_a' => true,
+                'Table.column_b' => equals(null),
+            ])
+                ->then(1),
+        )
+            ->when(
+                fn(): CustomWhenThenExpression => new CustomWhenThenExpression()->when([
+                    'Table.column_c' => true,
+                    'Table.column_d' => notEquals(null),
+                ])
+                    ->then(2),
+            )
             ->else(3);
 
         $valueBinder = new ValueBinder();
@@ -1194,9 +1186,7 @@ class CaseStatementExpressionTest extends TestCase
         );
 
         new CaseStatementExpression()
-            ->when(function (): null {
-                return null;
-            });
+            ->when(fn(): null => null);
     }
 
     // endregion
@@ -1296,10 +1286,9 @@ class CaseStatementExpressionTest extends TestCase
         $this->expectException(LogicException::class);
         $this->expectExceptionMessage('Case expression has incomplete when clause. Missing `when()`.');
 
-        new CaseStatementExpression()
-            ->when(function (WhenThenExpression $whenThen): WhenThenExpression {
-                return $whenThen->then(1);
-            })
+        new CaseStatementExpression()->when(
+            fn(WhenThenExpression $whenThen): WhenThenExpression => $whenThen->then(1),
+        )
             ->sql(new ValueBinder());
     }
 
@@ -1308,10 +1297,9 @@ class CaseStatementExpressionTest extends TestCase
         $this->expectException(LogicException::class);
         $this->expectExceptionMessage('Case expression has incomplete when clause. Missing `then()` after `when()`.');
 
-        new CaseStatementExpression()
-            ->when(function (WhenThenExpression $whenThen): WhenThenExpression {
-                return $whenThen->when(1);
-            })
+        new CaseStatementExpression()->when(
+            fn(WhenThenExpression $whenThen): WhenThenExpression => $whenThen->when(1),
+        )
             ->sql(new ValueBinder());
     }
 

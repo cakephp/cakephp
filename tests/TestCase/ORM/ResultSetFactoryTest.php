@@ -220,9 +220,9 @@ class ResultSetFactoryTest extends TestCase
         $this->assertSame('TestPlugin.Comments', $result->getSource());
         $this->assertSame('TestPlugin.Authors', $result->author->getSource());
 
-        $result = $comments->find()->matching('Authors', function ($q) {
-            return $q->where(['Authors.id' => 1]);
-        })->first();
+        $result = $comments->find()
+            ->matching('Authors', fn($q) => $q->where(['Authors.id' => 1]))
+            ->first();
         $this->assertSame('TestPlugin.Comments', $result->getSource());
         $this->assertSame('TestPlugin.Authors', $result->_matchingData['Authors']->getSource());
         $this->clearPlugins();
@@ -401,15 +401,18 @@ class ResultSetFactoryTest extends TestCase
         $articles->belongsTo('Authors');
 
         $query = $articles->find()
-            ->contain(['Authors' => function (SelectQuery $q): SelectQuery {
-                return $q->formatResults(function (CollectionInterface $authors): CollectionInterface {
-                    return $authors->map(function (array $author): array {
+            ->contain([
+                'Authors' =>
+                    fn(
+                        SelectQuery $q,
+                    ): SelectQuery => $q->formatResults(fn(
+                        CollectionInterface $authors,
+                    ): CollectionInterface => $authors->map(function (array $author): array {
                         $author['name'] = strtoupper($author['name']);
 
                         return $author;
-                    });
-                });
-            }])
+                    })),
+            ])
             ->where(['Articles.id' => 1]);
 
         $result = $articles->projectOne(ArticleDto::class, $query);

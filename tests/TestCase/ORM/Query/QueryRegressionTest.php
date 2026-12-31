@@ -170,11 +170,9 @@ class QueryRegressionTest extends TestCase
         $tags->belongsToMany('Authors');
 
         $query = $articles->find()
-            ->matching('Tags', function ($q) {
-                return $q->matching('Authors', function ($q) {
-                    return $q->where(['Authors.name' => 'larry']);
-                });
-            });
+            ->matching('Tags', fn($q) => $q->matching('Authors', fn($q) => $q->where([
+                'Authors.name' => 'larry',
+            ])));
         $this->assertSame(3, $query->count());
 
         $result = $query->first();
@@ -293,9 +291,11 @@ class QueryRegressionTest extends TestCase
         $articles->belongsToMany('Tags');
         $tags->belongsToMany('Articles');
 
-        $sub = $articles->Tags->find()->select(['Tags.id'])->matching('Articles', function ($q) {
-            return $q->where(['Articles.id' => 1]);
-        });
+        $sub = $articles
+            ->Tags
+            ->find()
+            ->select(['Tags.id'])
+            ->matching('Articles', fn($q) => $q->where(['Articles.id' => 1]));
 
         $query = $articles->Tags->find()->where(['Tags.id' => notIn($sub)]);
         $this->assertSame(1, $query->count());
@@ -384,9 +384,10 @@ class QueryRegressionTest extends TestCase
         $articles = $this->getTableLocator()->get('Articles');
         $articles->belongsTo('Authors');
 
-        $articles->getEventManager()->on('Model.beforeFind', function (EventInterface $event, $query) {
-            return $query->contain('Authors');
-        });
+        $articles->getEventManager()->on('Model.beforeFind', fn(
+            EventInterface $event,
+            $query,
+        ) => $query->contain('Authors'));
 
         $article = $articles->newEmptyEntity();
         $article->title = 'Foo';
@@ -639,9 +640,7 @@ class QueryRegressionTest extends TestCase
         $table->belongsTo('Authors', ['joinType' => 'inner']);
         $count = $table
             ->find()
-            ->contain(['Authors' => function ($q) {
-                return $q->where(['Authors.id' => 1]);
-            }])
+            ->contain(['Authors' => fn($q) => $q->where(['Authors.id' => 1])])
             ->count();
         $this->assertSame(2, $count);
     }
@@ -832,9 +831,7 @@ class QueryRegressionTest extends TestCase
         $table->belongsTo('Authors');
         $article = $table->find()
             ->contain('Authors')
-            ->matching('Authors', function ($q) {
-                return $q->where(['Authors.id' => 1]);
-            })
+            ->matching('Authors', fn($q) => $q->where(['Authors.id' => 1]))
             ->first();
         $this->assertNotNull($article->author);
         $this->assertEquals($article->author, $article->_matchingData['Authors']);
@@ -852,9 +849,7 @@ class QueryRegressionTest extends TestCase
         $table->articles->belongsToMany('tags');
 
         $result = $table->find()
-            ->matching('articles.tags', function ($q) {
-                return $q->where(['tags.id' => 2]);
-            })
+            ->matching('articles.tags', fn($q) => $q->where(['tags.id' => 2]))
             ->contain('articles');
 
         $this->assertCount(2, $result->first()->articles);
@@ -875,9 +870,7 @@ class QueryRegressionTest extends TestCase
 
         $result = $comments
             ->find()
-            ->matching('Articles.Tags', function ($q) {
-                return $q->where(['Tags.id' => 2]);
-            })
+            ->matching('Articles.Tags', fn($q) => $q->where(['Tags.id' => 2]))
             ->contain('Articles')
             ->first();
 
@@ -904,9 +897,7 @@ class QueryRegressionTest extends TestCase
 
         $result = $comments
             ->find()
-            ->matching('Articles.Tags', function ($q) {
-                return $q->where(['Tags.id' => 2]);
-            })
+            ->matching('Articles.Tags', fn($q) => $q->where(['Tags.id' => 2]))
             ->contain('Articles.Authors')
             ->first();
 
@@ -938,12 +929,8 @@ class QueryRegressionTest extends TestCase
 
         $result = $comments->find()
             ->contain(['Articles', 'Users'])
-            ->matching('Articles', function ($q) {
-                return $q->where(['Articles.id' => greaterThanOrEquals(1)]);
-            })
-            ->matching('Users', function ($q) {
-                return $q->where(['Users.id' => greaterThanOrEquals(1)]);
-            })
+            ->matching('Articles', fn($q) => $q->where(['Articles.id' => greaterThanOrEquals(1)]))
+            ->matching('Users', fn($q) => $q->where(['Users.id' => greaterThanOrEquals(1)]))
             ->orderBy(['Comments.id' => 'ASC'])
             ->first();
         $this->assertInstanceOf(Entity::class, $result->article);
@@ -1004,13 +991,13 @@ class QueryRegressionTest extends TestCase
         $table = $this->getTableLocator()->get('Users');
         $table->hasMany('Comments');
 
-        $query = $table->find()->contain([
-            'Comments' => function ($q) {
-                return $q->select([
+        $query = $table->find()
+            ->contain([
+                'Comments' => fn($q) => $q->select([
                     'concat' => func()->concat(['red', 'blue']),
                     'user_id',
-                ]);
-            }])
+                ]),
+            ])
             ->where(['Users.id' => 2]);
 
         $results = $query->toArray();
@@ -1030,9 +1017,7 @@ class QueryRegressionTest extends TestCase
         $table->hasMany('Comments');
         $results = $table->find()
             ->select(['Users.id'])
-            ->matching('Comments', function ($q) {
-                return $q->where(['Comments.id' => 1]);
-            })
+            ->matching('Comments', fn($q) => $q->where(['Comments.id' => 1]))
             ->all()
             ->extract('id')
             ->toList();
@@ -1048,16 +1033,12 @@ class QueryRegressionTest extends TestCase
         $table->belongsToMany('Tags');
 
         $rows = $table->find()
-            ->matching('Tags', function ($q) {
-                return $q->where([]);
-            })
+            ->matching('Tags', fn($q) => $q->where([]))
             ->all();
         $this->assertNotEmpty($rows);
 
         $rows = $table->find()
-            ->matching('Tags', function ($q) {
-                return $q->where();
-            })
+            ->matching('Tags', fn($q) => $q->where())
             ->all();
         $this->assertNotEmpty($rows);
     }
@@ -1090,11 +1071,11 @@ class QueryRegressionTest extends TestCase
         $table->Articles->belongsTo('Authors');
         $table->Articles->Authors->belongsToMany('Tags');
 
-        $query = $table->find()->where(['Comments.id' => 5])->contain(['Articles' => function ($q) {
-            return $q->contain(['Authors' => function ($q) {
-                return $q->contain('Tags');
-            }]);
-        }]);
+        $query = $table->find()
+            ->where(['Comments.id' => 5])
+            ->contain([
+                'Articles' => fn($q) => $q->contain(['Authors' => fn($q) => $q->contain('Tags')]),
+            ]);
         $this->assertCount(2, $query->first()->article->author->tags);
     }
 
@@ -1168,9 +1149,11 @@ class QueryRegressionTest extends TestCase
             'through' => 'SpecialTags',
         ]);
         $query = $table->find()
-            ->contain(['Tags' => function ($q) {
-                return $q->where(['SpecialTags.highlighted_time' => greaterThan(new DateTime('2014-06-01 00:00:00'))]);
-            }])
+            ->contain([
+                'Tags' => fn($q) => $q->where([
+                    'SpecialTags.highlighted_time' => greaterThan(new DateTime('2014-06-01 00:00:00')),
+                ]),
+            ])
             ->where(['Articles.id' => 2]);
 
         $result = $query->first();
@@ -1262,9 +1245,7 @@ class QueryRegressionTest extends TestCase
         $Tags->belongsToMany('Articles');
 
         $query = $Tags->find()
-            ->notMatching('Articles', function ($q) {
-                return $q ->where(['ArticlesTags.tag_id' => notEquals(3) ]);
-            })
+            ->notMatching('Articles', fn($q) => $q->where(['ArticlesTags.tag_id' => notEquals(3)]))
             ->where([
                 'Tags.created' => lessThan(new NativeDateTime('2016-01-02 00:00:00')),
             ]);
@@ -1387,9 +1368,7 @@ class QueryRegressionTest extends TestCase
             ->find()
             ->select(['name' => 'Authors.name', 'tag' => 'Tags.name'])
             ->matching('Articles.SpecialTags.Tags')
-            ->matching('Articles.SpecialTags.Authors', function ($q) {
-                return $q->where(['Authors.id' => 2]);
-            })
+            ->matching('Articles.SpecialTags.Authors', fn($q) => $q->where(['Authors.id' => 2]))
             ->distinct()
             ->enableHydration(false)
             ->toArray();
@@ -1513,13 +1492,11 @@ class QueryRegressionTest extends TestCase
         $tags = $articles->getAssociation('articlesTags')->getTarget()->belongsTo('tags');
 
         $tags->getTarget()->getEventManager()->on('Model.beforeFind', function ($e, $query): void {
-            $query->formatResults(function ($results) {
-                return $results->map(function (Entity $tag): Entity {
-                    $tag->name .= ' - visited';
+            $query->formatResults(fn($results) => $results->map(function (Entity $tag): Entity {
+                $tag->name .= ' - visited';
 
-                    return $tag;
-                });
-            });
+                return $tag;
+            }));
         });
 
         $query = $table->find()->contain(['articles.articlesTags.tags']);
@@ -1716,10 +1693,10 @@ class QueryRegressionTest extends TestCase
 
         // Test with both order and limit - both should be preserved
         $query = $authors->find()
-            ->contain(['Articles' => function ($q) {
-                return $q->orderBy(['Articles.id' => 'DESC'])
-                    ->limit(2);
-            }])
+            ->contain([
+                'Articles' => fn($q) => $q->orderBy(['Articles.id' => 'DESC'])
+                    ->limit(2),
+            ])
             ->where(['Authors.id' => 1]);
 
         $result = $query->first();
@@ -1748,9 +1725,7 @@ class QueryRegressionTest extends TestCase
 
         // Test with only order (no limit) - order should be preserved
         $query = $authors->find()
-            ->contain(['Articles' => function ($q) {
-                return $q->orderBy(['Articles.title' => 'ASC']);
-            }])
+            ->contain(['Articles' => fn($q) => $q->orderBy(['Articles.title' => 'ASC'])])
             ->where(['Authors.id' => 1]);
 
         $result = $query->first();
@@ -1764,9 +1739,7 @@ class QueryRegressionTest extends TestCase
 
         // Test with only limit (no order) - limit should be respected
         $query = $authors->find()
-            ->contain(['Articles' => function ($q) {
-                return $q->limit(1);
-            }])
+            ->contain(['Articles' => fn($q) => $q->limit(1)])
             ->where(['Authors.id' => 1]);
 
         $result = $query->first();

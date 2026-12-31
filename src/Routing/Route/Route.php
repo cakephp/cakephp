@@ -803,9 +803,7 @@ class Route
      */
     protected function writeUrl(array $params, array $pass = [], array $query = []): string
     {
-        $pass = array_map(function ($value): string {
-            return rawurlencode((string)$value);
-        }, $pass);
+        $pass = array_map(fn($value): string => rawurlencode((string)$value), $pass);
         $pass = implode('/', $pass);
         $out = $this->template;
         $search = [];

@@ -298,13 +298,11 @@ class Mysql extends Driver
      */
     public function supports(DriverFeature $feature): bool
     {
-        $versionCompare = function () use ($feature): bool {
-            return version_compare(
-                $this->version(),
-                $this->featureVersions[$feature->value],
-                '>=',
-            );
-        };
+        $versionCompare = fn(): bool => version_compare(
+            $this->version(),
+            $this->featureVersions[$feature->value],
+            '>=',
+        );
 
         return match ($feature) {
             DriverFeature::DISABLE_CONSTRAINT_WITHOUT_TRANSACTION,

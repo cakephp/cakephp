@@ -259,11 +259,8 @@ trait CollectionTrait
         if ($path !== null) {
             $result = $result->extract($path);
         }
-        $result = $result
-            ->reduce(function (array $acc, $current): array {
-                // index 0 is the count, index 1 is the sum
-                return [$acc[0] + 1, $acc[1] + $current];
-            }, [0, 0]);
+        // Index 0 is the count, index 1 is the sum.
+        $result = $result->reduce(fn(array $acc, $current): array => [$acc[0] + 1, $acc[1] + $current], [0, 0]);
 
         if ($result[0] === 0) {
             return null;
@@ -1183,9 +1180,12 @@ trait CollectionTrait
         $changeIndex = $lastIndex;
 
         while ($changeIndex !== 0 || $currentIndexes[0] !== $collectionArraysCounts[0]) {
-            $currentCombination = array_map(function (array $value, array $keys, int $index) {
-                return $value[$keys[$index]];
-            }, $collectionArrays, $collectionArraysKeys, $currentIndexes);
+            $currentCombination = array_map(
+                fn(array $value, array $keys, int $index) => $value[$keys[$index]],
+                $collectionArrays,
+                $collectionArraysKeys,
+                $currentIndexes,
+            );
 
             if ($filter === null || $filter($currentCombination)) {
                 $result[] = $operation === null ? $currentCombination : $operation($currentCombination);

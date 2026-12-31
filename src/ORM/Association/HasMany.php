@@ -371,15 +371,13 @@ class HasMany extends Association
 
         $foreignKey = (array)$this->getForeignKey();
         $target = $this->getTarget();
+        /** @var array<string> $targetPrimaryKey */
         $targetPrimaryKey = array_merge((array)$target->getPrimaryKey(), $foreignKey);
         $property = $this->getProperty();
 
         $conditions = [
             'OR' => new Collection($targetEntities)
-                ->map(function (EntityInterface $entity) use ($targetPrimaryKey): array {
-                    /** @var array<string> $targetPrimaryKey */
-                    return $entity->extract($targetPrimaryKey);
-                })
+                ->map(fn(EntityInterface $entity): array => $entity->extract($targetPrimaryKey))
                 ->toList(),
         ];
 
@@ -394,9 +392,7 @@ class HasMany extends Association
                 $property,
                 new Collection($sourceEntity->get($property))
                 ->reject(
-                    function ($assoc) use ($targetEntities): bool {
-                        return in_array($assoc, $targetEntities, true);
-                    },
+                    fn($assoc): bool => in_array($assoc, $targetEntities, true),
                 )
                 ->toList(),
             );
@@ -490,14 +486,10 @@ class HasMany extends Association
         $primaryKey = (array)$target->getPrimaryKey();
         $exclusions = new Collection($remainingEntities);
         $exclusions = $exclusions->map(
-            function (EntityInterface $ent) use ($primaryKey): array {
-                return $ent->extract($primaryKey);
-            },
+            fn(EntityInterface $ent): array => $ent->extract($primaryKey),
         )
             ->filter(
-                function ($v): bool {
-                    return !in_array(null, $v, true);
-                },
+                fn($v): bool => !in_array(null, $v, true),
             )
             ->toList();
 

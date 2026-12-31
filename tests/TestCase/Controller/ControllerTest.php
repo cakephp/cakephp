@@ -627,17 +627,11 @@ class ControllerTest extends TestCase
         $controller = new Controller(new ServerRequest(), null, $eventManager);
         $controller->startupProcess();
 
-        $eventManager
-            ->shouldHaveReceived('dispatch')
-            ->withArgs(function ($event): bool {
-                return $event->getName() === 'Controller.initialize';
-            });
+        $eventManager->shouldHaveReceived('dispatch')
+            ->withArgs(fn($event): bool => $event->getName() === 'Controller.initialize');
 
-        $eventManager
-            ->shouldHaveReceived('dispatch')
-            ->withArgs(function ($event): bool {
-                return $event->getName() === 'Controller.startup';
-            });
+        $eventManager->shouldHaveReceived('dispatch')
+            ->withArgs(fn($event): bool => $event->getName() === 'Controller.startup');
     }
 
     /**
@@ -651,9 +645,7 @@ class ControllerTest extends TestCase
 
         $eventManager->shouldHaveReceived('dispatch')
             ->once()
-            ->withArgs(function ($event): bool {
-                return $event->getName() === 'Controller.shutdown';
-            });
+            ->withArgs(fn($event): bool => $event->getName() === 'Controller.shutdown');
     }
 
     /**
@@ -1003,9 +995,13 @@ class ControllerTest extends TestCase
     public function testLoadComponentWithContainer(): void
     {
         $container = new Container();
-        $container->add(FlashComponent::class, function (ComponentRegistry $registry, array $config): FlashComponent {
-            return new FlashComponent($registry, $config);
-        })
+        $container->add(
+            FlashComponent::class,
+            fn(ComponentRegistry $registry, array $config): FlashComponent => new FlashComponent(
+                $registry,
+                $config,
+            ),
+        )
             ->addArgument(ComponentRegistry::class)
             ->addArgument(['key' => 'customFlash']);
 
