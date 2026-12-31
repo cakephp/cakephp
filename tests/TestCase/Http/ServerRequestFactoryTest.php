@@ -119,6 +119,34 @@ class ServerRequestFactoryTest extends TestCase
         $this->assertSame('example.org', $request->getUri()->getHost());
     }
 
+    public function testFromPsr7FileOnlyBody(): void
+    {
+        $file = Mockery::mock(UploadedFileInterface::class);
+        $source = Mockery::mock(ServerRequestInterface::class);
+        $source->allows([
+            'getMethod' => 'PATCH',
+            'getUri' => new Uri(new Rfc3986Uri('https://example.org/path')),
+            'getServerParams' => [],
+            'getProtocolVersion' => '1.1',
+            'getHeaders' => [],
+            'getRequestTarget' => '/path',
+            'getBody' => new ServerRequest(['input' => ''])->getBody(),
+            'getParsedBody' => null,
+            'getQueryParams' => [],
+            'getCookieParams' => [],
+            'getAttributes' => [],
+        ]);
+        $source->allows('getUploadedFiles')->andReturn(['attachment' => $file], []);
+
+        $request = ServerRequestFactory::fromPsr7($source);
+        $this->assertSame($file, $request->getUploadedFile('attachment'));
+        $this->assertSame($file, $request->getData('attachment'));
+
+        // Without files, an unparsed body stays unparsed.
+        $request = ServerRequestFactory::fromPsr7($source);
+        $this->assertNull($request->getParsedBody());
+    }
+
     public function testFromPsr7(): void
     {
         $source = Mockery::mock(ServerRequestInterface::class);

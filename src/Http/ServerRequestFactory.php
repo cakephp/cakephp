@@ -114,8 +114,8 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
         $files = $source->getUploadedFiles();
         $request = $request->withUploadedFiles($files);
         $body = $request->getParsedBody();
-        if (is_array($body)) {
-            $request = $request->withParsedBody(array_replace_recursive($body, $files));
+        if (is_array($body) || ($body === null && $files !== [])) {
+            $request = $request->withParsedBody(array_replace_recursive($body ?? [], $files));
         }
 
         return $request;
