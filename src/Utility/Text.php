@@ -492,7 +492,8 @@ class Text
      * ### Options:
      *
      * - `format` The piece of HTML with that the phrase will be highlighted
-     * - `html` If true, will ignore any HTML tags, ensuring that only the correct text is highlighted
+     * - `html` If true, will ignore any HTML tags and keep HTML entities intact, ensuring that only the
+     *   correct text is highlighted
      * - `regex` A custom regex rule that is used to match words, default is '|$tag|iu'
      * - `limit` A limit, optional, defaults to -1 (none)
      *
@@ -515,11 +516,23 @@ class Text
             'limit' => -1,
         ];
 
+        $placeholders = [];
+        if ($options['html']) {
+            // Swap each entity for a single private use character, so that phrases can't match a part of it.
+            $entityPattern = '/&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);/i';
+            preg_match_all($entityPattern, implode(' ', [$text, ...(array)$phrase]), $matches);
+            foreach (array_values(array_unique($matches[0])) as $index => $entity) {
+                $placeholders[$entity] = mb_chr(0xF0000 + $index);
+            }
+            $text = strtr($text, $placeholders);
+        }
+
         if (is_array($phrase)) {
             $replace = [];
             $with = [];
 
             foreach ($phrase as $key => $segment) {
+                $segment = strtr($segment, $placeholders);
                 $segment = '(' . preg_quote($segment, '|') . ')';
                 if ($options['html']) {
                     $segment = "(?![^<]+>){$segment}(?![^<]+>)";
@@ -529,20 +542,25 @@ class Text
                 $replace[] = sprintf($options['regex'], $segment);
             }
 
-            return (string)preg_replace($replace, $with, $text, $options['limit']);
+            $result = (string)preg_replace($replace, $with, $text, $options['limit']);
+
+            return strtr($result, array_flip($placeholders));
         }
 
+        $phrase = strtr($phrase, $placeholders);
         $phrase = '(' . preg_quote($phrase, '|') . ')';
         if ($options['html']) {
             $phrase = "(?![^<]+>){$phrase}(?![^<]+>)";
         }
 
-        return (string)preg_replace(
+        $result = (string)preg_replace(
             sprintf($options['regex'], $phrase),
             $options['format'],
             $text,
             $options['limit'],
         );
+
+        return strtr($result, array_flip($placeholders));
     }
 
     /**
