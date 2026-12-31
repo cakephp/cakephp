@@ -24,7 +24,10 @@ use Cake\Datasource\ConnectionManager;
 use Cake\Datasource\Exception\MissingDatasourceException;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
+use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
+use ReflectionProperty;
+use RuntimeException;
 use TestApp\Datasource\FakeConnection;
 use TestPlugin\Datasource\TestSource;
 
@@ -459,5 +462,87 @@ class ConnectionManagerTest extends TestCase
         ]);
         $result = ConnectionManager::get('test_variant');
         $this->assertSame('test_variant', $result->configName());
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    protected function sqliteConfig(): array
+    {
+        return ['className' => Connection::class, 'driver' => Sqlite::class, 'database' => ':memory:'];
+    }
+
+    public function testRequestResetterRestoresAliasesAndConfig(): void
+    {
+        ConnectionManager::setConfig('test_variant', $this->sqliteConfig());
+        ConnectionManager::alias('test', 'other_name');
+        $reset = ConnectionManager::requestResetter();
+
+        $variant = ConnectionManager::get('test_variant');
+        ConnectionManager::setConfig('tenant', $this->sqliteConfig());
+        ConnectionManager::get('tenant');
+        ConnectionManager::alias('tenant', 'other_name');
+        ConnectionManager::alias('tenant', 'test2');
+        $reset();
+
+        $this->assertSame(ConnectionManager::get('test'), ConnectionManager::get('other_name'));
+        $this->assertArrayNotHasKey('test2', ConnectionManager::aliases());
+        $this->assertNull(ConnectionManager::getConfig('tenant'));
+        $this->assertSame($variant, ConnectionManager::get('test_variant'), 'Open connections are reused.');
+    }
+
+    public function testRequestResetterRollsBackTransactions(): void
+    {
+        ConnectionManager::setConfig('test_variant', $this->sqliteConfig());
+        $dropped = ConnectionManager::get('test_variant');
+        $this->assertInstanceOf(Connection::class, $dropped);
+        $reset = ConnectionManager::requestResetter();
+
+        $dropped->begin();
+        ConnectionManager::drop('test_variant');
+        ConnectionManager::setConfig('test_variant', $this->sqliteConfig() + ['log' => false]);
+        $replacement = ConnectionManager::get('test_variant');
+        $this->assertInstanceOf(Connection::class, $replacement);
+        $replacement->begin();
+        $reset();
+
+        $this->assertFalse($dropped->inTransaction());
+        $this->assertFalse($replacement->inTransaction());
+        $this->assertSame($dropped, ConnectionManager::get('test_variant'));
+    }
+
+    public function testRequestResetterKeepsOuterTransaction(): void
+    {
+        ConnectionManager::setConfig('test_variant', $this->sqliteConfig());
+        $connection = ConnectionManager::get('test_variant');
+        $this->assertInstanceOf(Connection::class, $connection);
+        $connection->begin();
+        $reset = ConnectionManager::requestResetter();
+        $reset();
+
+        $this->assertTrue($connection->inTransaction());
+        $connection->rollback();
+    }
+
+    public function testRequestResetterDiscardsBrokenConnection(): void
+    {
+        ConnectionManager::setConfig('test_variant', $this->sqliteConfig());
+        $broken = Mockery::mock(Connection::class);
+        $broken->allows('inTransaction')->andReturn(false, true);
+        $broken->expects('rollback')->andThrow(new RuntimeException('Connection lost'));
+        $registry = new ReflectionProperty(ConnectionManager::class, 'registry')->getValue();
+        $registry->set('test_variant', $broken);
+        ConnectionManager::alias('test', 'other_name');
+        $reset = ConnectionManager::requestResetter();
+        ConnectionManager::dropAlias('other_name');
+
+        try {
+            $reset();
+            $this->fail('Expected the rollback failure.');
+        } catch (RuntimeException $exception) {
+            $this->assertSame('Connection lost', $exception->getMessage());
+        }
+        $this->assertArrayHasKey('other_name', ConnectionManager::aliases());
+        $this->assertNotSame($broken, ConnectionManager::get('test_variant'));
     }
 }

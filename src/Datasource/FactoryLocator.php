@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Datasource;
 
 use Cake\Datasource\Locator\LocatorInterface;
+use Closure;
 use InvalidArgumentException;
 
 class FactoryLocator
@@ -47,6 +48,20 @@ class FactoryLocator
     public static function drop(string $type): void
     {
         unset(static::$modelFactories[$type]);
+    }
+
+    /**
+     * Capture the registered locators and return a callback that restores them.
+     *
+     * @return \Closure(): void
+     */
+    public static function requestResetter(): Closure
+    {
+        $modelFactories = static::$modelFactories;
+
+        return static function () use ($modelFactories): void {
+            static::$modelFactories = $modelFactories;
+        };
     }
 
     /**

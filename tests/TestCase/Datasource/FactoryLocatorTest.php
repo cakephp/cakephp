@@ -73,4 +73,18 @@ class FactoryLocatorTest extends TestCase
 
         parent::tearDown();
     }
+
+    public function testRequestResetter(): void
+    {
+        $original = FactoryLocator::get('Table');
+        $reset = FactoryLocator::requestResetter();
+
+        FactoryLocator::add('Table', $this->createStub(LocatorInterface::class));
+        FactoryLocator::add('Scoped', $this->createStub(LocatorInterface::class));
+        $reset();
+
+        $this->assertSame($original, FactoryLocator::get('Table'));
+        $this->expectException(InvalidArgumentException::class);
+        FactoryLocator::get('Scoped');
+    }
 }

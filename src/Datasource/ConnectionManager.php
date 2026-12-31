@@ -25,6 +25,7 @@ use Cake\Database\Driver\Sqlite;
 use Cake\Database\Driver\Sqlserver;
 use Cake\Datasource\Exception\MissingDatasourceConfigException;
 use Closure;
+use Throwable;
 
 /**
  * Manages and loads instances of Connection
@@ -40,6 +41,7 @@ class ConnectionManager
     use StaticConfigTrait {
         setConfig as protected _setConfig;
         parseDsn as protected _parseDsn;
+        requestResetter as protected configResetter;
     }
 
     /**
@@ -53,6 +55,68 @@ class ConnectionManager
      * The ConnectionRegistry used by the manager.
      */
     protected static ConnectionRegistry $registry;
+
+    /**
+     * Capture the connections and aliases and return a callback that restores them.
+     *
+     * The callback rolls back transactions that were started in the meantime. Connections with unchanged
+     * configuration stay open so the next request can reuse them.
+     *
+     * @return \Closure(): void
+     */
+    public static function requestResetter(): Closure
+    {
+        $aliasMap = static::$aliasMap;
+        $loaded = isset(static::$registry) ? iterator_to_array(static::$registry) : [];
+        $inTransaction = array_filter($loaded, static::inTransaction(...));
+        $resetConfig = static::configResetter();
+
+        return static function () use ($aliasMap, $loaded, $inTransaction, $resetConfig): void {
+            $current = isset(static::$registry) ? iterator_to_array(static::$registry) : [];
+            $failure = null;
+            $broken = [];
+            // Connections can be dropped or replaced while their transaction is still open.
+            foreach ([...array_values($loaded), ...array_values($current)] as $connection) {
+                if (!class_exists(Connection::class) || !$connection instanceof Connection) {
+                    continue;
+                }
+                // Transactions that were already open belong to the caller.
+                if (in_array($connection, [...$inTransaction, ...$broken], true) || !$connection->inTransaction()) {
+                    continue;
+                }
+                try {
+                    $connection->rollback(true);
+                } catch (Throwable $exception) {
+                    $failure ??= $exception;
+                    $broken[] = $connection;
+                }
+            }
+
+            static::$aliasMap = $aliasMap;
+            $resetConfig();
+            if ($failure === null) {
+                return;
+            }
+
+            // Connect again instead of reusing a connection in an unknown state.
+            foreach (iterator_to_array(static::$registry) as $name => $connection) {
+                if (in_array($connection, $broken, true)) {
+                    static::$registry->unload((string)$name);
+                }
+            }
+            throw $failure;
+        };
+    }
+
+    /**
+     * Check for an open transaction. `cakephp/database` is optional for this package.
+     */
+    protected static function inTransaction(ConnectionInterface $connection): bool
+    {
+        return class_exists(Connection::class)
+            && $connection instanceof Connection
+            && $connection->inTransaction();
+    }
 
     /**
      * Returns the default DSN class map.
