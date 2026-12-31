@@ -193,12 +193,7 @@ class SchemaLoader
         $connection = ConnectionManager::get($connectionName);
         assert($connection instanceof Connection);
         $driver = $connection->getWriteDriver();
-        if (!$driver instanceof Sqlite) {
-            return true;
-        }
 
-        $config = $driver->config();
-
-        return $config['database'] !== ':memory:' && $config['mode'] !== 'memory';
+        return !$driver instanceof Sqlite || !$driver->isInMemory();
     }
 }
