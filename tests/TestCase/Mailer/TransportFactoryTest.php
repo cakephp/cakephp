@@ -158,4 +158,23 @@ class TransportFactoryTest extends TestCase
         TransportFactory::drop('debug');
         $this->assertNull(TransportFactory::getConfig('debug'), 'Should not exist.');
     }
+
+    public function testRequestResetter(): void
+    {
+        TransportFactory::setConfig('scoped', ['className' => 'Debug', 'host' => 'example.com']);
+        $original = TransportFactory::get('scoped');
+        $reset = TransportFactory::requestResetter();
+
+        TransportFactory::drop('scoped');
+        TransportFactory::setConfig('scoped', ['className' => 'Debug', 'host' => 'tenant.example.com']);
+        $this->assertNotSame($original, TransportFactory::get('scoped'));
+        $reset();
+
+        try {
+            $this->assertSame($original, TransportFactory::get('scoped'));
+            $this->assertSame('example.com', TransportFactory::getConfig('scoped')['host']);
+        } finally {
+            TransportFactory::drop('scoped');
+        }
+    }
 }

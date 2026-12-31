@@ -255,4 +255,20 @@ class StaticConfigTraitTest extends TestCase
         ];
         $this->assertEquals($expected, TestEmailStaticConfig::parseDsn($dsn));
     }
+
+    public function testRequestResetterWithoutRegistry(): void
+    {
+        foreach ($this->subject::configured() as $name) {
+            $this->subject::drop($name);
+        }
+        $this->subject::setConfig('kept', ['value' => 1]);
+        $this->subject::setConfig('dropped', ['value' => 1]);
+        $reset = $this->subject::requestResetter();
+
+        $this->subject::drop('dropped');
+        $this->subject::setConfig('added', ['value' => 2]);
+        $reset();
+
+        $this->assertSame(['kept', 'dropped'], $this->subject::configured());
+    }
 }

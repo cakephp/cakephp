@@ -113,6 +113,7 @@ class Log
 {
     use StaticConfigTrait {
         setConfig as protected _setConfig;
+        requestResetter as protected configResetter;
     }
 
     /**
@@ -202,6 +203,22 @@ class Log
         static::$dirtyConfig = false;
 
         return static::$registry;
+    }
+
+    /**
+     * Capture the logging configuration and return a callback that restores it.
+     *
+     * @return \Closure(): void
+     */
+    public static function requestResetter(): Closure
+    {
+        $resetConfig = static::configResetter();
+
+        return static function () use ($resetConfig): void {
+            $resetConfig();
+            // Engines are only built while the configuration is dirty. Rebuild any that were unloaded.
+            static::$dirtyConfig = true;
+        };
     }
 
     /**

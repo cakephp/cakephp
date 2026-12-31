@@ -75,6 +75,7 @@ class Cache
 {
     use StaticConfigTrait {
         drop as protected dropConfig;
+        requestResetter as protected configResetter;
     }
 
     /**
@@ -103,6 +104,38 @@ class Cache
      * @var \Cake\Cache\CacheRegistry<\Cake\Cache\CacheEngine>
      */
     protected static CacheRegistry $registry;
+
+    /**
+     * Capture the cache configuration and return a callback that restores it.
+     *
+     * This also restores whether caching is enabled.
+     *
+     * @return \Closure(): void
+     */
+    public static function requestResetter(): Closure
+    {
+        $enabled = static::$enabled;
+        $groups = static::$groups;
+        $loaded = isset(static::$registry) ? static::$registry->loaded() : [];
+        $resetConfig = static::configResetter();
+
+        return static function () use ($enabled, $groups, $loaded, $resetConfig): void {
+            $resetConfig();
+            static::$enabled = $enabled;
+            foreach (static::$groups as $group => $configs) {
+                foreach ($configs as $config) {
+                    // Engines that stay loaded are not built again, so keep their groups.
+                    if (!in_array($config, $loaded, true) && static::getRegistry()->has($config)) {
+                        $groups[$group][] = $config;
+                    }
+                }
+                if (isset($groups[$group])) {
+                    sort($groups[$group]);
+                }
+            }
+            static::$groups = $groups;
+        };
+    }
 
     /**
      * Returns the Cache Registry instance used for creating and using cache adapters.

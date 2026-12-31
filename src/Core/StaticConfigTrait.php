@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Core;
 
 use BadMethodCallException;
+use Closure;
 use InvalidArgumentException;
 use LogicException;
 
@@ -169,6 +170,54 @@ trait StaticConfigTrait
         unset(static::$config[$config]);
 
         return true;
+    }
+
+    /**
+     * Capture the current configuration and return a callback that restores it.
+     *
+     * Adapters built from unchanged configuration stay loaded so their connections can be reused.
+     * Adapters that were added or reconfigured in the meantime are unloaded.
+     *
+     * @return \Closure(): void
+     * @psalm-suppress UndefinedPropertyAssignment Only classes with a registry assign it.
+     */
+    public static function requestResetter(): Closure
+    {
+        $config = static::$config;
+        $dsnClassMap = static::$dsnClassMap;
+        /** @phpstan-ignore staticProperty.notFound */
+        $registry = static::$registry ?? null;
+        $loaded = $registry === null ? [] : iterator_to_array($registry);
+
+        return static function () use ($config, $dsnClassMap, $registry, $loaded): void {
+            $current = static::$config;
+            static::$config = $config;
+            static::$dsnClassMap = $dsnClassMap;
+            if ($registry !== null) {
+                /** @phpstan-ignore staticProperty.notFound */
+                static::$registry = $registry;
+            }
+            /** @phpstan-ignore staticProperty.notFound */
+            if (!isset(static::$registry)) {
+                return;
+            }
+
+            /** @phpstan-ignore staticProperty.notFound */
+            foreach (static::$registry as $name => $instance) {
+                $unchanged = isset($config[$name]) && $config[$name] === ($current[$name] ?? null);
+                if (($loaded[$name] ?? null) !== $instance && (isset($loaded[$name]) || !$unchanged)) {
+                    /** @phpstan-ignore staticProperty.notFound */
+                    static::$registry->unload((string)$name);
+                }
+            }
+            foreach ($loaded as $name => $instance) {
+                /** @phpstan-ignore staticProperty.notFound */
+                if (!static::$registry->has((string)$name)) {
+                    /** @phpstan-ignore staticProperty.notFound */
+                    static::$registry->set((string)$name, $instance);
+                }
+            }
+        };
     }
 
     /**
