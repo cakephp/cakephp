@@ -2750,6 +2750,17 @@ class CollectionTest extends TestCase
     }
 
     /**
+     * Test that the product is empty when one of the sets is empty
+     */
+    public function testCartesianProductEmptySet(): void
+    {
+        $this->assertSame([], (new Collection([['A', 'B'], []]))->cartesianProduct()->toList());
+        $this->assertSame([], (new Collection([[], ['A', 'B']]))->cartesianProduct()->toList());
+        $this->assertSame([], (new Collection([['A'], [], [1, 2]]))->cartesianProduct()->toList());
+        $this->assertSame([], (new Collection([[]]))->cartesianProduct()->toList());
+    }
+
+    /**
      * Tests that an exception is thrown if the cartesian product is called with multidimensional arrays
      */
     public function testCartesianProductMultidimensionalArray(): void
