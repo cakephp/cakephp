@@ -18,7 +18,6 @@ namespace Cake\Error\Renderer;
 
 use Cake\Container\Container;
 use Cake\Controller\Controller;
-use Cake\Controller\ControllerContext;
 use Cake\Controller\ControllerFactory;
 use Cake\Core\App;
 use Cake\Core\Configure;
@@ -116,13 +115,13 @@ class WebExceptionRenderer implements ExceptionRendererInterface
             $request = $request->withAttribute('params', $routerRequest->getAttribute('params'));
         }
 
+        $factory = new ControllerFactory(new Container());
         $class = '';
         try {
             /** @var array $params */
             $params = $request->getAttribute('params');
             $params['controller'] = 'Error';
 
-            $factory = new ControllerFactory(new Container());
             // Check including plugin + prefix
             $class = $factory->getControllerClass($request->withAttribute('params', $params));
 
@@ -152,7 +151,7 @@ class WebExceptionRenderer implements ExceptionRendererInterface
         }
 
         if ($controller === null) {
-            return new Controller(new ControllerContext($request));
+            return $factory->createFromClass(Controller::class, $request);
         }
 
         return $controller;
