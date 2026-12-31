@@ -552,6 +552,7 @@ class PostgresSchemaDialect extends SchemaDialect
         WHERE n.nspname = ?
         AND cl.relname = ?
         ORDER BY name, column_order ASC, references_field_order ASC';
+
         // phpcs:enable Generic.Files.LineLength
     }
 
@@ -715,10 +716,9 @@ class PostgresSchemaDialect extends SchemaDialect
             TableSchemaInterface::TYPE_BIGINTEGER,
         ];
         $autoIncrement = (bool)($column['autoIncrement'] ?? false);
-        $isAutoincrement = (
-            in_array($column['type'], $autoIncrementTypes, true) &&
-            $autoIncrement
-        );
+        $isAutoincrement =
+            in_array($column['type'], $autoIncrementTypes, true)
+            && $autoIncrement;
         $version = $this->driver->version();
         $identityVersion = version_compare($version, '10.0', '>=');
 

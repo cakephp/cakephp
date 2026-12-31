@@ -143,8 +143,7 @@ class LazyEagerLoader
         $properties = $this->getPropertyMap($source, $associations);
         $primaryKey = (array)$source->getPrimaryKey();
         /** @var array<\Cake\Datasource\EntityInterface> $results */
-        $results = $query
-            ->all()
+        $results = $query->all()
             ->indexBy(fn(EntityInterface $e): string => implode(';', $e->extract($primaryKey)))
             ->toArray();
 

@@ -411,7 +411,8 @@ class EagerLoader
         $processed = [];
         do {
             foreach ($attachable as $alias => $loadable) {
-                $config = $loadable->getConfig() + [
+                $config = $loadable->getConfig()
+                + [
                     'aliasPath' => $loadable->aliasPath(),
                     'propertyPath' => $loadable->propertyPath(),
                     'includeFields' => $includeFields,
@@ -668,8 +669,10 @@ class EagerLoader
                 // be attached to joined associations.
                 if (
                     !str_contains($path, '.')
-                    && (!array_key_exists($path, $collected)
-                    || !array_key_exists($alias, $collected[$path]))
+                    && (
+                        !array_key_exists($path, $collected)
+                        || !array_key_exists($alias, $collected[$path])
+                    )
                 ) {
                     $message = "Unable to load `{$path}` association. Ensure foreign key in `{$alias}` is selected.";
                     throw new InvalidArgumentException($message);
@@ -684,12 +687,13 @@ class EagerLoader
 
             $keys = $collected[$path][$alias] ?? null;
             $callback = $instance->eagerLoader(
-                $config + [
-                    'query' => $query,
-                    'contain' => $contain,
-                    'keys' => $keys,
-                    'nestKey' => $meta->aliasPath(),
-                ],
+                $config
+                    + [
+                        'query' => $query,
+                        'contain' => $contain,
+                        'keys' => $keys,
+                        'nestKey' => $meta->aliasPath(),
+                    ],
             );
             $results = array_map($callback, $results);
         }

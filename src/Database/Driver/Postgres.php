@@ -219,11 +219,12 @@ class Postgres extends Driver
             DriverFeature::SET_OPERATIONS_ORDER_BY,
             DriverFeature::OPTIMIZER_HINT_COMMENT,
             DriverFeature::CHECK_CONSTRAINTS,
-            DriverFeature::CASE_SENSITIVE_QUOTED_IDENTIFIERS => true,
-
+            DriverFeature::CASE_SENSITIVE_QUOTED_IDENTIFIERS,
+                => true,
             DriverFeature::GROUP_CONCAT,
             DriverFeature::DISABLE_CONSTRAINT_WITHOUT_TRANSACTION,
-            DriverFeature::SUBQUERY_FILTER_DISTINCT => false,
+            DriverFeature::SUBQUERY_FILTER_DISTINCT,
+                => false,
         };
     }
 
@@ -268,8 +269,7 @@ class Postgres extends Driver
      */
     protected function transformStringAggExpression(StringAggExpression $expression): void
     {
-        $expression
-            ->setName('STRING_AGG')
+        $expression->setName('STRING_AGG')
             ->setSyntax(StringAggExpression::SYNTAX_STANDARD);
     }
 
@@ -300,8 +300,12 @@ class Postgres extends Driver
             case 'CONCAT':
                 $expression->iterateParts(function ($p) {
                     if (is_array($p)) {
-                        return new FunctionExpression('CAST', [$p['value']], array_filter([$p['type']]), 'string')
-                            ->setConjunction(' AS')
+                        return new FunctionExpression(
+                            'CAST',
+                            [$p['value']],
+                            array_filter([$p['type']]),
+                            'string',
+                        )->setConjunction(' AS')
                             ->add(['text' => 'literal']);
                     }
 
@@ -309,8 +313,7 @@ class Postgres extends Driver
                 });
                 break;
             case 'DATEDIFF':
-                $expression
-                    ->setName('')
+                $expression->setName('')
                     ->setConjunction('-')
                     ->iterateParts(function ($p): FunctionExpression {
                         if (is_string($p)) {
@@ -339,8 +342,7 @@ class Postgres extends Driver
                 $expression->setName('RANDOM');
                 break;
             case 'DATE_ADD':
-                $expression
-                    ->setName('')
+                $expression->setName('')
                     ->setConjunction(' + INTERVAL')
                     ->iterateParts(function ($p, $key) {
                         if ($key === 1) {
@@ -351,8 +353,7 @@ class Postgres extends Driver
                     });
                 break;
             case 'DAYOFWEEK':
-                $expression
-                    ->setName('EXTRACT')
+                $expression->setName('EXTRACT')
                     ->setConjunction(' ')
                     ->add(['DOW FROM' => 'literal'], [], true)
                     ->add([') + (1' => 'literal']); // Postgres starts on index 0 but Sunday should be 1

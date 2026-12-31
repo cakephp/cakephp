@@ -252,7 +252,8 @@ class CounterCacheBehavior extends Behavior
         /** @var array<string> $foreignKeys */
         $foreignKeys = (array)$assoc->getForeignKey();
 
-        $query = $assoc->getTarget()->find()
+        $query = $assoc->getTarget()
+            ->find()
             ->select($primaryKeys)
             ->limit($limit);
 
@@ -264,8 +265,7 @@ class CounterCacheBehavior extends Behavior
         $page ??= 1;
 
         do {
-            $results = $query
-                ->page($page++)
+            $results = $query->page($page++)
                 ->all();
 
             /** @var \Cake\Datasource\EntityInterface $entity */
@@ -403,8 +403,7 @@ class CounterCacheBehavior extends Behavior
             return $query->count();
         }
 
-        return $query
-            ->select(['count' => func()->count('*')], true)
+        return $query->select(['count' => func()->count('*')], true)
             ->orderBy([], true);
     }
 }

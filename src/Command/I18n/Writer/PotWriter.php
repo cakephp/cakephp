@@ -30,9 +30,7 @@ class PotWriter implements ConsoleIoAwareWriterInterface
     /**
      * @param \Cake\Console\ConsoleIoInterface|null $io The console io.
      */
-    public function __construct(protected ?ConsoleIoInterface $io = null)
-    {
-    }
+    public function __construct(protected ?ConsoleIoInterface $io = null) {}
 
     /**
      * @inheritDoc
@@ -90,7 +88,8 @@ class PotWriter implements ConsoleIoAwareWriterInterface
                 }
                 $occurrences = implode("\n#: ", $occurrences);
 
-                $header = '#: '
+                $header =
+                    '#: '
                     . str_replace(DIRECTORY_SEPARATOR, '/', $occurrences)
                     . "\n";
             }

@@ -50,7 +50,13 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
     public static function httpMethodProvider(): array
     {
         return [
-            ['PATCH'], ['PUT'], ['POST'], ['DELETE'], ['deLeTe'], ['delete'], ['puT'],
+            ['PATCH'],
+            ['PUT'],
+            ['POST'],
+            ['DELETE'],
+            ['deLeTe'],
+            ['delete'],
+            ['puT'],
         ];
     }
 
@@ -60,7 +66,8 @@ class SessionCsrfProtectionMiddlewareTest extends TestCase
     public static function invalidHttpMethodProvider(): array
     {
         return [
-            ['PURGE'], ['INVALIDMETHOD'],
+            ['PURGE'],
+            ['INVALIDMETHOD'],
         ];
     }
 

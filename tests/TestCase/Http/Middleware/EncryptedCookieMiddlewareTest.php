@@ -154,7 +154,7 @@ class EncryptedCookieMiddlewareTest extends TestCase
             $this->assertEmpty($req->getCookie('ninja'));
             $this->assertSame('always plain', $req->getCookie('plain'));
 
-            return (new Response())->withHeader('called', 'yes');
+            return new Response()->withHeader('called', 'yes');
         });
         $response = $this->middleware->process($request, $handler);
         $this->assertSame('yes', $response->getHeaderLine('called'), 'Inner middleware not invoked');
@@ -180,7 +180,7 @@ class EncryptedCookieMiddlewareTest extends TestCase
             $this->assertSame('decoded', $req->getCookie('ninja'));
             $this->assertSame('always plain', $req->getCookie('plain'));
 
-            return (new Response())->withHeader('called', 'yes');
+            return new Response()->withHeader('called', 'yes');
         });
         $response = $this->middleware->process($request, $handler);
         $this->assertSame('yes', $response->getHeaderLine('called'), 'Inner middleware not invoked');

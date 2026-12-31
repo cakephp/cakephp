@@ -59,7 +59,6 @@
     },
     "require-dev": {
         "boundwize/structarmed": "^0.23",
-        "cakephp/cakephp-codesniffer": "6.x-dev",
         "http-interop/http-factory-tests": "^2.0",
         "mockery/mockery": "^1.6.12",
         "paragonie/csp-builder": "^3.0.2",
@@ -84,10 +83,7 @@
     "config": {
         "lock": false,
         "process-timeout": 900,
-        "sort-packages": true,
-        "allow-plugins": {
-            "dealerdirect/phpcodesniffer-composer-installer": true
-        }
+        "sort-packages": true
     },
     "autoload": {
         "psr-4": {
@@ -129,8 +125,14 @@
             "@cs-check",
             "@test"
         ],
-        "cs-check": "phpcs",
-        "cs-fix": "phpcbf",
+        "cs-check": [
+            "tools/mago format --check",
+            "tools/mago lint --fail-on-out-of-sync-baseline"
+        ],
+        "cs-fix": [
+            "tools/mago format",
+            "tools/mago lint --fix --format-after-fix --fail-on-remaining"
+        ],
         "tools-setup": "@composer install --working-dir=tools",
         "stan": [
             "tools/phpstan analyse",

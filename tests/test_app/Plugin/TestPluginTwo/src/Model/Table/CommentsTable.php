@@ -18,6 +18,4 @@ namespace TestPluginTwo\Model\Table;
 
 use Cake\ORM\Table;
 
-class CommentsTable extends Table
-{
-}
+class CommentsTable extends Table {}

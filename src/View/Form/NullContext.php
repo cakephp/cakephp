@@ -27,9 +27,7 @@ class NullContext implements ContextInterface
     /**
      * @param array $context Context info.
      */
-    public function __construct(array $context)
-    {
-    }
+    public function __construct(array $context) {}
 
     /**
      * @inheritDoc

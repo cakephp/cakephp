@@ -352,8 +352,7 @@ class TreeBehavior extends Behavior
                 $leftInverse->setConjunction('*')->add('-1');
                 $rightInverse = clone $leftInverse;
 
-                return $exp
-                    ->equals($config['leftField'], $leftInverse->add($config['leftField']))
+                return $exp->equals($config['leftField'], $leftInverse->add($config['leftField']))
                     ->equals($config['rightField'], $rightInverse->add($config['rightField']));
             },
             [$config['left'] => lessThan(0)],
@@ -523,11 +522,13 @@ class TreeBehavior extends Behavior
      */
     public function removeFromTree(EntityInterface $node): EntityInterface|false
     {
-        return $this->table->getConnection()->transactional(function () use ($node): EntityInterface|false {
-            $this->refreshFields($node);
+        return $this->table
+            ->getConnection()
+            ->transactional(function () use ($node): EntityInterface|false {
+                $this->refreshFields($node);
 
-            return $this->doRemoveFromTree($node);
-        });
+                return $this->doRemoveFromTree($node);
+            });
     }
 
     /**
@@ -560,8 +561,7 @@ class TreeBehavior extends Behavior
         if ($config['level']) {
             $query = $this->scope($this->table->updateQuery());
             $levelField = identifier($config['level']);
-            $query
-                ->set($query->expr()->equals($levelField, expr([$levelField, '1'], conjunction: '-')))
+            $query->set($query->expr()->equals($levelField, expr([$levelField, '1'], conjunction: '-')))
                 ->where([
                     $config['left'] => greaterThan($left),
                     $config['right'] => lessThan($right),
@@ -604,11 +604,13 @@ class TreeBehavior extends Behavior
             return false;
         }
 
-        return $this->table->getConnection()->transactional(function () use ($node, $number): EntityInterface {
-            $this->refreshFields($node);
+        return $this->table
+            ->getConnection()
+            ->transactional(function () use ($node, $number): EntityInterface {
+                $this->refreshFields($node);
 
-            return $this->doMoveUp($node, $number);
-        });
+                return $this->doMoveUp($node, $number);
+            });
     }
 
     /**
@@ -696,11 +698,13 @@ class TreeBehavior extends Behavior
             return false;
         }
 
-        return $this->table->getConnection()->transactional(function () use ($node, $number): EntityInterface {
-            $this->refreshFields($node);
+        return $this->table
+            ->getConnection()
+            ->transactional(function () use ($node, $number): EntityInterface {
+                $this->refreshFields($node);
 
-            return $this->doMoveDown($node, $number);
-        });
+                return $this->doMoveDown($node, $number);
+            });
     }
 
     /**
@@ -804,9 +808,11 @@ class TreeBehavior extends Behavior
      */
     public function recover(): void
     {
-        $this->table->getConnection()->transactional(function (): void {
-            $this->recoverTree();
-        });
+        $this->table
+            ->getConnection()
+            ->transactional(function (): void {
+                $this->recoverTree();
+            });
     }
 
     /**
@@ -887,8 +893,7 @@ class TreeBehavior extends Behavior
                 $movement = expr([$movement, '-1'], conjunction: '*');
             }
 
-            $query
-                ->set($query->expr()->equals($field, $movement))
+            $query->set($query->expr()->equals($field, $movement))
                 ->where([$field->getIdentifier() => $conditions])
                 ->execute();
         }
@@ -958,7 +963,8 @@ class TreeBehavior extends Behavior
         $primaryKey = $this->getPrimaryKey();
 
         // Not find(), the default finder may leave out rows that are still part of the tree
-        $fresh = $this->table->selectQuery()
+        $fresh = $this->table
+            ->selectQuery()
             ->select($fields)
             ->where([$this->table->aliasField($primaryKey) => $entity->get($primaryKey)])
             ->firstOrFail();
@@ -996,7 +1002,8 @@ class TreeBehavior extends Behavior
             $id = $entity->get($primaryKey);
         }
         $config = $this->getConfig();
-        $entity = $this->table->find('all')
+        $entity = $this->table
+            ->find('all')
             ->select([$config['left'], $config['right']])
             ->where([$primaryKey => $id])
             ->first();
@@ -1005,10 +1012,12 @@ class TreeBehavior extends Behavior
             return false;
         }
 
-        $query = $this->table->find('all')->where([
-            $config['left'] => lessThan($entity[$config['left']]),
-            $config['right'] => greaterThan($entity[$config['right']]),
-        ]);
+        $query = $this->table
+            ->find('all')
+            ->where([
+                $config['left'] => lessThan($entity[$config['left']]),
+                $config['right'] => greaterThan($entity[$config['right']]),
+            ]);
 
         return $this->scope($query)->count();
     }

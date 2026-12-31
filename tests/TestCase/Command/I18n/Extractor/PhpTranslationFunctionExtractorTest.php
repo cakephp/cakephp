@@ -26,13 +26,13 @@ class PhpTranslationFunctionExtractorTest extends TestCase
     public function testExtract(): void
     {
         $code = <<<'PHP'
-<?php
-echo __('Hello');
-echo __dn('admin', 'One "item"', 'Many items', $count);
-echo __x('menu', 'Open' . " it\n");
-echo __n('No plural');
-echo __($variable);
-PHP;
+            <?php
+            echo __('Hello');
+            echo __dn('admin', 'One "item"', 'Many items', $count);
+            echo __x('menu', 'Open' . " it\n");
+            echo __n('No plural');
+            echo __($variable);
+            PHP;
         $catalog = new MessageCatalog();
         $extractor = new PhpTranslationFunctionExtractor();
         $this->assertSame(['*.php'], $extractor->getFilePatterns());
@@ -67,16 +67,16 @@ PHP;
     public function testExtractDoubleQuotedEscapeSequences(): void
     {
         $code = <<<'PHP'
-<?php
-echo __("Loading\u{2026}");
-echo __("It\'s done");
-echo __("Path C:\data");
-echo __("Total: \$5 \"net\" \\n");
-echo __("Caf\xc3\xa9 \303\251");
-echo __("one\ttwo\nthree");
-PHP;
+            <?php
+            echo __("Loading\u{2026}");
+            echo __("It\'s done");
+            echo __("Path C:\data");
+            echo __("Total: \$5 \"net\" \\n");
+            echo __("Caf\xc3\xa9 \303\251");
+            echo __("one\ttwo\nthree");
+            PHP;
         $catalog = new MessageCatalog();
-        (new PhpTranslationFunctionExtractor())->extract('/app/test.php', $code, $catalog);
+        new PhpTranslationFunctionExtractor()->extract('/app/test.php', $code, $catalog);
 
         $expected = [
             "Loading\u{2026}",
@@ -94,7 +94,7 @@ PHP;
     {
         $code = "<?php\necho t('Hello');\necho __('Ignored');\n";
         $catalog = new MessageCatalog();
-        (new PhpTranslationFunctionExtractor(['t' => ['singular']]))->extract('/app/test.php', $code, $catalog);
+        new PhpTranslationFunctionExtractor(['t' => ['singular']])->extract('/app/test.php', $code, $catalog);
 
         $messages = $catalog->getMessages();
         $this->assertCount(1, $messages);
@@ -104,7 +104,7 @@ PHP;
     public function testExtractWithoutCalls(): void
     {
         $catalog = new MessageCatalog();
-        (new PhpTranslationFunctionExtractor())->extract('/app/test.php', "<?php\necho 'hi';\n", $catalog);
+        new PhpTranslationFunctionExtractor()->extract('/app/test.php', "<?php\necho 'hi';\n", $catalog);
 
         $this->assertSame([], $catalog->getMessages());
     }

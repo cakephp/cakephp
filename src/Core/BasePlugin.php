@@ -111,9 +111,7 @@ class BasePlugin implements PluginInterface
     /**
      * Initialization hook called from constructor.
      */
-    public function initialize(): void
-    {
-    }
+    public function initialize(): void {}
 
     /**
      * @inheritDoc
@@ -284,9 +282,7 @@ class BasePlugin implements PluginInterface
      *
      * @param \Cake\Container\ContainerInterface $container The container to add services to.
      */
-    public function services(ContainerInterface $container): void
-    {
-    }
+    public function services(ContainerInterface $container): void {}
 
     /**
      * Define global event listeners for the plugin.

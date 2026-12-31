@@ -26,7 +26,23 @@ use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-use function Cake\Database\Expression\{allOf, anyOf, between, comparison, equals, expr, func, greaterThan, identifier, in, isNull, lessThan, not, notEquals, notIn};
+use function Cake\Database\Expression\{
+    allOf,
+    anyOf,
+    between,
+    comparison,
+    equals,
+    expr,
+    func,
+    greaterThan,
+    identifier,
+    in,
+    isNull,
+    lessThan,
+    not,
+    notEquals,
+    notIn
+};
 
 /**
  * Verifies SQL function builders, deferred predicates, and independent expression trees.
@@ -115,8 +131,10 @@ class FunctionsTest extends TestCase
     public function testSearchedCaseStatement(): void
     {
         $expression = expr()->case()
-            ->when(['price' => greaterThan(100, 'decimal')])->then('premium')
-            ->when(['price' => greaterThan(10, 'decimal')])->then('standard')
+            ->when(['price' => greaterThan(100, 'decimal')])
+            ->then('premium')
+            ->when(['price' => greaterThan(10, 'decimal')])
+            ->then('standard')
             ->else('budget');
         $binder = new ValueBinder();
 
@@ -166,8 +184,7 @@ class FunctionsTest extends TestCase
     public static function helpersProvider(): array
     {
         $cases = [];
-        foreach (
-            [
+        foreach ([
             'equals',
             'notEquals',
             'greaterThan',
@@ -178,8 +195,7 @@ class FunctionsTest extends TestCase
             'notLike',
             'isDistinctFrom',
             'isNotDistinctFrom',
-            ] as $method
-        ) {
+        ] as $method) {
             $cases[$method] = [$method, $method, [7]];
         }
         foreach (['in', 'notIn', 'inOrNull', 'notInOrNull'] as $method) {
@@ -380,7 +396,12 @@ class FunctionsTest extends TestCase
      */
     public function testNullableComparisons(): void
     {
-        foreach ([[equals(null), '(id) IS NULL'], [notEquals(null), '(id) IS NOT NULL'], [equals(1), 'id = :c0'], [notEquals(1), 'id != :c0']] as [$predicate, $sql]) {
+        foreach ([
+            [equals(null), '(id) IS NULL'],
+            [notEquals(null), '(id) IS NOT NULL'],
+            [equals(1), 'id = :c0'],
+            [notEquals(1), 'id != :c0'],
+        ] as [$predicate, $sql]) {
             $expression = new QueryExpression(['id' => $predicate]);
             $this->assertSame($sql, $expression->sql(new ValueBinder()));
         }

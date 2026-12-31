@@ -224,10 +224,9 @@ trait CollectionTrait
     {
         $extractor = new ExtractIterator($this->unwrap(), $path);
         if (is_string($path) && str_contains($path, '{*}')) {
-            return $extractor
-                ->filter(function ($data): bool {
-                    return is_iterable($data);
-                })
+            return $extractor->filter(function ($data): bool {
+                return is_iterable($data);
+            })
                 ->unfold();
         }
 
@@ -356,8 +355,8 @@ trait CollectionTrait
             $pathValue = $callback($value);
             if ($pathValue === null) {
                 throw new InvalidArgumentException(
-                    'Cannot group by path that does not exist or contains a null value. ' .
-                    'Use a callback to return a default value for that path.',
+                    'Cannot group by path that does not exist or contains a null value. '
+                        . 'Use a callback to return a default value for that path.',
                 );
             }
             if ($pathValue instanceof BackedEnum) {
@@ -391,8 +390,8 @@ trait CollectionTrait
             $pathValue = $callback($value);
             if ($pathValue === null) {
                 throw new InvalidArgumentException(
-                    'Cannot index by path that does not exist or contains a null value. ' .
-                    'Use a callback to return a default value for that path.',
+                    'Cannot index by path that does not exist or contains a null value. '
+                        . 'Use a callback to return a default value for that path.',
                 );
             }
             if ($pathValue instanceof BackedEnum) {
@@ -624,7 +623,7 @@ trait CollectionTrait
 
             foreach ($iterator as $k => $item) {
                 $result[$bucket] = [$k, $item];
-                $bucket = (++$bucket) % $length;
+                $bucket = ++$bucket % $length;
                 $offset++;
             }
 
@@ -734,8 +733,8 @@ trait CollectionTrait
                 $mapKey = $rowKey($value, $key);
                 if ($mapKey === null) {
                     throw new InvalidArgumentException(
-                        'Cannot index by path that does not exist or contains a null value. ' .
-                        'Use a callback to return a default value for that path.',
+                        'Cannot index by path that does not exist or contains a null value. '
+                            . 'Use a callback to return a default value for that path.',
                     );
                 }
 
@@ -753,16 +752,16 @@ trait CollectionTrait
             $key = $options['groupPath']($value, $key);
             if ($key === null) {
                 throw new InvalidArgumentException(
-                    'Cannot group by path that does not exist or contains a null value. ' .
-                    'Use a callback to return a default value for that path.',
+                    'Cannot group by path that does not exist or contains a null value. '
+                        . 'Use a callback to return a default value for that path.',
                 );
             }
 
             $mapKey = $rowKey($value, $key);
             if ($mapKey === null) {
                 throw new InvalidArgumentException(
-                    'Cannot index by path that does not exist or contains a null value. ' .
-                    'Use a callback to return a default value for that path.',
+                    'Cannot index by path that does not exist or contains a null value. '
+                        . 'Use a callback to return a default value for that path.',
                 );
             }
 

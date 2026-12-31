@@ -169,9 +169,9 @@ class SqliteSchemaDialect extends SchemaDialect
     protected function listTablesSql(array $config): array
     {
         return [
-            'SELECT name FROM sqlite_master ' .
-            'WHERE (type="table" OR type="view") ' .
-            'AND name != "sqlite_sequence" ORDER BY name',
+            'SELECT name FROM sqlite_master '
+                . 'WHERE (type="table" OR type="view") '
+                . 'AND name != "sqlite_sequence" ORDER BY name',
             [],
         ];
     }
@@ -186,8 +186,8 @@ class SqliteSchemaDialect extends SchemaDialect
     protected function listTablesWithoutViewsSql(array $config): array
     {
         return [
-            'SELECT name FROM sqlite_master WHERE type="table" ' .
-            'AND name != "sqlite_sequence" ORDER BY name',
+            'SELECT name FROM sqlite_master WHERE type="table" '
+                . 'AND name != "sqlite_sequence" ORDER BY name',
             [],
         ];
     }
@@ -509,7 +509,8 @@ class SqliteSchemaDialect extends SchemaDialect
         foreach ($keys as $id => $data) {
             // sqlite doesn't provide a simple way to get foreign key names, but we
             // can extract them from the normalized create table sql.
-            $name = $this->extractIndexName($createTableSql, 'FOREIGN\s*KEY', $data['columns'])
+            $name =
+                $this->extractIndexName($createTableSql, 'FOREIGN\s*KEY', $data['columns'])
                 ?? implode('_', $data['columns']) . '_' . $id . '_fk';
             $keys[$id]['name'] = $name;
 

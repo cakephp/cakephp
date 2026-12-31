@@ -42,8 +42,7 @@ class EventFiredWith extends Constraint
         $eventGroup = [];
         $list = $this->eventManager->getEventList();
         if ($list !== null) {
-            $eventGroup = new Collection($list)
-                ->groupBy(fn(EventInterface $event): string => $event->getName())
+            $eventGroup = new Collection($list)->groupBy(fn(EventInterface $event): string => $event->getName())
                 ->toArray();
         }
 

@@ -42,7 +42,7 @@ trait CaseExpressionTrait
     {
         if (
             $type !== null
-            && !($value instanceof ExpressionInterface)
+            && !$value instanceof ExpressionInterface
         ) {
             $value = $this->castToExpression($value, $type);
         }

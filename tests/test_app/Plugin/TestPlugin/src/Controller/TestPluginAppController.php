@@ -20,6 +20,4 @@ namespace TestPlugin\Controller;
 
 use Cake\Controller\Controller;
 
-class TestPluginAppController extends Controller
-{
-}
+class TestPluginAppController extends Controller {}

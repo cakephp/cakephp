@@ -116,7 +116,8 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $method = strtoupper($request->getMethod());
-        $hasData = in_array($method, ['PUT', 'POST', 'DELETE', 'PATCH'], true)
+        $hasData =
+            in_array($method, ['PUT', 'POST', 'DELETE', 'PATCH'], true)
             || $request->getParsedBody();
 
         if (
@@ -130,10 +131,10 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
         }
         if ($request->getAttribute('csrfToken')) {
             throw new CakeException(
-                'A CSRF token is already set in the request.' .
-                "\n" .
-                'Ensure you do not have the CSRF middleware applied more than once. ' .
-                'Check both your `Application::middleware()` method and `config/routes.php`.',
+                'A CSRF token is already set in the request.'
+                    . "\n"
+                    . 'Ensure you do not have the CSRF middleware applied more than once. '
+                    . 'Check both your `Application::middleware()` method and `config/routes.php`.',
             );
         }
 
@@ -290,7 +291,8 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      * @return \Psr\Http\Message\ResponseInterface $response Modified response.
      */
     protected function addTokenCookie(
-        #[SensitiveParameter] string $token,
+        #[SensitiveParameter]
+        string $token,
         ServerRequestInterface $request,
         ResponseInterface $response,
     ): ResponseInterface {
@@ -367,7 +369,8 @@ class CsrfProtectionMiddleware implements MiddlewareInterface
      * @param \Psr\Http\Message\ServerRequestInterface $request The request object.
      */
     protected function createCookie(
-        #[SensitiveParameter] string $value,
+        #[SensitiveParameter]
+        string $value,
         ServerRequestInterface $request,
     ): CookieInterface {
         return Cookie::create(

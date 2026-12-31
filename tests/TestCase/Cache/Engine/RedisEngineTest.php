@@ -298,8 +298,11 @@ class RedisEngineTest extends TestCase
      * Test the credentials used by both standalone and cluster connections.
      */
     #[DataProvider('authCredentialsProvider')]
-    public function testAuthCredentials(?string $username, array|string|false $password, array|string|false $expected): void
-    {
+    public function testAuthCredentials(
+        ?string $username,
+        array|string|false $password,
+        array|string|false $expected,
+    ): void {
         $engine = new class extends RedisEngine {
             public function getAuthCredentials(): mixed
             {

@@ -364,7 +364,7 @@ class MysqlSchemaDialect extends SchemaDialect
             return ['type' => TableSchemaInterface::TYPE_BIT, 'length' => $length];
         }
 
-        $unsigned = (isset($matches[3]) && strtolower($matches[3]) === 'unsigned');
+        $unsigned = isset($matches[3]) && strtolower($matches[3]) === 'unsigned';
         if (str_contains($col, 'bigint')) {
             return ['type' => TableSchemaInterface::TYPE_BIGINTEGER, 'length' => null, 'unsigned' => $unsigned];
         }
@@ -490,16 +490,16 @@ class MysqlSchemaDialect extends SchemaDialect
 
         [$schema, $name] = $this->splitTablename($tableName);
         $sql = <<<SQL
-        SELECT
-        cc.CONSTRAINT_NAME AS name,
-        cc.CHECK_CLAUSE AS expression
-        FROM INFORMATION_SCHEMA.CHECK_CONSTRAINTS AS cc
-        INNER JOIN INFORMATION_SCHEMA.TABLE_CONSTRAINTS AS tc ON (
-            tc.CONSTRAINT_SCHEMA = cc.CONSTRAINT_SCHEMA
-            AND tc.CONSTRAINT_NAME = cc.CONSTRAINT_NAME
-        )
-        WHERE tc.CONSTRAINT_SCHEMA = ? AND tc.TABLE_NAME = ? AND tc.CONSTRAINT_TYPE = 'CHECK'
-SQL;
+                    SELECT
+                    cc.CONSTRAINT_NAME AS name,
+                    cc.CHECK_CLAUSE AS expression
+                    FROM INFORMATION_SCHEMA.CHECK_CONSTRAINTS AS cc
+                    INNER JOIN INFORMATION_SCHEMA.TABLE_CONSTRAINTS AS tc ON (
+                        tc.CONSTRAINT_SCHEMA = cc.CONSTRAINT_SCHEMA
+                        AND tc.CONSTRAINT_NAME = cc.CONSTRAINT_NAME
+                    )
+                    WHERE tc.CONSTRAINT_SCHEMA = ? AND tc.TABLE_NAME = ? AND tc.CONSTRAINT_TYPE = 'CHECK'
+            SQL;
 
         $constraints = [];
         $statement = $this->driver->execute($sql, [$schema, $name]);

@@ -21,7 +21,21 @@ use Cake\Datasource\ConnectionManager;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-use function Cake\Database\Expression\{allOf, anyOf, between, equals, expr, func, greaterThan, identifier, in, lessThan, like, not, notIn};
+use function Cake\Database\Expression\{
+    allOf,
+    anyOf,
+    between,
+    equals,
+    expr,
+    func,
+    greaterThan,
+    identifier,
+    in,
+    lessThan,
+    like,
+    not,
+    notIn
+};
 
 /**
  * Exercises predicates through query compilation, execution, and ORM schema types.
@@ -59,16 +73,25 @@ class PredicateQueryTest extends TestCase
         $driver->enableAutoQuoting($quote);
         try {
             $input = "First Article' OR 1=1 --";
-            $query = $connection->selectQuery()->select('id')->from('articles')->where(['title' => equals($input)]);
+            $query = $connection->selectQuery()
+                ->select('id')
+                ->from('articles')
+                ->where(['title' => equals($input)]);
             $this->assertStringNotContainsString($input, $query->sql());
             $this->assertSame([], $query->execute()->fetchAll('assoc'));
             $this->assertSame([], (clone $query)->execute()->fetchAll('assoc'));
 
-            $query = $connection->selectQuery()->select('id')->from('articles')
-                ->where(['id' => between(1, 2, 'integer')])->orderByAsc('id');
+            $query = $connection->selectQuery()
+                ->select('id')
+                ->from('articles')
+                ->where(['id' => between(1, 2, 'integer')])
+                ->orderByAsc('id');
             $this->assertSame([1, 2], array_map('intval', array_column($query->execute()->fetchAll('assoc'), 'id')));
 
-            $query = $this->getTableLocator()->get('Articles')->find()->select(['id'])
+            $query = $this->getTableLocator()
+                ->get('Articles')
+                ->find()
+                ->select(['id'])
                 ->where(['Articles.id' => equals(identifier('Articles.author_id'))]);
             $this->assertSame([1], $query->all()->extract('id')->toList());
             $this->assertSame([], $query->getValueBinder()->bindings());
@@ -83,9 +106,16 @@ class PredicateQueryTest extends TestCase
     public function testMembershipSubquery(): void
     {
         $connection = ConnectionManager::get('test');
-        $subquery = $connection->selectQuery()->select('id')->from('articles')->where(['id' => greaterThan(1)]);
+        $subquery = $connection->selectQuery()
+            ->select('id')
+            ->from('articles')
+            ->where(['id' => greaterThan(1)]);
         $predicate = in($subquery);
-        $query = $connection->selectQuery()->select('id')->from('articles')->where(['id' => $predicate])->orderByAsc('id');
+        $query = $connection->selectQuery()
+            ->select('id')
+            ->from('articles')
+            ->where(['id' => $predicate])
+            ->orderByAsc('id');
         $this->assertSame([2, 3], array_map('intval', array_column($query->execute()->fetchAll('assoc'), 'id')));
         $this->assertSame($query->sql(), (clone $query)->sql());
     }
@@ -103,21 +133,29 @@ class PredicateQueryTest extends TestCase
         $previous = $driver->isAutoQuotingEnabled();
         $driver->enableAutoQuoting($quote);
         try {
-            $excluded = $connection->selectQuery()->select('id')->from('articles')
+            $excluded = $connection->selectQuery()
+                ->select('id')
+                ->from('articles')
                 ->where(['id' => lessThan(2)]);
-            $included = $connection->selectQuery()->select('id')->from('articles')
+            $included = $connection->selectQuery()
+                ->select('id')
+                ->from('articles')
                 ->where(['id' => lessThan(3)]);
             $articles = $this->getTableLocator()->get('Articles');
-            $query = $articles->find()->select(['id'])->where([
-                'Articles.id' => allOf(notIn($excluded), in($included)),
-            ]);
+            $query = $articles->find()
+                ->select(['id'])
+                ->where([
+                    'Articles.id' => allOf(notIn($excluded), in($included)),
+                ]);
             $this->assertSame([2], $query->all()->extract('id')->toList());
             $this->assertSame([2], (clone $query)->all()->extract('id')->toList());
 
-            $query = $articles->find()->select(['id'])->where([
-                'Articles.id' => anyOf(allOf(greaterThan(1), lessThan(3)), equals(3)),
-                'Articles.author_id' => equals(1),
-            ]);
+            $query = $articles->find()
+                ->select(['id'])
+                ->where([
+                    'Articles.id' => anyOf(allOf(greaterThan(1), lessThan(3)), equals(3)),
+                    'Articles.author_id' => equals(1),
+                ]);
             $this->assertSame([3], $query->all()->extract('id')->toList());
             $this->assertSame(
                 ['integer', 'integer', 'integer', 'integer'],
@@ -142,9 +180,11 @@ class PredicateQueryTest extends TestCase
         $driver->enableAutoQuoting($quote);
         try {
             $articles = $this->getTableLocator()->get('Articles');
-            $query = $articles->find()->select(['id'])->where([
-                'Articles.id' => not(anyOf(lessThan(2), greaterThan(2))),
-            ]);
+            $query = $articles->find()
+                ->select(['id'])
+                ->where([
+                    'Articles.id' => not(anyOf(lessThan(2), greaterThan(2))),
+                ]);
             $this->assertSame([2], $query->all()->extract('id')->toList());
         } finally {
             $driver->enableAutoQuoting($previous);
@@ -167,12 +207,15 @@ class PredicateQueryTest extends TestCase
             $query->select([
                 'id',
                 'simple' => expr()->case(identifier('Articles.id'))
-                    ->when(1, 'integer')->then('first')
-                    ->when(2, 'integer')->then('second'),
+                    ->when(1, 'integer')
+                    ->then('first')
+                    ->when(2, 'integer')
+                    ->then('second'),
                 'searched' => expr()->case()
                     ->when(['Articles.id' => allOf(greaterThan(1, 'integer'), lessThan(3, 'integer'))])
                     ->then('second')
-                    ->when(['Articles.id' => greaterThan(1, 'integer')])->then('later')
+                    ->when(['Articles.id' => greaterThan(1, 'integer')])
+                    ->then('later')
                     ->else('first'),
             ])->orderByAsc('Articles.id');
 
@@ -191,15 +234,22 @@ class PredicateQueryTest extends TestCase
     {
         $connection = ConnectionManager::get('test');
         $query = $connection->selectQuery();
-        $case = expr()->case()->when(['a.id' => greaterThan(1)])->then(1)->else(0);
-        $query->select(['id' => 'a.id', 'selected' => $case])->from(['a' => 'articles'])
+        $case = expr()->case()
+            ->when(['a.id' => greaterThan(1)])
+            ->then(1)
+            ->else(0);
+        $query->select(['id' => 'a.id', 'selected' => $case])
+            ->from(['a' => 'articles'])
             ->innerJoin(['b' => 'articles'], ['b.id' => equals(identifier('a.id'))])
-            ->where(['a.title' => like('%Article')])->orderByAsc('a.id');
+            ->where(['a.title' => like('%Article')])
+            ->orderByAsc('a.id');
         $this->assertCount(3, $query->execute()->fetchAll('assoc'));
 
         $query = $connection->selectQuery();
-        $query->select(['author_id', 'total' => func()->count('*')])->from('articles')
-            ->groupBy('author_id')->having(['COUNT(*)' => greaterThan(1, 'integer')]);
+        $query->select(['author_id', 'total' => func()->count('*')])
+            ->from('articles')
+            ->groupBy('author_id')
+            ->having(['COUNT(*)' => greaterThan(1, 'integer')]);
         $this->assertCount(1, $query->execute()->fetchAll('assoc'));
 
         $filter = func()->count('*')->filter(['id' => greaterThan(1)]);
@@ -219,10 +269,16 @@ class PredicateQueryTest extends TestCase
         $this->assertSame(['integer', 'integer'], array_column($bindings, 'type'));
 
         $connection = ConnectionManager::get('test');
-        $updated = $connection->updateQuery()->update('articles')->set(['title' => 'Updated'])
-            ->where(['id' => equals(1, 'integer')])->execute();
+        $updated = $connection->updateQuery()
+            ->update('articles')
+            ->set(['title' => 'Updated'])
+            ->where(['id' => equals(1, 'integer')])
+            ->execute();
         $this->assertSame(1, $updated->rowCount());
-        $deleted = $connection->deleteQuery()->delete('articles')->where(['id' => greaterThan(2, 'integer')])->execute();
+        $deleted = $connection->deleteQuery()
+            ->delete('articles')
+            ->where(['id' => greaterThan(2, 'integer')])
+            ->execute();
         $this->assertSame(1, $deleted->rowCount());
     }
 }
