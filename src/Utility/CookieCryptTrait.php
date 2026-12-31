@@ -120,6 +120,26 @@ trait CookieCryptTrait
         ?string $key = null,
         ?string $name = null,
     ): array|string {
+        $value = $this->decryptWithStatus($value, $encrypt, $key, $name);
+
+        return $value === false ? '' : $value;
+    }
+
+    /**
+     * Decrypts $value and reports whether decryption succeeded.
+     *
+     * @param string $value Encrypted value
+     * @param string|false $encrypt Encryption mode
+     * @param string|null $key Used as the security salt if specified.
+     * @param string|null $name The name of the cookie.
+     * @return array|string|false Decrypted values, or false on failure.
+     */
+    protected function decryptWithStatus(
+        string $value,
+        string|false $encrypt,
+        ?string $key = null,
+        ?string $name = null,
+    ): array|string|false {
         if ($encrypt === false) {
             return $this->explode($value);
         }
@@ -128,13 +148,13 @@ trait CookieCryptTrait
         $prefixLength = strlen($prefix);
 
         if (strncmp($value, $prefix, $prefixLength) !== 0) {
-            return '';
+            return false;
         }
 
         $value = base64_decode(substr($value, $prefixLength), true);
 
         if ($value === false || $value === '') {
-            return '';
+            return false;
         }
         $key ??= $this->getCookieEncryptionKey();
 
@@ -142,7 +162,7 @@ trait CookieCryptTrait
             $value = Security::decrypt($value, $key);
         }
         if ($value === null) {
-            return '';
+            return false;
         }
 
         // If name is provided and there is a name segment present, ensure it matches.
@@ -152,7 +172,7 @@ trait CookieCryptTrait
             if ($hasPrefix && str_starts_with($value, $namePrefix)) {
                 $value = substr($value, strlen($namePrefix));
             } elseif ($hasPrefix) {
-                $value = '';
+                return false;
             }
         }
 
