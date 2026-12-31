@@ -44,6 +44,68 @@ class ContainerTest extends TestCase
         $this->assertNotSame($old, $outer->get('local'));
     }
 
+    public function testResetReleasesInstancesResolvedByLaterDelegate(): void
+    {
+        $outer = new Container();
+        $first = new Container();
+        $second = new Container();
+        $first->addScoped('local', Foo::class);
+        $service = new class ($outer) implements ResetInterface {
+            public array $flushed = [];
+
+            public function __construct(private Container $container)
+            {
+            }
+
+            public function reset(): void
+            {
+                $this->flushed[] = [$this->container->get('local'), $this->container->get(Bar::class)];
+            }
+        };
+        $second->addShared('logger', $service);
+        // The same instance can be registered in several containers.
+        $outer->addShared('logger', $service);
+        $outer->disableAutoWiring()->delegate($first)->delegate($second);
+        $outer->get('logger');
+        $second->get('logger');
+        $local = $outer->get('local');
+        $auto = $outer->get(Bar::class);
+
+        $outer->resetScope();
+        $this->assertSame([[$local, $auto]], $service->flushed);
+        $this->assertNotSame($local, $outer->get('local'));
+        $this->assertNotSame($auto, $outer->get(Bar::class));
+    }
+
+    public function testResetSupportsCyclicDelegates(): void
+    {
+        $first = new Container();
+        $second = new Container();
+        $first->disableAutoWiring()->delegate($second);
+        $second->disableAutoWiring()->delegate($first);
+        $second->addScoped('local', Foo::class);
+        $local = $first->get('local');
+        $first->resetScope();
+        $this->assertNotSame($local, $first->get('local'));
+    }
+
+    public function testResetCallsOverriddenDelegateMethod(): void
+    {
+        $outer = new Container();
+        $delegate = new class extends Container {
+            public int $calls = 0;
+
+            public function resetScope(): void
+            {
+                $this->calls++;
+                parent::resetScope();
+            }
+        };
+        $outer->delegate($delegate);
+        $outer->resetScope();
+        $this->assertSame(1, $delegate->calls);
+    }
+
     public function testResetHiddenScopedDefinition(): void
     {
         $container = new Container();

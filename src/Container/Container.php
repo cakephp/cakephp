@@ -31,6 +31,13 @@ class Container implements ScopedContainerInterface
 
     private bool $resetting = false;
 
+    /**
+     * Services already reset by the current pass, shared with delegates so each one resets once.
+     *
+     * @var \WeakMap<\Cake\Container\ResetInterface, true>|null
+     */
+    private ?WeakMap $resetCompleted = null;
+
     protected bool $defaultToShared = false;
 
     /**
@@ -125,6 +132,79 @@ class Container implements ScopedContainerInterface
     }
 
     /**
+     * Collect this container and its delegates, skipping cycles and resets already in progress.
+     *
+     * @param array<int, self> $containers
+     * @return array<int, self>
+     */
+    private function scopeContainers(array $containers = []): array
+    {
+        $id = spl_object_id($this);
+        if ($this->resetting || isset($containers[$id])) {
+            return $containers;
+        }
+        $containers[$id] = $this;
+        foreach ($this->delegates as $delegate) {
+            if ($delegate instanceof self) {
+                $containers = $delegate->scopeContainers($containers);
+            }
+        }
+
+        return $containers;
+    }
+
+    /**
+     * Reset shared services, including those first resolved by another container's callback.
+     *
+     * @param array<int, self> $containers
+     * @param \WeakMap<\Cake\Container\ResetInterface, true> $reset Services that were already reset.
+     */
+    private function resetServices(array $containers, WeakMap $reset): ?Throwable
+    {
+        $failure = null;
+        do {
+            $changed = false;
+            foreach ($containers as $container) {
+                foreach ($container->scopeDefinitions() as $definition) {
+                    if (!$definition instanceof Definition) {
+                        continue;
+                    }
+                    $service = $definition->getResettableService();
+                    if ($service === null || isset($reset[$service])) {
+                        continue;
+                    }
+                    $changed = true;
+                    $reset[$service] = true;
+                    try {
+                        $service->reset();
+                    } catch (Throwable $exception) {
+                        $failure ??= $exception;
+                    }
+                }
+            }
+        } while ($changed);
+
+        return $failure;
+    }
+
+    /**
+     * Discard scoped and autowired instances without running reset callbacks.
+     */
+    private function releaseScope(): void
+    {
+        foreach ($this->scopeDefinitions() as $definition) {
+            if ($definition instanceof Definition) {
+                $definition->resetScope();
+            }
+        }
+        foreach ($this->delegates as $delegate) {
+            if ($delegate instanceof ReflectionContainer) {
+                $delegate->clear();
+            }
+        }
+    }
+
+    /**
      * @inheritDoc
      */
     public function resetScope(): void
@@ -132,46 +212,38 @@ class Container implements ScopedContainerInterface
         if ($this->resetting) {
             return;
         }
+        $containers = $this->scopeContainers();
+        $isRoot = $this->resetCompleted === null;
+        if ($isRoot) {
+            $this->resetCompleted = new WeakMap();
+        }
+        $reset = $this->resetCompleted;
+        foreach ($containers as $container) {
+            $container->resetCompleted = $reset;
+        }
         $this->resetting = true;
-        $reset = [];
-        $failure = null;
         try {
-            // Callbacks can resolve additional shared services, even earlier in definition order.
-            do {
-                $changed = false;
-                foreach ($this->scopeDefinitions() as $definition) {
-                    if (!$definition instanceof Definition) {
-                        continue;
-                    }
-                    $service = $definition->getResettableService();
-                    if ($service === null || isset($reset[spl_object_id($service)])) {
-                        continue;
-                    }
-                    $changed = true;
-                    $reset[spl_object_id($service)] = $service;
-                    try {
-                        $service->reset();
-                    } catch (Throwable $exception) {
-                        $failure ??= $exception;
-                    }
-                }
-            } while ($changed);
+            $failure = $this->resetServices($containers, $reset);
             foreach ($this->delegates as $delegate) {
+                if (!$delegate instanceof ScopedContainerInterface) {
+                    continue;
+                }
                 try {
-                    if ($delegate instanceof ScopedContainerInterface) {
-                        $delegate->resetScope();
-                    } elseif ($delegate instanceof ReflectionContainer) {
-                        $delegate->clear();
-                    }
+                    $delegate->resetScope();
                 } catch (Throwable $exception) {
                     $failure ??= $exception;
                 }
             }
+            // Custom delegates can resolve more shared services while resetting.
+            $lateFailure = $this->resetServices($containers, $reset);
+            $failure ??= $lateFailure;
         } finally {
             $this->resetting = false;
-            foreach ($this->scopeDefinitions() as $definition) {
-                if ($definition instanceof Definition) {
-                    $definition->resetScope();
+            // Callbacks can resolve instances from any container, so release them all at the end.
+            foreach ($containers as $container) {
+                $container->releaseScope();
+                if ($isRoot) {
+                    $container->resetCompleted = null;
                 }
             }
         }
