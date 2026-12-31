@@ -90,6 +90,35 @@ class ServerRequestFactoryTest extends TestCase
         }
     }
 
+    public function testFromPsr7DoesNotRecreateHostHeader(): void
+    {
+        $source = Mockery::mock(ServerRequestInterface::class);
+        $source->allows([
+            'getMethod' => 'GET',
+            'getUri' => new Uri(new Rfc3986Uri('https://example.org:8443/path')),
+            'getServerParams' => ['HTTP_HOST' => 'example.org:8443'],
+            'getProtocolVersion' => '1.1',
+            'getRequestTarget' => '/path',
+            'getBody' => new ServerRequest(['input' => ''])->getBody(),
+            'getParsedBody' => null,
+            'getQueryParams' => [],
+            'getCookieParams' => [],
+            'getAttributes' => [],
+            'getUploadedFiles' => [],
+        ]);
+        $source->allows('getHeaders')->andReturn([], ['Host' => ['proxy.example.com']]);
+
+        $request = ServerRequestFactory::fromPsr7($source);
+        $this->assertFalse($request->hasHeader('Host'));
+        $this->assertNull($request->host());
+        $this->assertSame('example.org', $request->getUri()->getHost());
+        $this->assertSame('8443', $request->port());
+
+        $request = ServerRequestFactory::fromPsr7($source);
+        $this->assertSame('proxy.example.com', $request->host());
+        $this->assertSame('example.org', $request->getUri()->getHost());
+    }
+
     public function testFromPsr7(): void
     {
         $source = Mockery::mock(ServerRequestInterface::class);
@@ -100,7 +129,7 @@ class ServerRequestFactoryTest extends TestCase
             'getUri' => new Uri(new Rfc3986Uri('https://example.org:8443/path?q=1')),
             'getServerParams' => ['REMOTE_ADDR' => '127.0.0.1', 'HTTP_AUTHORIZATION' => 'old'],
             'getProtocolVersion' => '2',
-            'getHeaders' => ['X-Test' => ['one', 'two']],
+            'getHeaders' => ['Host' => ['example.org:8443'], 'X-Test' => ['one', 'two']],
             'getRequestTarget' => '/path?q=1',
             'getBody' => $body,
             'getParsedBody' => ['title' => 'new', 'pictures' => [$file]],

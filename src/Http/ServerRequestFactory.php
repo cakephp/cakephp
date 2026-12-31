@@ -68,10 +68,6 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
         $server['HTTPS'] = $secure ? 'on' : '';
         $defaultPort = $secure ? 443 : 80;
         $server['SERVER_PORT'] = (string)($uri->getPort() ?? $defaultPort);
-        $server['HTTP_HOST'] = $uri->getHost();
-        if ($uri->getPort() !== null) {
-            $server['HTTP_HOST'] .= ':' . $uri->getPort();
-        }
 
         $request = new ServerRequest([
             'environmentFallback' => false,
