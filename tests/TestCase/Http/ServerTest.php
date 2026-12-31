@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Http;
 
 use Cake\Core\HttpApplicationInterface;
+use Cake\Core\RequestScopeInterface;
 use Cake\Event\EventInterface;
 use Cake\Event\EventManager;
 use Cake\Http\BaseApplication;
@@ -30,9 +31,11 @@ use Cake\Http\ServerRequest;
 use Cake\Http\Session;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
+use LogicException;
 use Mockery;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use RuntimeException;
 use TestApp\Http\MiddlewareApplication;
 
 require_once __DIR__ . '/server_mocks.php';
@@ -410,5 +413,107 @@ class ServerTest extends TestCase
         $server->emit(new Response(), $emitter);
 
         $this->assertTrue($triggered);
+    }
+
+    public function testRequestScopeEndsAfterTerminate(): void
+    {
+        $calls = [];
+        $app = new MiddlewareApplication($this->config);
+        $server = new Server($app);
+        $server->getEventManager()->on(
+            'Server.buildRequestScope',
+            function (EventInterface $event, RequestScopeInterface $scope) use (&$calls): void {
+                $scope->defer(function () use (&$calls): void {
+                    $calls[] = 'event';
+                });
+            },
+        );
+        $server->getEventManager()->on('Server.terminate', function () use (&$calls): void {
+            $calls[] = 'terminate';
+        });
+        $middleware = new MiddlewareQueue([
+            function ($request, $handler) use ($app, &$calls) {
+                $app->getContainer()->get(RequestScopeInterface::class)->defer(function () use (&$calls): void {
+                    $calls[] = 'middleware';
+                });
+
+                return $handler->handle($request);
+            },
+        ]);
+
+        $emitter = Mockery::mock(ResponseEmitter::class);
+        $emitter->expects('emit')->andReturn(true);
+
+        $response = $server->run(new ServerRequest(), $middleware);
+        $this->assertSame([], $calls, 'The scope is open until the response has been emitted.');
+        $server->emit($response, $emitter);
+        $this->assertSame(['terminate', 'middleware', 'event'], $calls);
+    }
+
+    public function testRequestScopeEndsWhenEmitFails(): void
+    {
+        $closed = 0;
+        $server = new Server(new MiddlewareApplication($this->config));
+        $server->getEventManager()->on(
+            'Server.buildRequestScope',
+            function (EventInterface $event, RequestScopeInterface $scope) use (&$closed): void {
+                $scope->defer(function () use (&$closed): void {
+                    $closed++;
+                });
+            },
+        );
+        $emitter = Mockery::mock(ResponseEmitter::class);
+        $emitter->expects('emit')->andThrow(new RuntimeException('emit'));
+
+        $response = $server->run(new ServerRequest());
+        try {
+            $server->emit($response, $emitter);
+            $this->fail('Expected the emitter failure.');
+        } catch (RuntimeException $exception) {
+            $this->assertSame('emit', $exception->getMessage());
+        }
+        $this->assertSame(1, $closed);
+    }
+
+    public function testRequestScopeEndsWhenRunFails(): void
+    {
+        $server = new Server(new MiddlewareApplication($this->config));
+        $server->getEventManager()->on(
+            'Server.buildRequestScope',
+            function (EventInterface $event, RequestScopeInterface $scope): void {
+                $scope->defer(fn(): never => throw new LogicException('cleanup'));
+            },
+        );
+        $middleware = new MiddlewareQueue([fn(): never => throw new RuntimeException('middleware')]);
+
+        try {
+            $server->run(new ServerRequest(), $middleware);
+            $this->fail('Expected the cleanup failure.');
+        } catch (LogicException $exception) {
+            $this->assertSame('cleanup', $exception->getMessage());
+            $this->assertSame('middleware', $exception->getPrevious()?->getMessage());
+        }
+    }
+
+    public function testRunEndsPreviousRequestScope(): void
+    {
+        $scopes = [];
+        $closed = [];
+        $server = new Server(new MiddlewareApplication($this->config));
+        $server->getEventManager()->on(
+            'Server.buildRequestScope',
+            function (EventInterface $event, RequestScopeInterface $scope) use (&$scopes, &$closed): void {
+                $id = count($scopes);
+                $scopes[] = $scope;
+                $scope->defer(function () use ($id, &$closed): void {
+                    $closed[] = $id;
+                });
+            },
+        );
+
+        $server->run(new ServerRequest());
+        $server->run(new ServerRequest());
+        $this->assertNotSame($scopes[0], $scopes[1]);
+        $this->assertSame([0], $closed);
     }
 }

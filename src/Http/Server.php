@@ -19,6 +19,8 @@ namespace Cake\Http;
 use Cake\Core\ContainerApplicationInterface;
 use Cake\Core\HttpApplicationInterface;
 use Cake\Core\PluginApplicationInterface;
+use Cake\Core\RequestScope;
+use Cake\Core\RequestScopeInterface;
 use Cake\Event\EventDispatcherInterface;
 use Cake\Event\EventDispatcherTrait;
 use Cake\Event\EventManager;
@@ -27,6 +29,7 @@ use Cake\Routing\Router;
 use InvalidArgumentException;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use Throwable;
 
 /**
  * Runs an application invoking all the PSR7 middleware and the registered application.
@@ -34,6 +37,11 @@ use Psr\Http\Message\ServerRequestInterface;
 class Server implements EventDispatcherInterface
 {
     use EventDispatcherTrait;
+
+    /**
+     * Cleanup for the request being handled.
+     */
+    protected ?RequestScope $requestScope = null;
 
     /**
      * @param \Cake\Core\HttpApplicationInterface $app The application to use.
@@ -50,6 +58,8 @@ class Server implements EventDispatcherInterface
      *
      * - App->bootstrap() - Perform any bootstrapping logic for your application here.
      * - App->middleware() - Attach any application middleware here.
+     * - Trigger the 'Server.buildRequestScope' event. You can use this to defer cleanup
+     *   until the response has been sent.
      * - Trigger the 'Server.buildMiddleware' event. You can use this to modify the
      *   from event listeners.
      * - Run the middleware queue including the application.
@@ -62,10 +72,61 @@ class Server implements EventDispatcherInterface
         ?ServerRequestInterface $request = null,
         ?MiddlewareQueue $middlewareQueue = null,
     ): ResponseInterface {
+        // The previous response may never have been emitted.
+        $this->closeRequestScope();
         $this->bootstrap();
 
-        $request = $request ?: ServerRequestFactory::fromGlobals();
+        $this->requestScope = new RequestScope();
+        try {
+            $this->buildRequestScope($this->requestScope);
 
+            return $this->process($request ?: ServerRequestFactory::fromGlobals(), $middlewareQueue);
+        } catch (Throwable $exception) {
+            // There is no response to emit, so end the scope here.
+            try {
+                throw $exception;
+            } finally {
+                $this->closeRequestScope();
+            }
+        }
+    }
+
+    /**
+     * Prepare the scope before middleware is built.
+     *
+     * Long-running servers can override this method to defer the resetters of the components they use.
+     *
+     * @param \Cake\Core\RequestScopeInterface $scope The scope of the current request.
+     */
+    protected function buildRequestScope(RequestScopeInterface $scope): void
+    {
+        if ($this->app instanceof ContainerApplicationInterface) {
+            $this->app->getContainer()->add(RequestScopeInterface::class, $scope);
+        }
+
+        $this->dispatchEvent('Server.buildRequestScope', ['scope' => $scope]);
+    }
+
+    /**
+     * Run the deferred cleanup of the current request.
+     */
+    protected function closeRequestScope(): void
+    {
+        $scope = $this->requestScope;
+        $this->requestScope = null;
+        $scope?->close();
+    }
+
+    /**
+     * Build the middleware queue and handle the request.
+     *
+     * @param \Psr\Http\Message\ServerRequestInterface $request The request to handle.
+     * @param \Cake\Http\MiddlewareQueue|null $middlewareQueue MiddlewareQueue or null.
+     */
+    protected function process(
+        ServerRequestInterface $request,
+        ?MiddlewareQueue $middlewareQueue,
+    ): ResponseInterface {
         if ($middlewareQueue === null) {
             if ($this->app instanceof ContainerApplicationInterface) {
                 $middlewareQueue = new MiddlewareQueue([], $this->app->getContainer());
@@ -107,7 +168,8 @@ class Server implements EventDispatcherInterface
     /**
      * Emit the response using the PHP SAPI.
      *
-     * After the response has been emitted, the `Server.terminate` event will be triggered.
+     * After the response has been emitted, the `Server.terminate` event will be triggered. Cleanup deferred
+     * to the request scope runs last, even when emitting fails.
      *
      * The `Server.terminate` event can be used to do potentially heavy tasks after the
      * response is sent to the client. Only the PHP FPM server API is able to send a
@@ -121,9 +183,22 @@ class Server implements EventDispatcherInterface
      */
     public function emit(ResponseInterface $response, ?ResponseEmitter $emitter = null): void
     {
-        $emitter ??= new ResponseEmitter();
-        $emitter->emit($response);
+        try {
+            $emitter ??= new ResponseEmitter();
+            $emitter->emit($response);
+            $this->terminate($response);
+        } finally {
+            $this->closeRequestScope();
+        }
+    }
 
+    /**
+     * Trigger the `Server.terminate` event.
+     *
+     * @param \Psr\Http\Message\ResponseInterface $response The emitted response.
+     */
+    protected function terminate(ResponseInterface $response): void
+    {
         $request = null;
         if ($this->app instanceof ContainerApplicationInterface) {
             $container = $this->app->getContainer();
