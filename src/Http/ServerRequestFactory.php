@@ -114,7 +114,15 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
 
         $request = static::applyMethodOverride($request->getParsedBody(), $request);
 
-        return static::marshalFiles($source->getUploadedFiles(), $request);
+        // PSR-7 files are already normalized and may also appear in the parsed body.
+        $files = $source->getUploadedFiles();
+        $request = $request->withUploadedFiles($files);
+        $body = $request->getParsedBody();
+        if (is_array($body)) {
+            $request = $request->withParsedBody(array_replace_recursive($body, $files));
+        }
+
+        return $request;
     }
 
     /**

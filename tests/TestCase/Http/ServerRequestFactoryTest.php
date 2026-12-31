@@ -103,11 +103,11 @@ class ServerRequestFactoryTest extends TestCase
             'getHeaders' => ['X-Test' => ['one', 'two']],
             'getRequestTarget' => '/path?q=1',
             'getBody' => $body,
-            'getParsedBody' => ['title' => 'new'],
+            'getParsedBody' => ['title' => 'new', 'pictures' => [$file]],
             'getQueryParams' => ['q' => '1'],
             'getCookieParams' => ['key' => 'value'],
             'getAttributes' => ['tenant' => 42],
-            'getUploadedFiles' => ['image' => $file],
+            'getUploadedFiles' => ['image' => $file, 'pictures' => [$file]],
         ]);
 
         $session = new Session();
@@ -127,6 +127,7 @@ class ServerRequestFactoryTest extends TestCase
         $this->assertSame('1', $request->getQuery('q'));
         $this->assertSame('value', $request->getCookie('key'));
         $this->assertSame(42, $request->getAttribute('tenant'));
+        $this->assertSame([$file], $request->getData('pictures'));
         $this->assertSame($file, $request->getUploadedFile('image'));
         $this->assertSame($file, $request->getData('image'));
     }
