@@ -137,6 +137,46 @@ class DateTime extends Chronos implements JsonSerializable, Stringable
     public const string UNIX_TIMESTAMP_FORMAT = 'unixTimestampFormat';
 
     /**
+     * Capture the formatting defaults and return a callback that restores them.
+     *
+     * @return \Closure(): void
+     */
+    public static function requestResetter(): Closure
+    {
+        $defaultLocale = static::$defaultLocale;
+        $lenientParsing = static::$lenientParsing;
+        $toStringFormat = static::$toStringFormat;
+        $jsonEncodeFormat = static::$jsonEncodeFormat;
+        $niceFormat = static::$niceFormat;
+        $wordFormat = static::$wordFormat;
+        $wordAccuracy = static::$wordAccuracy;
+        $wordEnd = static::$wordEnd;
+        $diffFormatter = static::$diffFormatter;
+
+        return static function () use (
+            $defaultLocale,
+            $lenientParsing,
+            $toStringFormat,
+            $jsonEncodeFormat,
+            $niceFormat,
+            $wordFormat,
+            $wordAccuracy,
+            $wordEnd,
+            $diffFormatter,
+        ): void {
+            static::$defaultLocale = $defaultLocale;
+            static::$lenientParsing = $lenientParsing;
+            static::$toStringFormat = $toStringFormat;
+            static::$jsonEncodeFormat = $jsonEncodeFormat;
+            static::$niceFormat = $niceFormat;
+            static::$wordFormat = $wordFormat;
+            static::$wordAccuracy = $wordAccuracy;
+            static::$wordEnd = $wordEnd;
+            static::$diffFormatter = $diffFormatter;
+        };
+    }
+
+    /**
      * @return string|null The default locale string to be used or null.
      */
     public static function getDefaultLocale(): ?string

@@ -95,7 +95,7 @@ class TranslatorRegistry
      * A CacheEngine object that is used to remember translator across
      * requests.
      */
-    protected CacheInterface&CacheEngineInterface $cacher;
+    protected (CacheInterface&CacheEngineInterface)|null $cacher = null;
 
     /**
      * @param \Cake\I18n\PackageLocator $packages The package locator.
@@ -121,6 +121,46 @@ class TranslatorRegistry
 
             return $package;
         });
+    }
+
+    /**
+     * Capture the loaders, packages and settings and return a callback that restores them.
+     *
+     * @return \Closure(): void
+     */
+    public function requestResetter(): Closure
+    {
+        $registry = $this->registry;
+        $packages = clone $this->packages;
+        $formatters = clone $this->formatters;
+        $loaders = $this->loaders;
+        $locale = $this->locale;
+        $defaultFormatter = $this->defaultFormatter;
+        $useFallback = $this->useFallback;
+        $cacheKeyPrefix = $this->cacheKeyPrefix;
+        $cacher = $this->cacher;
+
+        return function () use (
+            $registry,
+            $packages,
+            $formatters,
+            $loaders,
+            $locale,
+            $defaultFormatter,
+            $useFallback,
+            $cacheKeyPrefix,
+            $cacher,
+        ): void {
+            $this->registry = $registry;
+            $this->packages = $packages;
+            $this->formatters = $formatters;
+            $this->loaders = $loaders;
+            $this->locale = $locale;
+            $this->defaultFormatter = $defaultFormatter;
+            $this->useFallback = $useFallback;
+            $this->cacheKeyPrefix = $cacheKeyPrefix;
+            $this->cacher = $cacher;
+        };
     }
 
     /**
@@ -278,7 +318,7 @@ class TranslatorRegistry
             return $this->registry[$bucket][$name][$locale];
         }
 
-        if (!isset($this->cacher)) {
+        if ($this->cacher === null) {
             return $this->registry[$bucket][$name][$locale] = $this->getTranslator($name, $locale);
         }
 

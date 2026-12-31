@@ -69,6 +69,24 @@ class Time extends ChronosTime implements JsonSerializable, Stringable
     public static string|int $niceFormat = IntlDateFormatter::MEDIUM;
 
     /**
+     * Capture the formatting defaults and return a callback that restores them.
+     *
+     * @return \Closure(): void
+     */
+    public static function requestResetter(): Closure
+    {
+        $toStringFormat = static::$toStringFormat;
+        $jsonEncodeFormat = static::$jsonEncodeFormat;
+        $niceFormat = static::$niceFormat;
+
+        return static function () use ($toStringFormat, $jsonEncodeFormat, $niceFormat): void {
+            static::$toStringFormat = $toStringFormat;
+            static::$jsonEncodeFormat = $jsonEncodeFormat;
+            static::$niceFormat = $niceFormat;
+        };
+    }
+
+    /**
      * Sets the default format used when type converting instances of this type to string
      *
      * The format should be either the formatting constants from IntlDateFormatter as

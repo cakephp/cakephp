@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\I18n;
 
 use Cake\Core\Exception\CakeException;
+use Closure;
 use NumberFormatter;
 
 /**
@@ -59,6 +60,26 @@ class Number
      * Default units used by Number::toReadableSize()
      */
     protected static bool $useIecUnits = false;
+
+    /**
+     * Capture the currency defaults and formatters and return a callback that restores them.
+     *
+     * @return \Closure(): void
+     */
+    public static function requestResetter(): Closure
+    {
+        $defaultCurrency = static::$defaultCurrency;
+        $defaultCurrencyFormat = static::$defaultCurrencyFormat;
+        $useIecUnits = static::$useIecUnits;
+        $formatters = static::$formatters;
+
+        return static function () use ($defaultCurrency, $defaultCurrencyFormat, $useIecUnits, $formatters): void {
+            static::$defaultCurrency = $defaultCurrency;
+            static::$defaultCurrencyFormat = $defaultCurrencyFormat;
+            static::$useIecUnits = $useIecUnits;
+            static::$formatters = $formatters;
+        };
+    }
 
     /**
      * Formats a number with a level of precision.
