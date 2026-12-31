@@ -3559,4 +3559,38 @@ class RouterTest extends TestCase
             'environment' => ['REQUEST_METHOD' => $method],
         ]);
     }
+
+    public function testRequestResetter(): void
+    {
+        Router::createRouteBuilder('/')->connect('/kept', ['controller' => 'Kept', 'action' => 'index'], ['_name' => 'kept']);
+        Router::extensions(['json']);
+        $reset = Router::requestResetter();
+
+        for ($i = 1; $i <= 2; $i++) {
+            $host = "tenant{$i}.example.com";
+            Router::setRequest(new ServerRequest(['environment' => ['HTTP_HOST' => $host], 'url' => '/']));
+            // Connecting the same named route again would fail if the first one had not been removed.
+            Router::createRouteBuilder('/')->connect('/scoped', ['controller' => 'Scoped', 'action' => 'index'], ['_name' => 'scoped']);
+            Router::addUrlFilter(fn(array $params): array => $params + ['?' => ['tenant' => $i]]);
+            Router::extensions(['xml']);
+            $this->assertSame("http://{$host}/kept?tenant={$i}", Router::url(['_name' => 'kept', '_host' => $host, '_scheme' => 'http']));
+            $reset();
+            $reset = Router::requestResetter();
+        }
+
+        $this->assertNull(Router::getRequest());
+        $this->assertSame('/kept', Router::url(['_name' => 'kept']));
+        $this->assertSame(['json'], Router::extensions());
+        $this->assertCount(1, Router::routes());
+    }
+
+    public function testRequestResetterRestoresFullBaseUrl(): void
+    {
+        Router::fullBaseUrl('https://example.com');
+        $reset = Router::requestResetter();
+        Router::fullBaseUrl('https://tenant.example.com');
+        $reset();
+
+        $this->assertSame('https://example.com/', Router::url('/', true));
+    }
 }
