@@ -474,6 +474,39 @@ class CookieCollectionTest extends TestCase
     }
 
     /**
+     * Test that a leading dot in the domain attribute doesn't prevent the cookie from being stored
+     */
+    public function testAddFromResponseDomainLeadingDot(): void
+    {
+        $request = new ClientRequest('http://www.example.com/login');
+        $response = (new Response())
+            ->withAddedHeader('Set-Cookie', 'match=yes; Domain=.example.com; Path=/')
+            ->withAddedHeader('Set-Cookie', 'other=no; Domain=.other.example.com; Path=/')
+            ->withAddedHeader('Set-Cookie', 'suffix=no; Domain=.ample.com; Path=/')
+            ->withAddedHeader('Set-Cookie', 'evil=no; Domain=.evil.com; Path=/');
+
+        $collection = (new CookieCollection())->addFromResponse($response, $request);
+        $this->assertCount(1, $collection);
+        $this->assertTrue($collection->has('match'));
+
+        $request = $collection->addToRequest(new ClientRequest('http://api.example.com/users'));
+        $this->assertSame('match=yes', $request->getHeaderLine('Cookie'));
+    }
+
+    /**
+     * Test that a domain attribute with only a dot doesn't match a host with a trailing dot
+     */
+    public function testAddFromResponseDomainOnlyDot(): void
+    {
+        $request = new ClientRequest('http://www.example.com./login');
+        $response = (new Response())
+            ->withAddedHeader('Set-Cookie', 'dot=no; Domain=.; Path=/');
+
+        $collection = (new CookieCollection())->addFromResponse($response, $request);
+        $this->assertCount(0, $collection);
+    }
+
+    /**
      * Test adding cookies from the collection to request.
      */
     public function testAddToRequest(): void

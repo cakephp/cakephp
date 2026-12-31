@@ -309,6 +309,29 @@ class CollectionTest extends TestCase
         $this->assertEquals(['a' => 1, 'b' => 2, 'c' => 1, 'd' => 2, 'e' => 1, 'f' => 3], iterator_to_array($result));
     }
 
+    public function testUniqueKeepsStrictlyDistinctValues(): void
+    {
+        $object = new ArrayObject();
+        $other = new ArrayObject();
+        $items = [0, '0', false, null, 0.0, '00', [0], $object, $other];
+        $collection = new Collection(array_merge($items, $items));
+
+        $this->assertSame($items, $collection->unique()->toArray());
+    }
+
+    public function testUniquePreservesFirstKeyAndValueForEachCallbackResult(): void
+    {
+        $items = [
+            'a' => ['id' => 1, 'name' => 'First'],
+            'b' => ['id' => 1, 'name' => 'Duplicate'],
+            'c' => ['id' => '1', 'name' => 'String'],
+        ];
+        $collection = new Collection($items);
+        $result = $collection->unique(fn(array $item) => $item['id']);
+
+        $this->assertSame(['a' => $items['a'], 'c' => $items['c']], $result->toArray());
+    }
+
     /**
      * Tests every when the callback returns true for all elements
      */
@@ -2724,6 +2747,17 @@ class CollectionTest extends TestCase
         ];
 
         $this->assertEquals($expected, $result->toList());
+    }
+
+    /**
+     * Test that the product is empty when one of the sets is empty
+     */
+    public function testCartesianProductEmptySet(): void
+    {
+        $this->assertSame([], (new Collection([['A', 'B'], []]))->cartesianProduct()->toList());
+        $this->assertSame([], (new Collection([[], ['A', 'B']]))->cartesianProduct()->toList());
+        $this->assertSame([], (new Collection([['A'], [], [1, 2]]))->cartesianProduct()->toList());
+        $this->assertSame([], (new Collection([[]]))->cartesianProduct()->toList());
     }
 
     /**

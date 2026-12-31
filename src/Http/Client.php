@@ -35,6 +35,7 @@ use Laminas\Diactoros\Uri;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\UriInterface;
 
 /**
  * The end user interface for doing HTTP requests.
@@ -503,7 +504,7 @@ class Client implements EventDispatcherInterface, ClientInterface
             if ($handleRedirect) {
                 $url = $request->getUri();
 
-                $location = $response->getHeaderLine('Location');
+                $location = $this->resolveLocation($url, $response->getHeaderLine('Location'));
                 $locationUrl = $this->buildUrl($location, [], [
                     'host' => $url->getHost(),
                     'port' => $url->getPort(),
@@ -512,6 +513,10 @@ class Client implements EventDispatcherInterface, ClientInterface
                 ]);
 
                 $locationUri = new Uri($locationUrl);
+                // A location without a fragment inherits the one of the requested URL (RFC 9110, section 10.2.2).
+                if (!str_contains($location, '#')) {
+                    $locationUri = $locationUri->withFragment($url->getFragment());
+                }
                 if (
                     $locationUri->getScheme() !== $url->getScheme() ||
                     strtolower($locationUri->getHost()) !== strtolower($url->getHost()) ||
@@ -527,6 +532,48 @@ class Client implements EventDispatcherInterface, ClientInterface
         } while ($handleRedirect);
 
         return $response;
+    }
+
+    /**
+     * Resolve a relative redirect location against the URL that was requested.
+     *
+     * @link https://datatracker.ietf.org/doc/html/rfc3986#section-5.2
+     * @param \Psr\Http\Message\UriInterface $url The URL that was requested.
+     * @param string $location The value of the Location header.
+     * @return string A URL, or the unchanged location if it is an absolute URL or starts with `/`.
+     */
+    private function resolveLocation(UriInterface $url, string $location): string
+    {
+        if (preg_match('#^(https?:/)?/#', $location)) {
+            return $location;
+        }
+
+        $length = strcspn($location, '?#');
+        $relative = substr($location, 0, $length);
+        $suffix = substr($location, $length);
+        // Laminas\Diactoros\Uri::getPath() reduces slashes at the start of the path to a single one.
+        $path = (string)parse_url((string)$url, PHP_URL_PATH);
+
+        if ($relative !== '') {
+            $segments = [];
+            $path = substr($path, 0, (int)strrpos($path, '/')) . '/' . $relative;
+            foreach (explode('/', substr($path, 1)) as $segment) {
+                if ($segment === '..') {
+                    array_pop($segments);
+                } elseif ($segment !== '.') {
+                    $segments[] = $segment;
+                }
+            }
+            if ($segment === '.' || $segment === '..') {
+                $segments[] = '';
+            }
+            $path = '/' . implode('/', $segments);
+        } elseif (str_starts_with($suffix, '#')) {
+            $suffix = '?' . $url->getQuery() . $suffix;
+        }
+        $origin = $url->withUserInfo('')->withPath('')->withQuery('')->withFragment('');
+
+        return $origin . $path . $suffix;
     }
 
     /**

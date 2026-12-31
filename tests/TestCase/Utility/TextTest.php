@@ -488,6 +488,21 @@ TEXT;
     }
 
     /**
+     * test that wrap() without word wrapping doesn't split multibyte characters
+     */
+    public function testWrapWithoutWordWrapMultibyte(): void
+    {
+        $result = Text::wrap('Příliš žluťoučký kůň', ['width' => 6, 'wordWrap' => false]);
+        $this->assertSame("Příli\nš žlu\nťoučk\ný kůň", $result);
+
+        $result = Text::wrap('日本語テキスト', ['width' => 4, 'wordWrap' => false]);
+        $this->assertSame("日本語\nテキス\nト", $result);
+
+        $result = Text::wrap('', ['width' => 4, 'wordWrap' => false]);
+        $this->assertSame('', $result);
+    }
+
+    /**
      * test wrap() indenting
      */
     public function testWrapIndent(): void

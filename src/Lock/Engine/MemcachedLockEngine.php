@@ -19,6 +19,7 @@ namespace Cake\Lock\Engine;
 use Cake\Core\Exception\CakeException;
 use Cake\Lock\AcquiredLock;
 use Cake\Lock\LockEngine;
+use Cake\Utility\Security;
 use Memcached;
 
 /**
@@ -151,7 +152,7 @@ class MemcachedLockEngine extends LockEngine
         }
 
         // Check if we own the lock
-        if ($value['value'] !== $lock->getToken()) {
+        if (!Security::constantEquals($value['value'], $lock->getToken())) {
             return false;
         }
 
@@ -189,7 +190,7 @@ class MemcachedLockEngine extends LockEngine
 
         // Verify ownership first
         $value = $this->_memcached->get($key);
-        if ($value !== $lock->getToken()) {
+        if (!Security::constantEquals($value, $lock->getToken())) {
             return false;
         }
 

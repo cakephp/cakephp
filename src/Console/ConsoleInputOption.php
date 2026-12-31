@@ -161,7 +161,7 @@ class ConsoleInputOption
     {
         $default = '';
         $short = '';
-        if ($this->_default && $this->_default !== true) {
+        if ($this->_default !== null && !is_bool($this->_default) && $this->_default !== '') {
             $default = sprintf(' <comment>(default: %s)</comment>', $this->_default);
         }
         if ($this->_choices) {

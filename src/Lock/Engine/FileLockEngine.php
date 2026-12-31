@@ -18,6 +18,7 @@ namespace Cake\Lock\Engine;
 
 use Cake\Lock\AcquiredLock;
 use Cake\Lock\LockEngine;
+use Cake\Utility\Security;
 
 /**
  * File-based lock engine using flock().
@@ -27,14 +28,14 @@ use Cake\Lock\LockEngine;
  * deployments but NOT for distributed systems.
  *
  * Note: This engine does not support TTL-based automatic expiration.
- * Locks are held until explicitly released, the acquired lock is destroyed,
- * or the process terminates. A cleanup mechanism is provided for stale lock files.
+ * The OS releases the lock when the last descriptor for the locked handle
+ * closes, even if the worker is killed. Normal release keeps the file for reuse.
  *
  * ### Configuration options:
  *
  * - `path`: Directory path for lock files (default: system temp directory)
  * - `prefix`: Prefix for lock file names (default: 'lock_')
- * - `ttl`: Default TTL for stale file cleanup (default: 300)
+ * - `ttl`: Default TTL for lock metadata (default: 300)
  */
 class FileLockEngine extends LockEngine
 {
@@ -99,16 +100,13 @@ class FileLockEngine extends LockEngine
      * Uses flock() with LOCK_EX | LOCK_NB for non-blocking exclusive lock.
      *
      * @param string $resource The resource identifier to lock.
-     * @param int $ttl Time-to-live in seconds (used for stale file cleanup).
+     * @param int $ttl Time-to-live in seconds for the lock metadata.
      * @return \Cake\Lock\AcquiredLock|null Returns an AcquiredLock on success, null on failure.
      */
     public function acquire(string $resource, int $ttl = 300): ?AcquiredLock
     {
         $file = $this->getLockFile($resource);
         $token = $this->generateToken();
-
-        // Clean up stale lock file if it exists and is old
-        $this->cleanupStaleLock($file, $ttl);
 
         $handle = fopen($file, 'c+');
         if ($handle === false) {
@@ -141,25 +139,6 @@ class FileLockEngine extends LockEngine
     }
 
     /**
-     * Clean up a stale lock file if it's older than TTL.
-     *
-     * @param string $file The lock file path.
-     * @param int $ttl TTL in seconds.
-     */
-    protected function cleanupStaleLock(string $file, int $ttl): void
-    {
-        if (!file_exists($file)) {
-            return;
-        }
-
-        $mtime = filemtime($file);
-        if ($mtime !== false && (time() - $mtime) > $ttl) {
-            // phpcs:disable Generic.PHP.NoSilencedErrors.Discouraged
-            @unlink($file);
-        }
-    }
-
-    /**
      * Release a lock.
      *
      * @param \Cake\Lock\AcquiredLock $lock The lock instance to release.
@@ -180,7 +159,7 @@ class FileLockEngine extends LockEngine
         $content = stream_get_contents($handle);
         if ($content !== false) {
             $data = json_decode($content, true);
-            if (isset($data['token']) && $data['token'] !== $lock->getToken()) {
+            if (isset($data['token']) && !Security::constantEquals($data['token'], $lock->getToken())) {
                 fclose($handle);
                 unset($this->_handles[$resource]);
 
@@ -188,14 +167,10 @@ class FileLockEngine extends LockEngine
             }
         }
 
-        // Close handle to release the advisory lock.
+        // Another worker may already have the file open. Unlinking it would
+        // let a third worker lock a different file at the same path.
         fclose($handle);
         unset($this->_handles[$resource]);
-
-        // Remove lock file
-        $file = $this->getLockFile($resource);
-        // phpcs:disable Generic.PHP.NoSilencedErrors.Discouraged
-        @unlink($file);
 
         return true;
     }
@@ -257,9 +232,6 @@ class FileLockEngine extends LockEngine
         assert($data !== false);
         fwrite($handle, $data);
         fflush($handle);
-
-        // Touch the file to update mtime for stale detection
-        touch($this->getLockFile($resource));
 
         return true;
     }
