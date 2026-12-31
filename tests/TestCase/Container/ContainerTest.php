@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Container;
 
 use BadMethodCallException;
+use Cake\Container\Argument\Literal\CallableArgument;
+use Cake\Container\Argument\Literal\ObjectArgument;
 use Cake\Container\Container;
 use Cake\Container\ContainerAwareTrait;
 use Cake\Container\Definition\Definition;
@@ -16,7 +18,9 @@ use Cake\Container\ServiceProvider\AbstractServiceProvider;
 use Cake\Test\TestCase\Container\Asset\Bar;
 use Cake\Test\TestCase\Container\Asset\BarInterface;
 use Cake\Test\TestCase\Container\Asset\Foo;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
 class ContainerTest extends TestCase
 {
@@ -123,6 +127,62 @@ class ContainerTest extends TestCase
         $container = new Container();
         $this->expectException(ContainerException::class);
         $container->addScoped('invalid', $this->createStub(DefinitionInterface::class));
+    }
+
+    /**
+     * @return array<string, array{mixed}>
+     */
+    public static function scopedInstanceProvider(): array
+    {
+        return [
+            'instance' => [new stdClass()],
+            'definition' => [new Definition('context', new stdClass())],
+            'argument' => [new ObjectArgument(new stdClass())],
+            'literal callable' => [new CallableArgument(static fn(): stdClass => new stdClass())],
+        ];
+    }
+
+    #[DataProvider('scopedInstanceProvider')]
+    public function testScopedDefinitionRejectsInstances(mixed $concrete): void
+    {
+        $container = new Container();
+        try {
+            $container->addScoped('context', $concrete);
+            $this->fail('Expected scoped instance to be rejected');
+        } catch (ContainerException $exception) {
+            $this->assertStringContainsString('class name or factory', $exception->getMessage());
+        }
+        $this->assertFalse($container->hasDefinition('context'));
+    }
+
+    public function testScopedDefinitionRejectsReplacementInstance(): void
+    {
+        $container = new Container();
+        $definition = $container->addScoped('context', stdClass::class);
+        try {
+            $definition->setConcrete(new stdClass());
+            $this->fail('Expected scoped instance to be rejected');
+        } catch (ContainerException) {
+            $this->assertSame(stdClass::class, $definition->getConcrete());
+        }
+    }
+
+    public function testScopedFactories(): void
+    {
+        $container = new Container();
+        $container->addScoped('closure', static fn(): stdClass => new stdClass());
+        $container->addScoped('invokable', new class {
+            public function __invoke(): stdClass
+            {
+                return new stdClass();
+            }
+        });
+        foreach (['closure', 'invokable'] as $id) {
+            $first = $container->get($id);
+            $this->assertSame($first, $container->get($id));
+            $container->resetScope();
+            $this->assertNotSame($first, $container->get($id));
+        }
     }
 
     public function testRestoreTemporaryDefinitions(): void

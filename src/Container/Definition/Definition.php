@@ -102,10 +102,30 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
 
     /**
      * @internal
+     * @throws \Cake\Container\Exception\ContainerException When the definition holds an existing instance.
      */
     public function setScoped(): void
     {
+        $this->assertRecreatable($this->concrete);
         $this->scoped = true;
+    }
+
+    /**
+     * Reject instances because resetting the scope could not replace them.
+     */
+    private function assertRecreatable(mixed $concrete): void
+    {
+        $isFactory = !$concrete instanceof LiteralArgumentInterface && is_callable($concrete);
+        if ($concrete instanceof ArgumentInterface) {
+            $concrete = $concrete->getValue();
+        }
+        if (is_object($concrete) && !$isFactory) {
+            throw new ContainerException(sprintf(
+                'Scoped service `%s` cannot use an existing `%s` instance. Use a class name or factory instead.',
+                $this->alias,
+                get_debug_type($concrete),
+            ));
+        }
     }
 
     /**
@@ -154,6 +174,9 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
      */
     public function setConcrete(mixed $concrete): DefinitionInterface
     {
+        if ($this->scoped) {
+            $this->assertRecreatable($concrete);
+        }
         $this->concrete = $concrete;
         $this->resolved = null;
 

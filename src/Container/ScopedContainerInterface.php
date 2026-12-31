@@ -10,6 +10,8 @@ interface ScopedContainerInterface extends ContainerInterface
 {
     /**
      * Share a service until the next reset. Use a class name or factory to create fresh instances.
+     *
+     * @throws \Cake\Container\Exception\ContainerException When given an existing instance.
      */
     public function addScoped(string $id, mixed $concrete = null): DefinitionInterface;
 
