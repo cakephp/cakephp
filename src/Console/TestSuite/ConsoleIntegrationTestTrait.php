@@ -29,6 +29,7 @@ use Cake\Console\TestSuite\Constraint\ExitCode;
 use Cake\Core\ConsoleApplicationInterface;
 use Cake\Core\TestSuite\ContainerStubTrait;
 use Cake\Error\Debugger;
+use Closure;
 use PHPUnit\Framework\Attributes\After;
 
 /**
@@ -71,6 +72,18 @@ trait ConsoleIntegrationTestTrait
     protected ?StubConsoleInput $_in = null;
 
     /**
+     * Factory used to create the ConsoleIo passed to commands.
+     *
+     * @var (\Closure(\Cake\Console\TestSuite\StubConsoleOutput, \Cake\Console\TestSuite\StubConsoleOutput, \Cake\Console\TestSuite\StubConsoleInput): \Cake\Console\ConsoleIo)|null
+     */
+    protected ?Closure $consoleIoFactory = null;
+
+    /**
+     * ConsoleIo used by the last `exec()` call.
+     */
+    protected ?ConsoleIo $consoleIo = null;
+
+    /**
      * Runs CLI integration test
      *
      * @param string $command Command to run
@@ -91,10 +104,14 @@ trait ConsoleIntegrationTestTrait
         $this->_err->clear();
 
         $args = $this->commandStringToArgs("cake {$command}");
-        $io = new ConsoleIo($this->_out, $this->_err, $this->_in);
+        if ($this->consoleIoFactory !== null) {
+            $this->consoleIo = ($this->consoleIoFactory)($this->_out, $this->_err, $this->_in);
+        } else {
+            $this->consoleIo = new ConsoleIo($this->_out, $this->_err, $this->_in);
+        }
 
         try {
-            $this->_exitCode = $runner->run($args, $io);
+            $this->_exitCode = $runner->run($args, $this->consoleIo);
         } catch (MissingConsoleInputException $e) {
             $messages = $this->_out->messages();
             if ($messages !== []) {
@@ -104,6 +121,85 @@ trait ConsoleIntegrationTestTrait
         } catch (StopException $exception) {
             $this->_exitCode = $exception->getCode();
         }
+    }
+
+    /**
+     * Replace the ConsoleIo passed to commands by `exec()`.
+     *
+     * The factory receives the output, error output and input stubs and must
+     * return a ConsoleIo that uses them, otherwise output assertions and
+     * interactive input will not work:
+     *
+     * ```
+     * $this->mockConsoleIo(function ($out, $err, $in) {
+     *     $io = Mockery::mock(ConsoleIo::class, [$out, $err, $in])->makePartial();
+     *     $io->shouldReceive('createFile')->andReturn(false);
+     *
+     *     return $io;
+     * });
+     * $this->exec('generate');
+     * $this->assertExitError();
+     * ```
+     *
+     * Return a `StubConsoleIo` (or a mock of it) to keep `getCreatedFiles()` working.
+     * Replaces any factory set by an earlier `mockConsoleIo()` or `mockCreateFile()` call.
+     *
+     * @param \Closure(\Cake\Console\TestSuite\StubConsoleOutput, \Cake\Console\TestSuite\StubConsoleOutput, \Cake\Console\TestSuite\StubConsoleInput): \Cake\Console\ConsoleIo $factory
+     *   ConsoleIo factory.
+     * @return void
+     * @since 5.5.0
+     */
+    public function mockConsoleIo(Closure $factory): void
+    {
+        $this->consoleIoFactory = $factory;
+    }
+
+    /**
+     * Record files created with `ConsoleIo::createFile()` instead of writing them to disk.
+     *
+     * Use `getCreatedFiles()` after `exec()` to inspect the files a command created:
+     *
+     * ```
+     * $this->mockCreateFile();
+     * $this->exec('generate');
+     *
+     * $files = $this->getCreatedFiles();
+     * $this->assertCount(2, $files);
+     * ```
+     *
+     * Existing files are not checked, so no overwrite prompt is shown.
+     * This is a shortcut for `mockConsoleIo()` returning a `StubConsoleIo`.
+     *
+     * @return void
+     * @since 5.5.0
+     */
+    public function mockCreateFile(): void
+    {
+        $this->mockConsoleIo(function (
+            StubConsoleOutput $out,
+            StubConsoleOutput $err,
+            StubConsoleInput $in,
+        ): ConsoleIo {
+            return new StubConsoleIo($out, $err, $in);
+        });
+    }
+
+    /**
+     * Get the files created during the last `exec()` call.
+     *
+     * Returns an empty list unless the ConsoleIo is a `StubConsoleIo`,
+     * as set up by `mockCreateFile()`.
+     *
+     * @return list<array{path: string, contents: string}>
+     * @since 5.5.0
+     */
+    public function getCreatedFiles(): array
+    {
+        if (!$this->consoleIo instanceof StubConsoleIo) {
+            return [];
+        }
+
+        return $this->consoleIo->getCreatedFiles();
     }
 
     /**
@@ -118,6 +214,8 @@ trait ConsoleIntegrationTestTrait
         $this->_out = null;
         $this->_err = null;
         $this->_in = null;
+        $this->consoleIoFactory = null;
+        $this->consoleIo = null;
     }
 
     /**
