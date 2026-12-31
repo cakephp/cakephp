@@ -859,4 +859,52 @@ class SessionTest extends TestCase
         $this->expectException(CakeException::class);
         $session->setSessionLifetime(3600); // 60*60
     }
+
+    public function testRequestResetterClearsData(): void
+    {
+        $session = new Session();
+        $session->write('user', 'first visitor');
+        Session::requestResetter()();
+
+        $this->assertFalse(isset($_SESSION));
+        $this->assertNull(new Session()->read('user'));
+    }
+
+    /**
+     * Native sessions need a process that has not sent any output yet.
+     */
+    public function testRequestResetterDetachesNativeSession(): void
+    {
+        $script = <<<'PHP'
+            require $argv[1];
+            ini_set('session.save_path', $argv[2]);
+            ini_set('session.use_cookies', '0');
+            ini_set('session.cache_limiter', '');
+            session_start();
+            $first = session_id();
+            $_SESSION['user'] = 'first visitor';
+            Cake\Http\Session::requestResetter()();
+            $status = session_status();
+            session_start();
+            echo json_encode([$status === PHP_SESSION_NONE, session_id() !== $first, $_SESSION]);
+            session_write_close();
+            session_id($first);
+            session_start();
+            echo json_encode($_SESSION);
+            PHP;
+        $path = TMP . uniqid('session_scope_');
+        mkdir($path);
+        try {
+            $command = [PHP_BINARY, '-r', $script, '--', ROOT . '/vendor/autoload.php', $path];
+            $process = proc_open($command, [1 => ['pipe', 'w']], $pipes);
+            $this->assertIsResource($process);
+            $output = stream_get_contents($pipes[1]);
+            proc_close($process);
+        } finally {
+            array_map(unlink(...), glob($path . '/*') ?: []);
+            rmdir($path);
+        }
+
+        $this->assertSame('[true,true,[]]{"user":"first visitor"}', $output);
+    }
 }
