@@ -116,6 +116,16 @@ class TableSchemaTest extends TestCase
         $this->assertFalse($col->getNull());
     }
 
+    public function testSpatialOptionsAreLimitedToSpatialTypes(): void
+    {
+        $table = new TableSchema('places');
+        $table->addColumn('title', ['type' => 'string', 'spatialType' => 'geometry', 'srid' => 4326]);
+        $column = $table->getColumn('title');
+
+        $this->assertArrayNotHasKey('spatialType', $column);
+        $this->assertArrayNotHasKey('srid', $column);
+    }
+
     /**
      * Test hasColumn() method.
      */

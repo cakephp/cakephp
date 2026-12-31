@@ -46,7 +46,8 @@ class Column
      * @param bool|null $unsigned Whether the column is unsigned
      * @param string|null $collate Collation for the column
      * @param int|null $srid SRID for geometry fields
-     * @param string|null $geometryType Geometry type for geometry fields (e.g., Point, Polygon)
+     * @param string|null $geometryType PostGIS shape type for pg_spatial columns
+     * @param string|null $spatialType Spatial database type, geometry or geography
      * @param string|null $baseType The basic schema type if the column type is a complex/custom type.
      * @param bool|null $fixed Whether the column is fixed-length (BINARY vs VARBINARY)
      * @param string|null $charset Character set for the column
@@ -68,6 +69,7 @@ class Column
         protected ?string $collate = null,
         protected ?int $srid = null,
         protected ?string $geometryType = null,
+        protected ?string $spatialType = null,
         protected ?string $baseType = null,
         protected ?bool $fixed = null,
         protected ?string $charset = null,
@@ -78,8 +80,8 @@ class Column
      * Re-initializes nullable properties that may be absent when unserializing
      * column data produced by an older CakePHP version.
      *
-     * Nullable column attributes were added incrementally (e.g. `geometryType`
-     * and `fixed` after `Column` first shipped). A serialized payload created
+     * Nullable column attributes were added incrementally (e.g. `spatialType` and
+     * `fixed` after `Column` first shipped). A serialized payload created
      * before a given promoted property existed does not contain it, and PHP does
      * not apply the promoted default on the unserialize path. Reading such a
      * property would otherwise fail with "Typed property ...::$fixed must not be
@@ -100,6 +102,7 @@ class Column
         $this->collate ??= null;
         $this->srid ??= null;
         $this->geometryType ??= null;
+        $this->spatialType ??= null;
         $this->baseType ??= null;
         $this->fixed ??= null;
         $this->charset ??= null;
@@ -524,9 +527,9 @@ class Column
     }
 
     /**
-     * Sets the geometry type for geometry fields.
+     * Sets the PostGIS shape type for pg_spatial columns.
      *
-     * @param string $geometryType Geometry type (e.g., Point, Polygon)
+     * @param string $geometryType Shape type (e.g., MultiPoint, CircularString)
      * @return $this
      */
     public function setGeometryType(string $geometryType)
@@ -537,11 +540,32 @@ class Column
     }
 
     /**
-     * Gets the geometry type for geometry fields.
+     * Gets the PostGIS shape type for pg_spatial columns.
      */
     public function getGeometryType(): ?string
     {
         return $this->geometryType;
+    }
+
+    /**
+     * Sets the spatial database type, geometry or geography.
+     *
+     * @param string $spatialType Spatial database type
+     * @return $this
+     */
+    public function setSpatialType(string $spatialType)
+    {
+        $this->spatialType = $spatialType;
+
+        return $this;
+    }
+
+    /**
+     * Gets the spatial database type, geometry or geography.
+     */
+    public function getSpatialType(): ?string
+    {
+        return $this->spatialType;
     }
 
     /**
@@ -597,6 +621,7 @@ class Column
             'collate',
             'srid',
             'geometryType',
+            'spatialType',
             'increment',
             'generated',
             'fixed',
@@ -632,7 +657,7 @@ class Column
     /**
      * Convert an index into an array that is compatible with the Column constructor.
      *
-     * @return array{name: ?string, baseType: ?string, type: string, length: ?int, null: ?bool, default: mixed, generated: ?string, unsigned: ?bool, onUpdate: ?string, charset: ?string, collate: ?string, precision: ?int, srid: ?int, comment: ?string, autoIncrement: bool, identity: bool, fixed: ?bool, geometryType?: ?string}
+     * @return array{name: ?string, baseType: ?string, type: string, length: ?int, null: ?bool, default: mixed, generated: ?string, unsigned: ?bool, onUpdate: ?string, charset: ?string, collate: ?string, precision: ?int, srid: ?int, comment: ?string, autoIncrement: bool, identity: bool, fixed: ?bool, geometryType?: ?string, spatialType?: ?string}
      */
     public function toArray(): array
     {
@@ -667,9 +692,11 @@ class Column
             'fixed' => $this->getFixed(),
         ];
 
-        // Only include geometryType when set (for PostGIS reflection)
         if ($this->getGeometryType() !== null) {
             $result['geometryType'] = $this->getGeometryType();
+        }
+        if ($this->getSpatialType() !== null) {
+            $result['spatialType'] = $this->getSpatialType();
         }
 
         return $result;

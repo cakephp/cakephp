@@ -218,11 +218,11 @@ class SqlserverSchemaDialect extends SchemaDialect
             return ['type' => TableSchemaInterface::TYPE_UUID];
         }
         if ($col === 'geometry') {
-            return ['type' => TableSchemaInterface::TYPE_GEOMETRY];
+            // Geometry can hold any shape, but we map it to a geometry type for simplicity.
+            return ['type' => TableSchemaInterface::TYPE_POINT, 'spatialType' => 'geometry'];
         }
         if ($col === 'geography') {
-            // SQLserver only has one generic geometry type that
-            // we map to point.
+            // Geography can hold any shape, but we map it to a point for simplicity.
             return ['type' => TableSchemaInterface::TYPE_POINT];
         }
 
@@ -650,14 +650,17 @@ class SqlserverSchemaDialect extends SchemaDialect
             TableSchemaInterface::TYPE_UUID => ' UNIQUEIDENTIFIER',
             TableSchemaInterface::TYPE_NATIVE_UUID => ' UNIQUEIDENTIFIER',
             TableSchemaInterface::TYPE_JSON => ' NVARCHAR(MAX)',
-            TableSchemaInterface::TYPE_GEOMETRY => ' GEOMETRY',
+            TableSchemaInterface::TYPE_GEOMETRY => ' GEOGRAPHY',
             TableSchemaInterface::TYPE_POINT => ' GEOGRAPHY',
             TableSchemaInterface::TYPE_LINESTRING => ' GEOGRAPHY',
             TableSchemaInterface::TYPE_POLYGON => ' GEOGRAPHY',
         ];
 
         $foundType = false;
-        if (isset($typeMap[$column['type']])) {
+        if (isset($column['spatialType'])) {
+            $out .= ' ' . strtoupper($column['spatialType']);
+            $foundType = true;
+        } elseif (isset($typeMap[$column['type']])) {
             $out .= $typeMap[$column['type']];
             $foundType = true;
         }
