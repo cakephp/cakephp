@@ -26,6 +26,7 @@ use Cake\ORM\Exception\MissingTableClassException;
 use Cake\ORM\Query\QueryFactory;
 use Cake\ORM\Table;
 use Cake\Utility\Inflector;
+use LogicException;
 
 use function Cake\Core\pluginSplit;
 
@@ -299,6 +300,18 @@ class TableLocator extends AbstractLocator implements LocatorInterface
         $class = $options['className'];
 
         return new $class($options);
+    }
+
+    /**
+     * @internal
+     */
+    public function forRequest(): static
+    {
+        if ($this->instances !== []) {
+            throw new LogicException('The worker table locator must use configuration instead of preloaded tables.');
+        }
+
+        return clone $this;
     }
 
     /**

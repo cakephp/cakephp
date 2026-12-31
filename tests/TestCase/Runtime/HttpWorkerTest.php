@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Runtime;
 
 use Cake\Container\ScopedContainerInterface;
+use Cake\Controller\ComponentRegistry;
+use Cake\Core\BasePlugin;
 use Cake\Core\Configure;
 use Cake\Database\Connection;
 use Cake\Datasource\ConnectionManager;
@@ -17,9 +19,15 @@ use Cake\Http\ServerRequest;
 use Cake\Http\ServerRequestFactory;
 use Cake\Http\Session;
 use Cake\I18n\I18n;
+use Cake\ORM\Locator\LocatorInterface;
+use Cake\ORM\Locator\TableContainer;
+use Cake\ORM\Locator\TableLocator;
+use Cake\ORM\Table;
+use Cake\ORM\TableRegistry;
 use Cake\Routing\Router;
 use Cake\Runtime\HttpWorker;
 use Cake\TestSuite\TestCase;
+use LogicException;
 use Mockery;
 use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
@@ -29,6 +37,120 @@ use WeakReference;
 
 class HttpWorkerTest extends TestCase
 {
+    protected function application(): MiddlewareApplication
+    {
+        return new class ('', new EventManager()) extends MiddlewareApplication {
+            public function bootstrap(): void
+            {
+            }
+        };
+    }
+
+    public function testWorkerHasOnlyScopedDispatch(): void
+    {
+        $worker = new HttpWorker($this->application());
+        $this->assertIsNotCallable([$worker, 'run']);
+        $this->assertIsNotCallable([$worker, 'emit']);
+    }
+
+    public function testRejectOuterTransaction(): void
+    {
+        $worker = new HttpWorker($this->application());
+        $connection = ConnectionManager::get('test');
+        $connection->begin();
+        try {
+            $this->expectException(LogicException::class);
+            $worker->serve(new ServerRequest(), static function (): void {
+            });
+        } finally {
+            $this->assertTrue($connection->inTransaction());
+            $connection->rollback(true);
+        }
+    }
+
+    public function testRejectUnsupportedLocators(): void
+    {
+        $original = TableRegistry::getTableLocator();
+        $tables = new TableLocator();
+        $tables->set('Posts', new Table(['alias' => 'Posts']));
+        try {
+            foreach ([$tables, Mockery::mock(LocatorInterface::class)] as $locator) {
+                TableRegistry::setTableLocator($locator);
+                try {
+                    $worker = new HttpWorker($this->application());
+                    $worker->serve(new ServerRequest(), static function (): void {
+                    });
+                    $this->fail('Expected unsafe table locator to be rejected');
+                } catch (LogicException $exception) {
+                    $this->assertStringContainsString('locator', $exception->getMessage());
+                }
+            }
+        } finally {
+            TableRegistry::setTableLocator($original);
+        }
+    }
+
+    public function testWorkerBindingsAndDelegates(): void
+    {
+        $app = $this->application();
+        $container = $app->getContainer();
+        $definition = $container->addShared(ComponentRegistry::class);
+        $delegate = new TableContainer();
+        $container->delegate($delegate);
+        $worker = new HttpWorker($app);
+        for ($i = 0; $i < 2; $i++) {
+            $worker->serve(new ServerRequest(), function () use ($delegate): void {
+                $this->assertSame(TableRegistry::getTableLocator(), $delegate->getTableLocator());
+            });
+            $this->assertSame($definition, $container->extend(ComponentRegistry::class));
+            $this->assertFalse($container->hasDefinition(ServerRequest::class));
+        }
+    }
+
+    public function testBootstrapRoutesAreIndependent(): void
+    {
+        $app = $this->application();
+        $plugin = new BasePlugin(['name' => 'Example']);
+        $app->addPlugin($plugin);
+        Router::createRouteBuilder()->connect('/test', ['controller' => 'Tests'], ['_name' => 'test']);
+        $worker = new HttpWorker($app);
+        $worker->serve(new ServerRequest(), static function () use ($plugin): void {
+            Router::routes()[0]->setMethods(['POST']);
+            $plugin->disable('routes');
+        });
+        $worker->serve(new ServerRequest(), function () use ($plugin): void {
+            $this->assertTrue($plugin->isEnabled('routes'));
+            $this->assertArrayNotHasKey('_method', Router::routes()[0]->defaults);
+        });
+    }
+
+    public function testCloseReplacedAndReopenedSessions(): void
+    {
+        $app = new class ('') extends MiddlewareApplication {
+            public Session $replacement;
+
+            public function bootstrap(): void
+            {
+            }
+
+            public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
+            {
+                return $middlewareQueue->add(function ($request, $handler) {
+                    $this->replacement->start();
+
+                    return $handler->handle($request->withAttribute('session', $this->replacement));
+                });
+            }
+        };
+        $app->replacement = new Session();
+        $worker = new HttpWorker($app);
+        $worker->serve(new ServerRequest(), function () use ($app): void {
+            $this->assertFalse($app->replacement->started());
+            $app->replacement->start();
+        });
+        $this->assertFalse($app->replacement->started());
+    }
+
     public function testConnectionAliasesAreRestoredAfterFailure(): void
     {
         $app = new class ('') extends MiddlewareApplication {
@@ -111,13 +233,19 @@ class HttpWorkerTest extends TestCase
             public function bootstrap(): void
             {
                 $this->registerEvents();
+                $this->getEventManager()->on('Server.terminate', static function ($event): void {
+                    $event->stopPropagation();
+                });
+                $this->getEventManager()->dispatch('Server.terminate');
             }
         };
         $app->listener = $listener::class;
         $container = $app->getContainer();
         $this->assertInstanceOf(ScopedContainerInterface::class, $container);
         $container->addScoped($listener::class);
+        $bootstrap = $container->get($listener::class);
         $worker = new HttpWorker($app);
+        $this->assertSame(1, $bootstrap->calls);
         for ($i = 0; $i < 3; $i++) {
             $worker->serve(new ServerRequest(), static function () use ($container, &$current, $listener): void {
                 $current = $container->get($listener::class);
@@ -244,6 +372,7 @@ class HttpWorkerTest extends TestCase
         foreach (['middleware', 'emitter'] as $failure) {
             $session = Mockery::mock(Session::class);
             $session->expects('close')->once();
+            $session->allows('started')->andReturn(false);
             $request = new ServerRequest(['session' => $session]);
             if ($failure === 'middleware') {
                 $request = $request->withHeader('X-Fail', '1');

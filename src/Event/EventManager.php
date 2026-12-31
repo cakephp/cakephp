@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 namespace Cake\Event;
 
+use Cake\Container\ContainerInterface;
 use Closure;
 use InvalidArgumentException;
 
@@ -61,39 +62,65 @@ class EventManager implements EventManagerInterface
      */
     protected bool $trackEvents = false;
 
-    /**
-     * @var list<class-string<\Cake\Event\EventListenerInterface>>
-     */
-    private array $deferredListeners;
+    private bool $collectingListeners;
 
     /**
-     * Collect declarative listeners during worker bootstrap for resolution inside each request.
+     * @var array<int, array<string, array>>
+     */
+    private array $workerHandlers;
+
+    /**
+     * Register worker listeners in bootstrap order and return their scope cleanup.
      *
      * @internal
-     * @return list<class-string<\Cake\Event\EventListenerInterface>>
+     * @return \Closure(): void
      */
-    public function collectListeners(Closure $bootstrap): array
+    public function collectListeners(Closure $bootstrap): Closure
     {
-        $this->deferredListeners = [];
+        $this->collectingListeners = true;
+        $this->workerHandlers = [];
         try {
             $bootstrap();
-
-            return $this->deferredListeners;
         } finally {
-            unset($this->deferredListeners);
+            unset($this->collectingListeners);
         }
+
+        return function (): void {
+            $this->workerHandlers = [];
+        };
     }
 
     /**
+     * Keep each handler's position and priority while releasing its subscriber between requests.
+     *
      * @internal
      * @param class-string<\Cake\Event\EventListenerInterface> $listener Listener class.
      */
-    public function deferListener(string $listener): bool
+    public function registerWorkerListener(string $listener, ContainerInterface $container): bool
     {
-        if (!isset($this->deferredListeners)) {
+        if (!isset($this->collectingListeners)) {
             return false;
         }
-        $this->deferredListeners[] = $listener;
+        $resolve = function () use ($container, $listener): array {
+            $subscriber = $container->get($listener);
+            $handlers = [];
+            foreach ($subscriber->implementedEvents() as $key => $config) {
+                $handlers[$key] = $this->normalizeHandlers($subscriber, $config);
+            }
+
+            return $handlers;
+        };
+        $id = count($this->workerHandlers);
+        $this->workerHandlers[$id] = $resolve();
+        foreach ($this->workerHandlers[$id] as $key => $entries) {
+            foreach ($entries as $index => $entry) {
+                $callback = function (...$args) use ($id, $resolve, $key, $index): void {
+                    $this->workerHandlers[$id] ??= $resolve();
+                    $this->workerHandlers[$id][$key][$index]['callable'](...$args);
+                };
+                $this->on($key, $callback, $entry['settings']);
+            }
+        }
 
         return true;
     }

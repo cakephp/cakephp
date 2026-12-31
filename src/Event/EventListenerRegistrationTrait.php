@@ -52,7 +52,7 @@ trait EventListenerRegistrationTrait
                 ));
             }
 
-            if ($eventManager instanceof EventManager && $eventManager->deferListener($listener)) {
+            if ($eventManager instanceof EventManager && $eventManager->registerWorkerListener($listener, $container)) {
                 continue;
             }
 

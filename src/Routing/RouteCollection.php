@@ -80,6 +80,28 @@ class RouteCollection
     protected array $extensions = [];
 
     /**
+     * Copy each route once, keeping the lookup indexes consistent.
+     *
+     * @internal
+     */
+    public function forRequest(): static
+    {
+        $copy = clone $this;
+        $routes = [];
+        $duplicate = static function (Route $route) use (&$routes): Route {
+            return $routes[spl_object_id($route)] ??= clone $route;
+        };
+        $copy->named = array_map($duplicate, $this->named);
+        foreach (['routeTable', 'staticPaths', 'paths'] as $index) {
+            foreach ($this->{$index} as $key => $entries) {
+                $copy->{$index}[$key] = array_map($duplicate, $entries);
+            }
+        }
+
+        return $copy;
+    }
+
+    /**
      * Add a route to the collection.
      *
      * @param \Cake\Routing\Route\Route $route The route object to add.

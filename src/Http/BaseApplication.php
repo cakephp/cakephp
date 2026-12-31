@@ -252,6 +252,32 @@ abstract class BaseApplication implements
     }
 
     /**
+     * Restore the bootstrap controller factory and plugin routing hooks after worker dispatch.
+     *
+     * @internal
+     * @return \Closure(): void
+     */
+    public function requestResetter(): Closure
+    {
+        $factory = $this->controllerFactory;
+        $hooks = [];
+        foreach ($this->plugins as $plugin) {
+            $hooks[] = [$plugin, $plugin->isEnabled('routes')];
+        }
+
+        return function () use ($factory, $hooks): void {
+            $this->controllerFactory = $factory;
+            foreach ($hooks as [$plugin, $enabled]) {
+                if ($enabled) {
+                    $plugin->enable('routes');
+                } else {
+                    $plugin->disable('routes');
+                }
+            }
+        };
+    }
+
+    /**
      * Register application events.
      */
     protected function registerEvents(): void
@@ -337,15 +363,15 @@ abstract class BaseApplication implements
         $container->add(ServerRequest::class, $request);
         $container->add(ContainerInterface::class, $container);
 
-        $factory = $this->controllerFactory ?? new ControllerFactory($container);
+        $this->controllerFactory ??= new ControllerFactory($container);
 
         if (Router::getRequest() !== $request) {
             assert($request instanceof ServerRequest);
             Router::setRequest($request);
         }
 
-        $controller = $factory->create($request);
+        $controller = $this->controllerFactory->create($request);
 
-        return $factory->invoke($controller);
+        return $this->controllerFactory->invoke($controller);
     }
 }

@@ -203,7 +203,7 @@ class Router
      */
     public static function requestResetter(): Closure
     {
-        $routes = clone static::$collection;
+        $routes = static::$collection->forRequest();
         $filters = static::$urlFilters;
         $extensions = static::$defaultExtensions;
         $routeClass = static::$defaultRouteClass;
@@ -214,7 +214,7 @@ class Router
             static::$request = null;
             static::$requestContext = $context;
             static::$fullBaseUrl = $base;
-            static::$collection = clone $routes;
+            static::$collection = $routes->forRequest();
             static::$routePaths = [];
             static::$urlFilters = $filters;
             static::$defaultExtensions = $extensions;

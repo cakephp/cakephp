@@ -76,8 +76,10 @@ class Server implements EventDispatcherInterface
 
     /**
      * Run a request against an already bootstrapped application.
+     *
+     * @internal
      */
-    protected function process(
+    public function process(
         ServerRequestInterface $request,
         ?MiddlewareQueue $middlewareQueue = null,
     ): ResponseInterface {

@@ -25,6 +25,7 @@ use Cake\Database\Driver\Sqlite;
 use Cake\Database\Driver\Sqlserver;
 use Cake\Datasource\Exception\MissingDatasourceConfigException;
 use Closure;
+use LogicException;
 
 /**
  * Manages and loads instances of Connection
@@ -53,6 +54,21 @@ class ConnectionManager
      * The ConnectionRegistry used by the manager.
      */
     protected static ConnectionRegistry $registry;
+
+    /**
+     * @internal
+     */
+    public static function assertNoOpenTransactions(): void
+    {
+        if (!isset(static::$registry) || !class_exists(Connection::class)) {
+            return;
+        }
+        foreach (static::$registry as $connection) {
+            if ($connection instanceof Connection && $connection->inTransaction()) {
+                throw new LogicException('Cannot start a worker request inside an existing transaction.');
+            }
+        }
+    }
 
     /**
      * Restore the worker's aliases and roll back unfinished transactions without opening unused connections.

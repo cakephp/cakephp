@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\ORM\Locator;
 
 use Cake\ORM\Table;
+use Cake\ORM\TableRegistry;
 use Psr\Container\ContainerInterface;
 
 /**
@@ -32,6 +33,14 @@ use Psr\Container\ContainerInterface;
 class TableContainer implements ContainerInterface
 {
     use LocatorAwareTrait;
+
+    /**
+     * Follow changes to the global locator unless an explicit locator was supplied.
+     */
+    public function getTableLocator(): LocatorInterface
+    {
+        return $this->tableLocator ?? TableRegistry::getTableLocator();
+    }
 
     /**
      * @inheritDoc
