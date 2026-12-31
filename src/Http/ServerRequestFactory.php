@@ -52,7 +52,8 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
         }
 
         $server = $source->getServerParams();
-        $paths = UriFactory::marshalUriAndBase($source->getUri(), $server);
+        $original = $source->getUri();
+        $paths = UriFactory::marshalUriAndBase($original, $server);
         $uri = $paths['uri'];
         // PSR-7 middleware may have removed or replaced headers since the request was created.
         foreach ($server as $key => $value) {
@@ -89,14 +90,24 @@ class ServerRequestFactory implements ServerRequestFactoryInterface
             $protocol = $protocol[0];
         }
         $request = $request->withBody($source->getBody())
-            ->withProtocolVersion($protocol)
-            ->withRequestTarget($server['REQUEST_URI']);
+            ->withProtocolVersion($protocol);
+        // Ordinary targets follow the normalized URI. Preserve explicit and special targets.
+        $target = $original->getPath();
+        if ($target === '') {
+            $target = '/';
+        }
+        if ($original->getQuery() !== '') {
+            $target .= '?' . $original->getQuery();
+        }
+        if ($server['REQUEST_URI'] !== $target) {
+            $request = $request->withRequestTarget($server['REQUEST_URI']);
+        }
         foreach ($source->getHeaders() as $name => $values) {
             $request = $request->withHeader($name, $values);
         }
         foreach ($source->getAttributes() as $name => $value) {
             // These attributes are managed by CakePHP and must match its session and URI.
-            if (!in_array($name, ['session', 'flash', 'here'], true)) {
+            if (!in_array($name, ['session', 'flash', 'here', 'base', 'webroot'], true)) {
                 $request = $request->withAttribute($name, $value);
             }
         }

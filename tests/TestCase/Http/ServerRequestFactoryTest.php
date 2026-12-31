@@ -60,14 +60,14 @@ class ServerRequestFactoryTest extends TestCase
             'getUri' => new Uri(new Rfc3986Uri('https://example.org/shop/articles/42')),
             'getServerParams' => [],
             'getHeaders' => [],
-            'getRequestTarget' => '/shop/articles/42',
             'getBody' => new ServerRequest(['input' => ''])->getBody(),
             'getParsedBody' => ['_method' => 'DELETE', 'id' => 42],
             'getQueryParams' => [],
             'getCookieParams' => [],
-            'getAttributes' => [],
+            'getAttributes' => ['base' => '', 'webroot' => '/'],
             'getUploadedFiles' => [],
         ]);
+        $source->allows('getRequestTarget')->andReturn('/shop/articles/42', '/shop/articles/42', '*');
         $source->allows('getProtocolVersion')->andReturn('1.1', '2.0', '3.0');
         $server = $_SERVER;
         $_SERVER['HTTP_X_REQUESTED_WITH'] = 'XMLHttpRequest';
@@ -78,6 +78,7 @@ class ServerRequestFactoryTest extends TestCase
                 $this->assertSame('POST', $request->getEnv('ORIGINAL_REQUEST_METHOD'));
                 $this->assertSame(['id' => 42], $request->getParsedBody());
                 $this->assertSame('/articles/42', $request->getUri()->getPath());
+                $this->assertSame($protocol === '3' ? '*' : '/articles/42', $request->getRequestTarget());
                 $this->assertSame('/shop', $request->getAttribute('base'));
                 $this->assertSame('/shop/', $request->getAttribute('webroot'));
                 $this->assertSame($protocol, $request->getProtocolVersion());
