@@ -527,14 +527,11 @@ class Client implements EventDispatcherInterface, ClientInterface
                         ->withoutHeader('Cookie');
                 }
 
-                $status = $response->getStatusCode();
-                $changeToGet = match ($request->getMethod()) {
-                    Request::METHOD_GET, Request::METHOD_HEAD => false,
-                    // Browsers change POST to GET for 301 and 302 too. Only 307 and 308 repeat the request.
-                    Request::METHOD_POST => $status <= Response::STATUS_SEE_OTHER,
-                    default => $status === Response::STATUS_SEE_OTHER,
-                };
-                if ($changeToGet) {
+                // A 303 response asks for a GET request (RFC 9110, section 15.4.4). The other ones repeat the request.
+                if (
+                    $response->getStatusCode() === Response::STATUS_SEE_OTHER &&
+                    !in_array($request->getMethod(), [Request::METHOD_GET, Request::METHOD_HEAD], true)
+                ) {
                     $request = $request
                         ->withMethod(Request::METHOD_GET)
                         ->withBody((new StreamFactory())->createStream())

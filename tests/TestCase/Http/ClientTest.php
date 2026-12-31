@@ -929,8 +929,8 @@ class ClientTest extends TestCase
     /**
      * Test the method, the body and its headers after a redirect.
      */
-    #[TestWith([301, 'POST', 'GET'])]
-    #[TestWith([302, 'POST', 'GET'])]
+    #[TestWith([301, 'POST', 'POST'])]
+    #[TestWith([302, 'POST', 'POST'])]
     #[TestWith([303, 'POST', 'GET'])]
     #[TestWith([307, 'POST', 'POST'])]
     #[TestWith([308, 'POST', 'POST'])]
