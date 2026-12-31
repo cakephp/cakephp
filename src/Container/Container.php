@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Cake\Container;
 
+use Cake\Container\Definition\Definition;
 use Cake\Container\Definition\DefinitionAggregate;
 use Cake\Container\Definition\DefinitionAggregateInterface;
 use Cake\Container\Definition\DefinitionInterface;
@@ -14,6 +15,7 @@ use Cake\Container\Inflector\InflectorInterface;
 use Cake\Container\ServiceProvider\ServiceProviderAggregate;
 use Cake\Container\ServiceProvider\ServiceProviderAggregateInterface;
 use Cake\Container\ServiceProvider\ServiceProviderInterface;
+use Closure;
 use Psr\Container\ContainerInterface as PsrContainerInterface;
 
 class Container implements ContainerInterface
@@ -59,6 +61,71 @@ class Container implements ContainerInterface
         $concrete ??= $id;
 
         return $this->definitions->addShared($id, $concrete);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function addScoped(string $id, mixed $concrete = null): DefinitionInterface
+    {
+        $definition = $concrete instanceof Definition ? $concrete : new Definition($id, $concrete);
+        $definition->setScoped();
+
+        return $this->definitions->addShared($id, $definition);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function requestResetter(): Closure
+    {
+        // Load provider definitions now, otherwise shared services from lazy providers would be
+        // removed with the request. Explicit registrations keep precedence over providers.
+        $explicit = iterator_to_array($this->definitions);
+        $this->providers->registerAll();
+        foreach ($explicit as $id => $definition) {
+            $this->definitions->add($id, $definition);
+        }
+
+        $definitions = clone $this->definitions;
+        $providers = clone $this->providers;
+        $inflectors = clone $this->inflectors;
+        $delegates = $this->delegates;
+        $delegateResetters = [];
+        foreach ($delegates as $delegate) {
+            if ($delegate instanceof ContainerInterface) {
+                $delegateResetters[] = $delegate->requestResetter();
+            }
+        }
+        $this->releaseScope();
+
+        return function () use ($definitions, $providers, $inflectors, $delegates, $delegateResetters): void {
+            $this->definitions = $definitions;
+            $this->providers = $providers;
+            $this->inflectors = $inflectors;
+            $this->delegates = $delegates;
+            $this->releaseScope();
+            foreach ($delegateResetters as $resetDelegate) {
+                $resetDelegate();
+            }
+        };
+    }
+
+    /**
+     * Release scoped and cached autowired instances.
+     */
+    protected function releaseScope(): void
+    {
+        foreach ($this->definitions as $definition) {
+            if ($definition instanceof Definition) {
+                $definition->releaseScoped();
+            }
+        }
+        foreach ($this->delegates as $delegate) {
+            if ($delegate instanceof ReflectionContainer) {
+                $delegate->clear();
+            }
+        }
     }
 
     /**
