@@ -39,6 +39,7 @@ use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use TestApp\Model\Entity\ArticlesTag;
 use function Cake\Collection\collection;
 
@@ -63,6 +64,8 @@ class BelongsToManyTest extends TestCase
         'core.BinaryUuidItemsBinaryUuidTags',
         'core.CompositeKeyArticles',
         'core.CompositeKeyArticlesTags',
+        'core.Posts',
+        'core.PolymorphicTagged',
     ];
 
     /**
@@ -905,6 +908,96 @@ class BelongsToManyTest extends TestCase
         $this->assertCount(3, $fresh->tags, 'Records should be in db');
 
         $this->assertNotEmpty($tags->get(2), 'Unlinked tag should still exist');
+    }
+
+    /**
+     * Get a Posts table that shares its junction table with Articles.
+     *
+     * @param array<string, mixed> $options Additional association options.
+     */
+    protected function postsWithPolymorphicTags(array $options = []): Table
+    {
+        $posts = $this->getTableLocator()->get('Posts');
+        $posts->belongsToMany('Tags', $options + [
+            'through' => 'PolymorphicTagged',
+            'foreignKey' => 'foreign_key',
+            'conditions' => ['PolymorphicTagged.foreign_model' => 'Posts'],
+        ]);
+
+        return $posts;
+    }
+
+    /**
+     * Get the links in the polymorphic junction table as `model:source:tag`.
+     *
+     * @return array<string>
+     */
+    protected function polymorphicLinks(): array
+    {
+        return $this->getTableLocator()->get('PolymorphicTagged')->find()
+            ->all()
+            ->map(fn($link) => "{$link->foreign_model}:{$link->foreign_key}:{$link->tag_id}")
+            ->toList();
+    }
+
+    /**
+     * Test that cascading deletes keep the links of other models in a shared junction table.
+     */
+    #[TestWith([false])]
+    #[TestWith([true])]
+    public function testCascadeDeleteWithJunctionConditions(bool $cascadeCallbacks): void
+    {
+        $posts = $this->postsWithPolymorphicTags(['cascadeCallbacks' => $cascadeCallbacks]);
+
+        $this->assertTrue($posts->delete($posts->get(1)));
+        $this->assertSame(['Articles:1:1'], $this->polymorphicLinks());
+    }
+
+    /**
+     * Test that deleting a target record still removes its links to all models.
+     */
+    public function testCascadeDeleteGeneratedAssociationWithJunctionConditions(): void
+    {
+        $association = $this->postsWithPolymorphicTags()->getAssociation('Tags');
+        assert($association instanceof BelongsToMany);
+        $association->junction();
+        $tags = $association->getTarget();
+        $this->assertTrue($tags->hasAssociation('Posts'));
+
+        $this->assertTrue($tags->delete($tags->get(1)));
+        $this->assertSame([], $this->polymorphicLinks());
+    }
+
+    /**
+     * Test that unlink() keeps the links of other models in a shared junction table.
+     */
+    public function testUnlinkWithJunctionConditions(): void
+    {
+        $posts = $this->postsWithPolymorphicTags();
+        $tags = $posts->getAssociation('Tags');
+
+        $this->assertTrue($tags->unlink($posts->get(1), [$tags->get(1)]));
+        $this->assertSame(['Articles:1:1'], $this->polymorphicLinks());
+    }
+
+    /**
+     * Test that a link is saved when another model with the same id already has it.
+     */
+    public function testSaveNewLinkWithJunctionConditions(): void
+    {
+        $posts = $this->postsWithPolymorphicTags();
+        $junction = $this->getTableLocator()->get('PolymorphicTagged');
+        $junction->deleteAll(['foreign_model' => 'Posts']);
+        $junction->getEventManager()->on(
+            'Model.beforeSave',
+            function (EventInterface $event, EntityInterface $link): void {
+                $link->set('foreign_model', 'Posts');
+            },
+        );
+
+        $post = $posts->patchEntity($posts->get(1), ['tags' => ['_ids' => [1]]]);
+        $this->assertNotFalse($posts->save($post));
+        $this->assertEqualsCanonicalizing(['Articles:1:1', 'Posts:1:1'], $this->polymorphicLinks());
     }
 
     /**

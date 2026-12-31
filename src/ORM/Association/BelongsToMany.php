@@ -139,6 +139,14 @@ class BelongsToMany extends Association
     protected ?array $_junctionConditions = null;
 
     /**
+     * Whether this association was generated as the inverse of another one.
+     *
+     * Its conditions describe the links of one source only, but a deleted record can also be
+     * linked to other sources. Cascading deletes have to remove all of these links.
+     */
+    protected bool $_generated = false;
+
+    /**
      * Order in which target records should be returned
      *
      * @var \Cake\Database\ExpressionInterface|\Closure|array<\Cake\Database\ExpressionInterface|string>|string|null
@@ -333,7 +341,7 @@ class BelongsToMany extends Association
             ]);
         }
         if (!$target->hasAssociation($sAlias)) {
-            $target->belongsToMany($sAlias, [
+            $inverse = $target->belongsToMany($sAlias, [
                 'sourceTable' => $target,
                 'targetTable' => $source,
                 'foreignKey' => $this->getTargetForeignKey(),
@@ -342,6 +350,7 @@ class BelongsToMany extends Association
                 'conditions' => $this->getConditions(),
                 'strategy' => $this->_strategy,
             ]);
+            $inverse->_generated = true;
         }
     }
 
@@ -586,6 +595,9 @@ class BelongsToMany extends Association
 
         if ($bindingKeys) {
             $conditions = array_combine($foreignKeys, $entity->extract($bindingKeys));
+        }
+        if (!$this->_generated) {
+            $conditions += $this->junctionFieldConditions();
         }
 
         $table = $this->junction();
@@ -1054,6 +1066,25 @@ class BelongsToMany extends Association
     }
 
     /**
+     * Return the conditions on fields of the junction table.
+     *
+     * Unlike junctionConditions(), this leaves out operators such as `OR`, as they can contain
+     * fields of the target table. That makes these conditions usable in queries without a join.
+     *
+     * @return array<string, mixed>
+     */
+    protected function junctionFieldConditions(): array
+    {
+        $alias = $this->_junctionAssociationName() . '.';
+
+        return array_filter(
+            $this->junctionConditions(),
+            fn(string $field): bool => str_starts_with($field, $alias),
+            ARRAY_FILTER_USE_KEY,
+        );
+    }
+
+    /**
      * Proxies the finding operation to the target table's find method
      * and modifies the query accordingly based of this association
      * configuration.
@@ -1425,7 +1456,8 @@ class BelongsToMany extends Association
             /** @var \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface> $unionQuery */
             $unionQuery = $hasMany->find()
                 ->where(array_combine($foreignKey, $sourceKey))
-                ->where(array_combine($assocForeignKey, $key));
+                ->where(array_combine($assocForeignKey, $key))
+                ->where($this->junctionFieldConditions());
 
             $unions[] = $unionQuery;
         }
