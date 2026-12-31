@@ -37,6 +37,8 @@ class DatabaseSession extends AbstractSession
      */
     protected Table $table;
 
+    protected ?string $model = null;
+
     /**
      * Number of seconds to mark the session as expired
      */
@@ -54,16 +56,25 @@ class DatabaseSession extends AbstractSession
         if (isset($config['tableLocator'])) {
             $this->setTableLocator($config['tableLocator']);
         }
-        $tableLocator = $this->getTableLocator();
-
-        if (empty($config['model'])) {
-            $config = $tableLocator->exists('Sessions') ? [] : ['table' => 'sessions', 'allowFallbackClass' => true];
-            $this->table = $tableLocator->get('Sessions', $config);
-        } else {
-            $this->table = $tableLocator->get($config['model']);
-        }
-
+        $this->model = $config['model'] ?? null;
         $this->timeout = (int)ini_get('session.gc_maxlifetime');
+    }
+
+    /**
+     * Resolve the table only once the worker has installed the request locator.
+     */
+    protected function getTable(): Table
+    {
+        if (isset($this->table)) {
+            return $this->table;
+        }
+        $locator = $this->getTableLocator();
+        if ($this->model !== null) {
+            return $this->table = $locator->get($this->model);
+        }
+        $options = $locator->exists('Sessions') ? [] : ['table' => 'sessions', 'allowFallbackClass' => true];
+
+        return $this->table = $locator->get('Sessions', $options);
     }
 
     /**
@@ -86,10 +97,10 @@ class DatabaseSession extends AbstractSession
      */
     public function validateId(string $id): bool
     {
-        $pkField = $this->table->getPrimaryKey();
+        $pkField = $this->getTable()->getPrimaryKey();
         assert(is_string($pkField));
 
-        return $this->table->exists([$pkField => $id]);
+        return $this->getTable()->exists([$pkField => $id]);
     }
 
     /**
@@ -100,9 +111,9 @@ class DatabaseSession extends AbstractSession
      */
     public function read(string $id): string|false
     {
-        $pkField = $this->table->getPrimaryKey();
+        $pkField = $this->getTable()->getPrimaryKey();
         assert(is_string($pkField));
-        $result = $this->table
+        $result = $this->getTable()
             ->unhydratedFind()
             ->select(['data'])
             ->where([$pkField => $id])
@@ -139,14 +150,14 @@ class DatabaseSession extends AbstractSession
         }
 
         /** @var string $pkField */
-        $pkField = $this->table->getPrimaryKey();
-        $session = $this->table->newEntity([
+        $pkField = $this->getTable()->getPrimaryKey();
+        $session = $this->getTable()->newEntity([
             $pkField => $id,
             'data' => $data,
             'expires' => (int)$this->currentTime() + $this->timeout,
         ], ['patchableFields' => [$pkField => true]]);
 
-        return (bool)$this->table->save($session);
+        return (bool)$this->getTable()->save($session);
     }
 
     /**
@@ -158,8 +169,8 @@ class DatabaseSession extends AbstractSession
     public function destroy(string $id): bool
     {
         /** @var string $pkField */
-        $pkField = $this->table->getPrimaryKey();
-        $this->table->deleteAll([$pkField => $id]);
+        $pkField = $this->getTable()->getPrimaryKey();
+        $this->getTable()->deleteAll([$pkField => $id]);
 
         return true;
     }
@@ -172,6 +183,6 @@ class DatabaseSession extends AbstractSession
      */
     public function gc(int $max_lifetime): int|false
     {
-        return $this->table->deleteAll(['expires' => lessThan((int)$this->currentTime())]);
+        return $this->getTable()->deleteAll(['expires' => lessThan((int)$this->currentTime())]);
     }
 }

@@ -63,7 +63,10 @@ class DatabaseSessionTest extends TestCase
     public function testConstructionSettings(): void
     {
         $this->getTableLocator()->clear();
-        new DatabaseSession();
+        $handler = new DatabaseSession();
+        $this->assertFalse($this->getTableLocator()->exists('Sessions'));
+        $handler->read('missing');
+        $this->assertTrue($this->getTableLocator()->exists('Sessions'));
 
         $session = $this->getTableLocator()->get('Sessions');
         $this->assertInstanceOf(Table::class, $session);
