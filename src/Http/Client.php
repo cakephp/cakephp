@@ -526,6 +526,22 @@ class Client implements EventDispatcherInterface, ClientInterface
                         ->withoutHeader('Authorization')
                         ->withoutHeader('Cookie');
                 }
+
+                $status = $response->getStatusCode();
+                $changeToGet = match ($request->getMethod()) {
+                    Request::METHOD_GET, Request::METHOD_HEAD => false,
+                    // Browsers change POST to GET for 301 and 302 too. Only 307 and 308 repeat the request.
+                    Request::METHOD_POST => $status <= Response::STATUS_SEE_OTHER,
+                    default => $status === Response::STATUS_SEE_OTHER,
+                };
+                if ($changeToGet) {
+                    $request = $request
+                        ->withMethod(Request::METHOD_GET)
+                        ->withBody((new StreamFactory())->createStream())
+                        ->withoutHeader('Content-Type')
+                        ->withoutHeader('Content-Length')
+                        ->withoutHeader('Content-Encoding');
+                }
                 $request = $request->withUri($locationUri);
                 $request = $this->_cookies->addToRequest($request, []);
             }
