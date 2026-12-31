@@ -99,6 +99,11 @@ class ConsoleIo
     protected bool $interactive = true;
 
     /**
+     * Whether the last read reached the end of the input.
+     */
+    private bool $endOfInput = false;
+
+    /**
      * Constructor
      *
      * @param \Cake\Console\ConsoleOutput|null $out A ConsoleOutput object for stdout.
@@ -456,6 +461,7 @@ class ConsoleIo
      * @param array<string>|string $options Array or string of options.
      * @param string|null $default Default input value.
      * @return string Either the default value, or the user-provided input.
+     * @throws \Cake\Console\Exception\StopException When there is no input to read and no valid default.
      */
     public function askChoice(string $prompt, array|string $options, ?string $default = null): string
     {
@@ -475,8 +481,12 @@ class ConsoleIo
             array_map('strtoupper', $options),
             $options,
         );
-        $in = '';
+        $in = $this->_getInput($prompt, $printOptions, $default);
         while ($in === '' || !in_array($in, $options, true)) {
+            // Asking again can't give another answer, e.g. in cron jobs or with `--quiet`.
+            if (!$this->interactive || $this->endOfInput) {
+                $this->abort("`{$prompt}` needs an answer, but there is no input to read.");
+            }
             $in = $this->_getInput($prompt, $printOptions, $default);
         }
 
@@ -508,6 +518,7 @@ class ConsoleIo
         }
         $this->_out->write('<question>' . $prompt . "</question>{$optionsText}\n{$defaultText}> ", 0);
         $result = $this->_in->read();
+        $this->endOfInput = $result === null;
 
         $result = $result === null ? '' : trim($result);
         if ($default !== null && $result === '') {
