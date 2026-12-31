@@ -925,4 +925,41 @@ class EventManagerTest extends TestCase
         $returnValue = $eventManager->unsetEventList();
         $this->assertSame($eventManager, $returnValue);
     }
+
+    public function testRequestResetter(): void
+    {
+        $calls = [];
+        $manager = new EventManager();
+        $manager->setEventList(new EventList());
+        $bootstrap = function () use (&$calls): void {
+            $calls[] = 'bootstrap';
+        };
+        $manager->on('Scope.test', $bootstrap);
+        $manager->dispatch('Scope.boot');
+        $reset = $manager->requestResetter();
+
+        $manager->off('Scope.test', $bootstrap);
+        $manager->on('Scope.test', function () use (&$calls): void {
+            $calls[] = 'request';
+        });
+        $manager->dispatch('Scope.test');
+        $manager->trackEvents(false);
+        $reset();
+
+        $this->assertTrue($manager->isTrackingEvents());
+        $this->assertCount(1, $manager->getEventList());
+        $this->assertTrue($manager->getEventList()->hasEvent('Scope.boot'));
+        $manager->dispatch('Scope.test');
+        $this->assertSame(['request', 'bootstrap'], $calls);
+    }
+
+    public function testRequestResetterRestoresGlobalManager(): void
+    {
+        $original = EventManager::instance();
+        $reset = $original->requestResetter();
+        EventManager::instance(new EventManager());
+        $reset();
+
+        $this->assertSame($original, EventManager::instance());
+    }
 }
