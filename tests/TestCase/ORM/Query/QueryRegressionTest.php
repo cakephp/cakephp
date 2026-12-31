@@ -509,10 +509,12 @@ class QueryRegressionTest extends TestCase
 
         $resultA = $articles->find()
             ->contain(['ArticlesTags.Authors', 'Authors'])
+            ->orderBy(['Articles.id' => 'ASC', 'ArticlesTags.tag_id' => 'ASC'])
             ->first();
 
         $resultB = $articles->find()
             ->contain(['Authors', 'ArticlesTags.Authors'])
+            ->orderBy(['Articles.id' => 'ASC', 'ArticlesTags.tag_id' => 'ASC'])
             ->first();
 
         $this->assertEquals($resultA->author, $resultB->author);

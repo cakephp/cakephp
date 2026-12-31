@@ -231,8 +231,14 @@ class TranslateBehaviorEavTest extends TestCase
 
         $results = $table->find()
             ->select(['id', 'title', 'body'])
-            ->contain(['Comments' => ['fields' => ['article_id', 'comment']]])
+            ->contain([
+                'Comments' => [
+                    'fields' => ['article_id', 'comment'],
+                    'sort' => ['Comments.id' => 'ASC'],
+                ],
+            ])
             ->enableHydration(false)
+            ->orderByAsc('Articles.id')
             ->toArray();
 
         $expected = [

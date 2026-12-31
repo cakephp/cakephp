@@ -1387,7 +1387,8 @@ class SelectQueryTest extends TestCase
 
         $results = $query
             ->select()
-            ->contain('Tags')
+            ->contain(['Tags' => ['sort' => ['Tags.id' => 'ASC']]])
+            ->orderBy(['Articles.id' => 'ASC'])
             ->toArray();
 
         $first = $results[0];

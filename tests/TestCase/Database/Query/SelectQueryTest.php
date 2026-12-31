@@ -2646,6 +2646,9 @@ class SelectQueryTest extends TestCase
         $result = $query->execute();
         $rows3 = $result->fetchAll();
         $this->assertCount(self::COMMENT_COUNT + self::ARTICLE_COUNT, $rows3);
+        // The rows of a union have no guaranteed order.
+        sort($rows);
+        sort($rows3);
         $this->assertEquals($rows, $rows3);
         $result->closeCursor();
     }
