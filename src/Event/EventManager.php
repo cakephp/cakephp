@@ -19,6 +19,7 @@ namespace Cake\Event;
 use Cake\Container\ContainerInterface;
 use Closure;
 use InvalidArgumentException;
+use WeakMap;
 
 /**
  * The event manager is responsible for keeping track of event listeners, passing the correct
@@ -70,6 +71,11 @@ class EventManager implements EventManagerInterface
     private array $workerHandlers;
 
     /**
+     * @var \WeakMap<\Closure, \Closure(): \Closure>
+     */
+    private WeakMap $workerCallbacks;
+
+    /**
      * Register worker listeners in bootstrap order and return their scope cleanup.
      *
      * @internal
@@ -114,10 +120,16 @@ class EventManager implements EventManagerInterface
         $this->workerHandlers[$id] = $resolve();
         foreach ($this->workerHandlers[$id] as $key => $entries) {
             foreach ($entries as $index => $entry) {
-                $callback = function (...$args) use ($id, $resolve, $key, $index): void {
+                $handler = function () use ($id, $resolve, $key, $index): Closure {
                     $this->workerHandlers[$id] ??= $resolve();
-                    $this->workerHandlers[$id][$key][$index]['callable'](...$args);
+
+                    return $this->workerHandlers[$id][$key][$index]['callable'];
                 };
+                $callback = static function (...$args) use ($handler): void {
+                    $handler()(...$args);
+                };
+                $this->workerCallbacks ??= new WeakMap();
+                $this->workerCallbacks[$callback] = $handler;
                 $this->on($key, $callback, $entry['settings']);
             }
         }
@@ -234,7 +246,8 @@ class EventManager implements EventManagerInterface
         $callable = $callable(...);
         foreach ($this->listeners[$eventKey] as $priority => $callables) {
             foreach ($callables as $k => $callback) {
-                if ($callback['callable'] == $callable) {
+                $handler = $this->workerCallbacks[$callback['callable']] ?? null;
+                if ($callback['callable'] == $callable || ($handler !== null && $handler() == $callable)) {
                     unset($this->listeners[$eventKey][$priority][$k]);
                     break;
                 }

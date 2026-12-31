@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Cake\Runtime;
 
+use Cake\Container\ContainerInterface;
 use Cake\Container\ScopedContainerInterface;
 use Cake\Controller\ComponentRegistry;
 use Cake\Core\Configure;
@@ -60,8 +61,11 @@ class HttpWorker
             throw new LogicException('HTTP workers require a scoped container.');
         }
         $this->container = $container;
-        ($this->resetListeners)();
-        $container->resetScope();
+        try {
+            $container->resetScope();
+        } finally {
+            ($this->resetListeners)();
+        }
         $this->resetRouter = Router::requestResetter();
     }
 
@@ -81,17 +85,25 @@ class HttpWorker
             throw new LogicException('HTTP workers require a CakePHP table locator.');
         }
         $locator = $tables->forRequest();
-        $restore = $this->container->preserveDefinitions(ServerRequest::class, ComponentRegistry::class);
+        $restore = $this->container->preserveDefinitions(
+            ServerRequest::class,
+            ComponentRegistry::class,
+            ContainerInterface::class,
+        );
         $resetApp = $this->app->requestResetter();
-        $aliases = ConnectionManager::aliases();
+        $resetConnections = ConnectionManager::requestResetter();
         $config = Configure::read();
         $locale = I18n::getLocale();
         $events = EventManager::instance();
         $manager = $this->app->getEventManager();
         $sessions = [];
+        $track = static function (Session $session) use (&$sessions): void {
+            $sessions[spl_object_id($session)] = $session;
+        };
         $server = new Server($this->app);
         $this->busy = true;
         try {
+            Session::trackStarted($track);
             $global = EventManager::instance($this->requestManager($events));
             assert($manager instanceof EventManager);
             $this->app->setEventManager($manager === $events ? $global : $this->requestManager($manager));
@@ -103,16 +115,16 @@ class HttpWorker
                 $request = ServerRequestFactory::fromPsr7($request);
             }
             Router::setRequest($request);
-            $this->container->add(ServerRequest::class, $request);
-            $sessions[] = $request->getSession();
+            $this->container->add(ServerRequest::class, Router::getRequest(...))->setShared(false);
+            $track($request->getSession());
             try {
                 $response = $server->process($request);
             } finally {
                 $effective = Router::getRequest()?->getSession();
-                if ($effective !== null && $effective !== $sessions[0]) {
-                    array_unshift($sessions, $effective);
+                if ($effective !== null) {
+                    $track($effective);
                 }
-                $this->closeSessions($sessions);
+                $this->closeSessions(array_reverse($sessions));
             }
             $send ??= new ResponseEmitter()->emit(...);
             $send($response);
@@ -126,6 +138,7 @@ class HttpWorker
                     $this->closeSessions($active);
                 }
             } finally {
+                Session::trackStarted(null);
                 ($this->resetListeners)();
                 $restore();
                 $resetApp();
@@ -137,7 +150,7 @@ class HttpWorker
                 Configure::write($config);
                 I18n::setLocale($locale);
                 unset($_SESSION);
-                ConnectionManager::resetRequest($aliases);
+                $resetConnections();
             }
             // A failed reset leaves this worker unavailable for subsequent requests.
             $this->busy = false;

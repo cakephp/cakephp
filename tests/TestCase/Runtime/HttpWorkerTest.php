@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Cake\Test\TestCase\Runtime;
 
+use Cake\Container\ContainerInterface;
+use Cake\Container\ResetInterface;
 use Cake\Container\ScopedContainerInterface;
 use Cake\Controller\ComponentRegistry;
 use Cake\Core\BasePlugin;
@@ -94,14 +96,17 @@ class HttpWorkerTest extends TestCase
     {
         $app = $this->application();
         $container = $app->getContainer();
+        $binding = $container->addShared(ContainerInterface::class, $container);
         $definition = $container->addShared(ComponentRegistry::class);
         $delegate = new TableContainer();
         $container->delegate($delegate);
         $worker = new HttpWorker($app);
         for ($i = 0; $i < 2; $i++) {
-            $worker->serve(new ServerRequest(), function () use ($delegate): void {
+            $worker->serve(new ServerRequest(), function () use ($delegate, $container): void {
+                $container->add(ContainerInterface::class, $container);
                 $this->assertSame(TableRegistry::getTableLocator(), $delegate->getTableLocator());
             });
+            $this->assertSame($binding, $container->extend(ContainerInterface::class));
             $this->assertSame($definition, $container->extend(ComponentRegistry::class));
             $this->assertFalse($container->hasDefinition(ServerRequest::class));
         }
@@ -129,6 +134,8 @@ class HttpWorkerTest extends TestCase
         $app = new class ('') extends MiddlewareApplication {
             public Session $replacement;
 
+            public Session $intermediate;
+
             public function bootstrap(): void
             {
             }
@@ -136,19 +143,96 @@ class HttpWorkerTest extends TestCase
             public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
             {
                 return $middlewareQueue->add(function ($request, $handler) {
+                    $this->intermediate->start();
+
+                    return $handler->handle($request->withAttribute('session', $this->intermediate));
+                })->add(function ($request, $handler) {
                     $this->replacement->start();
 
                     return $handler->handle($request->withAttribute('session', $this->replacement));
                 });
             }
         };
+        $app->intermediate = new Session();
         $app->replacement = new Session();
         $worker = new HttpWorker($app);
         $worker->serve(new ServerRequest(), function () use ($app): void {
+            $this->assertFalse($app->intermediate->started());
             $this->assertFalse($app->replacement->started());
             $app->replacement->start();
         });
         $this->assertFalse($app->replacement->started());
+    }
+
+    public function testRequestConnectionsCanBeReconfigured(): void
+    {
+        $worker = new HttpWorker($this->application());
+        try {
+            for ($i = 0; $i < 2; $i++) {
+                $worker->serve(new ServerRequest(), function (): void {
+                    $connection = Mockery::mock(Connection::class);
+                    $connection->allows('inTransaction')->andReturn(false);
+                    ConnectionManager::setConfig('tenant', $connection);
+                    $this->assertSame($connection, ConnectionManager::get('tenant'));
+                });
+            }
+        } finally {
+            ConnectionManager::drop('tenant');
+        }
+    }
+
+    public function testRequestConnectionCleanupContinuesAfterRollbackFailure(): void
+    {
+        $worker = new HttpWorker($this->application());
+        $first = Mockery::mock(Connection::class);
+        $second = Mockery::mock(Connection::class);
+        $first->allows('inTransaction')->andReturn(true);
+        $second->allows('inTransaction')->andReturn(true);
+        $first->expects('rollback')->with(true)->andThrow(new RuntimeException('rollback failed'));
+        $second->expects('rollback')->with(true)->andReturn(true);
+        try {
+            $worker->serve(new ServerRequest(), static function () use ($first, $second): void {
+                ConnectionManager::setConfig('tenant', $first);
+                ConnectionManager::setConfig('otherTenant', $second);
+                ConnectionManager::get('tenant');
+                ConnectionManager::get('otherTenant');
+            });
+            $this->fail('Expected rollback failure.');
+        } catch (RuntimeException $exception) {
+            $this->assertSame('rollback failed', $exception->getMessage());
+            $this->assertNull(ConnectionManager::getConfig('tenant'));
+            $this->assertNull(ConnectionManager::getConfig('otherTenant'));
+        } finally {
+            ConnectionManager::drop('tenant');
+            ConnectionManager::drop('otherTenant');
+        }
+    }
+
+    public function testEarlyResponseUsesForwardedRequest(): void
+    {
+        $app = new class ('') extends MiddlewareApplication {
+            public ServerRequest $resolved;
+
+            public function bootstrap(): void
+            {
+            }
+
+            public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
+            {
+                return $middlewareQueue
+                    ->add(static fn($request, $handler) => $handler->handle($request->withAttribute('identity', 42)))
+                    ->add(function (): Response {
+                        $this->resolved = $this->getContainer()->get(ServerRequest::class);
+
+                        return new Response();
+                    });
+            }
+        };
+        $worker = new HttpWorker($app);
+        $worker->serve(new ServerRequest(), function () use ($app): void {
+            $this->assertSame(42, $app->resolved->getAttribute('identity'));
+            $this->assertSame(Router::getRequest(), $app->resolved);
+        });
     }
 
     public function testConnectionAliasesAreRestoredAfterFailure(): void
@@ -243,14 +327,36 @@ class HttpWorkerTest extends TestCase
         $container = $app->getContainer();
         $this->assertInstanceOf(ScopedContainerInterface::class, $container);
         $container->addScoped($listener::class);
+        $container->addShared('dispatchOnReset', new class ($app) implements ResetInterface {
+            public function __construct(private BaseApplication $app)
+            {
+            }
+
+            public function reset(): void
+            {
+                $this->app->getEventManager()->dispatch('Server.terminate');
+            }
+        });
+        $container->get('dispatchOnReset');
         $bootstrap = $container->get($listener::class);
         $worker = new HttpWorker($app);
-        $this->assertSame(1, $bootstrap->calls);
+        $this->assertSame(2, $bootstrap->calls);
         for ($i = 0; $i < 3; $i++) {
             $worker->serve(new ServerRequest(), static function () use ($container, &$current, $listener): void {
                 $current = $container->get($listener::class);
             });
-            $this->assertSame(1, $current->calls);
+            $this->assertSame(2, $current->calls);
+        }
+        foreach ([true, false] as $subscriber) {
+            $worker->serve(new ServerRequest(), static function () use ($app, $container, &$current, $listener, $subscriber): void {
+                $current = $container->get($listener::class);
+                if ($subscriber) {
+                    $app->getEventManager()->off($current);
+                } else {
+                    $app->getEventManager()->off('Server.terminate', $current->terminate(...));
+                }
+            });
+            $this->assertSame(0, $current->calls);
         }
     }
 

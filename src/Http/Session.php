@@ -20,6 +20,7 @@ use Cake\Core\App;
 use Cake\Core\Exception\CakeException;
 use Cake\Error\Debugger;
 use Cake\Utility\Hash;
+use Closure;
 use InvalidArgumentException;
 use SessionHandlerInterface;
 
@@ -324,6 +325,22 @@ class Session
     }
 
     /**
+     * @var (\Closure(self): void)|null
+     */
+    private static ?Closure $onStart = null;
+
+    /**
+     * Observe sessions during sequential worker dispatch.
+     *
+     * @internal
+     * @param (\Closure(self): void)|null $onStart
+     */
+    public static function trackStarted(?Closure $onStart): void
+    {
+        self::$onStart = $onStart;
+    }
+
+    /**
      * Starts the Session.
      *
      * @return bool True if session was started
@@ -335,6 +352,9 @@ class Session
             return true;
         }
 
+        if (self::$onStart !== null) {
+            (self::$onStart)($this);
+        }
         if ($this->isCLI) {
             $_SESSION = [];
             $this->id('cli');

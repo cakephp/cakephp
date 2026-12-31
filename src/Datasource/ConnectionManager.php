@@ -26,6 +26,7 @@ use Cake\Database\Driver\Sqlserver;
 use Cake\Datasource\Exception\MissingDatasourceConfigException;
 use Closure;
 use LogicException;
+use Throwable;
 
 /**
  * Manages and loads instances of Connection
@@ -71,23 +72,38 @@ class ConnectionManager
     }
 
     /**
-     * Restore the worker's aliases and roll back unfinished transactions without opening unused connections.
+     * Restore connection registrations and roll back unfinished transactions.
      *
      * @internal
-     * @param array<string, string> $aliases Aliases from before the request.
+     * @return \Closure(): void
      */
-    public static function resetRequest(array $aliases): void
+    public static function requestResetter(): Closure
     {
-        static::$aliasMap = $aliases;
-        if (!isset(static::$registry) || !class_exists(Connection::class)) {
-            return;
-        }
+        $aliases = static::$aliasMap;
+        $config = static::$config;
+        static::$registry ??= new ConnectionRegistry();
+        $registry = clone static::$registry;
 
-        foreach (static::$registry as $connection) {
-            if ($connection instanceof Connection && $connection->inTransaction()) {
-                $connection->rollback(true);
+        return static function () use ($aliases, $config, $registry): void {
+            $failure = null;
+            if (class_exists(Connection::class)) {
+                foreach (static::$registry as $connection) {
+                    try {
+                        if ($connection instanceof Connection && $connection->inTransaction()) {
+                            $connection->rollback(true);
+                        }
+                    } catch (Throwable $exception) {
+                        $failure ??= $exception;
+                    }
+                }
             }
-        }
+            static::$aliasMap = $aliases;
+            static::$config = $config;
+            static::$registry = $registry;
+            if ($failure !== null) {
+                throw $failure;
+            }
+        };
     }
 
     /**
