@@ -1361,7 +1361,7 @@ class Validation
             return false;
         }
 
-        return !isset($matches['port']) || $matches['port'] === '' || (int)$matches['port'] <= 65535;
+        return !isset($matches['port']) || $matches['port'] === '' || (int)$matches['port'] <= 65_535;
     }
 
     /**

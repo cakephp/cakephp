@@ -147,8 +147,8 @@ class DefinitionAggregateTest extends TestCase
         $aggregate->add('visible', Foo::class)->addTag('first');
         $aggregate->add('hidden', Bar::class)->addTag('second');
 
-        self::assertTrue($aggregate->hasTag('first'));
-        self::assertFalse($aggregate->hasTag('second'));
+        $this->assertTrue($aggregate->hasTag('first'));
+        $this->assertFalse($aggregate->hasTag('second'));
     }
 
     public function testAggregateCanResolveArrayOfTaggedDefinitions(): void

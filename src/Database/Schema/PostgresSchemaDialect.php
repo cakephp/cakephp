@@ -1094,7 +1094,7 @@ class PostgresSchemaDialect extends SchemaDialect
      */
     protected function lockKeyParts(int $key): array
     {
-        return [($key >> 32) & 0xFFFFFFFF, $key & 0xFFFFFFFF];
+        return [($key >> 32) & 0xFFFF_FFFF, $key & 0xFFFF_FFFF];
     }
 
     /**

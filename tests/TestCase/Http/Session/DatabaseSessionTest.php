@@ -111,7 +111,7 @@ class DatabaseSessionTest extends TestCase
         $this->storage->write('update-me', 'session data');
 
         $result = $this->storage->read('update-me');
-        $this->assertEquals('session data', $result);
+        $this->assertSame('session data', $result);
 
         $this->assertTrue(
             $this->storage->write('update-me', 'updated data'),
@@ -171,7 +171,7 @@ class DatabaseSessionTest extends TestCase
 
         $sessions = $this->getTableLocator()->get('Sessions');
         $record = $sessions->get($id);
-        $this->assertEquals('updated data', stream_get_contents($record->data), 'session should be recreated');
+        $this->assertSame('updated data', stream_get_contents($record->data), 'session should be recreated');
     }
 
     /**

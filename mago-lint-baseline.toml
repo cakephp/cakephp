@@ -55,12 +55,6 @@ message = "Unsafe use of error control operator `@`."
 count = 4
 
 [[issues]]
-file = "src/Command/PluginLoadCommand.php"
-code = "no-error-control-operator"
-message = "Unsafe use of error control operator `@`."
-count = 1
-
-[[issues]]
 file = "src/Command/PluginUnloadCommand.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
@@ -187,10 +181,22 @@ message = "Avoid assignments in conditions."
 count = 1
 
 [[issues]]
+file = "src/Lock/Engine/DatabaseLockEngine.php"
+code = "no-insecure-comparison"
+message = "Insecure comparison of sensitive data."
+count = 2
+
+[[issues]]
+file = "src/Lock/Engine/DatabaseLockEngine.php"
+code = "sensitive-parameter"
+message = "Parameters that may contain sensitive information should be marked with the `#[SensitiveParameter]` attribute."
+count = 1
+
+[[issues]]
 file = "src/Lock/Engine/FileLockEngine.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
-count = 3
+count = 1
 
 [[issues]]
 file = "src/Mailer/Transport/MailTransport.php"
@@ -431,6 +437,12 @@ file = "tests/TestCase/Http/server_mocks.php"
 code = "no-global"
 message = "Unsafe use of `$GLOBALS` variable."
 count = 2
+
+[[issues]]
+file = "tests/TestCase/Lock/Engine/DatabaseLockEngineTest.php"
+code = "no-empty-catch-clause"
+message = "Do not use empty `catch` blocks."
+count = 1
 
 [[issues]]
 file = "tests/TestCase/Lock/Engine/FileLockEngineTest.php"

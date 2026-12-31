@@ -5785,7 +5785,7 @@ class TableTest extends TestCase
 
         $entity = new Entity();
         $queryOptions = array_diff_key($options, ['cache' => true, 'cacheKey' => true]);
-        $query->expects($queryOptions !== [] ? $this->once() : $this->never())->method('applyOptions')
+        $query->expects($queryOptions === [] ? $this->never() : $this->once())->method('applyOptions')
             ->with($queryOptions);
         $query->expects($this->once())->method('where')
             ->with([$table->getAlias() . '.bar' => $primaryKey])

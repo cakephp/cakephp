@@ -167,13 +167,11 @@ trait ConsoleIntegrationTestTrait
      */
     public function mockCreateFile(): void
     {
-        $this->mockConsoleIo(function (
+        $this->mockConsoleIo(fn(
             StubConsoleOutput $out,
             StubConsoleOutput $err,
             StubConsoleInput $in,
-        ): ConsoleIo {
-            return new StubConsoleIo($out, $err, $in);
-        });
+        ): ConsoleIo => new StubConsoleIo($out, $err, $in));
     }
 
     /**

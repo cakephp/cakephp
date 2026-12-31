@@ -262,7 +262,7 @@ class DatabaseLockEngineTest extends TestCase
         // The server may need a moment to clean up the closed session.
         $deadline = microtime(true) + 5;
         while ($this->engine->isLocked('test-resource') && microtime(true) < $deadline) {
-            usleep(50000);
+            usleep(50_000);
         }
         $this->assertFalse($this->engine->isLocked('test-resource'));
     }
@@ -389,7 +389,7 @@ class DatabaseLockEngineTest extends TestCase
 
         $deadline = microtime(true) + 5;
         while ($this->engine->isLocked('test-resource') && microtime(true) < $deadline) {
-            usleep(50000);
+            usleep(50_000);
         }
 
         $this->assertFalse($this->otherEngine->refresh($lock));
@@ -457,9 +457,7 @@ class DatabaseLockEngineTest extends TestCase
             'prefix' => 'cake_test_lock_',
         ]);
 
-        $result = Lock::synchronized('test-resource', function (): bool {
-            return $this->otherEngine->isLocked('test-resource');
-        }, config: 'database_test');
+        $result = Lock::synchronized('test-resource', fn(): bool => $this->otherEngine->isLocked('test-resource'), config: 'database_test');
 
         $this->assertTrue($result);
         $this->assertFalse($this->otherEngine->isLocked('test-resource'));

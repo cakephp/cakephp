@@ -3,7 +3,13 @@
   <file src="src/Collection/CollectionTrait.php">
     <InvalidReturnType>
       <code><![CDATA[\Cake\Collection\CollectionInterface<int, array<mixed>>]]></code>
+      <code><![CDATA[\Cake\Collection\CollectionInterface<int, array<mixed>>]]></code>
     </InvalidReturnType>
+  </file>
+  <file src="src/Utility/Fs/Iterator/DepthFilterIterator.php">
+    <InvalidPropertyAssignmentValue>
+      <code><![CDATA[$current]]></code>
+    </InvalidPropertyAssignmentValue>
   </file>
   <file src="src/View/StringTemplate.php">
     <InvalidArgument>

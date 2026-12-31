@@ -55,7 +55,7 @@ class PostgresSchemaDialectTest extends TestCase
 
         // pg_locks lists the key as two 32 bit halves.
         [, $status] = $dialect->lockStatusSql('lock_name');
-        $this->assertSame([($params[0] >> 32) & 0xFFFFFFFF, $params[0] & 0xFFFFFFFF], $status);
+        $this->assertSame([($params[0] >> 32) & 0xFFFF_FFFF, $params[0] & 0xFFFF_FFFF], $status);
     }
 
     /**

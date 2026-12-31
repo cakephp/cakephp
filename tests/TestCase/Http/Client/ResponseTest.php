@@ -704,7 +704,7 @@ XML;
             'Content-Encoding: gzip',
         ];
         // Output of `gzip hello.txt`
-        $body = base64_decode('H4sICDLUMWsAA2hlbGxvLnR4dADzSM3JyVcozy/KSVEEAJUZhRsMAAAA');
+        $body = base64_decode('H4sICDLUMWsAA2hlbGxvLnR4dADzSM3JyVcozy/KSVEEAJUZhRsMAAAA', true);
         $response = new Response($headers, $body);
         $this->assertSame('Hello world!', $response->getStringBody());
     }
