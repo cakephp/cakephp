@@ -562,4 +562,29 @@ class ConfigureTest extends TestCase
         $this->expectExceptionMessage('Expected configuration key `This.Key.Does.Not.exist` not found');
         Configure::consumeOrFail('This.Key.Does.Not.exist');
     }
+
+    public function testRequestResetter(): void
+    {
+        $displayErrors = ini_get('display_errors');
+        Configure::write('debug', true);
+        Configure::write('Scope', ['kept' => 'original', 'removed' => 1]);
+        $reset = Configure::requestResetter();
+
+        Configure::write('debug', false);
+        Configure::write('Scope.kept', 'changed');
+        Configure::delete('Scope.removed');
+        Configure::write('Scope.added', true);
+        Configure::config('scoped', new PhpConfig());
+        $reset();
+
+        try {
+            $this->assertSame(['kept' => 'original', 'removed' => 1], Configure::read('Scope'));
+            $this->assertTrue(Configure::read('debug'));
+            $this->assertSame('1', ini_get('display_errors'));
+            $this->assertFalse(Configure::isConfigured('scoped'));
+        } finally {
+            Configure::delete('Scope');
+            ini_set('display_errors', (string)$displayErrors);
+        }
+    }
 }

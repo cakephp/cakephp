@@ -21,6 +21,7 @@ use Cake\Core\Configure\ConfigEngineInterface;
 use Cake\Core\Configure\Engine\PhpConfig;
 use Cake\Core\Exception\CakeException;
 use Cake\Utility\Hash;
+use Closure;
 
 /**
  * Configuration class. Used for managing runtime configuration information.
@@ -95,6 +96,29 @@ class Configure
                 ini_set('display_errors', $config['debug'] ? '1' : '0');
             }
         }
+    }
+
+    /**
+     * Capture the current configuration and return a callback that restores it.
+     *
+     * Objects stored in the configuration are kept by reference, so changes made to them remain.
+     *
+     * @return \Closure(): void
+     */
+    public static function requestResetter(): Closure
+    {
+        $values = static::$values;
+        $engines = static::$engines;
+
+        return static function () use ($values, $engines): void {
+            $debug = $values['debug'] ?? null;
+            if ($debug !== (static::$values['debug'] ?? null)) {
+                // Writing the value also restores the `display_errors` setting.
+                static::write('debug', $debug);
+            }
+            static::$values = $values;
+            static::$engines = $engines;
+        };
     }
 
     /**
