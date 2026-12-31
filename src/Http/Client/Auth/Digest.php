@@ -155,11 +155,10 @@ class Digest
             ['auth' => ['type' => null]],
         );
 
-        $header = $response->getHeader('WWW-Authenticate');
-        if (!$header) {
+        $matches = $this->findChallenge($response->getHeader('WWW-Authenticate'));
+        if (!$matches) {
             return [];
         }
-        $matches = HeaderUtility::parseWwwAuthenticate($header[0]);
         $credentials = array_merge($credentials, $matches);
 
         if (($this->isSessAlgorithm || !empty($credentials['qop'])) && empty($credentials['nc'])) {
@@ -167,6 +166,29 @@ class Digest
         }
 
         return $credentials;
+    }
+
+    /**
+     * Find the digest challenge to answer. A server can offer several schemes and algorithms.
+     *
+     * @param array<string> $headers The WWW-Authenticate headers
+     * @return array<string, string> The first challenge with a supported algorithm, or else the first one.
+     */
+    protected function findChallenge(array $headers): array
+    {
+        $first = [];
+        foreach ($headers as $header) {
+            if (!preg_match('/(?:^|,)\s*Digest\s+(.*)$/i', $header, $matches)) {
+                continue;
+            }
+            $challenge = HeaderUtility::parseWwwAuthenticate($matches[1]);
+            if (isset(self::HASH_ALGORITHMS[$challenge['algorithm'] ?? self::ALGO_MD5])) {
+                return $challenge;
+            }
+            $first = $first ?: $challenge;
+        }
+
+        return $first;
     }
 
     /**
@@ -204,10 +226,14 @@ class Digest
             $ha2 = hash($this->hashType, $a2);
             $response = hash($this->hashType, $ha1 . ':' . $credentials['nonce'] . ':' . $ha2);
         } else {
-            if (!in_array($credentials['qop'], [self::QOP_AUTH, self::QOP_AUTH_INT])) {
+            // The server can offer several values, such as "auth,auth-int".
+            $offered = array_map('trim', explode(',', $credentials['qop']));
+            $supported = array_intersect([self::QOP_AUTH, self::QOP_AUTH_INT], $offered);
+            if (!$supported) {
                 throw new InvalidArgumentException('Invalid QOP parameter. Valid types are: ' .
                     implode(',', [self::QOP_AUTH, self::QOP_AUTH_INT]));
             }
+            $credentials['qop'] = reset($supported);
             if ($credentials['qop'] === self::QOP_AUTH_INT) {
                 $a2 = $request->getMethod() . ':' . $path . ':' . hash($this->hashType, (string)$request->getBody());
             }
