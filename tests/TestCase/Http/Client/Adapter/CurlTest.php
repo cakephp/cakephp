@@ -22,6 +22,7 @@ use Cake\Http\Client\Request;
 use Cake\Http\Client\Response;
 use Cake\TestSuite\TestCase;
 use Composer\CaBundle\CaBundle;
+use PHPUnit\Framework\Attributes\TestWith;
 
 /**
  * HTTP curl adapter test.
@@ -230,9 +231,44 @@ class CurlTest extends TestCase
             ],
             CURLOPT_POST => true,
             CURLOPT_CUSTOMREQUEST => 'PUT',
+            CURLOPT_POSTFIELDS => '',
             CURLOPT_CAINFO => $this->caFile,
         ];
         $this->assertSame($expected, $result);
+    }
+
+    /**
+     * Requests without a body must tell curl that the body is empty.
+     */
+    #[TestWith(['POST'])]
+    #[TestWith(['PATCH'])]
+    #[TestWith(['DELETE'])]
+    #[TestWith(['OPTIONS'])]
+    public function testBuildOptionsEmptyBody(string $method): void
+    {
+        $request = new Request('http://localhost/things', $method);
+        $result = $this->curl->buildOptions($request, []);
+
+        $this->assertTrue($result[CURLOPT_POST]);
+        $this->assertSame('', $result[CURLOPT_POSTFIELDS]);
+    }
+
+    /**
+     * CURLOPT_POSTFIELDS would replace a body that is streamed with curl options.
+     */
+    public function testBuildOptionsStreamedBody(): void
+    {
+        $request = new Request('http://localhost/things', 'POST');
+
+        $file = fopen(__FILE__, 'rb');
+        $result = $this->curl->buildOptions($request, ['curl' => [CURLOPT_INFILE => $file]]);
+        $this->assertArrayNotHasKey(CURLOPT_POSTFIELDS, $result);
+        $this->assertSame($file, $result[CURLOPT_INFILE]);
+        fclose($file);
+
+        $callback = fn(): string => '';
+        $result = $this->curl->buildOptions($request, ['curl' => [CURLOPT_READFUNCTION => $callback]]);
+        $this->assertArrayNotHasKey(CURLOPT_POSTFIELDS, $result);
     }
 
     /**
