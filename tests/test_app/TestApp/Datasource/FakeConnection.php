@@ -42,6 +42,16 @@ class FakeConnection implements ConnectionInterface
         throw new RuntimeException('Not implemented');
     }
 
+    public function inTransaction(): bool
+    {
+        return false;
+    }
+
+    public function rollback(?bool $toBeginning = null): bool
+    {
+        return false;
+    }
+
     public function getLogger(): LoggerInterface
     {
         throw new RuntimeException('Not implemented');

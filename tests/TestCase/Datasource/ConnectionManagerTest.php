@@ -511,6 +511,20 @@ class ConnectionManagerTest extends TestCase
         $this->assertSame($dropped, ConnectionManager::get('test_variant'));
     }
 
+    public function testRequestResetterRollsBackCustomConnection(): void
+    {
+        $connection = Mockery::mock(ConnectionInterface::class);
+        $connection->allows('inTransaction')->andReturn(false, true, false);
+        $connection->expects('rollback')->with(true)->andReturn(true);
+        ConnectionManager::setConfig('test_variant', $connection);
+        $this->assertSame($connection, ConnectionManager::get('test_variant'));
+
+        $reset = ConnectionManager::requestResetter();
+        $reset();
+
+        $this->assertSame($connection, ConnectionManager::get('test_variant'));
+    }
+
     public function testRequestResetterKeepsOuterTransaction(): void
     {
         ConnectionManager::setConfig('test_variant', $this->sqliteConfig());

@@ -68,7 +68,10 @@ class ConnectionManager
     {
         $aliasMap = static::$aliasMap;
         $loaded = isset(static::$registry) ? iterator_to_array(static::$registry) : [];
-        $inTransaction = array_filter($loaded, static::inTransaction(...));
+        $inTransaction = array_filter(
+            $loaded,
+            static fn(ConnectionInterface $connection): bool => $connection->inTransaction(),
+        );
         $resetConfig = static::configResetter();
 
         return static function () use ($aliasMap, $loaded, $inTransaction, $resetConfig): void {
@@ -77,9 +80,6 @@ class ConnectionManager
             $broken = [];
             // Connections can be dropped or replaced while their transaction is still open.
             foreach ([...array_values($loaded), ...array_values($current)] as $connection) {
-                if (!class_exists(Connection::class) || !$connection instanceof Connection) {
-                    continue;
-                }
                 // Transactions that were already open belong to the caller.
                 if (in_array($connection, [...$inTransaction, ...$broken], true) || !$connection->inTransaction()) {
                     continue;
@@ -106,16 +106,6 @@ class ConnectionManager
             }
             throw $failure;
         };
-    }
-
-    /**
-     * Check for an open transaction. `cakephp/database` is optional for this package.
-     */
-    protected static function inTransaction(ConnectionInterface $connection): bool
-    {
-        return class_exists(Connection::class)
-            && $connection instanceof Connection
-            && $connection->inTransaction();
     }
 
     /**
