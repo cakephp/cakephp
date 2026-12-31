@@ -75,6 +75,15 @@ class DatabaseSessionTest extends TestCase
         $this->assertSame('sessions', $session->getTable());
     }
 
+    public function testEmptyModelUsesDefaultTable(): void
+    {
+        $this->getTableLocator()->clear();
+        $handler = new DatabaseSession(['model' => '']);
+        $this->assertTrue($handler->write('foo', 'Some value'));
+        $this->assertTrue($this->getTableLocator()->exists('Sessions'));
+        $this->assertSame('Some value', $handler->read('foo'));
+    }
+
     /**
      * test opening the session
      */

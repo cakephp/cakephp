@@ -56,7 +56,7 @@ class DatabaseSession extends AbstractSession
         if (isset($config['tableLocator'])) {
             $this->setTableLocator($config['tableLocator']);
         }
-        $this->model = $config['model'] ?? null;
+        $this->model = empty($config['model']) ? null : $config['model'];
         $this->timeout = (int)ini_get('session.gc_maxlifetime');
     }
 
