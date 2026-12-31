@@ -453,6 +453,24 @@ class TextHelperTest extends TestCase
     }
 
     /**
+     * Test that the link label options apply to every URL in the text.
+     */
+    public function testAutoLinkUrlsLabelOptionsMultipleUrls(): void
+    {
+        $text = 'See https://example.com/first and https://example.com/second';
+
+        $expected = 'See <a href="https://example.com/first">example.com/first</a>'
+            . ' and <a href="https://example.com/second">example.com/second</a>';
+        $result = $this->Text->autoLinkUrls($text, ['stripProtocol' => true]);
+        $this->assertSame($expected, $result);
+
+        $expected = 'See <a href="https://example.com/first" class="link">https://exam...</a>'
+            . ' and <a href="https://example.com/second" class="link">https://exam...</a>';
+        $result = $this->Text->autoLinkUrls($text, ['maxLength' => 15, 'ellipsis' => '...', 'class' => 'link']);
+        $this->assertSame($expected, $result);
+    }
+
+    /**
      * Test autoLinkUrls with the escape option.
      */
     public function testAutoLinkUrlsEscape(): void
