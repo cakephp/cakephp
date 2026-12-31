@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Lock;
 
 use Cake\Core\StaticConfigTrait;
+use Cake\Lock\Engine\DatabaseLockEngine;
 use Cake\Lock\Engine\FileLockEngine;
 use Cake\Lock\Engine\MemcachedLockEngine;
 use Cake\Lock\Engine\NullLockEngine;
@@ -105,6 +106,7 @@ class Lock
     protected static function initDsnClassMap(): array
     {
         return [
+            'database' => DatabaseLockEngine::class,
             'file' => FileLockEngine::class,
             'memcached' => MemcachedLockEngine::class,
             'null' => NullLockEngine::class,

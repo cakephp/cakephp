@@ -382,7 +382,7 @@ class ConsoleOptionParser
 
             $options += $defaults;
 
-            if ($options['default'] && (is_int($options['default']) || is_float($options['default']))) {
+            if (is_int($options['default']) || is_float($options['default'])) {
                 $options['default'] = (string)$options['default'];
             }
 

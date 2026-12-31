@@ -498,11 +498,14 @@ class BelongsToMany extends Association
                 $fields = array_keys($conds);
                 $identifiers = expr(array_map(identifier(...), $fields), conjunction: ',');
                 $nullExp = clone $exp;
+                foreach ($fields as $field) {
+                    $nullExp->isNull($field);
+                }
 
                 return $exp
                     ->or([
                         $exp->notIn($identifiers, $subquery),
-                        $nullExp->and(array_map($nullExp->isNull(...), $fields)),
+                        $nullExp,
                     ]);
             });
     }

@@ -184,7 +184,21 @@ class IniConfig implements ConfigEngineInterface
             null => 'null',
             true => 'true',
             false => 'false',
-            default => (string)$value
+            default => is_int($value) || is_float($value) ? (string)$value : $this->quote((string)$value)
         };
+    }
+
+    /**
+     * Puts a string in double quotes so that PHP reads it back as it is.
+     *
+     * @param string $value The string to quote.
+     * @return string The quoted string.
+     */
+    protected function quote(string $value): string
+    {
+        $value = addcslashes($value, '"\\$');
+
+        // PHP takes `\"` before a line break as the end of the string, so end it there and start a new one.
+        return '"' . preg_replace('/"(?=[\r\n])/', '"""', $value) . '"';
     }
 }

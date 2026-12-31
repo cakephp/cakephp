@@ -423,14 +423,14 @@ class Marshaller
                 if (count($keys) === $primaryCount) {
                     $rowConditions = [];
                     foreach ($keys as $key => $value) {
-                        $rowConditions[][$target->aliasField($key)] = $value;
+                        $rowConditions[$target->aliasField($key)] = $value;
                     }
 
                     if ($forceNew && !$target->exists($rowConditions)) {
                         $records[$i] = $this->one($row, $options);
                     }
 
-                    $conditions = array_merge($conditions, $rowConditions);
+                    $conditions[] = $rowConditions;
                 }
             } else {
                 $records[$i] = $this->one($row, $options);
@@ -678,20 +678,32 @@ class Marshaller
     {
         $primary = (array)$this->table->getPrimaryKey();
 
-        $indexed = new Collection($data)
-            ->groupBy(function ($el) use ($primary): string {
-                $keys = [];
-                foreach ($primary as $key) {
-                    $keys[] = $el[$key] ?? '';
+        $indexed = [];
+        $new = [];
+        // An empty string can be a part of a composite key, so an entity can still have one of these keys.
+        $emptyKeys = [];
+        $missingKeys = [];
+        foreach ($data as $i => $element) {
+            $keys = [];
+            $isMissing = false;
+            foreach ($primary as $column) {
+                $keys[] = (string)($element[$column] ?? '');
+                $isMissing = $isMissing || !isset($element[$column]);
+            }
+            $key = implode(';', $keys);
+            if (!in_array('', $keys, true)) {
+                $indexed[$key] ??= $element;
+                continue;
+            }
+            $new[$i] = $element;
+            if (count($primary) > 1) {
+                if ($isMissing) {
+                    $missingKeys[$key] ??= $i;
+                } else {
+                    $emptyKeys[$key] ??= $i;
                 }
-
-                return implode(';', $keys);
-            })
-            ->map(fn($element, $key) => $key === '' ? $element : $element[0])
-            ->toArray();
-
-        $new = $indexed[''] ?? [];
-        unset($indexed['']);
+            }
+        }
         $output = [];
 
         foreach ($entities as $entity) {
@@ -699,13 +711,23 @@ class Marshaller
                 continue;
             }
 
-            $key = implode(';', $entity->extract($primary));
-            if (!isset($indexed[$key])) {
+            $keys = $entity->extract($primary);
+            $key = implode(';', $keys);
+            if (isset($indexed[$key])) {
+                $output[] = $this->merge($entity, $indexed[$key], $options);
+                unset($indexed[$key]);
                 continue;
             }
 
-            $output[] = $this->merge($entity, $indexed[$key], $options);
-            unset($indexed[$key]);
+            // A record without all key columns is new, it only belongs to an entity which doesn't have them either.
+            $i = $emptyKeys[$key] ?? null;
+            if (in_array(null, $keys, true)) {
+                $i = $missingKeys[$key] ?? $i;
+            }
+            if ($i !== null && isset($new[$i])) {
+                $output[] = $this->merge($entity, $new[$i], $options);
+                unset($new[$i]);
+            }
         }
 
         $conditions = new Collection($indexed)

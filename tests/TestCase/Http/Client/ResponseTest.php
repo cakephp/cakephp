@@ -693,4 +693,74 @@ XML;
         $this->expectException(InvalidArgumentException::class);
         new Response(['HTTP/1.1 999 Invalid']);
     }
+
+    /**
+     * Test decoding a file compressed with the gzip command, which stores the filename in the header.
+     */
+    public function testAutoDecodeGzipBodyWithFilename(): void
+    {
+        $headers = [
+            'HTTP/1.1 200 OK',
+            'Content-Encoding: gzip',
+        ];
+        // Output of `gzip hello.txt`
+        $body = base64_decode('H4sICDLUMWsAA2hlbGxvLnR4dADzSM3JyVcozy/KSVEEAJUZhRsMAAAA');
+        $response = new Response($headers, $body);
+        $this->assertSame('Hello world!', $response->getStringBody());
+    }
+
+    /**
+     * Test that responses to HEAD requests, which have the header but no body, can be created.
+     */
+    public function testAutoDecodeGzipEmptyBody(): void
+    {
+        $headers = [
+            'HTTP/1.1 200 OK',
+            'Content-Encoding: gzip',
+            'Content-Length: 32',
+        ];
+        $response = new Response($headers, '');
+        $this->assertSame('', $response->getStringBody());
+        $this->assertSame('32', $response->getHeaderLine('Content-Length'));
+    }
+
+    /**
+     * Test that compressed data without content is not mistaken for a decoding error.
+     */
+    public function testAutoDecodeGzipEmptyContent(): void
+    {
+        $response = new Response(['HTTP/1.1 200 OK', 'Content-Encoding: gzip'], (string)gzencode(''));
+        $this->assertSame('', $response->getStringBody());
+    }
+
+    /**
+     * Bodies that are not valid gzip data
+     *
+     * @return array<string, array<string>>
+     */
+    public static function invalidGzipProvider(): array
+    {
+        $body = (string)gzencode('Hello world!');
+
+        return [
+            'not gzip' => ['Hello world!'],
+            'truncated' => [substr($body, 0, 15)],
+            // The last 8 bytes are the checksum and the length
+            'wrong checksum' => [substr_replace($body, "\0\0\0\0", -8, 4)],
+        ];
+    }
+
+    /**
+     * Test that a body that can't be decoded is rejected.
+     */
+    #[DataProvider('invalidGzipProvider')]
+    public function testAutoDecodeGzipInvalidBody(string $body): void
+    {
+        $this->expectException(CakeException::class);
+        $this->expectExceptionMessage('Invalid gzip response');
+        // gzdecode() also gives a warning for these bodies.
+        $this->captureError(E_WARNING, function () use ($body): void {
+            new Response(['HTTP/1.1 200 OK', 'Content-Encoding: gzip'], $body);
+        });
+    }
 }

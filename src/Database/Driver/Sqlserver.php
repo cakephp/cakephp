@@ -293,7 +293,8 @@ class Sqlserver extends Driver
             DriverFeature::WINDOW,
             DriverFeature::INTERSECT,
             DriverFeature::EXCEPT,
-            DriverFeature::CASE_SENSITIVE_QUOTED_IDENTIFIERS => true,
+            DriverFeature::CASE_SENSITIVE_QUOTED_IDENTIFIERS,
+            DriverFeature::NAMED_LOCKS => true,
 
             DriverFeature::GROUP_CONCAT,
             DriverFeature::INTERSECT_ALL,

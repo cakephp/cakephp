@@ -104,6 +104,29 @@ class PluginLoadCommandTest extends TestCase
         );
     }
 
+    public function testLoadPreservesInvalidConfigFile(): void
+    {
+        $contents = '<?php $plugins = ["TestPluginTwo"];';
+        $this->writePhpFile($this->configFile, $contents);
+
+        $this->exec('plugin load TestPlugin');
+
+        $this->assertExitCode(CommandInterface::CODE_ERROR);
+        $this->assertErrorContains('Failed to update `CONFIG/plugins.php`');
+        $this->assertOutputNotContains('Plugin added successfully');
+        $this->assertSame($contents, file_get_contents($this->configFile));
+    }
+
+    public function testLoadCreatesMissingConfigFile(): void
+    {
+        $this->deletePhpFile($this->configFile);
+
+        $this->exec('plugin load TestPlugin');
+
+        $this->assertExitCode(CommandInterface::CODE_SUCCESS);
+        $this->assertSame(['TestPlugin' => []], $this->includePhpConfig($this->configFile));
+    }
+
     /**
      * Test recommendations for keywords in composer.json
      */

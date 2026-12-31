@@ -159,10 +159,15 @@ class Response extends Message implements ResponseInterface
      * Validates the complete gzip container, including optional headers and the checksum.
      *
      * @param string $body Gzip encoded body.
-     * @throws \Cake\Core\Exception\CakeException When attempting to decode gzip content without gzdecode.
+     * @throws \Cake\Core\Exception\CakeException When attempting to decode gzip content without gzdecode,
+     *   or when the body is not valid gzip data.
      */
     protected function decodeGzipBody(string $body): string
     {
+        // Responses to HEAD requests and 304 responses have the header, but no body.
+        if ($body === '') {
+            return '';
+        }
         if (!function_exists('gzdecode')) {
             throw new CakeException('Cannot decompress gzip response body without gzdecode()');
         }

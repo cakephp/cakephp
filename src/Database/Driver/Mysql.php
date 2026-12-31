@@ -165,6 +165,7 @@ class Mysql extends Driver
         'except' => '8.0.31',
         'except-all' => '8.0.31',
         'check-constraints' => '8.0.16',
+        'named-locks' => '5.7.5',
     ];
 
     /**
@@ -323,7 +324,8 @@ class Mysql extends Driver
             DriverFeature::INTERSECT_ALL,
             DriverFeature::EXCEPT,
             DriverFeature::EXCEPT_ALL,
-            DriverFeature::CHECK_CONSTRAINTS => $versionCompare(),
+            DriverFeature::CHECK_CONSTRAINTS,
+            DriverFeature::NAMED_LOCKS => $versionCompare(),
         };
     }
 }

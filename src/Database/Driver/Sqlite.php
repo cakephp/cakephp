@@ -206,7 +206,8 @@ class Sqlite extends Driver
             DriverFeature::EXCEPT_ALL,
             DriverFeature::SET_OPERATIONS_ORDER_BY,
             DriverFeature::OPTIMIZER_HINT_COMMENT,
-            DriverFeature::SUBQUERY_FILTER_DISTINCT => false,
+            DriverFeature::SUBQUERY_FILTER_DISTINCT,
+            DriverFeature::NAMED_LOCKS => false,
 
             DriverFeature::CTE,
             DriverFeature::STRING_AGG,

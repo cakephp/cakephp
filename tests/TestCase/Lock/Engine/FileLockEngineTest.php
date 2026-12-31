@@ -19,6 +19,7 @@ namespace Cake\Test\TestCase\Lock\Engine;
 use Cake\Lock\AcquiredLock;
 use Cake\Lock\Engine\FileLockEngine;
 use Cake\TestSuite\TestCase;
+use PHPUnit\Framework\Attributes\TestWith;
 
 /**
  * FileLockEngineTest class
@@ -105,6 +106,20 @@ class FileLockEngineTest extends TestCase
         $this->assertNull($lock2);
     }
 
+    public function testShorterTtlDoesNotReplaceActiveLock(): void
+    {
+        $lock = $this->engine->acquire('test-resource', 60);
+        $this->assertInstanceOf(AcquiredLock::class, $lock);
+        touch($this->lockPath . '/lock_test-resource.lock', time() - 10);
+
+        $other = new FileLockEngine();
+        $other->init(['path' => $this->lockPath]);
+        $this->assertNull($other->acquire('test-resource', 1));
+
+        $this->assertTrue($lock->release());
+        $this->assertInstanceOf(AcquiredLock::class, $other->acquire('test-resource', 1));
+    }
+
     /**
      * Test release() works correctly
      */
@@ -121,6 +136,30 @@ class FileLockEngineTest extends TestCase
         $this->assertInstanceOf(AcquiredLock::class, $lock2);
     }
 
+    /**
+     * A worker can open the file before release and acquire its lock afterwards.
+     */
+    public function testReleasePreservesLockForAnAlreadyOpenHandle(): void
+    {
+        $lock = $this->engine->acquire('test-resource');
+        $this->assertInstanceOf(AcquiredLock::class, $lock);
+
+        $handle = fopen($this->lockPath . '/lock_test-resource.lock', 'c+');
+        $this->assertIsResource($handle);
+        try {
+            $this->assertTrue($lock->release());
+            $this->assertTrue(flock($handle, LOCK_EX | LOCK_NB));
+            $this->assertNull($this->engine->acquire('test-resource'));
+        } finally {
+            fclose($handle);
+        }
+
+        $this->assertInstanceOf(AcquiredLock::class, $this->engine->acquire('test-resource'));
+    }
+
+    /**
+     * Test acquired lock destructor releases the resource.
+     */
     public function testAcquiredLockDestructorReleasesResource(): void
     {
         $lock = $this->engine->acquire('test-resource', 60);
@@ -219,6 +258,29 @@ class FileLockEngineTest extends TestCase
         // Should have waited approximately 1 second
         $this->assertGreaterThan(0.9, $elapsed);
         $this->assertLessThan(1.5, $elapsed);
+    }
+
+    /**
+     * A file left behind by a terminated worker can be reused before or after its TTL.
+     */
+    #[TestWith([0])]
+    #[TestWith([100])]
+    public function testAcquireReusesUnlockedFile(int $age): void
+    {
+        $lockFile = $this->lockPath . '/lock_stale-resource.lock';
+        file_put_contents($lockFile, json_encode([
+            'token' => 'old-token',
+            'ttl' => 60,
+            'acquired_at' => microtime(true) - $age,
+        ]));
+        touch($lockFile, time() - $age);
+
+        $lock = $this->engine->acquire('stale-resource', 60);
+        $this->assertInstanceOf(AcquiredLock::class, $lock);
+        $this->assertTrue($lock->release());
+        $contents = file_get_contents($lockFile);
+        $this->assertIsString($contents);
+        $this->assertSame($lock->getToken(), json_decode($contents, true)['token']);
     }
 
     public function testStaleLockCleanup(): void

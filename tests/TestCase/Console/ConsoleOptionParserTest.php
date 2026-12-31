@@ -205,6 +205,25 @@ class ConsoleOptionParserTest extends TestCase
     }
 
     /**
+     * test adding an option with zero as the default.
+     */
+    public function testAddOptionZeroDefault(): void
+    {
+        $parser = new ConsoleOptionParser('test', false);
+        $parser
+            ->addOption('test_int', [
+                'default' => 0,
+            ])
+            ->addOption('test_float', [
+                'default' => 0.0,
+            ]);
+
+        $result = $parser->parse([], $this->io);
+        $this->assertSame(['help' => false, 'test_float' => '0', 'test_int' => '0'], $result[0]);
+        $this->assertStringContainsString('--test_int         <comment>(default: 0)</comment>', $parser->help());
+    }
+
+    /**
      * test adding an option and using the short value for parsing.
      */
     public function testAddOptionShort(): void

@@ -1039,9 +1039,8 @@ class Hash
             $sortValues = array_pad($sortValues, $dataCount, null);
         }
         $result = static::squash($sortValues);
-        $keys = static::extract($result, '{n}.id');
-
-        $values = static::extract($result, '{n}.value');
+        $keys = array_column($result, 'id');
+        $values = array_column($result, 'value');
 
         if (is_string($dir)) {
             $dir = strtolower($dir);
@@ -1148,7 +1147,7 @@ class Hash
                 $id = $key;
             }
             if (is_array($r) && $r !== []) {
-                $stack = array_merge($stack, static::squash($r, $id));
+                array_push($stack, ...static::squash($r, $id));
             } else {
                 $stack[] = ['id' => $id, 'value' => $r];
             }

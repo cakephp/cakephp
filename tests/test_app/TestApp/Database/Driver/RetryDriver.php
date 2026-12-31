@@ -18,6 +18,7 @@ namespace TestApp\Database\Driver;
 
 use Cake\Database\Driver\Sqlserver;
 use Cake\Datasource\ConnectionManager;
+use SensitiveParameter;
 
 class RetryDriver extends Sqlserver
 {
@@ -29,12 +30,12 @@ class RetryDriver extends Sqlserver
     /**
      * @inheritDoc
      */
-    public function connect(): void
+    public function __construct(#[SensitiveParameter] array $config = [])
     {
-        $testConfig = ConnectionManager::get('test')->config() + $this->baseConfig;
-        $dsn = "sqlsrv:Server={$testConfig['host']};Database={$testConfig['database']}";
-
-        $this->pdo = $this->createPdo($dsn, ['username' => 'invalid', 'password' => '', 'flags' => []]);
+        $config += ConnectionManager::get('test')->config();
+        $config['username'] = 'invalid';
+        $config['password'] = '';
+        parent::__construct($config);
     }
 
     public function getConnectRetries(): int

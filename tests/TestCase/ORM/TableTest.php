@@ -19,6 +19,7 @@ namespace Cake\Test\TestCase\ORM;
 use ArrayObject;
 use AssertionError;
 use BadMethodCallException;
+use Cake\Cache\Engine\ArrayEngine;
 use Cake\Collection\Collection;
 use Cake\Core\Exception\CakeException;
 use Cake\Database\Connection;
@@ -5737,15 +5738,15 @@ class TableTest extends TestCase
     {
         return [
             [
-                ['fields' => ['id'], 'cache' => 'default'],
+                ['cache' => 'default'],
                 'get-test-table_name-[10]', 'default', 10,
             ],
             [
-                ['fields' => ['id'], 'cache' => 'default'],
+                ['cache' => 'default'],
                 'get-test-table_name-["uuid"]', 'default', 'uuid',
             ],
             [
-                ['fields' => ['id'], 'cache' => 'default'],
+                ['cache' => 'default'],
                 'get-test-table_name-["2020-07-08T00:00:00+00:00"]', 'default', new DateTime('2020-07-08'),
             ],
             [
@@ -5783,8 +5784,9 @@ class TableTest extends TestCase
             ->willReturn($query);
 
         $entity = new Entity();
-        $query->expects($this->once())->method('applyOptions')
-            ->with(['fields' => ['id']]);
+        $queryOptions = array_diff_key($options, ['cache' => true, 'cacheKey' => true]);
+        $query->expects($queryOptions !== [] ? $this->once() : $this->never())->method('applyOptions')
+            ->with($queryOptions);
         $query->expects($this->once())->method('where')
             ->with([$table->getAlias() . '.bar' => $primaryKey])
             ->willReturnSelf();
@@ -5796,6 +5798,66 @@ class TableTest extends TestCase
 
         $result = $table->get($primaryKey, ...$options);
         $this->assertSame($entity, $result);
+    }
+
+    public function testGetWithCacheConditions(): void
+    {
+        $table = $this->getTableLocator()->get('Articles');
+        $cache = new ArrayEngine();
+        $cache->init();
+
+        $cacheKey = 'get-test-articles-[1]';
+
+        $article = $table->get(1, cache: $cache, conditions: ['Articles.title' => 'First Article']);
+        $this->assertSame('First Article', $article->title);
+        $this->assertNull($cache->get($cacheKey));
+
+        $table->get(1, cache: $cache);
+        $this->assertNotNull($cache->get($cacheKey));
+
+        $this->expectException(RecordNotFoundException::class);
+        $table->get(1, cache: $cache, conditions: ['Articles.title' => 'Second Article']);
+    }
+
+    public function testGetWithCacheFinder(): void
+    {
+        $table = $this->getTableLocator()->get('Articles');
+        $cache = new ArrayEngine();
+        $cache->init();
+
+        $cacheKey = 'get-test-articles-[1]';
+
+        $article = $table->get(1, finder: 'withAuthors', cache: $cache);
+        $this->assertInstanceOf(Author::class, $article->author);
+        $this->assertNull($cache->get($cacheKey));
+        $this->assertNotNull($cache->get($cacheKey . '-withAuthors'));
+
+        $article = $table->get(1, cache: $cache);
+        $this->assertNull($article->author);
+        $this->assertNotNull($cache->get($cacheKey));
+
+        $article = $table->get(1, finder: 'withAuthors', cache: $cache);
+        $this->assertInstanceOf(Author::class, $article->author);
+    }
+
+    public function testGetWithCacheFields(): void
+    {
+        $table = $this->getTableLocator()->get('Articles');
+        $cache = new ArrayEngine();
+        $cache->init();
+
+        $cacheKey = 'get-test-articles-[1]';
+
+        $article = $table->get(1, cache: $cache, fields: ['id']);
+        $this->assertNull($article->title);
+        $this->assertNull($cache->get($cacheKey));
+
+        $article = $table->get(1, cache: $cache);
+        $this->assertSame('First Article', $article->title);
+        $this->assertNotNull($cache->get($cacheKey));
+
+        $article = $table->get(1, cache: $cache, fields: ['id']);
+        $this->assertNull($article->title);
     }
 
     /**

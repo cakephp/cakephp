@@ -352,7 +352,7 @@ class Text
             if ($length < 1) {
                 throw new InvalidArgumentException('Length must be `int<1, max>`.');
             }
-            $wrapped = trim(chunk_split($text, $length, "\n"));
+            $wrapped = trim(implode("\n", mb_str_split($text, $length)));
         }
         if ($options['indent']) {
             $chunks = explode("\n", $wrapped);

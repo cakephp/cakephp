@@ -566,7 +566,14 @@ class Client implements EventDispatcherInterface, ClientInterface
                 if (!in_array($locationUrl->getScheme(), ['http', 'https'], true) || !$locationUrl->getUnicodeHost()) {
                     throw new InvalidArgumentException('The redirect URL must use http or https and contain a host');
                 }
+                if (!preg_match('#^https?://#i', $location)) {
+                    $locationUrl = $locationUrl->withUsername('')->withPassword('');
+                }
                 $locationUri = new Uri($locationUrl);
+                // A location without a fragment inherits the one of the requested URL (RFC 9110, section 10.2.2).
+                if (!str_contains($location, '#')) {
+                    $locationUri = $locationUri->withFragment($url->getFragment());
+                }
                 if (
                     $locationUri->getScheme() !== $url->getScheme()
                     || strtolower($locationUri->getHost()) !== strtolower(new Url((string)$url)->getAsciiHost() ?? '')

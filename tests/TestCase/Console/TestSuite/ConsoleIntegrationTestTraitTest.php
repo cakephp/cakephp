@@ -16,9 +16,14 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Console\TestSuite;
 
 use Cake\Console\CommandInterface;
+use Cake\Console\ConsoleIo;
 use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
 use Cake\Console\TestSuite\MissingConsoleInputException;
+use Cake\Console\TestSuite\StubConsoleInput;
+use Cake\Console\TestSuite\StubConsoleIo;
+use Cake\Console\TestSuite\StubConsoleOutput;
 use Cake\TestSuite\TestCase;
+use Mockery;
 use PHPUnit\Framework\AssertionFailedError;
 use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
@@ -183,6 +188,105 @@ class ConsoleIntegrationTestTraitTest extends TestCase
 
         $this->assertOutputContains('constructor inject: {"console-mock":true}');
         $this->assertExitCode(CommandInterface::CODE_SUCCESS);
+    }
+
+    /**
+     * tests that mockCreateFile() records files instead of writing them
+     */
+    public function testMockCreateFile(): void
+    {
+        $this->mockCreateFile();
+        $this->exec('create_file');
+
+        $this->assertExitCode(CommandInterface::CODE_SUCCESS);
+        $this->assertSame([
+            ['path' => TMP . 'create_file_command/first.txt', 'contents' => 'first contents'],
+            ['path' => TMP . 'create_file_command/second.txt', 'contents' => 'second contents'],
+        ], $this->getCreatedFiles());
+        $this->assertOutputContains('Wrote</success> `' . TMP . 'create_file_command/first.txt`');
+        $this->assertFileDoesNotExist(TMP . 'create_file_command/first.txt');
+        $this->assertFileDoesNotExist(TMP . 'create_file_command/second.txt');
+    }
+
+    /**
+     * tests that getCreatedFiles() only returns files from the last exec() call
+     */
+    public function testGetCreatedFilesIsResetPerExec(): void
+    {
+        $this->mockCreateFile();
+        $this->exec('create_file');
+        $this->assertCount(2, $this->getCreatedFiles());
+
+        $this->exec('sample');
+        $this->assertSame([], $this->getCreatedFiles());
+    }
+
+    /**
+     * tests that getCreatedFiles() is empty when file creation is not mocked
+     */
+    public function testGetCreatedFilesWithoutMock(): void
+    {
+        $this->exec('sample');
+
+        $this->assertSame([], $this->getCreatedFiles());
+    }
+
+    /**
+     * tests that mockCreateFile() is reset by cleanupConsoleTrait()
+     */
+    public function testMockCreateFileIsResetOnCleanup(): void
+    {
+        $this->mockCreateFile();
+        $this->exec('create_file');
+        $this->cleanupConsoleTrait();
+
+        $this->assertSame([], $this->getCreatedFiles());
+        $this->assertNull($this->consoleIoFactory);
+    }
+
+    /**
+     * tests that exec() uses the ConsoleIo created by the mockConsoleIo() factory
+     */
+    public function testMockConsoleIo(): void
+    {
+        $this->mockConsoleIo(function (
+            StubConsoleOutput $out,
+            StubConsoleOutput $err,
+            StubConsoleInput $in,
+        ): ConsoleIo {
+            $io = Mockery::mock(ConsoleIo::class, [$out, $err, $in])->makePartial();
+            $io->shouldReceive('createFile')->twice()->andReturn(false);
+
+            return $io;
+        });
+
+        $this->exec('create_file');
+
+        $this->assertExitError();
+        $this->assertFileDoesNotExist(TMP . 'create_file_command/first.txt');
+        $this->assertSame([], $this->getCreatedFiles());
+    }
+
+    /**
+     * tests that getCreatedFiles() works with a mocked StubConsoleIo
+     */
+    public function testMockConsoleIoWithStubConsoleIo(): void
+    {
+        $this->mockConsoleIo(function (
+            StubConsoleOutput $out,
+            StubConsoleOutput $err,
+            StubConsoleInput $in,
+        ): ConsoleIo {
+            $io = Mockery::mock(StubConsoleIo::class, [$out, $err, $in])->makePartial();
+            $io->shouldReceive('ask')->never();
+
+            return $io;
+        });
+
+        $this->exec('create_file');
+
+        $this->assertExitSuccess();
+        $this->assertCount(2, $this->getCreatedFiles());
     }
 
     /**

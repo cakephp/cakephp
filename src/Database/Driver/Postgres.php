@@ -219,7 +219,8 @@ class Postgres extends Driver
             DriverFeature::SET_OPERATIONS_ORDER_BY,
             DriverFeature::OPTIMIZER_HINT_COMMENT,
             DriverFeature::CHECK_CONSTRAINTS,
-            DriverFeature::CASE_SENSITIVE_QUOTED_IDENTIFIERS => true,
+            DriverFeature::CASE_SENSITIVE_QUOTED_IDENTIFIERS,
+            DriverFeature::NAMED_LOCKS => true,
 
             DriverFeature::GROUP_CONCAT,
             DriverFeature::DISABLE_CONSTRAINT_WITHOUT_TRANSACTION,
