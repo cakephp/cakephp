@@ -26,6 +26,7 @@ use Cake\ORM\Exception\MissingTableClassException;
 use Cake\ORM\Query\QueryFactory;
 use Cake\ORM\Table;
 use Cake\Utility\Inflector;
+use Closure;
 
 use function Cake\Core\pluginSplit;
 
@@ -321,6 +322,43 @@ class TableLocator extends AbstractLocator implements LocatorInterface
 
         $this->fallbacked = [];
         $this->config = [];
+    }
+
+    /**
+     * Capture the configuration and loaded tables and return a callback that restores them.
+     *
+     * Tables loaded in the meantime are released. Tables that were already loaded are kept as they are,
+     * so load tables inside the request when it can change them.
+     *
+     * @return \Closure(): void
+     */
+    public function requestResetter(): Closure
+    {
+        $locations = $this->locations;
+        $config = $this->config;
+        $instances = $this->instances;
+        $options = $this->options;
+        $fallbacked = $this->fallbacked;
+        $fallbackClassName = $this->fallbackClassName;
+        $allowFallbackClass = $this->allowFallbackClass;
+
+        return function () use (
+            $locations,
+            $config,
+            $instances,
+            $options,
+            $fallbacked,
+            $fallbackClassName,
+            $allowFallbackClass,
+        ): void {
+            $this->locations = $locations;
+            $this->config = $config;
+            $this->instances = $instances;
+            $this->options = $options;
+            $this->fallbacked = $fallbacked;
+            $this->fallbackClassName = $fallbackClassName;
+            $this->allowFallbackClass = $allowFallbackClass;
+        };
     }
 
     /**

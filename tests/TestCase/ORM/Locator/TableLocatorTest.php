@@ -682,4 +682,29 @@ class TableLocatorTest extends TestCase
         $prop3 = new ReflectionProperty($addresses, 'queryFactory');
         $this->assertNotSame($prop1->getValue($articles), $prop3->getValue($addresses));
     }
+
+    public function testRequestResetter(): void
+    {
+        $locator = new TableLocator();
+        $locator->setConfig('Articles', ['table' => 'articles']);
+        $authors = $locator->get('Authors');
+        $reset = $locator->requestResetter();
+
+        $articles = $locator->get('Articles');
+        $articles->addBehavior('Timestamp');
+        $locator->get('Scoped');
+        $locator->remove('Authors');
+        $locator->setConfig('Comments', ['table' => 'tenant_comments']);
+        $locator->allowFallbackClass(false);
+        $locator->setFallbackClassName(ArticlesTable::class);
+        $locator->addLocation('Scoped/Table');
+        $reset();
+
+        $this->assertSame($authors, $locator->get('Authors'));
+        $this->assertFalse($locator->exists('Articles'));
+        $this->assertFalse($locator->exists('Scoped'));
+        $this->assertSame(['Articles' => ['table' => 'articles']], $locator->getConfig());
+        $this->assertFalse($locator->get('Articles')->hasBehavior('Timestamp'));
+        $this->assertSame(Table::class, $locator->get('Unknown')::class);
+    }
 }
