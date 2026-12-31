@@ -18,9 +18,19 @@ use Cake\Container\ServiceProvider\ServiceProviderInterface;
 use Closure;
 use Psr\Container\ContainerInterface as PsrContainerInterface;
 use Throwable;
+use WeakMap;
 
 class Container implements ScopedContainerInterface
 {
+    /**
+     * Keep temporarily hidden definitions in scope until their restoration callback is released.
+     *
+     * @var \WeakMap<\Closure, list<\Cake\Container\Definition\DefinitionInterface>>
+     */
+    private WeakMap $preserved;
+
+    private bool $resetting = false;
+
     protected bool $defaultToShared = false;
 
     /**
@@ -33,6 +43,7 @@ class Container implements ScopedContainerInterface
         protected ServiceProviderAggregateInterface $providers = new ServiceProviderAggregate(),
         protected InflectorAggregateInterface $inflectors = new InflectorAggregate(),
     ) {
+        $this->preserved = new WeakMap();
         $this->definitions->setContainer($this);
         $this->providers->setContainer($this);
         $this->inflectors->setContainer($this);
@@ -69,6 +80,9 @@ class Container implements ScopedContainerInterface
      */
     public function addScoped(string $id, mixed $concrete = null): DefinitionInterface
     {
+        if ($concrete instanceof DefinitionInterface && !$concrete instanceof Definition) {
+            throw new ContainerException('Scoped registrations require a CakePHP definition.');
+        }
         $definition = $concrete instanceof Definition ? $concrete : new Definition($id, $concrete);
         $definition->setScoped();
 
@@ -84,7 +98,30 @@ class Container implements ScopedContainerInterface
             throw new ContainerException('Preserving registrations requires the default definition aggregate.');
         }
 
-        return $this->definitions->preserveDefinitions(...$ids);
+        $original = [];
+        foreach ($ids as $id) {
+            if (!$this->hasDefinition($id) && $this->providers->provides($id)) {
+                $this->providers->register($id);
+            }
+            if ($this->hasDefinition($id)) {
+                $original[] = $this->definitions->getDefinition($id);
+            }
+        }
+        $restore = $this->definitions->preserveDefinitions(...$ids);
+        $this->preserved[$restore] = $original;
+
+        return $restore;
+    }
+
+    /**
+     * @return iterable<\Cake\Container\Definition\DefinitionInterface>
+     */
+    private function scopeDefinitions(): iterable
+    {
+        yield from $this->definitions;
+        foreach ($this->preserved as $definitions) {
+            yield from $definitions;
+        }
     }
 
     /**
@@ -92,13 +129,17 @@ class Container implements ScopedContainerInterface
      */
     public function resetScope(): void
     {
+        if ($this->resetting) {
+            return;
+        }
+        $this->resetting = true;
         $reset = [];
         $failure = null;
         try {
             // Callbacks can resolve additional shared services, even earlier in definition order.
             do {
                 $changed = false;
-                foreach ($this->definitions as $definition) {
+                foreach ($this->scopeDefinitions() as $definition) {
                     if (!$definition instanceof Definition) {
                         continue;
                     }
@@ -115,21 +156,27 @@ class Container implements ScopedContainerInterface
                     }
                 }
             } while ($changed);
-            if ($failure !== null) {
-                throw $failure;
+            foreach ($this->delegates as $delegate) {
+                try {
+                    if ($delegate instanceof ScopedContainerInterface) {
+                        $delegate->resetScope();
+                    } elseif ($delegate instanceof ReflectionContainer) {
+                        $delegate->clear();
+                    }
+                } catch (Throwable $exception) {
+                    $failure ??= $exception;
+                }
             }
         } finally {
-            // Include services resolved by the reset callbacks themselves.
-            foreach ($this->definitions as $definition) {
+            $this->resetting = false;
+            foreach ($this->scopeDefinitions() as $definition) {
                 if ($definition instanceof Definition) {
                     $definition->resetScope();
                 }
             }
-            foreach ($this->delegates as $delegate) {
-                if ($delegate instanceof ReflectionContainer) {
-                    $delegate->clear();
-                }
-            }
+        }
+        if ($failure !== null) {
+            throw $failure;
         }
     }
 

@@ -7,6 +7,7 @@ use BadMethodCallException;
 use Cake\Container\Container;
 use Cake\Container\ContainerAwareTrait;
 use Cake\Container\Definition\Definition;
+use Cake\Container\Definition\DefinitionInterface;
 use Cake\Container\Exception\ContainerException;
 use Cake\Container\Exception\NotFoundException;
 use Cake\Container\ReflectionContainer;
@@ -19,6 +20,49 @@ use PHPUnit\Framework\TestCase;
 
 class ContainerTest extends TestCase
 {
+    public function testResetDelegatesAfterFailure(): void
+    {
+        $outer = new Container();
+        $first = new Container();
+        $second = new Container();
+        $first->addShared('failure', new class implements ResetInterface {
+            public function reset(): void
+            {
+                throw new BadMethodCallException('reset');
+            }
+        });
+        $first->get('failure');
+        $second->addScoped('local', Foo::class);
+        $outer->delegate($first)->delegate($second);
+        $old = $outer->get('local');
+        try {
+            $outer->resetScope();
+            $this->fail('Expected reset failure');
+        } catch (BadMethodCallException $exception) {
+            $this->assertSame('reset', $exception->getMessage());
+        }
+        $this->assertNotSame($old, $outer->get('local'));
+    }
+
+    public function testResetHiddenScopedDefinition(): void
+    {
+        $container = new Container();
+        $container->addScoped('local', Foo::class);
+        $old = $container->get('local');
+        $restore = $container->preserveDefinitions('local');
+        $container->add('local', Bar::class);
+        $container->resetScope();
+        $restore();
+        $this->assertNotSame($old, $container->get('local'));
+    }
+
+    public function testRejectUnsupportedScopedDefinition(): void
+    {
+        $container = new Container();
+        $this->expectException(ContainerException::class);
+        $container->addScoped('invalid', $this->createStub(DefinitionInterface::class));
+    }
+
     public function testRestoreTemporaryDefinitions(): void
     {
         $container = new Container();
@@ -326,8 +370,11 @@ class ContainerTest extends TestCase
         $container->addServiceProvider($provider);
         $this->assertTrue($container->has(Foo::class));
 
+        $restore = $container->preserveDefinitions(Foo::class);
         $foo = $container->get(Foo::class);
         $this->assertInstanceOf(Foo::class, $foo);
+        $restore();
+        $this->assertInstanceOf(Foo::class, $container->get(Foo::class));
     }
 
     public function testThrowsWhenServiceProviderLies(): void
