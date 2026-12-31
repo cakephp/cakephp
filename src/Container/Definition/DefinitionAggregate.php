@@ -5,6 +5,7 @@ namespace Cake\Container\Definition;
 
 use Cake\Container\ContainerAwareTrait;
 use Cake\Container\Exception\NotFoundException;
+use Closure;
 use Generator;
 
 class DefinitionAggregate implements DefinitionAggregateInterface
@@ -48,6 +49,23 @@ class DefinitionAggregate implements DefinitionAggregateInterface
         $definition = $this->add($id, $definition);
 
         return $definition->setShared(true);
+    }
+
+    /**
+     * @internal
+     * @return \Closure(): void
+     */
+    public function preserveDefinitions(string ...$ids): Closure
+    {
+        $keys = array_flip(array_map(Definition::normaliseAlias(...), $ids));
+        $original = array_intersect_key($this->definitions, $keys);
+
+        return function () use ($original, $keys): void {
+            $this->definitions = array_replace($this->definitions, $original);
+            foreach (array_diff_key($keys, $original) as $key => $index) {
+                unset($this->definitions[$key]);
+            }
+        };
     }
 
     /**

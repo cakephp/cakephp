@@ -6,6 +6,7 @@ namespace Cake\Test\TestCase\Container;
 use BadMethodCallException;
 use Cake\Container\Container;
 use Cake\Container\ContainerAwareTrait;
+use Cake\Container\Definition\Definition;
 use Cake\Container\Exception\ContainerException;
 use Cake\Container\Exception\NotFoundException;
 use Cake\Container\ReflectionContainer;
@@ -18,6 +19,70 @@ use PHPUnit\Framework\TestCase;
 
 class ContainerTest extends TestCase
 {
+    public function testRestoreTemporaryDefinitions(): void
+    {
+        $container = new Container();
+        $original = $container->addShared('existing', Foo::class);
+        $restore = $container->preserveDefinitions('existing', 'temporary');
+        $container->add('existing', Bar::class);
+        $container->add('temporary', Foo::class);
+        $container->add('other', Bar::class);
+        $restore();
+
+        $this->assertSame($original, $container->extend('existing'));
+        $this->assertFalse($container->hasDefinition('temporary'));
+        $this->assertTrue($container->hasDefinition('other'));
+    }
+
+    public function testScopedDefinition(): void
+    {
+        $container = new Container();
+        $definition = new Definition('local', Foo::class);
+        $container->addScoped('local', $definition);
+        $first = $container->get('local');
+        $this->assertInstanceOf(Foo::class, $first);
+        $this->assertSame($first, $container->get('local'));
+        $container->resetScope();
+        $this->assertNotSame($first, $container->get('local'));
+    }
+
+    public function testResetIncludesLateServicesAndContinuesAfterFailure(): void
+    {
+        $container = new Container();
+        $late = new class implements ResetInterface {
+            public int $calls = 0;
+
+            public function reset(): void
+            {
+                $this->calls++;
+            }
+        };
+        $container->addShared('late', $late);
+        $container->addShared('first', new class ($container) implements ResetInterface {
+            public function __construct(private Container $container)
+            {
+            }
+
+            public function reset(): void
+            {
+                $this->container->get('late');
+                throw new BadMethodCallException('first');
+            }
+        });
+        $second = clone $late;
+        $container->addShared('second', $second);
+        $container->get('first');
+        $container->get('second');
+        try {
+            $container->resetScope();
+            $this->fail('Expected reset failure');
+        } catch (BadMethodCallException $exception) {
+            $this->assertSame('first', $exception->getMessage());
+        }
+        $this->assertSame(1, $second->calls);
+        $this->assertSame(1, $late->calls);
+    }
+
     public function testResetCanFlushCurrentScope(): void
     {
         $container = new Container();

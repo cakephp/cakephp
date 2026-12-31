@@ -15,7 +15,9 @@ use Cake\Container\Inflector\InflectorInterface;
 use Cake\Container\ServiceProvider\ServiceProviderAggregate;
 use Cake\Container\ServiceProvider\ServiceProviderAggregateInterface;
 use Cake\Container\ServiceProvider\ServiceProviderInterface;
+use Closure;
 use Psr\Container\ContainerInterface as PsrContainerInterface;
+use Throwable;
 
 class Container implements ScopedContainerInterface
 {
@@ -67,7 +69,7 @@ class Container implements ScopedContainerInterface
      */
     public function addScoped(string $id, mixed $concrete = null): DefinitionInterface
     {
-        $definition = new Definition($id, $concrete);
+        $definition = $concrete instanceof Definition ? $concrete : new Definition($id, $concrete);
         $definition->setScoped();
 
         return $this->definitions->addShared($id, $definition);
@@ -76,20 +78,45 @@ class Container implements ScopedContainerInterface
     /**
      * @inheritDoc
      */
+    public function preserveDefinitions(string ...$ids): Closure
+    {
+        if (!$this->definitions instanceof DefinitionAggregate) {
+            throw new ContainerException('Preserving registrations requires the default definition aggregate.');
+        }
+
+        return $this->definitions->preserveDefinitions(...$ids);
+    }
+
+    /**
+     * @inheritDoc
+     */
     public function resetScope(): void
     {
-        $services = [];
-        foreach ($this->definitions as $definition) {
-            if ($definition instanceof Definition) {
-                $service = $definition->getResettableService();
-                if ($service !== null) {
-                    $services[spl_object_id($service)] = $service;
-                }
-            }
-        }
+        $reset = [];
+        $failure = null;
         try {
-            foreach ($services as $service) {
-                $service->reset();
+            // Callbacks can resolve additional shared services, even earlier in definition order.
+            do {
+                $changed = false;
+                foreach ($this->definitions as $definition) {
+                    if (!$definition instanceof Definition) {
+                        continue;
+                    }
+                    $service = $definition->getResettableService();
+                    if ($service === null || isset($reset[spl_object_id($service)])) {
+                        continue;
+                    }
+                    $changed = true;
+                    $reset[spl_object_id($service)] = $service;
+                    try {
+                        $service->reset();
+                    } catch (Throwable $exception) {
+                        $failure ??= $exception;
+                    }
+                }
+            } while ($changed);
+            if ($failure !== null) {
+                throw $failure;
             }
         } finally {
             // Include services resolved by the reset callbacks themselves.
