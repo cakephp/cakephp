@@ -161,7 +161,8 @@ class BodyParserMiddleware implements MiddlewareInterface
         }
 
         $parser = $this->parsers[$type];
-        $result = $parser($request->getBody()->getContents());
+        // Not getContents(), another middleware may have read the body already, e.g. to verify a signature.
+        $result = $parser((string)$request->getBody());
         if (!is_array($result)) {
             throw new BadRequestException();
         }
