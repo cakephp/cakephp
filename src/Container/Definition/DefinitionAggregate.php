@@ -66,7 +66,10 @@ class DefinitionAggregate implements DefinitionAggregateInterface
      */
     public function hasTag(string $tag): bool
     {
-        foreach ($this->getIterator() as $definition) {
+        // Avoid generator overhead on tag lookups while respecting subclasses
+        // that override getIterator() to filter definitions.
+        $definitions = static::class === self::class ? $this->definitions : $this->getIterator();
+        foreach ($definitions as $definition) {
             if ($definition->hasTag($tag)) {
                 return true;
             }
