@@ -117,6 +117,7 @@ class ComponentRegistryTest extends TestCase
         $component = $components->load(ConfiguredComponent::class, ['key' => 'customFlash']);
 
         $this->assertInstanceOf(ConfiguredComponent::class, $component);
+        $this->assertFalse($container->hasDefinition(ConfiguredComponent::class));
         $this->assertSame(['key' => 'customFlash'], $component->configCopy);
     }
 

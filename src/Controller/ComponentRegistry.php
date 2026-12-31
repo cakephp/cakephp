@@ -20,6 +20,7 @@ use Cake\Container\Argument\ArgumentResolverTrait;
 use Cake\Container\Argument\LiteralArgument;
 use Cake\Container\Argument\ResolvableArgument;
 use Cake\Container\ContainerInterface;
+use Cake\Container\ScopedContainerInterface;
 use Cake\Controller\Exception\MissingComponentException;
 use Cake\Core\App;
 use Cake\Core\Exception\CakeException;
@@ -165,17 +166,27 @@ class ComponentRegistry extends ObjectRegistry implements EventDispatcherInterfa
                 // @mago-expect lint:no-empty-catch-clause No definition exists yet
             }
 
+            $restore = null;
             if (!$hasDefinition) {
                 // No user-defined configuration - add auto-wired arguments
                 $constructor = new ReflectionClass($class)->getConstructor();
                 if ($constructor !== null) {
                     $args = $this->reflectArguments($constructor, ['config' => $config]);
+                    if ($this->container instanceof ScopedContainerInterface) {
+                        $restore = $this->container->preserveDefinitions($class);
+                    }
                     $this->container->add($class)->addArguments($args);
                 }
             }
 
-            /** @var \Cake\Controller\Component $instance */
-            $instance = $this->container->get($class);
+            try {
+                /** @var \Cake\Controller\Component $instance */
+                $instance = $this->container->get($class);
+            } finally {
+                if ($restore !== null) {
+                    $restore();
+                }
+            }
 
             // For manually configured components, merge runtime config
             if ($hasDefinition && $config) {
