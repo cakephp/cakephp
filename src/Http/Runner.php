@@ -39,6 +39,14 @@ class Runner implements RequestHandlerInterface
     protected ?RequestHandlerInterface $fallbackHandler = null;
 
     /**
+     * @param bool $updateRouter Publish each forwarded request to the router. Enable this for queues nested
+     *   inside application dispatch. It is always active when the fallback handler is a routing application.
+     */
+    public function __construct(protected bool $updateRouter = false)
+    {
+    }
+
+    /**
      * @param \Cake\Http\MiddlewareQueue $queue The middleware queue
      * @param \Psr\Http\Message\ServerRequestInterface $request The Server Request
      * @param \Psr\Http\Server\RequestHandlerInterface|null $fallbackHandler Fallback request handler.
@@ -65,7 +73,7 @@ class Runner implements RequestHandlerInterface
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
         if (
-            $this->fallbackHandler instanceof RoutingApplicationInterface
+            ($this->updateRouter || $this->fallbackHandler instanceof RoutingApplicationInterface)
             && $request instanceof ServerRequest
         ) {
             Router::setRequest($request);

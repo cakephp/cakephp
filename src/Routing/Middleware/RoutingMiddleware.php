@@ -102,7 +102,7 @@ class RoutingMiddleware implements MiddlewareInterface
             ? $this->app->getContainer()
             : null;
         $middleware = new MiddlewareQueue($matching, $container);
-        $runner = new Runner();
+        $runner = new Runner(updateRouter: true);
 
         return $runner->run($middleware, $request, $handler);
     }

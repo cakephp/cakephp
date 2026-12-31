@@ -87,7 +87,14 @@ class ConnectionManager
         return static function () use ($aliases, $config, $registry): void {
             $failure = null;
             if (class_exists(Connection::class)) {
-                foreach (static::$registry as $connection) {
+                // The request may have dropped or replaced connections that will be restored.
+                $connections = [];
+                foreach ([static::$registry, $registry] as $source) {
+                    foreach ($source as $connection) {
+                        $connections[spl_object_id($connection)] = $connection;
+                    }
+                }
+                foreach ($connections as $connection) {
                     try {
                         if ($connection instanceof Connection && $connection->inTransaction()) {
                             $connection->rollback(true);

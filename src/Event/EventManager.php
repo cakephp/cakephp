@@ -243,6 +243,7 @@ class EventManager implements EventManagerInterface
             return $this;
         }
 
+        // Each first-class callable is a new Closure, so equal callables only match with a loose comparison.
         $callable = $callable(...);
         foreach ($this->listeners[$eventKey] as $priority => $callables) {
             foreach ($callables as $k => $callback) {

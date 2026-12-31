@@ -125,7 +125,7 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
 
         if ($middlewares) {
             $middlewareQueue = new MiddlewareQueue($middlewares, $this->container);
-            $runner = new Runner();
+            $runner = new Runner(updateRouter: true);
 
             return $runner->run($middlewareQueue, $controller->getRequest(), $this);
         }

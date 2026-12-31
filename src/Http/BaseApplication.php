@@ -360,7 +360,8 @@ abstract class BaseApplication implements
         ServerRequestInterface $request,
     ): ResponseInterface {
         $container = $this->getContainer();
-        $container->add(ServerRequest::class, $request);
+        // Resolve the current request so changes made by controller middleware are visible.
+        $container->add(ServerRequest::class, Router::getRequest(...))->setShared(false);
         $container->add(ContainerInterface::class, $container);
 
         $this->controllerFactory ??= new ControllerFactory($container);

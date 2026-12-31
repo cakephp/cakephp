@@ -7,6 +7,8 @@ use Cake\Container\ContainerInterface;
 use Cake\Container\ResetInterface;
 use Cake\Container\ScopedContainerInterface;
 use Cake\Controller\ComponentRegistry;
+use Cake\Controller\Controller;
+use Cake\Controller\ControllerFactory;
 use Cake\Core\BasePlugin;
 use Cake\Core\Configure;
 use Cake\Database\Connection;
@@ -26,6 +28,8 @@ use Cake\ORM\Locator\TableContainer;
 use Cake\ORM\Locator\TableLocator;
 use Cake\ORM\Table;
 use Cake\ORM\TableRegistry;
+use Cake\Routing\Middleware\RoutingMiddleware;
+use Cake\Routing\RouteBuilder;
 use Cake\Routing\Router;
 use Cake\Runtime\HttpWorker;
 use Cake\TestSuite\TestCase;
@@ -233,6 +237,81 @@ class HttpWorkerTest extends TestCase
             $this->assertSame(42, $app->resolved->getAttribute('identity'));
             $this->assertSame(Router::getRequest(), $app->resolved);
         });
+    }
+
+    public function testRouteMiddlewareUsesForwardedRequest(): void
+    {
+        $app = new class ('') extends MiddlewareApplication {
+            public ServerRequest $resolved;
+
+            public function bootstrap(): void
+            {
+            }
+
+            public function routes(RouteBuilder $routes): void
+            {
+                $routes->registerMiddleware(
+                    'identity',
+                    static fn($request, $handler) => $handler->handle($request->withAttribute('identity', 42)),
+                );
+                $routes->registerMiddleware('early', function (): Response {
+                    $this->resolved = $this->getContainer()->get(ServerRequest::class);
+
+                    return new Response();
+                });
+                $routes->applyMiddleware('identity', 'early');
+                $routes->connect('/test', ['controller' => 'Tests', 'action' => 'index']);
+            }
+
+            public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
+            {
+                return $middlewareQueue->add(new RoutingMiddleware($this));
+            }
+        };
+        $worker = new HttpWorker($app);
+        $worker->serve(new ServerRequest(['url' => '/test']), function () use ($app): void {
+            $this->assertSame(42, $app->resolved->getAttribute('identity'));
+            $this->assertSame(Router::getRequest(), $app->resolved);
+        });
+    }
+
+    public function testControllerMiddlewareUsesForwardedRequest(): void
+    {
+        $app = new class ('') extends BaseApplication {
+            public function bootstrap(): void
+            {
+            }
+
+            public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
+            {
+                return $middlewareQueue;
+            }
+
+            public function setControllerFactory(ControllerFactory $factory): void
+            {
+                $this->controllerFactory = $factory;
+            }
+        };
+        $container = $app->getContainer();
+        $resolved = null;
+        $controller = new Controller(new ServerRequest());
+        $controller->middleware(
+            static fn($request, $handler) => $handler->handle($request->withAttribute('identity', 42)),
+        );
+        $controller->middleware(static function () use ($container, &$resolved): Response {
+            $resolved = $container->get(ServerRequest::class);
+
+            return new Response();
+        });
+        $factory = Mockery::mock(ControllerFactory::class, [$container])->makePartial();
+        $factory->allows('create')->andReturn($controller);
+        $app->setControllerFactory($factory);
+
+        $worker = new HttpWorker($app);
+        $worker->serve(new ServerRequest(), static function (): void {
+        });
+        $this->assertInstanceOf(ServerRequest::class, $resolved);
+        $this->assertSame(42, $resolved->getAttribute('identity'));
     }
 
     public function testConnectionAliasesAreRestoredAfterFailure(): void
@@ -450,6 +529,25 @@ class HttpWorkerTest extends TestCase
             $worker->serve(new ServerRequest(), static function (): void {
             });
             $this->assertFalse($connection->inTransaction());
+        } finally {
+            $connection->rollback(true);
+        }
+    }
+
+    public function testRollbackDroppedConnection(): void
+    {
+        $connection = ConnectionManager::get('test');
+        $this->assertInstanceOf(Connection::class, $connection);
+        $worker = new HttpWorker($this->application());
+        try {
+            $worker->serve(new ServerRequest(), static function () use ($connection): void {
+                $connection->begin();
+                ConnectionManager::drop('test');
+            });
+            $this->assertFalse($connection->inTransaction());
+            $this->assertSame($connection, ConnectionManager::get('test'));
+            $worker->serve(new ServerRequest(), static function (): void {
+            });
         } finally {
             $connection->rollback(true);
         }
