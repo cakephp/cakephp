@@ -28,6 +28,7 @@ use stdClass;
 use TestApp\Model\Entity\Extending;
 use TestApp\Model\Entity\NonExtending;
 use TestApp\Model\Entity\PatchableArticle;
+use TestApp\Model\Entity\PrivatePatchableArticle;
 use TestApp\Model\Entity\ProtectedUser;
 use TestApp\Model\Entity\VirtualUser;
 
@@ -1487,6 +1488,17 @@ class EntityTest extends TestCase
 
         $this->assertSame(['title' => 'Allowed'], $article->toArray());
         $this->assertEquals(['id' => false, 'title' => true], $article->getPatchable());
+    }
+
+    public function testPrivateParentPatchableDoesNotRestoreWildcard(): void
+    {
+        $article = new class extends PrivatePatchableArticle {
+        };
+
+        $article->patch(['title' => 'Private', 'author_id' => 42]);
+
+        $this->assertSame([], $article->getPatchable());
+        $this->assertSame([], $article->toArray());
     }
 
     public function testGuardedPrivateParentFieldRemainsGuarded(): void
