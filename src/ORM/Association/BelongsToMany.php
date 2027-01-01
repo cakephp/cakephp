@@ -17,12 +17,15 @@ declare(strict_types=1);
 namespace Cake\ORM\Association;
 
 use Cake\Core\App;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ExpressionInterface;
 use Cake\Datasource\EntityInterface;
 use Cake\ORM\Association;
 use Cake\ORM\Association\Loader\SelectWithPivotLoader;
 use Cake\ORM\AssociationOptions;
+use Cake\ORM\Enum\LoadStrategy;
+use Cake\ORM\Enum\SaveStrategy;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
 use Cake\Utility\Hash;
@@ -46,25 +49,17 @@ use function Cake\Database\Expression\{equals, expr, identifier};
  */
 class BelongsToMany extends Association
 {
-    /**
-     * Saving strategy that will only append to the links set
-     */
-    public const string SAVE_APPEND = 'append';
-
-    /**
-     * Saving strategy that will replace the links with the provided set
-     */
-    public const string SAVE_REPLACE = 'replace';
+    use SaveStrategyTrait;
 
     /**
      * The type of join to be used when adding the association to a query
      */
-    protected string $joinType = SelectQuery::JOIN_TYPE_INNER;
+    protected JoinType $joinType = JoinType::INNER;
 
     /**
-     * The strategy name to be used to fetch associated records.
+     * The strategy used to fetch associated records.
      */
-    protected string $strategy = self::STRATEGY_SUBQUERY;
+    protected LoadStrategy $strategy = LoadStrategy::SUBQUERY;
 
     /**
      * Junction table instance
@@ -88,7 +83,7 @@ class BelongsToMany extends Association
     /**
      * Saving strategy to be used by this association
      */
-    protected string $saveStrategy = self::SAVE_REPLACE;
+    protected SaveStrategy $saveStrategy = SaveStrategy::REPLACE;
 
     /**
      * The name of the field representing the foreign key to the target table
@@ -105,11 +100,11 @@ class BelongsToMany extends Association
     /**
      * Valid strategies for this type of association
      *
-     * @var array<string>
+     * @var list<\Cake\ORM\Enum\LoadStrategy>
      */
     protected array $validStrategies = [
-        self::STRATEGY_SELECT,
-        self::STRATEGY_SUBQUERY,
+        LoadStrategy::SELECT,
+        LoadStrategy::SUBQUERY,
     ];
 
     /**
@@ -614,35 +609,6 @@ class BelongsToMany extends Association
     }
 
     /**
-     * Sets the strategy that should be used for saving.
-     *
-     * @param string $strategy the strategy name to be used
-     * @throws \InvalidArgumentException if an invalid strategy name is passed
-     * @return $this
-     */
-    public function setSaveStrategy(string $strategy): static
-    {
-        if (!in_array($strategy, [self::SAVE_APPEND, self::SAVE_REPLACE], true)) {
-            $msg = sprintf('Invalid save strategy `%s`', $strategy);
-            throw new InvalidArgumentException($msg);
-        }
-
-        $this->saveStrategy = $strategy;
-
-        return $this;
-    }
-
-    /**
-     * Gets the strategy that should be used for saving.
-     *
-     * @return string the strategy to be used for saving
-     */
-    public function getSaveStrategy(): string
-    {
-        return $this->saveStrategy;
-    }
-
-    /**
      * Takes an entity from the source table and looks if there is a field
      * matching the property name for this association. The found entity will be
      * saved on the target table for this association by passing supplied
@@ -679,7 +645,7 @@ class BelongsToMany extends Association
             $targetEntity = [];
         }
 
-        if ($strategy === self::SAVE_APPEND) {
+        if ($strategy === SaveStrategy::APPEND) {
             return $this->saveTarget($entity, $targetEntity, $options);
         }
 
@@ -1467,7 +1433,7 @@ class BelongsToMany extends Association
         if (!empty($options->through)) {
             $this->setThrough($options->through);
         }
-        if (!empty($options->saveStrategy)) {
+        if ($options->saveStrategy !== null) {
             $this->setSaveStrategy($options->saveStrategy);
         }
         if ($options->sort !== null) {

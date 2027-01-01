@@ -18,6 +18,7 @@ namespace Cake\ORM\Behavior\Translate;
 
 use ArrayObject;
 use Cake\Collection\CollectionInterface;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Expression\FieldInterface;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Datasource\EntityInterface;
@@ -174,11 +175,7 @@ class ShadowTableStrategy implements TranslateStrategyInterface
             );
         }
 
-        if (isset($options['filterByCurrentLocale'])) {
-            $joinType = $options['filterByCurrentLocale'] ? 'INNER' : 'LEFT';
-        } else {
-            $joinType = $config['onlyTranslated'] ? 'INNER' : 'LEFT';
-        }
+        $filter = $options['filterByCurrentLocale'] ?? $config['onlyTranslated'];
 
         if ($this->table->associations()->has($config['hasOneAlias'])) {
             $this->table->associations()->remove($config['hasOneAlias']);
@@ -186,7 +183,7 @@ class ShadowTableStrategy implements TranslateStrategyInterface
 
         $this->table->hasOne($config['hasOneAlias'], [
             'foreignKey' => ['id'],
-            'joinType' => $joinType,
+            'joinType' => $filter ? JoinType::INNER : JoinType::LEFT,
             'propertyName' => 'translation',
             'className' => $config['translationTable'],
             'conditions' => [

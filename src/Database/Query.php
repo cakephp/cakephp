@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Database;
 
 use Cake\Core\Exception\CakeException;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Expression\CommonTableExpression;
 use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Expression\OrderByExpression;
@@ -40,11 +41,11 @@ abstract class Query implements ExpressionInterface, Stringable
 {
     use TypeMapTrait;
 
-    public const string JOIN_TYPE_INNER = 'INNER';
+    public const string JOIN_TYPE_INNER = JoinType::INNER->value;
 
-    public const string JOIN_TYPE_LEFT = 'LEFT';
+    public const string JOIN_TYPE_LEFT = JoinType::LEFT->value;
 
-    public const string JOIN_TYPE_RIGHT = 'RIGHT';
+    public const string JOIN_TYPE_RIGHT = JoinType::RIGHT->value;
 
     public const string TYPE_SELECT = 'select';
 

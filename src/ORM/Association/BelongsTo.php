@@ -19,6 +19,7 @@ namespace Cake\ORM\Association;
 use Cake\Datasource\EntityInterface;
 use Cake\ORM\Association;
 use Cake\ORM\Association\Loader\SelectLoader;
+use Cake\ORM\Enum\LoadStrategy;
 use Cake\ORM\Table;
 use Cake\Utility\Inflector;
 use Closure;
@@ -40,11 +41,11 @@ class BelongsTo extends Association
     /**
      * Valid strategies for this type of association
      *
-     * @var array<string>
+     * @var list<\Cake\ORM\Enum\LoadStrategy>
      */
     protected array $validStrategies = [
-        self::STRATEGY_JOIN,
-        self::STRATEGY_SELECT,
+        LoadStrategy::JOIN,
+        LoadStrategy::SELECT,
     ];
 
     /**

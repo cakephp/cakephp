@@ -1,0 +1,44 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * CakePHP(tm) : Rapid Development Framework (https://cakephp.org)
+ * Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
+ *
+ * Licensed under The MIT License
+ * For full copyright and license information, please see the LICENSE.txt
+ * Redistributions of files must retain the above copyright notice.
+ *
+ * @copyright     Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
+ * @link          https://cakephp.org CakePHP(tm) Project
+ * @since         6.0.0
+ * @license       https://opensource.org/licenses/mit-license.php MIT License
+ */
+namespace Cake\Database\Enum;
+
+use InvalidArgumentException;
+
+/**
+ * SQL join types supported by associations.
+ */
+enum JoinType: string
+{
+    case INNER = 'INNER';
+    case LEFT = 'LEFT';
+    case RIGHT = 'RIGHT';
+
+    /**
+     * Accept case-insensitive join names in options arrays.
+     *
+     * @throws \InvalidArgumentException If the join type is unknown.
+     */
+    public static function resolve(self|string $type): self
+    {
+        if ($type instanceof self) {
+            return $type;
+        }
+
+        return self::tryFrom(strtoupper($type))
+            ?? throw new InvalidArgumentException(sprintf('Invalid join type `%s`', $type));
+    }
+}

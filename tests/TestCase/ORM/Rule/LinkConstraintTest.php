@@ -20,7 +20,7 @@ use Cake\Core\Configure;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Event\Event;
-use Cake\ORM\Association\HasMany;
+use Cake\ORM\Enum\SaveStrategy;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Rule\LinkConstraint;
 use Cake\ORM\RulesChecker;
@@ -904,7 +904,7 @@ class LinkConstraintTest extends TestCase
             ->hasMany('Comments')
             ->setDependent(true)
             ->setCascadeCallbacks(true)
-            ->setSaveStrategy(HasMany::SAVE_REPLACE);
+            ->setSaveStrategy(SaveStrategy::REPLACE);
         $Articles
             ->getAssociation('Comments')
             ->hasMany('Attachments');

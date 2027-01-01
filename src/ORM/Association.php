@@ -19,11 +19,13 @@ namespace Cake\ORM;
 use Cake\Collection\CollectionInterface;
 use Cake\Core\App;
 use Cake\Core\ConventionsTrait;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ExpressionInterface;
 use Cake\Datasource\EntityInterface;
 use Cake\Datasource\ResultSetInterface;
+use Cake\ORM\Enum\LoadStrategy;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Query\SelectQuery;
 use Cake\Utility\Inflector;
@@ -43,21 +45,6 @@ abstract class Association
 {
     use ConventionsTrait;
     use LocatorAwareTrait;
-
-    /**
-     * Strategy name to use joins for fetching associated records
-     */
-    public const string STRATEGY_JOIN = 'join';
-
-    /**
-     * Strategy name to use a subquery for fetching associated records
-     */
-    public const string STRATEGY_SUBQUERY = 'subquery';
-
-    /**
-     * Strategy name to use a select for fetching associated records
-     */
-    public const string STRATEGY_SELECT = 'select';
 
     /**
      * Association type for one to one associations.
@@ -130,7 +117,7 @@ abstract class Association
     /**
      * The type of join to be used when adding the association to a query
      */
-    protected string $joinType = SelectQuery::JOIN_TYPE_LEFT;
+    protected JoinType $joinType = JoinType::LEFT;
 
     /**
      * The property name that should be filled with data from the target table
@@ -139,10 +126,10 @@ abstract class Association
     protected string $propertyName;
 
     /**
-     * The strategy name to be used to fetch associated records. Some association
+     * The strategy used to fetch associated records. Some association
      * types might not implement but one strategy to fetch records.
      */
-    protected string $strategy = self::STRATEGY_JOIN;
+    protected LoadStrategy $strategy = LoadStrategy::JOIN;
 
     /**
      * The default finder name to use for fetching rows from the target table
@@ -153,12 +140,12 @@ abstract class Association
     /**
      * Valid strategies for this association. Subclasses can narrow this down.
      *
-     * @var array<string>
+     * @var list<\Cake\ORM\Enum\LoadStrategy>
      */
     protected array $validStrategies = [
-        self::STRATEGY_JOIN,
-        self::STRATEGY_SELECT,
-        self::STRATEGY_SUBQUERY,
+        LoadStrategy::JOIN,
+        LoadStrategy::SELECT,
+        LoadStrategy::SUBQUERY,
     ];
 
     /**
@@ -205,7 +192,7 @@ abstract class Association
         [, $this->name] = pluginSplit($alias);
         $this->options($options);
 
-        if (!empty($options->strategy)) {
+        if ($options->strategy !== null) {
             $this->setStrategy($options->strategy);
         }
     }
@@ -469,18 +456,16 @@ abstract class Association
      */
     public function canBeJoined(array $options = []): bool
     {
-        $strategy = $options['strategy'] ?? $this->getStrategy();
-
-        return $strategy === $this::STRATEGY_JOIN;
+        return LoadStrategy::resolve($options['strategy'] ?? $this->getStrategy()) === LoadStrategy::JOIN;
     }
 
     /**
      * Sets the type of join to be used when adding the association to a query.
      *
-     * @param string $type the join type to be used (e.g. INNER)
+     * @param \Cake\Database\Enum\JoinType $type The join type to use.
      * @return $this
      */
-    public function setJoinType(string $type): static
+    public function setJoinType(JoinType $type): static
     {
         $this->joinType = $type;
 
@@ -490,7 +475,7 @@ abstract class Association
     /**
      * Gets the type of join to be used when adding the association to a query.
      */
-    public function getJoinType(): string
+    public function getJoinType(): JoinType
     {
         return $this->joinType;
     }
@@ -545,25 +530,19 @@ abstract class Association
     }
 
     /**
-     * Sets the strategy name to be used to fetch associated records.
+     * Sets the strategy used to fetch associated records.
      *
-     * Valid strategies depend on the association type and are stored in $validStrategies.
-     * Some association types might only implement a default strategy, making this setting
-     * ineffective.
-     *
-     * @param string $name The strategy type (e.g., 'select', 'subquery', 'join').
-     *   Available strategies vary by association type.
+     * @param \Cake\ORM\Enum\LoadStrategy $name The loading strategy.
      * @return $this
-     * @throws \InvalidArgumentException When an invalid strategy is provided.
-     * @see Association::getStrategy() to retrieve the current strategy.
+     * @throws \InvalidArgumentException If this association does not support the strategy.
      */
-    public function setStrategy(string $name): static
+    public function setStrategy(LoadStrategy $name): static
     {
         if (!in_array($name, $this->validStrategies, true)) {
             throw new InvalidArgumentException(sprintf(
                 'Invalid strategy `%s` was provided. Valid options are `(%s)`.',
-                $name,
-                implode(', ', $this->validStrategies),
+                $name->value,
+                implode(', ', array_column($this->validStrategies, 'value')),
             ));
         }
         $this->strategy = $name;
@@ -572,11 +551,9 @@ abstract class Association
     }
 
     /**
-     * Gets the strategy name to be used to fetch associated records. Keep in mind
-     * that some association types might not implement but a default strategy,
-     * rendering any changes to this setting void.
+     * Gets the strategy used to fetch associated records.
      */
-    public function getStrategy(): string
+    public function getStrategy(): LoadStrategy
     {
         return $this->strategy;
     }
@@ -680,7 +657,7 @@ abstract class Association
 
         if (
             !empty($options['matching'])
-            && $this->strategy === static::STRATEGY_JOIN
+            && $this->strategy === LoadStrategy::JOIN
             && $dummy->getContain()
         ) {
             throw new DatabaseException(sprintf(
@@ -695,7 +672,7 @@ abstract class Association
         $query->join([$this->name => [
             'table' => $options['table'],
             'conditions' => $dummy->clause('where'),
-            'type' => $options['joinType'],
+            'type' => JoinType::resolve($options['joinType'])->value,
         ]]);
 
         $this->appendFields($query, $dummy, $options);
@@ -850,9 +827,7 @@ abstract class Association
      */
     public function requiresKeys(array $options = []): bool
     {
-        $strategy = $options['strategy'] ?? $this->getStrategy();
-
-        return $strategy === static::STRATEGY_SELECT;
+        return LoadStrategy::resolve($options['strategy'] ?? $this->getStrategy()) === LoadStrategy::SELECT;
     }
 
     /**

@@ -23,6 +23,7 @@ use Cake\Event\Event;
 use Cake\ORM\Association\BelongsTo;
 use Cake\ORM\AssociationOptions;
 use Cake\ORM\Entity;
+use Cake\ORM\Enum\LoadStrategy;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
@@ -395,7 +396,7 @@ class BelongsToTest extends TestCase
     public function testAttachToNoForeignKeySelect(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $articles->belongsTo('Authors')->setStrategy('select');
+        $articles->belongsTo('Authors')->setStrategy(LoadStrategy::SELECT);
 
         $query = $articles->find()
             ->select(['Articles.title', 'Articles.author_id'])

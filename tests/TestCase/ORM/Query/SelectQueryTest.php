@@ -24,6 +24,7 @@ use Cake\Database\Connection;
 use Cake\Database\Driver\Mysql;
 use Cake\Database\Driver\Sqlite;
 use Cake\Database\Enum\DriverFeature;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\CommonTableExpression;
 use Cake\Database\Expression\FunctionExpression;
@@ -37,8 +38,8 @@ use Cake\Datasource\EntityInterface;
 use Cake\Datasource\ResultSetInterface;
 use Cake\Event\EventInterface;
 use Cake\I18n\DateTime;
-use Cake\ORM\Association\BelongsTo;
 use Cake\ORM\Entity;
+use Cake\ORM\Enum\LoadStrategy;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Query\UnhydratedSelectQuery;
 use Cake\ORM\ResultSet;
@@ -47,6 +48,7 @@ use Closure;
 use InvalidArgumentException;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use ReflectionProperty;
 use TestApp\Model\Table\ArticlesTable;
 use TestApp\Model\Table\AuthorsTable;
@@ -139,7 +141,7 @@ class SelectQueryTest extends TestCase
      */
     public static function strategiesProviderHasMany(): array
     {
-        return [['subquery'], ['select']];
+        return [[LoadStrategy::SUBQUERY], [LoadStrategy::SELECT]];
     }
 
     /**
@@ -147,7 +149,7 @@ class SelectQueryTest extends TestCase
      */
     public static function strategiesProviderBelongsTo(): array
     {
-        return [['join'], ['select']];
+        return [[LoadStrategy::JOIN], [LoadStrategy::SELECT]];
     }
 
     /**
@@ -155,7 +157,7 @@ class SelectQueryTest extends TestCase
      */
     public static function strategiesProviderBelongsToMany(): array
     {
-        return [['subquery'], ['select']];
+        return [[LoadStrategy::SUBQUERY], [LoadStrategy::SELECT]];
     }
 
     /**
@@ -213,7 +215,7 @@ class SelectQueryTest extends TestCase
      * and results are not hydrated
      */
     #[DataProvider('strategiesProviderBelongsTo')]
-    public function testContainResultFetchingOneLevel(string $strategy): void
+    public function testContainResultFetchingOneLevel(LoadStrategy $strategy): void
     {
         $table = $this->getTableLocator()->get('articles', ['table' => 'articles']);
         $table->belongsTo('authors', strategy: $strategy);
@@ -269,7 +271,7 @@ class SelectQueryTest extends TestCase
      * association objects in order to perform eager loading with select strategy
      */
     #[DataProvider('strategiesProviderHasMany')]
-    public function testHasManyEagerLoadingNoHydration(string $strategy): void
+    public function testHasManyEagerLoadingNoHydration(LoadStrategy $strategy): void
     {
         $table = $this->getTableLocator()->get('authors');
         $this->getTableLocator()->get('articles');
@@ -342,7 +344,7 @@ class SelectQueryTest extends TestCase
      * both hydrating and not hydrating the results.
      */
     #[DataProvider('strategiesProviderHasMany')]
-    public function testHasManyEagerLoadingCount(string $strategy): void
+    public function testHasManyEagerLoadingCount(LoadStrategy $strategy): void
     {
         $table = $this->getTableLocator()->get('authors');
         $this->getTableLocator()->get('articles');
@@ -367,7 +369,7 @@ class SelectQueryTest extends TestCase
      * Tests that it is possible to set fields & order in a hasMany result set
      */
     #[DataProvider('strategiesProviderHasMany')]
-    public function testHasManyEagerLoadingFieldsAndOrderNoHydration(string $strategy): void
+    public function testHasManyEagerLoadingFieldsAndOrderNoHydration(LoadStrategy $strategy): void
     {
         $table = $this->getTableLocator()->get('authors');
         $this->getTableLocator()->get('articles');
@@ -417,7 +419,7 @@ class SelectQueryTest extends TestCase
      * Tests that deep associations can be eagerly loaded
      */
     #[DataProvider('strategiesProviderHasMany')]
-    public function testHasManyEagerLoadingDeep(string $strategy): void
+    public function testHasManyEagerLoadingDeep(LoadStrategy $strategy): void
     {
         $table = $this->getTableLocator()->get('authors');
         $article = $this->getTableLocator()->get('articles');
@@ -485,7 +487,7 @@ class SelectQueryTest extends TestCase
      * model in the query
      */
     #[DataProvider('strategiesProviderHasMany')]
-    public function testHasManyEagerLoadingFromSecondaryTable(string $strategy): void
+    public function testHasManyEagerLoadingFromSecondaryTable(LoadStrategy $strategy): void
     {
         $author = $this->getTableLocator()->get('authors');
         $article = $this->getTableLocator()->get('articles');
@@ -586,7 +588,7 @@ class SelectQueryTest extends TestCase
      * association objects in order to perform eager loading with select strategy
      */
     #[DataProvider('strategiesProviderBelongsToMany')]
-    public function testBelongsToManyEagerLoadingNoHydration(string $strategy): void
+    public function testBelongsToManyEagerLoadingNoHydration(LoadStrategy $strategy): void
     {
         $table = $this->getTableLocator()->get('Articles');
         $this->getTableLocator()->get('Tags');
@@ -1412,7 +1414,7 @@ class SelectQueryTest extends TestCase
      * Tests that belongsTo relations are correctly hydrated
      */
     #[DataProvider('strategiesProviderBelongsTo')]
-    public function testHydrateBelongsTo(string $strategy): void
+    public function testHydrateBelongsTo(LoadStrategy $strategy): void
     {
         $table = $this->getTableLocator()->get('articles');
         $this->getTableLocator()->get('authors');
@@ -1435,7 +1437,7 @@ class SelectQueryTest extends TestCase
      * Tests that deeply nested associations are also hydrated correctly
      */
     #[DataProvider('strategiesProviderBelongsTo')]
-    public function testHydrateDeep(string $strategy): void
+    public function testHydrateDeep(LoadStrategy $strategy): void
     {
         $table = $this->getTableLocator()->get('authors');
         $article = $this->getTableLocator()->get('articles');
@@ -3035,7 +3037,7 @@ class SelectQueryTest extends TestCase
      * chain for contain
      */
     #[DataProvider('strategiesProviderBelongsTo')]
-    public function testRepeatedAssociationAliases(string $strategy): void
+    public function testRepeatedAssociationAliases(LoadStrategy $strategy): void
     {
         $table = $this->getTableLocator()->get('ArticlesTags');
         $table->belongsTo('Articles', strategy: $strategy);
@@ -3061,7 +3063,7 @@ class SelectQueryTest extends TestCase
     public function testAssociationKeyPresent(): void
     {
         $table = $this->getTableLocator()->get('Articles');
-        $table->hasOne('ArticlesTags', strategy: 'select');
+        $table->hasOne('ArticlesTags', strategy: LoadStrategy::SELECT);
         $article = $table->find()->where(['id' => 3])
             ->enableHydration(false)
             ->contain('ArticlesTags')
@@ -3396,7 +3398,9 @@ class SelectQueryTest extends TestCase
      * Tests that it is possible to pass a custom join type for an association when
      * using contain
      */
-    public function testContainWithCustomJoinType(): void
+    #[TestWith(['inner'])]
+    #[TestWith([JoinType::INNER])]
+    public function testContainWithCustomJoinType(JoinType|string $joinType): void
     {
         $table = $this->getTableLocator()->get('Articles');
         $table->belongsTo('Authors');
@@ -3404,7 +3408,7 @@ class SelectQueryTest extends TestCase
         $articles = $table->find()
             ->contain([
                 'Authors' => [
-                    'joinType' => 'inner',
+                    'joinType' => $joinType,
                     'conditions' => ['Authors.id' => 3],
                 ],
             ])
@@ -3419,14 +3423,16 @@ class SelectQueryTest extends TestCase
      * reason, the parent association will not be filtered as the strategy changed
      * from join to select.
      */
-    public function testContainWithStrategyOverride(): void
+    #[TestWith(['select'])]
+    #[TestWith([LoadStrategy::SELECT])]
+    public function testContainWithStrategyOverride(LoadStrategy|string $strategy): void
     {
         $table = $this->getTableLocator()->get('Articles');
-        $table->belongsTo('Authors', joinType: 'INNER');
+        $table->belongsTo('Authors', joinType: JoinType::INNER);
         $articles = $table->find()
             ->contain([
                 'Authors' => [
-                    'strategy' => 'select',
+                    'strategy' => $strategy,
                     'conditions' => ['Authors.id' => 3],
                 ],
             ])
@@ -4170,7 +4176,7 @@ class SelectQueryTest extends TestCase
         $comments = $articles->hasMany('Comments');
         $comments
             ->belongsTo('Articles')
-            ->setStrategy(BelongsTo::STRATEGY_SELECT);
+            ->setStrategy(LoadStrategy::SELECT);
 
         $articles
             ->unhydratedFind()

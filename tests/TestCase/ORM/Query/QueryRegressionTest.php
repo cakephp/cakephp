@@ -18,14 +18,16 @@ namespace Cake\Test\TestCase\ORM\Query;
 
 use Cake\Database\Driver\Mariadb;
 use Cake\Database\Driver\Sqlserver;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\ComparisonExpression;
 use Cake\Datasource\EntityInterface;
 use Cake\Event\EventInterface;
 use Cake\I18n\DateTime;
 use Cake\Log\Engine\ArrayLog;
-use Cake\ORM\Association;
 use Cake\ORM\Entity;
+use Cake\ORM\Enum\LoadStrategy;
+use Cake\ORM\Enum\SaveStrategy;
 use Cake\ORM\Query\SelectQuery;
 use Cake\TestSuite\TestCase;
 use DateTime as NativeDateTime;
@@ -294,8 +296,8 @@ class QueryRegressionTest extends TestCase
     public static function strategyProvider(): array
     {
         return [
-            ['append'],
-            ['replace'],
+            [SaveStrategy::APPEND],
+            [SaveStrategy::REPLACE],
         ];
     }
 
@@ -307,7 +309,7 @@ class QueryRegressionTest extends TestCase
      * Tests that _joinData can also save deeper associations
      */
     #[DataProvider('strategyProvider')]
-    public function testBelongsToManyDeepSave(string $strategy): void
+    public function testBelongsToManyDeepSave(SaveStrategy $strategy): void
     {
         $articles = $this->getTableLocator()->get('Articles');
         $articles->belongsToMany(
@@ -529,7 +531,7 @@ class QueryRegressionTest extends TestCase
     {
         $table = $this->getTableLocator()->get('Authors');
         $table->hasMany('Articles');
-        $table->Articles->belongsToMany('Tags', strategy: 'subquery');
+        $table->Articles->belongsToMany('Tags', strategy: LoadStrategy::SUBQUERY);
 
         $result = $table->find()->contain(['Articles.Tags'])->toArray();
 
@@ -548,8 +550,8 @@ class QueryRegressionTest extends TestCase
     {
         $table = $this->getTableLocator()->get('Authors');
         $table->hasMany('Articles');
-        $table->Articles->belongsToMany('Tags', strategy: 'subquery');
-        $table->belongsToMany('Tags', strategy: 'subquery');
+        $table->Articles->belongsToMany('Tags', strategy: LoadStrategy::SUBQUERY);
+        $table->belongsToMany('Tags', strategy: LoadStrategy::SUBQUERY);
         $table->Articles->belongsTo('Authors');
 
         $result = $table->Articles->find()
@@ -581,14 +583,14 @@ class QueryRegressionTest extends TestCase
         $featuredTags = $this->getTableLocator()->get('FeaturedTags');
         $featuredTags->belongsTo('Tags');
 
-        $tags->hasMany('TagsTranslations', foreignKey: 'id', strategy: 'select');
+        $tags->hasMany('TagsTranslations', foreignKey: 'id', strategy: LoadStrategy::SELECT);
         $findViaSelect = $featuredTags
             ->find()
             ->where(['FeaturedTags.tag_id' => 2])
             ->contain('Tags.TagsTranslations')
             ->all();
 
-        $tags->TagsTranslations->setStrategy('subquery');
+        $tags->TagsTranslations->setStrategy(LoadStrategy::SUBQUERY);
         $findViaSubquery = $featuredTags
             ->find()
             ->where(['FeaturedTags.tag_id' => 2])
@@ -610,7 +612,7 @@ class QueryRegressionTest extends TestCase
     public function testCountWithContain(): void
     {
         $table = $this->getTableLocator()->get('Articles');
-        $table->belongsTo('Authors', joinType: 'inner');
+        $table->belongsTo('Authors', joinType: JoinType::INNER);
         $count = $table
             ->find()
             ->contain(['Authors' => fn($q) => $q->where(['Authors.id' => 1])])
@@ -642,7 +644,7 @@ class QueryRegressionTest extends TestCase
     public function testCountWithInnerJoinContain(): void
     {
         $table = $this->getTableLocator()->get('Articles');
-        $table->belongsTo('Authors')->setJoinType('INNER');
+        $table->belongsTo('Authors')->setJoinType(JoinType::INNER);
 
         $result = $table->save($table->newEntity([
             'author_id' => null,
@@ -816,7 +818,7 @@ class QueryRegressionTest extends TestCase
     public function testFindMatchingAndContainWithSubquery(): void
     {
         $table = $this->getTableLocator()->get('authors');
-        $table->hasMany('articles', strategy: 'subquery');
+        $table->hasMany('articles', strategy: LoadStrategy::SUBQUERY);
         $table->articles->belongsToMany('tags');
 
         $result = $table->find()
@@ -916,7 +918,7 @@ class QueryRegressionTest extends TestCase
     public function testHasManyEagerLoadingUniqueKey(): void
     {
         $table = $this->getTableLocator()->get('ArticlesTags');
-        $table->belongsTo('Articles', strategy: 'select');
+        $table->belongsTo('Articles', strategy: LoadStrategy::SELECT);
 
         $result = $table->find()
             ->contain(['Articles' => function ($q) {
@@ -1364,7 +1366,7 @@ class QueryRegressionTest extends TestCase
     public function testEagerLoadOrderAndSubquery(): void
     {
         $table = $this->getTableLocator()->get('Articles');
-        $table->hasMany('Comments', strategy: 'subquery');
+        $table->hasMany('Comments', strategy: LoadStrategy::SUBQUERY);
         $query = $table->find()
             ->select(['score' => 100])
             ->enableAutoFields()
@@ -1622,7 +1624,7 @@ class QueryRegressionTest extends TestCase
         // Set up Authors table with Articles association
         $authors = $this->getTableLocator()->get('Authors');
         $articles = $this->getTableLocator()->get('Articles');
-        $authors->hasMany('Articles', foreignKey: 'author_id', strategy: 'subquery');
+        $authors->hasMany('Articles', foreignKey: 'author_id', strategy: LoadStrategy::SUBQUERY);
 
         // First, ensure we have an author with more than 2 articles to properly test the limit
         // Create additional test articles for author_id 1 (mariano)
@@ -1743,7 +1745,7 @@ class QueryRegressionTest extends TestCase
     public function testSubqueryStrategyDoesNotMutateOrder(): void
     {
         $authors = $this->getTableLocator()->get('Authors');
-        $authors->hasMany('Articles', strategy: Association::STRATEGY_SUBQUERY);
+        $authors->hasMany('Articles', strategy: LoadStrategy::SUBQUERY);
 
         $query = $authors->find()
             ->contain(['Articles'])
@@ -1764,8 +1766,8 @@ class QueryRegressionTest extends TestCase
     public function testSubqueryStrategyWithMultipleHasMany(): void
     {
         $authors = $this->getTableLocator()->get('Authors');
-        $authors->hasMany('Articles', strategy: Association::STRATEGY_SUBQUERY);
-        $authors->hasMany('Comments', foreignKey: 'user_id', strategy: Association::STRATEGY_SUBQUERY);
+        $authors->hasMany('Articles', strategy: LoadStrategy::SUBQUERY);
+        $authors->hasMany('Comments', foreignKey: 'user_id', strategy: LoadStrategy::SUBQUERY);
 
         $results = $this->getTableLocator()->get('Authors')->find()
             ->contain(['Articles', 'Comments'])
@@ -1799,7 +1801,7 @@ class QueryRegressionTest extends TestCase
     {
         $articles = $this->getTableLocator()->get('Articles');
         $articles->belongsTo('Authors');
-        $articles->hasMany('Comments', strategy: Association::STRATEGY_SUBQUERY);
+        $articles->hasMany('Comments', strategy: LoadStrategy::SUBQUERY);
 
         $results = $articles->find()
             ->contain(['Comments'])
@@ -1824,7 +1826,7 @@ class QueryRegressionTest extends TestCase
     {
         $articles = $this->getTableLocator()->get('Articles');
         $articles->belongsTo('Authors');
-        $articles->hasMany('Comments', strategy: Association::STRATEGY_SUBQUERY);
+        $articles->hasMany('Comments', strategy: LoadStrategy::SUBQUERY);
 
         $results = $articles->find()
             ->contain(['Comments'])
@@ -1857,7 +1859,7 @@ class QueryRegressionTest extends TestCase
 
         try {
             $articles->belongsTo('Authors');
-            $articles->hasMany('Comments', strategy: Association::STRATEGY_SUBQUERY);
+            $articles->hasMany('Comments', strategy: LoadStrategy::SUBQUERY);
 
             $results = $articles->find()
                 ->contain(['Comments'])
@@ -1910,7 +1912,7 @@ class QueryRegressionTest extends TestCase
         $articles = $this->getTableLocator()->get('Articles');
         $articles->hasMany('Comments');
         $articles->Comments->getTarget()->belongsTo('Profiles', foreignKey: 'user_id');
-        $articles->belongsToMany('Tags', strategy: Association::STRATEGY_SUBQUERY);
+        $articles->belongsToMany('Tags', strategy: LoadStrategy::SUBQUERY);
 
         $driver = $articles->getConnection()->getDriver();
         $previousLogger = $driver->getLogger();
@@ -1971,7 +1973,7 @@ class QueryRegressionTest extends TestCase
         $comments = $this->getTableLocator()->get('Comments');
         $comments->belongsTo('Articles');
         $comments->Articles->getTarget()
-            ->belongsToMany('Tags', strategy: Association::STRATEGY_SUBQUERY);
+            ->belongsToMany('Tags', strategy: LoadStrategy::SUBQUERY);
 
         $comment = $comments->find()
             ->contain(['Articles' => ['Tags']])

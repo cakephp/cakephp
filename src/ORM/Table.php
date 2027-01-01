@@ -23,6 +23,7 @@ use Cake\Core\App;
 use Cake\Core\Configure;
 use Cake\Core\Exception\CakeException;
 use Cake\Database\Connection;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ExpressionInterface;
@@ -42,6 +43,8 @@ use Cake\ORM\Association\BelongsTo;
 use Cake\ORM\Association\BelongsToMany;
 use Cake\ORM\Association\HasMany;
 use Cake\ORM\Association\HasOne;
+use Cake\ORM\Enum\LoadStrategy;
+use Cake\ORM\Enum\SaveStrategy;
 use Cake\ORM\Exception\MissingEntityException;
 use Cake\ORM\Exception\PersistenceFailedException;
 use Cake\ORM\Exception\RolledbackTransactionException;
@@ -1061,9 +1064,9 @@ class Table implements
      * @param array<string>|string|null $bindingKey Columns matched against the foreign key.
      * @param \Closure|array|null $conditions Additional conditions for fetching associated records.
      * @param string|null $propertyName Entity property for the associated records.
-     * @param string|null $strategy Loading strategy, either join or select.
+     * @param \Cake\ORM\Enum\LoadStrategy|null $strategy Loading strategy, either join or select.
      * @param array|string|null $finder Finder name or finder with arguments.
-     * @param string|null $joinType SQL join type.
+     * @param \Cake\Database\Enum\JoinType|null $joinType SQL join type.
      * @param \Cake\ORM\Table|null $targetTable Existing target table instance.
      * @param \Cake\ORM\Locator\LocatorInterface|null $tableLocator Locator for resolving tables.
      * @return \Cake\ORM\Association\BelongsTo<\Cake\ORM\Table>
@@ -1076,9 +1079,9 @@ class Table implements
         array|string|null $bindingKey = null,
         Closure|array|null $conditions = null,
         ?string $propertyName = null,
-        ?string $strategy = null,
+        ?LoadStrategy $strategy = null,
         array|string|null $finder = null,
-        ?string $joinType = null,
+        ?JoinType $joinType = null,
         ?self $targetTable = null,
         ?LocatorInterface $tableLocator = null,
     ): BelongsTo {
@@ -1112,9 +1115,9 @@ class Table implements
      * @param array<string>|string|null $bindingKey Columns matched against the foreign key.
      * @param \Closure|array|null $conditions Additional conditions for fetching associated records.
      * @param string|null $propertyName Entity property for the associated records.
-     * @param string|null $strategy Loading strategy, either join or select.
+     * @param \Cake\ORM\Enum\LoadStrategy|null $strategy Loading strategy, either join or select.
      * @param array|string|null $finder Finder name or finder with arguments.
-     * @param string|null $joinType SQL join type.
+     * @param \Cake\Database\Enum\JoinType|null $joinType SQL join type.
      * @param \Cake\ORM\Table|null $targetTable Existing target table instance.
      * @param \Cake\ORM\Locator\LocatorInterface|null $tableLocator Locator for resolving tables.
      * @param bool|null $dependent Whether to delete dependent records.
@@ -1129,9 +1132,9 @@ class Table implements
         array|string|null $bindingKey = null,
         Closure|array|null $conditions = null,
         ?string $propertyName = null,
-        ?string $strategy = null,
+        ?LoadStrategy $strategy = null,
         array|string|null $finder = null,
-        ?string $joinType = null,
+        ?JoinType $joinType = null,
         ?self $targetTable = null,
         ?LocatorInterface $tableLocator = null,
         ?bool $dependent = null,
@@ -1169,15 +1172,15 @@ class Table implements
      * @param array<string>|string|null $bindingKey Columns matched against the foreign key.
      * @param \Closure|array|null $conditions Additional conditions for fetching associated records.
      * @param string|null $propertyName Entity property for the associated records.
-     * @param string|null $strategy Loading strategy, either subquery or select.
+     * @param \Cake\ORM\Enum\LoadStrategy|null $strategy Loading strategy, either subquery or select.
      * @param array|string|null $finder Finder name or finder with arguments.
-     * @param string|null $joinType SQL join type.
+     * @param \Cake\Database\Enum\JoinType|null $joinType SQL join type.
      * @param \Cake\ORM\Table|null $targetTable Existing target table instance.
      * @param \Cake\ORM\Locator\LocatorInterface|null $tableLocator Locator for resolving tables.
      * @param bool|null $dependent Whether to delete dependent records.
      * @param bool|null $cascadeCallbacks Whether to trigger callbacks on cascaded deletes.
      * @param \Cake\Database\ExpressionInterface|\Closure|array<\Cake\Database\ExpressionInterface|string>|string|null $sort Order for associated records.
-     * @param string|null $saveStrategy Whether to append or replace associated records.
+     * @param \Cake\ORM\Enum\SaveStrategy|null $saveStrategy Whether to append or replace associated records.
      * @return \Cake\ORM\Association\HasMany<\Cake\ORM\Table>
      */
     public function hasMany(
@@ -1188,15 +1191,15 @@ class Table implements
         array|string|null $bindingKey = null,
         Closure|array|null $conditions = null,
         ?string $propertyName = null,
-        ?string $strategy = null,
+        ?LoadStrategy $strategy = null,
         array|string|null $finder = null,
-        ?string $joinType = null,
+        ?JoinType $joinType = null,
         ?self $targetTable = null,
         ?LocatorInterface $tableLocator = null,
         ?bool $dependent = null,
         ?bool $cascadeCallbacks = null,
         ExpressionInterface|Closure|array|string|null $sort = null,
-        ?string $saveStrategy = null,
+        ?SaveStrategy $saveStrategy = null,
     ): HasMany {
         $named = new AssociationOptions(
             className: $className,
@@ -1232,15 +1235,15 @@ class Table implements
      * @param array<string>|string|null $bindingKey Columns matched against the foreign key.
      * @param \Closure|array|null $conditions Additional conditions for fetching associated records.
      * @param string|null $propertyName Entity property for the associated records.
-     * @param string|null $strategy Loading strategy, either subquery or select.
+     * @param \Cake\ORM\Enum\LoadStrategy|null $strategy Loading strategy, either subquery or select.
      * @param array|string|null $finder Finder name or finder with arguments.
-     * @param string|null $joinType SQL join type.
+     * @param \Cake\Database\Enum\JoinType|null $joinType SQL join type.
      * @param \Cake\ORM\Table|null $targetTable Existing target table instance.
      * @param \Cake\ORM\Locator\LocatorInterface|null $tableLocator Locator for resolving tables.
      * @param bool|null $dependent Whether to delete junction records when the owning record is deleted.
      * @param bool|null $cascadeCallbacks Whether to trigger callbacks on cascaded deletes.
      * @param \Cake\Database\ExpressionInterface|\Closure|array<\Cake\Database\ExpressionInterface|string>|string|null $sort Order for associated records.
-     * @param string|null $saveStrategy Whether to append or replace associated records.
+     * @param \Cake\ORM\Enum\SaveStrategy|null $saveStrategy Whether to append or replace associated records.
      * @param array<string>|string|null $targetForeignKey Foreign key columns referencing the target table.
      * @param string|null $joinTable Name of the junction table.
      * @param \Cake\ORM\Table|string|null $through Alias or instance of the junction table.
@@ -1255,15 +1258,15 @@ class Table implements
         array|string|null $bindingKey = null,
         Closure|array|null $conditions = null,
         ?string $propertyName = null,
-        ?string $strategy = null,
+        ?LoadStrategy $strategy = null,
         array|string|null $finder = null,
-        ?string $joinType = null,
+        ?JoinType $joinType = null,
         ?self $targetTable = null,
         ?LocatorInterface $tableLocator = null,
         ?bool $dependent = null,
         ?bool $cascadeCallbacks = null,
         ExpressionInterface|Closure|array|string|null $sort = null,
-        ?string $saveStrategy = null,
+        ?SaveStrategy $saveStrategy = null,
         array|string|null $targetForeignKey = null,
         ?string $joinTable = null,
         self|string|null $through = null,

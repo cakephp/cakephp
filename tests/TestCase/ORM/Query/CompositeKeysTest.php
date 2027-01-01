@@ -22,6 +22,7 @@ use Cake\Database\Exception\DatabaseException;
 use Cake\Datasource\ConnectionManager;
 use Cake\Datasource\ResultSetDecorator;
 use Cake\ORM\Entity;
+use Cake\ORM\Enum\LoadStrategy;
 use Cake\ORM\Marshaller;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
@@ -68,7 +69,7 @@ class CompositeKeysTest extends TestCase
      */
     public static function strategiesProviderHasOne(): array
     {
-        return [['join'], ['select']];
+        return [[LoadStrategy::JOIN], [LoadStrategy::SELECT]];
     }
 
     /**
@@ -76,7 +77,7 @@ class CompositeKeysTest extends TestCase
      */
     public static function strategiesProviderHasMany(): array
     {
-        return [['subquery'], ['select']];
+        return [[LoadStrategy::SUBQUERY], [LoadStrategy::SELECT]];
     }
 
     /**
@@ -84,7 +85,7 @@ class CompositeKeysTest extends TestCase
      */
     public static function strategiesProviderBelongsTo(): array
     {
-        return [['join'], ['select']];
+        return [[LoadStrategy::JOIN], [LoadStrategy::SELECT]];
     }
 
     /**
@@ -92,7 +93,7 @@ class CompositeKeysTest extends TestCase
      */
     public static function strategiesProviderBelongsToMany(): array
     {
-        return [['subquery'], ['select']];
+        return [[LoadStrategy::SUBQUERY], [LoadStrategy::SELECT]];
     }
 
     /**
@@ -127,7 +128,7 @@ class CompositeKeysTest extends TestCase
      * correctly nested when multiple foreignKeys are used
      */
     #[DataProvider('strategiesProviderHasMany')]
-    public function testHasManyEager(string $strategy): void
+    public function testHasManyEager(LoadStrategy $strategy): void
     {
         $table = $this->getTableLocator()->get('SiteAuthors');
         $table->hasMany(
@@ -202,7 +203,7 @@ class CompositeKeysTest extends TestCase
      * foreignKeys are used
      */
     #[DataProvider('strategiesProviderBelongsToMany')]
-    public function testBelongsToManyEager(string $strategy): void
+    public function testBelongsToManyEager(LoadStrategy $strategy): void
     {
         $articles = $this->getTableLocator()->get('SiteArticles');
         $tags = $this->getTableLocator()->get('SiteTags');
@@ -288,7 +289,7 @@ class CompositeKeysTest extends TestCase
      * Tests loading belongsTo with composite keys
      */
     #[DataProvider('strategiesProviderBelongsTo')]
-    public function testBelongsToEager(string $strategy): void
+    public function testBelongsToEager(LoadStrategy $strategy): void
     {
         $table = $this->getTableLocator()->get('SiteArticles');
         $table->belongsTo(
@@ -336,7 +337,7 @@ class CompositeKeysTest extends TestCase
      * Tests loading belongsTo with composite keys when a part of the foreign key is null
      */
     #[DataProvider('strategiesProviderBelongsTo')]
-    public function testBelongsToEagerWithNullForeignKeyPart(string $strategy): void
+    public function testBelongsToEagerWithNullForeignKeyPart(LoadStrategy $strategy): void
     {
         $table = $this->getTableLocator()->get('SiteArticles');
         $table->belongsTo(
@@ -369,7 +370,7 @@ class CompositeKeysTest extends TestCase
      * Tests that a null in a composite foreign key isn't mixed up with an empty string in another row
      */
     #[DataProvider('strategiesProviderBelongsTo')]
-    public function testBelongsToEagerWithNullAndEmptyForeignKeyPart(string $strategy): void
+    public function testBelongsToEagerWithNullAndEmptyForeignKeyPart(LoadStrategy $strategy): void
     {
         $table = $this->getTableLocator()->get('SiteArticles');
         $table->belongsTo(
@@ -412,7 +413,7 @@ class CompositeKeysTest extends TestCase
             'SiteArticles',
             foreignKey: ['author_id', 'site_id'],
             propertyName: 'articles',
-            strategy: 'subquery',
+            strategy: LoadStrategy::SUBQUERY,
             sort: ['SiteArticles.id' => 'asc'],
         );
 
@@ -453,7 +454,7 @@ class CompositeKeysTest extends TestCase
             'SiteTags',
             foreignKey: ['article_id', 'site_id'],
             propertyName: 'tags',
-            strategy: 'subquery',
+            strategy: LoadStrategy::SUBQUERY,
             targetTable: $tags,
             sort: ['SiteTags.id' => 'asc'],
             targetForeignKey: ['tag_id', 'site_id'],
@@ -496,7 +497,7 @@ class CompositeKeysTest extends TestCase
             'SiteArticles',
             foreignKey: ['author_id', 'site_id'],
             propertyName: 'articles',
-            strategy: 'subquery',
+            strategy: LoadStrategy::SUBQUERY,
             sort: ['SiteArticles.id' => 'asc'],
         );
 
@@ -540,7 +541,7 @@ class CompositeKeysTest extends TestCase
             'SiteTags',
             foreignKey: ['article_id', 'site_id'],
             propertyName: 'tags',
-            strategy: 'subquery',
+            strategy: LoadStrategy::SUBQUERY,
             targetTable: $tags,
             sort: ['SiteTags.id' => 'asc'],
             targetForeignKey: ['tag_id', 'site_id'],
@@ -572,7 +573,7 @@ class CompositeKeysTest extends TestCase
      * Tests loading hasOne with composite keys
      */
     #[DataProvider('strategiesProviderHasOne')]
-    public function testHasOneEager(string $strategy): void
+    public function testHasOneEager(LoadStrategy $strategy): void
     {
         $table = $this->getTableLocator()->get('SiteAuthors');
         $table->hasOne(

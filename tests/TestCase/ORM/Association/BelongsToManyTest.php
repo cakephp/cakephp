@@ -30,6 +30,8 @@ use Cake\ORM\Association\BelongsToMany;
 use Cake\ORM\Association\HasMany;
 use Cake\ORM\AssociationOptions;
 use Cake\ORM\Entity;
+use Cake\ORM\Enum\LoadStrategy;
+use Cake\ORM\Enum\SaveStrategy;
 use Cake\ORM\Exception\MissingTableClassException;
 use Cake\ORM\Locator\TableLocator;
 use Cake\ORM\Query\SelectQuery;
@@ -186,10 +188,10 @@ class BelongsToManyTest extends TestCase
         // Default strategy is now subquery, which doesn't require keys
         $this->assertFalse($assoc->requiresKeys());
 
-        $assoc->setStrategy(BelongsToMany::STRATEGY_SELECT);
+        $assoc->setStrategy(LoadStrategy::SELECT);
         $this->assertTrue($assoc->requiresKeys());
 
-        $assoc->setStrategy(BelongsToMany::STRATEGY_SUBQUERY);
+        $assoc->setStrategy(LoadStrategy::SUBQUERY);
         $this->assertFalse($assoc->requiresKeys());
     }
 
@@ -199,9 +201,9 @@ class BelongsToManyTest extends TestCase
     public function testStrategyFailure(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Invalid strategy `join` was provided');
+        $this->expectExceptionMessageMatches('/^Invalid strategy `join` was provided/');
         $assoc = new BelongsToMany('Test', $this->article);
-        $assoc->setStrategy(BelongsToMany::STRATEGY_JOIN);
+        $assoc->setStrategy(LoadStrategy::JOIN);
     }
 
     public function testJunctionProperty(): void
@@ -222,7 +224,7 @@ class BelongsToManyTest extends TestCase
     public function testJunction(): void
     {
         $assoc = new BelongsToMany('Test', $this->article, new AssociationOptions(
-            strategy: 'subquery',
+            strategy: LoadStrategy::SUBQUERY,
             targetTable: $this->tag,
         ));
         $junction = $assoc->junction();
@@ -367,13 +369,13 @@ class BelongsToManyTest extends TestCase
     public function testSetSaveStrategy(): void
     {
         $assoc = new BelongsToMany('Test', $this->article);
-        $this->assertSame(BelongsToMany::SAVE_REPLACE, $assoc->getSaveStrategy());
+        $this->assertSame(SaveStrategy::REPLACE, $assoc->getSaveStrategy());
 
-        $assoc->setSaveStrategy(BelongsToMany::SAVE_APPEND);
-        $this->assertSame(BelongsToMany::SAVE_APPEND, $assoc->getSaveStrategy());
+        $assoc->setSaveStrategy(SaveStrategy::APPEND);
+        $this->assertSame(SaveStrategy::APPEND, $assoc->getSaveStrategy());
 
-        $assoc->setSaveStrategy(BelongsToMany::SAVE_REPLACE);
-        $this->assertSame(BelongsToMany::SAVE_REPLACE, $assoc->getSaveStrategy());
+        $assoc->setSaveStrategy(SaveStrategy::REPLACE);
+        $this->assertSame(SaveStrategy::REPLACE, $assoc->getSaveStrategy());
     }
 
     /**
@@ -381,8 +383,8 @@ class BelongsToManyTest extends TestCase
      */
     public function testSaveStrategyInOptions(): void
     {
-        $assoc = new BelongsToMany('Test', $this->article, ['saveStrategy' => BelongsToMany::SAVE_APPEND]);
-        $this->assertSame(BelongsToMany::SAVE_APPEND, $assoc->getSaveStrategy());
+        $assoc = new BelongsToMany('Test', $this->article, ['saveStrategy' => 'append']);
+        $this->assertSame(SaveStrategy::APPEND, $assoc->getSaveStrategy());
     }
 
     /**
@@ -391,8 +393,8 @@ class BelongsToManyTest extends TestCase
     public function testSaveStrategyInvalid(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Invalid save strategy `depsert`');
-        new BelongsToMany('Test', $this->article, new AssociationOptions(saveStrategy: 'depsert'));
+        $this->expectExceptionMessageMatches('/^Invalid save strategy `depsert`/');
+        new BelongsToMany('Test', $this->article, ['saveStrategy' => 'depsert']);
     }
 
     /**
@@ -544,7 +546,7 @@ class BelongsToManyTest extends TestCase
         $articles = $this->getTableLocator()->get('Articles');
         $tags = $this->getTableLocator()->get('Tags');
 
-        $assoc = $articles->belongsToMany('Tags', targetTable: $tags, saveStrategy: BelongsToMany::SAVE_APPEND);
+        $assoc = $articles->belongsToMany('Tags', targetTable: $tags, saveStrategy: SaveStrategy::APPEND);
 
         // Load without tags as that is a main use case for append strategies
         $article = $articles->get(1);
@@ -573,7 +575,7 @@ class BelongsToManyTest extends TestCase
         $articlesTags = $this->getTableLocator()->get('ArticlesTags');
         $articlesTags->deleteAll('1=1');
 
-        $assoc = $articles->belongsToMany('Tags', targetTable: $tags, saveStrategy: BelongsToMany::SAVE_APPEND);
+        $assoc = $articles->belongsToMany('Tags', targetTable: $tags, saveStrategy: SaveStrategy::APPEND);
 
         $articleOne = $articles->get(1);
         $articleTwo = $articles->get(2);
@@ -1134,7 +1136,7 @@ class BelongsToManyTest extends TestCase
             'tags' => $value,
         ], ['markNew' => true]);
 
-        $assoc->setSaveStrategy(BelongsToMany::SAVE_REPLACE);
+        $assoc->setSaveStrategy(SaveStrategy::REPLACE);
         $assoc->shouldReceive('replaceLinks')->never();
         $assoc->shouldReceive('saveTarget')->never();
         $this->assertSame($entity, $assoc->saveAssociated($entity));
@@ -1156,7 +1158,7 @@ class BelongsToManyTest extends TestCase
             'tags' => $value,
         ], ['markNew' => false]);
 
-        $assoc->setSaveStrategy(BelongsToMany::SAVE_REPLACE);
+        $assoc->setSaveStrategy(SaveStrategy::REPLACE);
         $assoc->shouldReceive('replaceLinks')
             ->once()
             ->andReturn(true);
@@ -1183,7 +1185,7 @@ class BelongsToManyTest extends TestCase
         ]);
 
         $options = ['foo' => 'bar'];
-        $assoc->setSaveStrategy(BelongsToMany::SAVE_REPLACE);
+        $assoc->setSaveStrategy(SaveStrategy::REPLACE);
         $assoc->shouldReceive('replaceLinks')
             ->once()
             ->with($entity, $entity->tags, $options)
@@ -1208,7 +1210,7 @@ class BelongsToManyTest extends TestCase
         ]);
 
         $options = ['foo' => 'bar'];
-        $assoc->setSaveStrategy(BelongsToMany::SAVE_REPLACE);
+        $assoc->setSaveStrategy(SaveStrategy::REPLACE);
         $assoc->shouldReceive('replaceLinks')
             ->once()
             ->with($entity, $entity->tags, $options)
