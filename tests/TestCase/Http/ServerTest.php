@@ -16,10 +16,12 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\Http;
 
+use Cake\Core\Configure;
 use Cake\Core\HttpApplicationInterface;
 use Cake\Core\RequestScopeInterface;
 use Cake\Event\EventInterface;
 use Cake\Event\EventManager;
+use Cake\Event\EventManagerInterface;
 use Cake\Http\BaseApplication;
 use Cake\Http\CallbackStream;
 use Cake\Http\Client\Response as ClientResponse;
@@ -515,5 +517,76 @@ class ServerTest extends TestCase
         $server->run(new ServerRequest());
         $this->assertNotSame($scopes[0], $scopes[1]);
         $this->assertSame([0], $closed);
+    }
+
+    /**
+     * A worker bootstraps once, so listeners from `events()` and their cleanup must not pile up.
+     */
+    public function testConsecutiveRequestsInWorker(): void
+    {
+        $app = new class ($this->config) extends MiddlewareApplication {
+            public int $bootstrapped = 0;
+
+            public int $closed = 0;
+
+            public function bootstrap(): void
+            {
+                $this->bootstrapped++;
+                parent::bootstrap();
+            }
+
+            public function events(EventManagerInterface $eventManager): EventManagerInterface
+            {
+                return $eventManager->on(
+                    'Server.buildRequestScope',
+                    function (EventInterface $event, RequestScopeInterface $scope): void {
+                        $scope->defer(Configure::requestResetter());
+                        $scope->defer(function (): void {
+                            $this->closed++;
+                        });
+                    },
+                );
+            }
+        };
+        $server = new class ($app) extends Server {
+            protected bool $bootstrapped = false;
+
+            protected function bootstrap(): void
+            {
+                if (!$this->bootstrapped) {
+                    parent::bootstrap();
+                    $this->bootstrapped = true;
+                }
+            }
+        };
+        $seen = [];
+        $middleware = function (ServerRequestInterface $request, $handler) use (&$seen): ResponseInterface {
+            $seen[] = Configure::read('ServerTest.leak');
+            Configure::write('ServerTest.leak', $request->getUri()->getPath());
+            if ($request->getUri()->getPath() === '/fail') {
+                throw new RuntimeException('middleware');
+            }
+
+            return $handler->handle($request);
+        };
+        $emitter = Mockery::mock(ResponseEmitter::class);
+        $emitter->expects('emit')->twice()->andReturn(true);
+
+        try {
+            $server->run(new ServerRequest(['url' => '/fail']), new MiddlewareQueue([$middleware]));
+            $this->fail('Expected the middleware failure.');
+        } catch (RuntimeException $exception) {
+            $this->assertSame('middleware', $exception->getMessage());
+        }
+        $this->assertSame(1, $app->closed);
+
+        foreach ([2, 3] as $closed) {
+            $response = $server->run(new ServerRequest(['url' => '/ok']), new MiddlewareQueue([$middleware]));
+            $server->emit($response, $emitter);
+            $this->assertSame($closed, $app->closed, 'Cleanup runs once per request.');
+        }
+        $this->assertSame([null, null, null], $seen);
+        $this->assertNull(Configure::read('ServerTest.leak'));
+        $this->assertSame(1, $app->bootstrapped);
     }
 }
