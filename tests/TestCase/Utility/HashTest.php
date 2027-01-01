@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\Utility;
 
+use ArrayAccess;
 use ArrayObject;
 use Cake\I18n\DateTime;
 use Cake\ORM\Entity;
@@ -386,6 +387,71 @@ class HashTest extends TestCase
 
         $data = ['a' => ['b' => ['c' => ['d' => 1]]]];
         $this->assertSame(1, Hash::get(new ArrayObject($data), 'a.b.c.d'));
+    }
+
+    /**
+     * Test that get() returns the default when the path runs into a value that is not an array,
+     * whatever the number of segments.
+     */
+    public function testGetThroughNonArrayValue(): void
+    {
+        $object = new stdClass();
+        $object->b = 'value';
+        $this->assertSame('-', Hash::get(['a' => $object], 'a.b', '-'));
+        $this->assertSame('-', Hash::get(['x' => ['a' => $object]], 'x.a.b', '-'));
+        $this->assertSame('-', Hash::get(['a' => $object], ['a', 'b', 'c'], '-'));
+        $this->assertSame('-', Hash::get(['x' => ['y' => ['a' => $object]]], 'x.y.a.b', '-'));
+
+        $this->assertSame('-', Hash::get(['a' => 'text'], 'a.0', '-'));
+        $this->assertSame('-', Hash::get(['x' => ['a' => 'text']], 'x.a.0', '-'));
+        $this->assertSame('-', Hash::get(['x' => ['y' => ['a' => 'text']]], 'x.y.a.0', '-'));
+
+        $nested = new ArrayObject(['b' => new ArrayObject(['c' => 'value'])]);
+        $this->assertSame('value', Hash::get(['a' => $nested], 'a.b.c'));
+        $this->assertSame('value', Hash::get(['x' => ['a' => $nested['b']]], 'x.a.c'));
+    }
+
+    /**
+     * Test that get() returns the default for a null ArrayAccess entry and reads each level once.
+     */
+    public function testGetArrayAccessNullEntry(): void
+    {
+        $object = new class (['x' => null, 'y' => ['z' => 'value']]) implements ArrayAccess {
+            public int $reads = 0;
+
+            public function __construct(private array $values)
+            {
+            }
+
+            public function offsetExists(mixed $offset): bool
+            {
+                return array_key_exists($offset, $this->values);
+            }
+
+            public function offsetGet(mixed $offset): mixed
+            {
+                $this->reads++;
+
+                return $this->values[$offset];
+            }
+
+            public function offsetSet(mixed $offset, mixed $value): void
+            {
+            }
+
+            public function offsetUnset(mixed $offset): void
+            {
+            }
+        };
+
+        $this->assertSame('-', Hash::get(['a' => $object], 'a.x', '-'));
+        $this->assertSame('-', Hash::get(['b' => ['a' => $object]], 'b.a.x', '-'));
+        $this->assertSame('-', Hash::get(['c' => ['b' => ['a' => $object]]], 'c.b.a.x', '-'));
+        $this->assertSame('-', Hash::get($object, 'x', '-'));
+
+        $object->reads = 0;
+        $this->assertSame('value', Hash::get($object, 'y.z'));
+        $this->assertSame(1, $object->reads);
     }
 
     /**

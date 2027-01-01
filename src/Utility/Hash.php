@@ -70,21 +70,39 @@ class Hash
             $parts = $path;
         }
 
-        switch (count($parts)) {
-            case 1:
-                return $data[$parts[0]] ?? $default;
-            case 2:
-                return $data[$parts[0]][$parts[1]] ?? $default;
-            case 3:
-                return $data[$parts[0]][$parts[1]][$parts[2]] ?? $default;
-            default:
-                foreach ($parts as $key) {
-                    if ((is_array($data) || $data instanceof ArrayAccess) && isset($data[$key])) {
-                        $data = $data[$key];
-                    } else {
-                        return $default;
+        // Shortcuts for nested arrays. Each level is read once, and strings or objects
+        // without ArrayAccess along the path give the default.
+        if (is_array($data)) {
+            switch (count($parts)) {
+                case 1:
+                    return $data[$parts[0]] ?? $default;
+                case 2:
+                    $first = $data[$parts[0]] ?? null;
+                    if (is_array($first) || $first instanceof ArrayAccess) {
+                        return $first[$parts[1]] ?? $default;
                     }
-                }
+
+                    return $default;
+                case 3:
+                    $first = $data[$parts[0]] ?? null;
+                    $second = is_array($first) || $first instanceof ArrayAccess ? $first[$parts[1]] ?? null : null;
+                    if (is_array($second) || $second instanceof ArrayAccess) {
+                        return $second[$parts[2]] ?? $default;
+                    }
+
+                    return $default;
+            }
+        }
+
+        foreach ($parts as $key) {
+            if (!is_array($data) && !$data instanceof ArrayAccess) {
+                return $default;
+            }
+            // ArrayAccess::offsetExists() may be true for an entry offsetGet() returns as null.
+            $data = $data[$key] ?? null;
+            if ($data === null) {
+                return $default;
+            }
         }
 
         return $data;
