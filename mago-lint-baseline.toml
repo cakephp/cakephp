@@ -20,6 +20,12 @@ count = 6
 
 [[issues]]
 file = "src/Collection/CollectionTrait.php"
+code = "loop-does-not-iterate"
+message = "Loop is unconditionally terminated and will not iterate."
+count = 2
+
+[[issues]]
+file = "src/Collection/CollectionTrait.php"
 code = "no-empty-loop"
 message = "Loop body is empty."
 count = 1
