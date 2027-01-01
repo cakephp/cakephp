@@ -583,8 +583,15 @@ class Client implements EventDispatcherInterface, ClientInterface
                         ->withoutHeader('Authorization')
                         ->withoutHeader('Cookie');
                 }
-                if ($response->getStatusCode() === 303 && strtoupper($request->getMethod()) !== 'HEAD') {
-                    $request = $request->withMethod('GET')->withBody(new BodyStream('php://memory', 'w+'));
+                // A 303 response asks for a GET request (RFC 9110, section 15.4.4).
+                // The other ones repeat the request.
+                if (
+                    $response->getStatusCode() === Response::STATUS_SEE_OTHER
+                    && !in_array($request->getMethod(), [Request::METHOD_GET, Request::METHOD_HEAD], true)
+                ) {
+                    $request = $request
+                        ->withMethod(Request::METHOD_GET)
+                        ->withBody(new BodyStream('php://memory', 'w+'));
                     foreach (['Content-Length', 'Content-Type', 'Content-Encoding', 'Transfer-Encoding'] as $header) {
                         $request = $request->withoutHeader($header);
                     }

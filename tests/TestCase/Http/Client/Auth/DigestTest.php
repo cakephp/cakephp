@@ -167,6 +167,70 @@ class DigestTest extends TestCase
     }
 
     /**
+     * Test that a request uses one of the qop values when the server offers several
+     */
+    public function testQopSeveralValues(): void
+    {
+        $headers = [
+            'WWW-Authenticate: Digest realm="The batcave",nonce="4cded326c6c51",qop="auth-int, auth"',
+        ];
+
+        $response = new Response($headers, '');
+        $this->client->shouldReceive('send')
+            ->once()
+            ->andReturn($response);
+
+        $auth = ['username' => 'admin', 'password' => '1234'];
+        $request = new Request('http://example.com/some/path', Request::METHOD_GET);
+        $request = $this->auth->authentication($request, $auth);
+        $result = $request->getHeaderLine('Authorization');
+
+        $this->assertStringContainsString('algorithm="MD5", qop=auth, nc=00000001', $result);
+    }
+
+    /**
+     * Test that the digest challenge is found among other schemes and algorithms
+     */
+    public function testSeveralChallenges(): void
+    {
+        $headers = [
+            'WWW-Authenticate: Basic realm="Basic area"',
+            'WWW-Authenticate: Digest algorithm="SHA-1",realm="The batcave",nonce="unsupported"',
+            'WWW-Authenticate: Digest algorithm="MD5",realm="The batcave",nonce="4cded326c6c51"',
+        ];
+
+        $response = new Response($headers, '');
+        $this->client->shouldReceive('send')
+            ->once()
+            ->andReturn($response);
+
+        $auth = ['username' => 'admin', 'password' => '1234'];
+        $request = new Request('http://example.com/some/path', Request::METHOD_GET);
+        $request = $this->auth->authentication($request, $auth);
+        $result = $request->getHeaderLine('Authorization');
+
+        $this->assertStringContainsString('realm="The batcave", nonce="4cded326c6c51"', $result);
+        $this->assertStringContainsString('response="a21a874c0b29165929f5d24d1aad2c47"', $result);
+    }
+
+    /**
+     * Test that a request stays as it is when the server offers no digest authentication
+     */
+    public function testNoDigestChallenge(): void
+    {
+        $response = new Response(['WWW-Authenticate: Basic realm="Basic area"'], '');
+        $this->client->shouldReceive('send')
+            ->once()
+            ->andReturn($response);
+
+        $auth = ['username' => 'admin', 'password' => '1234'];
+        $request = new Request('http://example.com/some/path', Request::METHOD_GET);
+        $request = $this->auth->authentication($request, $auth);
+
+        $this->assertFalse($request->hasHeader('Authorization'));
+    }
+
+    /**
      * testOpaque method
      */
     public function testOpaque(): void

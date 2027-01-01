@@ -217,6 +217,29 @@ class BodyParserMiddlewareTest extends TestCase
     }
 
     /**
+     * test parsing a body that another middleware has read before
+     */
+    public function testInvokeParseReadBody(): void
+    {
+        $parser = new BodyParserMiddleware();
+
+        $request = new ServerRequest([
+            'environment' => [
+                'REQUEST_METHOD' => 'POST',
+                'CONTENT_TYPE' => 'application/json',
+            ],
+            'input' => '{"title": "yay"}',
+        ]);
+        $request->getBody()->getContents();
+        $handler = new TestRequestHandler(function ($req): Response {
+            $this->assertSame(['title' => 'yay'], $req->getParsedBody());
+
+            return new Response();
+        });
+        $parser->process($request, $handler);
+    }
+
+    /**
      * test parsing on valid http method with charset
      */
     public function testInvokeParseStripCharset(): void

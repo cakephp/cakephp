@@ -159,7 +159,8 @@ class BodyParserMiddleware implements MiddlewareInterface
         }
 
         $parser = $this->parsers[$type];
-        $result = $parser($request->getBody()->getContents());
+        // The string cast rewinds the stream. Another middleware may have read it already, e.g. to verify a signature.
+        $result = $parser((string)$request->getBody());
         if (!is_array($result)) {
             throw new BadRequestException();
         }
