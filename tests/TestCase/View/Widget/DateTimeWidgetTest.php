@@ -195,6 +195,32 @@ class DateTimeWidgetTest extends TestCase
     }
 
     /**
+     * Test that a week next to New Year keeps its year
+     */
+    #[DataProvider('weekProvider')]
+    public function testRenderWeek(string|DateTime $value, string $expected): void
+    {
+        $result = $this->DateTime->render(['type' => 'week', 'name' => 'week', 'val' => $value], $this->context);
+
+        $this->assertStringContainsString('value="' . $expected . '"', $result);
+    }
+
+    /**
+     * @return array<array{\DateTime|string, string}>
+     */
+    public static function weekProvider(): array
+    {
+        return [
+            ['2026-W20', '2026-W20'],
+            // Starts on 2025-12-29
+            ['2026-W01', '2026-W01'],
+            [new DateTime('2025-12-31'), '2026-W01'],
+            // Ends on 2027-01-03
+            [new DateTime('2027-01-01'), '2026-W53'],
+        ];
+    }
+
+    /**
      * Test rendering with templateVars
      */
     public function testRenderTemplateVars(): void

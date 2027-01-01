@@ -148,18 +148,25 @@ class IniConfig implements ConfigEngineInterface
      */
     public function dump(string $key, array $data): bool
     {
+        // Values without a section have to come first, as they would belong to the section above them.
+        $sections = array_filter($data, is_array(...));
         $result = [];
-        foreach ($data as $k => $value) {
+        foreach (array_diff_key($data, $sections) as $k => $value) {
+            $result[] = "{$k} = " . $this->value($value);
+        }
+        if ($result !== []) {
+            $result[] = '';
+        }
+
+        foreach ($sections as $k => $value) {
             $isSection = false;
             if (!str_starts_with($k, '[')) {
                 $result[] = "[{$k}]";
                 $isSection = true;
             }
-            if (is_array($value)) {
-                $kValues = Hash::flatten($value, '.');
-                foreach ($kValues as $k2 => $v) {
-                    $result[] = "{$k2} = " . $this->value($v);
-                }
+            $kValues = Hash::flatten($value, '.');
+            foreach ($kValues as $k2 => $v) {
+                $result[] = "{$k2} = " . $this->value($v);
             }
             if ($isSection) {
                 $result[] = '';

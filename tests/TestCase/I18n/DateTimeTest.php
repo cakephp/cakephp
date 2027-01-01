@@ -325,20 +325,23 @@ class DateTimeTest extends TestCase
      */
     public function testTimeAgoInWordsNegativeValues(): void
     {
+        // The number of days depends on the length of the months in between.
+        DateTime::setTestNow('2026-06-15 12:00:00');
+
         $time = new DateTime('-2 months -2 days');
-        $result = $time->timeAgoInWords(['end' => '3 month']);
+        $result = $time->timeAgoInWords(['end' => '+3 months']);
         $this->assertSame('2 months, 2 days ago', $result);
 
         $time = new DateTime('-2 months -2 days');
-        $result = $time->timeAgoInWords(['end' => '3 month']);
+        $result = $time->timeAgoInWords(['end' => '+3 months']);
         $this->assertSame('2 months, 2 days ago', $result);
 
         $time = new DateTime('-2 months -2 days');
-        $result = $time->timeAgoInWords(['end' => '1 month', 'format' => 'yyyy-MM-dd']);
+        $result = $time->timeAgoInWords(['end' => '+1 month', 'format' => 'yyyy-MM-dd']);
         $this->assertSame('on ' . $time->format('Y-m-d'), $result);
 
         $time = new DateTime('-2 years -5 months -2 days');
-        $result = $time->timeAgoInWords(['end' => '3 years']);
+        $result = $time->timeAgoInWords(['end' => '+3 years']);
         $this->assertSame('2 years, 5 months, 2 days ago', $result);
 
         $time = new DateTime('-2 weeks -2 days');
@@ -352,7 +355,7 @@ class DateTimeTest extends TestCase
 
         $time = new DateTime('-1 month -1 week -6 days');
         $result = $time->timeAgoInWords(
-            ['end' => '1 year', 'accuracy' => ['month' => 'month']],
+            ['end' => '+1 year', 'accuracy' => ['month' => 'month']],
         );
         $this->assertSame('1 month ago', $result);
 
@@ -364,7 +367,7 @@ class DateTimeTest extends TestCase
         $this->assertSame($expected, $result);
 
         $time = new DateTime('-13 months -5 days');
-        $result = $time->timeAgoInWords(['end' => '2 years']);
+        $result = $time->timeAgoInWords(['end' => '+2 years']);
         $this->assertSame('1 year, 1 month, 5 days ago', $result);
 
         $time = new DateTime('-58 minutes');

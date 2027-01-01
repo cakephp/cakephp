@@ -138,6 +138,22 @@ class HttpsEnforcerMiddlewareTest extends TestCase
         );
     }
 
+    public function testRedirectHead(): void
+    {
+        $uri = new Uri('http://localhost/foo?page=2');
+        $request = new ServerRequest();
+        $request = $request->withUri($uri)->withMethod('HEAD');
+
+        $handler = new TestRequestHandler(fn($req): Response => new Response());
+
+        $middleware = new HttpsEnforcerMiddleware();
+
+        $result = $middleware->process($request, $handler);
+        $this->assertInstanceOf(RedirectResponse::class, $result);
+        $this->assertSame(301, $result->getStatusCode());
+        $this->assertSame('https://localhost/foo?page=2', $result->getHeaderLine('Location'));
+    }
+
     public function testRedirectBasePath(): void
     {
         $request = new ServerRequest([
@@ -174,7 +190,7 @@ class HttpsEnforcerMiddlewareTest extends TestCase
     }
 
     /**
-     * Test that exception is thrown for non GET request even if redirect is enabled.
+     * Test that exception is thrown for other requests than GET and HEAD even if redirect is enabled.
      */
     public function testExceptionForNonGetRequest(): void
     {

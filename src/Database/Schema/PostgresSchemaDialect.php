@@ -351,6 +351,8 @@ class PostgresSchemaDialect extends SchemaDialect
      */
     private function describeIndexQuery(): string
     {
+        // Columns are listed in the order of the index. The primary key keeps the order of
+        // the table, because `Table::get()` and associations match composite keys by position.
         return 'SELECT
         c2.relname,
         a.attname,
@@ -367,7 +369,8 @@ class PostgresSchemaDialect extends SchemaDialect
         WHERE n.nspname = ?
         AND a.attnum = ANY(i.indkey)
         AND c.relname = ?
-        ORDER BY i.indisprimary DESC, i.indisunique DESC, c.relname, a.attnum';
+        ORDER BY i.indisprimary DESC, i.indisunique DESC, c2.relname,
+            CASE WHEN i.indisprimary THEN a.attnum ELSE array_position(i.indkey::int2[], a.attnum) END';
     }
 
     /**

@@ -221,6 +221,8 @@ class Response implements ResponseInterface, Stringable
 
     /**
      * Creates the stream object.
+     *
+     * @phpstan-assert \Cake\Http\Stream $this->stream
      */
     protected function createStream(): void
     {

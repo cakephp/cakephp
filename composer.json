@@ -58,7 +58,7 @@
         "cakephp/validation": "self.version"
     },
     "require-dev": {
-        "boundwize/structarmed": "^0.23",
+        "boundwize/structarmed": "^0.23 || ^0.24",
         "cakephp/cakephp-codesniffer": "6.x-dev",
         "http-interop/http-factory-tests": "^2.0",
         "mockery/mockery": "^1.6.12",

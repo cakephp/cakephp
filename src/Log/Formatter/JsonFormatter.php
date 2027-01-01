@@ -35,7 +35,7 @@ class JsonFormatter extends AbstractFormatter
     public function format($level, string $message, array $context = []): string
     {
         $log = ['date' => date($this->config['dateFormat']), 'level' => (string)$level, 'message' => $message];
-        $json = json_encode($log, JSON_THROW_ON_ERROR | $this->config['flags']);
+        $json = json_encode($log, JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE | $this->config['flags']);
 
         return $this->config['appendNewline'] ? $json . "\n" : $json;
     }

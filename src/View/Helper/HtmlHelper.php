@@ -130,6 +130,8 @@ class HtmlHelper extends Helper
      *
      * - `block` - Set to true to append output to view block "meta" or provide
      *   custom block name.
+     * - Any other key is used as an HTML attribute on the generated `<meta>` element, or on the generated
+     *   `<link>` element for types that link to a resource, such as `icon`, `rss` or `canonical`.
      *
      * @param array<string, mixed>|string $type The title of the external resource, Or an array of attributes for a
      *   custom meta tag.
@@ -245,6 +247,8 @@ class HtmlHelper extends Helper
      * - `escape` Set to false to disable escaping of content.
      * - `escapeAttributes` Set to false to disable escaping of attributes.
      * - `confirm` JavaScript confirmation message.
+     * - `fullBase` If true the href attribute will get a full address. Requires `$url` to be set.
+     * - Any other key is used as an HTML attribute on the generated `<a>` element.
      *
      * @param \Cake\View\HtmlStringableInterface|array|string $content The content to be wrapped by `<a>` tags.
      *   Can be an array if $url is null. If $url is null, $content will be used as both the URL and content.
@@ -318,6 +322,8 @@ class HtmlHelper extends Helper
      * - `escapeAttributes` Set to false to disable escaping of attributes. Takes precedence
      *    over value of `escape`.
      * - `confirm` JavaScript confirmation message.
+     * - `fullBase` If true the href attribute will get a full address.
+     * - Any other key is used as an HTML attribute on the generated `<a>` element.
      *
      * @param \Cake\View\HtmlStringableInterface|string $content The content to be wrapped by `<a>` tags.
      * @param string $path Cake-relative route path.
@@ -377,9 +383,9 @@ class HtmlHelper extends Helper
      * - `rel` Defaults to 'stylesheet'. If equal to 'import' the stylesheet will be imported.
      * - `fullBase` If true the URL will get a full address for the css file.
      *
-     * All other options will be treated as HTML attributes. If the request contains a
-     * `cspStyleNonce` attribute, that value will be applied as the `nonce` attribute on the
-     * generated HTML.
+     * All other options will be used as HTML attributes on the generated `<link>` element, or on the
+     * generated `<style>` element if `rel` is 'import'. If the request contains a `cspStyleNonce`
+     * attribute, that value will be applied as the `nonce` attribute on the generated HTML.
      *
      * @param array<string>|string $path The name of a CSS style sheet or an array containing names of
      *   CSS stylesheets. If `$path` is prefixed with '/', the path will be relative to the webroot
@@ -598,10 +604,10 @@ class HtmlHelper extends Helper
      *
      * - `block` Set to true to append output to view block "script" or provide
      *   custom block name.
+     * - Any other key is used as an HTML attribute on the generated `<script>` element.
      *
      * @param string $script The script to wrap
-     * @param array<string, mixed> $options The options to use. Options not listed above will be
-     *    treated as HTML attributes.
+     * @param array<string, mixed> $options Array of options and HTML attributes. See above.
      * @return string|null String or null depending on the value of `$options['block']`
      * @link https://book.cakephp.org/5/en/views/helpers/html.html#creating-inline-javascript-blocks
      */
@@ -637,6 +643,7 @@ class HtmlHelper extends Helper
      *
      * - `block` Set to true to append output to view block "script" or provide
      *   custom block name.
+     * - Any other key is used as an HTML attribute on the generated `<script>` element.
      *
      * @param array<string, mixed> $options Options for the code block.
      * @link https://book.cakephp.org/5/en/views/helpers/html.html#creating-inline-javascript-blocks
@@ -723,6 +730,8 @@ class HtmlHelper extends Helper
      *   `$options['url']`.
      * - `fullBase` If true the src attribute will get a full address for the image file.
      * - `plugin` False value will prevent parsing path as a plugin
+     * - Any other key is used as an HTML attribute on the generated `<img>` element. If `url` is set,
+     *   the wrapping `<a>` element does not receive any of them.
      *
      * @param array|string $path Path to the image file, relative to the webroot/img/ directory.
      * @param array<string, mixed> $options Array of HTML attributes. See above for special options.
@@ -800,9 +809,10 @@ class HtmlHelper extends Helper
     /**
      * Returns a formatted string of table rows (TR's with TD's in them).
      *
-     * @param array|string $data Array of table data
-     * @param array<string, mixed> $oddTrOptions HTML options for odd TR elements
-     * @param array<string, mixed> $evenTrOptions HTML options for even TR elements
+     * @param array|string $data Array of table data. A cell can also be an array containing its content and
+     *    an array of HTML attributes for the generated `<td>` element.
+     * @param array<string, mixed> $oddTrOptions HTML attributes for odd `<tr>` elements
+     * @param array<string, mixed> $evenTrOptions HTML attributes for even `<tr>` elements
      * @param bool $useCount Adds class "column-$i"
      * @param bool $continueOddEven If false, will use a non-static $count variable,
      *    so that the odd/even count is reset to zero just for that call.
@@ -880,7 +890,7 @@ class HtmlHelper extends Helper
      * Renders a single table row (A TR with attributes).
      *
      * @param string $content The content of the row.
-     * @param array<string, mixed> $options HTML attributes.
+     * @param array<string, mixed> $options HTML attributes for the generated `<tr>` element.
      */
     public function tableRow(string $content, array $options = []): string
     {
@@ -894,7 +904,7 @@ class HtmlHelper extends Helper
      * Renders a single table cell (A TD with attributes).
      *
      * @param string $content The content of the cell.
-     * @param array<string, mixed> $options HTML attributes.
+     * @param array<string, mixed> $options HTML attributes for the generated `<td>` element.
      */
     public function tableCell(string $content, array $options = []): string
     {
@@ -910,6 +920,7 @@ class HtmlHelper extends Helper
      * ### Options
      *
      * - `escape` Whether the contents should be html_entity escaped.
+     * - Any other key is used as an HTML attribute on the generated element.
      *
      * @param string $name Tag name.
      * @param \Cake\View\HtmlStringableInterface|string|null $text String content that will appear inside the HTML element.

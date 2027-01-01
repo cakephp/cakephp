@@ -93,6 +93,20 @@ class DatabaseSessionTest extends TestCase
         $this->assertWithinRange($expected, $expires, 1);
     }
 
+    public function testWriteExistingSessionWithoutTransaction(): void
+    {
+        $this->assertTrue($this->storage->write('foo', 'initial'));
+
+        $sessions = $this->getTableLocator()->get('Sessions');
+        $connection = $sessions->getConnection();
+        $sessions->getEventManager()->on('Model.beforeSave', function () use ($connection): void {
+            $this->assertFalse($connection->inTransaction());
+        });
+
+        $this->assertTrue($this->storage->write('foo', 'updated'));
+        $this->assertSame('updated', $this->storage->read('foo'));
+    }
+
     /**
      * testReadAndWriteWithDatabaseStorage method
      */

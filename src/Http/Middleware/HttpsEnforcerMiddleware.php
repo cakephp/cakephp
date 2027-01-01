@@ -36,7 +36,7 @@ class HttpsEnforcerMiddleware implements MiddlewareInterface
      *
      * ### Options
      *
-     * - `redirect` - If set to true (default) redirects GET requests to same URL with https.
+     * - `redirect` - If set to true (default) redirects GET and HEAD requests to same URL with https.
      * - `statusCode` - Status code to use in case of redirect, defaults to 301 - Permanent redirect.
      * - `headers` - Array of response headers in case of redirect.
      * - `disableOnDebug` - Whether HTTPS check should be disabled when debug is on. Default `true`.
@@ -98,7 +98,7 @@ class HttpsEnforcerMiddleware implements MiddlewareInterface
             return $response;
         }
 
-        if ($this->config['redirect'] && $request->getMethod() === 'GET') {
+        if ($this->config['redirect'] && in_array($request->getMethod(), ['GET', 'HEAD'], true)) {
             $uri = $request->getUri()->withScheme('https');
             $base = $request->getAttribute('base');
             if ($base) {

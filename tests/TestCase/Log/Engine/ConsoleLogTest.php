@@ -135,4 +135,23 @@ class ConsoleLogTest extends TestCase
         $entry = json_decode($line, true);
         $this->assertSame('oh "noes"', $entry['message']);
     }
+
+    /**
+     * Test json formatter with a message that is not valid UTF-8
+     */
+    public function testJsonFormatterInvalidUtf8(): void
+    {
+        $filename = tempnam(sys_get_temp_dir(), 'cake_log_test');
+        $log = new ConsoleLog([
+            'stream' => $filename,
+            'formatter' => [
+                'className' => JsonFormatter::class,
+            ],
+        ]);
+        $log->log('error', "No route for /caf\xE9");
+        $fh = fopen($filename, 'r');
+        $entry = json_decode(fgets($fh), true);
+
+        $this->assertSame("No route for /caf\u{FFFD}", $entry['message']);
+    }
 }

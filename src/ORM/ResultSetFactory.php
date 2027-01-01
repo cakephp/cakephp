@@ -86,15 +86,20 @@ class ResultSetFactory
         ];
 
         $assocMap = $query->getEagerLoader()->associationsMap($primaryTable);
-        $data['matchingAssoc'] = new Collection($assocMap)
-            ->match(['matching' => true])
-            ->indexBy('alias')
-            ->toArray();
+        $data['matchingAssoc'] = [];
+        foreach ($assocMap as $assoc) {
+            if ($assoc['matching']) {
+                $data['matchingAssoc'][$assoc['alias']] = $assoc;
+            }
+        }
 
-        $data['containAssoc'] = new Collection(array_reverse($assocMap))
-            ->match(['matching' => false])
-            ->indexBy('nestKey')
-            ->toArray();
+        // Nest children before their parents.
+        $data['containAssoc'] = [];
+        foreach (array_reverse($assocMap) as $assoc) {
+            if (!$assoc['matching']) {
+                $data['containAssoc'][$assoc['nestKey']] = $assoc;
+            }
+        }
 
         $fields = [];
         foreach ($query->clause('select') as $key => $field) {

@@ -164,6 +164,8 @@ class TextHelper extends Helper
     protected function linkUrls(string $text, array $htmlOptions): string
     {
         $replace = [];
+        $linkOptions = $htmlOptions;
+        unset($htmlOptions['maxLength'], $htmlOptions['stripProtocol'], $htmlOptions['ellipsis']);
         foreach ($this->placeholders as $hash => $content) {
             $link = $content['content'];
             $url = $content['content'];
@@ -171,9 +173,6 @@ class TextHelper extends Helper
             if (!preg_match('#^[a-z]+\://#i', $url)) {
                 $url = 'http://' . $url;
             }
-
-            $linkOptions = $htmlOptions;
-            unset($htmlOptions['maxLength'], $htmlOptions['stripProtocol'], $htmlOptions['ellipsis']);
             $link = $this->prepareLinkLabel($link, $linkOptions);
 
             $replace[$hash] = $envelope[0] . $this->Html->link($link, $url, $htmlOptions) . $envelope[1];

@@ -318,6 +318,9 @@ class PaginatorHelper extends Helper
      *   templates you'd like to use when generating the link for previous page.
      *   The helper's original templates will be restored once prev() is done.
      *
+     * HTML attributes in `$options` are ignored. To add attributes, change the `prevActive` and
+     * `prevDisabled` templates.
+     *
      * @param string $content Content for the link. Defaults to '<< Previous'.
      * @param array<string, mixed> $options Options for pagination link. See above for list of keys.
      * @return string A "previous" link or a disabled link.
@@ -355,6 +358,9 @@ class PaginatorHelper extends Helper
      *   templates you'd like to use when generating the link for next page.
      *   The helper's original templates will be restored once next() is done.
      *
+     * HTML attributes in `$options` are ignored. To add attributes, change the `nextActive` and
+     * `nextDisabled` templates.
+     *
      * @param string $content Content for the link. Defaults to 'Next >>'.
      * @param array<string, mixed> $options Options for pagination link. See above for list of keys.
      * @return string A "next" link or $disabledTitle text if the link is disabled.
@@ -387,6 +393,9 @@ class PaginatorHelper extends Helper
      * - `escape` Whether you want the content HTML entity encoded, defaults to true.
      * - `direction` The default direction to use when this link isn't active.
      * - `lock` Lock direction. Will only use the default direction then, defaults to false.
+     *
+     * HTML attributes in `$options` are ignored. To add attributes, change the `sort`, `sortAsc`,
+     * `sortDesc`, `sortAscLocked` and `sortDescLocked` templates with `setTemplates()`.
      *
      * @param string $key The name of the key that the recordset should be sorted.
      * @param array<string, mixed>|string|null $content Content for the link. If $content is null $key will be used
@@ -728,6 +737,9 @@ class PaginatorHelper extends Helper
      * and the number of pages exceed the modulus. For example if you have 25 pages, and use the first/last
      * options and a modulus of 8, ellipsis content will be inserted after the first and last link sets.
      *
+     * HTML attributes in `$options` are ignored. To add attributes, change the `number` and `current`
+     * templates. Links created by `first` and `last` use the `first`, `last` and `number` templates.
+     *
      * @param array<string, mixed> $options Options for the numbers.
      * @return string Numbers string.
      * @link https://book.cakephp.org/5/en/views/helpers/paginator.html#creating-page-number-links
@@ -976,6 +988,9 @@ class PaginatorHelper extends Helper
      * - `escape` Whether to HTML escape the text.
      * - `url` An array of additional URL options to use for link generation.
      *
+     * HTML attributes in `$options` are ignored. To add attributes, change the `first` template, or the
+     * `number` template if `$first` is an integer, with `setTemplates()`.
+     *
      * @param string|int $first if string use as label for the link. If numeric, the number of page links
      *   you want at the beginning of the range.
      * @param array<string, mixed> $options An array of options.
@@ -1032,6 +1047,9 @@ class PaginatorHelper extends Helper
      *
      * - `escape` Whether to HTML escape the text.
      * - `url` An array of additional URL options to use for link generation.
+     *
+     * HTML attributes in `$options` are ignored. To add attributes, change the `last` template, or the
+     * `number` template if `$last` is an integer, with `setTemplates()`.
      *
      * @param string|int $last if string use as label for the link, if numeric print page numbers
      * @param array<string, mixed> $options Array of options
