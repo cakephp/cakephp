@@ -16,6 +16,10 @@ declare(strict_types=1);
  */
 namespace Cake\Datasource\Enum;
 
+use Cake\Datasource\EntityInterface;
+use Cake\Datasource\Exception\GuardedFieldException;
+use InvalidArgumentException;
+
 /**
  * Controls how mass assignment handles fields that are not patchable.
  */
@@ -35,4 +39,34 @@ enum GuardMode
      * Reject the entire patch if it contains guarded fields.
      */
     case Strict;
+
+    /**
+     * Check all fields before modifying the entity or its original fields.
+     *
+     * @internal
+     * @param \Cake\Datasource\EntityInterface $entity Entity receiving the patch.
+     * @param list<string|int> $fields Field names to check.
+     * @throws \Cake\Datasource\Exception\GuardedFieldException
+     * @throws \InvalidArgumentException
+     */
+    public static function assertPatchableFields(EntityInterface $entity, array $fields): void
+    {
+        $guarded = [];
+        foreach ($fields as $field) {
+            $field = (string)$field;
+            if ($field === '') {
+                throw new InvalidArgumentException('Cannot set an empty field');
+            }
+            if (!$entity->isPatchable($field)) {
+                $guarded[] = $field;
+            }
+        }
+
+        if ($guarded !== []) {
+            throw new GuardedFieldException([
+                'fields' => implode('`, `', $guarded),
+                'entity' => $entity::class,
+            ]);
+        }
+    }
 }
