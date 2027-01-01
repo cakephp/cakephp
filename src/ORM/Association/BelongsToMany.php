@@ -20,6 +20,7 @@ use Cake\Core\App;
 use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ExpressionInterface;
+use Cake\Database\Schema\TableSchema;
 use Cake\Datasource\EntityInterface;
 use Cake\ORM\Association;
 use Cake\ORM\Association\Loader\SelectWithPivotLoader;
@@ -597,7 +598,7 @@ class BelongsToMany extends Association
             $conditions = array_combine($foreignKeys, $entity->extract($bindingKeys));
         }
         if (!$this->_generated) {
-            $conditions += $this->junctionFieldConditions();
+            $conditions += $this->junctionOwnerConditions($foreignKeys);
         }
 
         $table = $this->junction();
@@ -939,7 +940,7 @@ class BelongsToMany extends Association
         $this->_checkPersistenceStatus($sourceEntity, $targetEntities);
         $property = $this->getProperty();
 
-        $links = $this->_collectJointEntities($sourceEntity, $targetEntities);
+        $links = $this->_collectJointEntities($sourceEntity, $targetEntities, true);
         $return = $this->_junctionTable->deleteMany($links, $options);
         if ($return === false) {
             return false;
@@ -1066,20 +1067,41 @@ class BelongsToMany extends Association
     }
 
     /**
-     * Return the conditions on fields of the junction table.
+     * Returns the junction conditions that tell which model a link belongs to,
+     * such as `['Tagged.model' => 'Posts']`.
      *
-     * Unlike junctionConditions(), this leaves out operators such as `OR`, as they can contain
-     * fields of the target table. That makes these conditions usable in queries without a join.
+     * Other conditions, such as `['Tagged.active' => true]`, only describe the state of a link.
+     * A condition counts as an owner condition when it compares a string column for equality,
+     * unless the schema shows that `$keys` can only belong to one model.
      *
+     * @param array<string> $keys The junction table columns that are used to look up the links.
      * @return array<string, mixed>
      */
-    protected function junctionFieldConditions(): array
+    protected function junctionOwnerConditions(array $keys): array
     {
-        $alias = $this->_junctionAssociationName() . '.';
+        $schema = $this->junction()->getSchema();
+        $constrained = [];
+        foreach ($schema->constraints() as $name) {
+            $constraint = (array)$schema->getConstraint($name);
+            $columns = (array)($constraint['columns'] ?? []);
+            if ($constraint['type'] === TableSchema::CONSTRAINT_FOREIGN) {
+                $constrained = array_merge($constrained, $columns);
+            } elseif ($columns && !array_diff($columns, $keys)) {
+                // There is only one row for these keys.
+                return [];
+            }
+        }
+        if (!array_diff($keys, $constrained)) {
+            // A column that holds the ids of several models can't have a foreign key constraint.
+            return [];
+        }
+
+        $pattern = '/^' . preg_quote($this->_junctionAssociationName(), '/') . '\.(\w+)(?: (?:=|IS|IN))?$/i';
 
         return array_filter(
             $this->junctionConditions(),
-            fn(string $field): bool => str_starts_with($field, $alias),
+            fn(string $field): bool => preg_match($pattern, $field, $matches) === 1 &&
+                in_array($schema->baseColumnType($matches[1]), ['string', 'char'], true),
             ARRAY_FILTER_USE_KEY,
         );
     }
@@ -1404,17 +1426,30 @@ class BelongsToMany extends Association
      *   of this association.
      * @param array $targetEntities The rows belonging to the target side of this
      *   association.
+     * @param bool $verify Whether to look up the links again that are set on the target entities, but
+     *   were loaded for another source entity or through another association.
      * @throws \InvalidArgumentException if any of the entities is lacking a primary
      *   key value
      * @return array<\Cake\Datasource\EntityInterface>
      */
-    protected function _collectJointEntities(EntityInterface $sourceEntity, array $targetEntities): array
-    {
+    protected function _collectJointEntities(
+        EntityInterface $sourceEntity,
+        array $targetEntities,
+        bool $verify = false,
+    ): array {
         $target = $this->getTarget();
         $source = $this->getSource();
         $junction = $this->junction();
         $jointProperty = $this->_junctionProperty;
         $primary = (array)$target->getPrimaryKey();
+
+        $belongsTo = $junction->getAssociation($target->getAlias());
+        /** @var array<string> $foreignKey */
+        $foreignKey = (array)$this->getForeignKey();
+        /** @var array<string> $assocForeignKey */
+        $assocForeignKey = (array)$belongsTo->getForeignKey();
+        $sourceKey = $sourceEntity->extract((array)$source->getPrimaryKey());
+        $ownerConditions = $this->junctionOwnerConditions(array_merge($foreignKey, $assocForeignKey));
 
         $result = [];
         $missing = [];
@@ -1424,9 +1459,17 @@ class BelongsToMany extends Association
                 continue;
             }
             $joint = $entity->get($jointProperty);
+            $key = $entity->extract($primary);
 
-            if (!($joint instanceof EntityInterface)) {
-                $missing[] = $entity->extract($primary);
+            if (
+                !($joint instanceof EntityInterface) ||
+                ($verify && !$this->isOwnLink(
+                    $joint,
+                    array_combine($foreignKey, $sourceKey) + array_combine($assocForeignKey, $key),
+                    $ownerConditions,
+                ))
+            ) {
+                $missing[] = $key;
                 continue;
             }
 
@@ -1437,19 +1480,9 @@ class BelongsToMany extends Association
             return $result;
         }
 
-        $belongsTo = $junction->getAssociation($target->getAlias());
         $hasMany = $source->getAssociation($junction->getAlias());
-        /** @var array<string> $foreignKey */
-        $foreignKey = (array)$this->getForeignKey();
-        $foreignKey = array_map(function (string $key): string {
-            return $key . ' IS';
-        }, $foreignKey);
-        /** @var array<string> $assocForeignKey */
-        $assocForeignKey = (array)$belongsTo->getForeignKey();
-        $assocForeignKey = array_map(function (string $key): string {
-            return $key . ' IS';
-        }, $assocForeignKey);
-        $sourceKey = $sourceEntity->extract((array)$source->getPrimaryKey());
+        $foreignKey = array_map(fn(string $key): string => $key . ' IS', $foreignKey);
+        $assocForeignKey = array_map(fn(string $key): string => $key . ' IS', $assocForeignKey);
 
         $unions = [];
         foreach ($missing as $key) {
@@ -1457,7 +1490,7 @@ class BelongsToMany extends Association
             $unionQuery = $hasMany->find()
                 ->where(array_combine($foreignKey, $sourceKey))
                 ->where(array_combine($assocForeignKey, $key))
-                ->where($this->junctionFieldConditions());
+                ->where($ownerConditions);
 
             $unions[] = $unionQuery;
         }
@@ -1468,6 +1501,33 @@ class BelongsToMany extends Association
         }
 
         return array_merge($result, $query->toArray());
+    }
+
+    /**
+     * Checks that a link entity has the given keys and matches the owner conditions.
+     *
+     * Returns false as well when the entity has no value to compare, as it was loaded
+     * without that field.
+     *
+     * @param \Cake\Datasource\EntityInterface $joint The link entity.
+     * @param array<string, mixed> $keys The expected foreign key values.
+     * @param array<string, mixed> $ownerConditions The conditions from junctionOwnerConditions().
+     */
+    protected function isOwnLink(EntityInterface $joint, array $keys, array $ownerConditions): bool
+    {
+        foreach ($keys as $field => $value) {
+            if (!$joint->has($field) || $joint->get($field) != $value) {
+                return false;
+            }
+        }
+        foreach ($ownerConditions as $field => $value) {
+            [, $column] = explode('.', $field, 2);
+            if (!$joint->has($column) || $joint->get($column) !== $value) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**
