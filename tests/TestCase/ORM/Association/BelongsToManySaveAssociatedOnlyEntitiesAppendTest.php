@@ -18,7 +18,7 @@ namespace Cake\Test\TestCase\ORM\Association;
 
 use Cake\Datasource\ConnectionManager;
 use Cake\ORM\Association\BelongsToMany;
-use Cake\ORM\AssociationOptions;
+use Cake\ORM\Association\BelongsToManyOptions;
 use Cake\ORM\Entity;
 use Cake\ORM\Enum\SaveStrategy;
 use Cake\ORM\Table;
@@ -72,7 +72,7 @@ class BelongsToManySaveAssociatedOnlyEntitiesAppendTest extends TestCase
         $targetTable->setPrimaryKey('id');
         $table = Mockery::mock($targetTable)->makePartial();
 
-        $config = new AssociationOptions(targetTable: $table, saveStrategy: SaveStrategy::APPEND);
+        $config = new BelongsToManyOptions(targetTable: $table, saveStrategy: SaveStrategy::APPEND);
 
         $entity = new Entity([
             'id' => 1,

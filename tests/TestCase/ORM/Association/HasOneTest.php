@@ -22,7 +22,7 @@ use Cake\Database\Exception\DatabaseException;
 use Cake\Database\TypeMap;
 use Cake\Event\Event;
 use Cake\ORM\Association\HasOne;
-use Cake\ORM\AssociationOptions;
+use Cake\ORM\Association\HasOneOptions;
 use Cake\ORM\Entity;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
@@ -115,7 +115,7 @@ class HasOneTest extends TestCase
      */
     public function testAttachTo(): void
     {
-        $config = new AssociationOptions(
+        $config = new HasOneOptions(
             conditions: ['Profiles.is_active' => true],
             propertyName: 'profile',
             joinType: JoinType::INNER,
@@ -135,7 +135,7 @@ class HasOneTest extends TestCase
      */
     public function testAttachToNoFields(): void
     {
-        $config = new AssociationOptions(conditions: ['Profiles.is_active' => true], targetTable: $this->profile);
+        $config = new HasOneOptions(conditions: ['Profiles.is_active' => true], targetTable: $this->profile);
         $association = new HasOne('Profiles', $this->user, $config);
         $query = $this->user->find();
         $association->attachTo($query, ['includeFields' => false]);
@@ -165,7 +165,7 @@ class HasOneTest extends TestCase
             'Profiles.is_active' => 'boolean',
             'is_active' => 'boolean',
         ]);
-        $config = new AssociationOptions(
+        $config = new HasOneOptions(
             foreignKey: ['user_id', 'user_site_id'],
             conditions: ['Profiles.is_active' => true],
             targetTable: $this->profile,
@@ -201,7 +201,7 @@ class HasOneTest extends TestCase
         $this->expectException(DatabaseException::class);
         $this->expectExceptionMessage('Cannot match provided foreignKey for `Profiles`, got `(user_id)` but expected foreign key for `(id, site_id)`');
         $query = new SelectQuery($this->user);
-        $config = new AssociationOptions(conditions: ['Profiles.is_active' => true], targetTable: $this->profile);
+        $config = new HasOneOptions(conditions: ['Profiles.is_active' => true], targetTable: $this->profile);
         $this->user->setPrimaryKey(['id', 'site_id']);
         $association = new HasOne('Profiles', $this->user, $config);
         $association->attachTo($query, ['includeFields' => false]);
@@ -213,7 +213,7 @@ class HasOneTest extends TestCase
     public function testSaveAssociatedOnlyEntities(): void
     {
         $spy = Mockery::spy(Table::class);
-        $config = new AssociationOptions(targetTable: $spy);
+        $config = new HasOneOptions(targetTable: $spy);
 
         $entity = new Entity([
             'username' => 'Mark',
@@ -233,7 +233,7 @@ class HasOneTest extends TestCase
      */
     public function testPropertyOption(): void
     {
-        $config = new AssociationOptions(propertyName: 'thing_placeholder');
+        $config = new HasOneOptions(propertyName: 'thing_placeholder');
         $association = new HasOne('Thing', $this->user, $config);
         $this->assertSame('thing_placeholder', $association->getProperty());
     }
@@ -243,7 +243,7 @@ class HasOneTest extends TestCase
      */
     public function testPropertyNoPlugin(): void
     {
-        $config = new AssociationOptions(targetTable: $this->profile);
+        $config = new HasOneOptions(targetTable: $this->profile);
         $association = new HasOne('Contacts.Profiles', $this->user, $config);
         $this->assertSame('profile', $association->getProperty());
     }
@@ -254,7 +254,7 @@ class HasOneTest extends TestCase
      */
     public function testAttachToBeforeFind(): void
     {
-        $config = new AssociationOptions(targetTable: $this->profile);
+        $config = new HasOneOptions(targetTable: $this->profile);
         $query = $this->user->find();
 
         $this->listenerCalled = false;
@@ -276,7 +276,7 @@ class HasOneTest extends TestCase
      */
     public function testAttachToBeforeFindExtraOptions(): void
     {
-        $config = new AssociationOptions(targetTable: $this->profile);
+        $config = new HasOneOptions(targetTable: $this->profile);
         $this->listenerCalled = false;
         $opts = new ArrayObject(['something' => 'more']);
         $this->profile->getEventManager()->on(
@@ -300,7 +300,7 @@ class HasOneTest extends TestCase
      */
     public function testCascadeDelete(): void
     {
-        $config = new AssociationOptions(
+        $config = new HasOneOptions(
             conditions: ['Profiles.is_active' => true],
             targetTable: $this->profile,
             dependent: true,
@@ -362,7 +362,7 @@ class HasOneTest extends TestCase
      */
     public function testCascadeDeleteCallbacks(): void
     {
-        $config = new AssociationOptions(
+        $config = new HasOneOptions(
             conditions: ['Profiles.is_active' => true],
             targetTable: $this->profile,
             dependent: true,
@@ -390,7 +390,7 @@ class HasOneTest extends TestCase
      */
     public function testCascadeDeleteCallbacksRuleFailure(): void
     {
-        $config = new AssociationOptions(targetTable: $this->profile, dependent: true, cascadeCallbacks: true);
+        $config = new HasOneOptions(targetTable: $this->profile, dependent: true, cascadeCallbacks: true);
         $association = new HasOne('Profiles', $this->user, $config);
         $profiles = $association->getTarget();
         $profiles->getEventManager()->on('Model.buildRules', function ($event, $rules): void {

@@ -22,7 +22,6 @@ use Cake\Database\Exception\DatabaseException;
 use Cake\ORM\Association;
 use Cake\ORM\AssociationOptions;
 use Cake\ORM\Enum\LoadStrategy;
-use Cake\ORM\Enum\SaveStrategy;
 use Cake\ORM\Locator\LocatorInterface;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
@@ -57,7 +56,6 @@ class AssociationTest extends TestCase
             conditions: ['field' => 'value'],
             propertyName: 'associated',
             joinType: JoinType::INNER,
-            dependent: true,
         );
         $this->association = Mockery::mock(
             Association::class . '[options,attachTo,joinCondition,cascadeDelete,isOwningSide,saveAssociated,eagerLoader,type]',
@@ -75,8 +73,7 @@ class AssociationTest extends TestCase
             foreignKey: false,
             strategy: LoadStrategy::SELECT,
             joinType: JoinType::INNER,
-            saveStrategy: SaveStrategy::APPEND,
-            extra: $extra,
+            extra: ['saveStrategy' => 'append'] + $extra,
         );
         $this->association->shouldReceive('options')->once()->with(Mockery::isEqual($expected));
         $this->association->__construct('Name', $this->source, [
@@ -347,7 +344,6 @@ class AssociationTest extends TestCase
             foreignKey: 'a_key',
             conditions: ['field' => 'value'],
             joinType: JoinType::INNER,
-            dependent: true,
         );
 
         $this->association = Mockery::mock(
@@ -469,7 +465,6 @@ class AssociationTest extends TestCase
             conditions: ['field' => 'value'],
             finder: 'published',
             joinType: JoinType::INNER,
-            dependent: true,
         );
         $assoc = Mockery::mock(
             Association::class . '[type,eagerLoader,cascadeDelete,isOwningSide,saveAssociated]',

@@ -40,10 +40,10 @@ use Cake\Event\EventManager;
 use Cake\I18n\DateTime;
 use Cake\ORM\Association\BelongsTo;
 use Cake\ORM\Association\BelongsToMany;
+use Cake\ORM\Association\BelongsToManyOptions;
 use Cake\ORM\Association\HasMany;
 use Cake\ORM\Association\HasOne;
 use Cake\ORM\AssociationCollection;
-use Cake\ORM\AssociationOptions;
 use Cake\ORM\BehaviorRegistry;
 use Cake\ORM\Entity;
 use Cake\ORM\Enum\LoadStrategy;
@@ -1159,7 +1159,7 @@ class TableTest extends TestCase
     {
         $collection = Mockery::mock(AssociationCollection::class);
         $table = new Table(['associations' => $collection]);
-        $expected = new AssociationOptions(
+        $expected = new BelongsToManyOptions(
             className: 'Tags',
             dependent: false,
             joinTable: 'custom_links',

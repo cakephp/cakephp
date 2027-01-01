@@ -33,11 +33,14 @@ use function Cake\Core\pluginSplit;
  * An example of a BelongsTo association would be Article belongs to Author.
  *
  * @template T of \Cake\ORM\Table
+ * @extends \Cake\ORM\Association<\Cake\ORM\Association\BelongsToOptions>
  * @mixin T
  * @method T getTarget() Gets the table instance for the target side of the association.
  */
 class BelongsTo extends Association
 {
+    public const string OPTIONS_CLASS = BelongsToOptions::class;
+
     /**
      * Valid strategies for this type of association
      *
