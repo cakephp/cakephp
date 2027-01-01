@@ -29,6 +29,7 @@ use InvalidArgumentException;
 use Laminas\Diactoros\Request as LaminasRequest;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 
 /**
  * HTTP client test.
@@ -923,6 +924,48 @@ class ClientTest extends TestCase
             'absolute path' => [$url, '/d', 'http://cakephp.org/d'],
             'other host' => [$url, '//example.org/d', 'http://example.org/d'],
         ];
+    }
+
+    /**
+     * Test the method, the body and its headers after a redirect.
+     */
+    #[TestWith([301, 'POST', 'POST'])]
+    #[TestWith([302, 'POST', 'POST'])]
+    #[TestWith([303, 'POST', 'GET'])]
+    #[TestWith([307, 'POST', 'POST'])]
+    #[TestWith([308, 'POST', 'POST'])]
+    #[TestWith([302, 'PUT', 'PUT'])]
+    #[TestWith([303, 'PUT', 'GET'])]
+    #[TestWith([303, 'DELETE', 'GET'])]
+    #[TestWith([303, 'HEAD', 'HEAD'])]
+    public function testRedirectsMethod(int $status, string $method, string $expected): void
+    {
+        $adapter = Mockery::mock(Client\Adapter\Stream::class);
+        $adapter->shouldReceive('send')
+            ->andReturn([new Response(["HTTP/1.1 {$status}", 'Location: /articles/view/1'])])
+            ->once();
+        $adapter->shouldReceive('send')
+            ->withArgs(function (Request $request) use ($method, $expected): bool {
+                $this->assertSame($expected, $request->getMethod());
+                $this->assertSame('test', $request->getHeaderLine('X-Custom'));
+
+                $keepsBody = $method === $expected;
+                $this->assertSame($keepsBody ? '{"title":"New"}' : '', (string)$request->getBody());
+                $this->assertSame($keepsBody, $request->hasHeader('Content-Type'));
+                $this->assertSame($keepsBody, $request->hasHeader('Content-Length'));
+
+                return true;
+            })
+            ->andReturn([new Response(['HTTP/1.1 200'])])
+            ->once();
+
+        $request = new Request('http://cakephp.org/articles/add', $method, [
+            'Content-Type' => 'application/json',
+            'Content-Length' => '15',
+            'X-Custom' => 'test',
+        ], '{"title":"New"}');
+        $client = new Client(['adapter' => $adapter]);
+        $this->assertTrue($client->send($request, ['redirect' => 1])->isSuccess());
     }
 
     /**
