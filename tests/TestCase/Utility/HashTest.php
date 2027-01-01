@@ -389,6 +389,28 @@ class HashTest extends TestCase
     }
 
     /**
+     * Test that get() returns the default when the path runs into a value that is not an array,
+     * whatever the number of segments.
+     */
+    public function testGetThroughNonArrayValue(): void
+    {
+        $object = new stdClass();
+        $object->b = 'value';
+        $this->assertSame('-', Hash::get(['a' => $object], 'a.b', '-'));
+        $this->assertSame('-', Hash::get(['x' => ['a' => $object]], 'x.a.b', '-'));
+        $this->assertSame('-', Hash::get(['a' => $object], ['a', 'b', 'c'], '-'));
+        $this->assertSame('-', Hash::get(['x' => ['y' => ['a' => $object]]], 'x.y.a.b', '-'));
+
+        $this->assertSame('-', Hash::get(['a' => 'text'], 'a.0', '-'));
+        $this->assertSame('-', Hash::get(['x' => ['a' => 'text']], 'x.a.0', '-'));
+        $this->assertSame('-', Hash::get(['x' => ['y' => ['a' => 'text']]], 'x.y.a.0', '-'));
+
+        $nested = new ArrayObject(['b' => new ArrayObject(['c' => 'value'])]);
+        $this->assertSame('value', Hash::get(['a' => $nested], 'a.b.c'));
+        $this->assertSame('value', Hash::get(['x' => ['a' => $nested['b']]], 'x.a.c'));
+    }
+
+    /**
      * Test that get() can extract '' key data.
      */
     public function testGetEmptyKey(): void

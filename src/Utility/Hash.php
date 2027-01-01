@@ -70,21 +70,28 @@ class Hash
             $parts = $path;
         }
 
+        // Shortcuts for nested arrays. Objects and strings along the path take the loop below.
         switch (count($parts)) {
             case 1:
                 return $data[$parts[0]] ?? $default;
             case 2:
-                return $data[$parts[0]][$parts[1]] ?? $default;
-            case 3:
-                return $data[$parts[0]][$parts[1]][$parts[2]] ?? $default;
-            default:
-                foreach ($parts as $key) {
-                    if ((is_array($data) || $data instanceof ArrayAccess) && isset($data[$key])) {
-                        $data = $data[$key];
-                    } else {
-                        return $default;
-                    }
+                if (is_array($data[$parts[0]] ?? null)) {
+                    return $data[$parts[0]][$parts[1]] ?? $default;
                 }
+                break;
+            case 3:
+                if (is_array($data[$parts[0]] ?? null) && is_array($data[$parts[0]][$parts[1]] ?? null)) {
+                    return $data[$parts[0]][$parts[1]][$parts[2]] ?? $default;
+                }
+                break;
+        }
+
+        foreach ($parts as $key) {
+            if ((is_array($data) || $data instanceof ArrayAccess) && isset($data[$key])) {
+                $data = $data[$key];
+            } else {
+                return $default;
+            }
         }
 
         return $data;
