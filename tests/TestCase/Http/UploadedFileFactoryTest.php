@@ -40,9 +40,9 @@ class UploadedFileFactoryTest extends TestCase
     {
         parent::tearDown();
 
-        // phpcs:disable
-        @unlink($this->filename);
-        // phpcs:enable
+        if (is_file($this->filename)) {
+            unlink($this->filename);
+        }
     }
 
     public function testCreateStreamResource(): void

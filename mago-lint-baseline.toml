@@ -43,12 +43,6 @@ message = "Unsafe use of error control operator `@`."
 count = 4
 
 [[issues]]
-file = "src/Command/PluginUnloadCommand.php"
-code = "no-error-control-operator"
-message = "Unsafe use of error control operator `@`."
-count = 1
-
-[[issues]]
 file = "src/Console/CommandRunner.php"
 code = "sensitive-parameter"
 message = "Parameters that may contain sensitive information should be marked with the `#[SensitiveParameter]` attribute."
@@ -70,12 +64,6 @@ count = 1
 file = "src/Controller/ControllerFactory.php"
 code = "tagged-todo"
 message = "TODO should be tagged with (@username) or (#issue)."
-count = 1
-
-[[issues]]
-file = "src/Core/PluginConfig.php"
-code = "no-error-control-operator"
-message = "Unsafe use of error control operator `@`."
 count = 1
 
 [[issues]]
@@ -196,7 +184,7 @@ count = 3
 file = "src/Utility/Filesystem.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
-count = 7
+count = 6
 
 [[issues]]
 file = "src/Utility/Hash.php"
@@ -277,12 +265,6 @@ message = "Parameters that may contain sensitive information should be marked wi
 count = 3
 
 [[issues]]
-file = "tests/TestCase/Console/ConsoleOutputTest.php"
-code = "no-error-control-operator"
-message = "Unsafe use of error control operator `@`."
-count = 2
-
-[[issues]]
 file = "tests/TestCase/Core/Attribute/Configure/FakeClient.php"
 code = "sensitive-parameter"
 message = "Parameters that may contain sensitive information should be marked with the `#[SensitiveParameter]` attribute."
@@ -307,28 +289,10 @@ message = "Do not commit debug functions."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Http/StreamFactoryTest.php"
-code = "no-error-control-operator"
-message = "Unsafe use of error control operator `@`."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Http/UploadedFileFactoryTest.php"
-code = "no-error-control-operator"
-message = "Unsafe use of error control operator `@`."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/Http/UploadedFileTest.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
 count = 1
-
-[[issues]]
-file = "tests/TestCase/Lock/Engine/FileLockEngineTest.php"
-code = "no-error-control-operator"
-message = "Unsafe use of error control operator `@`."
-count = 2
 
 [[issues]]
 file = "tests/TestCase/TestSuite/FsFixtureTest.php"
@@ -340,19 +304,13 @@ count = 1
 file = "tests/TestCase/Utility/FilesystemTest.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
-count = 3
-
-[[issues]]
-file = "tests/TestCase/View/Helper/HtmlHelperTest.php"
-code = "no-error-control-operator"
-message = "Unsafe use of error control operator `@`."
-count = 2
+count = 1
 
 [[issues]]
 file = "tests/bootstrap.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
-count = 5
+count = 1
 
 [[issues]]
 file = "tests/test_app/TestApp/Controller/InterfaceController.php"

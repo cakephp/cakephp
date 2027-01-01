@@ -56,13 +56,16 @@ define('APP', TEST_APP . 'TestApp' . DS);
 define('WWW_ROOT', TEST_APP . 'webroot' . DS);
 define('CONFIG', TEST_APP . 'config' . DS);
 
-// phpcs:disable
-@mkdir(LOGS);
-@mkdir(SESSIONS);
-@mkdir(CACHE);
-@mkdir(CACHE . 'views');
-@mkdir(CACHE . 'models');
-// phpcs:enable
+foreach ([LOGS, SESSIONS, CACHE, CACHE . 'views', CACHE . 'models'] as $directory) {
+    if (!is_dir($directory)) {
+        // Another test process can create the directory between the check and mkdir().
+        // phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged
+        if (!@mkdir($directory) && !is_dir($directory)) {
+            throw new RuntimeException(sprintf('Could not create test directory %s', $directory));
+        }
+    }
+}
+unset($directory);
 
 require_once 'check.php';
 require_once CORE_PATH . 'config/bootstrap.php';

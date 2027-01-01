@@ -97,16 +97,12 @@ class FilesystemTest extends TestCase
      */
     public function testDeleteDirWithLinks(): void
     {
-        $path = TMP . 'fs_links_test';
-        // phpcs:ignore
-        @mkdir($path);
-        $target = $path . DS . 'target';
-        // phpcs:ignore
-        @mkdir($target);
-
+        $path = FsFixture::setup('fs_links_test', ['target' => []]);
         $link = $path . DS . 'link';
-        // phpcs:ignore
-        @symlink($target, $link);
+        // phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged -- Symlink privileges vary by platform.
+        if (!@symlink($path . DS . 'target', $link)) {
+            $this->markTestSkipped('Cannot create directory symlinks.');
+        }
 
         $this->assertTrue($this->fs->deleteDir($path));
         $this->assertFileDoesNotExist($link);

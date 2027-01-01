@@ -267,26 +267,19 @@ class ConsoleOutputTest extends TestCase
      */
     public function testWriteToClosedResourceIsNoOp(): void
     {
-        $tmpfile = tempnam(sys_get_temp_dir(), 'cakephp_console_output_test_');
-        $this->assertIsString($tmpfile);
-        $stream = fopen($tmpfile, 'w');
+        $stream = tmpfile();
         $this->assertIsResource($stream);
 
-        try {
-            $output = new ConsoleOutput($stream);
+        $output = new ConsoleOutput($stream);
 
-            // Sanity: writing to the open stream returns bytes written.
-            $this->assertGreaterThan(0, $output->write('open', 0));
+        // Sanity: writing to the open stream returns bytes written.
+        $this->assertGreaterThan(0, $output->write('open', 0));
 
-            fclose($stream);
+        fclose($stream);
 
-            // After the underlying resource is closed, write() must return 0
-            // rather than throwing a fwrite() TypeError.
-            $this->assertSame(0, $output->write('after-close', 0));
-        } finally {
-            // phpcs:disable Generic.PHP.NoSilencedErrors.Discouraged
-            @unlink($tmpfile);
-        }
+        // After the underlying resource is closed, write() must return 0
+        // rather than throwing a fwrite() TypeError.
+        $this->assertSame(0, $output->write('after-close', 0));
     }
 
     /**
@@ -302,9 +295,7 @@ class ConsoleOutputTest extends TestCase
      */
     public function testWriteAfterDestructIsNoOpWithoutWarning(): void
     {
-        $tmpfile = tempnam(sys_get_temp_dir(), 'cakephp_console_output_test_');
-        $this->assertIsString($tmpfile);
-        $stream = fopen($tmpfile, 'w');
+        $stream = tmpfile();
         $this->assertIsResource($stream);
 
         $captured = [];
@@ -328,8 +319,6 @@ class ConsoleOutputTest extends TestCase
             if (is_resource($stream)) {
                 fclose($stream);
             }
-            // phpcs:disable Generic.PHP.NoSilencedErrors.Discouraged
-            @unlink($tmpfile);
         }
     }
 }
