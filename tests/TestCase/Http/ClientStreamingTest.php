@@ -91,9 +91,7 @@ class ClientStreamingTest extends TestCase
     public function testRelayToBrowser(): void
     {
         [$process, $pipes, $url] = $this->startServer();
-        $GLOBALS['mockedHeadersSent'] = false;
-        $GLOBALS['mockedHeaders'] = [];
-        $GLOBALS['mockedCookies'] = [];
+        MockHeaders::$headers = [];
         $body = null;
         try {
             $client = new Client(['adapter' => Stream::class, 'timeout' => 2]);
@@ -127,9 +125,9 @@ class ClientStreamingTest extends TestCase
             $this->assertSame("data: first\n\ndata: second\n\n", $output);
             $this->assertFalse($body->isReadable());
         } finally {
+            MockHeaders::$headers = null;
             $body?->close();
             $this->stopServer($process, $pipes);
-            unset($GLOBALS['mockedHeadersSent'], $GLOBALS['mockedHeaders'], $GLOBALS['mockedCookies']);
         }
     }
 
