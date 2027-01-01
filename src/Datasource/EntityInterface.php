@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Datasource;
 
 use ArrayAccess;
+use Closure;
 use JsonSerializable;
 
 /**
@@ -153,6 +154,14 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
      * @return array<string, bool>
      */
     public function getPatchable(): array;
+
+    /**
+     * Capture the current patchability settings for rollback after a rejected patch.
+     *
+     * @internal
+     * @return \Closure(): void Restores the settings on this entity.
+     */
+    public function capturePatchability(): Closure;
 
     /**
      * Checks if a field can be patched

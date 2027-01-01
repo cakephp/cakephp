@@ -20,6 +20,7 @@ use Cake\Collection\Collection;
 use Cake\Datasource\Enum\GuardMode;
 use Cake\Datasource\Exception\MissingPropertyException;
 use Cake\Utility\Hash;
+use Closure;
 use Error;
 use InvalidArgumentException;
 use ReflectionProperty;
@@ -1365,6 +1366,23 @@ trait EntityTrait
     public function getPatchable(): array
     {
         return $this->resolvePatchableMap();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function capturePatchability(): Closure
+    {
+        // The resolved map includes attribute defaults and cannot distinguish an inherited wildcard.
+        $patchable = $this->patchable;
+        $wildcardOverridden = isset($this->entityState->overriddenDefaults['patchableWildcard']);
+
+        return function () use ($patchable, $wildcardOverridden): void {
+            $this->patchable = $patchable;
+            if (!$wildcardOverridden && $this->entityState !== null) {
+                unset($this->entityState->overriddenDefaults['patchableWildcard']);
+            }
+        };
     }
 
     /**
