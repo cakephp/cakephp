@@ -19,6 +19,7 @@ namespace Cake\ORM;
 use ArrayObject;
 use BadMethodCallException;
 use Cake\Collection\CollectionInterface;
+use Cake\Collection\Iterator\BufferedIterator;
 use Cake\Core\App;
 use Cake\Core\Configure;
 use Cake\Core\Exception\CakeException;
@@ -54,11 +55,12 @@ use Cake\Utility\Inflector;
 use Cake\Validation\ValidatorAwareInterface;
 use Cake\Validation\ValidatorAwareTrait;
 use Closure;
-use Exception;
+use Generator;
 use InvalidArgumentException;
 use Psr\SimpleCache\CacheInterface;
 use ReflectionFunction;
 use ReflectionNamedType;
+use Throwable;
 use function Cake\Core\deprecationWarning;
 use function Cake\Core\namespaceSplit;
 
@@ -2380,6 +2382,10 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * any one of the records fails to save due to failed validation or database
      * error.
      *
+     * Lazy collections are returned as they were passed. Call `buffered()` on them
+     * first if you iterate the result: otherwise the callbacks run again, which can
+     * create other entities or fail.
+     *
      * @template TSavedEntity of \Cake\Datasource\EntityInterface
      * @param iterable<TSavedEntity> $entities Entities to save.
      * @param array<string, mixed> $options Options used when calling Table::save() for each entity.
@@ -2403,6 +2409,10 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * The records will be saved in a transaction which will be rolled back if
      * any one of the records fails to save due to failed validation or database
      * error.
+     *
+     * Lazy collections are returned as they were passed. Call `buffered()` on them
+     * first if you iterate the result: otherwise the callbacks run again, which can
+     * create other entities or fail.
      *
      * @template TSavedEntity of \Cake\Datasource\EntityInterface
      * @param iterable<TSavedEntity> $entities Entities to save.
@@ -2437,15 +2447,14 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
         );
         $options['_cleanOnSuccess'] = false;
 
-        /** @var array<bool> $isNew */
-        $isNew = [];
-        $cleanupOnFailure = function ($entities) use (&$isNew): void {
-            /** @var iterable<\Cake\Datasource\EntityInterface> $entities */
-            foreach ($entities as $key => $entity) {
-                if (isset($isNew[$key]) && $isNew[$key]) {
-                    $entity->unset($this->getPrimaryKey());
-                    $entity->setNew(true);
-                }
+        // Lazy collections create other objects when they are iterated again.
+        $savedEntities = [];
+        /** @var array<\Cake\Datasource\EntityInterface> $newEntities */
+        $newEntities = [];
+        $cleanupOnFailure = function () use (&$newEntities): void {
+            foreach ($newEntities as $entity) {
+                $entity->unset($this->getPrimaryKey());
+                $entity->setNew(true);
             }
         };
 
@@ -2453,26 +2462,29 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
         $failed = null;
         try {
             $this->getConnection()
-                ->transactional(function () use ($entities, $options, &$isNew, &$failed) {
+                ->transactional(function () use ($entities, $options, &$savedEntities, &$newEntities, &$failed) {
                     // Cache array cast since options are the same for each entity
                     $options = (array)$options;
-                    foreach ($entities as $key => $entity) {
-                        $isNew[$key] = $entity->isNew();
+                    foreach ($entities as $entity) {
+                        if ($entity->isNew()) {
+                            $newEntities[] = $entity;
+                        }
                         if ($this->save($entity, $options) === false) {
                             $failed = $entity;
 
                             return false;
                         }
+                        $savedEntities[] = $entity;
                     }
                 });
-        } catch (Exception $e) {
-            $cleanupOnFailure($entities);
+        } catch (Throwable $e) {
+            $cleanupOnFailure();
 
             throw $e;
         }
 
         if ($failed !== null) {
-            $cleanupOnFailure($entities);
+            $cleanupOnFailure();
 
             throw new PersistenceFailedException($failed, ['saveMany']);
         }
@@ -2495,7 +2507,7 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
         };
 
         if ($this->_transactionCommitted($options['atomic'], $options['_primary'])) {
-            foreach ($entities as $entity) {
+            foreach ($savedEntities as $entity) {
                 $this->dispatchEvent('Model.afterSaveCommit', compact('entity', 'options'));
                 if ($options['atomic'] || $options['_primary']) {
                     $cleanupOnSuccess($entity);
@@ -2503,7 +2515,8 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
             }
         }
 
-        return $entities;
+        // Generators can't be iterated again.
+        return $entities instanceof Generator ? $savedEntities : $entities;
     }
 
     /**
@@ -2566,6 +2579,13 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * any one of the records fails to delete due to failed validation or database
      * error.
      *
+     * Lazy collections are returned as they were passed. Call `buffered()` on them
+     * first if you iterate the result: otherwise the callbacks run again, which can
+     * create other entities or fail.
+     *
+     * For a generator the result is an array of the deleted entities. If the caller has
+     * an open transaction, it is the generator itself, which can't be iterated again.
+     *
      * @template TDeletedEntity of \Cake\Datasource\EntityInterface
      * @param iterable<TDeletedEntity> $entities Entities to delete.
      * @param array<string, mixed> $options Options used when calling Table::save() for each entity.
@@ -2575,13 +2595,16 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      */
     public function deleteMany(iterable $entities, array $options = []): iterable|false
     {
-        $failed = $this->_deleteMany($entities, $options);
+        // Generators can't be iterated again. Don't buffer them in a transaction of the caller, which can be large.
+        $buffer = $entities instanceof Generator && !$this->getConnection()->inTransaction();
+        $iterable = $buffer ? new BufferedIterator($entities) : $entities;
+        $failed = $this->_deleteMany($iterable, $options);
 
         if ($failed !== null) {
             return false;
         }
 
-        return $entities;
+        return $buffer ? iterator_to_array($iterable, false) : $entities;
     }
 
     /**
@@ -2590,6 +2613,13 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      * The records will be deleted in a transaction which will be rolled back if
      * any one of the records fails to delete due to failed validation or database
      * error.
+     *
+     * Lazy collections are returned as they were passed. Call `buffered()` on them
+     * first if you iterate the result: otherwise the callbacks run again, which can
+     * create other entities or fail.
+     *
+     * For a generator the result is an array of the deleted entities. If the caller has
+     * an open transaction, it is the generator itself, which can't be iterated again.
      *
      * @template TDeletedEntity of \Cake\Datasource\EntityInterface
      * @param iterable<TDeletedEntity> $entities Entities to delete.
@@ -2600,13 +2630,16 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
      */
     public function deleteManyOrFail(iterable $entities, array $options = []): iterable
     {
-        $failed = $this->_deleteMany($entities, $options);
+        // Generators can't be iterated again. Don't buffer them in a transaction of the caller, which can be large.
+        $buffer = $entities instanceof Generator && !$this->getConnection()->inTransaction();
+        $iterable = $buffer ? new BufferedIterator($entities) : $entities;
+        $failed = $this->_deleteMany($iterable, $options);
 
         if ($failed !== null) {
             throw new PersistenceFailedException($failed, ['deleteMany']);
         }
 
-        return $entities;
+        return $buffer ? iterator_to_array($iterable, false) : $entities;
     }
 
     /**
@@ -2623,12 +2656,19 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
 
         /** @var \Cake\Datasource\EntityInterface|null $failed */
         $failed = null;
-        $this->_executeTransaction(function () use ($entities, $options, &$failed): bool {
+        // Lazy collections create other objects when they are iterated again.
+        $deletedEntities = [];
+        // In a transaction of the caller there is no afterDeleteCommit, so don't keep the entities.
+        $collect = !$this->getConnection()->inTransaction();
+        $this->_executeTransaction(function () use ($entities, $options, $collect, &$deletedEntities, &$failed): bool {
             foreach ($entities as $entity) {
                 if (!$this->_processDelete($entity, $options)) {
                     $failed = $entity;
 
                     return false;
+                }
+                if ($collect) {
+                    $deletedEntities[] = $entity;
                 }
             }
 
@@ -2636,7 +2676,7 @@ class Table implements RepositoryInterface, EventListenerInterface, EventDispatc
         }, $options['atomic']);
 
         if ($failed === null && $this->_transactionCommitted($options['atomic'], $options['_primary'])) {
-            foreach ($entities as $entity) {
+            foreach ($deletedEntities as $entity) {
                 $this->dispatchEvent('Model.afterDeleteCommit', [
                     'entity' => $entity,
                     'options' => $options,
