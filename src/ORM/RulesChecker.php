@@ -46,16 +46,15 @@ class RulesChecker extends BaseRulesChecker
      * $rules->add($rules->isUnique(['email'], 'The email should be unique'));
      * ```
      *
-     * ### Options
-     *
-     * - `allowMultipleNulls` Allows any field to have multiple null values. Defaults to false.
-     *
      * @param array<string> $fields The list of fields to check for uniqueness.
-     * @param array<string, mixed>|string|null $message The error message to show in case the rule does not pass. Can
-     *   also be an array of options. When an array, the 'message' key can be used to provide a message.
+     * @param array<string, mixed>|string|null $message An error message or an array of options.
+     * @param bool|null $allowMultipleNulls Allow multiple null values. Defaults to true.
      */
-    public function isUnique(array $fields, array|string|null $message = null): RuleInvoker
-    {
+    public function isUnique(
+        array $fields,
+        array|string|null $message = null,
+        ?bool $allowMultipleNulls = null,
+    ): RuleInvoker {
         $options = is_array($message) ? $message : ['message' => $message];
         $message = $options['message'] ?? null;
         unset($options['message']);
@@ -70,7 +69,11 @@ class RulesChecker extends BaseRulesChecker
 
         $errorField = current($fields);
 
-        return $this->addError(new IsUnique($fields, $options), 'isUnique', compact('errorField', 'message'));
+        return $this->addError(
+            new IsUnique($fields, $options, $allowMultipleNulls),
+            'isUnique',
+            compact('errorField', 'message'),
+        );
     }
 
     /**
@@ -87,40 +90,21 @@ class RulesChecker extends BaseRulesChecker
      * $rules->add($rules->existsIn('site_id', new SitesTable(), 'Invalid Site'));
      * ```
      *
-     * Available $options are error 'message' and 'allowNullableNulls' flag.
-     * 'message' sets a custom error message.
-     * Set 'allowNullableNulls' to true to accept composite foreign keys where one or more nullable columns are null.
-     *
      * @param array<string>|string $field The field or list of fields to check for existence by
      *   primary key lookup in the other table.
      * @param \Cake\ORM\Table|\Cake\ORM\Association|string $table The table object or association name for the table
      *   where the fields existence will be checked.
-     * @param array<string, mixed>|string|null $message The error message to show in case the rule does not pass. Can
-     *   also be an array of options. When an array, the 'message' key can be used to provide a message.
+     * @param array<string, mixed>|string|null $message An error message or an array of options.
+     * @param bool|null $allowNullableNulls Ignore null values in nullable columns of composite keys.
+     *   Defaults to false.
      */
     public function existsIn(
         array|string $field,
         Table|Association|string $table,
         array|string|null $message = null,
+        ?bool $allowNullableNulls = null,
     ): RuleInvoker {
-        $options = [];
-        if (is_array($message)) {
-            $options = $message + ['message' => null];
-            $message = $options['message'];
-            unset($options['message']);
-        }
-
-        if (!$message) {
-            if ($this->useI18n) {
-                $message = __d('cake', 'This value does not exist');
-            } else {
-                $message = 'This value does not exist';
-            }
-        }
-
-        $errorField = is_string($field) ? $field : current($field);
-
-        return $this->addError(new ExistsIn($field, $table, $options), 'existsIn', compact('errorField', 'message'));
+        return $this->buildExistsIn($field, $table, $message, $allowNullableNulls, nullable: false);
     }
 
     /**
@@ -139,27 +123,40 @@ class RulesChecker extends BaseRulesChecker
      * This is equivalent to:
      *
      * ```
-     * $rules->add($rules->existsIn(['author_id', 'site_id'], 'SiteAuthors', ['allowNullableNulls' => true]));
+     * $rules->add($rules->existsIn(['author_id', 'site_id'], 'SiteAuthors', allowNullableNulls: true));
      * ```
      *
      * @param array<string>|string $field The field or fields to check existence as primary key.
      * @param \Cake\ORM\Table|\Cake\ORM\Association|string $table The table object or association name for the table
      *   where the fields existence will be checked.
-     * @param array<string, mixed>|string|null $message The error message to show in case the rule does not pass. Can
-     *   also be an array of options. When an array, the 'message' key can be used to provide a message.
+     * @param array<string, mixed>|string|null $message An error message or an array of options.
+     * @param bool|null $allowNullableNulls Ignore null values in nullable columns of composite keys.
+     *   Defaults to true.
      * @since 5.3.0
      */
     public function existsInNullable(
         array|string $field,
         Table|Association|string $table,
         array|string|null $message = null,
+        ?bool $allowNullableNulls = null,
     ): RuleInvoker {
-        $options = [];
-        if (is_array($message)) {
-            $options = $message + ['message' => null];
-            $message = $options['message'];
-            unset($options['message']);
-        }
+        return $this->buildExistsIn($field, $table, $message, $allowNullableNulls, nullable: true);
+    }
+
+    /**
+     * @param array<string>|string $field The fields to check.
+     * @param array<string, mixed>|string|null $message An error message or an array of options.
+     */
+    private function buildExistsIn(
+        array|string $field,
+        Table|Association|string $table,
+        array|string|null $message,
+        ?bool $allowNullableNulls,
+        bool $nullable,
+    ): RuleInvoker {
+        $options = is_array($message) ? $message : ['message' => $message];
+        $message = $options['message'] ?? null;
+        unset($options['message']);
 
         if (!$message) {
             if ($this->useI18n) {
@@ -170,12 +167,13 @@ class RulesChecker extends BaseRulesChecker
         }
 
         $errorField = is_string($field) ? $field : current($field);
+        if ($nullable) {
+            $rule = new ExistsInNullable($field, $table, $options, $allowNullableNulls);
+        } else {
+            $rule = new ExistsIn($field, $table, $options, $allowNullableNulls);
+        }
 
-        return $this->addError(
-            new ExistsInNullable($field, $table, $options),
-            '_existsIn',
-            compact('errorField', 'message'),
-        );
+        return $this->addError($rule, $nullable ? '_existsIn' : 'existsIn', compact('errorField', 'message'));
     }
 
     /**

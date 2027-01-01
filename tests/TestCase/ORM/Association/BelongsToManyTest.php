@@ -1026,7 +1026,7 @@ class BelongsToManyTest extends TestCase
             EventInterface $event,
             RulesChecker $rules,
         ): void {
-            $rules->add(fn(): bool => false, 'rule', ['errorField' => 'name', 'message' => 'Bad data']);
+            $rules->add(fn(): bool => false, 'rule', errorField: 'name', message: 'Bad data');
         });
 
         $assoc = $articles->belongsToMany('Tags', [

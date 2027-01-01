@@ -39,7 +39,7 @@ class ExistsIn
     /**
      * Options for the constructor
      *
-     * @var array<string, mixed>
+     * @var array{allowNullableNulls?: bool, ...}
      */
     protected array $options = [];
 
@@ -58,8 +58,10 @@ class ExistsIn
         array|string $fields,
         protected Table|Association|string $repository,
         array $options = [],
+        ?bool $allowNullableNulls = null,
     ) {
         $options += ['allowNullableNulls' => false];
+        $options['allowNullableNulls'] = $allowNullableNulls ?? (bool)$options['allowNullableNulls'];
         $this->options = $options;
 
         $this->fields = (array)$fields;
@@ -123,7 +125,7 @@ class ExistsIn
             return true;
         }
 
-        if ($this->options['allowNullableNulls']) {
+        if ($this->options['allowNullableNulls'] ?? false) {
             $schema = $source->getSchema();
             foreach ($fields as $i => $field) {
                 if ($schema->hasColumn($field) && $schema->isNullable($field) && $entity->get($field) === null) {

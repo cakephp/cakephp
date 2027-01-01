@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Datasource;
 
 use Cake\Core\Exception\CakeException;
+use Closure;
 use InvalidArgumentException;
 
 /**
@@ -101,35 +102,25 @@ class RulesChecker
     }
 
     /**
-     * Adds a rule that will be applied to the entity on create, update and delete
-     * operations.
+     * Registers a rule for create and update operations.
      *
-     * ### Options
-     *
-     * The options array accept the following special keys:
-     *
-     * - `errorField`: The name of the entity field that will be marked as invalid
-     *    if the rule does not pass.
-     * - `message`: The error message to set to `errorField` if the rule does not pass.
-     *
-     * @param callable $rule A callable function or object that will return whether
-     * the entity is valid or not.
-     * @param array|string|null $name The alias for a rule, or an array of options.
-     * @param array<string, mixed> $options List of extra options to pass to the rule callable as
-     * second argument.
+     * @param callable $rule The rule to check.
+     * @param array|string|null $name The rule name or an array of options.
+     * @param array<string, mixed> $options Extra options passed to the rule. Named arguments
+     *   override the corresponding errorField and message options.
+     * @param string|null $errorField The entity field to mark as invalid.
+     * @param \Closure|string|null $message The error message or a callback receiving the entity and rule options.
      * @return $this
-     * @throws \Cake\Core\Exception\CakeException If a rule with the same name already exists
+     * @throws \Cake\Core\Exception\CakeException If a rule with the same name already exists.
      */
-    public function add(callable $rule, array|string|null $name = null, array $options = []): static
-    {
-        if (is_string($name)) {
-            $this->checkName($name, $this->rules);
-            $this->rules[$name] = $this->addError($rule, $name, $options);
-        } else {
-            $this->rules[] = $this->addError($rule, $name, $options);
-        }
-
-        return $this;
+    public function add(
+        callable $rule,
+        array|string|null $name = null,
+        array $options = [],
+        ?string $errorField = null,
+        Closure|string|null $message = null,
+    ): static {
+        return $this->registerRule($this->rules, $rule, $name, $options, $errorField, $message);
     }
 
     /**
@@ -147,34 +138,25 @@ class RulesChecker
     }
 
     /**
-     * Adds a rule that will be applied to the entity on create operations.
+     * Registers a rule for create operations.
      *
-     * ### Options
-     *
-     * The options array accept the following special keys:
-     *
-     * - `errorField`: The name of the entity field that will be marked as invalid
-     *    if the rule does not pass.
-     * - `message`: The error message to set to `errorField` if the rule does not pass.
-     *
-     * @param callable $rule A callable function or object that will return whether
-     * the entity is valid or not.
-     * @param array|string|null $name The alias for a rule or an array of options.
-     * @param array<string, mixed> $options List of extra options to pass to the rule callable as
-     * second argument.
+     * @param callable $rule The rule to check.
+     * @param array|string|null $name The rule name or an array of options.
+     * @param array<string, mixed> $options Extra options passed to the rule. Named arguments
+     *   override the corresponding errorField and message options.
+     * @param string|null $errorField The entity field to mark as invalid.
+     * @param \Closure|string|null $message The error message or a callback receiving the entity and rule options.
      * @return $this
-     * @throws \Cake\Core\Exception\CakeException If a rule with the same name already exists
+     * @throws \Cake\Core\Exception\CakeException If a rule with the same name already exists.
      */
-    public function addCreate(callable $rule, array|string|null $name = null, array $options = []): static
-    {
-        if (is_string($name)) {
-            $this->checkName($name, $this->createRules);
-            $this->createRules[$name] = $this->addError($rule, $name, $options);
-        } else {
-            $this->createRules[] = $this->addError($rule, $name, $options);
-        }
-
-        return $this;
+    public function addCreate(
+        callable $rule,
+        array|string|null $name = null,
+        array $options = [],
+        ?string $errorField = null,
+        Closure|string|null $message = null,
+    ): static {
+        return $this->registerRule($this->createRules, $rule, $name, $options, $errorField, $message);
     }
 
     /**
@@ -192,34 +174,25 @@ class RulesChecker
     }
 
     /**
-     * Adds a rule that will be applied to the entity on update operations.
+     * Registers a rule for update operations.
      *
-     * ### Options
-     *
-     * The options array accept the following special keys:
-     *
-     * - `errorField`: The name of the entity field that will be marked as invalid
-     *    if the rule does not pass.
-     * - `message`: The error message to set to `errorField` if the rule does not pass.
-     *
-     * @param callable $rule A callable function or object that will return whether
-     * the entity is valid or not.
-     * @param array|string|null $name The alias for a rule, or an array of options.
-     * @param array<string, mixed> $options List of extra options to pass to the rule callable as
-     * second argument.
+     * @param callable $rule The rule to check.
+     * @param array|string|null $name The rule name or an array of options.
+     * @param array<string, mixed> $options Extra options passed to the rule. Named arguments
+     *   override the corresponding errorField and message options.
+     * @param string|null $errorField The entity field to mark as invalid.
+     * @param \Closure|string|null $message The error message or a callback receiving the entity and rule options.
      * @return $this
-     * @throws \Cake\Core\Exception\CakeException If a rule with the same name already exists
+     * @throws \Cake\Core\Exception\CakeException If a rule with the same name already exists.
      */
-    public function addUpdate(callable $rule, array|string|null $name = null, array $options = []): static
-    {
-        if (is_string($name)) {
-            $this->checkName($name, $this->updateRules);
-            $this->updateRules[$name] = $this->addError($rule, $name, $options);
-        } else {
-            $this->updateRules[] = $this->addError($rule, $name, $options);
-        }
-
-        return $this;
+    public function addUpdate(
+        callable $rule,
+        array|string|null $name = null,
+        array $options = [],
+        ?string $errorField = null,
+        Closure|string|null $message = null,
+    ): static {
+        return $this->registerRule($this->updateRules, $rule, $name, $options, $errorField, $message);
     }
 
     /**
@@ -237,34 +210,25 @@ class RulesChecker
     }
 
     /**
-     * Adds a rule that will be applied to the entity on delete operations.
+     * Registers a rule for delete operations.
      *
-     * ### Options
-     *
-     * The options array accept the following special keys:
-     *
-     * - `errorField`: The name of the entity field that will be marked as invalid
-     *    if the rule does not pass.
-     * - `message`: The error message to set to `errorField` if the rule does not pass.
-     *
-     * @param callable $rule A callable function or object that will return whether
-     * the entity is valid or not.
-     * @param array|string|null $name The alias for a rule, or an array of options.
-     * @param array<string, mixed> $options List of extra options to pass to the rule callable as
-     * second argument.
+     * @param callable $rule The rule to check.
+     * @param array|string|null $name The rule name or an array of options.
+     * @param array<string, mixed> $options Extra options passed to the rule. Named arguments
+     *   override the corresponding errorField and message options.
+     * @param string|null $errorField The entity field to mark as invalid.
+     * @param \Closure|string|null $message The error message or a callback receiving the entity and rule options.
      * @return $this
-     * @throws \Cake\Core\Exception\CakeException If a rule with the same name already exists
+     * @throws \Cake\Core\Exception\CakeException If a rule with the same name already exists.
      */
-    public function addDelete(callable $rule, array|string|null $name = null, array $options = []): static
-    {
-        if (is_string($name)) {
-            $this->checkName($name, $this->deleteRules);
-            $this->deleteRules[$name] = $this->addError($rule, $name, $options);
-        } else {
-            $this->deleteRules[] = $this->addError($rule, $name, $options);
-        }
-
-        return $this;
+    public function addDelete(
+        callable $rule,
+        array|string|null $name = null,
+        array $options = [],
+        ?string $errorField = null,
+        Closure|string|null $message = null,
+    ): static {
+        return $this->registerRule($this->deleteRules, $rule, $name, $options, $errorField, $message);
     }
 
     /**
@@ -362,6 +326,44 @@ class RulesChecker
         }
 
         return $success;
+    }
+
+    /**
+     * @param array<\Cake\Datasource\RuleInvoker> $rules Rules for the operation.
+     * @param array<string, mixed> $options Additional rule options.
+     * @return $this
+     */
+    private function registerRule(
+        array &$rules,
+        callable $rule,
+        array|string|null $name,
+        array $options,
+        ?string $errorField,
+        Closure|string|null $message,
+    ): static {
+        $overrides = [];
+        if ($errorField !== null) {
+            $overrides['errorField'] = $errorField;
+        }
+        if ($message !== null) {
+            $overrides['message'] = $message;
+        }
+
+        // Preserve the shorthand argument for subclasses overriding addError().
+        if (is_array($name)) {
+            $name = $overrides + $name;
+        } else {
+            $options = $overrides + $options;
+        }
+
+        if (is_string($name)) {
+            $this->checkName($name, $rules);
+            $rules[$name] = $this->addError($rule, $name, $options);
+        } else {
+            $rules[] = $this->addError($rule, $name, $options);
+        }
+
+        return $this;
     }
 
     /**

@@ -29,7 +29,7 @@ class IsUnique
     /**
      * The unique check options
      *
-     * @var array<string, mixed>
+     * @var array{allowMultipleNulls: bool, ...}
      */
     protected array $options = [
         'allowMultipleNulls' => true,
@@ -43,9 +43,14 @@ class IsUnique
      * @param array<string> $fields The list of fields to check uniqueness for
      * @param array<string, mixed> $options The options for unique checks.
      */
-    public function __construct(protected array $fields, array $options = [])
-    {
-        $this->options = $options + $this->options;
+    public function __construct(
+        protected array $fields,
+        array $options = [],
+        ?bool $allowMultipleNulls = null,
+    ) {
+        $options += $this->options;
+        $options['allowMultipleNulls'] = $allowMultipleNulls ?? (bool)$options['allowMultipleNulls'];
+        $this->options = $options;
     }
 
     /**

@@ -16,8 +16,6 @@ declare(strict_types=1);
  */
 namespace Cake\Datasource;
 
-use Closure;
-
 /**
  * Contains logic for invoking an application rule.
  *
@@ -36,6 +34,8 @@ class RuleInvoker
      */
     protected $rule;
 
+    protected RuleOptions $options;
+
     /**
      * ### Options
      *
@@ -53,9 +53,10 @@ class RuleInvoker
     public function __construct(
         callable $rule,
         protected ?string $name,
-        protected array $options = [],
+        array $options = [],
     ) {
         $this->rule = $rule;
+        $this->options = new RuleOptions($options);
     }
 
     /**
@@ -68,7 +69,9 @@ class RuleInvoker
      */
     public function setOptions(array $options): static
     {
-        $this->options = $options + $this->options;
+        if ($options !== []) {
+            $this->options = new RuleOptions($options + $this->options->scope);
+        }
 
         return $this;
     }
@@ -101,26 +104,16 @@ class RuleInvoker
     public function __invoke(EntityInterface $entity, array $scope): bool
     {
         $rule = $this->rule;
-        $pass = $rule($entity, $this->options + $scope);
+        $scope = $this->options->scope + $scope;
+        $pass = $rule($entity, $scope);
         if ($pass === true) {
             return true;
         }
 
-        $message = $this->options['message'] ?? 'invalid';
-        if (is_string($pass)) {
-            $message = $pass;
-        }
-        if ($message instanceof Closure) {
-            $message = $message($entity, $this->options + $scope);
-        }
-        if ($this->name) {
-            $message = [$this->name => $message];
-        } else {
-            $message = [$message];
-        }
-
-        $errorField = $this->options['errorField'] ?? ($this->name ?? '_rule');
-        $entity->setError($errorField, $message);
+        $message = is_string($pass) ? $pass : null;
+        $errors = $this->options->errors($this->name, $message, $entity, $scope);
+        $errorField = $this->options->errorField($this->name);
+        $entity->setError($errorField, $errors);
 
         if ($entity instanceof InvalidPropertyInterface && isset($entity->{$errorField})) {
             $invalidValue = $entity->{$errorField};
