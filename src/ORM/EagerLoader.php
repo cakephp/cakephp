@@ -804,8 +804,9 @@ class EagerLoader
      * can return other rows than the first time. If the association hangs off another
      * association, many rows share one key and the limit cuts keys instead of rows.
      *
-     * For the associations of the query's own repository, a `subquery` strategy set in
-     * contain() is kept. It avoids binding all keys as parameters when the limit is large.
+     * For the associations of the query's own repository, a `subquery` strategy set on the
+     * association or in contain() is kept. It avoids binding all keys as parameters when the
+     * limit is large.
      *
      * @param array<\Cake\ORM\EagerLoadable> $external The list of external associations to be loaded.
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query The query the associations are loaded for.
@@ -821,9 +822,10 @@ class EagerLoader
             $config = $meta->getConfig();
             $instance = $meta->instance();
             $strategy = $config['strategy'] ?? $instance->getStrategy();
+            $isExplicit = isset($config['strategy']) || $instance->hasExplicitStrategy();
             if (
                 $strategy !== Association::STRATEGY_SUBQUERY ||
-                (isset($config['strategy']) && $instance->getSource()->getAlias() === $primaryAlias)
+                ($isExplicit && $instance->getSource()->getAlias() === $primaryAlias)
             ) {
                 continue;
             }

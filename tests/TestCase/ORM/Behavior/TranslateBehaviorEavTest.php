@@ -141,6 +141,24 @@ class TranslateBehaviorEavTest extends TestCase
         $this->assertSame('select', $i18n->getStrategy());
     }
 
+    /**
+     * Tests that all translations are found for a random row, the subquery would return another one
+     */
+    public function testFindTranslationsLimitWithRandomOrder(): void
+    {
+        $table = $this->getTableLocator()->get('Articles');
+        $table->addBehavior('Translate', ['fields' => ['title', 'body']]);
+
+        for ($i = 0; $i < 20; $i++) {
+            $query = $table->find('translations');
+            $article = $query
+                ->orderBy([$query->func()->rand()])
+                ->limit(1)
+                ->firstOrFail();
+            $this->assertArrayHasKey('deu', $article->get('_translations'));
+        }
+    }
+
     public function testComplexLocales(): void
     {
         $table = $this->getTableLocator()->get('Articles');

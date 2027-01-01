@@ -1436,11 +1436,13 @@ class QueryRegressionTest extends TestCase
     public function testEagerLoadOrderAndSubquery(): void
     {
         $table = $this->getTableLocator()->get('Articles');
-        $table->hasMany('Comments');
+        $table->hasMany('Comments', [
+            'strategy' => 'subquery',
+        ]);
         $query = $table->find()
             ->select(['score' => 100])
             ->enableAutoFields()
-            ->contain(['Comments' => ['strategy' => Association::STRATEGY_SUBQUERY]])
+            ->contain(['Comments'])
             ->limit(5)
             ->orderBy(['score' => 'desc']);
         $result = $query->all();
@@ -1858,10 +1860,10 @@ class QueryRegressionTest extends TestCase
     public function testSubqueryStrategyDoesNotMutateOrder(): void
     {
         $authors = $this->getTableLocator()->get('Authors');
-        $authors->hasMany('Articles');
+        $authors->hasMany('Articles', ['strategy' => Association::STRATEGY_SUBQUERY]);
 
         $query = $authors->find()
-            ->contain(['Articles' => ['strategy' => Association::STRATEGY_SUBQUERY]])
+            ->contain(['Articles'])
             ->orderBy(['Authors.id' => 'DESC'])
             ->limit(2);
 
@@ -1879,14 +1881,14 @@ class QueryRegressionTest extends TestCase
     public function testSubqueryStrategyWithMultipleHasMany(): void
     {
         $authors = $this->getTableLocator()->get('Authors');
-        $authors->hasMany('Articles');
-        $authors->hasMany('Comments', ['foreignKey' => 'user_id']);
+        $authors->hasMany('Articles', ['strategy' => Association::STRATEGY_SUBQUERY]);
+        $authors->hasMany('Comments', [
+            'foreignKey' => 'user_id',
+            'strategy' => Association::STRATEGY_SUBQUERY,
+        ]);
 
         $results = $this->getTableLocator()->get('Authors')->find()
-            ->contain([
-                'Articles' => ['strategy' => Association::STRATEGY_SUBQUERY],
-                'Comments' => ['strategy' => Association::STRATEGY_SUBQUERY],
-            ])
+            ->contain(['Articles', 'Comments'])
             ->orderBy(['Authors.id' => 'DESC'])
             ->limit(2)
             ->all()
@@ -1917,10 +1919,10 @@ class QueryRegressionTest extends TestCase
     {
         $articles = $this->getTableLocator()->get('Articles');
         $articles->belongsTo('Authors');
-        $articles->hasMany('Comments');
+        $articles->hasMany('Comments', ['strategy' => Association::STRATEGY_SUBQUERY]);
 
         $results = $articles->find()
-            ->contain(['Comments' => ['strategy' => Association::STRATEGY_SUBQUERY]])
+            ->contain(['Comments'])
             ->innerJoinWith('Authors')
             ->orderBy(['Authors.name' => 'ASC', 'Articles.id' => 'ASC'])
             ->limit(2)
@@ -1942,10 +1944,10 @@ class QueryRegressionTest extends TestCase
     {
         $articles = $this->getTableLocator()->get('Articles');
         $articles->belongsTo('Authors');
-        $articles->hasMany('Comments');
+        $articles->hasMany('Comments', ['strategy' => Association::STRATEGY_SUBQUERY]);
 
         $results = $articles->find()
-            ->contain(['Comments' => ['strategy' => Association::STRATEGY_SUBQUERY]])
+            ->contain(['Comments'])
             ->innerJoinWith('Authors')
             ->orderByAsc('Authors.name')
             ->orderByAsc('Articles.id')
@@ -1975,10 +1977,10 @@ class QueryRegressionTest extends TestCase
 
         try {
             $articles->belongsTo('Authors');
-            $articles->hasMany('Comments');
+            $articles->hasMany('Comments', ['strategy' => Association::STRATEGY_SUBQUERY]);
 
             $results = $articles->find()
-                ->contain(['Comments' => ['strategy' => Association::STRATEGY_SUBQUERY]])
+                ->contain(['Comments'])
                 ->innerJoinWith('Authors')
                 ->orderBy(['Authors.name' => 'ASC', 'Articles.id' => 'ASC'])
                 ->limit(1)
@@ -2061,7 +2063,7 @@ class QueryRegressionTest extends TestCase
     }
 
     /**
-     * Only limited queries need another strategy, unless the subquery was requested in contain().
+     * Only limited queries need another strategy, unless the subquery was requested explicitly.
      */
     public function testSubqueryStrategyIsReplacedForLimitedQueries(): void
     {
@@ -2084,6 +2086,12 @@ class QueryRegressionTest extends TestCase
 
         $strategies = [];
         $query->contain(['Comments' => ['strategy' => Association::STRATEGY_SUBQUERY]]);
+        $this->assertCount(4, $query->limit(1)->all()->first()->comments);
+        $this->assertSame(['subquery'], $strategies);
+
+        $strategies = [];
+        $articles->Comments->setStrategy(Association::STRATEGY_SUBQUERY);
+        $query = $articles->find()->contain(['Comments'])->orderBy(['Articles.id' => 'ASC']);
         $this->assertCount(4, $query->limit(1)->all()->first()->comments);
         $this->assertSame(['subquery'], $strategies);
     }

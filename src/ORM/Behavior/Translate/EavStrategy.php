@@ -21,6 +21,7 @@ use Cake\Collection\Collection;
 use Cake\Collection\CollectionInterface;
 use Cake\Datasource\EntityInterface;
 use Cake\Event\EventInterface;
+use Cake\ORM\Association;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
@@ -149,7 +150,8 @@ class EavStrategy implements TranslateStrategyInterface
         $this->table->hasMany($targetAlias, [
             'className' => $table,
             'foreignKey' => 'foreign_key',
-            'strategy' => $strategy,
+            // Queries with a limit only replace the default strategy, so don't set it explicitly.
+            'strategy' => $strategy === Association::STRATEGY_SUBQUERY ? null : $strategy,
             'conditions' => $conditions,
             'propertyName' => '_i18n',
             'dependent' => true,

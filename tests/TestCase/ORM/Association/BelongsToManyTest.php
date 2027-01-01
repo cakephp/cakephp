@@ -269,6 +269,25 @@ class BelongsToManyTest extends TestCase
     }
 
     /**
+     * Tests that generated associations only get a strategy that was set explicitly.
+     */
+    public function testJunctionExplicitStrategy(): void
+    {
+        $this->article->belongsToMany('Tags', ['targetTable' => $this->tag])->junction();
+        $this->assertFalse($this->article->getAssociation('ArticlesTags')->hasExplicitStrategy());
+        $this->assertFalse($this->tag->getAssociation('ArticlesTags')->hasExplicitStrategy());
+        $this->assertFalse($this->tag->getAssociation('Articles')->hasExplicitStrategy());
+
+        foreach ([$this->article, $this->tag] as $table) {
+            $table->associations()->removeAll();
+        }
+        $this->article->belongsToMany('Tags', ['targetTable' => $this->tag, 'strategy' => 'subquery'])->junction();
+        $this->assertTrue($this->article->getAssociation('ArticlesTags')->hasExplicitStrategy());
+        $this->assertTrue($this->tag->getAssociation('ArticlesTags')->hasExplicitStrategy());
+        $this->assertTrue($this->tag->getAssociation('Articles')->hasExplicitStrategy());
+    }
+
+    /**
      * Tests the junction passes the source connection name on.
      */
     public function testJunctionConnection(): void

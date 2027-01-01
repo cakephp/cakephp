@@ -329,7 +329,7 @@ class BelongsToMany extends Association
                 'targetTable' => $junction,
                 'bindingKey' => $targetBindingKey,
                 'foreignKey' => $this->getTargetForeignKey(),
-                'strategy' => $this->_strategy,
+                'strategy' => $this->hasExplicitStrategy() ? $this->_strategy : null,
             ]);
         }
         if (!$target->hasAssociation($sAlias)) {
@@ -340,7 +340,7 @@ class BelongsToMany extends Association
                 'targetForeignKey' => $this->getForeignKey(),
                 'through' => $junction,
                 'conditions' => $this->getConditions(),
-                'strategy' => $this->_strategy,
+                'strategy' => $this->hasExplicitStrategy() ? $this->_strategy : null,
             ]);
         }
     }
@@ -373,7 +373,7 @@ class BelongsToMany extends Association
                 'targetTable' => $junction,
                 'bindingKey' => $sourceBindingKey,
                 'foreignKey' => $this->getForeignKey(),
-                'strategy' => $this->_strategy,
+                'strategy' => $this->hasExplicitStrategy() ? $this->_strategy : null,
             ]);
         }
     }
