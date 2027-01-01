@@ -1466,6 +1466,24 @@ class MarshallerTest extends TestCase
         $this->assertTrue($entity->isPatchable('body'));
     }
 
+    public function testMergeSkipsGuardedLoadedAssociation(): void
+    {
+        $this->articles->setEntityClass(PatchableArticle::class);
+        $user = new Entity(['username' => 'original'], ['markClean' => true]);
+        $article = new PatchableArticle(['user' => $user], ['markClean' => true]);
+        $data = ['title' => 'Updated', 'user' => ['username' => 'changed']];
+
+        $this->articles->patchEntity($article, $data);
+
+        $this->assertSame('Updated', $article->title);
+        $this->assertSame('original', $user->username);
+        $this->assertFalse($user->isDirty());
+        $this->assertFalse($article->isDirty('user'));
+
+        $this->articles->patchEntity($article, $data, ['patchableFields' => ['user' => true]]);
+        $this->assertSame('changed', $user->username);
+    }
+
     /**
      * Test merge() with belongsTo and patchableFields options
      */
