@@ -67,7 +67,7 @@ class DateTimeWidget extends BasicWidget
         'date' => 'Y-m-d',
         'time' => 'H:i:s',
         'month' => 'Y-m',
-        'week' => 'Y-\WW',
+        'week' => 'o-\WW',
     ];
 
     /**
