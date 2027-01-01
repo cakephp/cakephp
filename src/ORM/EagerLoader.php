@@ -764,8 +764,9 @@ class EagerLoader
      * an association. This helps hydrators know what to do with the columns coming
      * from such joined table.
      *
+     * @template TOptions of \Cake\ORM\AssociationOptions
      * @param string $alias The table alias as it appears in the query.
-     * @param \Cake\ORM\Association $assoc The association object the alias represents;
+     * @param \Cake\ORM\Association<TOptions> $assoc The association object the alias represents;
      * will be normalized.
      * @param bool $asMatching Whether this join results should be treated as a
      * 'matching' association.
