@@ -95,14 +95,17 @@ class Hash
         }
 
         foreach ($parts as $key) {
-            if ((is_array($data) || $data instanceof ArrayAccess) && isset($data[$key])) {
-                $data = $data[$key];
-            } else {
+            if (!is_array($data) && !$data instanceof ArrayAccess) {
+                return $default;
+            }
+            // ArrayAccess::offsetExists() may be true for an entry offsetGet() returns as null.
+            $data = $data[$key] ?? null;
+            if ($data === null) {
                 return $default;
             }
         }
 
-        return $data ?? $default;
+        return $data;
     }
 
     /**
