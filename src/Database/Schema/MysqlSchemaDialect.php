@@ -428,7 +428,8 @@ class MysqlSchemaDialect extends SchemaDialect
             return ['type' => TableSchemaInterface::TYPE_JSON, 'length' => null];
         }
         if (in_array($col, TableSchemaInterface::GEOSPATIAL_TYPES, true)) {
-            // describeColumns() reads the SRID separately from the column type.
+            // TODO how can srid be preserved? It doesn't come back
+            // in the output of show full columns from ...
             return [
                 'type' => $col,
                 'length' => null,
@@ -817,6 +818,7 @@ SQL;
         $data = $schema->getColumn($name);
         assert($data !== null);
 
+        // TODO deprecrate Type defined schema mappings?
         $sql = $this->getTypeSpecificColumnSql($data['type'], $schema, $name);
         if ($sql !== null) {
             return $sql;

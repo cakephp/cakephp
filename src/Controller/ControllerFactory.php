@@ -86,10 +86,10 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
             $components = $this->container->get(ComponentRegistry::class);
             $constructor = $reflection->getConstructor();
             assert($constructor !== null);
-            // Custom constructors may accept only the request.
             $hasComponents = false;
             foreach ($constructor->getParameters() as $parameter) {
                 $paramType = $parameter->getType();
+                // TODO: In a future minor release it would be good to start requiring the components parameter
                 if (
                     $parameter->getName() === 'components'
                     && $paramType instanceof ReflectionNamedType

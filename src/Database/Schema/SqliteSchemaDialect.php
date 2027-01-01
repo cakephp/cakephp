@@ -148,7 +148,8 @@ class SqliteSchemaDialect extends SchemaDialect
         }
 
         if (in_array($col, TableSchemaInterface::GEOSPATIAL_TYPES, true)) {
-            // SQLite column metadata does not include an SRID.
+            // TODO how can srid be preserved? It doesn't come back
+            // in the output of show full columns from ...
             return [
                 'type' => $col,
                 'length' => null,
