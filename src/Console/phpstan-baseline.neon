@@ -25,12 +25,6 @@ parameters:
 			path: CommandRunner.php
 
 		-
-			message: '#^Parameter \#2 \$command of method Cake\\Console\\CommandCollection\:\:add\(\) expects Cake\\Console\\CommandInterface\|class\-string\<Cake\\Console\\CommandInterface\>, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: CommandRunner.php
-
-		-
 			message: '#^Call to method shortenedExport\(\) on an unknown class SebastianBergmann\\Exporter\\Exporter\.$#'
 			identifier: class.notFound
 			count: 1
