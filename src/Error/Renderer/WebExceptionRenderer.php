@@ -115,13 +115,13 @@ class WebExceptionRenderer implements ExceptionRendererInterface
             $request = $request->withAttribute('params', $routerRequest->getAttribute('params'));
         }
 
+        $factory = new ControllerFactory(new Container());
         $class = '';
         try {
             /** @var array $params */
             $params = $request->getAttribute('params');
             $params['controller'] = 'Error';
 
-            $factory = new ControllerFactory(new Container());
             // Check including plugin + prefix
             $class = $factory->getControllerClass($request->withAttribute('params', $params));
 
@@ -138,7 +138,7 @@ class WebExceptionRenderer implements ExceptionRendererInterface
             }
 
             assert(is_subclass_of($class, Controller::class));
-            $controller = new $class($request);
+            $controller = $factory->createFromClass($class, $request);
             $controller->startupProcess();
         } catch (Throwable $e) {
             Log::warning(
@@ -151,7 +151,7 @@ class WebExceptionRenderer implements ExceptionRendererInterface
         }
 
         if ($controller === null) {
-            return new Controller($request);
+            return $factory->createFromClass(Controller::class, $request);
         }
 
         return $controller;

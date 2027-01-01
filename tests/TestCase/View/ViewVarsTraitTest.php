@@ -15,8 +15,7 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\View;
 
-use Cake\Controller\Controller;
-use Cake\Http\ServerRequest;
+use Cake\Test\TestCase\Controller\ControllerTestTrait;
 use Cake\TestSuite\TestCase;
 use Cake\View\Exception\MissingViewException;
 use Cake\View\XmlView;
@@ -26,6 +25,8 @@ use Cake\View\XmlView;
  */
 class ViewVarsTraitTest extends TestCase
 {
+    use ControllerTestTrait;
+
     /**
      * @var \Cake\Controller\Controller
      */
@@ -35,7 +36,7 @@ class ViewVarsTraitTest extends TestCase
     {
         parent::setUp();
 
-        $this->subject = new Controller(new ServerRequest());
+        $this->subject = $this->createController();
     }
 
     /**

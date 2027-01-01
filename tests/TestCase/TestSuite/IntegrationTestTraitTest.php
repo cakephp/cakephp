@@ -24,12 +24,12 @@ use Cake\Http\Middleware\CsrfProtectionMiddleware;
 use Cake\Http\Middleware\EncryptedCookieMiddleware;
 use Cake\Http\Middleware\SessionCsrfProtectionMiddleware;
 use Cake\Http\Response;
-use Cake\Http\ServerRequest;
 use Cake\Http\Session;
 use Cake\Http\UploadedFile;
 use Cake\Routing\Route\InflectedRoute;
 use Cake\Routing\RouteBuilder;
 use Cake\Routing\Router;
+use Cake\Test\TestCase\Controller\ControllerTestTrait;
 use Cake\TestSuite\IntegrationTestTrait;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\Hash;
@@ -48,6 +48,7 @@ use TestApp\ReflectionDependency;
  */
 class IntegrationTestTraitTest extends TestCase
 {
+    use ControllerTestTrait;
     use IntegrationTestTrait;
 
     /**
@@ -2020,7 +2021,7 @@ class IntegrationTestTraitTest extends TestCase
      */
     public function testViewVariableNotFoundShouldReturnNull(): void
     {
-        $this->controller = new Controller(new ServerRequest());
+        $this->controller = $this->createController();
         $this->assertNull($this->viewVariable('notFound'));
     }
 

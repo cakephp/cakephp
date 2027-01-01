@@ -27,7 +27,6 @@ use Cake\Event\EventDispatcherInterface;
 use Cake\Event\EventDispatcherTrait;
 use Cake\Event\EventInterface;
 use Cake\Event\EventListenerInterface;
-use Cake\Event\EventManagerInterface;
 use Cake\Http\ContentTypeNegotiation;
 use Cake\Http\Exception\NotFoundException;
 use Cake\Http\MimeType;
@@ -154,7 +153,7 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     /**
      * Instance of ComponentRegistry used to create Components
      */
-    protected ?ComponentRegistry $components = null;
+    protected ComponentRegistry $components;
 
     /**
      * Automatically set to the name of a plugin.
@@ -176,24 +175,12 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
     protected array $viewClasses = [];
 
     /**
-     * Sets a number of properties based on conventions if they are empty. To override the
-     * conventions CakePHP uses you can define properties in your class declaration.
-     *
-     * @param \Cake\Http\ServerRequest $request Request object for this controller.
-     *   but expect that features that use the request parameters will not work.
-     * @param string|null $name Override the name useful in testing when using mocks.
-     * @param \Cake\Event\EventManagerInterface|null $eventManager The event manager. Defaults to a new instance.
-     * @param \Cake\Controller\ComponentRegistry|null $components ComponentRegistry to use. Defaults to a new instance.
+     * Derives the controller name and default table from the request and class name.
      */
-    public function __construct(
-        ServerRequest $request,
-        ?string $name = null,
-        ?EventManagerInterface $eventManager = null,
-        ?ComponentRegistry $components = null,
-    ) {
-        if ($name !== null) {
-            $this->name = $name;
-        } elseif (!isset($this->name)) {
+    public function __construct(ControllerContext $context)
+    {
+        $request = $context->request;
+        if (!isset($this->name)) {
             $controller = $request->getParam('controller');
             if ($controller) {
                 $this->name = $controller;
@@ -208,13 +195,10 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
         $this->setRequest($request);
         $this->response = new Response();
 
-        if ($eventManager !== null) {
-            $this->setEventManager($eventManager);
-        }
-        if ($components !== null) {
-            $this->components = $components;
-            $components->setController($this);
-        }
+        $this->setEventManager($context->eventManager);
+        $this->components = $context->components;
+        $this->components->setController($this);
+
         if ($this->defaultTable === null) {
             $plugin = $this->request->getParam('plugin');
             $tableAlias = ($plugin ? $plugin . '.' : '') . $this->name;
@@ -241,7 +225,7 @@ class Controller implements EventListenerInterface, EventDispatcherInterface
      */
     public function components(): ComponentRegistry
     {
-        return $this->components ??= new ComponentRegistry($this);
+        return $this->components;
     }
 
     /**

@@ -6,9 +6,8 @@ namespace TestApp\Controller;
 use Cake\Controller\Attribute\Enum\RequestToDtoSource;
 use Cake\Controller\Attribute\RequestToDto;
 use Cake\Controller\Controller;
-use Cake\Event\EventManagerInterface;
+use Cake\Controller\ControllerContext;
 use Cake\Http\Response;
-use Cake\Http\ServerRequest;
 use stdClass;
 use TestApp\Dto\RequestDataDto;
 use TestApp\ReflectionDependency;
@@ -19,12 +18,15 @@ use TestApp\ReflectionDependency;
 class DependenciesController extends Controller
 {
     public function __construct(
-        ?ServerRequest $request = null,
-        ?string $name = null,
-        ?EventManagerInterface $eventManager = null,
+        ControllerContext $context,
         public ?stdClass $inject = null,
     ) {
-        parent::__construct($request, $name, $eventManager);
+        parent::__construct($context);
+    }
+
+    public function context(ControllerContext $context): Response
+    {
+        return $this->response->withStringBody($context->request->getParam('controller'));
     }
 
     public function requiredString(string $str): Response

@@ -17,9 +17,9 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Controller\Component;
 
 use Cake\Controller\Component\CheckHttpCacheComponent;
-use Cake\Controller\Controller;
 use Cake\Event\Event;
 use Cake\Http\ServerRequest;
+use Cake\Test\TestCase\Controller\ControllerTestTrait;
 use Cake\TestSuite\TestCase;
 
 /**
@@ -27,6 +27,8 @@ use Cake\TestSuite\TestCase;
  */
 class CheckHttpCacheComponentTest extends TestCase
 {
+    use ControllerTestTrait;
+
     /**
      * @var \Cake\Controller\Component\CheckHttpCacheComponent
      */
@@ -47,7 +49,7 @@ class CheckHttpCacheComponentTest extends TestCase
         $request = new ServerRequest()
             ->withHeader('If-Modified-Since', '2012-01-01 00:00:00')
             ->withHeader('If-None-Match', '*');
-        $this->Controller = new Controller($request);
+        $this->Controller = $this->createController($request);
         $this->Component = new CheckHttpCacheComponent($this->Controller->components());
     }
 

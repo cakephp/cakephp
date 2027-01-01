@@ -19,16 +19,17 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\View;
 
 use ArrayIterator;
-use Cake\Controller\Controller;
 use Cake\Core\Configure;
 use Cake\Datasource\Paging\PaginatedResultSet;
-use Cake\Http\ServerRequest;
+use Cake\Test\TestCase\Controller\ControllerTestTrait;
 use Cake\TestSuite\TestCase;
 use Cake\View\Exception\SerializationFailureException;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 class JsonViewTest extends TestCase
 {
+    use ControllerTestTrait;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -219,8 +220,7 @@ class JsonViewTest extends TestCase
     #[DataProvider('renderWithoutViewProvider')]
     public function testRenderWithoutView(array $data, string|array|bool $serialize, int|bool|null $jsonOptions, string|bool $expected): void
     {
-        $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = $this->createController();
 
         $Controller->set($data);
         $Controller->viewBuilder()
@@ -237,8 +237,7 @@ class JsonViewTest extends TestCase
      */
     public function testRenderSerializeNoHelpers(): void
     {
-        $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = $this->createController();
 
         $Controller->set([
             'tags' => ['cakephp', 'framework'],
@@ -257,8 +256,7 @@ class JsonViewTest extends TestCase
      */
     public function testJsonpResponse(): void
     {
-        $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = $this->createController();
 
         $data = ['user' => 'fake', 'list' => ['item1', 'item2']];
         $Controller->set([
@@ -292,8 +290,7 @@ class JsonViewTest extends TestCase
      */
     public function testRenderWithView(): void
     {
-        $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = $this->createController();
         $Controller->setName('Posts');
 
         $data = [
@@ -321,8 +318,7 @@ class JsonViewTest extends TestCase
         $this->expectException(SerializationFailureException::class);
         $this->expectExceptionMessage('Serialization of View data failed.');
 
-        $Request = new ServerRequest();
-        $Controller = new Controller($Request);
+        $Controller = $this->createController();
 
         $data = "\xB1\x31";
         $Controller->set('data', $data);

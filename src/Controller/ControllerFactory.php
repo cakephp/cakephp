@@ -20,6 +20,8 @@ use Cake\Container\ContainerInterface;
 use Cake\Controller\Attribute\ParameterAttributeInterface;
 use Cake\Controller\Exception\InvalidParameterException;
 use Cake\Core\App;
+use Cake\Event\EventManager;
+use Cake\Event\EventManagerInterface;
 use Cake\Http\ControllerFactoryInterface;
 use Cake\Http\Exception\MissingControllerException;
 use Cake\Http\MiddlewareQueue;
@@ -68,45 +70,69 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
             throw $this->missingController($request);
         }
 
+        return $this->createFromClass($className, $request);
+    }
+
+    /**
+     * Build a controller from an already resolved class without routing the request again.
+     *
+     * @param class-string<\Cake\Controller\Controller> $className The controller class to instantiate.
+     * @param \Cake\Http\ServerRequest $request The original request.
+     * @throws \Cake\Http\Exception\MissingControllerException If the controller is abstract.
+     */
+    public function createFromClass(string $className, ServerRequest $request): Controller
+    {
         $reflection = new ReflectionClass($className);
         if ($reflection->isAbstract()) {
             throw $this->missingController($request);
         }
-        $this->container->addShared(
-            ComponentRegistry::class,
-            new ComponentRegistry(container: $this->container),
-        );
 
-        // Get the controller from the container if the user explicitly defined it.
-        // `has()` also returns true for any existing class due to auto-wiring,
-        // so `hasDefinition()` is used here to check for an explicit registration only.
-        if ($this->container->hasDefinition($className)) {
-            $controller = $this->container->get($className);
+        $container = $this->container;
+        $components = $this->createComponentRegistry();
+        if ($container->has(EventManagerInterface::class)) {
+            $events = $container->get(EventManagerInterface::class);
         } else {
-            $components = $this->container->get(ComponentRegistry::class);
-            $constructor = $reflection->getConstructor();
-            assert($constructor !== null);
-            $hasComponents = false;
-            foreach ($constructor->getParameters() as $parameter) {
-                $paramType = $parameter->getType();
-                // TODO: In a future minor release it would be good to start requiring the components parameter
-                if (
-                    $parameter->getName() === 'components'
-                    && $paramType instanceof ReflectionNamedType
-                    && $paramType->getName() === ComponentRegistry::class
-                ) {
-                    $hasComponents = true;
-                    break;
-                }
-            }
-            if ($hasComponents) {
-                $controller = $reflection->newInstanceArgs(['request' => $request, 'components' => $components]);
-            } else {
-                $controller = $reflection->newInstance($request);
+            $events = new EventManager();
+        }
+        $context = new ControllerContext($request, $components, $events);
+        $container->addShared(ControllerContext::class, $context);
+
+        // Only explicitly registered controllers are built by the container.
+        if ($container->hasDefinition($className)) {
+            return $container->get($className);
+        }
+
+        return new $className($context);
+    }
+
+    /**
+     * Share one registry between a controller and its components for each dispatch.
+     */
+    protected function createComponentRegistry(): ComponentRegistry
+    {
+        $container = $this->container;
+        if (!$container->hasDefinition(ComponentRegistry::class)) {
+            $container->addShared(
+                ComponentRegistry::class,
+                static fn(): ComponentRegistry => new ComponentRegistry(container: $container),
+            );
+        } else {
+            $definition = $container->extend(ComponentRegistry::class);
+            $definition->setShared(true);
+            $registry = $definition->getConcrete();
+            if ($registry instanceof ComponentRegistry) {
+                // getNew() returns a registered object as-is. Save a clean copy before
+                // the controller attaches itself and loads components.
+                $definition->setConcrete(static function () use (&$registry): ComponentRegistry {
+                    $current = $registry;
+                    $registry = clone $current;
+
+                    return $current;
+                });
             }
         }
 
-        return $controller;
+        return $container->getNew(ComponentRegistry::class);
     }
 
     /**

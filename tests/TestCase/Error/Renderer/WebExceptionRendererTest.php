@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Error\Renderer;
 
 use Cake\Controller\Controller;
+use Cake\Controller\ControllerContext;
 use Cake\Controller\ErrorController;
 use Cake\Controller\Exception\InvalidParameterException;
 use Cake\Controller\Exception\MissingActionException;
@@ -43,6 +44,7 @@ use Cake\Log\Log;
 use Cake\Mailer\Exception\MissingActionException as MissingMailerActionException;
 use Cake\ORM\Exception\MissingBehaviorException;
 use Cake\Routing\Router;
+use Cake\Test\TestCase\Controller\ControllerTestTrait;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\Exception\XmlException;
 use Cake\View\Exception\MissingHelperException;
@@ -67,6 +69,8 @@ use function Cake\Core\h;
 #[AllowMockObjectsWithoutExpectations]
 class WebExceptionRendererTest extends TestCase
 {
+    use ControllerTestTrait;
+
     /**
      * @var bool
      */
@@ -114,10 +118,9 @@ class WebExceptionRendererTest extends TestCase
 
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception, $request);
 
-        $this->assertInstanceOf(
-            PrefixErrorController::class,
-            $ExceptionRenderer->__debugInfo()['controller'],
-        );
+        $controller = $ExceptionRenderer->__debugInfo()['controller'];
+        $this->assertInstanceOf(PrefixErrorController::class, $controller);
+        $this->assertSame($request, $controller->getRequest());
     }
 
     /**
@@ -138,10 +141,23 @@ class WebExceptionRendererTest extends TestCase
 
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception, $request);
 
-        $this->assertInstanceOf(
-            PluginErrorController::class,
-            $ExceptionRenderer->__debugInfo()['controller'],
-        );
+        $controller = $ExceptionRenderer->__debugInfo()['controller'];
+        $this->assertInstanceOf(PluginErrorController::class, $controller);
+        $this->assertSame($request, $controller->getRequest());
+    }
+
+    public function testStartupFailureFallsBackToBareController(): void
+    {
+        $request = new ServerRequest(['params' => ['controller' => 'Articles']]);
+        EventManager::instance()->on('Controller.startup', static function (): never {
+            throw new RuntimeException('Error controller startup failed');
+        });
+
+        $renderer = new WebExceptionRenderer(new NotFoundException(), $request);
+
+        $controller = $renderer->__debugInfo()['controller'];
+        $this->assertSame(Controller::class, $controller::class);
+        $this->assertSame($request, $controller->getRequest());
     }
 
     public function testTemplatePath(): void
@@ -782,7 +798,7 @@ class WebExceptionRendererTest extends TestCase
         $exception = new TypeError('Bad type');
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception);
 
-        $controller = new class (new ServerRequest()) extends Controller {
+        $controller = new class (new ControllerContext(new ServerRequest())) extends Controller {
             public function render(?string $template = null, ?string $layout = null): Response
             {
                 if ($template === 'typeError') {
@@ -814,7 +830,7 @@ class WebExceptionRendererTest extends TestCase
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception);
 
         $request = new ServerRequest();
-        $controller = new class ($request) extends Controller {
+        $controller = new class (new ControllerContext($request)) extends Controller {
             public function beforeRender(EventInterface $event): never
             {
                 throw new NotFoundException('Not there, sorry');
@@ -836,7 +852,7 @@ class WebExceptionRendererTest extends TestCase
         $exception = new NotFoundException();
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception);
 
-        $controller = new Controller(new ServerRequest());
+        $controller = $this->createController();
         $controller->viewBuilder()->setHelpers(['Fail', 'Boom']);
         $controller->getEventManager()->on(
             'Controller.beforeRender',
@@ -865,7 +881,7 @@ class WebExceptionRendererTest extends TestCase
         $exception = new NotFoundException();
         $ExceptionRenderer = new MyCustomExceptionRenderer($exception);
 
-        $controller = new Controller(new ServerRequest());
+        $controller = $this->createController();
         $controller->getEventManager()->on(
             'Controller.beforeRender',
             function (EventInterface $event): void {

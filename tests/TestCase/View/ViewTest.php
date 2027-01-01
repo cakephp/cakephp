@@ -17,7 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\View;
 
 use Cake\Cache\Cache;
-use Cake\Controller\Controller;
+use Cake\Controller\ControllerContext;
 use Cake\Core\App;
 use Cake\Core\Configure;
 use Cake\Core\Exception\CakeException;
@@ -27,6 +27,7 @@ use Cake\Event\EventInterface;
 use Cake\Event\EventManager;
 use Cake\Http\Response;
 use Cake\Http\ServerRequest;
+use Cake\Test\TestCase\Controller\ControllerTestTrait;
 use Cake\TestSuite\TestCase;
 use Cake\View\Exception\MissingElementException;
 use Cake\View\Exception\MissingLayoutException;
@@ -59,6 +60,8 @@ use function Cake\Core\env;
  */
 class ViewTest extends TestCase
 {
+    use ControllerTestTrait;
+
     /**
      * Fixtures used in this test.
      *
@@ -94,14 +97,14 @@ class ViewTest extends TestCase
         parent::setUp();
 
         $request = new ServerRequest();
-        $this->PostsController = new ViewPostsController($request);
+        $this->PostsController = new ViewPostsController(new ControllerContext($request));
         $this->PostsController->index();
         $this->View = $this->PostsController->createView();
         $this->View->setTemplatePath('Posts');
 
         $themeRequest = new ServerRequest(['url' => 'posts/index']);
-        $this->ThemeController = new Controller($themeRequest);
-        $this->ThemePostsController = new ThemePostsController($themeRequest);
+        $this->ThemeController = $this->createController($themeRequest);
+        $this->ThemePostsController = new ThemePostsController(new ControllerContext($themeRequest));
         $this->ThemePostsController->index();
 
         $this->loadPlugins(['TestPlugin', 'PluginJs', 'TestTheme', 'Company/TestPluginThree']);
@@ -764,7 +767,7 @@ class ViewTest extends TestCase
      */
     public function testElementParamsDontOverwriteHelpers(): void
     {
-        $Controller = new ViewPostsController(new ServerRequest());
+        $Controller = new ViewPostsController(new ControllerContext(new ServerRequest()));
 
         $View = $Controller->createView();
         $result = $View->element('type_check', ['form' => 'string'], ['callbacks' => true]);
@@ -780,7 +783,7 @@ class ViewTest extends TestCase
      */
     public function testElementCacheHelperNoCache(): void
     {
-        $Controller = new ViewPostsController(new ServerRequest());
+        $Controller = new ViewPostsController(new ControllerContext(new ServerRequest()));
         $View = $Controller->createView();
         $result = $View->element('test_element', ['ram' => 'val', 'test' => ['foo', 'bar']]);
         $this->assertSame('this is the test element', $result);
@@ -1295,7 +1298,7 @@ class ViewTest extends TestCase
      */
     public function testViewVarOverwritingLocalHelperVar(): void
     {
-        $Controller = new ViewPostsController(new ServerRequest());
+        $Controller = new ViewPostsController(new ControllerContext(new ServerRequest()));
         $Controller->set('html', 'I am some test html');
         $View = $Controller->createView();
         $View->setTemplatePath($Controller->getName());

@@ -22,6 +22,7 @@ use Cake\Controller\Component\FlashComponent;
 use Cake\Controller\Component\FormProtectionComponent;
 use Cake\Controller\ComponentRegistry;
 use Cake\Controller\Controller;
+use Cake\Controller\ControllerContext;
 use Cake\Controller\Exception\MissingActionException;
 use Cake\Core\Configure;
 use Cake\Datasource\Paging\PaginatedInterface;
@@ -61,6 +62,8 @@ use TestPlugin\Model\Table\TestPluginCommentsTable;
  */
 class ControllerTest extends TestCase
 {
+    use ControllerTestTrait;
+
     /**
      * fixtures property
      *
@@ -94,7 +97,8 @@ class ControllerTest extends TestCase
     public function testTableAutoload(): void
     {
         $request = new ServerRequest(['url' => 'controller/posts/index']);
-        $Controller = new Controller($request, 'Articles');
+        $request = $request->withParam('controller', 'Articles');
+        $Controller = $this->createController($request);
 
         $this->assertInstanceOf(
             ArticlesTable::class,
@@ -104,10 +108,13 @@ class ControllerTest extends TestCase
 
     public function testUndefinedPropertyError(): void
     {
-        $this->expectNoticeMessageMatches('/Undefined property `Controller::\$Foo` in `.*` on line \d+/', function (): void {
-            $controller = new Controller(new ServerRequest());
-            $controller->Foo->baz();
-        });
+        $controller = $this->createController();
+        $this->expectNoticeMessageMatches(
+            '/Undefined property `Controller::\$Foo` in `.*` on line \d+/',
+            function () use ($controller): void {
+                $controller->Foo->baz();
+            },
+        );
     }
 
     /**
@@ -116,7 +123,7 @@ class ControllerTest extends TestCase
     public function testGetTable(): void
     {
         $request = new ServerRequest(['url' => 'controller/posts/index']);
-        $Controller = new Controller($request);
+        $Controller = $this->createController($request);
 
         $this->assertFalse(isset($Controller->Articles));
 
@@ -130,7 +137,7 @@ class ControllerTest extends TestCase
     public function testAutoLoadModelUsingDefaultTable(): void
     {
         Configure::write('App.namespace', 'TestApp');
-        $Controller = new WithDefaultTableController(new ServerRequest());
+        $Controller = new WithDefaultTableController(new ControllerContext(new ServerRequest()));
 
         $this->assertInstanceOf(PostsTable::class, $Controller->Posts);
 
@@ -143,7 +150,7 @@ class ControllerTest extends TestCase
     public function testAutoLoadTableUsingFqcn(): void
     {
         Configure::write('App.namespace', 'TestApp');
-        $Controller = new ArticlesController(new ServerRequest());
+        $Controller = new ArticlesController(new ControllerContext(new ServerRequest()));
 
         $this->assertInstanceOf(ArticlesTable::class, $Controller->fetchTable());
 
@@ -154,7 +161,7 @@ class ControllerTest extends TestCase
     {
         $this->loadPlugins(['TestPlugin']);
 
-        $Controller = new TestPluginController(new ServerRequest());
+        $Controller = new TestPluginController(new ControllerContext(new ServerRequest()));
         $Controller->setPlugin('TestPlugin');
 
         $this->assertFalse(isset($Controller->TestPluginComments));
@@ -174,14 +181,14 @@ class ControllerTest extends TestCase
         $this->loadPlugins(['TestPlugin']);
 
         $request = new ServerRequest();
-        $controller = new PostsController($request);
+        $controller = new PostsController(new ControllerContext($request));
         $this->assertInstanceOf(PostsTable::class, $controller->fetchTable());
 
-        $controller = new AdminPostsController($request);
+        $controller = new AdminPostsController(new ControllerContext($request));
         $this->assertInstanceOf(PostsTable::class, $controller->fetchTable());
 
         $request = $request->withParam('plugin', 'TestPlugin');
-        $controller = new CommentsController($request);
+        $controller = new CommentsController(new ControllerContext($request));
         $this->assertInstanceOf(CommentsTable::class, $controller->fetchTable());
     }
 
@@ -192,7 +199,7 @@ class ControllerTest extends TestCase
     {
         $this->loadPlugins(['TestPlugin']);
 
-        $Controller = new TestPluginController(new ServerRequest());
+        $Controller = new TestPluginController(new ControllerContext(new ServerRequest()));
         $Controller->loadComponent('TestPlugin.Other');
 
         $this->assertInstanceOf(OtherComponent::class, $Controller->Other);
@@ -212,7 +219,7 @@ class ControllerTest extends TestCase
             ],
         ]);
 
-        $Controller = new Controller($request);
+        $Controller = $this->createController($request);
         $Controller->viewBuilder()->setTemplatePath('Posts');
 
         $result = $Controller->render('index');
@@ -231,7 +238,7 @@ class ControllerTest extends TestCase
         $request = new ServerRequest([
             'url' => 'controller_posts/index',
         ]);
-        $controller = new ContentTypesController($request);
+        $controller = new ContentTypesController(new ControllerContext($request));
         $this->assertSame([], $controller->viewClasses());
 
         $controller->addViewClasses([PlainTextView::class]);
@@ -252,7 +259,7 @@ class ControllerTest extends TestCase
             'environment' => ['HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'],
             'params' => ['plugin' => null, 'controller' => 'ContentTypes', 'action' => 'all'],
         ]);
-        $controller = new ContentTypesController($request);
+        $controller = new ContentTypesController(new ControllerContext($request));
         $controller->all();
         $response = $controller->render();
         $this->assertSame('text/html; charset=UTF-8', $response->getHeaderLine('Content-Type'));
@@ -269,7 +276,7 @@ class ControllerTest extends TestCase
             'url' => '/',
             'environment' => ['HTTP_ACCEPT' => 'application/json'],
         ]);
-        $controller = new ContentTypesController($request);
+        $controller = new ContentTypesController(new ControllerContext($request));
         $controller->all();
         $response = $controller->render();
         $this->assertSame('application/json', $response->getHeaderLine('Content-Type'), 'Has correct header');
@@ -286,7 +293,7 @@ class ControllerTest extends TestCase
             'url' => '/',
             'environment' => ['HTTP_ACCEPT' => 'application/xml'],
         ]);
-        $controller = new ContentTypesController($request);
+        $controller = new ContentTypesController(new ControllerContext($request));
         $controller->all();
         $response = $controller->render();
         $this->assertSame(
@@ -304,7 +311,7 @@ class ControllerTest extends TestCase
             'environment' => ['HTTP_ACCEPT' => 'text/plain'],
             'params' => ['plugin' => null, 'controller' => 'ContentTypes', 'action' => 'all'],
         ]);
-        $controller = new ContentTypesController($request);
+        $controller = new ContentTypesController(new ControllerContext($request));
         $controller->all();
         $response = $controller->render();
         $this->assertSame('text/html; charset=UTF-8', $response->getHeaderLine('Content-Type'));
@@ -321,7 +328,7 @@ class ControllerTest extends TestCase
             'environment' => ['HTTP_ACCEPT' => 'application/xml'],
             'params' => ['plugin' => null, 'controller' => 'ContentTypes', 'action' => 'all'],
         ]);
-        $controller = new ContentTypesController($request);
+        $controller = new ContentTypesController(new ControllerContext($request));
         $controller->all();
         $controller->viewBuilder()->setClassName(View::class);
         $response = $controller->render();
@@ -343,7 +350,7 @@ class ControllerTest extends TestCase
             'url' => '/',
             'environment' => ['HTTP_ACCEPT' => 'text/html'],
         ]);
-        $controller = new ContentTypesController($request);
+        $controller = new ContentTypesController(new ControllerContext($request));
         $controller->matchAll();
         $response = $controller->render();
         $this->assertSame('text/html; charset=UTF-8', $response->getHeaderLine('Content-Type'), 'Default response type');
@@ -358,7 +365,7 @@ class ControllerTest extends TestCase
             'environment' => ['HTTP_ACCEPT' => 'text/plain'],
             'params' => ['plugin' => null, 'controller' => 'ContentTypes', 'action' => 'plain'],
         ]);
-        $controller = new ContentTypesController($request);
+        $controller = new ContentTypesController(new ControllerContext($request));
         $controller->plain();
         $response = $controller->render();
         $this->assertSame('text/plain; charset=UTF-8', $response->getHeaderLine('Content-Type'));
@@ -372,7 +379,7 @@ class ControllerTest extends TestCase
             'environment' => [],
             'params' => ['plugin' => null, 'controller' => 'ContentTypes', 'action' => 'all', '_ext' => 'json'],
         ]);
-        $controller = new ContentTypesController($request);
+        $controller = new ContentTypesController(new ControllerContext($request));
         $controller->all();
         $response = $controller->render();
         $this->assertSame('application/json', $response->getHeaderLine('Content-Type'));
@@ -386,7 +393,7 @@ class ControllerTest extends TestCase
             'environment' => [],
             'params' => ['plugin' => null, 'controller' => 'ContentTypes', 'action' => 'all', '_ext' => 'xml'],
         ]);
-        $controller = new ContentTypesController($request);
+        $controller = new ContentTypesController(new ControllerContext($request));
         $controller->all();
         $response = $controller->render();
         $this->assertSame('application/xml; charset=UTF-8', $response->getHeaderLine('Content-Type'));
@@ -400,7 +407,7 @@ class ControllerTest extends TestCase
             'environment' => [],
             'params' => ['plugin' => null, 'controller' => 'ContentTypes', 'action' => 'all', '_ext' => 'json'],
         ]);
-        $controller = new ContentTypesController($request);
+        $controller = new ContentTypesController(new ControllerContext($request));
         $controller->plain();
 
         $this->expectException(NotFoundException::class);
@@ -419,7 +426,7 @@ class ControllerTest extends TestCase
             ],
         ]);
 
-        $controller = new Controller($request);
+        $controller = $this->createController($request);
         $controller->viewBuilder()->setTemplatePath('Posts');
 
         $result = $controller->render('header');
@@ -433,7 +440,7 @@ class ControllerTest extends TestCase
      */
     public function testBeforeRenderCallbackChangingViewClass(): void
     {
-        $Controller = new Controller(new ServerRequest());
+        $Controller = $this->createController();
 
         $Controller->getEventManager()->on('Controller.beforeRender', function (EventInterface $event): void {
             $controller = $event->getSubject();
@@ -456,7 +463,7 @@ class ControllerTest extends TestCase
      */
     public function testBeforeRenderEventCancelsRender(): void
     {
-        $Controller = new Controller(new ServerRequest());
+        $Controller = $this->createController();
 
         $Controller->getEventManager()->on('Controller.beforeRender', function (EventInterface $event): void {
             $event->stopPropagation();
@@ -468,12 +475,12 @@ class ControllerTest extends TestCase
 
     public function testControllerRedirect(): void
     {
-        $Controller = new Controller(new ServerRequest());
+        $Controller = $this->createController();
         $uri = new Uri('/foo/bar');
         $response = $Controller->redirect($uri);
         $this->assertSame('http://localhost/foo/bar', $response->getHeaderLine('Location'));
 
-        $Controller = new Controller(new ServerRequest());
+        $Controller = $this->createController();
         $uri = new Uri('http://cakephp.org/foo/bar');
         $response = $Controller->redirect($uri);
         $this->assertSame('http://cakephp.org/foo/bar', $response->getHeaderLine('Location'));
@@ -501,7 +508,7 @@ class ControllerTest extends TestCase
     #[DataProvider('statusCodeProvider')]
     public function testRedirectByCode(int $code, string $msg): void
     {
-        $Controller = new Controller(new ServerRequest());
+        $Controller = $this->createController();
 
         $response = $Controller->redirect('http://cakephp.org', $code);
         $this->assertSame($response, $Controller->getResponse());
@@ -515,7 +522,7 @@ class ControllerTest extends TestCase
      */
     public function testRedirectBeforeRedirectModifyingUrl(): void
     {
-        $Controller = new Controller(new ServerRequest());
+        $Controller = $this->createController();
 
         $Controller->getEventManager()->on('Controller.beforeRedirect', function (EventInterface $event, $url, Response $response): void {
             $controller = $event->getSubject();
@@ -532,7 +539,7 @@ class ControllerTest extends TestCase
      */
     public function testRedirectBeforeRedirectModifyingStatusCode(): void
     {
-        $Controller = new Controller(new ServerRequest());
+        $Controller = $this->createController();
 
         $Controller->getEventManager()->on('Controller.beforeRedirect', function (EventInterface $event, $url, Response $response): void {
             $controller = $event->getSubject();
@@ -547,7 +554,7 @@ class ControllerTest extends TestCase
 
     public function testRedirectBeforeRedirectListenerReturnResponse(): void
     {
-        $Controller = new Controller(new ServerRequest());
+        $Controller = $this->createController();
 
         $newResponse = new Response();
         $Controller->getEventManager()->on('Controller.beforeRedirect', function (EventInterface $event, $url, Response $response) use ($newResponse): void {
@@ -561,7 +568,7 @@ class ControllerTest extends TestCase
 
     public function testRedirectWithInvalidStatusCode(): void
     {
-        $Controller = new Controller(new ServerRequest());
+        $Controller = $this->createController();
         $uri = new Uri('/foo/bar');
         $this->expectException(InvalidArgumentException::class);
         $Controller->redirect($uri, 200);
@@ -575,25 +582,25 @@ class ControllerTest extends TestCase
         $request = new ServerRequest([
             'environment' => ['HTTP_REFERER' => 'http://localhost/posts/index'],
         ]);
-        $Controller = new Controller($request);
+        $Controller = $this->createController($request);
         $result = $Controller->referer();
         $this->assertSame('/posts/index', $result);
 
         $request = new ServerRequest([
             'environment' => ['HTTP_REFERER' => 'http://localhost/posts/index'],
         ]);
-        $Controller = new Controller($request);
+        $Controller = $this->createController($request);
         $result = $Controller->referer(['controller' => 'Posts', 'action' => 'index'], true);
         $this->assertSame('/posts/index', $result);
 
         $request = new ServerRequest([
             'environment' => ['HTTP_REFERER' => 'http://localhost/posts/index'],
         ]);
-        $Controller = new Controller($request);
+        $Controller = $this->createController($request);
         $result = $Controller->referer(null, false);
         $this->assertSame('http://localhost/posts/index', $result);
 
-        $Controller = new Controller(new ServerRequest());
+        $Controller = $this->createController();
         $result = $Controller->referer('/', false);
         $this->assertSame('http://localhost/', $result);
     }
@@ -609,11 +616,11 @@ class ControllerTest extends TestCase
         $request = $request->withAttribute('base', '/base');
         Router::setRequest($request);
 
-        $controller = new Controller($request);
+        $controller = $this->createController($request);
         $result = $controller->referer('/', true);
         $this->assertSame('/', $result);
 
-        $controller = new Controller($request);
+        $controller = $this->createController($request);
         $result = $controller->referer('/some/path', true);
         $this->assertSame('/some/path', $result);
     }
@@ -624,7 +631,7 @@ class ControllerTest extends TestCase
     public function testStartupProcess(): void
     {
         $eventManager = Mockery::spy(EventManager::class);
-        $controller = new Controller(new ServerRequest(), null, $eventManager);
+        $controller = new Controller(new ControllerContext(new ServerRequest(), eventManager: $eventManager));
         $controller->startupProcess();
 
         $eventManager->shouldHaveReceived('dispatch')
@@ -640,7 +647,7 @@ class ControllerTest extends TestCase
     public function testShutdownProcess(): void
     {
         $eventManager = Mockery::spy(EventManager::class);
-        $controller = new Controller(new ServerRequest(), null, $eventManager);
+        $controller = new Controller(new ControllerContext(new ServerRequest(), eventManager: $eventManager));
         $controller->shutdownProcess();
 
         $eventManager->shouldHaveReceived('dispatch')
@@ -655,7 +662,7 @@ class ControllerTest extends TestCase
     {
         $request = new ServerRequest(['url' => 'controller_posts/index']);
 
-        $Controller = new Controller($request);
+        $Controller = $this->createController($request);
         $Controller->setRequest($Controller->getRequest()->withQueryParams([
             'posts' => [
                 'page' => 2,
@@ -711,7 +718,8 @@ class ControllerTest extends TestCase
             'url' => 'controller_posts/index',
         ]);
 
-        $Controller = new Controller($request, 'Posts');
+        $request = $request->withParam('controller', 'Posts');
+        $Controller = $this->createController($request);
         $results = $Controller->paginate();
 
         $this->assertInstanceOf(PaginatedInterface::class, $results);
@@ -723,7 +731,8 @@ class ControllerTest extends TestCase
 
         $request = new ServerRequest(['url' => 'controller_posts/index?page=2&limit=100']);
 
-        $Controller = new Controller($request, 'Posts');
+        $request = $request->withParam('controller', 'Posts');
+        $Controller = $this->createController($request);
 
         $Controller->paginate();
     }
@@ -738,7 +747,7 @@ class ControllerTest extends TestCase
             'params' => ['controller' => 'Test', 'action' => 'missing'],
         ]);
 
-        $Controller = new TestController($url);
+        $Controller = new TestController(new ControllerContext($url));
         try {
             $Controller->getAction();
         } catch (MissingActionException $e) {
@@ -765,7 +774,7 @@ class ControllerTest extends TestCase
             'params' => ['controller' => 'Test', 'action' => 'private_m'],
         ]);
 
-        $Controller = new TestController($url);
+        $Controller = new TestController(new ControllerContext($url));
         $Controller->getAction();
     }
 
@@ -781,7 +790,7 @@ class ControllerTest extends TestCase
             'params' => ['controller' => 'Test', 'action' => 'protected_m'],
         ]);
 
-        $Controller = new TestController($url);
+        $Controller = new TestController(new ControllerContext($url));
         $Controller->getAction();
     }
 
@@ -797,7 +806,7 @@ class ControllerTest extends TestCase
             'params' => ['controller' => 'Test', 'action' => 'redirect'],
         ]);
 
-        $Controller = new TestController($url);
+        $Controller = new TestController(new ControllerContext($url));
         $Controller->getAction();
     }
 
@@ -813,7 +822,7 @@ class ControllerTest extends TestCase
             'params' => ['controller' => 'Test', 'action' => 'RETURNER'],
         ]);
 
-        $Controller = new TestController($url);
+        $Controller = new TestController(new ControllerContext($url));
         $Controller->getAction();
     }
 
@@ -827,7 +836,7 @@ class ControllerTest extends TestCase
                 'pass' => ['1'],
             ],
         ]);
-        $controller = new TestController($request);
+        $controller = new TestController(new ControllerContext($request));
 
         $closure = $controller->getAction();
         $args = new ReflectionFunction($closure)->getParameters();
@@ -850,7 +859,7 @@ class ControllerTest extends TestCase
             ],
         ]);
 
-        $Controller = new TestController($url);
+        $Controller = new TestController(new ControllerContext($url));
         $Controller->invokeAction($Controller->getAction(), $Controller->getRequest()->getParam('pass'));
 
         $this->assertSame('I am from the controller.', (string)$Controller->getResponse());
@@ -869,7 +878,7 @@ class ControllerTest extends TestCase
                 'pass' => ['param1' => '1', 'param2' => '2'],
             ],
         ]);
-        $controller = new TestController($request);
+        $controller = new TestController(new ControllerContext($request));
         $controller->disableAutoRender();
         $controller->invokeAction($controller->getAction(), array_values($controller->getRequest()->getParam('pass')));
 
@@ -899,7 +908,7 @@ class ControllerTest extends TestCase
             ],
         ]);
 
-        $Controller = new TestController($url);
+        $Controller = new TestController(new ControllerContext($url));
         $Controller->invokeAction($Controller->getAction(), $Controller->getRequest()->getParam('pass'));
     }
 
@@ -912,7 +921,7 @@ class ControllerTest extends TestCase
             'url' => 'admin/posts',
             'params' => ['prefix' => 'Admin'],
         ]);
-        $Controller = new AdminPostsController($request);
+        $Controller = new AdminPostsController(new ControllerContext($request));
         $Controller->getEventManager()->on('Controller.beforeRender', function (EventInterface $e): void {
             $e->setResult($e->getSubject()->getResponse());
         });
@@ -920,7 +929,7 @@ class ControllerTest extends TestCase
         $this->assertSame('Admin' . DS . 'Posts', $Controller->viewBuilder()->getTemplatePath());
 
         $request = $request->withParam('prefix', 'admin/super');
-        $Controller = new AdminPostsController($request);
+        $Controller = new AdminPostsController(new ControllerContext($request));
         $Controller->getEventManager()->on('Controller.beforeRender', function (EventInterface $e): void {
             $e->setResult($e->getSubject()->getResponse());
         });
@@ -933,7 +942,7 @@ class ControllerTest extends TestCase
                 'prefix' => false,
             ],
         ]);
-        $Controller = new PagesController($request);
+        $Controller = new PagesController(new ControllerContext($request));
         $Controller->getEventManager()->on('Controller.beforeRender', function (EventInterface $e): void {
             $e->setResult($e->getSubject()->getResponse());
         });
@@ -948,7 +957,7 @@ class ControllerTest extends TestCase
     {
         $request = new ServerRequest(['url' => '/']);
 
-        $controller = new TestController($request);
+        $controller = new TestController(new ControllerContext($request));
         $this->assertInstanceOf(ComponentRegistry::class, $controller->components());
 
         $result = $controller->components();
@@ -962,7 +971,7 @@ class ControllerTest extends TestCase
     {
         $request = new ServerRequest(['url' => '/']);
 
-        $controller = new TestController($request);
+        $controller = new TestController(new ControllerContext($request));
         $result = $controller->loadComponent('FormProtection');
         $this->assertInstanceOf(FormProtectionComponent::class, $result);
         $this->assertSame($result, $controller->FormProtection);
@@ -978,7 +987,7 @@ class ControllerTest extends TestCase
     {
         $request = new ServerRequest(['url' => '/']);
 
-        $controller = new TestController($request);
+        $controller = new TestController(new ControllerContext($request));
         $this->assertNotEmpty($controller->loadComponent('FormProtection'));
         $this->assertNotEmpty($controller->loadComponent('FormProtection'));
         try {
@@ -1007,7 +1016,7 @@ class ControllerTest extends TestCase
 
         $request = new ServerRequest(['url' => '/']);
 
-        $controller = new TestController($request);
+        $controller = new TestController(new ControllerContext($request));
         $result = $controller->loadComponent('Flash');
         $this->assertInstanceOf(FlashComponent::class, $result);
         $this->assertSame($result, $controller->Flash);
@@ -1022,7 +1031,7 @@ class ControllerTest extends TestCase
     public function testLoadComponentNameClashWithDefaultTable(): void
     {
         $request = new ServerRequest(['url' => '/']);
-        $controller = new WithDefaultTableController($request);
+        $controller = new WithDefaultTableController(new ControllerContext($request));
 
         $this->expectWarningMessageMatches(
             '/Component alias `Posts` clashes with the default table name `Posts`/',
@@ -1038,7 +1047,7 @@ class ControllerTest extends TestCase
     public function testIsAction(): void
     {
         $request = new ServerRequest(['url' => '/']);
-        $controller = new TestController($request);
+        $controller = new TestController(new ControllerContext($request));
 
         $this->assertFalse($controller->isAction('redirect'));
         $this->assertFalse($controller->isAction('beforeFilter'));
@@ -1050,7 +1059,7 @@ class ControllerTest extends TestCase
      */
     public function testBeforeRenderViewVariables(): void
     {
-        $controller = new AdminPostsController(new ServerRequest());
+        $controller = new AdminPostsController(new ControllerContext(new ServerRequest()));
 
         $controller->getEventManager()->on('Controller.beforeRender', function (EventInterface $event): void {
             /** @var \Cake\Controller\Controller $controller */
@@ -1070,7 +1079,7 @@ class ControllerTest extends TestCase
      */
     public function testBeforeRenderTemplateAndLayout(): void
     {
-        $Controller = new Controller(new ServerRequest());
+        $Controller = $this->createController();
         $Controller->getEventManager()->on('Controller.beforeRender', function ($event): void {
             $this->assertSame(
                 '/Element/test_element',
@@ -1095,7 +1104,7 @@ class ControllerTest extends TestCase
      */
     public function testName(): void
     {
-        $controller = new AdminPostsController(new ServerRequest());
+        $controller = new AdminPostsController(new ControllerContext(new ServerRequest()));
         $this->assertSame('Posts', $controller->getName());
 
         $this->assertSame($controller, $controller->setName('Articles'));
@@ -1107,7 +1116,7 @@ class ControllerTest extends TestCase
      */
     public function testPlugin(): void
     {
-        $controller = new AdminPostsController(new ServerRequest());
+        $controller = new AdminPostsController(new ControllerContext(new ServerRequest()));
         $this->assertNull($controller->getPlugin());
 
         $this->assertSame($controller, $controller->setPlugin('Articles'));
@@ -1119,7 +1128,7 @@ class ControllerTest extends TestCase
      */
     public function testRequest(): void
     {
-        $controller = new AdminPostsController(new ServerRequest());
+        $controller = new AdminPostsController(new ControllerContext(new ServerRequest()));
         $this->assertInstanceOf(ServerRequest::class, $controller->getRequest());
 
         $request = new ServerRequest([
@@ -1143,7 +1152,7 @@ class ControllerTest extends TestCase
      */
     public function testResponse(): void
     {
-        $controller = new AdminPostsController(new ServerRequest());
+        $controller = new AdminPostsController(new ControllerContext(new ServerRequest()));
         $this->assertInstanceOf(Response::class, $controller->getResponse());
 
         $response = new Response();
@@ -1156,7 +1165,7 @@ class ControllerTest extends TestCase
      */
     public function testAutoRender(): void
     {
-        $controller = new AdminPostsController(new ServerRequest());
+        $controller = new AdminPostsController(new ControllerContext(new ServerRequest()));
         $this->assertTrue($controller->isAutoRenderEnabled());
 
         $this->assertSame($controller, $controller->disableAutoRender());

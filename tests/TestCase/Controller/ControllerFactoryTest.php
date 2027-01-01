@@ -19,8 +19,11 @@ namespace Cake\Test\TestCase\Controller;
 use Cake\Container\Container;
 use Cake\Controller\Component\FlashComponent;
 use Cake\Controller\ComponentRegistry;
+use Cake\Controller\ControllerContext;
 use Cake\Controller\ControllerFactory;
 use Cake\Controller\Exception\InvalidParameterException;
+use Cake\Event\EventManager;
+use Cake\Event\EventManagerInterface;
 use Cake\Http\Exception\MissingControllerException;
 use Cake\Http\Response;
 use Cake\Http\ServerRequest;
@@ -31,6 +34,8 @@ use TestApp\Controller\Admin\PostsController;
 use TestApp\Controller\Admin\Sub\PostsController as SubPostsController;
 use TestApp\Controller\CakesController;
 use TestApp\Controller\DependenciesController;
+use TestApp\Controller\PromotedDependenciesController;
+use TestApp\ReflectionDependency;
 use TestPlugin\Controller\Admin\CommentsController;
 use TestPlugin\Controller\TestPluginController;
 
@@ -72,6 +77,20 @@ class ControllerFactoryTest extends TestCase
         $result = $this->factory->create($request);
         $this->assertInstanceOf(CakesController::class, $result);
         $this->assertSame($request, $result->getRequest());
+    }
+
+    public function testCreateFromClassPreservesOriginalRequest(): void
+    {
+        $request = new ServerRequest(['params' => ['controller' => 'Articles']]);
+        $events = new EventManager();
+        $this->container->addShared(EventManagerInterface::class, $events);
+
+        $controller = $this->factory->createFromClass(CakesController::class, $request);
+
+        $this->assertInstanceOf(CakesController::class, $controller);
+        $this->assertSame($request, $controller->getRequest());
+        $this->assertSame($events, $controller->getEventManager());
+        $this->assertSame($controller, $controller->components()->getController());
     }
 
     /**
@@ -250,8 +269,117 @@ class ControllerFactoryTest extends TestCase
         $this->factory->create($request);
     }
 
+    public function testCreateUsesRegisteredDependencies(): void
+    {
+        $components = new ComponentRegistry();
+        $events = new EventManager();
+        $this->container->addShared(ComponentRegistry::class, $components);
+        $this->container->addShared(EventManagerInterface::class, $events);
+        $request = new ServerRequest(['params' => ['controller' => 'Cakes']]);
+
+        $controller = $this->factory->create($request);
+
+        $this->assertSame($components, $controller->components());
+        $this->assertSame($events, $controller->getEventManager());
+        $this->assertSame($events, $components->getEventManager());
+        $this->assertSame($controller, $components->getController());
+    }
+
+    public function testCreateUsesFreshDefaultsPerController(): void
+    {
+        $request = new ServerRequest(['params' => ['controller' => 'Cakes']]);
+        $first = $this->factory->create($request);
+        $second = $this->factory->create($request);
+
+        $this->assertNotSame($first->components(), $second->components());
+        $this->assertNotSame($first->getEventManager(), $second->getEventManager());
+        $this->assertSame($first, $first->components()->getController());
+        $this->assertSame($second->components(), $this->container->get(ComponentRegistry::class));
+    }
+
+    public function testNonSharedRegistryIsSharedWithComponents(): void
+    {
+        $this->container->add(
+            ComponentRegistry::class,
+            fn(): ComponentRegistry => new ComponentRegistry(container: $this->container),
+        );
+        $request = new ServerRequest(['params' => ['controller' => 'ComponentTest']]);
+
+        $controller = $this->factory->create($request);
+
+        $this->assertSame($controller, $controller->loadComponent('Flash')->getController());
+        $this->assertSame($controller->components(), $this->container->get(ComponentRegistry::class));
+    }
+
+    public function testRegisteredRegistryInstanceDoesNotReuseLoadedComponents(): void
+    {
+        $registry = new ComponentRegistry(container: $this->container);
+        $this->container->addShared(ComponentRegistry::class, $registry);
+        $request = new ServerRequest(['params' => ['controller' => 'Cakes']]);
+
+        $first = $this->factory->create($request);
+        $first->loadComponent('FormProtection');
+        $first->startupProcess();
+        $second = $this->factory->create($request);
+        $second->loadComponent('FormProtection');
+        $second->startupProcess();
+
+        $this->assertNotNull($first->getRequest()->getAttribute('formTokenData'));
+        $this->assertNotNull($second->getRequest()->getAttribute('formTokenData'));
+        $this->assertSame($first, $first->components()->getController());
+        $this->assertSame($second, $second->components()->getController());
+    }
+
+    public function testFallbackEventManagerIsLocalToEachController(): void
+    {
+        $this->container->addShared(EventManager::class, new EventManager());
+        $request = new ServerRequest(['params' => ['controller' => 'Cakes']]);
+        $first = $this->factory->create($request);
+        $first->getEventManager()->on('Controller.initialize', function (): void {
+            $this->fail('The second controller triggered a listener on the first controller.');
+        });
+
+        $second = $this->factory->create($request);
+        $second->startupProcess();
+
+        $this->assertFalse($this->container->hasDefinition(EventManagerInterface::class));
+        $this->assertNotSame($first->getEventManager(), $second->getEventManager());
+    }
+
+    public function testActionReceivesCurrentContextAfterRegisteredController(): void
+    {
+        $this->container->add(CakesController::class)->addArgument(ControllerContext::class);
+        $this->factory->create(new ServerRequest(['params' => ['controller' => 'Cakes']]));
+
+        $request = new ServerRequest(['params' => ['controller' => 'Dependencies', 'action' => 'context']]);
+        $controller = $this->factory->create($request);
+        $response = $this->factory->invoke($controller);
+
+        $this->assertSame('Dependencies', (string)$response->getBody());
+    }
+
+    public function testPromotedConstructorDependencies(): void
+    {
+        $service = new stdClass();
+        $this->container->addShared(stdClass::class, $service);
+        $this->container->add(PromotedDependenciesController::class)
+            ->addArgument(ControllerContext::class)
+            ->addArgument(stdClass::class)
+            ->addArgument(ReflectionDependency::class);
+        $request = new ServerRequest(['params' => ['controller' => 'PromotedDependencies']]);
+
+        $controller = $this->factory->create($request);
+
+        $this->assertInstanceOf(PromotedDependenciesController::class, $controller);
+        $this->assertSame($request, $controller->getRequest());
+        $this->assertSame($service, $controller->service);
+        $this->assertInstanceOf(ReflectionDependency::class, $controller->dependency);
+        $this->assertSame($this->container->get(ComponentRegistry::class), $service->registry);
+        $this->assertSame($controller, $controller->components()->getController());
+    }
+
     /**
-     * Test create() injecting dependencies on defined controllers.
+     * Optional services keep their defaults without an explicit controller definition.
      */
     public function testCreateWithContainerDependenciesNoController(): void
     {
@@ -283,11 +411,8 @@ class ControllerFactoryTest extends TestCase
             ],
         ]);
         $this->container->add(stdClass::class, json_decode('{"key":"value"}'));
-        $this->container->add(ServerRequest::class, $request);
         $this->container->add(DependenciesController::class)
-            ->addArgument(ServerRequest::class)
-            ->addArgument(null)
-            ->addArgument(null)
+            ->addArgument(ControllerContext::class)
             ->addArgument(stdClass::class);
 
         $controller = $this->factory->create($request);

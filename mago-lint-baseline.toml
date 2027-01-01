@@ -79,12 +79,6 @@ message = "Variable assignment can be inlined into the return statement."
 count = 1
 
 [[issues]]
-file = "src/Controller/ControllerFactory.php"
-code = "tagged-todo"
-message = "TODO should be tagged with (@username) or (#issue)."
-count = 1
-
-[[issues]]
 file = "src/Core/PluginConfig.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
