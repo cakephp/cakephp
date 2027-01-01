@@ -183,7 +183,7 @@ class HasOneTest extends TestCase
                     'Profiles.is_active' => true,
                     ['Users.id' => $field1, 'Users.site_id' => $field2],
                 ], $selectTypeMap),
-                'type' => 'LEFT',
+                'type' => JoinType::LEFT,
                 'table' => 'profiles',
                 'alias' => 'Profiles',
             ],

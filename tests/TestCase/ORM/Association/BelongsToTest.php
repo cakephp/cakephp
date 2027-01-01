@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\ORM\Association;
 
 use ArrayObject;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\TypeMap;
 use Cake\Event\Event;
@@ -189,7 +190,7 @@ class BelongsToTest extends TestCase
             'Companies' => [
                 'alias' => 'Companies',
                 'table' => 'companies',
-                'type' => 'LEFT',
+                'type' => JoinType::LEFT,
                 'conditions' => expr([
                     'Companies.is_active' => true,
                     ['Companies.id' => identifier('Clients.company_id')],
@@ -249,7 +250,7 @@ class BelongsToTest extends TestCase
                     ['Companies.id' => $field1, 'Companies.tenant_id' => $field2],
                 ], $this->companiesTypeMap),
                 'table' => 'companies',
-                'type' => 'LEFT',
+                'type' => JoinType::LEFT,
                 'alias' => 'Companies',
             ],
         ];

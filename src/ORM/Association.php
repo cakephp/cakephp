@@ -692,7 +692,7 @@ abstract class Association
         $query->join([$this->name => [
             'table' => $options['table'],
             'conditions' => $dummy->clause('where'),
-            'type' => $options['joinType']->value,
+            'type' => $options['joinType'],
         ]]);
 
         $this->appendFields($query, $dummy, $options);

@@ -1062,7 +1062,7 @@ class BelongsToMany extends Association
             $name => [
                 'table' => $junctionTable->getTable(),
                 'conditions' => $conditions,
-                'type' => SelectQuery::JOIN_TYPE_INNER,
+                'type' => JoinType::INNER,
             ],
         ];
 

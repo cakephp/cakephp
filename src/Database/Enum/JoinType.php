@@ -19,7 +19,7 @@ namespace Cake\Database\Enum;
 use InvalidArgumentException;
 
 /**
- * SQL join types supported by associations.
+ * Standard SQL join types for queries and associations.
  */
 enum JoinType: string
 {
@@ -39,12 +39,20 @@ enum JoinType: string
             return $type;
         }
 
+        return self::tryResolve($type)
+            ?? throw new InvalidArgumentException(sprintf('Invalid join type `%s`', $type));
+    }
+
+    /**
+     * Return null for custom join types supported by the query builder.
+     */
+    public static function tryResolve(string $type): ?self
+    {
         $name = strtoupper(trim($type));
         if (preg_match('/^(LEFT|RIGHT|FULL)\s+OUTER$/', $name, $matches)) {
             $name = $matches[1];
         }
 
-        return self::tryFrom($name)
-            ?? throw new InvalidArgumentException(sprintf('Invalid join type `%s`', $type));
+        return self::tryFrom($name);
     }
 }

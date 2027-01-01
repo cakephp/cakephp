@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\ORM;
 
+use Cake\Database\Enum\JoinType;
 use Cake\Database\TypeMap;
 use Cake\Datasource\ConnectionManager;
 use Cake\ORM\EagerLoader;
@@ -196,49 +197,49 @@ class EagerLoaderTest extends TestCase
         $expectedTables = [
             ['clients' => [
                 'table' => 'clients',
-                'type' => 'LEFT',
+                'type' => JoinType::LEFT,
                 'conditions' => expr([
                     ['clients.id' => identifier('foo.client_id')],
                 ], new TypeMap($this->clientsTypeMap->getDefaults())),
             ]],
             ['orders' => [
                 'table' => 'orders',
-                'type' => 'LEFT',
+                'type' => JoinType::LEFT,
                 'conditions' => expr([
                     ['clients.id' => identifier('orders.client_id')],
                 ], $this->ordersTypeMap),
             ]],
             ['orderTypes' => [
                 'table' => 'order_types',
-                'type' => 'LEFT',
+                'type' => JoinType::LEFT,
                 'conditions' => expr([
                     ['orderTypes.id' => identifier('orders.order_type_id')],
                 ], $this->orderTypesTypeMap),
             ]],
             ['stuff' => [
                 'table' => 'things',
-                'type' => 'LEFT',
+                'type' => JoinType::LEFT,
                 'conditions' => expr([
                     ['orders.id' => identifier('stuff.order_id')],
                 ], $this->stuffTypeMap),
             ]],
             ['stuffTypes' => [
                 'table' => 'stuff_types',
-                'type' => 'LEFT',
+                'type' => JoinType::LEFT,
                 'conditions' => expr([
                     ['stuffTypes.id' => identifier('stuff.stuff_type_id')],
                 ], $this->stuffTypesTypeMap),
             ]],
             ['companies' => [
                 'table' => 'organizations',
-                'type' => 'LEFT',
+                'type' => JoinType::LEFT,
                 'conditions' => expr([
                     ['companies.id' => identifier('clients.organization_id')],
                 ], $this->companiesTypeMap),
             ]],
             ['categories' => [
                 'table' => 'categories',
-                'type' => 'LEFT',
+                'type' => JoinType::LEFT,
                 'conditions' => expr([
                     ['categories.id' => identifier('companies.category_id')],
                 ], $this->categoriesTypeMap),

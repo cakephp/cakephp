@@ -23,6 +23,7 @@ use Cake\Database\Driver\Postgres;
 use Cake\Database\Driver\Sqlite;
 use Cake\Database\Driver\Sqlserver;
 use Cake\Database\Enum\DriverFeature;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\CaseStatementExpression;
 use Cake\Database\Expression\CommonTableExpression;
@@ -232,6 +233,41 @@ class SelectQueryTest extends TestCase
         $result->closeCursor();
     }
 
+    public function testJoinTypeNormalizationAndCompilation(): void
+    {
+        $query = new SelectQuery($this->connection);
+        $query->select(['articles.id'])->from('articles')->join([
+            'a' => ['table' => 'authors', 'type' => JoinType::FULL, 'conditions' => []],
+            'c' => ['table' => 'comments', 'type' => 'left outer', 'conditions' => []],
+            't' => ['table' => 'tags', 'type' => 'CROSS', 'conditions' => []],
+            'u' => 'users',
+        ]);
+
+        $joins = $query->clause('join');
+        $this->assertSame(JoinType::FULL, $joins['a']['type']);
+        $this->assertSame(JoinType::LEFT, $joins['c']['type']);
+        $this->assertSame('CROSS', $joins['t']['type']);
+        $this->assertSame(JoinType::INNER, $joins['u']['type']);
+
+        $sql = $query->sql();
+        $this->assertStringContainsString(' FULL JOIN ', $sql);
+        $this->assertStringContainsString(' LEFT JOIN ', $sql);
+        $this->assertStringContainsString(' CROSS JOIN ', $sql);
+        $this->assertStringContainsString(' INNER JOIN ', $sql);
+        $this->assertSame(JoinType::FULL, $query->clause('join')['a']['type']);
+    }
+
+    public function testJoinHelpersUseEnumCases(): void
+    {
+        $query = new SelectQuery($this->connection);
+        $query->innerJoin('authors')->leftJoin('comments')->rightJoin('tags');
+
+        $this->assertSame(
+            [JoinType::INNER, JoinType::LEFT, JoinType::RIGHT],
+            array_column($query->clause('join'), 'type'),
+        );
+    }
+
     /**
      * Tests it is possible to add joins to a select query
      */
@@ -256,7 +292,11 @@ class SelectQueryTest extends TestCase
         $result->closeCursor();
 
         $result = $query->join([
-            ['table' => 'authors', 'type' => 'INNER', 'conditions' => $query->expr()->equalFields('author_id', 'authors.id')],
+            [
+                'table' => 'authors',
+                'type' => JoinType::INNER,
+                'conditions' => $query->expr()->equalFields('author_id', 'authors.id'),
+            ],
         ], [], true)->execute();
         $rows = $result->fetchAll('assoc');
         $this->assertCount(3, $rows);
@@ -3946,7 +3986,7 @@ class SelectQueryTest extends TestCase
         $query->select(['id', 'title'])
             ->from('articles')
             ->join(['authors' => [
-                'type' => 'INNER',
+                'type' => JoinType::INNER,
                 'conditions' => ['articles.author_id = authors.id'],
             ]]);
         $this->assertArrayHasKey('authors', $query->clause('join'));

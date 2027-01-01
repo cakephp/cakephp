@@ -954,7 +954,7 @@ class SelectQueryTest extends TestCase
         $expected = expr(['a > b'], $typeMap);
         $result = $query->clause('join');
         $this->assertEquals([
-            'table_a' => ['alias' => 'table_a', 'type' => 'INNER', 'conditions' => $expected],
+            'table_a' => ['alias' => 'table_a', 'type' => JoinType::INNER, 'conditions' => $expected],
         ], $result);
 
         $expected = new OrderByExpression(['a' => 'ASC']);
@@ -2944,7 +2944,7 @@ class SelectQueryTest extends TestCase
         $this->assertArrayHasKey('articles', $result['matching']);
         $this->assertTrue($result['matching']['articles']['matching']);
         $this->assertInstanceOf(Closure::class, $result['matching']['articles']['queryBuilder']);
-        $this->assertSame('INNER', $result['matching']['articles']['joinType']);
+        $this->assertSame(JoinType::INNER, $result['matching']['articles']['joinType']);
         unset($result['matching']);
 
         $this->assertSame($expected, $result);

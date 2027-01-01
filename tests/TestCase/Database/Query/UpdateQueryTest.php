@@ -20,6 +20,7 @@ use Cake\Database\Driver\Mysql;
 use Cake\Database\Driver\Postgres;
 use Cake\Database\Driver\Sqlite;
 use Cake\Database\Driver\Sqlserver;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\ExpressionInterface;
 use Cake\Database\Query\SelectQuery;
@@ -325,6 +326,16 @@ class UpdateQueryTest extends TestCase
             $query->sql(),
             !$this->autoQuote,
         );
+    }
+
+    public function testUpdateJoinTypes(): void
+    {
+        $query = new UpdateQuery($this->connection);
+        $query->update('articles')->set(['title' => 'Updated'])
+            ->join(['table' => 'authors', 'type' => 'INNER', 'conditions' => []])
+            ->leftJoin('comments');
+
+        $this->assertSame([JoinType::INNER, JoinType::LEFT], array_column($query->clause('join'), 'type'));
     }
 
     /**

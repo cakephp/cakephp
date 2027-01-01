@@ -20,6 +20,7 @@ use Cake\Database\Connection;
 use Cake\Database\Driver\Postgres;
 use Cake\Database\Driver\Sqlite;
 use Cake\Database\Driver\Sqlserver;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Expression\OrderByExpression;
 use Cake\Database\Expression\OrderClauseExpression;
 use Cake\Database\Expression\TupleComparison;
@@ -495,7 +496,7 @@ class HasManyTest extends TestCase
 
         $expected = [
             [
-                'type' => 'INNER',
+                'type' => JoinType::INNER,
                 'alias' => null,
                 'table' => 'comments',
                 'conditions' => expr(types: $query->getTypeMap()),

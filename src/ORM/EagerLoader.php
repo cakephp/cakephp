@@ -238,7 +238,7 @@ class EagerLoader
     {
         $this->matching ??= new self();
 
-        $options += ['joinType' => SelectQuery::JOIN_TYPE_INNER];
+        $options += ['joinType' => JoinType::INNER];
         $sharedOptions = ['negateMatch' => false, 'matching' => true] + $options;
         // The builder belongs to the last association in the path. Inheriting it would
         // apply the target's conditions to every association leading up to it as well.
