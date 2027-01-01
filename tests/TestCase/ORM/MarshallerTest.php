@@ -1567,6 +1567,30 @@ class MarshallerTest extends TestCase
         $this->articles->patchEntity($entity, ['title' => 'New'], $options + ['patchableFields' => ['title' => false]]);
     }
 
+    public function testPatchEntityWithDifferentGuardModesPerAssociation(): void
+    {
+        $article = new Entity([
+            'user' => new Entity(['username' => 'original', 'password' => 'secret']),
+            'comments' => [new Entity(['id' => 1, 'published' => 'N'])],
+        ]);
+        $data = [
+            'user' => ['username' => 'updated', 'password' => 'changed'],
+            'comments' => [['id' => 1, 'published' => 'Y']],
+        ];
+
+        $this->articles->patchEntity($article, $data, [
+            'guard' => GuardMode::Strict,
+            'associated' => [
+                'Users' => ['guard' => GuardMode::Silent, 'patchableFields' => ['password' => false]],
+                'Comments' => ['guard' => GuardMode::Disabled, 'patchableFields' => ['published' => false]],
+            ],
+        ]);
+
+        $this->assertSame('updated', $article->user->username);
+        $this->assertSame('secret', $article->user->password);
+        $this->assertSame('Y', $article->comments[0]->published);
+    }
+
     public function testMergeWithExplicitFieldsBypassesGuards(): void
     {
         $this->articles->setEntityClass(ProtectedArticle::class);
