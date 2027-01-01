@@ -587,4 +587,24 @@ class ConfigureTest extends TestCase
             ini_set('display_errors', (string)$displayErrors);
         }
     }
+
+    public function testRequestResetterRestoresDisplayErrorsWithoutDebug(): void
+    {
+        $displayErrors = ini_get('display_errors');
+        $restore = Configure::requestResetter();
+        try {
+            Configure::clear();
+            ini_set('display_errors', '0');
+            $reset = Configure::requestResetter();
+            Configure::write('debug', true);
+            $this->assertSame('1', ini_get('display_errors'));
+            $reset();
+
+            $this->assertSame('0', ini_get('display_errors'));
+            $this->assertNull(Configure::read('debug'));
+        } finally {
+            $restore();
+            ini_set('display_errors', (string)$displayErrors);
+        }
+    }
 }

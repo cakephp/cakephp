@@ -109,15 +109,15 @@ class Configure
     {
         $values = static::$values;
         $engines = static::$engines;
+        // Writing `debug` changes this setting as well.
+        $displayErrors = ini_get('display_errors');
 
-        return static function () use ($values, $engines): void {
-            $debug = $values['debug'] ?? null;
-            if ($debug !== (static::$values['debug'] ?? null)) {
-                // Writing the value also restores the `display_errors` setting.
-                static::write('debug', $debug);
-            }
+        return static function () use ($values, $engines, $displayErrors): void {
             static::$values = $values;
             static::$engines = $engines;
+            if ($displayErrors !== false && $displayErrors !== ini_get('display_errors')) {
+                ini_set('display_errors', $displayErrors);
+            }
         };
     }
 
