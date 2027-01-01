@@ -24,6 +24,7 @@ use Cake\ORM\Association\BelongsTo;
 use Cake\ORM\Behavior;
 use Cake\ORM\Query\SelectQuery;
 use Closure;
+use WeakMap;
 
 /**
  * CounterCache behavior
@@ -113,9 +114,17 @@ class CounterCacheBehavior extends Behavior
     protected array $_ignoreDirty = [];
 
     /**
+     * Foreign key columns as they were before a save, if the entity doesn't know the original values.
+     *
+     * @var \WeakMap<\Cake\Datasource\EntityInterface, array<string, mixed>>|null
+     */
+    private ?WeakMap $storedKeys = null;
+
+    /**
      * beforeSave callback.
      *
-     * Check if a field, which should be ignored, is dirty
+     * Check if a field, which should be ignored, is dirty. Reads the foreign keys that are
+     * about to be overwritten, if the entity has no original value for them.
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event The beforeSave event that was fired
      * @param \Cake\Datasource\EntityInterface $entity The entity that is going to be saved
@@ -150,6 +159,8 @@ class CounterCacheBehavior extends Behavior
                 }
             }
         }
+
+        $this->readStoredKeys($entity);
     }
 
     /**
@@ -167,7 +178,7 @@ class CounterCacheBehavior extends Behavior
             return;
         }
 
-        $this->_processAssociations($event, $entity);
+        $this->_processAssociations($event, $this->withStoredKeys($entity));
         $this->_ignoreDirty = [];
     }
 
@@ -398,6 +409,72 @@ class CounterCacheBehavior extends Behavior
     }
 
     /**
+     * Remembers the stored foreign key of an existing record when it is going to change
+     * and the entity has no original values, because the columns were not selected.
+     *
+     * @param \Cake\Datasource\EntityInterface $entity The entity that is going to be saved.
+     */
+    private function readStoredKeys(EntityInterface $entity): void
+    {
+        $this->storedKeys ??= new WeakMap();
+        unset($this->storedKeys[$entity]);
+        if ($entity->isNew() || !$entity->has((array)$this->_table->getPrimaryKey())) {
+            return;
+        }
+
+        // Saving a changed associated record sets its foreign key as well.
+        $parentKeys = [];
+        foreach ($this->_table->associations()->getByType('BelongsTo') as $parent) {
+            if ($entity->isDirty($parent->getProperty())) {
+                $parentKeys = array_merge($parentKeys, (array)$parent->getForeignKey());
+            }
+        }
+
+        $columns = [];
+        foreach (array_keys($this->_config) as $assoc) {
+            /** @var array<string> $foreignKeys */
+            $foreignKeys = (array)$this->_table->getAssociation($assoc)->getForeignKey();
+            $missing = $this->missingColumns($entity, $foreignKeys);
+            if ($missing === $foreignKeys && array_intersect($foreignKeys, $parentKeys) === []) {
+                continue;
+            }
+
+            $changed = array_filter(
+                $foreignKeys,
+                fn(string $column): bool => $entity->isDirty($column) && !$entity->hasOriginal($column),
+            );
+            $columns = array_merge($columns, $missing, $changed);
+        }
+        if ($columns !== []) {
+            $this->storedKeys[$entity] = $this->storedColumns($entity, array_unique($columns));
+        }
+    }
+
+    /**
+     * Returns a copy of the entity that has the stored foreign keys as original values.
+     *
+     * @param \Cake\Datasource\EntityInterface $entity The entity that was saved.
+     */
+    private function withStoredKeys(EntityInterface $entity): EntityInterface
+    {
+        $storedKeys = $this->storedKeys[$entity] ?? [];
+        unset($this->storedKeys[$entity]);
+        if ($storedKeys === []) {
+            return $entity;
+        }
+
+        $entity = clone $entity;
+        foreach ($storedKeys as $column => $original) {
+            $value = $entity->has($column) ? $entity->get($column) : $original;
+            $entity->set($column, $original, ['setter' => false]);
+            $entity->setDirty($column, false);
+            $entity->set($column, $value, ['setter' => false]);
+        }
+
+        return $entity;
+    }
+
+    /**
      * Returns the columns that the entity doesn't have, because they were not
      * selected from the database.
      *
@@ -418,16 +495,26 @@ class CounterCacheBehavior extends Behavior
      */
     private function loadColumns(EntityInterface $entity, array $columns): void
     {
-        $stored = $this->_table->selectQuery()
+        foreach ($this->storedColumns($entity, $columns) as $column => $value) {
+            $entity->set($column, $value, ['setter' => false]);
+            $entity->setDirty($column, false);
+        }
+    }
+
+    /**
+     * Reads columns of the saved record.
+     *
+     * @param \Cake\Datasource\EntityInterface $entity The entity of the record.
+     * @param array<string> $columns The columns to read.
+     * @return array<string, mixed>
+     */
+    private function storedColumns(EntityInterface $entity, array $columns): array
+    {
+        return (array)$this->_table->selectQuery()
             ->select($columns)
             ->where($entity->extract((array)$this->_table->getPrimaryKey()))
             ->disableHydration()
             ->first();
-
-        foreach ((array)$stored as $column => $value) {
-            $entity->set($column, $value, ['setter' => false]);
-            $entity->setDirty($column, false);
-        }
     }
 
     /**

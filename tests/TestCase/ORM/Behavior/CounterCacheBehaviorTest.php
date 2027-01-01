@@ -599,6 +599,76 @@ class CounterCacheBehaviorTest extends TestCase
     }
 
     /**
+     * Tests changing a column of a composite key that was not selected.
+     */
+    public function testCompositeKeyUpdateNotSelected(): void
+    {
+        $counts = $this->setupCompositeKey();
+
+        $post = $this->post->get(1, select: ['id']);
+        $post->category_id = 2;
+        $this->post->saveOrFail($post);
+        $this->assertSame([0, 2, 1], $counts());
+        $this->assertFalse($post->has('user_id'));
+
+        $post = $this->post->get(1, select: ['id', 'user_id']);
+        $post->category_id = 1;
+        $this->post->saveOrFail($post);
+        $this->assertSame([1, 1, 1], $counts());
+
+        // The user is associated with one column of the key
+        $this->post->belongsTo('Users');
+        $post = $this->post->get(2, select: ['id']);
+        $post->user = $this->_getUser(2);
+        $this->post->saveOrFail($post);
+        $this->assertSame([1, 0, 2], $counts());
+    }
+
+    /**
+     * Tests changing a foreign key that was not selected, directly and with the associated record.
+     */
+    public function testUpdateForeignKeyNotSelected(): void
+    {
+        $this->post->belongsTo('Users');
+        $this->post->addBehavior('CounterCache', ['Users' => ['post_count']]);
+
+        $post = $this->post->get(1, select: ['id']);
+        $post->user_id = 2;
+        $this->post->saveOrFail($post);
+        $this->assertSame(1, $this->_getUser(1)->get('post_count'));
+        $this->assertSame(2, $this->_getUser(2)->get('post_count'));
+
+        $post = $this->post->get(1, select: ['id']);
+        $post->user = $this->_getUser(1);
+        $this->post->saveOrFail($post);
+        $this->assertSame(2, $this->_getUser(1)->get('post_count'));
+        $this->assertSame(1, $this->_getUser(2)->get('post_count'));
+    }
+
+    /**
+     * Tests that a closure can read the original foreign key when it was not selected.
+     */
+    public function testUpdateForeignKeyNotSelectedWithClosure(): void
+    {
+        $this->post->belongsTo('Users');
+        $this->post->addBehavior('CounterCache', [
+            'Users' => [
+                'post_count' => function (EventInterface $event, EntityInterface $entity, Table $table, bool $original) {
+                    $userId = $original ? $entity->getOriginal('user_id') : $entity->get('user_id');
+
+                    return $table->find()->where(['user_id' => $userId])->count();
+                },
+            ],
+        ]);
+
+        $post = $this->post->get(1, select: ['id']);
+        $post->user_id = 2;
+        $this->post->saveOrFail($post);
+        $this->assertSame(1, $this->_getUser(1)->get('post_count'));
+        $this->assertSame(2, $this->_getUser(2)->get('post_count'));
+    }
+
+    /**
      * Tests deleting a record when some or all columns of the foreign key were not selected.
      */
     public function testDeleteForeignKeyNotSelected(): void
