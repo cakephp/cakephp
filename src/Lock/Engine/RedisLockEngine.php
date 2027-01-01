@@ -303,7 +303,6 @@ class RedisLockEngine extends LockEngine
 
         try {
             return $this->_redis->exists($key) === 1;
-        /** @phpstan-ignore catch.neverThrown */
         } catch (RedisException | RedisClusterException) {
             return false;
         }
@@ -353,7 +352,6 @@ class RedisLockEngine extends LockEngine
 
         try {
             return $this->_redis->del($key) >= 0;
-        /** @phpstan-ignore catch.neverThrown */
         } catch (RedisException | RedisClusterException) {
             return false;
         }

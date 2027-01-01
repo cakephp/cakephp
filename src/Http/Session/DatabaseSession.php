@@ -163,7 +163,8 @@ class DatabaseSession extends AbstractSession
             $session->setNew(false);
         }
 
-        return (bool)$this->_table->save($session);
+        // A concurrent write can invalidate the snapshot taken by the existence check on MariaDB.
+        return (bool)$this->_table->save($session, ['atomic' => false]);
     }
 
     /**

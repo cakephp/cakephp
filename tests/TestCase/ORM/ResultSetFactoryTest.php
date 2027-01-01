@@ -212,6 +212,26 @@ class ResultSetFactoryTest extends TestCase
     }
 
     /**
+     * The commenter and the article's author both come from Authors.
+     * The commenter should stay in _matchingData while the author is nested under the article.
+     */
+    public function testMatchingWithNestedContain(): void
+    {
+        $comments = $this->getTableLocator()->get('Comments');
+        $comments->belongsTo('Commenters', ['className' => 'Authors', 'foreignKey' => 'user_id']);
+        $comments->belongsTo('Articles')->getTarget()->belongsTo('Authors');
+
+        $result = $comments->find()
+            ->matching('Commenters')
+            ->contain('Articles.Authors')
+            ->where(['Comments.id' => 1])
+            ->firstOrFail();
+
+        $this->assertSame('nate', $result->_matchingData['Commenters']->name);
+        $this->assertSame('mariano', $result->article->author->name);
+    }
+
+    /**
      * Test that associations have source() correctly set.
      */
     public function testSourceOnContainAssociations(): void

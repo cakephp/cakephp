@@ -2057,6 +2057,41 @@ SQL;
     }
 
     /**
+     * The columns of an index can be in another order than the columns of the table.
+     */
+    public function testDescribeIndexColumnOrder(): void
+    {
+        $this->_needsConnection();
+        $connection = ConnectionManager::get('test');
+        $sql = <<<SQL
+CREATE TABLE schema_index_order (
+    "id" INTEGER NOT NULL,
+    "site_id" INTEGER NOT NULL,
+    "email" VARCHAR(255),
+    PRIMARY KEY ("site_id", "id"),
+    CONSTRAINT "site_email" UNIQUE ("email", "site_id")
+);
+SQL;
+        $connection->execute($sql);
+        $connection->execute('CREATE INDEX email_id ON schema_index_order (email, id) INCLUDE (site_id)');
+        $connection->execute('CREATE UNIQUE INDEX email_covering ON schema_index_order (email) INCLUDE (id)');
+
+        $dialect = new PostgresSchemaDialect($connection->getDriver());
+        $hasIndex = $dialect->hasIndex('schema_index_order', ['email', 'site_id']);
+        $table = (new SchemaCollection($connection))->describe('schema_index_order');
+        $connection->execute('DROP TABLE schema_index_order');
+
+        $this->assertTrue($hasIndex);
+        $this->assertSame(['email', 'site_id'], $table->getConstraint('site_email')['columns']);
+        $this->assertSame(['email'], $table->getConstraint('email_covering')['columns']);
+        $this->assertSame(['email', 'id'], $table->getIndex('email_id')['columns']);
+        $this->assertSame(['site_id'], $table->getIndex('email_id')['include']);
+
+        // Composite primary keys keep the order of the table.
+        $this->assertSame(['id', 'site_id'], $table->getPrimaryKey());
+    }
+
+    /**
      * Test creating and describing indexes with non-btree access methods (GIN, GIST, HASH).
      *
      * This integration test verifies the full round-trip:
