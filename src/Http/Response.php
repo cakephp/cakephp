@@ -237,6 +237,8 @@ class Response implements ResponseInterface, Stringable
 
     /**
      * Creates the stream object.
+     *
+     * @phpstan-assert \Laminas\Diactoros\Stream $this->stream
      */
     protected function _createStream(): void
     {
