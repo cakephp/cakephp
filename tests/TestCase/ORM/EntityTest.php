@@ -28,6 +28,7 @@ use stdClass;
 use TestApp\Model\Entity\Extending;
 use TestApp\Model\Entity\NonExtending;
 use TestApp\Model\Entity\PatchableArticle;
+use TestApp\Model\Entity\ProtectedUser;
 use TestApp\Model\Entity\VirtualUser;
 
 /**
@@ -1486,6 +1487,17 @@ class EntityTest extends TestCase
 
         $this->assertSame(['title' => 'Allowed'], $article->toArray());
         $this->assertEquals(['id' => false, 'title' => true], $article->getPatchable());
+    }
+
+    public function testGuardedPrivateParentFieldRemainsGuarded(): void
+    {
+        $user = new class extends ProtectedUser {
+        };
+
+        $user->patch(['internalCode' => 'changed', 'username' => 'Allowed']);
+
+        $this->assertSame(['username' => 'Allowed'], $user->toArray());
+        $this->assertFalse($user->isPatchable('internalCode'));
     }
 
     /**
