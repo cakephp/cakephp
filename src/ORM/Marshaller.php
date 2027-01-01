@@ -590,10 +590,20 @@ class Marshaller
             $keys = $entity->extract((array)$this->table->getPrimaryKey());
         }
 
-        if (isset($options['patchableFields'])) {
-            foreach ((array)$options['patchableFields'] as $key => $value) {
+        $strict = !isset($options['fields']) && $guard === GuardMode::Strict;
+        $patchableFields = (array)($options['patchableFields'] ?? []);
+        $overrides = [];
+        foreach ($patchableFields as $key => $value) {
+            if (!$strict) {
                 $entity->setPatchable($key, $value);
+                continue;
             }
+
+            // Defer changes until the patch is accepted. A wildcard resets all earlier overrides.
+            if ($key === '*') {
+                $overrides = [];
+            }
+            $overrides[$key] = $value;
         }
 
         $fieldsToValidate = $options['strictFields'] ? (array)$options['fields'] : [];
@@ -604,8 +614,9 @@ class Marshaller
         $errors = $this->validate($data + $keys, $options['validate'], $isNew, $context);
 
         // Check the whole parent patch before association mappers can modify loaded entities.
-        if (!isset($options['fields']) && $guard === GuardMode::Strict) {
-            GuardMode::assertPatchableFields($entity, array_keys(array_diff_key($data, array_filter($errors))));
+        if ($strict) {
+            $fields = array_keys(array_diff_key($data, array_filter($errors)));
+            GuardMode::assertPatchableFields($entity, $fields, $overrides);
         }
 
         $options['isMerge'] = true;
@@ -636,6 +647,11 @@ class Marshaller
             $properties[$key] = $value;
         }
 
+        if ($strict) {
+            foreach ($patchableFields as $key => $value) {
+                $entity->setPatchable($key, $value);
+            }
+        }
         $entity->setErrors($errors);
         if (!isset($options['fields'])) {
             $entity->patch($properties, ['guard' => $guard]);
