@@ -50,7 +50,8 @@ abstract class Association
     /**
      * Options passed to the association-specific hook.
      *
-     * @var class-string<TOptions>
+     * @phpstan-var class-string<TOptions>
+     * @psalm-var class-string<\Cake\ORM\AssociationOptions>
      */
     public const string OPTIONS_CLASS = AssociationOptions::class;
 
