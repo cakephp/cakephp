@@ -154,19 +154,19 @@ class EntityMetadata
                 if ($property->getAttributes(Guarded::class) !== []) {
                     $guarded[$field] = false;
                 }
-                if ($property->getAttributes(Patchable::class) !== []) {
-                    // Private parent fields still suppress the wildcard without granting access to a dynamic field.
-                    $hasPatchable = true;
-                    if (!$property->isPrivate() || $property->class === $class) {
-                        $allowed[$field] = true;
-                    }
+                if ($property->getAttributes(Hidden::class) !== []) {
+                    $hidden[$field] = true;
                 }
+
+                $patchable = $property->getAttributes(Patchable::class) !== [];
+                // Private parent fields still suppress the wildcard without granting access to a dynamic field.
+                $hasPatchable = $hasPatchable || $patchable;
                 if ($property->isPrivate() && $property->class !== $class) {
                     continue;
                 }
 
-                if ($property->getAttributes(Hidden::class) !== []) {
-                    $hidden[$field] = true;
+                if ($patchable) {
+                    $allowed[$field] = true;
                 }
                 if ($property->getAttributes(Virtual::class) !== []) {
                     $virtual[$field] = true;

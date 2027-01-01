@@ -1169,6 +1169,19 @@ class EntityTest extends TestCase
         $this->assertSame('example', $entity->get('secret'));
     }
 
+    public function testHiddenPrivateParentFieldStaysHiddenAfterHydration(): void
+    {
+        $user = new class (
+            ['username' => 'Ada', 'internalCode' => 'Internal'],
+            ['markClean' => true, 'useSetters' => false],
+        ) extends ProtectedUser {
+        };
+
+        $this->assertSame('Internal', $user->get('internalCode'));
+        $this->assertSame(['username' => 'Ada'], $user->toArray());
+        $this->assertSame('{"username":"Ada"}', json_encode($user, JSON_THROW_ON_ERROR));
+    }
+
     /**
      * A redeclared property keeps the parent's Hidden attribute.
      */
