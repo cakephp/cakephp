@@ -616,11 +616,11 @@ abstract class Association
         $target = $this->getTarget();
         $table = $target->getTable();
 
+        $options['joinType'] = JoinType::resolve($options['joinType'] ?? $this->getJoinType());
         $options += [
             'includeFields' => true,
             'foreignKey' => $this->getForeignKey(),
             'conditions' => [],
-            'joinType' => $this->getJoinType(),
             'fields' => [],
             'table' => $table,
             'finder' => $this->getFinder(),
@@ -672,7 +672,7 @@ abstract class Association
         $query->join([$this->name => [
             'table' => $options['table'],
             'conditions' => $dummy->clause('where'),
-            'type' => JoinType::resolve($options['joinType'])->value,
+            'type' => $options['joinType']->value,
         ]]);
 
         $this->appendFields($query, $dummy, $options);

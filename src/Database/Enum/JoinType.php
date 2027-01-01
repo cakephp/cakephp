@@ -26,9 +26,10 @@ enum JoinType: string
     case INNER = 'INNER';
     case LEFT = 'LEFT';
     case RIGHT = 'RIGHT';
+    case FULL = 'FULL';
 
     /**
-     * Accept case-insensitive join names in options arrays.
+     * Accept case-insensitive join names and the optional OUTER keyword.
      *
      * @throws \InvalidArgumentException If the join type is unknown.
      */
@@ -38,7 +39,12 @@ enum JoinType: string
             return $type;
         }
 
-        return self::tryFrom(strtoupper($type))
+        $name = strtoupper(trim($type));
+        if (preg_match('/^(LEFT|RIGHT|FULL)\s+OUTER$/', $name, $matches)) {
+            $name = $matches[1];
+        }
+
+        return self::tryFrom($name)
             ?? throw new InvalidArgumentException(sprintf('Invalid join type `%s`', $type));
     }
 }

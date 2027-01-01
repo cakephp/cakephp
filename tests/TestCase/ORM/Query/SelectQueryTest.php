@@ -3417,6 +3417,49 @@ class SelectQueryTest extends TestCase
         $this->assertSame(3, $articles[0]->author->id);
     }
 
+    #[TestWith(['LEFT OUTER', 'LEFT'])]
+    #[TestWith(['right outer', 'RIGHT'])]
+    #[TestWith(['FULL OUTER', 'FULL'])]
+    #[TestWith(['FULL', 'FULL'])]
+    #[TestWith([' Left  Outer ', 'LEFT'])]
+    public function testOuterJoinTypes(string $type, string $expected): void
+    {
+        $table = $this->getTableLocator()->get('Articles');
+        $association = $table->belongsTo('Authors', ['joinType' => $type]);
+        $this->assertSame($expected, $association->getJoinType()->value);
+
+        // Compile without executing joins that some drivers do not support.
+        $association->setJoinType(JoinType::INNER);
+        $query = $table->find()->contain(['Authors' => ['joinType' => $type]]);
+        $this->assertStringContainsString($expected . ' JOIN', $query->sql());
+    }
+
+    #[TestWith([JoinType::LEFT, 3])]
+    #[TestWith([JoinType::INNER, 1])]
+    public function testContainWithNullJoinType(JoinType $type, int $count): void
+    {
+        $table = $this->getTableLocator()->get('Articles');
+        $table->belongsTo('Authors', joinType: $type);
+        $articles = $table->find()->contain([
+            'Authors' => ['joinType' => null, 'conditions' => ['Authors.id' => 3]],
+        ])->toArray();
+
+        $this->assertCount($count, $articles);
+    }
+
+    #[DataProvider('strategiesProviderHasMany')]
+    public function testContainWithNullStrategy(LoadStrategy $strategy): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $table->hasMany('Articles', strategy: $strategy);
+        $author = $table->find()
+            ->contain(['Articles' => ['strategy' => null]])
+            ->where(['Authors.id' => 1])
+            ->firstOrFail();
+
+        $this->assertCount(2, $author->articles);
+    }
+
     /**
      * Tests that it is possible to override the contain strategy using the
      * containments array. In this case, no inner join will be made and for that

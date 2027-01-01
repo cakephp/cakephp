@@ -112,6 +112,7 @@ class SelectLoader
      */
     public function buildEagerLoader(array $options): Closure
     {
+        $options['strategy'] = LoadStrategy::resolve($options['strategy'] ?? $this->strategy);
         $options += $this->defaultOptions();
         $fetchQuery = $this->buildQuery($options);
         $resultMap = $this->buildResultMap($fetchQuery, $options);
@@ -129,7 +130,6 @@ class SelectLoader
         return [
             'foreignKey' => $this->foreignKey,
             'conditions' => [],
-            'strategy' => $this->strategy,
             'nestKey' => $this->alias,
             'sort' => $this->sort,
         ];
@@ -148,7 +148,7 @@ class SelectLoader
     {
         $key = $this->linkField($options);
         $filter = $options['keys'];
-        $useSubquery = LoadStrategy::resolve($options['strategy']) === LoadStrategy::SUBQUERY;
+        $useSubquery = $options['strategy'] === LoadStrategy::SUBQUERY;
         $finder = $this->finder;
         $options['fields'] ??= [];
 
