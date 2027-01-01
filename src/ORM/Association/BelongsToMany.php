@@ -41,11 +41,14 @@ use function Cake\Database\Expression\{equals, expr, identifier};
  * In this example 'Article' is the source table and 'Tags' is the target table.
  *
  * @template T of \Cake\ORM\Table
+ * @extends \Cake\ORM\Association<\Cake\ORM\Association\BelongsToManyOptions>
  * @mixin T
  * @method T getTarget() Gets the table instance for the target side of the association.
  */
 class BelongsToMany extends Association
 {
+    public const string OPTIONS_CLASS = BelongsToManyOptions::class;
+
     /**
      * Saving strategy that will only append to the links set
      */

@@ -27,8 +27,8 @@ use Cake\I18n\DateTime;
 use Cake\Log\Log;
 use Cake\ORM\Association\BelongsTo;
 use Cake\ORM\Association\BelongsToMany;
+use Cake\ORM\Association\BelongsToManyOptions;
 use Cake\ORM\Association\HasMany;
-use Cake\ORM\AssociationOptions;
 use Cake\ORM\Entity;
 use Cake\ORM\Exception\MissingTableClassException;
 use Cake\ORM\Locator\TableLocator;
@@ -108,7 +108,7 @@ class BelongsToManyTest extends TestCase
      */
     public function testSetForeignKey(): void
     {
-        $assoc = new BelongsToMany('Test', $this->article, new AssociationOptions(targetTable: $this->tag));
+        $assoc = new BelongsToMany('Test', $this->article, new BelongsToManyOptions(targetTable: $this->tag));
         $this->assertSame('article_id', $assoc->getForeignKey());
         $this->assertSame($assoc, $assoc->setForeignKey('another_key'));
         $this->assertSame('another_key', $assoc->getForeignKey());
@@ -209,7 +209,7 @@ class BelongsToManyTest extends TestCase
         $assoc = new BelongsToMany('Test', $this->article);
         $this->assertSame('_joinData', $assoc->getJunctionProperty());
 
-        $assoc = new BelongsToMany('Test', $this->article, new AssociationOptions(junctionProperty: 'junction'));
+        $assoc = new BelongsToMany('Test', $this->article, new BelongsToManyOptions(junctionProperty: 'junction'));
         $this->assertSame('junction', $assoc->getJunctionProperty());
 
         $assoc->setJunctionProperty('_pivot');
@@ -221,7 +221,7 @@ class BelongsToManyTest extends TestCase
      */
     public function testJunction(): void
     {
-        $assoc = new BelongsToMany('Test', $this->article, new AssociationOptions(
+        $assoc = new BelongsToMany('Test', $this->article, new BelongsToManyOptions(
             strategy: 'subquery',
             targetTable: $this->tag,
         ));
@@ -281,7 +281,7 @@ class BelongsToManyTest extends TestCase
         $otherConnection = ConnectionManager::get('other_source');
         $this->article->setConnection($otherConnection);
 
-        $assoc = new BelongsToMany('Test', $this->article, new AssociationOptions(targetTable: $this->tag));
+        $assoc = new BelongsToMany('Test', $this->article, new BelongsToManyOptions(targetTable: $this->tag));
         $junction = $assoc->junction();
         $this->assertSame($otherConnection, $junction->getConnection());
         ConnectionManager::drop('other_source');
@@ -320,7 +320,7 @@ class BelongsToManyTest extends TestCase
      */
     public function testJunctionWithDefaultTableName(): void
     {
-        $assoc = new BelongsToMany('Test', $this->article, new AssociationOptions(
+        $assoc = new BelongsToMany('Test', $this->article, new BelongsToManyOptions(
             targetTable: $this->tag,
             joinTable: 'tags_articles',
         ));
@@ -334,13 +334,13 @@ class BelongsToManyTest extends TestCase
      */
     public function testMultipleAssociationsSameJunction(): void
     {
-        $assoc = new BelongsToMany('This', $this->article, new AssociationOptions(
+        $assoc = new BelongsToMany('This', $this->article, new BelongsToManyOptions(
             targetTable: $this->tag,
             targetForeignKey: 'this_id',
         ));
         $assoc->junction();
 
-        $assoc = new BelongsToMany('That', $this->article, new AssociationOptions(
+        $assoc = new BelongsToMany('That', $this->article, new BelongsToManyOptions(
             targetTable: $this->tag,
             targetForeignKey: 'that_id',
         ));
@@ -354,7 +354,7 @@ class BelongsToManyTest extends TestCase
      */
     public function testSameSourceTargetJunction(): void
     {
-        $assoc = new BelongsToMany('This', $this->article, new AssociationOptions(targetTable: $this->article));
+        $assoc = new BelongsToMany('This', $this->article, new BelongsToManyOptions(targetTable: $this->article));
 
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('The `This` association on `Articles` cannot target the same table.');
@@ -392,7 +392,7 @@ class BelongsToManyTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid save strategy `depsert`');
-        new BelongsToMany('Test', $this->article, new AssociationOptions(saveStrategy: 'depsert'));
+        new BelongsToMany('Test', $this->article, new BelongsToManyOptions(saveStrategy: 'depsert'));
     }
 
     /**
@@ -421,7 +421,7 @@ class BelongsToManyTest extends TestCase
         /** @var \Cake\ORM\Table&\Mockery\MockInterface $articleTag */
         $articleTag = Mockery::mock(new Table(['alias' => 'ArticlesTags', 'table' => 'articles_tags']))
             ->makePartial();
-        $config = new AssociationOptions(sort: ['id' => 'ASC']);
+        $config = new BelongsToManyOptions(sort: ['id' => 'ASC']);
         $association = new BelongsToMany('Tags', $this->article, $config);
         $association->junction($articleTag);
         $this->article
@@ -447,7 +447,7 @@ class BelongsToManyTest extends TestCase
         /** @var \Cake\ORM\Table&\Mockery\MockInterface $articleTag */
         $articleTag = Mockery::mock(new Table(['alias' => 'ArticlesTags', 'table' => 'articles_tags']))
             ->makePartial();
-        $config = new AssociationOptions(targetTable: $this->tag, dependent: false, sort: ['id' => 'ASC']);
+        $config = new BelongsToManyOptions(targetTable: $this->tag, dependent: false, sort: ['id' => 'ASC']);
         $association = new BelongsToMany('Tags', $this->article, $config);
         $association->junction($articleTag);
         $this->article
@@ -467,7 +467,7 @@ class BelongsToManyTest extends TestCase
     public function testCascadeDeleteWithCallbacks(): void
     {
         $articleTag = $this->getTableLocator()->get('ArticlesTags');
-        $config = new AssociationOptions(targetTable: $this->tag, cascadeCallbacks: true);
+        $config = new BelongsToManyOptions(targetTable: $this->tag, cascadeCallbacks: true);
         $association = new BelongsToMany('Tag', $this->article, $config);
         $association->junction($articleTag);
         $this->article->getAssociation($articleTag->getAlias());
@@ -491,7 +491,7 @@ class BelongsToManyTest extends TestCase
     public function testCascadeDeleteCallbacksRuleFailure(): void
     {
         $articleTag = $this->getTableLocator()->get('ArticlesTags');
-        $config = new AssociationOptions(targetTable: $this->tag, cascadeCallbacks: true);
+        $config = new BelongsToManyOptions(targetTable: $this->tag, cascadeCallbacks: true);
         $association = new BelongsToMany('Tag', $this->article, $config);
         $association->junction($articleTag);
         $this->article->getAssociation($articleTag->getAlias());
@@ -515,7 +515,7 @@ class BelongsToManyTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Source entity needs to be persisted before links can be created or removed');
-        $config = new AssociationOptions(targetTable: $this->tag, joinTable: 'tags_articles');
+        $config = new BelongsToManyOptions(targetTable: $this->tag, joinTable: 'tags_articles');
         $assoc = new BelongsToMany('Test', $this->article, $config);
         $entity = new Entity(['id' => 1]);
         $tags = [new Entity(['id' => 2]), new Entity(['id' => 3])];
@@ -529,7 +529,7 @@ class BelongsToManyTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Cannot link entities that have not been persisted yet');
-        $config = new AssociationOptions(targetTable: $this->tag, joinTable: 'tags_articles');
+        $config = new BelongsToManyOptions(targetTable: $this->tag, joinTable: 'tags_articles');
         $assoc = new BelongsToMany('Test', $this->article, $config);
         $entity = new Entity(['id' => 1], ['markNew' => false]);
         $tags = [new Entity(['id' => 2]), new Entity(['id' => 3])];
@@ -603,7 +603,7 @@ class BelongsToManyTest extends TestCase
         $joint = Mockery::mock(new Table(['alias' => 'ArticlesTags', 'connection' => $connection]))
             ->makePartial();
 
-        $config = new AssociationOptions(targetTable: $this->tag, joinTable: 'tags_articles', through: $joint);
+        $config = new BelongsToManyOptions(targetTable: $this->tag, joinTable: 'tags_articles', through: $joint);
 
         $assoc = new BelongsToMany('Test', $this->article, $config);
         $opts = ['markNew' => false];
@@ -633,7 +633,7 @@ class BelongsToManyTest extends TestCase
         $junctionTable->setRegistryAlias('Plugin.ArticlesTags');
         $joint = Mockery::mock($junctionTable)->makePartial();
 
-        $config = new AssociationOptions(targetTable: $this->tag, through: $joint);
+        $config = new BelongsToManyOptions(targetTable: $this->tag, through: $joint);
 
         $assoc = new BelongsToMany('Tags', $this->article, $config);
         $opts = ['markNew' => false];
@@ -663,7 +663,7 @@ class BelongsToManyTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Source entity needs to be persisted before links can be created or removed');
-        $config = new AssociationOptions(targetTable: $this->tag, joinTable: 'tags_articles');
+        $config = new BelongsToManyOptions(targetTable: $this->tag, joinTable: 'tags_articles');
         $assoc = new BelongsToMany('Test', $this->article, $config);
         $entity = new Entity(['id' => 1]);
         $tags = [new Entity(['id' => 2]), new Entity(['id' => 3])];
@@ -677,7 +677,7 @@ class BelongsToManyTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Cannot link entities that have not been persisted');
-        $config = new AssociationOptions(targetTable: $this->tag, joinTable: 'tags_articles');
+        $config = new BelongsToManyOptions(targetTable: $this->tag, joinTable: 'tags_articles');
         $assoc = new BelongsToMany('Test', $this->article, $config);
         $entity = new Entity(['id' => 1], ['markNew' => false]);
         $tags = [new Entity(['id' => 2]), new Entity(['id' => 3])];
@@ -768,7 +768,7 @@ class BelongsToManyTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Could not find primary key value for source entity');
-        $config = new AssociationOptions(targetTable: $this->tag, joinTable: 'tags_articles');
+        $config = new BelongsToManyOptions(targetTable: $this->tag, joinTable: 'tags_articles');
         $assoc = new BelongsToMany('Test', $this->article, $config);
         $entity = new Entity(['foo' => 1], ['markNew' => false]);
         $tags = [new Entity(['id' => 2]), new Entity(['id' => 3])];
@@ -1221,12 +1221,12 @@ class BelongsToManyTest extends TestCase
      */
     public function testSetTargetForeignKey(): void
     {
-        $assoc = new BelongsToMany('Test', $this->article, new AssociationOptions(targetTable: $this->tag));
+        $assoc = new BelongsToMany('Test', $this->article, new BelongsToManyOptions(targetTable: $this->tag));
         $this->assertSame('tag_id', $assoc->getTargetForeignKey());
         $assoc->setTargetForeignKey('another_key');
         $this->assertSame('another_key', $assoc->getTargetForeignKey());
 
-        $assoc = new BelongsToMany('Test', $this->article, new AssociationOptions(
+        $assoc = new BelongsToMany('Test', $this->article, new BelongsToManyOptions(
             targetTable: $this->tag,
             targetForeignKey: 'foo',
         ));
@@ -1239,7 +1239,7 @@ class BelongsToManyTest extends TestCase
      */
     public function testJunctionWithCustomForeignKeys(): void
     {
-        $assoc = new BelongsToMany('Test', $this->article, new AssociationOptions(
+        $assoc = new BelongsToMany('Test', $this->article, new BelongsToManyOptions(
             foreignKey: 'Art',
             targetTable: $this->tag,
             targetForeignKey: 'Tag',
@@ -1259,7 +1259,7 @@ class BelongsToManyTest extends TestCase
      */
     public function testFallbackClassForJunction(): void
     {
-        $assoc = new BelongsToMany('Test', $this->article, new AssociationOptions(targetTable: $this->tag));
+        $assoc = new BelongsToMany('Test', $this->article, new BelongsToManyOptions(targetTable: $this->tag));
         $assoc->setTableLocator(new TableLocator()->allowFallbackClass(false));
         $junction = $assoc->junction();
         $this->assertInstanceOf(Table::class, $junction);
@@ -1274,7 +1274,7 @@ class BelongsToManyTest extends TestCase
         $this->expectException(MissingTableClassException::class);
         $this->expectExceptionMessage('Table class for alias `ArticlesTags` could not be found.');
 
-        $assoc = new BelongsToMany('Test', $this->article, new AssociationOptions(
+        $assoc = new BelongsToMany('Test', $this->article, new BelongsToManyOptions(
             targetTable: $this->tag,
             through: 'ArticlesTags',
         ));
@@ -1289,7 +1289,7 @@ class BelongsToManyTest extends TestCase
      */
     public function testPropertyOption(): void
     {
-        $config = new AssociationOptions(propertyName: 'thing_placeholder');
+        $config = new BelongsToManyOptions(propertyName: 'thing_placeholder');
         $association = new BelongsToMany('Thing', $this->getTableLocator()->get('Authors'), $config);
         $this->assertSame('thing_placeholder', $association->getProperty());
     }
@@ -1299,7 +1299,7 @@ class BelongsToManyTest extends TestCase
      */
     public function testPropertyNoPlugin(): void
     {
-        $config = new AssociationOptions(targetTable: $this->tag);
+        $config = new BelongsToManyOptions(targetTable: $this->tag);
         $association = new BelongsToMany('Contacts.Tags', $this->article, $config);
         $this->assertSame('tags', $association->getProperty());
     }

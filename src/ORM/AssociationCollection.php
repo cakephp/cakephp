@@ -102,7 +102,7 @@ class AssociationCollection implements IteratorAggregate
         AssociationOptions|array $options = [],
     ): Association {
         if (is_array($options)) {
-            $options = AssociationOptions::resolve($options);
+            $options = new ($className::OPTIONS_CLASS)()->resolve($options);
         }
 
         $association = new $className($associated, $sourceTable, $options);

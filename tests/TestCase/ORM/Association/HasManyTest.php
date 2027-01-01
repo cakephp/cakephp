@@ -31,7 +31,7 @@ use Cake\Datasource\ResultSetInterface;
 use Cake\Log\Log;
 use Cake\ORM\Association;
 use Cake\ORM\Association\HasMany;
-use Cake\ORM\AssociationOptions;
+use Cake\ORM\Association\HasManyOptions;
 use Cake\ORM\Entity;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\ResultSet;
@@ -252,7 +252,7 @@ class HasManyTest extends TestCase
      */
     public function testEagerLoader(): void
     {
-        $config = new AssociationOptions(strategy: 'select', targetTable: $this->article);
+        $config = new HasManyOptions(strategy: 'select', targetTable: $this->article);
         $association = new HasMany('Articles', $this->author, $config);
         $query = $this->article->selectQuery();
         $this->article->shouldReceive('find')
@@ -286,7 +286,7 @@ class HasManyTest extends TestCase
      */
     public function testEagerLoaderWithDefaults(): void
     {
-        $config = new AssociationOptions(
+        $config = new HasManyOptions(
             conditions: ['Articles.published' => 'Y'],
             strategy: 'select',
             targetTable: $this->article,
@@ -326,7 +326,7 @@ class HasManyTest extends TestCase
         $this->author->setConnection($connection);
         $this->article->shouldReceive('getConnection')->andReturn($connection);
 
-        $config = new AssociationOptions(strategy: Association::STRATEGY_SUBQUERY, targetTable: $this->article);
+        $config = new HasManyOptions(strategy: Association::STRATEGY_SUBQUERY, targetTable: $this->article);
         $association = new HasMany('Articles', $this->author, $config);
 
         $query = $this->author->selectQuery();
@@ -353,7 +353,7 @@ class HasManyTest extends TestCase
      */
     public function testEagerLoaderWithOverrides(): void
     {
-        $config = new AssociationOptions(
+        $config = new HasManyOptions(
             conditions: ['Articles.published' => 'Y'],
             strategy: 'select',
             targetTable: $this->article,
@@ -409,7 +409,7 @@ class HasManyTest extends TestCase
     {
         // This test now verifies that missing foreign keys are automatically added
         // instead of throwing an exception
-        $config = new AssociationOptions(strategy: 'select', targetTable: $this->article);
+        $config = new HasManyOptions(strategy: 'select', targetTable: $this->article);
         $association = new HasMany('Articles', $this->author, $config);
         $keys = [1, 2, 3, 4];
 
@@ -471,7 +471,7 @@ class HasManyTest extends TestCase
      */
     public function testEagerLoaderWithQueryBuilder(): void
     {
-        $config = new AssociationOptions(strategy: 'select', targetTable: $this->article);
+        $config = new HasManyOptions(strategy: 'select', targetTable: $this->article);
         $association = new HasMany('Articles', $this->author, $config);
         $keys = [1, 2, 3, 4];
 
@@ -516,7 +516,7 @@ class HasManyTest extends TestCase
      */
     public function testEagerLoaderMultipleKeys(): void
     {
-        $config = new AssociationOptions(
+        $config = new HasManyOptions(
             foreignKey: ['author_id', 'site_id'],
             strategy: 'select',
             targetTable: $this->article,
@@ -607,7 +607,7 @@ class HasManyTest extends TestCase
     public function testCascadeDelete(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $config = new AssociationOptions(
+        $config = new HasManyOptions(
             conditions: ['Articles.published' => 'Y'],
             targetTable: $articles,
             dependent: true,
@@ -632,7 +632,7 @@ class HasManyTest extends TestCase
     public function testCascadeDeleteFinder(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $config = new AssociationOptions(finder: 'published', targetTable: $articles, dependent: true);
+        $config = new HasManyOptions(finder: 'published', targetTable: $articles, dependent: true);
         // Exclude one record from the association finder
         $articles->updateAll(
             ['published' => 'N'],
@@ -656,7 +656,7 @@ class HasManyTest extends TestCase
     public function testCascadeDeleteCallbacks(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $config = new AssociationOptions(
+        $config = new HasManyOptions(
             conditions: ['Articles.published' => 'Y'],
             targetTable: $articles,
             dependent: true,
@@ -680,7 +680,7 @@ class HasManyTest extends TestCase
     public function testCascadeDeleteCallbacksRuleFailure(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $config = new AssociationOptions(targetTable: $articles, dependent: true, cascadeCallbacks: true);
+        $config = new HasManyOptions(targetTable: $articles, dependent: true, cascadeCallbacks: true);
         $association = new HasMany('Articles', $this->author, $config);
         $articles = $association->getTarget();
         $articles->getEventManager()->on('Model.buildRules', function ($event, $rules): void {
@@ -701,7 +701,7 @@ class HasManyTest extends TestCase
     public function testSaveAssociatedOnlyEntities(): void
     {
         $spy = Mockery::spy(Table::class);
-        $config = new AssociationOptions(targetTable: $spy);
+        $config = new HasManyOptions(targetTable: $spy);
 
         $entity = new Entity([
             'username' => 'Mark',
@@ -724,7 +724,7 @@ class HasManyTest extends TestCase
      */
     public function testPropertyOption(): void
     {
-        $config = new AssociationOptions(propertyName: 'thing_placeholder');
+        $config = new HasManyOptions(propertyName: 'thing_placeholder');
         $association = new HasMany('Authors', $this->getTableLocator()->get('Authors'), $config);
         $this->assertSame('thing_placeholder', $association->getProperty());
     }
@@ -753,7 +753,7 @@ class HasManyTest extends TestCase
      */
     public function testPropertyNoPlugin(): void
     {
-        $config = new AssociationOptions(targetTable: $this->article);
+        $config = new HasManyOptions(targetTable: $this->article);
         $association = new HasMany('Contacts.Addresses', $this->author, $config);
         $this->assertSame('addresses', $association->getProperty());
     }

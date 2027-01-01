@@ -32,11 +32,14 @@ use function Cake\Core\pluginSplit;
  * An example of a HasOne association would be User has one Profile.
  *
  * @template T of \Cake\ORM\Table
+ * @extends \Cake\ORM\Association<\Cake\ORM\Association\HasOneOptions>
  * @mixin T
  * @method T getTarget() Gets the table instance for the target side of the association.
  */
 class HasOne extends Association
 {
+    public const string OPTIONS_CLASS = HasOneOptions::class;
+
     /**
      * Valid strategies for this type of association
      *

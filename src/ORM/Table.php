@@ -40,8 +40,12 @@ use Cake\Event\EventListenerInterface;
 use Cake\Event\EventManager;
 use Cake\ORM\Association\BelongsTo;
 use Cake\ORM\Association\BelongsToMany;
+use Cake\ORM\Association\BelongsToManyOptions;
+use Cake\ORM\Association\BelongsToOptions;
 use Cake\ORM\Association\HasMany;
+use Cake\ORM\Association\HasManyOptions;
 use Cake\ORM\Association\HasOne;
+use Cake\ORM\Association\HasOneOptions;
 use Cake\ORM\Exception\MissingEntityException;
 use Cake\ORM\Exception\PersistenceFailedException;
 use Cake\ORM\Exception\RolledbackTransactionException;
@@ -1082,7 +1086,7 @@ class Table implements
         ?self $targetTable = null,
         ?LocatorInterface $tableLocator = null,
     ): BelongsTo {
-        $named = new AssociationOptions(
+        $named = new BelongsToOptions(
             className: $className,
             foreignKey: $foreignKey,
             bindingKey: $bindingKey,
@@ -1094,7 +1098,7 @@ class Table implements
             targetTable: $targetTable,
             tableLocator: $tableLocator,
         );
-        $options = AssociationOptions::resolve($options, $named);
+        $options = $named->resolve($options);
 
         /** @var \Cake\ORM\Association\BelongsTo<\Cake\ORM\Table> */
         return $this->associations->load(BelongsTo::class, $associated, $this, $options);
@@ -1137,7 +1141,7 @@ class Table implements
         ?bool $dependent = null,
         ?bool $cascadeCallbacks = null,
     ): HasOne {
-        $named = new AssociationOptions(
+        $named = new HasOneOptions(
             className: $className,
             foreignKey: $foreignKey,
             bindingKey: $bindingKey,
@@ -1151,7 +1155,7 @@ class Table implements
             dependent: $dependent,
             cascadeCallbacks: $cascadeCallbacks,
         );
-        $options = AssociationOptions::resolve($options, $named);
+        $options = $named->resolve($options);
 
         /** @var \Cake\ORM\Association\HasOne<\Cake\ORM\Table> */
         return $this->associations->load(HasOne::class, $associated, $this, $options);
@@ -1198,7 +1202,7 @@ class Table implements
         ExpressionInterface|Closure|array|string|null $sort = null,
         ?string $saveStrategy = null,
     ): HasMany {
-        $named = new AssociationOptions(
+        $named = new HasManyOptions(
             className: $className,
             foreignKey: $foreignKey,
             bindingKey: $bindingKey,
@@ -1214,7 +1218,7 @@ class Table implements
             sort: $sort,
             saveStrategy: $saveStrategy,
         );
-        $options = AssociationOptions::resolve($options, $named);
+        $options = $named->resolve($options);
 
         /** @var \Cake\ORM\Association\HasMany<\Cake\ORM\Table> */
         return $this->associations->load(HasMany::class, $associated, $this, $options);
@@ -1269,7 +1273,7 @@ class Table implements
         self|string|null $through = null,
         ?string $junctionProperty = null,
     ): BelongsToMany {
-        $named = new AssociationOptions(
+        $named = new BelongsToManyOptions(
             className: $className,
             foreignKey: $foreignKey,
             bindingKey: $bindingKey,
@@ -1289,7 +1293,7 @@ class Table implements
             through: $through,
             junctionProperty: $junctionProperty,
         );
-        $options = AssociationOptions::resolve($options, $named);
+        $options = $named->resolve($options);
 
         /** @var \Cake\ORM\Association\BelongsToMany<\Cake\ORM\Table> */
         return $this->associations->load(BelongsToMany::class, $associated, $this, $options);

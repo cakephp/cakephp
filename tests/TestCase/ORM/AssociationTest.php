@@ -54,7 +54,6 @@ class AssociationTest extends TestCase
             conditions: ['field' => 'value'],
             propertyName: 'associated',
             joinType: 'INNER',
-            dependent: true,
         );
         $this->association = Mockery::mock(
             Association::class . '[options,attachTo,joinCondition,cascadeDelete,isOwningSide,saveAssociated,eagerLoader,type]',
@@ -333,7 +332,6 @@ class AssociationTest extends TestCase
             foreignKey: 'a_key',
             conditions: ['field' => 'value'],
             joinType: 'INNER',
-            dependent: true,
         );
 
         $this->association = Mockery::mock(
@@ -454,7 +452,6 @@ class AssociationTest extends TestCase
             conditions: ['field' => 'value'],
             finder: 'published',
             joinType: 'INNER',
-            dependent: true,
         );
         $assoc = Mockery::mock(
             Association::class . '[type,eagerLoader,cascadeDelete,isOwningSide,saveAssociated]',

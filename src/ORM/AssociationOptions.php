@@ -16,7 +16,6 @@ declare(strict_types=1);
  */
 namespace Cake\ORM;
 
-use Cake\Database\ExpressionInterface;
 use Cake\ORM\Locator\LocatorInterface;
 use Closure;
 
@@ -26,11 +25,14 @@ use Closure;
  */
 class AssociationOptions
 {
+    // Legacy arrays support these flags on every association, including belongsTo.
+    public ?bool $dependent = null;
+
+    public ?bool $cascadeCallbacks = null;
+
     /**
      * @param array<string>|string|false|null $foreignKey Use false only for joins on belongsTo or hasOne.
      * @param array<string>|string|null $bindingKey Columns matched against the foreign key.
-     * @param \Cake\Database\ExpressionInterface|\Closure|array<\Cake\Database\ExpressionInterface|string>|string|null $sort Order for associated records.
-     * @param array<string>|string|null $targetForeignKey Foreign key columns referencing the target table.
      * @param array<array-key, mixed> $extra Custom options for association subclasses.
      */
     public function __construct(
@@ -44,14 +46,6 @@ class AssociationOptions
         public ?string $joinType = null,
         public ?Table $targetTable = null,
         public ?LocatorInterface $tableLocator = null,
-        public ?bool $dependent = null,
-        public ?bool $cascadeCallbacks = null,
-        public ExpressionInterface|Closure|array|string|null $sort = null,
-        public ?string $saveStrategy = null,
-        public array|string|null $targetForeignKey = null,
-        public ?string $joinTable = null,
-        public Table|string|null $through = null,
-        public ?string $junctionProperty = null,
         public array $extra = [],
     ) {
     }
@@ -62,22 +56,23 @@ class AssociationOptions
      * @internal
      * @param array<string, mixed> $options Association options, including custom settings.
      */
-    public static function resolve(array $options, self $named = new self()): self
+    public function resolve(array $options): static
     {
         if ($options === []) {
-            return $named;
+            return $this;
         }
 
-        // Reciprocal belongsToMany definitions historically inferred the key when passed false.
-        if (($options['targetForeignKey'] ?? null) === false) {
-            unset($options['targetForeignKey']);
-        }
-
-        $resolved = clone $named;
+        $resolved = clone $this;
+        $properties = get_object_vars($resolved);
         foreach ($options as $key => $value) {
             // An option literally named `extra` is itself a custom setting.
-            if ($key === 'extra' || !property_exists($resolved, (string)$key)) {
+            if ($key === 'extra' || !array_key_exists($key, $properties)) {
                 $resolved->extra[$key] = $value;
+                continue;
+            }
+
+            // Reciprocal belongsToMany definitions historically inferred the key when passed false.
+            if ($key === 'targetForeignKey' && $value === false) {
                 continue;
             }
 

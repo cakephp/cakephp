@@ -38,11 +38,14 @@ use function Cake\Database\Expression\expr;
  * An example of a HasMany association would be Author has many Articles.
  *
  * @template T of \Cake\ORM\Table
+ * @extends \Cake\ORM\Association<\Cake\ORM\Association\HasManyOptions>
  * @mixin T
  * @method T getTarget() Gets the table instance for the target side of the association.
  */
 class HasMany extends Association
 {
+    public const string OPTIONS_CLASS = HasManyOptions::class;
+
     /**
      * Order in which target records should be returned
      *

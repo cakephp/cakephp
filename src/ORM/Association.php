@@ -37,12 +37,20 @@ use function Cake\Database\Expression\identifier;
  * An Association is a relationship established between two tables and is used
  * to configure and customize the way interconnected records are retrieved.
  *
+ * @template TOptions of \Cake\ORM\AssociationOptions = \Cake\ORM\AssociationOptions
  * @mixin \Cake\ORM\Table
  */
 abstract class Association
 {
     use ConventionsTrait;
     use LocatorAwareTrait;
+
+    /**
+     * Options passed to the association-specific hook.
+     *
+     * @var class-string<TOptions>
+     */
+    public const string OPTIONS_CLASS = AssociationOptions::class;
 
     /**
      * Strategy name to use joins for fetching associated records
@@ -169,15 +177,24 @@ abstract class Association
     /**
      * @param string $alias The name given to the association.
      * @param \Cake\ORM\Table $sourceTable The table on the source side of the association.
-     * @param \Cake\ORM\AssociationOptions|array<string, mixed> $options Association configuration.
+     * @param TOptions|array<string, mixed> $options Association configuration.
+     * @throws \InvalidArgumentException If the options belong to another association type.
      */
     public function __construct(
         string $alias,
         protected Table $sourceTable,
         AssociationOptions|array $options = [],
     ) {
+        $optionsClass = static::OPTIONS_CLASS;
         if (is_array($options)) {
-            $options = AssociationOptions::resolve($options);
+            $options = new $optionsClass()->resolve($options);
+        } elseif (!$options instanceof $optionsClass) {
+            throw new InvalidArgumentException(sprintf(
+                '%s expects %s, got %s.',
+                static::class,
+                $optionsClass,
+                $options::class,
+            ));
         }
 
         $this->className = $options->className ?? $this->className ?? $alias;
@@ -604,6 +621,8 @@ abstract class Association
 
     /**
      * Apply association-specific settings, including custom keys in `$options->extra`.
+     *
+     * @param TOptions $options The options for this association type.
      */
     protected function options(AssociationOptions $options): void
     {
