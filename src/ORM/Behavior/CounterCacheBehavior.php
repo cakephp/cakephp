@@ -16,13 +16,14 @@ declare(strict_types=1);
  */
 namespace Cake\ORM\Behavior;
 
-use ArrayObject;
 use Cake\Datasource\EntityInterface;
 use Cake\Event\EventInterface;
 use Cake\ORM\Association;
 use Cake\ORM\Association\BelongsTo;
 use Cake\ORM\Behavior;
+use Cake\ORM\DeleteOptions;
 use Cake\ORM\Query\SelectQuery;
+use Cake\ORM\SaveOptions;
 use Closure;
 
 use function Cake\Database\Expression\{equals, func};
@@ -121,11 +122,10 @@ class CounterCacheBehavior extends Behavior
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event The beforeSave event that was fired
      * @param \Cake\Datasource\EntityInterface $entity The entity that is going to be saved
-     * @param \ArrayObject<string, mixed> $options The options for the query
      */
-    public function beforeSave(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
+    public function beforeSave(EventInterface $event, EntityInterface $entity, SaveOptions $options): void
     {
-        if (isset($options['ignoreCounterCache']) && $options['ignoreCounterCache'] === true) {
+        if (($options->extra['ignoreCounterCache'] ?? false) === true) {
             return;
         }
 
@@ -162,11 +162,10 @@ class CounterCacheBehavior extends Behavior
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event The afterSave event that was fired.
      * @param \Cake\Datasource\EntityInterface $entity The entity that was saved.
-     * @param \ArrayObject<string, mixed> $options The options for the query
      */
-    public function afterSave(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
+    public function afterSave(EventInterface $event, EntityInterface $entity, SaveOptions $options): void
     {
-        if (isset($options['ignoreCounterCache']) && $options['ignoreCounterCache'] === true) {
+        if (($options->extra['ignoreCounterCache'] ?? false) === true) {
             return;
         }
 
@@ -181,11 +180,10 @@ class CounterCacheBehavior extends Behavior
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event The afterDelete event that was fired.
      * @param \Cake\Datasource\EntityInterface $entity The entity that was deleted.
-     * @param \ArrayObject<string, mixed> $options The options for the query
      */
-    public function afterDelete(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
+    public function afterDelete(EventInterface $event, EntityInterface $entity, DeleteOptions $options): void
     {
-        if (isset($options['ignoreCounterCache']) && $options['ignoreCounterCache'] === true) {
+        if (($options->extra['ignoreCounterCache'] ?? false) === true) {
             return;
         }
 

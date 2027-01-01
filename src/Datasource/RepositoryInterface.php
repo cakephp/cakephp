@@ -159,9 +159,21 @@ interface RepositoryInterface
      * of any error.
      *
      * @param \Cake\Datasource\EntityInterface $entity the entity to be saved
-     * @param array<string, mixed> $options The options to use when saving.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Non-null named arguments take precedence over matching keys in this array.
+     * @param bool|null $atomic Wrap the operation in a transaction.
+     * @param array|string|bool|null $associated Associations to save. Defaults to all direct associations.
+     * @param bool|null $checkRules Check application rules.
+     * @param bool|null $checkExisting Check whether a new entity with a primary key already exists.
      */
-    public function save(EntityInterface $entity, array $options = []): EntityInterface|false;
+    public function save(
+        EntityInterface $entity,
+        array $options = [],
+        ?bool $atomic = null,
+        array|string|bool|null $associated = null,
+        ?bool $checkRules = null,
+        ?bool $checkExisting = null,
+    ): EntityInterface|false;
 
     /**
      * Delete a single entity.
@@ -170,10 +182,18 @@ interface RepositoryInterface
      * based on the 'dependent' option used when defining the association.
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to remove.
-     * @param array<string, mixed> $options The options for the delete.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Non-null named arguments take precedence over matching keys in this array.
+     * @param bool|null $atomic Wrap the operation in a transaction.
+     * @param bool|null $checkRules Check application rules.
      * @return bool success
      */
-    public function delete(EntityInterface $entity, array $options = []): bool;
+    public function delete(
+        EntityInterface $entity,
+        array $options = [],
+        ?bool $atomic = null,
+        ?bool $checkRules = null,
+    ): bool;
 
     /**
      * This creates a new entity object.

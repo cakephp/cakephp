@@ -18,6 +18,7 @@ namespace Cake\ORM;
 
 use ArrayObject;
 use Cake\Datasource\EntityInterface;
+use Cake\Datasource\PersistenceOptions;
 use Cake\Event\EventInterface;
 use Cake\ORM\Query\SelectQuery;
 use Cake\Validation\Validator;
@@ -86,9 +87,8 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity The entity to be saved.
-     * @param \ArrayObject<string, mixed> $options
      */
-    public function beforeSave(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
+    public function beforeSave(EventInterface $event, EntityInterface $entity, SaveOptions $options): void
     {
     }
 
@@ -97,9 +97,8 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity Saved entity.
-     * @param \ArrayObject<string, mixed> $options
      */
-    public function afterSave(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
+    public function afterSave(EventInterface $event, EntityInterface $entity, SaveOptions $options): void
     {
     }
 
@@ -111,9 +110,8 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity Saved entity.
-     * @param \ArrayObject<string, mixed> $options
      */
-    public function afterSaveCommit(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
+    public function afterSaveCommit(EventInterface $event, EntityInterface $entity, SaveOptions $options): void
     {
     }
 
@@ -124,9 +122,8 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity Entity to be deleted.
-     * @param \ArrayObject<string, mixed> $options
      */
-    public function beforeDelete(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
+    public function beforeDelete(EventInterface $event, EntityInterface $entity, DeleteOptions $options): void
     {
     }
 
@@ -135,9 +132,8 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity Deleted entity.
-     * @param \ArrayObject<string, mixed> $options
      */
-    public function afterDelete(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
+    public function afterDelete(EventInterface $event, EntityInterface $entity, DeleteOptions $options): void
     {
     }
 
@@ -149,9 +145,8 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity Deleted entity.
-     * @param \ArrayObject<string, mixed> $options
      */
-    public function afterDeleteCommit(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
+    public function afterDeleteCommit(EventInterface $event, EntityInterface $entity, DeleteOptions $options): void
     {
     }
 
@@ -161,12 +156,12 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity The entity to be saved.
-     * @param \ArrayObject<string, mixed> $options
+     * @param \Cake\Datasource\PersistenceOptions|\ArrayObject<string, mixed> $options
      */
     public function beforeRules(
         EventInterface $event,
         EntityInterface $entity,
-        ArrayObject $options,
+        PersistenceOptions|ArrayObject $options,
         string $operation,
     ): void {
     }
@@ -177,12 +172,12 @@ trait TableEventsTrait
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Model event.
      * @param \Cake\Datasource\EntityInterface $entity The entity to be saved.
-     * @param \ArrayObject<string, mixed> $options
+     * @param \Cake\Datasource\PersistenceOptions|\ArrayObject<string, mixed> $options
      */
     public function afterRules(
         EventInterface $event,
         EntityInterface $entity,
-        ArrayObject $options,
+        PersistenceOptions|ArrayObject $options,
         bool $result,
         string $operation,
     ): void {

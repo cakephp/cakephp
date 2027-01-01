@@ -25,6 +25,7 @@ use Cake\Event\EventInterface;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Marshaller;
 use Cake\ORM\Query\SelectQuery;
+use Cake\ORM\SaveOptions;
 use Cake\ORM\Table;
 
 use function Cake\Core\pluginSplit;
@@ -340,13 +341,12 @@ class ShadowTableStrategy implements TranslateStrategyInterface
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event The beforeSave event that was fired.
      * @param \Cake\Datasource\EntityInterface $entity The entity that is going to be saved.
-     * @param \ArrayObject<string, mixed> $options the options passed to the save method.
      */
-    public function beforeSave(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
+    public function beforeSave(EventInterface $event, EntityInterface $entity, SaveOptions $options): void
     {
         $locale = $entity->has('_locale') ? $entity->get('_locale') : $this->getLocale();
         $newOptions = [$this->translationTable->getAlias() => ['validate' => false]];
-        $options['associated'] = $newOptions + $options['associated'];
+        $options->associated = $newOptions + $options->associationsToSave($this->table->associations());
 
         // Check early if empty translations are present in the entity.
         // If this is the case, unset them to prevent persistence.

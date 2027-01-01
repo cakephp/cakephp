@@ -67,26 +67,26 @@ use ReflectionMethod;
  *   Fired when the rules checking object for the table is being built. You can use this
  *   callback to add more rules to the set.
  *
- * - `beforeRules(EventInterface $event, EntityInterface $entity, ArrayObject $options, $operation)`
+ * - `beforeRules(EventInterface $event, EntityInterface $entity, PersistenceOptions|ArrayObject $options, $operation)`
  *   Fired before an entity is validated using by a rules checker. By stopping this event,
  *   you can return the final value of the rules checking operation.
  *
- * - `afterRules(EventInterface $event, EntityInterface $entity, ArrayObject $options, bool $result, $operation)`
+ * - `afterRules(EventInterface $event, EntityInterface $entity, PersistenceOptions|ArrayObject $options, bool $result, $operation)`
  *   Fired after the rules have been checked on the entity. By stopping this event,
  *   you can return the final value of the rules checking operation.
  *
- * - `beforeSave(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
+ * - `beforeSave(EventInterface $event, EntityInterface $entity, SaveOptions $options)`
  *   Fired before each entity is saved. Stopping this event will abort the save
  *   operation. When the event is stopped the result of the event will be returned.
  *
- * - `afterSave(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
+ * - `afterSave(EventInterface $event, EntityInterface $entity, SaveOptions $options)`
  *   Fired after an entity is saved.
  *
- * - `beforeDelete(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
+ * - `beforeDelete(EventInterface $event, EntityInterface $entity, DeleteOptions $options)`
  *   Fired before an entity is deleted. By stopping this event you will abort
  *   the delete operation.
  *
- * - `afterDelete(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
+ * - `afterDelete(EventInterface $event, EntityInterface $entity, DeleteOptions $options)`
  *   Fired after an entity has been deleted.
  *
  * In addition to the core events, behaviors can respond to any

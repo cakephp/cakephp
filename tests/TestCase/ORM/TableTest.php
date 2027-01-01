@@ -43,6 +43,7 @@ use Cake\ORM\Association\HasMany;
 use Cake\ORM\Association\HasOne;
 use Cake\ORM\AssociationCollection;
 use Cake\ORM\BehaviorRegistry;
+use Cake\ORM\DeleteOptions;
 use Cake\ORM\Entity;
 use Cake\ORM\Exception\MissingBehaviorException;
 use Cake\ORM\Exception\MissingEntityException;
@@ -54,6 +55,7 @@ use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Query\UpdateQuery;
 use Cake\ORM\ResultSet;
 use Cake\ORM\RulesChecker;
+use Cake\ORM\SaveOptions;
 use Cake\ORM\Table;
 use Cake\ORM\TableRegistry;
 use Cake\TestSuite\TestCase;
@@ -65,6 +67,7 @@ use Mockery;
 use PDOException;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use RuntimeException;
 use TestApp\Model\Entity\Article;
 use TestApp\Model\Entity\ArticlesTag;
@@ -75,6 +78,7 @@ use TestApp\Model\Entity\VirtualUser;
 use TestApp\Model\Table\ArticlesTable;
 use TestApp\Model\Table\UsersTable;
 use TestPlugin\Model\Table\CommentsTable;
+use TypeError;
 
 use function Cake\Database\Expression\{expr, func, greaterThan, greaterThanOrEquals, identifier, in, lessThan};
 
@@ -2265,7 +2269,7 @@ class TableTest extends TestCase
         $this->assertTrue($entity->isNew());
 
         $table->expects($this->never())->method('exists');
-        $this->assertSame($entity, $table->save($entity, ['checkExisting' => false]));
+        $this->assertSame($entity, $table->save($entity, checkExisting: false));
     }
 
     /**
@@ -2312,8 +2316,180 @@ class TableTest extends TestCase
         $this->assertSame('foo', $row->get('password'));
     }
 
+    public function testNamedSaveOptionsOverrideArrayAndReachCallbacks(): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $entity = new Entity(['name' => 'New author']);
+        $table->rulesChecker()->addCreate(fn(): bool => false);
+        $seen = null;
+        $table->getEventManager()->on(
+            'Model.beforeSave',
+            function (EventInterface $event, EntityInterface $entity, SaveOptions $options) use (&$seen): void {
+                $this->assertFalse($options->atomic);
+                $this->assertFalse($options->checkRules);
+                $this->assertFalse($options->checkExisting);
+                $this->assertSame([], $options->associated);
+                $this->assertSame(['extra' => 'custom', 'source' => 'import'], $options->extra);
+                $seen = $options;
+            },
+        );
+
+        $saved = $table->saveOrFail(
+            $entity,
+            ['atomic' => true, 'associated' => true, 'checkRules' => true, 'extra' => 'custom', 'source' => 'import'],
+            atomic: false,
+            associated: [],
+            checkRules: false,
+            checkExisting: false,
+        );
+        $this->assertSame($entity, $saved);
+        $this->assertInstanceOf(SaveOptions::class, $seen);
+    }
+
+    public function testBeforeSaveCanDisableAssociatedSaves(): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $author = $table->get(1);
+        $article = new Entity(['title' => 'Unsaved']);
+        $author->articles = [$article];
+        $table->getEventManager()->on(
+            'Model.beforeSave',
+            function (EventInterface $event, EntityInterface $entity, SaveOptions $options): void {
+                $this->assertSame(['Articles' => []], $options->associated);
+                $options->associated = false;
+            },
+        );
+
+        $this->assertSame($author, $table->save($author, associated: 'Articles'));
+        $this->assertTrue($article->isNew());
+        $this->assertFalse($table->Articles->exists(['title' => 'Unsaved']));
+    }
+
+    #[TestWith([false])]
+    #[TestWith([null])]
+    #[TestWith([0])]
+    #[TestWith(['0'])]
+    public function testLegacyPersistenceOptions(bool|int|string|null $checkRules): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $entity = new Entity(['name' => 'New author']);
+        $table->rulesChecker()->add(fn(): bool => false);
+        $table->rulesChecker()->addDelete(fn(): bool => false);
+        $options = ['atomic' => false, 'checkRules' => $checkRules];
+        $this->assertSame($entity, $table->save($entity, $options + ['associated' => false]));
+        $this->assertTrue($table->delete($entity, $options));
+    }
+
+    #[TestWith(['atomic'])]
+    #[TestWith(['associated'])]
+    public function testSaveLegacyNullOptionCannotEnableWrites(string $key): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $entity = new Entity(['name' => 'Unsaved author']);
+
+        $this->expectException(TypeError::class);
+        try {
+            $table->save($entity, [$key => null]);
+        } finally {
+            $this->assertFalse($table->exists(['name' => 'Unsaved author']));
+        }
+    }
+
+    public function testDeleteLegacyNullAtomicCannotEnableWrites(): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $entity = $table->get(1);
+
+        $this->expectException(TypeError::class);
+        try {
+            $table->delete($entity, ['atomic' => null]);
+        } finally {
+            $this->assertTrue($table->exists(['id' => 1]));
+        }
+    }
+
+    #[TestWith([null])]
+    #[TestWith([0])]
+    #[TestWith(['0'])]
+    public function testSaveLegacyCheckExistingKeepsInsertSemantics(int|string|null $checkExisting): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $original = $table->get(1);
+        $entity = new Entity(['id' => 1, 'name' => 'Replacement']);
+        $table->rulesChecker()->addCreate(fn(): bool => false);
+
+        $this->assertFalse($table->save($entity, ['checkExisting' => $checkExisting]));
+        $this->assertTrue($entity->isNew());
+        $this->assertSame($original->name, $table->get(1)->name);
+    }
+
+    public function testSaveManyLegacyNestedCheckRules(): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $table->Articles->rulesChecker()->addCreate(fn(): bool => false);
+        $authors = [
+            new Entity(['name' => 'First']),
+            new Entity(['name' => 'Second', 'articles' => [new Entity(['title' => 'Nested article'])]]),
+        ];
+
+        $saved = $table->saveMany($authors, associated: ['Articles' => ['checkRules' => 0]]);
+        $this->assertSame($authors, $saved);
+        $this->assertTrue($table->Articles->exists(['title' => 'Nested article']));
+    }
+
+    public function testNamedDeleteOptionsOverrideArrayAndReachCallbacks(): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $table->rulesChecker()->addDelete(fn(): bool => false);
+        $entity = $table->get(1);
+        $seen = null;
+        $table->getEventManager()->on(
+            'Model.beforeDelete',
+            function (EventInterface $event, EntityInterface $entity, DeleteOptions $options) use (&$seen): void {
+                $this->assertFalse($options->atomic);
+                $this->assertFalse($options->checkRules);
+                $this->assertSame(['extra' => 'custom'], $options->extra);
+                $seen = $options;
+            },
+        );
+        $table->deleteOrFail(
+            $entity,
+            ['atomic' => false, 'checkRules' => true, 'extra' => 'custom'],
+            checkRules: false,
+        );
+        $this->assertInstanceOf(DeleteOptions::class, $seen);
+    }
+
+    public function testNamedBulkPersistenceOptions(): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $table->rulesChecker()->add(fn(): bool => false);
+        $table->rulesChecker()->addDelete(fn(): bool => false);
+        $first = [new Entity(['name' => 'First'])];
+        $second = [new Entity(['name' => 'Second'])];
+
+        $this->assertSame($first, $table->saveMany($first, checkRules: false));
+        $this->assertSame($second, $table->saveManyOrFail($second, checkRules: false));
+        $this->assertSame($first, $table->deleteMany($first, checkRules: false));
+        $table->deleteManyOrFail($second, checkRules: false);
+        $this->assertFalse($table->exists(['id' => $second[0]->id]));
+    }
+
+    public function testFindOrCreateForwardsNamedSaveOptions(): void
+    {
+        $table = $this->getTableLocator()->get('Authors');
+        $table->rulesChecker()->addCreate(fn(): bool => false);
+        $author = $table->findOrCreate(
+            ['name' => 'New author'],
+            options: ['checkRules' => true],
+            checkRules: false,
+        );
+        $this->assertSame('New author', $author->name);
+        $this->assertFalse($author->isNew());
+    }
+
     /**
-     * Tests that it is possible to modify the options array in beforeSave
+     * Tests that it is possible to modify the options in beforeSave
      */
     public function testBeforeSaveModifyOptions(): void
     {
@@ -2325,10 +2501,10 @@ class TableTest extends TestCase
             'updated' => new DateTime('2013-10-10 00:00'),
         ]);
         $listener1 = function ($event, $entity, $options): void {
-            $options['crazy'] = true;
+            $options->extra['crazy'] = true;
         };
         $listener2 = function ($event, $entity, $options): void {
-            $this->assertTrue($options['crazy']);
+            $this->assertTrue($options->extra['crazy']);
         };
         $table->getEventManager()->on('Model.beforeSave', $listener1);
         $table->getEventManager()->on('Model.beforeSave', $listener2);
@@ -2457,7 +2633,7 @@ class TableTest extends TestCase
         };
         $table->getEventManager()->on('Model.afterSaveCommit', $listenerAfterCommit);
 
-        $this->assertSame($data, $table->save($data, ['atomic' => false]));
+        $this->assertSame($data, $table->save($data, atomic: false));
         $this->assertEquals($data->id, self::$nextUserId);
         $this->assertTrue($called);
         $this->assertTrue($calledAfterCommit);
@@ -2594,7 +2770,7 @@ class TableTest extends TestCase
         $table->getEventManager()->on('Model.afterSaveCommit', $listener);
 
         $this->connection->begin();
-        $this->assertSame($data, $table->save($data, ['atomic' => false]));
+        $this->assertSame($data, $table->save($data, atomic: false));
         $this->assertFalse($called);
         $this->connection->commit();
     }
@@ -3112,27 +3288,32 @@ class TableTest extends TestCase
     /**
      * Test saveMany() with failed save due to an exception
      */
-    public function testSaveManyFailedWithException(): void
+    #[TestWith([Exception::class])]
+    #[TestWith([TypeError::class])]
+    public function testSaveManyFailedWithException(string $error): void
     {
         $table = $this->getTableLocator()
             ->get('authors');
+        $expectedCount = $table->find()->count();
         $entities = [
             new Entity(['name' => 'mark']),
             new Entity(['name' => 'jose']),
         ];
 
-        $table->getEventManager()->on('Model.beforeSave', function (EventInterface $event, EntityInterface $entity): void {
+        $table->getEventManager()->on('Model.beforeSave', function (EventInterface $event, EntityInterface $entity) use ($error): void {
             if ($entity->name === 'jose') {
-                throw new Exception('Oh noes');
+                throw new $error('Oh noes');
             }
         });
 
-        $this->expectException(Exception::class);
+        $this->expectException($error);
 
         try {
             $table->saveMany($entities);
         } finally {
+            $this->assertSame($expectedCount, $table->find()->count());
             foreach ($entities as $entity) {
+                $this->assertNull($entity->id);
                 $this->assertTrue($entity->isNew());
             }
         }
@@ -3229,7 +3410,7 @@ class TableTest extends TestCase
             ],
         ]);
 
-        $result = $Articles->save($article, ['associated' => ['Comments']]);
+        $result = $Articles->save($article, associated: ['Comments']);
         $this->assertFalse($result);
 
         // There should be errors here, due to comment not being savable.
@@ -3437,7 +3618,7 @@ class TableTest extends TestCase
     public function testDeleteCallbacks(): void
     {
         $entity = new Entity(['id' => 1, 'name' => 'mark']);
-        $options = new ArrayObject(['atomic' => true, 'checkRules' => false, '_primary' => true]);
+        $options = new DeleteOptions(checkRules: false);
 
         $mock = Mockery::mock(EventManager::class);
 
@@ -3476,7 +3657,7 @@ class TableTest extends TestCase
 
         $table = $this->getTableLocator()->get('users', ['eventManager' => $mock]);
         $entity->setNew(false);
-        $table->delete($entity, ['checkRules' => false]);
+        $table->delete($entity, checkRules: false);
     }
 
     /**
@@ -3501,7 +3682,7 @@ class TableTest extends TestCase
         };
         $table->getEventManager()->on('Model.afterDeleteCommit', $listenerAfterCommit);
 
-        $table->delete($data, ['atomic' => false]);
+        $table->delete($data, atomic: false);
         $this->assertTrue($called);
         $this->assertTrue($calledAfterCommit);
     }
@@ -3550,7 +3731,7 @@ class TableTest extends TestCase
 
         $table = $this->getTableLocator()->get('users', ['eventManager' => $mock]);
         $entity->setNew(false);
-        $result = $table->delete($entity, ['checkRules' => false]);
+        $result = $table->delete($entity, checkRules: false);
         $this->assertFalse($result);
     }
 
@@ -3569,7 +3750,7 @@ class TableTest extends TestCase
 
         $table = $this->getTableLocator()->get('users', ['eventManager' => $mock]);
         $entity->setNew(false);
-        $result = $table->delete($entity, ['checkRules' => false]);
+        $result = $table->delete($entity, checkRules: false);
         $this->assertTrue($result);
     }
 
@@ -4475,13 +4656,11 @@ class TableTest extends TestCase
 
         $tags->expects($this->never())->method('insert');
 
-        $this->assertSame($entity, $articles->save($entity, [
-            'associated' => [
-                'authors' => [],
-                'authors.supervisors' => [
-                    'atomic' => false,
-                    'associated' => false,
-                ],
+        $this->assertSame($entity, $articles->save($entity, associated: [
+            'authors' => [],
+            'authors.supervisors' => [
+                'atomic' => false,
+                'associated' => false,
             ],
         ]));
     }
@@ -4537,13 +4716,11 @@ class TableTest extends TestCase
             ->with($entity->author->supervisor, ['name' => 'Marc'])
             ->willReturn($entity->author->supervisor);
 
-        $this->assertSame($entity, $articles->save($entity, [
-            'associated' => [
-                'authors' => [
-                    'supervisors' => [
-                        'atomic' => false,
-                        'associated' => false,
-                    ],
+        $this->assertSame($entity, $articles->save($entity, associated: [
+            'authors' => [
+                'supervisors' => [
+                    'atomic' => false,
+                    'associated' => false,
                 ],
             ],
         ]));
@@ -5288,8 +5465,8 @@ class TableTest extends TestCase
         $actualOptions = null;
         $tags->junction()->getEventManager()->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (&$actualOptions): void {
-                $actualOptions = $options->getArrayCopy();
+            function (EventInterface $event, EntityInterface $entity, DeleteOptions $options) use (&$actualOptions): void {
+                $actualOptions = $options->toArray();
             },
         );
 
@@ -5322,8 +5499,8 @@ class TableTest extends TestCase
         $actualOptions = null;
         $tags->junction()->getEventManager()->on(
             'Model.beforeSave',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (&$actualOptions): void {
-                $actualOptions = $options->getArrayCopy();
+            function (EventInterface $event, EntityInterface $entity, SaveOptions $options) use (&$actualOptions): void {
+                $actualOptions = $options->toArray();
             },
         );
 
@@ -5358,8 +5535,8 @@ class TableTest extends TestCase
         $actualOptions = null;
         $tags->junction()->getEventManager()->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (&$actualOptions): void {
-                $actualOptions = $options->getArrayCopy();
+            function (EventInterface $event, EntityInterface $entity, DeleteOptions $options) use (&$actualOptions): void {
+                $actualOptions = $options->toArray();
             },
         );
 
@@ -5389,14 +5566,14 @@ class TableTest extends TestCase
         $actualDeleteOptions = null;
         $tags->junction()->getEventManager()->on(
             'Model.beforeSave',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (&$actualSaveOptions): void {
-                $actualSaveOptions = $options->getArrayCopy();
+            function (EventInterface $event, EntityInterface $entity, SaveOptions $options) use (&$actualSaveOptions): void {
+                $actualSaveOptions = $options->toArray();
             },
         );
         $tags->junction()->getEventManager()->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (&$actualDeleteOptions): void {
-                $actualDeleteOptions = $options->getArrayCopy();
+            function (EventInterface $event, EntityInterface $entity, DeleteOptions $options) use (&$actualDeleteOptions): void {
+                $actualDeleteOptions = $options->toArray();
             },
         );
 
@@ -5447,8 +5624,8 @@ class TableTest extends TestCase
         $actualOptions = null;
         $articles->getTarget()->getEventManager()->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (&$actualOptions): void {
-                $actualOptions = $options->getArrayCopy();
+            function (EventInterface $event, EntityInterface $entity, DeleteOptions $options) use (&$actualOptions): void {
+                $actualOptions = $options->toArray();
             },
         );
 
@@ -5482,8 +5659,8 @@ class TableTest extends TestCase
         $actualOptions = null;
         $articles->getTarget()->getEventManager()->on(
             'Model.beforeSave',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (&$actualOptions): void {
-                $actualOptions = $options->getArrayCopy();
+            function (EventInterface $event, EntityInterface $entity, SaveOptions $options) use (&$actualOptions): void {
+                $actualOptions = $options->toArray();
             },
         );
 
@@ -5524,8 +5701,8 @@ class TableTest extends TestCase
         $actualOptions = null;
         $articles->getTarget()->getEventManager()->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (&$actualOptions): void {
-                $actualOptions = $options->getArrayCopy();
+            function (EventInterface $event, EntityInterface $entity, DeleteOptions $options) use (&$actualOptions): void {
+                $actualOptions = $options->toArray();
             },
         );
 
@@ -5559,14 +5736,14 @@ class TableTest extends TestCase
         $actualDeleteOptions = null;
         $articles->getTarget()->getEventManager()->on(
             'Model.beforeSave',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (&$actualSaveOptions): void {
-                $actualSaveOptions = $options->getArrayCopy();
+            function (EventInterface $event, EntityInterface $entity, SaveOptions $options) use (&$actualSaveOptions): void {
+                $actualSaveOptions = $options->toArray();
             },
         );
         $articles->getTarget()->getEventManager()->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (&$actualDeleteOptions): void {
-                $actualDeleteOptions = $options->getArrayCopy();
+            function (EventInterface $event, EntityInterface $entity, DeleteOptions $options) use (&$actualDeleteOptions): void {
+                $actualDeleteOptions = $options->toArray();
             },
         );
 
@@ -5619,8 +5796,8 @@ class TableTest extends TestCase
         $actualOptions = null;
         $tags->junction()->getEventManager()->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (&$actualOptions): void {
-                $actualOptions = $options->getArrayCopy();
+            function (EventInterface $event, EntityInterface $entity, DeleteOptions $options) use (&$actualOptions): void {
+                $actualOptions = $options->toArray();
             },
         );
 
@@ -5649,8 +5826,8 @@ class TableTest extends TestCase
         $actualOptions = null;
         $articles->getTarget()->getEventManager()->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (&$actualOptions): void {
-                $actualOptions = $options->getArrayCopy();
+            function (EventInterface $event, EntityInterface $entity, DeleteOptions $options) use (&$actualOptions): void {
+                $actualOptions = $options->toArray();
             },
         );
 
@@ -6136,6 +6313,44 @@ class TableTest extends TestCase
         $this->assertSame('Set Defaults Here', $article->title);
     }
 
+    #[TestWith([null, null, null])]
+    #[TestWith([0, null, 0])]
+    #[TestWith([false, null, false])]
+    #[TestWith([true, null, true])]
+    #[TestWith([true, false, false])]
+    #[TestWith([false, true, true])]
+    public function testFindOrCreateDefaultsOption(
+        bool|int|null $legacy,
+        ?bool $named,
+        bool|int|null $expected,
+    ): void {
+        $table = $this->getTableLocator()->get('Articles');
+        $events = [];
+        foreach (['beforeSave', 'afterSaveCommit'] as $name) {
+            $table->getEventManager()->on(
+                'Model.' . $name,
+                function (EventInterface $event, EntityInterface $entity, SaveOptions $options) use (&$events, $name): void {
+                    $events[$name] = $options->toArray();
+                },
+            );
+        }
+
+        $article = $table->findOrCreate(
+            ['title' => 'New article', 'published' => 'Y'],
+            function (EntityInterface $article): void {
+                $article->set('title', 'Created article');
+            },
+            ['defaults' => $legacy, 'source' => 'import'],
+            defaults: $named,
+        );
+
+        $this->assertSame($expected ? 'Y' : null, $article->published);
+        $this->assertArrayNotHasKey('defaults', $events['beforeSave']);
+        $this->assertArrayHasKey('defaults', $events['afterSaveCommit']);
+        $this->assertSame($expected, $events['afterSaveCommit']['defaults']);
+        $this->assertSame('import', $events['afterSaveCommit']['source']);
+    }
+
     /**
      * Test that findOrCreate options disable defaults.
      */
@@ -6146,7 +6361,7 @@ class TableTest extends TestCase
         $article = $articles->findOrCreate(['title' => 'A New Article', 'published' => 'Y'], function ($article): void {
             $this->assertInstanceOf(EntityInterface::class, $article);
             $article->title = 'A Different Title';
-        }, ['defaults' => false]);
+        }, defaults: false);
         $this->assertFalse($article->isNew());
         $this->assertNotNull($article->id);
         $this->assertSame('A Different Title', $article->title);
@@ -6159,7 +6374,7 @@ class TableTest extends TestCase
     public function testFindOrCreateTransactions(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $articles->getEventManager()->on('Model.afterSaveCommit', function (EventInterface $event, EntityInterface $entity, ArrayObject $options): void {
+        $articles->getEventManager()->on('Model.afterSaveCommit', function (EventInterface $event, EntityInterface $entity, SaveOptions $options): void {
             $entity->afterSaveCommit = true;
         });
 
@@ -6193,7 +6408,7 @@ class TableTest extends TestCase
             $this->assertInstanceOf(EntityInterface::class, $article);
             $this->assertFalse($this->connection->inTransaction());
             $article->title = 'Success';
-        }, ['atomic' => false]);
+        }, atomic: false);
         $this->assertFalse($article->isNew());
         $this->assertNotNull($article->id);
         $this->assertSame('Success', $article->title);
@@ -6527,14 +6742,14 @@ class TableTest extends TestCase
         );
         $eventManager->on(
             'Model.beforeRules',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options, $operation) use (&$beforeRulesCount): void {
+            function (EventInterface $event, EntityInterface $entity, SaveOptions $options, $operation) use (&$beforeRulesCount): void {
                 $this->assertIsString($operation);
                 $beforeRulesCount++;
             },
         );
         $eventManager->on(
             'Model.afterRules',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options, $result, $operation) use (&$afterRulesCount): void {
+            function (EventInterface $event, EntityInterface $entity, SaveOptions $options, $result, $operation) use (&$afterRulesCount): void {
                 $this->assertIsBool($result);
                 $this->assertIsString($operation);
                 $afterRulesCount++;
@@ -6542,13 +6757,13 @@ class TableTest extends TestCase
         );
         $eventManager->on(
             'Model.beforeSave',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (&$beforeSaveCount): void {
+            function (EventInterface $event, EntityInterface $entity, SaveOptions $options) use (&$beforeSaveCount): void {
                 $beforeSaveCount++;
             },
         );
         $eventManager->on(
             'Model.afterSave',
-            $afterSaveCallback = function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (&$afterSaveCount): void {
+            $afterSaveCallback = function (EventInterface $event, EntityInterface $entity, SaveOptions $options) use (&$afterSaveCount): void {
                 $afterSaveCount++;
             },
         );
@@ -6563,17 +6778,17 @@ class TableTest extends TestCase
         $afterDeleteCount = 0;
         $eventManager->on(
             'Model.beforeDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (&$beforeDeleteCount): void {
+            function (EventInterface $event, EntityInterface $entity, DeleteOptions $options) use (&$beforeDeleteCount): void {
                 $beforeDeleteCount++;
             },
         );
         $eventManager->on(
             'Model.afterDelete',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options) use (&$afterDeleteCount): void {
+            function (EventInterface $event, EntityInterface $entity, DeleteOptions $options) use (&$afterDeleteCount): void {
                 $afterDeleteCount++;
             },
         );
-        $this->assertTrue($table->delete($entity, ['checkRules' => false]));
+        $this->assertTrue($table->delete($entity, checkRules: false));
         $this->assertSame(1, $beforeDeleteCount);
         $this->assertSame(1, $afterDeleteCount);
     }
