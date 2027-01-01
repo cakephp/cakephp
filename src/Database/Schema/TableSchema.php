@@ -826,8 +826,7 @@ class TableSchema implements TableSchemaInterface, SqlGeneratorInterface
                 $constraint->getReferencedTable(),
                 $constraint->getReferencedColumns(),
             ];
-            // If there is only one referenced column, we return it as a string.
-            // TODO this should be deprecated, but I don't know how to warn about it.
+            // Preserve the string form expected by callers of the array-based constraint API.
             if (count($data['references'][1]) === 1) {
                 $data['references'][1] = $data['references'][1][0];
             }

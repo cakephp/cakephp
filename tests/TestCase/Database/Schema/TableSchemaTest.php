@@ -379,7 +379,6 @@ class TableSchemaTest extends TestCase
         $this->assertSame($result, $table);
         $this->assertEquals(['primary'], $table->constraints());
 
-        // TODO make the constraint name work for postgres_name too.
         $primary = $table->constraint('primary');
         $this->assertSame('postgres_name', $primary->getName(), 'constraint objects should preserve the name');
     }

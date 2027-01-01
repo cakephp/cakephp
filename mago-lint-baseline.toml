@@ -55,39 +55,9 @@ message = "Variable assignment can be inlined into the return statement."
 count = 1
 
 [[issues]]
-file = "src/Controller/ControllerFactory.php"
-code = "tagged-todo"
-message = "TODO should be tagged with (@username) or (#issue)."
-count = 1
-
-[[issues]]
 file = "src/Database/Driver/Sqlite.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
-count = 1
-
-[[issues]]
-file = "src/Database/Schema/Index.php"
-code = "tagged-todo"
-message = "TODO should be tagged with (@username) or (#issue)."
-count = 1
-
-[[issues]]
-file = "src/Database/Schema/MysqlSchemaDialect.php"
-code = "tagged-todo"
-message = "TODO should be tagged with (@username) or (#issue)."
-count = 2
-
-[[issues]]
-file = "src/Database/Schema/SqliteSchemaDialect.php"
-code = "tagged-todo"
-message = "TODO should be tagged with (@username) or (#issue)."
-count = 1
-
-[[issues]]
-file = "src/Database/Schema/TableSchema.php"
-code = "tagged-todo"
-message = "TODO should be tagged with (@username) or (#issue)."
 count = 1
 
 [[issues]]
@@ -238,12 +208,6 @@ count = 3
 file = "tests/TestCase/Core/Attribute/Configure/FakeClient.php"
 code = "sensitive-parameter"
 message = "Parameters that may contain sensitive information should be marked with the `#[SensitiveParameter]` attribute."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Database/Schema/TableSchemaTest.php"
-code = "tagged-todo"
-message = "TODO should be tagged with (@username) or (#issue)."
 count = 1
 
 [[issues]]
