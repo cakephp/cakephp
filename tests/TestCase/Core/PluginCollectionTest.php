@@ -222,10 +222,7 @@ class PluginCollectionTest extends TestCase
 
         $out = [];
         foreach ($plugins->with('routes') as $p) {
-            // phpcs:ignore SlevomatCodingStandard.Variables.UnusedVariable.UnusedVariable
-            foreach ($plugins as $i) {
-                // Do nothing, we just need to enumerate the collection
-            }
+            $this->assertSame([$plugin, $pluginThree], iterator_to_array($plugins, false));
             $out[] = $p;
         }
         $this->assertCount(2, $out);
@@ -238,9 +235,7 @@ class PluginCollectionTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
 
         $plugins = new PluginCollection();
-        // phpcs:ignore SlevomatCodingStandard.Variables.UnusedVariable.UnusedVariable
-        foreach ($plugins->with('bad') as $p) {
-        }
+        iterator_to_array($plugins->with('bad'));
     }
 
     public function testFindPathNoConfigureData(): void

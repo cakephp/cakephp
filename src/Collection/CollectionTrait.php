@@ -509,12 +509,9 @@ trait CollectionTrait
      */
     public function first(): mixed
     {
-        $iterator = new LimitIterator($this, 0, 1);
-        foreach ($iterator as $result) {
-            return $result;
-        }
+        $this->rewind();
 
-        return null;
+        return $this->valid() ? $this->current() : null;
     }
 
     /**
@@ -1101,12 +1098,9 @@ trait CollectionTrait
      */
     public function isEmpty(): bool
     {
-        // phpcs:ignore SlevomatCodingStandard.Variables.UnusedVariable.UnusedVariable
-        foreach ($this as $el) {
-            return false;
-        }
+        $this->rewind();
 
-        return true;
+        return !$this->valid();
     }
 
     /**

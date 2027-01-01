@@ -87,7 +87,11 @@ class PoFileParser
         /** @var array<int, string> $stage */
         $stage = [];
 
-        while ($line = fgets($stream)) {
+        while (true) {
+            $line = fgets($stream);
+            if ($line === false) {
+                break;
+            }
             $line = trim($line);
 
             if ($line === '') {

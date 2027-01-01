@@ -20,12 +20,6 @@ count = 6
 
 [[issues]]
 file = "src/Collection/CollectionTrait.php"
-code = "loop-does-not-iterate"
-message = "Loop is unconditionally terminated and will not iterate."
-count = 2
-
-[[issues]]
-file = "src/Collection/CollectionTrait.php"
 code = "no-empty-loop"
 message = "Loop body is empty."
 count = 1
@@ -85,12 +79,6 @@ message = "TODO should be tagged with (@username) or (#issue)."
 count = 2
 
 [[issues]]
-file = "src/Database/Schema/SchemaDialect.php"
-code = "no-assign-in-condition"
-message = "Avoid assignments in conditions."
-count = 2
-
-[[issues]]
 file = "src/Database/Schema/SqliteSchemaDialect.php"
 code = "tagged-todo"
 message = "TODO should be tagged with (@username) or (#issue)."
@@ -122,12 +110,6 @@ count = 1
 
 [[issues]]
 file = "src/Http/Client/Auth/Oauth.php"
-code = "no-assign-in-condition"
-message = "Avoid assignments in conditions."
-count = 1
-
-[[issues]]
-file = "src/Http/Client/Auth/Oauth.php"
 code = "no-empty-loop"
 message = "Loop body is empty."
 count = 1
@@ -148,12 +130,6 @@ count = 1
 file = "src/I18n/DateTime.php"
 code = "inline-variable-return"
 message = "Variable assignment can be inlined into the return statement."
-count = 1
-
-[[issues]]
-file = "src/I18n/Parser/PoFileParser.php"
-code = "no-assign-in-condition"
-message = "Avoid assignments in conditions."
 count = 1
 
 [[issues]]
@@ -185,12 +161,6 @@ file = "src/Utility/Filesystem.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
 count = 6
-
-[[issues]]
-file = "src/Utility/Hash.php"
-code = "no-assign-in-condition"
-message = "Avoid assignments in conditions."
-count = 1
 
 [[issues]]
 file = "src/Utility/Hash.php"
@@ -271,12 +241,6 @@ message = "Parameters that may contain sensitive information should be marked wi
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Core/PluginCollectionTest.php"
-code = "no-empty-loop"
-message = "Loop body is empty."
-count = 2
-
-[[issues]]
 file = "tests/TestCase/Database/Schema/TableSchemaTest.php"
 code = "tagged-todo"
 message = "TODO should be tagged with (@username) or (#issue)."
@@ -322,18 +286,6 @@ count = 1
 file = "tests/test_app/TestApp/Controller/TestController.php"
 code = "mago-cakephp/public-method-underscore"
 message = 'Public method name "_hidden" must not be prefixed with underscore.'
-count = 1
-
-[[issues]]
-file = "tests/test_app/TestApp/Http/Client/http_server.php"
-code = "no-empty-loop"
-message = "Loop body is empty."
-count = 1
-
-[[issues]]
-file = "tests/test_app/TestApp/Http/Client/streaming_server.php"
-code = "no-empty-loop"
-message = "Loop body is empty."
 count = 1
 
 [[issues]]

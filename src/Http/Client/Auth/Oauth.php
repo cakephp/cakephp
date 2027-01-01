@@ -371,7 +371,11 @@ class Oauth implements AuthenticationInterface
     protected function checkSslError(): void
     {
         $error = '';
-        while ($text = openssl_error_string()) {
+        while (true) {
+            $text = openssl_error_string();
+            if ($text === false) {
+                break;
+            }
             $error .= $text;
         }
 

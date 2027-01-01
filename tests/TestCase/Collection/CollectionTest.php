@@ -2117,6 +2117,14 @@ class CollectionTest extends TestCase
         $this->assertEquals($expected, $result);
     }
 
+    public function testFirstDoesNotAdvanceTheIterator(): void
+    {
+        $collection = new Collection(['first' => false, 'second' => true]);
+        $this->assertFalse($collection->first());
+        $this->assertSame('first', $collection->key());
+        $this->assertNull(new Collection([])->first());
+    }
+
     /**
      * Tests the first() method with a traversable non-iterator
      */
