@@ -885,6 +885,58 @@ HTML;
     }
 
     /**
+     * Test that highlight() with html doesn't break entities.
+     *
+     * @param array<string>|string $phrase
+     */
+    #[DataProvider('highlightHtmlEntitiesProvider')]
+    public function testHighlightHtmlEntities(string $text, array|string $phrase, string $expected): void
+    {
+        $options = ['format' => '<b>\1</b>', 'html' => true];
+
+        $this->assertSame($expected, $this->Text->highlight($text, $phrase, $options));
+    }
+
+    /**
+     * @return array<string, array{string, array<string>|string, string}>
+     */
+    public static function highlightHtmlEntitiesProvider(): array
+    {
+        return [
+            'letter in entity' => ['Tom &amp; Pam', 'm', 'To<b>m</b> &amp; Pa<b>m</b>'],
+            'name of entity' => ['5 lt &lt; 6', 'lt', '5 <b>lt</b> &lt; 6'],
+            'decimal entity' => ['it&#039;s 39', '39', 'it&#039;s <b>39</b>'],
+            'hexadecimal entity' => ['it&#x27;s 27', '27', 'it&#x27;s <b>27</b>'],
+            'ampersand' => ['a &amp; b & c', '&', 'a &amp; b <b>&</b> c'],
+            'several phrases' => ['Tom &amp; Pam', ['p', 'tom'], '<b>Tom</b> &amp; <b>P</b>am'],
+            'phrase with entity' => ['R&amp;D and D', 'R&amp;D', '<b>R&amp;D</b> and D'],
+            'phrases with entity' => ['R&amp;D and D', ['r&amp;d', 'and'], '<b>R&amp;D</b> <b>and</b> D'],
+            'entity in attribute' => ['<a title="a &amp; b">b</a>', 'b', '<a title="a &amp; b"><b>b</b></a>'],
+            'not an entity' => ['a &b; c;', 'b', 'a &<b>b</b>; c;'],
+            'phrase like an entity' => ['R&D; sales', 'r&d;', '<b>R&D;</b> sales'],
+            'entity in other case' => ['A&amp;B', 'A&AMP;B', '<b>A&amp;B</b>'],
+            'part of an entity as phrase' => ['a &amp; b', '&amp', 'a &amp; b'],
+            'private use character' => ["\u{E000} &amp; \u{E001}", 'a', "\u{E000} &amp; \u{E001}"],
+        ];
+    }
+
+    /**
+     * Test that highlight() with html doesn't depend on the internal encoding.
+     */
+    public function testHighlightHtmlEntitiesInternalEncoding(): void
+    {
+        $encoding = mb_internal_encoding();
+        mb_internal_encoding('ISO-8859-1');
+        try {
+            $result = $this->Text->highlight('A &amp; B?', 'B', ['format' => '<b>\1</b>', 'html' => true]);
+        } finally {
+            mb_internal_encoding($encoding);
+        }
+
+        $this->assertSame('A &amp; <b>B</b>?', $result);
+    }
+
+    /**
      * testHighlightMulti method
      */
     public function testHighlightMulti(): void

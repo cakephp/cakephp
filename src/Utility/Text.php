@@ -492,7 +492,8 @@ class Text
      * ### Options:
      *
      * - `format` The piece of HTML with that the phrase will be highlighted
-     * - `html` If true, will ignore any HTML tags, ensuring that only the correct text is highlighted
+     * - `html` If true, will ignore any HTML tags and keep HTML entities intact, ensuring that only the
+     *   correct text is highlighted
      * - `regex` A custom regex rule that is used to match words, default is '|$tag|iu'
      * - `limit` A limit, optional, defaults to -1 (none)
      *
@@ -515,34 +516,94 @@ class Text
             'limit' => -1,
         ];
 
+        $marker = '';
+        $format = $options['format'];
+        if ($options['html']) {
+            // Mark the places inside entities, so that no match starts or ends there.
+            $marker = static::unusedCharacter(implode('', [$text, ...(array)$phrase, ...(array)$format]));
+            $text = static::markHtmlEntities($text, $marker);
+        }
+
         if (is_array($phrase)) {
             $replace = [];
             $with = [];
 
             foreach ($phrase as $key => $segment) {
-                $segment = '(' . preg_quote($segment, '|') . ')';
-                if ($options['html']) {
-                    $segment = "(?![^<]+>){$segment}(?![^<]+>)";
-                }
-
-                $with[] = is_array($options['format']) ? $options['format'][$key] : $options['format'];
-                $replace[] = sprintf($options['regex'], $segment);
+                $with[] = is_array($format) ? $format[$key] : $format;
+                $replace[] = sprintf($options['regex'], static::highlightPattern($segment, $marker));
             }
 
-            return (string)preg_replace($replace, $with, $text, $options['limit']);
+            $result = (string)preg_replace($replace, $with, $text, $options['limit']);
+
+            return str_replace($marker, '', $result);
         }
 
-        $phrase = '(' . preg_quote($phrase, '|') . ')';
-        if ($options['html']) {
-            $phrase = "(?![^<]+>){$phrase}(?![^<]+>)";
-        }
-
-        return (string)preg_replace(
-            sprintf($options['regex'], $phrase),
-            $options['format'],
+        $result = (string)preg_replace(
+            sprintf($options['regex'], static::highlightPattern($phrase, $marker)),
+            $format,
             $text,
             $options['limit'],
         );
+
+        return str_replace($marker, '', $result);
+    }
+
+    /**
+     * Get the part of the regular expression that matches a phrase for highlight().
+     *
+     * @param string $phrase The phrase to match.
+     * @param string $marker The character used by markHtmlEntities(), or an empty string when not matching HTML.
+     * @return string
+     */
+    protected static function highlightPattern(string $phrase, string $marker): string
+    {
+        if ($marker === '') {
+            return '(' . preg_quote($phrase, '|') . ')';
+        }
+
+        $phrase = preg_quote(static::markHtmlEntities($phrase, $marker, false), '|');
+        $phrase = str_replace($marker, "(?:{$marker})?", $phrase);
+
+        return "(?<!{$marker})(?![^<]+>)({$phrase})(?!{$marker})(?![^<]+>)";
+    }
+
+    /**
+     * Put a marker between all characters of each HTML entity in a text.
+     *
+     * @param string $text The text to add the markers to.
+     * @param string $marker The character to use as the marker.
+     * @param bool $onlyKnown Whether to skip what only looks like an entity, such as `&D;`.
+     * @return string
+     */
+    protected static function markHtmlEntities(string $text, string $marker, bool $onlyKnown = true): string
+    {
+        return (string)preg_replace_callback(
+            '/&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);/i',
+            function (array $match) use ($marker, $onlyKnown): string {
+                if ($onlyKnown && $match[0] === html_entity_decode($match[0], ENT_HTML5 | ENT_QUOTES, 'UTF-8')) {
+                    return $match[0];
+                }
+
+                return implode($marker, str_split($match[0]));
+            },
+            $text,
+        );
+    }
+
+    /**
+     * Get a private use character that a text doesn't contain.
+     *
+     * @param string $text The text to check.
+     * @return string
+     */
+    protected static function unusedCharacter(string $text): string
+    {
+        $codePoint = 0xE000;
+        do {
+            $character = html_entity_decode('&#' . $codePoint++ . ';', ENT_HTML5, 'UTF-8');
+        } while (str_contains($text, $character));
+
+        return $character;
     }
 
     /**
