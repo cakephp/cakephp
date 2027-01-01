@@ -399,6 +399,22 @@ class I18nTest extends TestCase
     }
 
     /**
+     * Tests the __n() function in a language without plurals when there is no translation
+     */
+    public function testBasicTranslatePluralFunctionUntranslated(): void
+    {
+        I18n::setLocale('ja_JP');
+        $this->assertSame('0 files', __n('{0} file', '{0} files', 0, 0));
+        $this->assertSame('1 file', __n('{0} file', '{0} files', 1, 1));
+        $this->assertSame('5 files', __n('{0} file', '{0} files', 5, 5));
+
+        I18n::setLocale('fr_FR');
+        $this->assertSame('0 file', __n('{0} file', '{0} files', 0, 0));
+        $this->assertSame('1 file', __n('{0} file', '{0} files', 1, 1));
+        $this->assertSame('5 files', __n('{0} file', '{0} files', 5, 5));
+    }
+
+    /**
      * Tests the __d() function
      */
     public function testBasicDomainFunction(): void
