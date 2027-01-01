@@ -9,6 +9,7 @@ use Cake\Container\Argument\ArgumentResolverTrait;
 use Cake\Container\Argument\LiteralArgumentInterface;
 use Cake\Container\ContainerAwareTrait;
 use Cake\Container\Exception\ContainerException;
+use Closure;
 use ReflectionClass;
 
 class Definition implements ArgumentResolverInterface, DefinitionInterface
@@ -120,6 +121,38 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
         if ($this->scoped) {
             $this->resolved = null;
         }
+    }
+
+    /**
+     * Capture the definition and return a callback that restores it.
+     *
+     * A shared instance created in the meantime is kept unless the definition was changed.
+     *
+     * @internal
+     * @return \Closure(): void
+     */
+    public function requestResetter(): Closure
+    {
+        $original = clone $this;
+
+        return function () use ($original): void {
+            if (
+                $this->concrete !== $original->concrete
+                || $this->shared !== $original->shared
+                || $this->arguments !== $original->arguments
+                || $this->methods !== $original->methods
+            ) {
+                $this->resolved = $original->resolved;
+            }
+            $this->alias = $original->alias;
+            $this->concrete = $original->concrete;
+            $this->shared = $original->shared;
+            $this->scoped = $original->scoped;
+            $this->tags = $original->tags;
+            $this->arguments = $original->arguments;
+            $this->methods = $original->methods;
+            $this->recursiveCheck = $original->recursiveCheck;
+        };
     }
 
     /**

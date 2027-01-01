@@ -86,28 +86,42 @@ class Container implements ContainerInterface
         foreach ($explicit as $id => $definition) {
             $this->definitions->add($id, $definition);
         }
+        $this->releaseScope();
 
         $definitions = clone $this->definitions;
         $providers = clone $this->providers;
         $inflectors = clone $this->inflectors;
         $delegates = $this->delegates;
-        $delegateResetters = [];
-        foreach ($delegates as $delegate) {
-            if ($delegate instanceof ContainerInterface) {
-                $delegateResetters[] = $delegate->requestResetter();
+        $defaultToShared = $this->defaultToShared;
+        $resetters = [];
+        foreach ($definitions as $definition) {
+            if ($definition instanceof Definition) {
+                $resetters[] = $definition->requestResetter();
             }
         }
-        $this->releaseScope();
+        foreach ($delegates as $delegate) {
+            if ($delegate instanceof ContainerInterface) {
+                $resetters[] = $delegate->requestResetter();
+            }
+        }
 
-        return function () use ($definitions, $providers, $inflectors, $delegates, $delegateResetters): void {
+        return function () use (
+            $definitions,
+            $providers,
+            $inflectors,
+            $delegates,
+            $defaultToShared,
+            $resetters,
+        ): void {
             $this->definitions = $definitions;
             $this->providers = $providers;
             $this->inflectors = $inflectors;
             $this->delegates = $delegates;
-            $this->releaseScope();
-            foreach ($delegateResetters as $resetDelegate) {
-                $resetDelegate();
+            $this->defaultToShared = $defaultToShared;
+            foreach ($resetters as $reset) {
+                $reset();
             }
+            $this->releaseScope();
         };
     }
 

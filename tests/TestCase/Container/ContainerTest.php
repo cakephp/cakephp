@@ -6,6 +6,7 @@ namespace Cake\Test\TestCase\Container;
 use BadMethodCallException;
 use Cake\Container\Argument\Literal\CallableArgument;
 use Cake\Container\Argument\Literal\ObjectArgument;
+use Cake\Container\Argument\LiteralArgument;
 use Cake\Container\Container;
 use Cake\Container\ContainerAwareTrait;
 use Cake\Container\Definition\Definition;
@@ -482,5 +483,53 @@ class ContainerTest extends TestCase
         $reset();
 
         $this->assertNotSame($instance, $container->get('scoped'));
+    }
+
+    public function testRequestResetterRestoresExtendedDefinitions(): void
+    {
+        $container = new Container();
+        $container->addScoped('context', Foo::class);
+        $container->addShared('shared', stdClass::class);
+        $container->addShared('lazy', stdClass::class);
+        $shared = $container->get('shared');
+        $reset = $container->requestResetter();
+
+        $container->extend('context')->setConcrete(Bar::class)->addTag('tenant')->setShared(false);
+        $container->extend('shared')->setConcrete(Bar::class);
+        $this->assertInstanceOf(Bar::class, $container->get('context'));
+        $this->assertInstanceOf(Bar::class, $container->get('shared'));
+        $lazy = $container->get('lazy');
+        $reset();
+
+        $context = $container->get('context');
+        $this->assertInstanceOf(Foo::class, $context);
+        $this->assertSame($context, $container->get('context'));
+        $this->assertFalse($container->has('tenant'));
+        $this->assertSame($shared, $container->get('shared'));
+        $this->assertSame($lazy, $container->get('lazy'), 'Shared instances created by the request are kept.');
+    }
+
+    public function testRequestResetterReleasesInstancesOfChangedDefinitions(): void
+    {
+        $container = new Container();
+        $container->addShared('service', fn(string $name = 'default'): stdClass => (object)['name' => $name]);
+        $reset = $container->requestResetter();
+
+        $container->extend('service')->addArgument(new LiteralArgument('tenant'));
+        $this->assertSame('tenant', $container->get('service')->name);
+        $reset();
+
+        $this->assertSame('default', $container->get('service')->name);
+    }
+
+    public function testRequestResetterRestoresDefaultToShared(): void
+    {
+        $container = new Container();
+        $reset = $container->requestResetter();
+        $container->defaultToShared();
+        $reset();
+
+        $container->add('service', stdClass::class);
+        $this->assertNotSame($container->get('service'), $container->get('service'));
     }
 }
