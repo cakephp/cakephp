@@ -68,14 +68,14 @@ enum GuardMode
      *
      * @internal
      * @param \Cake\Datasource\EntityInterface $entity Entity receiving the patch.
-     * @param list<string|int> $fields Field names to check.
+     * @param array<array-key, mixed> $values Fields and values to check.
      * @throws \Cake\Datasource\Exception\GuardedFieldException
      * @throws \InvalidArgumentException
      */
-    public static function assertPatchableFields(EntityInterface $entity, array $fields): void
+    public static function assertPatchableFields(EntityInterface $entity, array $values): void
     {
         $guarded = [];
-        foreach ($fields as $field) {
+        foreach ($values as $field => $value) {
             $field = (string)$field;
             if ($field === '') {
                 throw new InvalidArgumentException('Cannot set an empty field');

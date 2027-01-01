@@ -33,6 +33,8 @@ use ReflectionProperty;
  */
 trait EntityTrait
 {
+    private const array DEFAULT_SET_OPTIONS = ['guard' => GuardMode::Disabled];
+
     /**
      * Allocated on the first write, including for classes that use this trait directly.
      */
@@ -195,7 +197,7 @@ trait EntityTrait
      */
     public function set(string $field, mixed $value, array $options = []): static
     {
-        $options += ['guard' => GuardMode::Disabled];
+        $options = $options === [] ? self::DEFAULT_SET_OPTIONS : $options + self::DEFAULT_SET_OPTIONS;
 
         return $this->patch([$field => $value], $options);
     }
@@ -248,19 +250,22 @@ trait EntityTrait
      */
     public function patch(array $values, array $options = []): static
     {
-        $guard = GuardMode::fromOptions($options);
-        $options += ['setter' => true, 'asOriginal' => false];
-
+        $guard = $options['guard'] ?? null;
+        if (!$guard instanceof GuardMode) {
+            $guard = GuardMode::fromOptions($options);
+        }
         if ($guard === GuardMode::Strict) {
-            GuardMode::assertPatchableFields($this, array_keys($values));
+            GuardMode::assertPatchableFields($this, $values);
         }
 
-        $asOriginal = $options['asOriginal'];
+        $asOriginal = $options['asOriginal'] ?? false;
         if ($asOriginal) {
             $this->setOriginalField(array_keys($values));
         }
 
-        $useSetter = $options['setter'];
+        $useSetter = array_key_exists('setter', $options) ? $options['setter'] : true;
+        // A setter can change the permissions for later fields, even after a strict check.
+        $checkPatchable = $guard !== GuardMode::Disabled;
 
         foreach ($values as $name => $value) {
             $name = (string)$name;
@@ -268,7 +273,7 @@ trait EntityTrait
                 throw new InvalidArgumentException('Cannot set an empty field');
             }
 
-            if ($guard !== GuardMode::Disabled && !$this->isPatchable($name)) {
+            if ($checkPatchable && !$this->isPatchable($name)) {
                 continue;
             }
 

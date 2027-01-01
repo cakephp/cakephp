@@ -1713,6 +1713,24 @@ class MarshallerTest extends TestCase
         $this->assertFalse($article->isDirty());
     }
 
+    public function testStrictGuardRejectsPlainColumnsWithoutChangingEntity(): void
+    {
+        $article = new Entity(['title' => 'Original'], ['markClean' => true]);
+        $article->setPatchable('author_id', false);
+        try {
+            $this->articles->patchEntity($article, ['title' => 'Changed', 'author_id' => 2], [
+                'guard' => GuardMode::Strict,
+                'associated' => [],
+            ]);
+            $this->fail('Expected the guarded field to be rejected.');
+        } catch (GuardedFieldException $exception) {
+            $this->assertStringContainsString('author_id', $exception->getMessage());
+        }
+
+        $this->assertSame('Original', $article->get('title'));
+        $this->assertFalse($article->isDirty());
+    }
+
     public function testMergeStrictGuardIgnoresFieldsRejectedByValidation(): void
     {
         $this->articles->getValidator()->integer('author_id');

@@ -607,10 +607,18 @@ class Marshaller
             ];
             $errors = $this->validate($data + $keys, $options['validate'], $isNew, $context);
 
-            // Check the whole parent patch before association mappers can modify loaded entities.
-            if ($strict) {
-                $fields = array_keys(array_diff_key($data, array_filter($errors)));
-                GuardMode::assertPatchableFields($entity, $fields);
+            // Plain column conversions leave the entity untouched until patch() checks the fields.
+            // Check earlier when recording invalid values or running association or custom mappers.
+            if (
+                $strict && (
+                    $errors !== []
+                    || ($options['associated'] ?? []) !== []
+                    || count($this->table->behaviors()) > 0
+                    || static::class !== self::class
+                )
+            ) {
+                $values = $errors === [] ? $data : array_diff_key($data, array_filter($errors));
+                GuardMode::assertPatchableFields($entity, $values);
             }
 
             $options['isMerge'] = true;

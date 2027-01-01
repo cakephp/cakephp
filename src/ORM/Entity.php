@@ -50,24 +50,19 @@ class Entity implements EntityInterface, InvalidPropertyInterface
      */
     public function __construct(array $properties = [], array $options = [])
     {
-        $options += [
-            'useSetters' => true,
-            'markClean' => false,
-            'markNew' => null,
-            'guard' => GuardMode::Disabled,
-            'source' => null,
-        ];
-
-        if ($options['source'] !== null) {
+        if (isset($options['source'])) {
             $this->setSource($options['source']);
         }
 
-        if ($options['markNew'] !== null) {
+        if (isset($options['markNew'])) {
             $this->setNew($options['markNew']);
         }
 
+        $markClean = $options['markClean'] ?? false;
         if ($properties !== []) {
-            if ($options['markClean'] && !$options['useSetters'] && $options['guard'] === GuardMode::Disabled) {
+            $useSetters = array_key_exists('useSetters', $options) ? $options['useSetters'] : true;
+            $guard = array_key_exists('guard', $options) ? $options['guard'] : GuardMode::Disabled;
+            if ($markClean && !$useSetters && $guard === GuardMode::Disabled) {
                 $this->setOriginalField(array_keys($properties));
 
                 foreach ($properties as $field => $value) {
@@ -85,12 +80,12 @@ class Entity implements EntityInterface, InvalidPropertyInterface
 
             $this->patch($properties, [
                 'asOriginal' => true,
-                'setter' => $options['useSetters'],
-                'guard' => $options['guard'],
+                'setter' => $useSetters,
+                'guard' => $guard,
             ]);
         }
 
-        if ($options['markClean']) {
+        if ($markClean) {
             $this->clean();
         }
     }
