@@ -41,6 +41,9 @@ use Exception;
 use InvalidArgumentException;
 use Mockery;
 use PDO;
+use PDOException;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Log\AbstractLogger;
 use Psr\Log\LoggerInterface;
 use ReflectionMethod;
@@ -1274,6 +1277,122 @@ class ConnectionTest extends TestCase
             $prop->setValue($conn, $oldDriver);
             $conn->rollback();
         }
+    }
+
+    protected function createDriverMock(): Driver&MockObject
+    {
+        $driver = $this->createMock(Driver::class);
+        $driver->method('enabled')->willReturn(true);
+
+        return $driver;
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function writeStatementProvider(): array
+    {
+        return [
+            'insert' => ['INSERT INTO things (title) VALUES (1)'],
+            'update' => ['UPDATE things SET title = 1'],
+            'delete' => ['DELETE FROM things'],
+            'cte' => ['WITH t AS (SELECT 1) DELETE FROM things'],
+            'explain' => ['EXPLAIN ANALYZE DELETE FROM things'],
+        ];
+    }
+
+    /**
+     * The server may have run the write before the connection broke, so it must not be sent again.
+     */
+    #[DataProvider('writeStatementProvider')]
+    public function testLostConnectionDoesNotRepeatWrite(string $sql): void
+    {
+        $driver = $this->createDriverMock();
+        $conn = new Connection(['driver' => $driver]);
+        $driver->expects($this->once())->method('ping');
+        $driver->expects($this->once())
+            ->method('execute')
+            ->willThrowException(new Exception('server has gone away'));
+
+        $this->expectExceptionMessage('server has gone away');
+        $conn->execute($sql);
+    }
+
+    public function testLostConnectionDoesNotRepeatWriteQuery(): void
+    {
+        $driver = $this->createDriverMock();
+        $conn = new Connection(['driver' => $driver]);
+        $query = $conn->updateQuery('things', ['title' => 'x']);
+        $driver->expects($this->once())
+            ->method('run')
+            ->willThrowException(new Exception('server has gone away'));
+
+        $this->expectExceptionMessage('server has gone away');
+        $conn->run($query);
+    }
+
+    public function testWriteReconnectsIdleConnection(): void
+    {
+        $statement = $this->createStub(StatementInterface::class);
+        $driver = $this->createDriverMock();
+        $conn = new Connection(['driver' => $driver]);
+        $driver->expects($this->exactly(2))
+            ->method('ping')
+            ->willReturnOnConsecutiveCalls(
+                $this->throwException(new PDOException('server has gone away')),
+                null,
+            );
+        $driver->expects($this->once())->method('connect');
+        $driver->expects($this->once())->method('execute')->willReturn($statement);
+
+        $this->assertSame($statement, $conn->execute('DELETE FROM things'));
+    }
+
+    /**
+     * Postgres rejects SET TRANSACTION once a query has run, and everything but ROLLBACK after an error.
+     */
+    public function testWriteInRawTransactionSkipsConnectionCheck(): void
+    {
+        $statement = $this->createStub(StatementInterface::class);
+        $driver = $this->createDriverMock();
+        $conn = new Connection(['driver' => $driver]);
+        $driver->method('inTransaction')->willReturn(true);
+        $driver->expects($this->never())->method('ping');
+        $driver->expects($this->once())->method('execute')->willReturn($statement);
+
+        $this->assertSame($statement, $conn->execute('ROLLBACK'));
+    }
+
+    /**
+     * The connection check must not hide a failing init command.
+     */
+    public function testWriteReportsFailedInitCommand(): void
+    {
+        $this->skipIf(!extension_loaded('pdo_sqlite'), 'Skipping as SQLite extension is missing');
+        $conn = new Connection([
+            'driver' => Sqlite::class,
+            'database' => ':memory:',
+            'init' => ['SELECT * FROM missing_table'],
+        ]);
+
+        $this->expectException(PDOException::class);
+        $this->expectExceptionMessage('missing_table');
+        $conn->execute('CREATE TABLE things (id INTEGER)');
+    }
+
+    public function testDisableConstraintsDoesNotRepeatCallback(): void
+    {
+        $calls = 0;
+        try {
+            $this->connection->disableConstraints(function () use (&$calls): void {
+                $calls++;
+                throw new Exception('server has gone away');
+            });
+            $this->fail('Exception should be thrown');
+        } catch (Exception $e) {
+            $this->assertSame('server has gone away', $e->getMessage());
+        }
+        $this->assertSame(1, $calls);
     }
 
     public function testRunAndStatementIteration(): void

@@ -154,6 +154,21 @@ class MysqlTest extends TestCase
         $this->assertTrue($connection->getDriver()->isConnected(), 'Should be connected.');
     }
 
+    /**
+     * The connection check before a write must not reset the state of the previous statement.
+     */
+    public function testWriteKeepsRowCount(): void
+    {
+        $connection = ConnectionManager::get('test');
+        $connection->execute('CREATE TEMPORARY TABLE row_count_check (id INT)');
+        $connection->execute('INSERT INTO row_count_check VALUES (1), (2)');
+        $connection->execute('SET @affected = ROW_COUNT()');
+        $affected = $connection->execute('SELECT @affected')->fetchColumn(0);
+        $connection->execute('DROP TEMPORARY TABLE row_count_check');
+
+        $this->assertSame(2, (int)$affected);
+    }
+
     public function testRollbackTransactionAutoConnect(): void
     {
         $connection = ConnectionManager::get('test');
