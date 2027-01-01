@@ -315,8 +315,8 @@ class I18n
     /**
      * Capture the locale, translators and formatting defaults and return a callback that restores them.
      *
-     * This covers `DateTime`, `Date`, `Time` and `Number` as well. Translators loaded in the meantime are
-     * released, so load the common ones before calling this method to keep them in memory.
+     * This covers `DateTime`, `Date`, `Time`, `Number` and custom plural rules as well. Translators loaded in
+     * the meantime are released, so load the common ones before calling this method to keep them in memory.
      *
      * @return \Closure(): void
      */
@@ -330,6 +330,7 @@ class I18n
             Date::requestResetter(),
             Time::requestResetter(),
             Number::requestResetter(),
+            PluralRules::requestResetter(),
         ];
         if ($collection !== null) {
             $resetters[] = $collection->requestResetter();

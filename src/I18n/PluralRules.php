@@ -286,6 +286,20 @@ class PluralRules
     }
 
     /**
+     * Capture the custom rules and return a callback that restores them.
+     *
+     * @return \Closure(): void
+     */
+    public static function requestResetter(): Closure
+    {
+        $callableRulesMap = static::$callableRulesMap;
+
+        return static function () use ($callableRulesMap): void {
+            static::$callableRulesMap = $callableRulesMap;
+        };
+    }
+
+    /**
      * Remove any custom rule previously set.
      */
     public static function resetRules(): void

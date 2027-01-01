@@ -23,6 +23,7 @@ use Cake\I18n\I18n;
 use Cake\I18n\MessagesFileLoader;
 use Cake\I18n\Number;
 use Cake\I18n\Package;
+use Cake\I18n\PluralRules;
 use Cake\I18n\Time;
 use Cake\I18n\Translator;
 use Cake\I18n\TranslatorRegistry;
@@ -1019,5 +1020,21 @@ class I18nTest extends TestCase
         );
         $this->assertNull(DateTime::getDefaultLocale());
         $this->assertTrue(DateTime::lenientParsingEnabled());
+    }
+
+    public function testRequestResetterRestoresPluralRules(): void
+    {
+        PluralRules::setRule('fr', fn(int $n): int => 7);
+        try {
+            $reset = I18n::requestResetter();
+            PluralRules::setRule('fr', fn(int $n): int => 8);
+            PluralRules::setRule('en', fn(int $n): int => 9);
+            $reset();
+
+            $this->assertSame(7, PluralRules::calculate('fr', 1));
+            $this->assertSame(0, PluralRules::calculate('en', 1));
+        } finally {
+            PluralRules::resetRules();
+        }
     }
 }
