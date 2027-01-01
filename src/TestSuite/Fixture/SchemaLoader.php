@@ -17,6 +17,7 @@ namespace Cake\TestSuite\Fixture;
 
 use Cake\Core\Exception\CakeException;
 use Cake\Database\Connection;
+use Cake\Database\Driver\Sqlite;
 use Cake\Database\Schema\TableSchema;
 use Cake\Datasource\ConnectionManager;
 use Cake\TestSuite\ConnectionHelper;
@@ -51,8 +52,7 @@ class SchemaLoader
     ): void {
         $files = (array)$paths;
 
-        // Don't create schema if we are in a phpunit separate process test method.
-        if (isset($GLOBALS['__PHPUNIT_BOOTSTRAP'])) {
+        if ($this->shouldSkipSchemaLoad($connectionName)) {
             return;
         }
 
@@ -137,8 +137,7 @@ class SchemaLoader
      */
     public function loadInternalFile(string $file, string $connectionName = 'test'): void
     {
-        // Don't reload schema when we are in a separate process state.
-        if (isset($GLOBALS['__PHPUNIT_BOOTSTRAP'])) {
+        if ($this->shouldSkipSchemaLoad($connectionName)) {
             return;
         }
 
@@ -177,5 +176,24 @@ class SchemaLoader
                 }
             }
         });
+    }
+
+    /**
+     * PHPUnit child processes share the parent's schema, except for in-memory SQLite databases.
+     *
+     * @param string $connectionName Connection name
+     */
+    private function shouldSkipSchemaLoad(string $connectionName): bool
+    {
+        // Older PHPUnit versions define the isolated test runner function before loading the bootstrap.
+        if (!defined('PHPUNIT_CHILD_PROCESS') && !function_exists('__phpunit_run_isolated_test')) {
+            return false;
+        }
+
+        $connection = ConnectionManager::get($connectionName);
+        assert($connection instanceof Connection);
+        $driver = $connection->getWriteDriver();
+
+        return !$driver instanceof Sqlite || !$driver->isInMemory();
     }
 }

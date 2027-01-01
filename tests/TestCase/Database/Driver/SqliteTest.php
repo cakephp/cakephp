@@ -39,6 +39,13 @@ class SqliteTest extends TestCase
         ConnectionManager::drop('test_shared_cache2');
     }
 
+    public function testIsInMemory(): void
+    {
+        $this->assertTrue((new Sqlite())->isInMemory());
+        $this->assertTrue((new Sqlite(['database' => 'named', 'mode' => 'memory']))->isInMemory());
+        $this->assertFalse((new Sqlite(['database' => 'test.db', 'cache' => 'shared']))->isInMemory());
+    }
+
     /**
      * Test connecting to Sqlite with default configuration
      */

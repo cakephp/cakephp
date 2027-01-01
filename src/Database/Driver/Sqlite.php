@@ -123,10 +123,7 @@ class Sqlite extends Driver
             );
         }
 
-        $chmodFile = false;
-        if ($config['database'] !== ':memory:' && $config['mode'] !== 'memory') {
-            $chmodFile = !file_exists($config['database']);
-        }
+        $chmodFile = !$this->isInMemory() && !file_exists($config['database']);
 
         $params = [];
         if ($config['cache']) {
@@ -161,6 +158,16 @@ class Sqlite extends Driver
 
             throw $e;
         }
+    }
+
+    /**
+     * Returns whether the database is configured to run in memory.
+     *
+     * @internal
+     */
+    public function isInMemory(): bool
+    {
+        return $this->_config['database'] === ':memory:' || $this->_config['mode'] === 'memory';
     }
 
     /**
