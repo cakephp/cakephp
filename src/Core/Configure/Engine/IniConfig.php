@@ -191,7 +191,7 @@ class IniConfig implements ConfigEngineInterface
             null => 'null',
             true => 'true',
             false => 'false',
-            default => is_int($value) || is_float($value) ? (string)$value : $this->quote((string)$value)
+            default => is_int($value) || is_float($value) ? (string)$value : $this->quote((string)$value),
         };
     }
 

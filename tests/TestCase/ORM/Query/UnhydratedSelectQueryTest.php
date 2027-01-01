@@ -170,7 +170,7 @@ class UnhydratedSelectQueryTest extends TestCase
      */
     public function testHonorsInjectedQueryFactory(): void
     {
-        $factory = new class extends QueryFactory {
+        $factory = new class () extends QueryFactory {
             public function unhydratedSelect(Table $table): UnhydratedSelectQuery
             {
                 return new class ($table) extends UnhydratedSelectQuery {

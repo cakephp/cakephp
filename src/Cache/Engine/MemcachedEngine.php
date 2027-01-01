@@ -164,9 +164,9 @@ class MemcachedEngine extends CacheEngine
                 foreach ($serverList as $server) {
                     if (!in_array($server['host'] . ':' . $server['port'], $this->config['servers'], true)) {
                         throw new InvalidArgumentException(
-                            'Invalid cache configuration. Multiple persistent cache configurations are detected' .
-                            ' with different `servers` values. `servers` values for persistent cache configurations' .
-                            ' must be the same when using the same persistence id.',
+                            'Invalid cache configuration. Multiple persistent cache configurations are detected'
+                            . ' with different `servers` values. `servers` values for persistent cache configurations'
+                            . ' must be the same when using the same persistence id.',
                         );
                     }
                 }

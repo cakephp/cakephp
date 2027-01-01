@@ -513,8 +513,6 @@ class TreeHelper extends Helper
      * $tree->addTypeAttribute('style', 'display', 'hidden');
      * // give top level type (1) a class
      * $tree->addTypeAttribute('class', 'hasHiddenGrandChildren', null, 'previous');
-     *
-     * @param mixed|null $value
      */
     public function addTypeAttribute(
         string $id = '',

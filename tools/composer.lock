@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "312ae9b47f864216ed4a6307662b0154",
+    "content-hash": "fa4b6d1d3ee0d2b6c2c69cff38c12368",
     "packages": [
         {
             "name": "cakephp/mago-rules",
@@ -491,6 +491,51 @@
             },
             "time": "2026-11-14T19:05:53+00:00",
             "published-time": "2026-11-19T18:36:08+00:00"
+        },
+        {
+            "name": "shipfastlabs/pun",
+            "version": "v0.5.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/shipfastlabs/pun.git",
+                "reference": "5debdbda3c28e3bf9f756437bd011eb5864a011c"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/shipfastlabs/pun/zipball/5debdbda3c28e3bf9f756437bd011eb5864a011c",
+                "reference": "5debdbda3c28e3bf9f756437bd011eb5864a011c",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.3"
+            },
+            "bin": [
+                "composer/bin/pun",
+                "composer/bin/punx"
+            ],
+            "type": "library",
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Pun formats, lints, and analyses PHP 8.3+ projects in one Rust binary. Downloads the native binary on first run.",
+            "homepage": "https://github.com/shipfastlabs/pun",
+            "keywords": [
+                "PHPStan",
+                "Pint",
+                "dev",
+                "formatter",
+                "laravel",
+                "linter",
+                "php",
+                "rector",
+                "static analysis"
+            ],
+            "support": {
+                "issues": "https://github.com/shipfastlabs/pun/issues",
+                "source": "https://github.com/shipfastlabs/pun/tree/v0.5.2"
+            },
+            "time": "2026-12-25T23:07:45+00:00"
         }
     ],
     "packages-dev": [],

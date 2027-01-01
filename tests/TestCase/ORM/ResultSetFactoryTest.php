@@ -422,8 +422,8 @@ class ResultSetFactoryTest extends TestCase
 
         $query = $articles->find()
             ->contain([
-                'Authors' =>
-                    fn(
+                'Authors'
+                    => fn(
                         SelectQuery $q,
                     ): SelectQuery => $q->formatResults(fn(
                         CollectionInterface $authors,
@@ -498,7 +498,7 @@ class ResultSetFactoryTest extends TestCase
      */
     protected function mismatchedDtoClass(): string
     {
-        $dto = new class {
+        $dto = new class () {
             public static function createFromArray(array $data, bool $nested): stdClass
             {
                 return new stdClass();

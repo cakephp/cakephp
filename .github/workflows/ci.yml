@@ -260,6 +260,14 @@ jobs:
       - name: Install analysis tools
         run: composer tools-setup
 
+      - name: Run pun formatter
+        if: always()
+        run: tools/pun format --test
+
+      - name: Run pun linter
+        if: always()
+        run: tools/pun lint
+
       # - name: Run mago formatter
       #   if: always()
       #   run: tools/mago format --dry-run && tools/mago format --check

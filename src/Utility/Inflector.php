@@ -278,8 +278,8 @@ class Inflector
             preg_match(static::$cache['irregular']['pluralize'], $word, $regs)
             || preg_match(static::$cache['irregular']['upperPluralize'], $word, $regs)
         ) {
-            static::$cache['pluralize'][$word] = $regs[1] . substr($regs[2], 0, 1) .
-                substr(static::$irregular[strtolower($regs[2])], 1);
+            static::$cache['pluralize'][$word] = $regs[1] . substr($regs[2], 0, 1)
+                . substr(static::$irregular[strtolower($regs[2])], 1);
 
             return static::$cache['pluralize'][$word];
         }
@@ -321,9 +321,9 @@ class Inflector
             static::$cache['irregular']['singular'] = '/(.*?(?:\\b|_))(' . implode('|', $wordList) . ')$/i';
 
             $upperWordList = array_map('ucfirst', $wordList);
-            static::$cache['irregular']['singularUpper'] = '/(.*?(?:\\b|[a-z]))(' .
-                implode('|', $upperWordList) .
-                ')$/';
+            static::$cache['irregular']['singularUpper'] = '/(.*?(?:\\b|[a-z]))('
+                . implode('|', $upperWordList)
+                . ')$/';
         }
 
         if (

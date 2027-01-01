@@ -115,8 +115,8 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
                 || $value instanceof Closure)
             ) {
                 throw new InvalidArgumentException(sprintf(
-                    'The `$value` argument must be either `null`, a scalar value, an object, ' .
-                    'or an instance of `\%s`, `%s` given.',
+                    'The `$value` argument must be either `null`, a scalar value, an object, '
+                    . 'or an instance of `\%s`, `%s` given.',
                     ExpressionInterface::class,
                     get_debug_type($value),
                 ));
@@ -398,8 +398,8 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
             || $result instanceof Closure)
         ) {
             throw new InvalidArgumentException(sprintf(
-                'The `$result` argument must be either `null`, a scalar value, an object, ' .
-                'or an instance of `\%s`, `%s` given.',
+                'The `$result` argument must be either `null`, a scalar value, an object, '
+                . 'or an instance of `\%s`, `%s` given.',
                 ExpressionInterface::class,
                 get_debug_type($result),
             ));

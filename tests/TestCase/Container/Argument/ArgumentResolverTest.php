@@ -21,7 +21,7 @@ class ArgumentResolverTest extends TestCase
 {
     public function testResolverResolvesFromContainer(): void
     {
-        $resolver = new class implements ArgumentResolverInterface {
+        $resolver = new class () implements ArgumentResolverInterface {
             use ArgumentResolverTrait;
             use ContainerAwareTrait;
         };
@@ -54,7 +54,7 @@ class ArgumentResolverTest extends TestCase
 
     public function testResolverResolvesLiteralArguments(): void
     {
-        $resolver = new class implements ArgumentResolverInterface {
+        $resolver = new class () implements ArgumentResolverInterface {
             use ArgumentResolverTrait;
             use ContainerAwareTrait;
         };
@@ -107,7 +107,7 @@ class ArgumentResolverTest extends TestCase
         $container->expects(self::once())->method('has')->with('Class')->willReturn(true);
         $container->expects(self::once())->method('get')->with('Class')->willReturn('classObject');
 
-        $resolver = new class implements ArgumentResolverInterface {
+        $resolver = new class () implements ArgumentResolverInterface {
             use ArgumentResolverTrait;
             use ContainerAwareTrait;
         };
@@ -124,7 +124,7 @@ class ArgumentResolverTest extends TestCase
 
     public function testResolvesDefaultValueArgument(): void
     {
-        $resolver = new class implements ArgumentResolverInterface {
+        $resolver = new class () implements ArgumentResolverInterface {
             use ArgumentResolverTrait;
             use ContainerAwareTrait;
         };
@@ -146,7 +146,7 @@ class ArgumentResolverTest extends TestCase
 
         $method->expects(self::once())->method('getParameters')->willReturn([$param]);
 
-        $resolver = new class implements ArgumentResolverInterface {
+        $resolver = new class () implements ArgumentResolverInterface {
             use ArgumentResolverTrait;
             use ContainerAwareTrait;
         };

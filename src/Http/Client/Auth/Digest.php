@@ -80,8 +80,8 @@ class Digest implements AuthenticationInterface
     {
         $algorithm = $credentials['algorithm'] ?? self::ALGO_MD5;
         if (!isset(self::HASH_ALGORITHMS[$algorithm])) {
-            throw new InvalidArgumentException('Invalid Algorithm. Valid ones are: ' .
-                implode(',', array_keys(self::HASH_ALGORITHMS)));
+            throw new InvalidArgumentException('Invalid Algorithm. Valid ones are: '
+                . implode(',', array_keys(self::HASH_ALGORITHMS)));
         }
         $this->algorithm = $algorithm;
         $this->isSessAlgorithm = str_contains($this->algorithm, '-sess');
@@ -186,9 +186,9 @@ class Digest implements AuthenticationInterface
 
         if ($this->isSessAlgorithm) {
             $credentials['cnonce'] = $this->generateCnonce();
-            $a1 = hash($this->hashType, $credentials['username'] . ':' .
-                    $credentials['realm'] . ':' . $credentials['password']) . ':' .
-                $credentials['nonce'] . ':' . $credentials['cnonce'];
+            $a1 = hash($this->hashType, $credentials['username'] . ':'
+                    . $credentials['realm'] . ':' . $credentials['password']) . ':'
+                . $credentials['nonce'] . ':' . $credentials['cnonce'];
         } else {
             $a1 = $credentials['username'] . ':' . $credentials['realm'] . ':' . $credentials['password'];
         }
@@ -204,8 +204,8 @@ class Digest implements AuthenticationInterface
             $offered = array_map('trim', explode(',', $credentials['qop']));
             $supported = array_intersect([self::QOP_AUTH, self::QOP_AUTH_INT], $offered);
             if ($supported === []) {
-                throw new InvalidArgumentException('Invalid QOP parameter. Valid types are: ' .
-                    implode(',', [self::QOP_AUTH, self::QOP_AUTH_INT]));
+                throw new InvalidArgumentException('Invalid QOP parameter. Valid types are: '
+                    . implode(',', [self::QOP_AUTH, self::QOP_AUTH_INT]));
             }
             $credentials['qop'] = reset($supported);
             if ($credentials['qop'] === self::QOP_AUTH_INT) {
@@ -217,8 +217,8 @@ class Digest implements AuthenticationInterface
             $ha2 = hash($this->hashType, $a2);
             $response = hash(
                 $this->hashType,
-                $ha1 . ':' . $credentials['nonce'] . ':' . $nc . ':' .
-                $credentials['cnonce'] . ':' . $credentials['qop'] . ':' . $ha2,
+                $ha1 . ':' . $credentials['nonce'] . ':' . $nc . ':'
+                . $credentials['cnonce'] . ':' . $credentials['qop'] . ':' . $ha2,
             );
         }
 

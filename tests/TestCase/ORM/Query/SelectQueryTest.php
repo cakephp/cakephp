@@ -1483,7 +1483,7 @@ class SelectQueryTest extends TestCase
     public function testHydrateCustomObject(): void
     {
         // phpcs:ignore
-        $class = (new class extends Entity {})::class;
+        $class = (new class () extends Entity {})::class;
         $table = $this->getTableLocator()->get('articles', [
             'table' => 'articles',
             'entityClass' => '\\' . $class,
@@ -1509,8 +1509,8 @@ class SelectQueryTest extends TestCase
     public function testHydrateHasManyCustomEntity(): void
     {
         // phpcs:disable
-        $authorEntity = (new class extends Entity {})::class;
-        $articleEntity = (new class extends Entity {})::class;
+        $authorEntity = (new class () extends Entity {})::class;
+        $articleEntity = (new class () extends Entity {})::class;
         // phpcs:enable
         $table = $this->getTableLocator()->get('authors', [
             'entityClass' => '\\' . $authorEntity,
@@ -1547,7 +1547,7 @@ class SelectQueryTest extends TestCase
     public function testHydrateBelongsToCustomEntity(): void
     {
         // phpcs:ignore
-        $authorEntity = (new class extends Entity {})::class;
+        $authorEntity = (new class () extends Entity {})::class;
         $table = $this->getTableLocator()->get('articles');
         $this->getTableLocator()->get('authors', [
             'entityClass' => '\\' . $authorEntity,
@@ -2561,8 +2561,8 @@ class SelectQueryTest extends TestCase
 
         $query = $table->find()
             ->contain([
-                'authors' =>
-                    fn($q) => $q->formatResults(fn($authors) => $authors->map(function ($author) {
+                'authors'
+                    => fn($q) => $q->formatResults(fn($authors) => $authors->map(function ($author) {
                         $author->idCopy = $author->id;
 
                         return $author;
@@ -2628,8 +2628,8 @@ class SelectQueryTest extends TestCase
 
         $query = $table->find()
             ->contain([
-                'articles.articlesTags.tags' =>
-                    fn($q) => $q->formatResults(fn($results) => $results->map(function ($tag) {
+                'articles.articlesTags.tags'
+                    => fn($q) => $q->formatResults(fn($results) => $results->map(function ($tag) {
                         $tag->name .= ' - visited';
 
                         return $tag;
@@ -2825,7 +2825,7 @@ class SelectQueryTest extends TestCase
                     ): CollectionInterface => $authors->map(function (EntityInterface $author): EntityInterface {
                         $author->set('formatted', true);
 
-                            return $author;
+                        return $author;
                     }))])
             ->where(['Articles.id' => 1])
             ->first();
@@ -4145,10 +4145,10 @@ class SelectQueryTest extends TestCase
         );
         $this->skipIf(
             (
-                $this->connection->getDriver() instanceof Mysql ||
-                $this->connection->getDriver() instanceof Sqlite
-            ) &&
-            !$this->connection->getDriver()->supports(DriverFeature::WINDOW),
+                $this->connection->getDriver() instanceof Mysql
+                || $this->connection->getDriver() instanceof Sqlite
+            )
+            && !$this->connection->getDriver()->supports(DriverFeature::WINDOW),
             'The current driver does not support window functions.',
         );
 

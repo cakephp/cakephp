@@ -149,9 +149,9 @@ class FileEngine extends CacheEngine
         }
 
         $this->File->rewind();
-        $success = $this->File->ftruncate(0) &&
-            $this->File->fwrite($contents) &&
-            $this->File->fflush();
+        $success = $this->File->ftruncate(0)
+            && $this->File->fwrite($contents)
+            && $this->File->fflush();
 
         if ($this->config['lock']) {
             $this->File->flock(LOCK_UN);

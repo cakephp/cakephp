@@ -74,9 +74,9 @@ class OrderByExpression extends QueryExpression
             ) {
                 throw new InvalidArgumentException(
                     sprintf(
-                        "Passing extra expressions by associative array (`'%s' => '%s'`) " .
-                        'is not allowed to avoid potential SQL injection. ' .
-                        'Use QueryExpression or numeric array instead.',
+                        "Passing extra expressions by associative array (`'%s' => '%s'`) "
+                        . 'is not allowed to avoid potential SQL injection. '
+                        . 'Use QueryExpression or numeric array instead.',
                         $key,
                         $val,
                     ),

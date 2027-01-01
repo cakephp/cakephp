@@ -1,0 +1,35 @@
+[files]
+paths = ["config", "src", "tests"]
+exclude = ["templates"]
+
+[extensions]
+phpunit = "on"
+
+[format]
+preset = "psr12"
+
+[format.rules]
+"tags/linebreak-after-opening" = true
+"tags/blank-line-after-opening" = false
+"imports/blank-lines-before-namespace" = false
+"imports/ordered" = { order = ["class", "function", "const"], sort = "alphabetical" }
+"imports/single-per-statement" = { group-to-single-imports = false }
+"functions/declaration" = { closure-fn-spacing = "none" }
+"whitespace/statement-indentation" = { "stick-comment-to-next-continuous-control-statement" = true}
+"control-flow/yoda" = { equal = false, identical = false, less-and-greater = false }
+"types/nullable-syntax" = true
+"types/ordered" = { null-position = "last", sort = "none" }
+"classes/single-member-per-statement" = true
+"types/union-spacing" = true
+"arrays/syntax" = true
+"attributes/no-block-spaces" = true
+"casts/spacing" = "none"
+"operators/concat-spacing" = "one"
+"arrays/trailing-comma-multiline" = { after-heredoc = true, elements = ["arguments", "array-destructuring", "arrays", "match", "parameters"] }
+"imports/fully-qualified-strict-types" = { import-symbols = true, phpdoc-tags = [] }
+"operators/linebreak" = true
+
+[lint]
+preset = "essential"
+exclude = ["config", "tests"]
+baseline = "pun-lint-baseline.toml"

@@ -152,7 +152,7 @@ class FixtureHelperTest extends TestCase
      */
     public function testPerConnection(): void
     {
-        $fixture1 = new class extends TestFixture {
+        $fixture1 = new class () extends TestFixture {
             public function connection(): string
             {
                 return 'test1';
@@ -162,7 +162,7 @@ class FixtureHelperTest extends TestCase
             {
             }
         };
-        $fixture2 = new class extends TestFixture {
+        $fixture2 = new class () extends TestFixture {
             public function connection(): string
             {
                 return 'test2';
@@ -209,7 +209,7 @@ class FixtureHelperTest extends TestCase
      */
     public function testInsertFixturesException(): void
     {
-        $fixture = new class extends TestFixture {
+        $fixture = new class () extends TestFixture {
             public function connection(): string
             {
                 return 'test';
@@ -225,10 +225,10 @@ class FixtureHelperTest extends TestCase
             }
         };
 
-        $helper = new class extends FixtureHelper {
+        $helper = new class () extends FixtureHelper {
             public function sortByConstraint(Connection $connection, array $fixtures): array
             {
-                return [new class extends TestFixture {
+                return [new class () extends TestFixture {
                     public function connection(): string
                     {
                         return 'test';
@@ -276,7 +276,7 @@ class FixtureHelperTest extends TestCase
      */
     public function testTruncateFixturesException(): void
     {
-        $fixture = new class extends TestFixture {
+        $fixture = new class () extends TestFixture {
             public function connection(): string
             {
                 return 'test';
@@ -292,10 +292,10 @@ class FixtureHelperTest extends TestCase
             }
         };
 
-        $helper = new class extends FixtureHelper {
+        $helper = new class () extends FixtureHelper {
             public function sortByConstraint(Connection $connection, array $fixtures): array
             {
-                return [new class extends TestFixture {
+                return [new class () extends TestFixture {
                     public function connection(): string
                     {
                         return 'test';
@@ -359,7 +359,7 @@ class FixtureHelperTest extends TestCase
             }
         });
 
-        $fixture = new class extends TestFixture {
+        $fixture = new class () extends TestFixture {
             public string $table = 'articles';
 
             public function connection(): string
@@ -385,7 +385,7 @@ class FixtureHelperTest extends TestCase
     {
         ConnectionManager::setConfig('fake', ['className' => FakeConnection::class]);
 
-        $fixture = new class extends TestFixture {
+        $fixture = new class () extends TestFixture {
             public bool $truncated = false;
 
             public function connection(): string
@@ -423,7 +423,7 @@ class FixtureHelperTest extends TestCase
         ConnectionManager::alias('test', 'test1');
         ConnectionManager::alias('test', 'test2');
 
-        $articles = new class extends TestFixture {
+        $articles = new class () extends TestFixture {
             public string $table = 'articles';
 
             public function connection(): string
@@ -431,7 +431,7 @@ class FixtureHelperTest extends TestCase
                 return 'test1';
             }
         };
-        $orders = new class extends TestFixture {
+        $orders = new class () extends TestFixture {
             public string $table = 'orders';
 
             public function connection(): string
@@ -511,7 +511,7 @@ class FixtureHelperTest extends TestCase
         $this->createNestedTables($connection);
 
         $table = static::SELF_REFERENCING_TABLE;
-        $fixture = new class extends TestFixture {
+        $fixture = new class () extends TestFixture {
             public string $table = FixtureHelperTest::SELF_REFERENCING_TABLE;
 
             public array $records = [

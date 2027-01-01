@@ -92,7 +92,7 @@ class DtoMapperTest extends TestCase
 
     public function testObjectDefaultsAreNotSharedBetweenDtos(): void
     {
-        $dto = new class {
+        $dto = new class () {
             public function __construct(public ?ArrayObject $notes = new ArrayObject())
             {
             }

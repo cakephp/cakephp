@@ -143,7 +143,7 @@ class CommandTest extends TestCase
      */
     public function testRunCallsInitialize(): void
     {
-        $command = new class extends Command {
+        $command = new class () extends Command {
             public bool $initializeCalled = false;
 
             public string $someArg = '';
@@ -246,7 +246,7 @@ class CommandTest extends TestCase
      */
     public function testRunOptionParserFailure(): void
     {
-        $command = new class extends Command {
+        $command = new class () extends Command {
             public function getOptionParser(): ConsoleOptionParser
             {
                 $parser = new ConsoleOptionParser('cake example');

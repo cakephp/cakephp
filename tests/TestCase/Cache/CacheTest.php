@@ -112,7 +112,7 @@ class CacheTest extends TestCase
      */
     public function testCachePoolFallbackDisabled(): void
     {
-        $engine = new class extends TestAppCacheEngine {
+        $engine = new class () extends TestAppCacheEngine {
             public function init(array $config = []): bool
             {
                 return false;
@@ -275,7 +275,7 @@ class CacheTest extends TestCase
      */
     public function testConfigFailedInit(): void
     {
-        $engine = new class extends TestAppCacheEngine {
+        $engine = new class () extends TestAppCacheEngine {
             public function init(array $config = []): bool
             {
                 return false;

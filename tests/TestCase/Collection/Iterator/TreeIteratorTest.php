@@ -97,8 +97,8 @@ class TreeIteratorTest extends TestCase
         $items = new NestIterator($items, 'stuff');
         $result = new TreeIterator($items)
             ->printer(
-                fn($element, $key, $iterator): string =>
-                    ($iterator->getDepth() + 1) . '.' . $key . ' ' . $element['name'],
+                fn($element, $key, $iterator): string
+                    => ($iterator->getDepth() + 1) . '.' . $key . ' ' . $element['name'],
                 null,
                 '',
             )
