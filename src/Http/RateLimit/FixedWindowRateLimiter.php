@@ -17,6 +17,8 @@ declare(strict_types=1);
 namespace Cake\Http\RateLimit;
 
 use Cake\Http\ClockTrait;
+use Cake\Http\RateLimit\Lock\LockFactory;
+use Cake\Http\RateLimit\Lock\LockInterface;
 use Psr\SimpleCache\CacheInterface;
 
 /**
@@ -32,6 +34,13 @@ class FixedWindowRateLimiter implements RateLimiterInterface
      * @var \Psr\SimpleCache\CacheInterface
      */
     protected CacheInterface $cache;
+
+    /**
+     * Serializes state updates per key. Created on first use.
+     *
+     * @var \Cake\Http\RateLimit\Lock\LockInterface|null
+     */
+    protected ?LockInterface $lock = null;
 
     /**
      * Constructor
@@ -51,22 +60,24 @@ class FixedWindowRateLimiter implements RateLimiterInterface
         $now = (int)$this->currentTime();
         $windowStart = (int)($now / $window) * $window;
         $key = $identifier . '_' . $windowStart;
+        $reset = $windowStart + $window;
 
-        $count = (int)$this->cache->get($key, 0);
-        $allowed = $count + $cost <= $limit;
+        return $this->lock()->withLock($key, function () use ($key, $limit, $cost, $reset, $now): array {
+            $count = (int)$this->cache->get($key, 0);
+            $allowed = $count + $cost <= $limit;
 
-        if ($allowed) {
-            $count += $cost;
-            $ttl = $windowStart + $window - $now;
-            $this->cache->set($key, $count, $ttl);
-        }
+            if ($allowed) {
+                $count += $cost;
+                $this->cache->set($key, $count, $reset - $now);
+            }
 
-        return [
-            'allowed' => $allowed,
-            'limit' => $limit,
-            'remaining' => max(0, $limit - $count),
-            'reset' => $windowStart + $window,
-        ];
+            return [
+                'allowed' => $allowed,
+                'limit' => $limit,
+                'remaining' => max(0, $limit - $count),
+                'reset' => $reset,
+            ];
+        }) ?? ['allowed' => false, 'limit' => $limit, 'remaining' => 0, 'reset' => $reset];
     }
 
     /**
@@ -78,5 +89,15 @@ class FixedWindowRateLimiter implements RateLimiterInterface
         $window = 3600; // Assume max window of 1 hour for reset
         $windowStart = (int)($now / $window) * $window;
         $this->cache->delete($identifier . '_' . $windowStart);
+    }
+
+    /**
+     * Get the lock that matches the cache.
+     *
+     * @return \Cake\Http\RateLimit\Lock\LockInterface
+     */
+    protected function lock(): LockInterface
+    {
+        return $this->lock ??= LockFactory::create($this->cache);
     }
 }

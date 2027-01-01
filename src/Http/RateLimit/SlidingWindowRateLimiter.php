@@ -17,6 +17,8 @@ declare(strict_types=1);
 namespace Cake\Http\RateLimit;
 
 use Cake\Http\ClockTrait;
+use Cake\Http\RateLimit\Lock\LockFactory;
+use Cake\Http\RateLimit\Lock\LockInterface;
 use Psr\SimpleCache\CacheInterface;
 
 /**
@@ -42,6 +44,13 @@ class SlidingWindowRateLimiter implements RateLimiterInterface
     protected CacheInterface $cache;
 
     /**
+     * Serializes state updates per key. Created on first use.
+     *
+     * @var \Cake\Http\RateLimit\Lock\LockInterface|null
+     */
+    protected ?LockInterface $lock = null;
+
+    /**
      * Constructor
      *
      * @param \Psr\SimpleCache\CacheInterface $cache Cache instance
@@ -55,6 +64,28 @@ class SlidingWindowRateLimiter implements RateLimiterInterface
      * @inheritDoc
      */
     public function attempt(string $identifier, int $limit, int $window, int $cost = 1): array
+    {
+        $attempt = fn(): array => $this->attemptLocked($identifier, $limit, $window, $cost);
+
+        return $this->lock()->withLock($identifier, $attempt)
+            ?? [
+                'allowed' => false,
+                'limit' => $limit,
+                'remaining' => 0,
+                'reset' => (int)$this->currentTime() + $window,
+            ];
+    }
+
+    /**
+     * Apply the attempt to the stored state. Callers must hold the lock for the identifier.
+     *
+     * @param string $identifier Unique identifier
+     * @param int $limit Maximum requests allowed
+     * @param int $window Time window in seconds
+     * @param int $cost Cost of this request
+     * @return array{allowed: bool, limit: int, remaining: int, reset: int}
+     */
+    protected function attemptLocked(string $identifier, int $limit, int $window, int $cost): array
     {
         assert($window > 0, 'Window must be greater than 0');
         $now = (int)$this->currentTime();
@@ -128,5 +159,15 @@ class SlidingWindowRateLimiter implements RateLimiterInterface
     public function reset(string $identifier): void
     {
         $this->cache->delete($identifier);
+    }
+
+    /**
+     * Get the lock that matches the cache.
+     *
+     * @return \Cake\Http\RateLimit\Lock\LockInterface
+     */
+    protected function lock(): LockInterface
+    {
+        return $this->lock ??= LockFactory::create($this->cache);
     }
 }

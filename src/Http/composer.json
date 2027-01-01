@@ -59,7 +59,7 @@
         "psr/link-implementation": "^2.0"
     },
     "suggest": {
-        "cakephp/cache": "To use cache session storage",
+        "cakephp/cache": "To use cache session storage or the rate limiters with a CakePHP cache engine",
         "cakephp/console": "To use BaseApplication",
         "cakephp/i18n": "To make the rate limiters and sessions follow DateTime::setTestNow()",
         "cakephp/log": "To log errors raised while streaming a response",
