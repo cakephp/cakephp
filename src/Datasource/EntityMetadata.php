@@ -151,15 +151,16 @@ class EntityMetadata
             }
 
             foreach ($declarations as $property) {
+                // A private parent property can still be hydrated as a dynamic field on a subclass.
+                if ($property->getAttributes(Guarded::class) !== []) {
+                    $guarded[$field] = false;
+                }
                 if ($property->isPrivate() && $property->class !== $class) {
                     continue;
                 }
 
                 if ($property->getAttributes(Patchable::class) !== []) {
                     $allowed[$field] = true;
-                }
-                if ($property->getAttributes(Guarded::class) !== []) {
-                    $guarded[$field] = false;
                 }
             }
         }
