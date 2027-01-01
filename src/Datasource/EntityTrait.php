@@ -247,13 +247,8 @@ trait EntityTrait
      */
     public function patch(array $values, array $options = []): static
     {
-        $options += ['setter' => true, 'guard' => GuardMode::Silent, 'asOriginal' => false];
-        $guard = $options['guard'];
-        if (!$guard instanceof GuardMode) {
-            throw new InvalidArgumentException(
-                'Invalid `guard` option. Use GuardMode::Silent for true or GuardMode::Disabled for false.',
-            );
-        }
+        $guard = GuardMode::fromOptions($options);
+        $options += ['setter' => true, 'asOriginal' => false];
 
         if ($guard === GuardMode::Strict) {
             GuardMode::assertPatchableFields($this, array_keys($values));
