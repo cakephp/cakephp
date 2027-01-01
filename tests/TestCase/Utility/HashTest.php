@@ -1644,6 +1644,18 @@ class HashTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
+    public function testSortNestedValues(): void
+    {
+        $items = [
+            ['scores' => [4, 2]],
+            ['scores' => [3, 5]],
+            ['scores' => [6, 1]],
+        ];
+
+        $result = Hash::sort($items, '{n}.scores');
+        $this->assertSame([$items[2], $items[0], $items[1]], $result);
+    }
+
     /**
      * Test sort() with numeric option.
      */

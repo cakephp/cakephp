@@ -488,6 +488,21 @@ TEXT;
     }
 
     /**
+     * test that wrap() without word wrapping doesn't split multibyte characters
+     */
+    public function testWrapWithoutWordWrapMultibyte(): void
+    {
+        $result = Text::wrap('Příliš žluťoučký kůň', ['width' => 6, 'wordWrap' => false]);
+        $this->assertSame("Příli\nš žlu\nťoučk\ný kůň", $result);
+
+        $result = Text::wrap('日本語テキスト', ['width' => 4, 'wordWrap' => false]);
+        $this->assertSame("日本語\nテキス\nト", $result);
+
+        $result = Text::wrap('', ['width' => 4, 'wordWrap' => false]);
+        $this->assertSame('', $result);
+    }
+
+    /**
      * test wrap() indenting
      */
     public function testWrapIndent(): void
@@ -622,6 +637,11 @@ TEXT;
         $this->assertSame('http://example.com/something/…', $this->Text->truncate($text10, 30));
         $this->assertSame('1 <b>2...</b>', $this->Text->truncate('1 <b>2 345</b>', 6, ['exact' => false, 'html' => true, 'ellipsis' => '...']));
         $this->assertSame('&amp;', $this->Text->truncate('&amp;', 1, ['html' => true]));
+        $this->assertSame('…', $this->Text->truncate('Hello world', 0));
+        $this->assertSame('...', $this->Text->truncate('Hello world', 2, ['ellipsis' => '...']));
+        $this->assertSame('...', $this->Text->truncate('Hello world', 2, ['ellipsis' => '...', 'html' => true]));
+        $this->assertSame('Go [more]', $this->Text->truncate('Go home', 4, ['ellipsis' => ' [more]', 'exact' => false]));
+        $this->assertSame('Goho [more]', $this->Text->truncate('Gohome', 4, ['ellipsis' => ' [more]', 'exact' => false]));
 
         $text = '<p><span style="font-size: medium;"><a>Iamatestwithnospacesandhtml</a></span></p>';
         $result = $this->Text->truncate($text, 10, [

@@ -1155,6 +1155,10 @@ trait CollectionTrait
             $collectionArrays[] = $value;
         }
 
+        if (in_array(0, $collectionArraysCounts, true)) {
+            return $this->newCollection([]); // @phpstan-ignore return.type
+        }
+
         $result = [];
         $lastIndex = count($collectionArrays) - 1;
         // holds the indexes of the arrays that generate the current combination
@@ -1195,6 +1199,10 @@ trait CollectionTrait
     public function transpose(): CollectionInterface
     {
         $arrayValue = $this->toList();
+        if ($arrayValue === []) {
+            return $this->newCollection([]); // @phpstan-ignore return.type
+        }
+
         /** @phpstan-ignore argument.type (transpose requires array values) */
         $length = count(current($arrayValue));
         $result = [];

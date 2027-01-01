@@ -77,8 +77,10 @@ class CookieCollection implements IteratorAggregate, Countable
                 $cookie = Cookie::createFromHeaderString($value, $defaults);
                 $domainMatch = true;
                 if ($sourceDomain) {
-                    $cookieDomain = $cookie->getDomain();
-                    $domainMatch = (
+                    // A leading dot in the domain attribute is ignored.
+                    // https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.3
+                    $cookieDomain = ltrim($cookie->getDomain(), '.');
+                    $domainMatch = $cookieDomain !== '' && (
                         $cookieDomain === $sourceDomain ||
                         str_ends_with($sourceDomain, ".{$cookieDomain}") ||
                         str_ends_with($cookieDomain, ".{$sourceDomain}")

@@ -23,6 +23,7 @@ use Cake\Http\Response;
 use Cake\Http\ServerRequest;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\CookieCryptTrait;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use TestApp\Http\TestRequestHandler;
 
@@ -78,6 +79,30 @@ class EncryptedCookieMiddlewareTest extends TestCase
         });
         $response = $this->middleware->process($request, $handler);
         $this->assertSame('yes', $response->getHeaderLine('called'), 'Inner middleware not invoked');
+    }
+
+    /**
+     * Test decoding request cookies with an empty cipher type.
+     */
+    public function testDecodeRequestCookiesWithEmptyCipherType(): void
+    {
+        $request = new ServerRequest(['url' => '/cookies/nom']);
+        $request = $request->withCookieParams([
+            'secret' => $this->_encrypt('decoded', 'aes'),
+        ]);
+        $middleware = new EncryptedCookieMiddleware(
+            ['secret'],
+            $this->_getCookieEncryptionKey(),
+            '',
+        );
+        $handler = new TestRequestHandler(function ($req): Response {
+            return new Response();
+        });
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid encryption cipher. Must be one of aes or false.');
+
+        $middleware->process($request, $handler);
     }
 
     /**

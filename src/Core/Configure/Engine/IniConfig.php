@@ -153,18 +153,25 @@ class IniConfig implements ConfigEngineInterface
      */
     public function dump(string $key, array $data): bool
     {
+        // Values without a section have to come first, as they would belong to the section above them.
+        $sections = array_filter($data, is_array(...));
         $result = [];
-        foreach ($data as $k => $value) {
+        foreach (array_diff_key($data, $sections) as $k => $value) {
+            $result[] = "{$k} = " . $this->_value($value);
+        }
+        if ($result) {
+            $result[] = '';
+        }
+
+        foreach ($sections as $k => $value) {
             $isSection = false;
             if (!str_starts_with($k, '[')) {
                 $result[] = "[{$k}]";
                 $isSection = true;
             }
-            if (is_array($value)) {
-                $kValues = Hash::flatten($value, '.');
-                foreach ($kValues as $k2 => $v) {
-                    $result[] = "{$k2} = " . $this->_value($v);
-                }
+            $kValues = Hash::flatten($value, '.');
+            foreach ($kValues as $k2 => $v) {
+                $result[] = "{$k2} = " . $this->_value($v);
             }
             if ($isSection) {
                 $result[] = '';
@@ -189,7 +196,21 @@ class IniConfig implements ConfigEngineInterface
             null => 'null',
             true => 'true',
             false => 'false',
-            default => (string)$value
+            default => is_int($value) || is_float($value) ? (string)$value : $this->quote((string)$value)
         };
+    }
+
+    /**
+     * Puts a string in double quotes so that PHP reads it back as it is.
+     *
+     * @param string $value The string to quote.
+     * @return string The quoted string.
+     */
+    protected function quote(string $value): string
+    {
+        $value = addcslashes($value, '"\\$');
+
+        // PHP takes `\"` before a line break as the end of the string, so end it there and start a new one.
+        return '"' . preg_replace('/"(?=[\r\n])/', '"""', $value) . '"';
     }
 }

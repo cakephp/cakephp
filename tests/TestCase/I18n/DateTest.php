@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\I18n;
 
 use Cake\Cache\Cache;
+use Cake\Chronos\Chronos;
 use Cake\I18n\Date;
 use Cake\I18n\DateTime;
 use Cake\I18n\I18n;
@@ -38,12 +39,18 @@ class DateTest extends TestCase
     protected Closure|string|int $jsonEncodeFormat;
 
     /**
+     * The test clock before the test, restored after it.
+     */
+    protected ?Chronos $now;
+
+    /**
      * setup
      */
     protected function setUp(): void
     {
         parent::setUp();
         $this->jsonEncodeFormat = (new ReflectionProperty(Date::class, '_jsonEncodeFormat'))->getValue();
+        $this->now = DateTime::getTestNow();
 
         I18n::clear();
         Cache::clear('_cake_translations_');
@@ -65,6 +72,7 @@ class DateTest extends TestCase
         parent::tearDown();
         I18n::setLocale(I18n::getDefaultLocale());
         (new ReflectionProperty(Date::class, '_jsonEncodeFormat'))->setValue(null, $this->jsonEncodeFormat);
+        DateTime::setTestNow($this->now);
         DateTime::setDefaultLocale();
         date_default_timezone_set('UTC');
     }
@@ -401,20 +409,23 @@ class DateTest extends TestCase
      */
     public function testDateAgoInWordsNegativeValues(): void
     {
+        // The number of days depends on the length of the months in between.
+        DateTime::setTestNow('2026-06-15 12:00:00');
+
         $date = new Date('-2 months -2 days');
-        $result = $date->timeAgoInWords(['end' => '3 month']);
+        $result = $date->timeAgoInWords(['end' => '+3 months']);
         $this->assertSame('2 months, 2 days ago', $result);
 
         $date = new Date('-2 months -2 days');
-        $result = $date->timeAgoInWords(['end' => '3 month']);
+        $result = $date->timeAgoInWords(['end' => '+3 months']);
         $this->assertSame('2 months, 2 days ago', $result);
 
         $date = new Date('-2 months -2 days');
-        $result = $date->timeAgoInWords(['end' => '1 month', 'format' => 'yyyy-MM-dd']);
+        $result = $date->timeAgoInWords(['end' => '+1 month', 'format' => 'yyyy-MM-dd']);
         $this->assertSame('on ' . $date->format('Y-m-d'), $result);
 
         $date = new Date('-2 years -5 months -2 days');
-        $result = $date->timeAgoInWords(['end' => '3 years']);
+        $result = $date->timeAgoInWords(['end' => '+3 years']);
         $this->assertSame('2 years, 5 months, 2 days ago', $result);
 
         $date = new Date('-2 weeks -2 days');
@@ -428,7 +439,7 @@ class DateTest extends TestCase
 
         $date = new Date('-1 month -1 week -6 days');
         $result = $date->timeAgoInWords(
-            ['end' => '1 year', 'accuracy' => ['month' => 'month']],
+            ['end' => '+1 year', 'accuracy' => ['month' => 'month']],
         );
         $this->assertSame('1 month ago', $result);
 
@@ -440,7 +451,7 @@ class DateTest extends TestCase
         $this->assertSame($expected, $result);
 
         $date = new Date('-13 months -5 days');
-        $result = $date->timeAgoInWords(['end' => '2 years']);
+        $result = $date->timeAgoInWords(['end' => '+2 years']);
         $this->assertSame('1 year, 1 month, 5 days ago', $result);
     }
 

@@ -506,16 +506,17 @@ class BelongsToMany extends Association
         $query
             ->andWhere(function (QueryExpression $exp) use ($subquery, $conds) {
                 $identifiers = [];
+                $nullExp = clone $exp;
                 foreach (array_keys($conds) as $field) {
                     $identifiers[] = new IdentifierExpression($field);
+                    $nullExp->isNull($field);
                 }
                 $identifiers = $subquery->expr()->add($identifiers)->setConjunction(',');
-                $nullExp = clone $exp;
 
                 return $exp
                     ->or([
                         $exp->notIn($identifiers, $subquery),
-                        $nullExp->and(array_map($nullExp->isNull(...), array_keys($conds))),
+                        $nullExp,
                     ]);
             });
     }

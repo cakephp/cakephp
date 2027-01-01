@@ -347,11 +347,7 @@ class Xml
                 }
 
                 if (!is_array($value)) {
-                    if (is_bool($value)) {
-                        $value = (int)$value;
-                    } elseif ($value === null) {
-                        $value = '';
-                    }
+                    $value = static::textValue($value);
                     if (str_contains($key, 'xmlns:')) {
                         assert($node instanceof DOMElement);
                         $node->setAttributeNS('http://www.w3.org/2000/xmlns/', $key, (string)$value);
@@ -363,16 +359,9 @@ class Xml
                             // https://www.w3.org/TR/REC-xml/#syntax
                             // https://bugs.php.net/bug.php?id=36795
                             $child = $dom->createElement($key, '');
-                            if ($value instanceof BackedEnum) {
-                                $value = (string)$value->value;
-                            } elseif ($value instanceof UnitEnum) {
-                                $value = $value->name;
-                            } else {
-                                $value = (string)$value;
-                            }
                             $child->appendChild(new DOMText($value));
                         } else {
-                            $child = $dom->createElement($key, (string)$value);
+                            $child = $dom->createElement($key, $value);
                         }
                         $node->appendChild($child);
                     } else {
@@ -428,7 +417,7 @@ class Xml
         }
         if (is_array($value)) {
             if (isset($value['@'])) {
-                $childValue = (string)$value['@'];
+                $childValue = static::textValue($value['@']);
                 unset($value['@']);
             }
             if (isset($value['xmlns:'])) {
@@ -436,12 +425,7 @@ class Xml
                 unset($value['xmlns:']);
             }
         } elseif ($value !== null && $value !== '') {
-            $childValue = match (true) {
-                $value instanceof BackedEnum => (string)$value->value,
-                $value instanceof UnitEnum => $value->name,
-                is_bool($value) => (string)(int)$value,
-                default => (string)$value,
-            };
+            $childValue = static::textValue($value);
         }
 
         $child = $dom->createElement($key);
@@ -454,6 +438,21 @@ class Xml
 
         static::_fromArray($dom, $child, $value, $format);
         $node->appendChild($child);
+    }
+
+    /**
+     * Converts a scalar or enum value to the text written in an element or attribute.
+     *
+     * @param mixed $value The value to convert
+     */
+    protected static function textValue(mixed $value): string
+    {
+        return match (true) {
+            $value instanceof BackedEnum => (string)$value->value,
+            $value instanceof UnitEnum => $value->name,
+            is_bool($value) => (string)(int)$value,
+            default => (string)$value,
+        };
     }
 
     /**

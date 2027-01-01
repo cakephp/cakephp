@@ -29,6 +29,7 @@ use InvalidArgumentException;
 use Laminas\Diactoros\Request as LaminasRequest;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 
 /**
  * HTTP client test.
@@ -866,6 +867,105 @@ class ClientTest extends TestCase
 
         $this->assertTrue($cookies->has('redirect1'));
         $this->assertTrue($cookies->has('redirect2'));
+    }
+
+    /**
+     * Test that a relative Location is resolved against the URL of the request.
+     */
+    #[DataProvider('relativeRedirectProvider')]
+    public function testRedirectsRelativeLocation(string $url, string $location, string $expected): void
+    {
+        $adapter = Mockery::mock(Client\Adapter\Stream::class);
+        $adapter->shouldReceive('send')
+            ->andReturn([new Response(['HTTP/1.0 302', 'Location: ' . $location])])
+            ->once();
+        $adapter->shouldReceive('send')
+            ->withArgs(function (Request $request) use ($expected): bool {
+                $this->assertSame($expected, (string)$request->getUri());
+
+                return true;
+            })
+            ->andReturn([new Response(['HTTP/1.0 200'])])
+            ->once();
+
+        $client = new Client(['adapter' => $adapter]);
+        $result = $client->get($url, [], ['redirect' => 1]);
+        $this->assertTrue($result->isSuccess());
+    }
+
+    /**
+     * @return array<string, array<string>>
+     */
+    public static function relativeRedirectProvider(): array
+    {
+        $url = 'http://cakephp.org/a/b/c?q=1';
+
+        return [
+            'same directory' => [$url, 'd', 'http://cakephp.org/a/b/d'],
+            'current directory' => [$url, './d', 'http://cakephp.org/a/b/d'],
+            'current directory only' => [$url, '.', 'http://cakephp.org/a/b/'],
+            'parent directory' => [$url, '../d', 'http://cakephp.org/a/d'],
+            'parent directory only' => [$url, '..', 'http://cakephp.org/a/'],
+            'above the root' => [$url, '../../../d', 'http://cakephp.org/d'],
+            'double slash' => [$url, '../..//d', 'http://cakephp.org//d'],
+            'query only' => [$url, '?q=2', 'http://cakephp.org/a/b/c?q=2'],
+            'fragment only' => [$url, '#top', 'http://cakephp.org/a/b/c?q=1#top'],
+            'fragment only, no query' => ['http://cakephp.org/a', '#top', 'http://cakephp.org/a#top'],
+            'dots in the query' => [$url, 'd?to=/x/../y', 'http://cakephp.org/a/b/d?to=/x/../y'],
+            'directory url' => ['http://cakephp.org/a/b/', 'd', 'http://cakephp.org/a/b/d'],
+            'dots in the url' => ['http://cakephp.org/a/b/../c', '../d', 'http://cakephp.org/d'],
+            'double slash in the url' => ['http://cakephp.org//a/b', '?q=2', 'http://cakephp.org//a/b?q=2'],
+            'url with user info' => ['http://user:pass@cakephp.org/a', 'd', 'http://cakephp.org/d'],
+            'url with fragment' => ['http://cakephp.org/a#top', 'd', 'http://cakephp.org/d#top'],
+            'url with fragment, absolute path' => ['http://cakephp.org/a#top', '/d', 'http://cakephp.org/d#top'],
+            'url with fragment, other host' => ['http://cakephp.org/a#top', '//example.org/d', 'http://example.org/d#top'],
+            'fragment in both' => ['http://cakephp.org/a#top', 'd#end', 'http://cakephp.org/d#end'],
+            'url without path' => ['https://cakephp.org:8443', 'd', 'https://cakephp.org:8443/d'],
+            'absolute path' => [$url, '/d', 'http://cakephp.org/d'],
+            'other host' => [$url, '//example.org/d', 'http://example.org/d'],
+        ];
+    }
+
+    /**
+     * Test the method, the body and its headers after a redirect.
+     */
+    #[TestWith([301, 'POST', 'POST'])]
+    #[TestWith([302, 'POST', 'POST'])]
+    #[TestWith([303, 'POST', 'GET'])]
+    #[TestWith([307, 'POST', 'POST'])]
+    #[TestWith([308, 'POST', 'POST'])]
+    #[TestWith([302, 'PUT', 'PUT'])]
+    #[TestWith([303, 'PUT', 'GET'])]
+    #[TestWith([303, 'DELETE', 'GET'])]
+    #[TestWith([303, 'HEAD', 'HEAD'])]
+    public function testRedirectsMethod(int $status, string $method, string $expected): void
+    {
+        $adapter = Mockery::mock(Client\Adapter\Stream::class);
+        $adapter->shouldReceive('send')
+            ->andReturn([new Response(["HTTP/1.1 {$status}", 'Location: /articles/view/1'])])
+            ->once();
+        $adapter->shouldReceive('send')
+            ->withArgs(function (Request $request) use ($method, $expected): bool {
+                $this->assertSame($expected, $request->getMethod());
+                $this->assertSame('test', $request->getHeaderLine('X-Custom'));
+
+                $keepsBody = $method === $expected;
+                $this->assertSame($keepsBody ? '{"title":"New"}' : '', (string)$request->getBody());
+                $this->assertSame($keepsBody, $request->hasHeader('Content-Type'));
+                $this->assertSame($keepsBody, $request->hasHeader('Content-Length'));
+
+                return true;
+            })
+            ->andReturn([new Response(['HTTP/1.1 200'])])
+            ->once();
+
+        $request = new Request('http://cakephp.org/articles/add', $method, [
+            'Content-Type' => 'application/json',
+            'Content-Length' => '15',
+            'X-Custom' => 'test',
+        ], '{"title":"New"}');
+        $client = new Client(['adapter' => $adapter]);
+        $this->assertTrue($client->send($request, ['redirect' => 1])->isSuccess());
     }
 
     /**

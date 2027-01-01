@@ -135,7 +135,8 @@ class DatabaseSession extends AbstractSession
             'expires' => (int)$this->currentTime() + $this->_timeout,
         ], ['accessibleFields' => [$pkField => true]]);
 
-        return (bool)$this->_table->save($session);
+        // A concurrent write can invalidate the snapshot taken by the existence check on MariaDB.
+        return (bool)$this->_table->save($session, ['atomic' => false]);
     }
 
     /**

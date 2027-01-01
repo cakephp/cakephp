@@ -180,6 +180,25 @@ class MemcachedLockEngineTest extends TestCase
         $this->assertTrue($result);
     }
 
+    public function testRefreshFailsWithWrongToken(): void
+    {
+        $lock = $this->engine->acquire('test-resource', 60);
+        $this->assertInstanceOf(AcquiredLock::class, $lock);
+
+        $other = new AcquiredLock('test-resource', 'wrong-token', 60, microtime(true));
+        $this->assertFalse($this->engine->refresh($other));
+        $this->assertTrue($this->engine->refresh($lock));
+    }
+
+    public function testRefreshFailsAfterRelease(): void
+    {
+        $lock = $this->engine->acquire('test-resource', 60);
+        $this->assertInstanceOf(AcquiredLock::class, $lock);
+        $this->assertTrue($this->engine->release($lock));
+
+        $this->assertFalse($this->engine->refresh($lock));
+    }
+
     /**
      * Test forceRelease() works without ownership
      */

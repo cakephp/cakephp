@@ -82,6 +82,8 @@ class ConsoleInputArgument
                 throw new CakeException('You must provide a `name` for the argument.');
             }
 
+            $this->_name = $name['name'];
+            unset($name['name']);
             foreach ($name as $key => $value) {
                 $this->{'_' . $key} = $value;
             }

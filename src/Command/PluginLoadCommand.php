@@ -120,6 +120,8 @@ class PluginLoadCommand extends Command
         $result = $this->modifyConfigFile($plugin, $options);
         if ($result === static::CODE_ERROR) {
             $io->error('Failed to update `CONFIG/plugins.php`');
+
+            return $result;
         }
 
         $io->success('Plugin added successfully to `CONFIG/plugins.php`');
@@ -135,11 +137,15 @@ class PluginLoadCommand extends Command
      */
     protected function modifyConfigFile(string $plugin, array $options): int
     {
-        // phpcs:ignore
-        $config = @include $this->configFile;
-        if (!is_array($config)) {
-            $config = [];
-        } else {
+        $config = [];
+        if (file_exists($this->configFile)) {
+            if (!is_readable($this->configFile)) {
+                return static::CODE_ERROR;
+            }
+            $config = include $this->configFile;
+            if (!is_array($config)) {
+                return static::CODE_ERROR;
+            }
             $config = Hash::normalize($config);
         }
 

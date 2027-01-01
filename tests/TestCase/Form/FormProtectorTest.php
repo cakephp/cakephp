@@ -1002,4 +1002,28 @@ class FormProtectorTest extends TestCase
         unset($data['Article']['valid']);
         $this->validate($data, 'Missing field `Article.valid` in POST data');
     }
+
+    /**
+     * Test that unlocking a nested field does not unlock a locked field
+     * that only shares the nested field's last segment.
+     */
+    public function testValidateUnlockedNestedFieldSharesLastSegmentWithLockedField(): void
+    {
+        $protector = new FormProtector();
+        $protector->unlockField('contact.name');
+        $protector->addField('contact.name');
+        $protector->addField('name');
+        $protector->addField('order.name');
+
+        $data = [
+            'name' => 'locked',
+            'contact' => ['name' => 'unlocked'],
+            'order' => ['name' => 'also locked'],
+            '_Token' => $protector->buildTokenData($this->url, $this->sessionId),
+        ];
+        $this->validate($data);
+
+        unset($data['name']);
+        $this->validate($data, 'Missing field `name` in POST data');
+    }
 }

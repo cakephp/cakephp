@@ -120,7 +120,11 @@ class Curl implements AdapterInterface
         if ($out[CURLOPT_POSTFIELDS] !== '' && isset($out[CURLOPT_HTTPGET])) {
             $out[CURLOPT_CUSTOMREQUEST] = 'GET';
         }
-        if ($out[CURLOPT_POSTFIELDS] === '') {
+        // Without CURLOPT_POSTFIELDS curl expects a body of unknown length and sends `Transfer-Encoding: chunked`.
+        // An empty string must not be set for GET and HEAD, it would turn them into POST requests,
+        // nor when the `curl` options provide the body.
+        $hasStreamedBody = isset($options['curl'][CURLOPT_INFILE]) || isset($options['curl'][CURLOPT_READFUNCTION]);
+        if ($out[CURLOPT_POSTFIELDS] === '' && (!isset($out[CURLOPT_POST]) || $hasStreamedBody)) {
             unset($out[CURLOPT_POSTFIELDS]);
         }
 

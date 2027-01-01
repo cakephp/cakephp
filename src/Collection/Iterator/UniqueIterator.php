@@ -42,13 +42,30 @@ class UniqueIterator extends Collection
     public function __construct(iterable $items, callable $callback)
     {
         $unique = [];
-        $uniqueValues = [];
+        // Keep separate lookups because PHP converts integer strings to integer array keys.
+        $integers = [];
+        $strings = [];
+        $other = [];
         foreach ($items as $k => $v) {
             $compareValue = $callback($v, $k);
-            if (!in_array($compareValue, $uniqueValues, true)) {
-                $unique[$k] = $v;
-                $uniqueValues[] = $compareValue;
+            if (is_int($compareValue)) {
+                if (isset($integers[$compareValue])) {
+                    continue;
+                }
+                $integers[$compareValue] = true;
+            } elseif (is_string($compareValue)) {
+                if (isset($strings[$compareValue])) {
+                    continue;
+                }
+                $strings[$compareValue] = true;
+            } else {
+                if (in_array($compareValue, $other, true)) {
+                    continue;
+                }
+                $other[] = $compareValue;
             }
+
+            $unique[$k] = $v;
         }
 
         parent::__construct($unique);

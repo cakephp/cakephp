@@ -144,6 +144,19 @@ class BaseLogTest extends TestCase
     }
 
     /**
+     * Test that invalid UTF-8 in placeholders is replaced
+     */
+    public function testPlaceHoldersInvalidUtf8(): void
+    {
+        $this->logger->log(
+            LogLevel::INFO,
+            '{array} {entity}',
+            ['array' => ["caf\xE9"], 'entity' => new Entity(['name' => "caf\xE9"])],
+        );
+        $this->assertSame("[\"caf\u{FFFD}\"] {\"name\":\"caf\u{FFFD}\"}", $this->logger->getMessage());
+    }
+
+    /**
      * Test setting custom formatter option.
      */
     public function testCustomFormatter(): void

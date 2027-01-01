@@ -504,6 +504,30 @@ class MarshallerTest extends TestCase
         $this->assertEquals($data['user'], $result->user);
     }
 
+    public function testOneBelongsToManyLoadsOnlyMatchingCompositeKeys(): void
+    {
+        $this->users->belongsToMany('ArticlesTags', ['targetForeignKey' => ['article_id', 'tag_id']]);
+        $this->articleTags->getEventManager()->on('Model.beforeFind', function (EventInterface $event, $query): void {
+            $query->formatResults(function ($results) {
+                // Check the rows before the marshaller discards unrelated records.
+                $this->assertCount(2, $results);
+
+                return $results;
+            });
+        });
+
+        $data = [
+            'articles_tags' => [
+                ['article_id' => 1, 'tag_id' => 2],
+                ['article_id' => 2, 'tag_id' => 1],
+            ],
+        ];
+        $marshaller = new Marshaller($this->users);
+        $user = $marshaller->one($data, ['associated' => ['ArticlesTags']]);
+
+        $this->assertSame($data, $user->toArray());
+    }
+
     /**
      * Test building the _joinData entity for belongstomany associations.
      */
@@ -2684,6 +2708,75 @@ class MarshallerTest extends TestCase
         $this->assertCount(2, $result, 'Should have two records');
         $this->assertSame($entities[0], $result[0], 'Should retain object');
         $this->assertSame($entities[1], $result[1], 'Should retain object');
+    }
+
+    /**
+     * Test that mergeMany() keeps all new records when they have no complete composite key.
+     */
+    public function testMergeManyCompositeKeyNewRecords(): void
+    {
+        $siteArticles = $this->getTableLocator()->get('SiteArticles', [
+            'entityClass' => OpenArticleEntity::class,
+        ]);
+        $entity = new OpenArticleEntity(['id' => 1, 'site_id' => 1, 'title' => 'Existing'], ['markClean' => true]);
+
+        $data = [
+            ['id' => 1, 'site_id' => 1, 'title' => 'Changed'],
+            ['site_id' => 1, 'title' => 'New 1'],
+            ['site_id' => 1, 'title' => 'New 2'],
+            ['title' => 'New 3'],
+            ['id' => '', 'title' => 'New 4'],
+        ];
+        $marshall = new Marshaller($siteArticles);
+        $result = $marshall->mergeMany([$entity], $data, ['validate' => false]);
+
+        $this->assertSame(
+            ['Changed', 'New 1', 'New 2', 'New 3', 'New 4'],
+            array_column($result, 'title'),
+        );
+        $this->assertSame($entity, $result[0], 'Should retain object');
+    }
+
+    /**
+     * Test that mergeMany() finds an entity with an empty string in its composite key.
+     */
+    public function testMergeManyCompositeKeyWithEmptyString(): void
+    {
+        $table = $this->getTableLocator()->get('SiteTags', [
+            'table' => 'site_tags',
+            'entityClass' => OpenArticleEntity::class,
+        ]);
+        $table->setSchema([
+            'site_id' => 'integer',
+            'name' => 'string',
+            'title' => 'string',
+            '_constraints' => ['primary' => ['type' => 'primary', 'columns' => ['site_id', 'name']]],
+        ]);
+        $marshall = new Marshaller($table);
+        $records = [
+            ['site_id' => 1, 'name' => '', 'title' => 'Changed'],
+            ['site_id' => 1, 'title' => 'New'],
+        ];
+        foreach ([$records, array_reverse($records)] as $data) {
+            $entity = new OpenArticleEntity(
+                ['site_id' => 1, 'name' => '', 'body' => 'Loaded'],
+                ['markClean' => true, 'markNew' => false],
+            );
+            $result = $marshall->mergeMany([$entity], $data, ['validate' => false]);
+
+            $this->assertCount(2, $result);
+            $this->assertSame($entity, $result[0], 'Should retain object');
+            $this->assertSame('Changed', $entity->title);
+            $this->assertSame('Loaded', $entity->body);
+            $this->assertTrue($result[1]->isNew());
+            $this->assertSame('New', $result[1]->title);
+        }
+
+        // An entity that isn't saved yet has no name either.
+        $entity = new OpenArticleEntity(['site_id' => 1, 'body' => 'Not saved']);
+        $result = $marshall->mergeMany([$entity], $records, ['validate' => false]);
+        $this->assertSame($entity, $result[0], 'Should retain object');
+        $this->assertSame(['New', 'Changed'], array_column($result, 'title'));
     }
 
     /**
