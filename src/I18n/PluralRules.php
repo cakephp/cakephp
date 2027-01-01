@@ -152,15 +152,7 @@ class PluralRules
      */
     public static function calculate(string $locale, int $n): int
     {
-        $locale = Locale::canonicalize($locale);
-
-        if ($locale === null) {
-            throw new InvalidArgumentException('Invalid locale provided');
-        }
-
-        if (!isset(static::$_rulesMap[$locale]) && !isset(static::$callableRulesMap[$locale])) {
-            $locale = explode('_', $locale)[0];
-        }
+        $locale = static::resolveLocale($locale);
 
         if (isset(static::$callableRulesMap[$locale])) {
             return static::$callableRulesMap[$locale]($n);
@@ -206,6 +198,42 @@ class PluralRules
             17 => $n === 1 ? 0 : ($n !== 0 && $n % 1000000 === 0 ? 1 : 2),
             default => throw new CakeException('Unable to find plural rule number.'),
         };
+    }
+
+    /**
+     * Returns whether the built-in rules only have a single form for the locale.
+     *
+     * This includes locales without a rule. A custom rule can return any form,
+     * so a locale that has one is never reported as single-form.
+     *
+     * @param string $locale The locale to check.
+     */
+    public static function hasSingleForm(string $locale): bool
+    {
+        $locale = static::resolveLocale($locale);
+
+        return !isset(static::$callableRulesMap[$locale]) && (static::$_rulesMap[$locale] ?? 0) === 0;
+    }
+
+    /**
+     * Returns the key of the rule maps to use for the locale.
+     *
+     * @param string $locale The locale to resolve.
+     * @throws \InvalidArgumentException If $locale is invalid.
+     */
+    protected static function resolveLocale(string $locale): string
+    {
+        $locale = Locale::canonicalize($locale);
+
+        if ($locale === null) {
+            throw new InvalidArgumentException('Invalid locale provided');
+        }
+
+        if (!isset(static::$_rulesMap[$locale]) && !isset(static::$callableRulesMap[$locale])) {
+            return explode('_', $locale)[0];
+        }
+
+        return $locale;
     }
 
     /**

@@ -169,6 +169,43 @@ class PluralRulesTest extends TestCase
     }
 
     /**
+     * Data provider for locales with and without a single plural form
+     */
+    public static function singleFormProvider(): array
+    {
+        return [
+            ['ja', true],
+            ['ja_JP', true],
+            ['zh_Hant_TW', true],
+            ['unknown', true],
+            ['en_US', false],
+            ['fr_FR', false],
+            ['ru', false],
+        ];
+    }
+
+    /**
+     * Tests the check for locales that only have a single plural form
+     */
+    #[DataProvider('singleFormProvider')]
+    public function testHasSingleForm(string $locale, bool $expected): void
+    {
+        $this->assertSame($expected, PluralRules::hasSingleForm($locale));
+    }
+
+    /**
+     * Tests that a locale with a custom rule is not treated as single-form
+     */
+    public function testHasSingleFormCustomResolver(): void
+    {
+        PluralRules::setRule('ja', fn(int $n): int => $n <= 2 ? 0 : 1);
+        $this->assertFalse(PluralRules::hasSingleForm('ja_JP'));
+
+        PluralRules::setRule('special', fn(int $n): int => 0);
+        $this->assertFalse(PluralRules::hasSingleForm('special'));
+    }
+
+    /**
      * Tests that setting a custom plural rule with an incorrect locale throws an exception
      */
     public function testCustomResolverInvalidLocale(): void

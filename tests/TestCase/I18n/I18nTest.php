@@ -20,6 +20,7 @@ use Cake\Cache\Cache;
 use Cake\I18n\I18n;
 use Cake\I18n\MessagesFileLoader;
 use Cake\I18n\Package;
+use Cake\I18n\PluralRules;
 use Cake\I18n\Translator;
 use Cake\I18n\TranslatorRegistry;
 use Cake\TestSuite\TestCase;
@@ -57,6 +58,7 @@ class I18nTest extends TestCase
         I18n::setDefaultFormatter('default');
         I18n::setLocale(I18n::getDefaultLocale());
         I18n::clear();
+        PluralRules::resetRules();
         I18n::setCacheConfig(I18n::DEFAULT_CACHE_CONFIG);
         if (Cache::getConfig('_i18n_alt_')) {
             Cache::drop('_i18n_alt_');
@@ -396,6 +398,45 @@ class I18nTest extends TestCase
         I18n::setDefaultFormatter('sprintf');
         $result = __n('No translation needed', 'not used', 1);
         $this->assertSame('No translation needed', $result);
+    }
+
+    /**
+     * Tests the __n() function in a language without plurals when there is no translation
+     */
+    public function testBasicTranslatePluralFunctionUntranslated(): void
+    {
+        I18n::setLocale('ja_JP');
+        $this->assertSame('0 files', __n('{0} file', '{0} files', 0, 0));
+        $this->assertSame('1 file', __n('{0} file', '{0} files', 1, 1));
+        $this->assertSame('5 files', __n('{0} file', '{0} files', 5, 5));
+
+        I18n::setLocale('fr_FR');
+        $this->assertSame('0 file', __n('{0} file', '{0} files', 0, 0));
+        $this->assertSame('1 file', __n('{0} file', '{0} files', 1, 1));
+        $this->assertSame('5 files', __n('{0} file', '{0} files', 5, 5));
+    }
+
+    /**
+     * Tests that a custom plural rule selects the form when there is no translation
+     */
+    public function testBasicTranslatePluralFunctionUntranslatedCustomRule(): void
+    {
+        PluralRules::setRule('ja', fn(int $n): int => $n <= 2 ? 0 : 1);
+        I18n::setLocale('ja_JP');
+        $this->assertSame('0 file', __n('{0} file', '{0} files', 0, 0));
+        $this->assertSame('1 file', __n('{0} file', '{0} files', 1, 1));
+        $this->assertSame('2 file', __n('{0} file', '{0} files', 2, 2));
+        $this->assertSame('3 files', __n('{0} file', '{0} files', 3, 3));
+    }
+
+    /**
+     * Tests an untranslated plural message when the count is a numeric string
+     */
+    public function testTranslateUntranslatedPluralNumericStringCount(): void
+    {
+        $translator = I18n::getTranslator('default', 'ja_JP');
+        $this->assertSame('file', $translator->translate('files', ['_count' => '1', '_singular' => 'file']));
+        $this->assertSame('files', $translator->translate('files', ['_count' => '2', '_singular' => 'file']));
     }
 
     /**
