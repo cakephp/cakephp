@@ -18,7 +18,6 @@ namespace Cake\Datasource;
 
 use Cake\Collection\Collection;
 use Cake\Datasource\Enum\GuardMode;
-use Cake\Datasource\Exception\GuardedFieldException;
 use Cake\Datasource\Exception\MissingPropertyException;
 use Cake\Utility\Hash;
 use Error;
@@ -257,7 +256,7 @@ trait EntityTrait
         }
 
         if ($guard === GuardMode::Strict) {
-            $this->assertPatchableFields(array_keys($values));
+            GuardMode::assertPatchableFields($this, array_keys($values));
         }
 
         $asOriginal = $options['asOriginal'];
@@ -324,34 +323,6 @@ trait EntityTrait
         }
 
         return $this;
-    }
-
-    /**
-     * Check all fields before modifying the entity or its original fields.
-     *
-     * @param list<string|int> $fields Field names to check.
-     * @throws \Cake\Datasource\Exception\GuardedFieldException
-     * @throws \InvalidArgumentException
-     */
-    protected function assertPatchableFields(array $fields): void
-    {
-        $guarded = [];
-        foreach ($fields as $field) {
-            $field = (string)$field;
-            if ($field === '') {
-                throw new InvalidArgumentException('Cannot set an empty field');
-            }
-            if (!$this->isPatchable($field)) {
-                $guarded[] = $field;
-            }
-        }
-
-        if ($guarded !== []) {
-            throw new GuardedFieldException([
-                'fields' => implode('`, `', $guarded),
-                'entity' => $this::class,
-            ]);
-        }
     }
 
     /**

@@ -1567,6 +1567,66 @@ class MarshallerTest extends TestCase
         $this->articles->patchEntity($entity, ['title' => 'New'], $options + ['patchableFields' => ['title' => false]]);
     }
 
+    public function testStrictGuardRejectsParentFieldsBeforeMergingAssociations(): void
+    {
+        $user = new Entity(['username' => 'original'], ['markClean' => true]);
+        $article = new Entity(['user' => $user], ['markClean' => true]);
+        $article->setPatchable(['author_id', 'body'], false);
+
+        try {
+            $this->articles->patchEntity($article, [
+                'user' => ['username' => 'changed'],
+                'author_id' => 2,
+                'body' => 'Guarded',
+            ], ['guard' => GuardMode::Strict]);
+            $this->fail('Expected the guarded fields to be reported.');
+        } catch (GuardedFieldException $exception) {
+            $this->assertStringContainsString('`author_id`, `body`', $exception->getMessage());
+        }
+
+        $this->assertSame('original', $user->username);
+        $this->assertFalse($user->isDirty());
+        $this->assertFalse($article->isDirty());
+    }
+
+    public function testMergeStrictGuardIgnoresFieldsRejectedByValidation(): void
+    {
+        $this->articles->getValidator()->integer('author_id');
+        $article = new Entity();
+        $article->setPatchable('author_id', false);
+
+        $this->articles->patchEntity($article, ['title' => 'Updated', 'author_id' => 'invalid'], [
+            'guard' => GuardMode::Strict,
+        ]);
+
+        $this->assertSame('Updated', $article->title);
+        $this->assertNotEmpty($article->getError('author_id'));
+        $this->assertSame('invalid', $article->getInvalidField('author_id'));
+    }
+
+    public function testStrictGuardRejectsLoadedAssociation(): void
+    {
+        $user = new Entity(['username' => 'original'], ['markClean' => true]);
+        $article = new Entity(['user' => $user], ['markClean' => true]);
+        $article->setPatchable('user', false);
+
+        $this->expectException(GuardedFieldException::class);
+        $this->expectExceptionMessage('Cannot patch guarded fields `user`');
+        $this->articles->patchEntity($article, ['user' => ['username' => 'changed']], ['guard' => GuardMode::Strict]);
+    }
+
+    public function testDisabledGuardMergesGuardedAssociation(): void
+    {
+        $user = new Entity(['username' => 'original']);
+        $article = new Entity(['user' => $user]);
+        $article->setPatchable('user', false);
+
+        $this->articles->patchEntity($article, ['user' => ['username' => 'changed']], ['guard' => GuardMode::Disabled]);
+
+        $this->assertSame('changed', $user->username);
+        $this->assertFalse($article->isPatchable('user'));
+    }
+
     public function testPatchEntityWithDifferentGuardModesPerAssociation(): void
     {
         $article = new Entity([

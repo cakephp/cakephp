@@ -600,6 +600,13 @@ class Marshaller
             'fields' => $fieldsToValidate,
         ];
         $errors = $this->validate($data + $keys, $options['validate'], $isNew, $context);
+
+        // Check the whole parent patch before association mappers can modify loaded entities.
+        $guard = $options['guard'] ?? GuardMode::Silent;
+        if (!isset($options['fields']) && $guard === GuardMode::Strict) {
+            GuardMode::assertPatchableFields($entity, array_keys(array_diff_key($data, array_filter($errors))));
+        }
+
         $options['isMerge'] = true;
         $propertyMap = $this->buildPropertyMap($data, $options);
         $properties = [];
@@ -615,8 +622,12 @@ class Marshaller
             }
 
             if (isset($propertyMap[$key])) {
-                // Merging an association can modify an existing entity before patch() checks the parent field.
-                if (is_array($value) && !isset($options['fields']) && !$entity->isPatchable((string)$key)) {
+                if (
+                    is_array($value)
+                    && !isset($options['fields'])
+                    && $guard === GuardMode::Silent
+                    && !$entity->isPatchable((string)$key)
+                ) {
                     continue;
                 }
                 $value = $propertyMap[$key]($value, $entity);
@@ -626,7 +637,7 @@ class Marshaller
 
         $entity->setErrors($errors);
         if (!isset($options['fields'])) {
-            $entity->patch($properties, ['guard' => $options['guard'] ?? GuardMode::Silent]);
+            $entity->patch($properties, ['guard' => $guard]);
 
             foreach ($properties as $field => $value) {
                 if ($value instanceof EntityInterface) {
