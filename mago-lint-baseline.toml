@@ -217,12 +217,6 @@ message = "Variable assignment can be inlined into the return statement."
 count = 3
 
 [[issues]]
-file = "src/TestSuite/Fixture/SchemaLoader.php"
-code = "no-global"
-message = "Unsafe use of `$GLOBALS` variable."
-count = 2
-
-[[issues]]
 file = "src/Utility/Filesystem.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
@@ -503,12 +497,6 @@ file = "tests/TestCase/ORM/TableValidationWithDefinerTest.php"
 code = "single-class-per-file"
 message = "File contains multiple class-like definitions; found class `ValidationWithDefinerTable` but class `TableValidationWithDefinerTest` is already defined in this file."
 count = 1
-
-[[issues]]
-file = "tests/TestCase/TestSuite/Fixture/SchemaLoaderTest.php"
-code = "no-global"
-message = "Unsafe use of `$GLOBALS` variable."
-count = 4
 
 [[issues]]
 file = "tests/TestCase/TestSuite/FsFixtureTest.php"
