@@ -415,7 +415,9 @@ class DatabaseLockEngineTest extends TestCase
         $connection->begin();
         try {
             $connection->execute('SELECT * FROM table_that_does_not_exist');
-        } catch (PDOException) {
+            $this->fail('Expected the missing table to abort the transaction.');
+        } catch (PDOException $e) {
+            $this->assertStringContainsString('table_that_does_not_exist', $e->getMessage());
         }
 
         // Every query fails until the aborted transaction is rolled back.

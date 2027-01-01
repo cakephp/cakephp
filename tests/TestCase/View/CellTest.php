@@ -196,21 +196,19 @@ class CellTest extends TestCase
     {
         $cell = $this->View->cell('Articles');
 
-        $e = null;
         try {
             $cell->render('fooBar');
+            $this->fail('Expected a missing cell template.');
         } catch (MissingCellTemplateException $e) {
+            $message = $e->getMessage();
+            $this->assertStringContainsString(
+                str_replace('/', DS, 'Cell template file `cell/Articles/foo_bar.php` could not be found.'),
+                $message,
+            );
+            $this->assertStringContainsString('The following paths', $message);
+            $this->assertStringContainsString(ROOT . DS . 'templates', $message);
+            $this->assertInstanceOf(MissingTemplateException::class, $e->getPrevious());
         }
-
-        $this->assertInstanceOf(MissingCellTemplateException::class, $e);
-        $message = $e->getMessage();
-        $this->assertStringContainsString(
-            str_replace('/', DS, 'Cell template file `cell/Articles/foo_bar.php` could not be found.'),
-            $message,
-        );
-        $this->assertStringContainsString('The following paths', $message);
-        $this->assertStringContainsString(ROOT . DS . 'templates', $message);
-        $this->assertInstanceOf(MissingTemplateException::class, $e->getPrevious());
     }
 
     /**

@@ -274,17 +274,12 @@ class SocketTest extends TestCase
 
         try {
             $this->Socket->connect();
-        } catch (SocketException $e) {
+        } catch (SocketException) {
             $this->markTestSkipped('Cannot test network, skipping.');
         }
 
-        $e = null;
-        try {
-            $this->Socket->enableCrypto('tlsv10', 'client');
-        } catch (SocketException $e) {
-        }
-
-        $this->assertInstanceOf(SocketException::class, $e);
+        $this->expectException(SocketException::class);
+        $this->Socket->enableCrypto('tlsv10', 'client');
     }
 
     public function testEnableCryptoSocketExceptionNoTls(): void
@@ -296,17 +291,12 @@ class SocketTest extends TestCase
 
         try {
             $this->Socket->connect();
-        } catch (SocketException $e) {
+        } catch (SocketException) {
             $this->markTestSkipped('Cannot test network, skipping.');
         }
 
-        $e = null;
-        try {
-            $this->Socket->enableCrypto('tls', 'client');
-        } catch (SocketException $e) {
-        }
-
-        $this->assertInstanceOf(SocketException::class, $e);
+        $this->expectException(SocketException::class);
+        $this->Socket->enableCrypto('tls', 'client');
     }
 
     /**

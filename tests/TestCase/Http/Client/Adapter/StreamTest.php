@@ -110,16 +110,16 @@ class StreamTest extends TestCase
         });
         restore_error_handler();
 
+        $this->expectException(Exception::class);
         try {
             $stream->send($request, []);
-        } catch (Exception) {
+        } finally {
+            $newHandler = set_error_handler(function (): void {
+            });
+            restore_error_handler();
+
+            $this->assertEquals($currentHandler, $newHandler);
         }
-
-        $newHandler = set_error_handler(function (): void {
-        });
-        restore_error_handler();
-
-        $this->assertEquals($currentHandler, $newHandler);
     }
 
     /**

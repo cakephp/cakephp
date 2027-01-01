@@ -125,16 +125,14 @@ class SmtpTransportTest extends TestCase
         $this->socket->shouldReceive('write')->with("EHLO localhost\r\n")->once();
         $this->socket->shouldReceive('write')->with("STARTTLS\r\n")->once();
 
-        $e = null;
         try {
             $this->SmtpTransport->connect();
+            $this->fail('Expected an SMTP socket exception.');
         } catch (SocketException $e) {
+            $this->assertSame('SMTP server did not accept the connection or trying to connect to non TLS SMTP server using TLS.', $e->getMessage());
+            $this->assertInstanceOf(SocketException::class, $e->getPrevious());
+            $this->assertStringContainsString('500 5.3.3 Unrecognized command', $e->getPrevious()->getMessage());
         }
-
-        $this->assertInstanceOf(SocketException::class, $e);
-        $this->assertSame('SMTP server did not accept the connection or trying to connect to non TLS SMTP server using TLS.', $e->getMessage());
-        $this->assertInstanceOf(SocketException::class, $e->getPrevious());
-        $this->assertStringContainsString('500 5.3.3 Unrecognized command', $e->getPrevious()->getMessage());
     }
 
     /**
@@ -241,16 +239,14 @@ class SmtpTransportTest extends TestCase
         $this->socket->shouldReceive('write')->with("HELO localhost\r\n")->once();
         $this->socket->shouldReceive('connect')->andReturnTrue()->once();
 
-        $e = null;
         try {
             $this->SmtpTransport->connect();
+            $this->fail('Expected an SMTP socket exception.');
         } catch (SocketException $e) {
+            $this->assertSame('SMTP server did not accept the connection.', $e->getMessage());
+            $this->assertInstanceOf(SocketException::class, $e->getPrevious());
+            $this->assertStringContainsString('200 Not Accepted', $e->getPrevious()->getMessage());
         }
-
-        $this->assertInstanceOf(SocketException::class, $e);
-        $this->assertSame('SMTP server did not accept the connection.', $e->getMessage());
-        $this->assertInstanceOf(SocketException::class, $e->getPrevious());
-        $this->assertStringContainsString('200 Not Accepted', $e->getPrevious()->getMessage());
     }
 
     /**
@@ -461,16 +457,14 @@ class SmtpTransportTest extends TestCase
 
         $this->SmtpTransport->setConfig($this->credentials);
 
-        $e = null;
         try {
             $this->SmtpTransport->auth();
+            $this->fail('Expected an SMTP socket exception.');
         } catch (SocketException $e) {
+            $this->assertSame('SMTP server did not accept the username.', $e->getMessage());
+            $this->assertInstanceOf(SocketException::class, $e->getPrevious());
+            $this->assertStringContainsString('535 5.7.8 Authentication failed', $e->getPrevious()->getMessage());
         }
-
-        $this->assertInstanceOf(SocketException::class, $e);
-        $this->assertSame('SMTP server did not accept the username.', $e->getMessage());
-        $this->assertInstanceOf(SocketException::class, $e->getPrevious());
-        $this->assertStringContainsString('535 5.7.8 Authentication failed', $e->getPrevious()->getMessage());
     }
 
     /**
@@ -495,16 +489,14 @@ class SmtpTransportTest extends TestCase
 
         $this->SmtpTransport->setConfig($this->credentials);
 
-        $e = null;
         try {
             $this->SmtpTransport->auth();
+            $this->fail('Expected an SMTP socket exception.');
         } catch (SocketException $e) {
+            $this->assertSame('SMTP server did not accept the password.', $e->getMessage());
+            $this->assertInstanceOf(SocketException::class, $e->getPrevious());
+            $this->assertStringContainsString('535 5.7.8 Authentication failed', $e->getPrevious()->getMessage());
         }
-
-        $this->assertInstanceOf(SocketException::class, $e);
-        $this->assertSame('SMTP server did not accept the password.', $e->getMessage());
-        $this->assertInstanceOf(SocketException::class, $e->getPrevious());
-        $this->assertStringContainsString('535 5.7.8 Authentication failed', $e->getPrevious()->getMessage());
     }
 
     /**
@@ -1035,7 +1027,8 @@ class SmtpTransportTest extends TestCase
         try {
             $this->SmtpTransport->send($this->failoverMessage());
             $this->fail('An unanswered STARTTLS must surface as a failed send.');
-        } catch (SocketException) {
+        } catch (SocketException $e) {
+            $this->assertSame('SMTP timeout.', $e->getPrevious()?->getMessage());
         }
 
         $this->assertFalse($this->SmtpTransport->connected());
@@ -1068,7 +1061,8 @@ class SmtpTransportTest extends TestCase
         try {
             $this->SmtpTransport->send($message);
             $this->fail('An unanswered DATA must surface as a failed send.');
-        } catch (SocketException) {
+        } catch (SocketException $e) {
+            $this->assertSame('SMTP timeout.', $e->getMessage());
         }
         $this->SmtpTransport->send($message);
 
@@ -1107,7 +1101,8 @@ class SmtpTransportTest extends TestCase
         try {
             $this->SmtpTransport->send($message);
             $this->fail('An unanswered RSET must surface as a failed send.');
-        } catch (SocketException) {
+        } catch (SocketException $e) {
+            $this->assertSame('SMTP timeout.', $e->getMessage());
         }
         $this->SmtpTransport->send($message);
 
