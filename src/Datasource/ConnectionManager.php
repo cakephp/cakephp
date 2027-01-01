@@ -81,11 +81,13 @@ class ConnectionManager
             // Connections can be dropped or replaced while their transaction is still open.
             foreach ([...array_values($loaded), ...array_values($current)] as $connection) {
                 // Transactions that were already open belong to the caller.
-                if (in_array($connection, [...$inTransaction, ...$broken], true) || !$connection->inTransaction()) {
+                if (in_array($connection, [...$inTransaction, ...$broken], true)) {
                     continue;
                 }
                 try {
-                    $connection->rollback(true);
+                    if ($connection->inTransaction()) {
+                        $connection->rollback(true);
+                    }
                 } catch (Throwable $exception) {
                     $failure ??= $exception;
                     $broken[] = $connection;
@@ -104,6 +106,11 @@ class ConnectionManager
                     static::$registry->unload((string)$name);
                 }
             }
+            // A connection that was configured as an instance cannot be created again.
+            static::$config = array_filter(
+                static::$config,
+                fn(mixed $config): bool => !in_array($config['className'] ?? null, $broken, true),
+            );
             throw $failure;
         };
     }
