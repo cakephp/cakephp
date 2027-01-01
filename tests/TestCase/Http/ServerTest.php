@@ -62,15 +62,13 @@ class ServerTest extends TestCase
         parent::setUp();
         $this->server = $_SERVER;
         $this->config = dirname(__DIR__, 2) . '/test_app/config';
-        $GLOBALS['mockedHeaders'] = [];
-        $GLOBALS['mockedHeadersSent'] = true;
     }
 
     protected function tearDown(): void
     {
+        MockHeaders::$headers = null;
         parent::tearDown();
         $_SERVER = $this->server;
-        unset($GLOBALS['mockedHeadersSent']);
     }
 
     /**
@@ -251,7 +249,7 @@ class ServerTest extends TestCase
      */
     public function testEmitCallbackStream(): void
     {
-        $GLOBALS['mockedHeadersSent'] = false;
+        MockHeaders::$headers = [];
         $response = new ClientResponse(['HTTP/1.1 200 OK', 'x-testing: source header']);
         $response = $response->withBody(new CallbackStream(function (): void {
             echo 'body content';

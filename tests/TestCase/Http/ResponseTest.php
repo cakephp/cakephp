@@ -55,7 +55,6 @@ class ResponseTest extends TestCase
     {
         parent::tearDown();
         $_SERVER = $this->server;
-        unset($GLOBALS['mockedHeadersSent']);
     }
 
     /**

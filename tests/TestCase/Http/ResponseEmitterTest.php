@@ -43,13 +43,13 @@ class ResponseEmitterTest extends TestCase
      */
     protected $emitter;
 
+    protected array $cookies = [];
+
     protected function setUp(): void
     {
         parent::setUp();
 
-        $GLOBALS['mockedHeadersSent'] = false;
-        $GLOBALS['mockedHeaders'] = [];
-        $GLOBALS['mockedCookies'] = [];
+        MockHeaders::$headers = [];
 
         $this->emitter = Mockery::mock(ResponseEmitter::class)
             ->makePartial()
@@ -63,7 +63,7 @@ class ResponseEmitterTest extends TestCase
                     $cookie = Cookie::createFromHeaderString($cookie, ['path' => '']);
                 }
 
-                $GLOBALS['mockedCookies'][] = ['name' => $cookie->getName(), 'value' => $cookie->getValue()]
+                $this->cookies[] = ['name' => $cookie->getName(), 'value' => $cookie->getValue()]
                     + $cookie->getOptions();
 
                 return true;
@@ -72,8 +72,8 @@ class ResponseEmitterTest extends TestCase
 
     protected function tearDown(): void
     {
+        MockHeaders::$headers = null;
         parent::tearDown();
-        unset($GLOBALS['mockedHeadersSent']);
     }
 
     /**
@@ -136,7 +136,7 @@ class ResponseEmitterTest extends TestCase
             'Content-Type: text/html',
             'Location: http://example.com/cake/1',
         ];
-        $this->assertEquals($expected, $GLOBALS['mockedHeaders']);
+        $this->assertEquals($expected, MockHeaders::$headers);
     }
 
     /**
@@ -158,7 +158,7 @@ class ResponseEmitterTest extends TestCase
             'HTTP/1.1 204 No Content',
             'X-testing: value',
         ];
-        $this->assertEquals($expected, $GLOBALS['mockedHeaders']);
+        $this->assertEquals($expected, MockHeaders::$headers);
     }
 
     /**
@@ -181,7 +181,7 @@ class ResponseEmitterTest extends TestCase
             'HTTP/1.1 200 OK',
             'Content-Type: text/plain',
         ];
-        $this->assertEquals($expected, $GLOBALS['mockedHeaders']);
+        $this->assertEquals($expected, MockHeaders::$headers);
         $expected = [
             [
                 'name' => 'simple',
@@ -202,7 +202,7 @@ class ResponseEmitterTest extends TestCase
                 'httponly' => true,
             ],
         ];
-        $this->assertEquals($expected, $GLOBALS['mockedCookies']);
+        $this->assertEquals($expected, $this->cookies);
     }
 
     /**
@@ -228,7 +228,7 @@ class ResponseEmitterTest extends TestCase
             'HTTP/1.1 200 OK',
             'Content-Type: text/plain',
         ];
-        $this->assertEquals($expected, $GLOBALS['mockedHeaders']);
+        $this->assertEquals($expected, MockHeaders::$headers);
         $expected = [
             [
                 'name' => 'simple',
@@ -277,7 +277,7 @@ class ResponseEmitterTest extends TestCase
                 'httponly' => false,
             ],
         ];
-        $this->assertEquals($expected, $GLOBALS['mockedCookies']);
+        $this->assertEquals($expected, $this->cookies);
     }
 
     /**
@@ -304,7 +304,7 @@ class ResponseEmitterTest extends TestCase
             'HTTP/1.1 201 Created',
             'Content-Type: text/plain',
         ];
-        $this->assertEquals($expected, $GLOBALS['mockedHeaders']);
+        $this->assertEquals($expected, MockHeaders::$headers);
     }
 
     /**
@@ -327,7 +327,7 @@ class ResponseEmitterTest extends TestCase
             'Content-Type: text/plain',
             'Content-Range: bytes 1-4/9',
         ];
-        $this->assertEquals($expected, $GLOBALS['mockedHeaders']);
+        $this->assertEquals($expected, MockHeaders::$headers);
     }
 
     /**
@@ -403,7 +403,7 @@ class ResponseEmitterTest extends TestCase
             'Content-Range: bytes 1-4/9',
             'Content-Type: text/plain',
         ];
-        $this->assertEquals($expected, $GLOBALS['mockedHeaders']);
+        $this->assertEquals($expected, MockHeaders::$headers);
     }
 
     /**
@@ -427,7 +427,7 @@ class ResponseEmitterTest extends TestCase
             'Link: </api/users>; rel="self"',
             'Link: </api/users?page=2>; rel="next"',
         ];
-        $this->assertEquals($expected, $GLOBALS['mockedHeaders']);
+        $this->assertEquals($expected, MockHeaders::$headers);
     }
 
     /**
@@ -452,7 +452,7 @@ class ResponseEmitterTest extends TestCase
             'Content-Type: text/html; charset=UTF-8',
             'Link: </css/app.css>; rel="preload"; as="style"; crossorigin="anonymous"',
         ];
-        $this->assertEquals($expected, $GLOBALS['mockedHeaders']);
+        $this->assertEquals($expected, MockHeaders::$headers);
     }
 
     /**
@@ -478,7 +478,7 @@ class ResponseEmitterTest extends TestCase
             'Content-Type: text/html; charset=UTF-8',
             'Link: </script.js>; rel="preload"; as="script"; nopush',
         ];
-        $this->assertEquals($expected, $GLOBALS['mockedHeaders']);
+        $this->assertEquals($expected, MockHeaders::$headers);
     }
 
     /**
@@ -502,7 +502,7 @@ class ResponseEmitterTest extends TestCase
             'Content-Type: text/html; charset=UTF-8',
             'Link: </api/resource>; rel="self"; hreflang="en"; hreflang="de"',
         ];
-        $this->assertEquals($expected, $GLOBALS['mockedHeaders']);
+        $this->assertEquals($expected, MockHeaders::$headers);
     }
 
     /**
@@ -526,7 +526,7 @@ class ResponseEmitterTest extends TestCase
             'Content-Type: text/html; charset=UTF-8',
             'Link: </api/users>; rel="self"; title="A \"quoted\" value"',
         ];
-        $this->assertEquals($expected, $GLOBALS['mockedHeaders']);
+        $this->assertEquals($expected, MockHeaders::$headers);
     }
 
     /**
@@ -546,7 +546,7 @@ class ResponseEmitterTest extends TestCase
             'HTTP/1.1 200 OK',
             'Content-Type: text/html',
         ];
-        $this->assertEquals($expected, $GLOBALS['mockedHeaders']);
+        $this->assertEquals($expected, MockHeaders::$headers);
     }
 
     public function testEmptyReadBeforeEofDoesNotSpin(): void
@@ -568,8 +568,8 @@ class ResponseEmitterTest extends TestCase
     {
         $response = new RedirectResponse('/', 302, ['Set-Cookie' => 'token=value']);
         $this->emitter->emitHeaders($response);
-        $this->assertCount(1, $GLOBALS['mockedCookies']);
-        $this->assertSame('', $GLOBALS['mockedCookies'][0]['path']);
+        $this->assertCount(1, $this->cookies);
+        $this->assertSame('', $this->cookies[0]['path']);
     }
 
     public function testAlreadyRangedUpstreamBodyIsForwardedWithoutSlicing(): void

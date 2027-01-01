@@ -7,17 +7,9 @@ use Cake\Http\Stream;
 
 require dirname(__DIR__, 4) . '/vendor/autoload.php';
 
-$received = false;
-ob_start(function (string $chunk) use (&$received): string {
-    if (str_contains($chunk, 'first ')) {
-        $received = true;
-    }
-
-    return $chunk;
-});
-ob_start();
-ob_start('ob_gzhandler');
 $body = new class ('data://text/plain,first second') extends Stream {
+    public bool $received = false;
+
     private bool $read = false;
 
     public function isSeekable(): bool
@@ -27,8 +19,7 @@ $body = new class ('data://text/plain,first second') extends Stream {
 
     public function read(int $length): string
     {
-        global $received;
-        if ($this->read && !$received) {
+        if ($this->read && !$this->received) {
             throw new RuntimeException('The first event was buffered.');
         }
         $this->read = true;
@@ -36,5 +27,15 @@ $body = new class ('data://text/plain,first second') extends Stream {
         return parent::read($length);
     }
 };
+
+ob_start(function (string $chunk) use ($body): string {
+    if (str_contains($chunk, 'first ')) {
+        $body->received = true;
+    }
+
+    return $chunk;
+});
+ob_start();
+ob_start('ob_gzhandler');
 new ResponseEmitter(6, flushOutputBuffers: true)->emit(new Response(['charset' => 'UTF-8'])->withBody($body));
 ob_end_flush();
