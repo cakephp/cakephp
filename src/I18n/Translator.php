@@ -100,6 +100,31 @@ class Translator
     }
 
     /**
+     * Gets the message translation for a plural call.
+     *
+     * Plural forms the package has under the plain key are used before the fallback translator is asked.
+     *
+     * @param string $key The message key.
+     * @param array $tokensValues The variables containing the `_context` key.
+     * @return mixed The message translation, or false if not found.
+     */
+    protected function getPluralMessage(string $key, array $tokensValues): mixed
+    {
+        if (!$this->package->getMessage(static::PLURAL_PREFIX . $key)) {
+            $message = $this->package->getMessage($key);
+            $forms = $message;
+            if (is_array($message) && isset($message['_context'])) {
+                $forms = $this->resolveContext($key, $message, $tokensValues);
+            }
+            if ($forms && is_array($forms)) {
+                return $message;
+            }
+        }
+
+        return $this->getMessage(static::PLURAL_PREFIX . $key) ?: $this->getMessage($key);
+    }
+
+    /**
      * Translates the message formatting any placeholders
      *
      * @param string $key The message key.
@@ -110,10 +135,7 @@ class Translator
     public function translate(string $key, array $tokensValues = []): string
     {
         if (isset($tokensValues['_count'])) {
-            $message = $this->getMessage(static::PLURAL_PREFIX . $key);
-            if (!$message) {
-                $message = $this->getMessage($key);
-            }
+            $message = $this->getPluralMessage($key, $tokensValues);
         } else {
             $message = $this->getMessage($key);
             if (!$message) {

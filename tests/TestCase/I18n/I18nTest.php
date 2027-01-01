@@ -99,6 +99,102 @@ class I18nTest extends TestCase
     }
 
     /**
+     * Tests that a .mo file can use the same text as the plural of one message and as another message
+     */
+    public function testGetTranslatorLoadMoFilePluralIsAlsoSingularMessage(): void
+    {
+        I18n::setLocale('ru');
+
+        $this->assertSame('Пользователи', __d('shared_plural', 'Users'));
+        $this->assertSame('1 пользователь', __dn('shared_plural', 'User', 'Users', 1, 1));
+        $this->assertSame('3 пользователя', __dn('shared_plural', 'User', 'Users', 3, 3));
+        $this->assertSame('5 пользователей', __dn('shared_plural', 'User', 'Users', 5, 5));
+        $this->assertSame('5 администраторов', __dxn('shared_plural', 'admin', 'User', 'Users', 5, 5));
+    }
+
+    /**
+     * Tests that a .mo file can use the same text as a plural and as another message in different contexts
+     */
+    public function testGetTranslatorLoadMoFilePluralIsAlsoSingularMessageInAnotherContext(): void
+    {
+        I18n::setLocale('ru');
+        $domain = 'shared_plural_contexts';
+
+        // `Users` has no context, the plural of `User` is only in `admin`
+        $this->assertSame('Пользователи', __d($domain, 'Users'));
+        $this->assertSame('Пользователи', __dn($domain, 'User', 'Users', 2));
+        $this->assertSame('{0} администратор', __dx($domain, 'admin', 'Users'));
+        $this->assertSame('5 администраторов', __dxn($domain, 'admin', 'User', 'Users', 5, 5));
+
+        // The plural of `Role` is in both, `Roles` has no context
+        $this->assertSame('Роли', __d($domain, 'Roles'));
+        $this->assertSame('5 ролей', __dn($domain, 'Role', 'Roles', 5, 5));
+        $this->assertSame('{0} роль администратора', __dx($domain, 'admin', 'Roles'));
+        $this->assertSame('5 ролей администратора', __dxn($domain, 'admin', 'Role', 'Roles', 5, 5));
+    }
+
+    /**
+     * Tests that a plural from a .mo file is found by its plain key before the message of the fallback domain
+     */
+    public function testGetTranslatorLoadMoFilePluralBeforeFallback(): void
+    {
+        I18n::setLocale('ru');
+        I18n::setTranslator('default', function () {
+            $package = new Package('default');
+            $package->setMessages(['Pages' => 'Fallback', 'p:Pages' => ['Fallback', 'Fallback', 'Fallback']]);
+
+            return $package;
+        }, 'ru');
+
+        $package = I18n::getTranslator('shared_plural_contexts')->getPackage();
+        $this->assertIsArray($package->getMessage('Pages'));
+        $this->assertSame('{0} страница', __d('shared_plural_contexts', 'Pages'));
+        $this->assertSame('5 страниц', __dn('shared_plural_contexts', 'Page', 'Pages', 5, 5));
+    }
+
+    /**
+     * Tests that plurals of a custom translator are used before the ones from the .mo file of the default domain
+     */
+    public function testGetTranslatorPluralBeforeMoFileFallback(): void
+    {
+        I18n::setLocale('ru');
+        I18n::setTranslator('default', new MessagesFileLoader('shared_plural_contexts', 'ru', 'mo'), 'ru');
+        I18n::setTranslator('custom', function () {
+            $package = new Package('default');
+            $package->setMessages([
+                'Pages' => ['{0} лист', '{0} листа', '{0} листов'],
+                'Roles' => ['_context' => ['admin' => ['{0} должность', '{0} должности', '{0} должностей']]],
+                'Users' => 'Люди',
+            ]);
+
+            return $package;
+        }, 'ru');
+
+        $this->assertSame('5 листов', __dn('custom', 'Page', 'Pages', 5, 5));
+        $this->assertSame('5 должностей', __dxn('custom', 'admin', 'Role', 'Roles', 5, 5));
+
+        // `Users` is not a plural in the custom translator, so the forms come from the default domain
+        $this->assertSame('Люди', __d('custom', 'Users'));
+        $this->assertSame('5 администраторов', __dxn('custom', 'admin', 'User', 'Users', 5, 5));
+    }
+
+    /**
+     * Tests that a .mo file can use the same text as the singular and the plural of a message
+     */
+    public function testGetTranslatorLoadMoFileSingularEqualsPlural(): void
+    {
+        I18n::setLocale('ru');
+        $domain = 'shared_plural_contexts';
+
+        $forms = ['{0} рыба', '{0} рыбы', '{0} рыб'];
+        $package = I18n::getTranslator($domain)->getPackage();
+        $this->assertSame(['_context' => ['' => $forms]], $package->getMessage('fish'));
+        $this->assertSame('{0} рыба', __d($domain, 'fish'));
+        $this->assertSame('1 рыба', __dn($domain, 'fish', 'fish', 1, 1));
+        $this->assertSame('5 рыб', __dn($domain, 'fish', 'fish', 5, 5));
+    }
+
+    /**
      * Tests that plural rules are correctly used for the English language
      * using the sprintf formatter
      */

@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\I18n\Parser;
 
 use Cake\Core\Exception\CakeException;
+use Cake\I18n\Translator;
 
 /**
  * Parses file in MO format
@@ -91,6 +92,7 @@ class MoFileParser
         // Offset to start of translations
         fread($stream, 8);
         $messages = [];
+        $pluralMessages = [];
 
         for ($i = 0; $i < $count; $i++) {
             $pluralId = null;
@@ -133,19 +135,21 @@ class MoFileParser
                 $translated = $translated[0];
             }
 
-            $singular = $translated;
-            if ($context !== null) {
-                $messages[$singularId]['_context'][$context] = $singular;
-                if ($pluralId !== null) {
+            $context ??= '';
+            $messages[$singularId]['_context'][$context] = $translated;
+            if ($pluralId !== null) {
+                $pluralMessages[$pluralId][$context] = $plurals;
+                // Another message can have the same text, its translation is a string.
+                if ($pluralId === $singularId || !is_string($messages[$pluralId]['_context'][$context] ?? null)) {
                     $messages[$pluralId]['_context'][$context] = $plurals;
                 }
-                continue;
             }
+        }
 
-            $messages[$singularId]['_context'][''] = $singular;
-            if ($pluralId !== null) {
-                $messages[$pluralId]['_context'][''] = $plurals;
-            }
+        // The prefixed key has every context of the plain one, as only one of the two is looked at.
+        foreach ($pluralMessages as $pluralId => $contexts) {
+            $messages[Translator::PLURAL_PREFIX . $pluralId]['_context'] =
+                $contexts + $messages[$pluralId]['_context'];
         }
 
         fclose($stream);

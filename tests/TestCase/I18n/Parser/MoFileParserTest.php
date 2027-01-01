@@ -50,7 +50,7 @@ class MoFileParserTest extends TestCase
         $parser = new MoFileParser();
         $file = $this->path . 'rule_1_mo' . DS . 'core.mo';
         $messages = $parser->parse($file);
-        $this->assertCount(3, $messages);
+        $this->assertCount(4, $messages);
         $expected = [
             '%d = 1 (from core)' => [
                 '_context' => [
@@ -58,6 +58,14 @@ class MoFileParserTest extends TestCase
                 ],
             ],
             '%d = 0 or > 1 (from core)' => [
+                '_context' => [
+                    '' => [
+                        '%d = 1 (from core translated)',
+                        '%d = 0 or > 1 (from core translated)',
+                    ],
+                ],
+            ],
+            'p:%d = 0 or > 1 (from core)' => [
                 '_context' => [
                     '' => [
                         '%d = 1 (from core translated)',
@@ -82,7 +90,7 @@ class MoFileParserTest extends TestCase
         $parser = new MoFileParser();
         $file = $this->path . 'rule_0_mo' . DS . 'core.mo';
         $messages = $parser->parse($file);
-        $this->assertCount(4, $messages);
+        $this->assertCount(5, $messages);
         $expected = [
             'Plural Rule 1 (from core)' => [
                 '_context' => [
@@ -95,6 +103,13 @@ class MoFileParserTest extends TestCase
                 ],
             ],
             '%d = 0 or > 1 (from core)' => [
+                '_context' => [
+                    '' => [
+                        '%d ends with any # (from core translated)',
+                    ],
+                ],
+            ],
+            'p:%d = 0 or > 1 (from core)' => [
                 '_context' => [
                     '' => [
                         '%d ends with any # (from core translated)',
@@ -118,7 +133,7 @@ class MoFileParserTest extends TestCase
         $parser = new MoFileParser();
         $file = $this->path . 'rule_9_mo' . DS . 'core.mo';
         $messages = $parser->parse($file);
-        $this->assertCount(3, $messages);
+        $this->assertCount(4, $messages);
         $expected = [
             '%d = 1 (from core)' => [
                 '_context' => [
@@ -126,6 +141,15 @@ class MoFileParserTest extends TestCase
                 ],
             ],
             '%d = 0 or > 1 (from core)' => [
+                '_context' => [
+                    '' => [
+                        '%d is 1 (from core translated)',
+                        '%d ends in 2-4, not 12-14 (from core translated)',
+                        '%d everything else (from core translated)',
+                    ],
+                ],
+            ],
+            'p:%d = 0 or > 1 (from core)' => [
                 '_context' => [
                     '' => [
                         '%d is 1 (from core translated)',
@@ -151,7 +175,7 @@ class MoFileParserTest extends TestCase
         $parser = new MoFileParser();
         $file = $this->path . 'rule_0_mo' . DS . 'default.mo';
         $messages = $parser->parse($file);
-        $this->assertCount(5, $messages);
+        $this->assertCount(7, $messages);
         $expected = [
             'Plural Rule 1' => [
                 '_context' => [
@@ -172,6 +196,14 @@ class MoFileParserTest extends TestCase
                     ],
                 ],
             ],
+            'p:%d = 0 or > 1' => [
+                '_context' => [
+                    'Another Context' => [
+                        0 => '%d = 1 (translated)',
+                        1 => '%d = 0 or > 1 (translated)',
+                    ],
+                ],
+            ],
             '%-5d = 1' => [
                 '_context' => [
                     '' => '%-5d = 1 (translated)',
@@ -185,7 +217,55 @@ class MoFileParserTest extends TestCase
                     ],
                 ],
             ],
+            'p:%-5d = 0 or > 1' => [
+                '_context' => [
+                    '' => [
+                        '%-5d = 1 (translated)',
+                        '%-5d = 0 or > 1 (translated)',
+                    ],
+                ],
+            ],
         ];
+        $this->assertEquals($expected, $messages);
+    }
+
+    /**
+     * Tests parsing a file that uses the same text as the plural of one message and as another message
+     */
+    public function testParsePluralIsAlsoSingularMessage(): void
+    {
+        $parser = new MoFileParser();
+        $file = $this->path . 'ru' . DS . 'shared_plural.mo';
+        $messages = $parser->parse($file);
+        $expected = [
+            'User' => [
+                '_context' => [
+                    '' => '{0} пользователь',
+                    'admin' => '{0} администратор',
+                ],
+            ],
+            'p:Users' => [
+                '_context' => [
+                    '' => [
+                        '{0} пользователь',
+                        '{0} пользователя',
+                        '{0} пользователей',
+                    ],
+                    'admin' => [
+                        '{0} администратор',
+                        '{0} администратора',
+                        '{0} администраторов',
+                    ],
+                ],
+            ],
+            'Users' => [
+                '_context' => [
+                    '' => 'Пользователи',
+                    'admin' => 'Администраторы',
+                ],
+            ],
+        ];
+        unset($messages['']);
         $this->assertEquals($expected, $messages);
     }
 }
