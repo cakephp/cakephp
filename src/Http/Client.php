@@ -526,6 +526,19 @@ class Client implements EventDispatcherInterface, ClientInterface
                         ->withoutHeader('Authorization')
                         ->withoutHeader('Cookie');
                 }
+
+                // A 303 response asks for a GET request (RFC 9110, section 15.4.4). The other ones repeat the request.
+                if (
+                    $response->getStatusCode() === Response::STATUS_SEE_OTHER &&
+                    !in_array($request->getMethod(), [Request::METHOD_GET, Request::METHOD_HEAD], true)
+                ) {
+                    $request = $request
+                        ->withMethod(Request::METHOD_GET)
+                        ->withBody((new StreamFactory())->createStream())
+                        ->withoutHeader('Content-Type')
+                        ->withoutHeader('Content-Length')
+                        ->withoutHeader('Content-Encoding');
+                }
                 $request = $request->withUri($locationUri);
                 $request = $this->_cookies->addToRequest($request, []);
             }
