@@ -6664,15 +6664,19 @@ class TableTest extends TestCase
         $table = $this->getTableLocator()->get('Authors');
         $table->hasMany('SiteArticles');
 
-        $entities = $table->find()->toArray();
-        $contain = ['SiteArticles', 'Articles.Tags'];
+        $entities = $table->find()->orderBy(['Authors.id' => 'ASC'])->toArray();
+        $contain = [
+            'SiteArticles' => ['sort' => ['SiteArticles.id' => 'ASC']],
+            'Articles' => ['sort' => ['Articles.id' => 'ASC']],
+            'Articles.Tags' => ['sort' => ['Tags.id' => 'ASC']],
+        ];
         $result = $table->loadInto($entities, $contain);
 
         foreach ($entities as $k => $v) {
             $this->assertSame($v, $result[$k]);
         }
 
-        $entities = $table->find()->contain($contain)->toArray();
+        $entities = $table->find()->contain($contain)->orderBy(['Authors.id' => 'ASC'])->toArray();
         foreach ($entities as $k => $v) {
             $this->assertEquals($v->site_articles, $result[$k]->site_articles);
             $this->assertEquals($v->articles, $result[$k]->articles);
