@@ -8,7 +8,7 @@ on:
       - '5.next'
   pull_request:
     branches:
-      - '*'
+      - '**'
   workflow_dispatch:
 
 concurrency:
