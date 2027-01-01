@@ -27,6 +27,7 @@ use Cake\Database\Schema\UniqueKey;
 use Cake\Database\StatementInterface;
 use Cake\Datasource\ConnectionManager;
 use Mockery;
+use PDO;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
@@ -557,7 +558,7 @@ SQL;
     {
         $this->needsConnection();
 
-        $this->pdo = Mockery::mock(PDOMocked::class);
+        $this->pdo = Mockery::mock(PDO::class);
         $this->pdo->shouldReceive('quote')->andReturnUsing(fn($value): string => "'{$value}'");
 
         $driver = Mockery::mock(Mariadb::class)

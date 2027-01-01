@@ -14,7 +14,6 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\ORM;
 
-use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
 
 class TableValidationWithDefinerTest extends TestCase
@@ -30,13 +29,3 @@ class TableValidationWithDefinerTest extends TestCase
         $this->assertSame($table, $other->getProvider('table'));
     }
 }
-
-// phpcs:disable
-class ValidationWithDefinerTable extends Table
-{
-    public function validationForOtherStuff($validator)
-    {
-        return $validator;
-    }
-}
-// phpcs:enable

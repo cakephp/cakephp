@@ -152,7 +152,7 @@ class IntegerTypeTest extends TestCase
     /**
      * Tests that passing an invalid value will throw an exception
      *
-     * @param  mixed $value Invalid value to test against the database type.
+     * @param array<string>|string $value Invalid value to test against the database type.
      */
     #[DataProvider('invalidIntegerProvider')]
     public function testToDatabaseInvalid(array|string $value): void

@@ -65,8 +65,7 @@ class BelongsToManySaveAssociatedOnlyEntitiesAppendTest extends TestCase
     public function testSaveAssociatedOnlyEntitiesAppend(): void
     {
         $connection = ConnectionManager::get('test');
-        /** @var \Cake\Test\TestCase\ORM\Association\MockedTable&\Mockery\MockInterface $table */
-        $targetTable = new MockedTable(['table' => 'tags', 'connection' => $connection]);
+        $targetTable = new Table(['table' => 'tags', 'connection' => $connection]);
         $targetTable->setPrimaryKey('id');
         $table = Mockery::mock($targetTable)->makePartial();
 
@@ -90,12 +89,3 @@ class BelongsToManySaveAssociatedOnlyEntitiesAppendTest extends TestCase
         $association->saveAssociated($entity);
     }
 }
-
-// phpcs:disable
-class MockedTable extends Table
-{
-    public function saveAssociated() {}
-
-    public function schema() {}
-}
-// phpcs:enable

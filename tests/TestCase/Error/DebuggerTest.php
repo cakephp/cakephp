@@ -31,7 +31,6 @@ use Cake\Log\Log;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
-use MyClass;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use RuntimeException;
 use SplFixedArray;
@@ -276,11 +275,9 @@ TEXT;
 
     public function testExportVarTypedProperty(): void
     {
-        // This is gross but was simpler than adding a fixture file.
-        // phpcs:ignore
-        eval('class MyClass { private string $field; }');
-        /** @phpstan-ignore-next-line */
-        $obj = new MyClass();
+        $obj = new class {
+            protected string $field;
+        };
         $out = Debugger::exportVar($obj);
         $this->assertTextContains('field => [uninitialized]', $out);
     }

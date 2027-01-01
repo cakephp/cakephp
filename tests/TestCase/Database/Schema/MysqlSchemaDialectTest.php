@@ -2196,7 +2196,7 @@ SQL;
         $this->needsConnection();
         $connectionConfig = ConnectionManager::getConfig('test');
 
-        $this->pdo = Mockery::mock(PDOMocked::class);
+        $this->pdo = Mockery::mock(PDO::class);
         $this->pdo->shouldReceive('quote')->andReturnUsing(fn($value): string => "'{$value}'");
 
         $driver = Mockery::mock($this->driverClass)
@@ -2215,10 +2215,3 @@ SQL;
         return $driver;
     }
 }
-
-// phpcs:disable
-class PDOMocked extends PDO
-{
-    public function quoteIdentifier(): void {}
-}
-// phpcs:enable
