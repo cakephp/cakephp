@@ -973,7 +973,7 @@ class ClientTest extends TestCase
     #[DataProvider('relativeRedirectProvider')]
     public function testRedirectsRelativeLocation(string $url, string $location, string $expected): void
     {
-        $adapter = Mockery::mock(Client\Adapter\Stream::class);
+        $adapter = Mockery::mock(Stream::class);
         $adapter->shouldReceive('send')
             ->andReturn([new Response(['HTTP/1.0 302', 'Location: ' . $location])])
             ->once();
