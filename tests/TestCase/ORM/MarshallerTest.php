@@ -427,6 +427,21 @@ class MarshallerTest extends TestCase
         $this->assertFalse($selected->has('title'));
     }
 
+    public function testStrictPatchNormalizesNewlyPatchableFieldsBeforeValidation(): void
+    {
+        $this->articles->setEntityClass(MarshalledArticle::class);
+        $this->articles->getValidator()->equals('body', 'EDITED');
+        $article = $this->articles->newEmptyEntity();
+
+        $this->articles->patchEntity($article, ['body' => 'edited'], [
+            'guard' => GuardMode::Strict,
+            'patchableFields' => ['body' => true],
+        ]);
+
+        $this->assertSame([], $article->getErrors());
+        $this->assertSame('EDITED', $article->get('body'));
+    }
+
     public function testNormalizeWithSingleFieldName(): void
     {
         $this->articles->setEntityClass(MarshalledArticle::class);
