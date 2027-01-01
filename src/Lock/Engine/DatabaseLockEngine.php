@@ -24,7 +24,9 @@ use Cake\Datasource\ConnectionManager;
 use Cake\Lock\AcquiredLock;
 use Cake\Lock\Exception\LockException;
 use Cake\Lock\LockEngine;
+use Cake\Utility\Security;
 use PDOException;
+use SensitiveParameter;
 use WeakMap;
 
 /**
@@ -251,7 +253,7 @@ class DatabaseLockEngine extends LockEngine
     public function release(AcquiredLock $lock): bool
     {
         $name = $this->key($lock->getResource());
-        if ($this->heldToken($name) !== $lock->getToken()) {
+        if (!Security::constantEquals($this->heldToken($name), $lock->getToken())) {
             return false;
         }
 
@@ -284,7 +286,7 @@ class DatabaseLockEngine extends LockEngine
     public function refresh(AcquiredLock $lock, ?int $ttl = null): bool
     {
         $name = $this->key($lock->getResource());
-        if ($this->heldToken($name) !== $lock->getToken()) {
+        if (!Security::constantEquals($this->heldToken($name), $lock->getToken())) {
             return false;
         }
 
@@ -392,7 +394,7 @@ class DatabaseLockEngine extends LockEngine
      * @param string $name The lock name.
      * @param string $token The lock token.
      */
-    protected function track(string $name, string $token): void
+    protected function track(string $name, #[SensitiveParameter] string $token): void
     {
         $held = static::heldLocks();
         $held[$this->connection] = [$name => $token] + ($held[$this->connection] ?? []);
