@@ -15,7 +15,6 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\ORM;
 
 use AssertionError;
-use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
 
 class TableValidationWithBadDefinerTest extends TestCase
@@ -35,13 +34,3 @@ class TableValidationWithBadDefinerTest extends TestCase
         $table->getValidator('bad');
     }
 }
-
-// phpcs:disable
-class ValidationWithBadDefinerTable extends Table
-{
-    public function validationBad($validator): string
-    {
-        return '';
-    }
-}
-// phpcs:enable

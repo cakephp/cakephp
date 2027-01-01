@@ -290,10 +290,10 @@ class DriverTest extends TestCase
 
         try {
             $driver->connect();
+            $this->fail('Expected the connection retries to fail.');
         } catch (MissingConnectionException) {
+            $this->assertSame(4, $driver->getConnectRetries());
         }
-
-        $this->assertSame(4, $driver->getConnectRetries());
     }
 
     /**
@@ -394,7 +394,8 @@ class DriverTest extends TestCase
         $statement = Mockery::mock(StatementInterface::class);
         $statement->shouldReceive('queryString')->andReturn('SELECT bar FROM foo');
         $statement->shouldReceive('rowCount')->andReturn(0);
-        $statement->shouldReceive('execute')->andThrow(new PDOException());
+        $error = new PDOException();
+        $statement->shouldReceive('execute')->andThrow($error);
         $statement->shouldReceive('getBoundParams')->andReturn([]);
 
         $this->driver->setLogger(new QueryLogger(['connection' => 'test']));
@@ -404,7 +405,9 @@ class DriverTest extends TestCase
 
         try {
             $this->driver->execute('SELECT foo FROM bar');
-        } catch (PDOException) {
+            $this->fail('Expected the query to fail.');
+        } catch (PDOException $e) {
+            $this->assertSame($error, $e->getPrevious());
         }
 
         $messages = Log::engine('queries')->read();

@@ -143,20 +143,18 @@ class CacheTest extends TestCase
             'fallback' => 'tests',
         ]);
 
-        $e = null;
         try {
             $this->expectWarningMessageMatches('/^.* is not writable/', function (): void {
                 Cache::pool('tests');
             });
+            $this->fail('A cache pool cannot fall back to itself.');
         } catch (InvalidArgumentException $e) {
+            $this->assertStringEndsWith('cannot fallback to itself.', $e->getMessage());
+            $this->assertInstanceOf('RunTimeException', $e->getPrevious());
+        } finally {
+            Cache::drop('tests');
+            unlink($filename);
         }
-
-        Cache::drop('tests');
-        unlink($filename);
-
-        $this->assertInstanceOf(InvalidArgumentException::class, $e);
-        $this->assertStringEndsWith('cannot fallback to itself.', $e->getMessage());
-        $this->assertInstanceOf('RunTimeException', $e->getPrevious());
     }
 
     /**

@@ -1,6 +1,4 @@
 <?php
-// phpcs:disable PSR1.Classes.ClassDeclaration.MultipleClasses, Squiz.Classes.ClassFileName.NoMatch, SlevomatCodingStandard.Files.TypeNameMatchesFileName.NoMatchBetweenTypeNameAndFileName
-
 declare(strict_types=1);
 
 /**
@@ -18,37 +16,12 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\AttributeResolver\ValueObject;
 
-use Attribute;
 use Cake\AttributeResolver\Enum\AttributeTargetType;
 use Cake\AttributeResolver\ValueObject\AttributeInfo;
 use Cake\AttributeResolver\ValueObject\AttributeTarget;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use RuntimeException;
-
-/**
- * Test attribute for testing
- */
-#[Attribute]
-class TestAttribute
-{
-    public function __construct(
-        public string $value = 'test',
-        public int $number = 42,
-    ) {
-    }
-}
-
-/**
- * Another test attribute
- */
-#[Attribute]
-class AnotherAttribute
-{
-    public function __construct(public string $name)
-    {
-    }
-}
 
 /**
  * AttributeInfo Value Object Test

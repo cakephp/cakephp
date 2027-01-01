@@ -94,7 +94,7 @@ class RedisLockEngineTest extends TestCase
                 $this->redis?->del($keys);
             }
         } catch (RedisException) {
-            // Connection lost, nothing to clean up
+            // @mago-expect lint:no-empty-catch-clause Cleanup is impossible after losing the connection.
         }
     }
 

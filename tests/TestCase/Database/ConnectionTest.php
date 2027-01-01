@@ -296,21 +296,19 @@ class ConnectionTest extends TestCase
         $this->skipIf(isset($config['url']), 'Datasource has dsn, skipping.');
         $connection = new Connection(['database' => '/dev/nonexistent'] + ConnectionManager::getConfig('test'));
 
-        $e = null;
         try {
             $connection->getDriver()->connect();
+            $this->fail('Expected connection to fail.');
         } catch (MissingConnectionException $e) {
+            $this->assertStringStartsWith(
+                sprintf(
+                    'Connection to %s could not be established:',
+                    App::shortName($connection->getDriver()::class, 'Database/Driver'),
+                ),
+                $e->getMessage(),
+            );
+            $this->assertInstanceOf('PDOException', $e->getPrevious());
         }
-
-        $this->assertInstanceOf(MissingConnectionException::class, $e);
-        $this->assertStringStartsWith(
-            sprintf(
-                'Connection to %s could not be established:',
-                App::shortName($connection->getDriver()::class, 'Database/Driver'),
-            ),
-            $e->getMessage(),
-        );
-        $this->assertInstanceOf('PDOException', $e->getPrevious());
     }
 
     public function testConnectRetry(): void
@@ -1007,9 +1005,9 @@ class ConnectionTest extends TestCase
             });
             $this->fail('The exception from the callback should propagate.');
         } catch (InvalidArgumentException) {
+            $this->assertTrue($connection->beginIsCalled);
+            $this->assertTrue($connection->rollbackIsCalled);
         }
-        $this->assertTrue($connection->beginIsCalled);
-        $this->assertTrue($connection->rollbackIsCalled);
     }
 
     /**
@@ -1098,7 +1096,6 @@ class ConnectionTest extends TestCase
     {
         $this->rollbackSourceLine = -1;
 
-        $e = null;
         try {
             $this->connection->transactional(function (): bool {
                 $this->connection->transactional(fn(): bool => false);
@@ -1109,11 +1106,10 @@ class ConnectionTest extends TestCase
 
             $this->fail('NestedTransactionRollbackException should be thrown');
         } catch (NestedTransactionRollbackException $e) {
+            $trace = $e->getTrace();
+            $this->assertEquals(__FILE__, $trace[1]['file']);
+            $this->assertEquals($this->rollbackSourceLine, $trace[1]['line']);
         }
-
-        $trace = $e->getTrace();
-        $this->assertEquals(__FILE__, $trace[1]['file']);
-        $this->assertEquals($this->rollbackSourceLine, $trace[1]['line']);
     }
 
     /**
@@ -1125,7 +1121,6 @@ class ConnectionTest extends TestCase
         $this->rollbackSourceLine = -1;
         $this->nestedTransactionStates = [];
 
-        $e = null;
         try {
             $this->connection->transactional(function (): bool {
                 $this->pushNestedTransactionState();
@@ -1152,16 +1147,15 @@ class ConnectionTest extends TestCase
 
             $this->fail('NestedTransactionRollbackException should be thrown');
         } catch (NestedTransactionRollbackException $e) {
+            $this->pushNestedTransactionState();
+
+            $this->assertSame([false, false, true, true, false], $this->nestedTransactionStates);
+            $this->assertFalse($this->connection->inTransaction());
+
+            $trace = $e->getTrace();
+            $this->assertEquals(__FILE__, $trace[1]['file']);
+            $this->assertEquals($this->rollbackSourceLine, $trace[1]['line']);
         }
-
-        $this->pushNestedTransactionState();
-
-        $this->assertSame([false, false, true, true, false], $this->nestedTransactionStates);
-        $this->assertFalse($this->connection->inTransaction());
-
-        $trace = $e->getTrace();
-        $this->assertEquals(__FILE__, $trace[1]['file']);
-        $this->assertEquals($this->rollbackSourceLine, $trace[1]['line']);
     }
 
     /**
@@ -1417,8 +1411,9 @@ class ConnectionTest extends TestCase
         });
         try {
             $this->connection->commit();
-        } catch (RuntimeException) {
-            // Expected
+            $this->fail('The exception from the callback should propagate.');
+        } catch (RuntimeException $e) {
+            $this->assertSame('callback failed', $e->getMessage());
         }
         $this->assertFalse($secondFired, 'Remaining callbacks should not execute when one throws');
     }

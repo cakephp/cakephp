@@ -663,8 +663,10 @@ class TestCaseTest extends TestCase
         try {
             Router::url($url);
             $this->fail('Missing URL should throw an exception');
-        } catch (MissingRouteException) {
+        } catch (MissingRouteException $e) {
+            $this->assertStringContainsString('Articles', $e->getMessage());
         }
+
         Configure::write('App.namespace', 'TestApp');
         $this->loadRoutes();
 

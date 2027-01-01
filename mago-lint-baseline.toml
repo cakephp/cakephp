@@ -1,18 +1,6 @@
 variant = "loose"
 
 [[issues]]
-file = "config/bootstrap.php"
-code = "strict-types"
-message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
-count = 1
-
-[[issues]]
-file = "config/config.php"
-code = "strict-types"
-message = "Missing `declare(strict_types=1);` statement at the beginning of the file."
-count = 1
-
-[[issues]]
 file = "src/Cache/Engine/FileEngine.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
@@ -265,24 +253,6 @@ message = "Unsafe use of error control operator `@`."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/AttributeResolver/ValueObject/AttributeInfoTest.php"
-code = "single-class-per-file"
-message = "File contains multiple class-like definitions; found class `AnotherAttribute` but class `TestAttribute` is already defined in this file."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/AttributeResolver/ValueObject/AttributeInfoTest.php"
-code = "single-class-per-file"
-message = "File contains multiple class-like definitions; found class `AttributeInfoTest` but class `TestAttribute` is already defined in this file."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Cache/CacheTest.php"
-code = "no-empty-catch-clause"
-message = "Do not use empty `catch` blocks."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/Cache/Engine/MemcachedEngineTest.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
@@ -325,51 +295,15 @@ message = "Loop body is empty."
 count = 2
 
 [[issues]]
-file = "tests/TestCase/Database/ConnectionTest.php"
-code = "no-empty-catch-clause"
-message = "Do not use empty `catch` blocks."
-count = 5
-
-[[issues]]
-file = "tests/TestCase/Database/DriverTest.php"
-code = "no-empty-catch-clause"
-message = "Do not use empty `catch` blocks."
-count = 2
-
-[[issues]]
-file = "tests/TestCase/Database/Schema/MysqlSchemaDialectTest.php"
-code = "single-class-per-file"
-message = "File contains multiple class-like definitions; found class `PDOMocked` but class `MysqlSchemaDialectTest` is already defined in this file."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/Database/Schema/TableSchemaTest.php"
 code = "tagged-todo"
 message = "TODO should be tagged with (@username) or (#issue)."
 count = 1
 
 [[issues]]
-file = "tests/TestCase/Database/Type/IntegerTypeTest.php"
-code = "mago-cakephp/docblock-tag-spacing"
-message = "Docblock tags must be followed by one space."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Error/DebuggerTest.php"
-code = "no-eval"
-message = "Unsafe use of `eval` construct."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/Error/FunctionsGlobalTest.php"
 code = "no-debug-symbols"
 message = "Do not commit debug functions."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Http/Client/Adapter/StreamTest.php"
-code = "no-empty-catch-clause"
-message = "Do not use empty `catch` blocks."
 count = 1
 
 [[issues]]
@@ -421,81 +355,15 @@ message = "Unsafe use of `$GLOBALS` variable."
 count = 2
 
 [[issues]]
-file = "tests/TestCase/Lock/Engine/DatabaseLockEngineTest.php"
-code = "no-empty-catch-clause"
-message = "Do not use empty `catch` blocks."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/Lock/Engine/FileLockEngineTest.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
 count = 2
 
 [[issues]]
-file = "tests/TestCase/Lock/Engine/RedisLockEngineTest.php"
-code = "no-empty-catch-clause"
-message = "Do not use empty `catch` blocks."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/Mailer/Transport/SmtpTransportTest.php"
-code = "no-empty-catch-clause"
-message = "Do not use empty `catch` blocks."
-count = 7
-
-[[issues]]
-file = "tests/TestCase/Network/SocketTest.php"
-code = "no-empty-catch-clause"
-message = "Do not use empty `catch` blocks."
-count = 2
-
-[[issues]]
-file = "tests/TestCase/ORM/Association/BelongsToManySaveAssociatedOnlyEntitiesAppendTest.php"
-code = "single-class-per-file"
-message = "File contains multiple class-like definitions; found class `MockedTable` but class `BelongsToManySaveAssociatedOnlyEntitiesAppendTest` is already defined in this file."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/ORM/TableGetWithCustomFinderTest.php"
-code = "single-class-per-file"
-message = "File contains multiple class-like definitions; found class `GetWithCustomFinderTable` but class `TableGetWithCustomFinderTest` is already defined in this file."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/ORM/TableImplementedEventsTest.php"
-code = "single-class-per-file"
-message = "File contains multiple class-like definitions; found class `ImplementedAllEventsTable` but class `TableImplementedEventsTest` is already defined in this file."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/ORM/TableImplementedEventsTest.php"
-code = "single-class-per-file"
-message = "File contains multiple class-like definitions; found class `ImplementedEventsTable` but class `TableImplementedEventsTest` is already defined in this file."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/ORM/TableValidationWithBadDefinerTest.php"
-code = "single-class-per-file"
-message = "File contains multiple class-like definitions; found class `ValidationWithBadDefinerTable` but class `TableValidationWithBadDefinerTest` is already defined in this file."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/ORM/TableValidationWithDefinerTest.php"
-code = "single-class-per-file"
-message = "File contains multiple class-like definitions; found class `ValidationWithDefinerTable` but class `TableValidationWithDefinerTest` is already defined in this file."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/TestSuite/FsFixtureTest.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
-count = 1
-
-[[issues]]
-file = "tests/TestCase/TestSuite/TestCaseTest.php"
-code = "no-empty-catch-clause"
-message = "Do not use empty `catch` blocks."
 count = 1
 
 [[issues]]
@@ -505,21 +373,9 @@ message = "Unsafe use of error control operator `@`."
 count = 3
 
 [[issues]]
-file = "tests/TestCase/View/CellTest.php"
-code = "no-empty-catch-clause"
-message = "Do not use empty `catch` blocks."
-count = 1
-
-[[issues]]
 file = "tests/TestCase/View/Helper/HtmlHelperTest.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
-count = 2
-
-[[issues]]
-file = "tests/TestCase/View/ViewTest.php"
-code = "no-empty-catch-clause"
-message = "Do not use empty `catch` blocks."
 count = 2
 
 [[issues]]
@@ -527,12 +383,6 @@ file = "tests/bootstrap.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."
 count = 5
-
-[[issues]]
-file = "tests/test_app/TestApp/Application.php"
-code = "no-empty-catch-clause"
-message = "Do not use empty `catch` blocks."
-count = 1
 
 [[issues]]
 file = "tests/test_app/TestApp/Controller/InterfaceController.php"

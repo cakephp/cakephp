@@ -1765,15 +1765,13 @@ TEXT;
     {
         $bufferLevel = ob_get_level();
 
-        $e = null;
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessageMatches('/^Exception with open buffers$/D');
         try {
             $this->View->element('exception_with_open_buffers');
-        } catch (Exception $e) {
+        } finally {
+            $this->assertSame($bufferLevel, ob_get_level());
         }
-
-        $this->assertInstanceOf(Exception::class, $e);
-        $this->assertSame('Exception with open buffers', $e->getMessage());
-        $this->assertSame($bufferLevel, ob_get_level());
     }
 
     /**
@@ -1793,7 +1791,8 @@ TEXT;
 
         $bufferLevel = ob_get_level();
 
-        $e = null;
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessageMatches('/^Exception with open buffers$/D');
         try {
             $this->View->cache(function (): never {
                 ob_start();
@@ -1803,15 +1802,12 @@ TEXT;
                 'key' => __FUNCTION__,
                 'config' => 'test_view',
             ]);
-        } catch (Exception $e) {
+        } finally {
+            Cache::clear('test_view');
+            Cache::drop('test_view');
+
+            $this->assertSame($bufferLevel, ob_get_level());
         }
-
-        Cache::clear('test_view');
-        Cache::drop('test_view');
-
-        $this->assertInstanceOf(Exception::class, $e);
-        $this->assertSame('Exception with open buffers', $e->getMessage());
-        $this->assertSame($bufferLevel, ob_get_level());
     }
 
     /**

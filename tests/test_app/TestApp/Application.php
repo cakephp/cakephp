@@ -23,7 +23,6 @@ use Cake\Core\Configure;
 use Cake\Error\Middleware\ErrorHandlerMiddleware;
 use Cake\Http\BaseApplication;
 use Cake\Http\MiddlewareQueue;
-use Cake\Routing\Exception\DuplicateNamedRouteException;
 use Cake\Routing\Middleware\RoutingMiddleware;
 use Cake\Routing\RouteBuilder;
 use stdClass;
@@ -86,10 +85,8 @@ class Application extends BaseApplication
             $routes->connect('/articles', ['controller' => 'Articles']);
             $routes->connect('/articles/{action}/*', ['controller' => 'Articles']);
 
-            try {
+            if (!$routes->nameExists('testName')) {
                 $routes->connect('/tests/{action}/*', ['controller' => 'Tests'], ['_name' => 'testName']);
-            } catch (DuplicateNamedRouteException) {
-                // do nothing. This happens when one test does multiple requests.
             }
             $routes->redirect('/redirect', 'http://example.com/test.html');
             $routes->connect('/{controller}', ['action' => 'index']);
