@@ -912,8 +912,28 @@ HTML;
             'phrase with entity' => ['R&amp;D and D', 'R&amp;D', '<b>R&amp;D</b> and D'],
             'phrases with entity' => ['R&amp;D and D', ['r&amp;d', 'and'], '<b>R&amp;D</b> <b>and</b> D'],
             'entity in attribute' => ['<a title="a &amp; b">b</a>', 'b', '<a title="a &amp; b"><b>b</b></a>'],
-            'not an entity' => ['a &b; c;', 'c', 'a &b; <b>c</b>;'],
+            'not an entity' => ['a &b; c;', 'b', 'a &<b>b</b>; c;'],
+            'phrase like an entity' => ['R&D; sales', 'r&d;', '<b>R&D;</b> sales'],
+            'entity in other case' => ['A&amp;B', 'A&AMP;B', '<b>A&amp;B</b>'],
+            'part of an entity as phrase' => ['a &amp; b', '&amp', 'a &amp; b'],
+            'private use character' => ["\u{E000} &amp; \u{E001}", 'a', "\u{E000} &amp; \u{E001}"],
         ];
+    }
+
+    /**
+     * Test that highlight() with html doesn't depend on the internal encoding.
+     */
+    public function testHighlightHtmlEntitiesInternalEncoding(): void
+    {
+        $encoding = mb_internal_encoding();
+        mb_internal_encoding('ISO-8859-1');
+        try {
+            $result = $this->Text->highlight('A &amp; B?', 'B', ['format' => '<b>\1</b>', 'html' => true]);
+        } finally {
+            mb_internal_encoding($encoding);
+        }
+
+        $this->assertSame('A &amp; <b>B</b>?', $result);
     }
 
     /**
