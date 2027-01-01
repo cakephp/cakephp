@@ -255,7 +255,7 @@ class QueryRegressionTest extends TestCase
                 ],
             ],
         ];
-        $entity = $articles->patchEntity($entity, $data, ['Highlights._joinData']);
+        $entity = $articles->patchEntity($entity, $data, associated: ['Highlights._joinData']);
         $articles->save($entity);
         $entity = $articles->get(2, ...['contain' => ['Highlights']]);
         $this->assertSame(4, $entity->highlights[0]->_joinData->tag_id);
@@ -351,13 +351,9 @@ class QueryRegressionTest extends TestCase
                 ],
             ],
         ];
-        $options = [
-            'associated' => [
-                'Highlights._joinData.Authors', 'Highlights.Authors',
-            ],
-        ];
-        $entity = $articles->patchEntity($entity, $data, $options);
-        $articles->save($entity, $options);
+        $associated = ['Highlights._joinData.Authors', 'Highlights.Authors'];
+        $entity = $articles->patchEntity($entity, $data, associated: $associated);
+        $articles->save($entity, ['associated' => $associated]);
         $entity = $articles->get(2, ...[
             'contain' => [
                 'SpecialTags' => ['sort' => ['SpecialTags.id' => 'ASC']],
@@ -441,13 +437,9 @@ class QueryRegressionTest extends TestCase
                 ],
             ],
         ];
-        $options = [
-            'associated' => [
-                'Highlights._joinData', 'Highlights.TopArticles',
-            ],
-        ];
-        $entity = $articles->patchEntity($entity, $data, $options);
-        $articles->save($entity, $options);
+        $associated = ['Highlights._joinData', 'Highlights.TopArticles'];
+        $entity = $articles->patchEntity($entity, $data, associated: $associated);
+        $articles->save($entity, ['associated' => $associated]);
         $entity = $articles->get(2, ...[
             'contain' => [
                 'Highlights.TopArticles',
