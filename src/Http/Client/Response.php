@@ -164,10 +164,6 @@ class Response extends Message implements ResponseInterface
      */
     protected function decodeGzipBody(string $body): string
     {
-        // Responses to HEAD requests and 304 responses have the header, but no body.
-        if ($body === '') {
-            return '';
-        }
         if (!function_exists('gzdecode')) {
             throw new CakeException('Cannot decompress gzip response body without gzdecode()');
         }
