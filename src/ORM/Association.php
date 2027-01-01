@@ -169,6 +169,11 @@ abstract class Association
     protected string $_strategy = self::STRATEGY_JOIN;
 
     /**
+     * Whether the strategy was set for this association, and is not just the default of its type.
+     */
+    protected bool $explicitStrategy = false;
+
+    /**
      * The default finder name to use for fetching rows from the target table
      * With array value, finder name and default options are allowed.
      */
@@ -589,6 +594,7 @@ abstract class Association
             ));
         }
         $this->_strategy = $name;
+        $this->explicitStrategy = true;
 
         return $this;
     }
@@ -601,6 +607,16 @@ abstract class Association
     public function getStrategy(): string
     {
         return $this->_strategy;
+    }
+
+    /**
+     * Returns whether the strategy was set for this association, and is not just the default of its type.
+     *
+     * @internal
+     */
+    public function hasExplicitStrategy(): bool
+    {
+        return $this->explicitStrategy;
     }
 
     /**

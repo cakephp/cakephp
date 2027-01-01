@@ -417,9 +417,11 @@ class AssociationTest extends TestCase
     public function testSetStrategy(): void
     {
         $this->assertSame('join', $this->association->getStrategy());
+        $this->assertFalse($this->association->hasExplicitStrategy());
 
         $this->association->setStrategy('select');
         $this->assertSame('select', $this->association->getStrategy());
+        $this->assertTrue($this->association->hasExplicitStrategy());
 
         $this->association->setStrategy('subquery');
         $this->assertSame('subquery', $this->association->getStrategy());

@@ -195,6 +195,29 @@ class CompositeKeysTest extends TestCase
     }
 
     /**
+     * Tests that a null in a composite binding key doesn't affect the other rows of a query with a limit
+     */
+    public function testHasManyEagerLimitWithNullBindingKeyPart(): void
+    {
+        $table = $this->getTableLocator()->get('SiteArticles');
+        $table->hasMany('SiteAuthors', [
+            'propertyName' => 'authors',
+            'bindingKey' => ['author_id', 'site_id'],
+            'foreignKey' => ['id', 'site_id'],
+        ]);
+        $table->updateAll(['author_id' => null], ['id' => 1]);
+
+        $results = $table->find()
+            ->contain('SiteAuthors')
+            ->orderBy(['SiteArticles.id' => 'ASC'])
+            ->limit(2)
+            ->all()
+            ->combine('id', fn($article) => array_column($article->authors, 'name'))
+            ->toArray();
+        $this->assertSame([1 => [], 2 => ['jose']], $results);
+    }
+
+    /**
      * Tests that BelongsToMany associations are correctly eager loaded when multiple
      * foreignKeys are used
      */

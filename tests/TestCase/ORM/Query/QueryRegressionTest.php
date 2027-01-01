@@ -2019,6 +2019,84 @@ class QueryRegressionTest extends TestCase
     }
 
     /**
+     * The rows of a random order are different each time, so running the query again
+     * as a filter would not find the records of the rows it returned.
+     */
+    public function testSubqueryStrategyLimitWithRandomOrder(): void
+    {
+        $articles = $this->getTableLocator()->get('Articles');
+        $articles->hasMany('Comments');
+        $articles->belongsToMany('Tags');
+
+        for ($i = 0; $i < 20; $i++) {
+            $query = $articles->find();
+            $article = $query
+                ->contain(['Comments', 'Tags'])
+                ->where(['Articles.id <' => 3])
+                ->orderBy([$query->func()->rand()])
+                ->limit(1)
+                ->firstOrFail();
+
+            $this->assertCount($article->id === 1 ? 4 : 2, $article->comments);
+            $this->assertCount(2, $article->tags);
+        }
+    }
+
+    /**
+     * Without the binding key the association stays empty, as with a filtering subquery.
+     */
+    public function testSubqueryStrategyLimitWithoutBindingKey(): void
+    {
+        $articles = $this->getTableLocator()->get('Articles');
+        $articles->hasMany('Comments');
+        $articles->belongsToMany('Tags');
+
+        $article = $articles->find()
+            ->select('title')
+            ->contain(['Comments', 'Tags'])
+            ->orderBy(['Articles.id' => 'ASC'])
+            ->firstOrFail();
+
+        $this->assertSame('First Article', $article->title);
+        $this->assertSame([], $article->comments);
+        $this->assertSame([], $article->tags);
+    }
+
+    /**
+     * Only limited queries need another strategy, unless the subquery was requested explicitly.
+     */
+    public function testSubqueryStrategyIsReplacedForLimitedQueries(): void
+    {
+        $articles = $this->getTableLocator()->get('Articles');
+        $articles->hasMany('Comments');
+
+        $strategies = [];
+        $articles->Comments->getEventManager()->on(
+            'Model.beforeFind',
+            function ($event, SelectQuery $query) use (&$strategies): void {
+                $strategies[] = $query->clause('join') ? 'subquery' : 'select';
+            },
+        );
+
+        $query = $articles->find()->contain(['Comments'])->orderBy(['Articles.id' => 'ASC']);
+        $this->assertCount(4, $query->limit(1)->all()->first()->comments);
+        $this->assertCount(4, $query->limit(null)->all()->first()->comments);
+        $this->assertCount(4, $query->limit(1)->all()->first()->comments);
+        $this->assertSame(['select', 'subquery', 'select'], $strategies);
+
+        $strategies = [];
+        $query->contain(['Comments' => ['strategy' => Association::STRATEGY_SUBQUERY]]);
+        $this->assertCount(4, $query->limit(1)->all()->first()->comments);
+        $this->assertSame(['subquery'], $strategies);
+
+        $strategies = [];
+        $articles->Comments->setStrategy(Association::STRATEGY_SUBQUERY);
+        $query = $articles->find()->contain(['Comments'])->orderBy(['Articles.id' => 'ASC']);
+        $this->assertCount(4, $query->limit(1)->all()->first()->comments);
+        $this->assertSame(['subquery'], $strategies);
+    }
+
+    /**
      * Test for https://github.com/cakephp/cakephp/issues/19608
      *
      * The conditions of a nested innerJoinWith() belong to that association's join only.

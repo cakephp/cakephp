@@ -653,11 +653,13 @@ class EagerLoader
             return $results;
         }
 
-        $this->correctSubqueryStrategy($external, $query);
+        // The limit can be different the next time the query runs, so the strategy is corrected on copies.
+        $corrected = array_map(fn(EagerLoadable $meta): EagerLoadable => clone $meta, $external);
+        $this->correctSubqueryStrategy($corrected, $query);
 
-        $collected = $this->_collectKeys($external, $query, $results);
+        $collected = $this->_collectKeys($corrected, $query, $results);
 
-        foreach ($external as $meta) {
+        foreach ($corrected as $i => $meta) {
             $contain = $meta->associations();
             $instance = $meta->instance();
             $config = $meta->getConfig();
@@ -673,6 +675,10 @@ class EagerLoader
                     !str_contains($path, '.') &&
                     (!array_key_exists($path, $collected) || !array_key_exists($alias, $collected[$path]))
                 ) {
+                    // The subquery strategy doesn't require the key, the association stays empty without it.
+                    if (!$instance->requiresKeys($external[$i]->getConfig())) {
+                        continue;
+                    }
                     $message = "Unable to load `{$path}` association. Ensure foreign key in `{$alias}` is selected.";
                     throw new InvalidArgumentException($message);
                 }
@@ -793,11 +799,14 @@ class EagerLoader
      * Switches associations away from the subquery strategy when the subquery filter
      * would not describe the rows the query returned.
      *
-     * The filter groups by the source binding key and inherits the query's LIMIT, so
-     * the limit cuts the distinct keys instead of the rows. Both sets only coincide
-     * while the association is owned by the query's own repository. As soon as it hangs
-     * off another association, many rows share one key and the filter returns a
-     * different, largely disjoint set of keys.
+     * The filter runs the query a second time, with its LIMIT and grouped by the source
+     * binding key. If rows are equal in the ORDER BY, or the order is random, the database
+     * can return other rows than the first time. If the association hangs off another
+     * association, many rows share one key and the limit cuts keys instead of rows.
+     *
+     * For the associations of the query's own repository, a `subquery` strategy set on the
+     * association or in contain() is kept. It avoids binding all keys as parameters when the
+     * limit is large.
      *
      * @param array<\Cake\ORM\EagerLoadable> $external The list of external associations to be loaded.
      * @param \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface|array> $query The query the associations are loaded for.
@@ -813,9 +822,10 @@ class EagerLoader
             $config = $meta->getConfig();
             $instance = $meta->instance();
             $strategy = $config['strategy'] ?? $instance->getStrategy();
+            $isExplicit = isset($config['strategy']) || $instance->hasExplicitStrategy();
             if (
                 $strategy !== Association::STRATEGY_SUBQUERY ||
-                $instance->getSource()->getAlias() === $primaryAlias
+                ($isExplicit && $instance->getSource()->getAlias() === $primaryAlias)
             ) {
                 continue;
             }

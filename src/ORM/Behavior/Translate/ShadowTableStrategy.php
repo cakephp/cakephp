@@ -22,6 +22,7 @@ use Cake\Database\Expression\FieldInterface;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Datasource\EntityInterface;
 use Cake\Event\EventInterface;
+use Cake\ORM\Association;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Marshaller;
 use Cake\ORM\Query\SelectQuery;
@@ -108,7 +109,8 @@ class ShadowTableStrategy implements TranslateStrategyInterface
         $this->table->hasMany($targetAlias, [
             'className' => $config['translationTable'],
             'foreignKey' => 'id',
-            'strategy' => $config['strategy'],
+            // Queries with a limit only replace the default strategy, so don't set it explicitly.
+            'strategy' => $config['strategy'] === Association::STRATEGY_SUBQUERY ? null : $config['strategy'],
             'propertyName' => '_i18n',
             'dependent' => true,
         ]);
