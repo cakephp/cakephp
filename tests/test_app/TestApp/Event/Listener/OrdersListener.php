@@ -34,8 +34,8 @@ class OrdersListener
      *
      * @param \Cake\Event\EventInterface $event Dispatched event.
      */
-    #[EventListener('Order.afterPlace', priority: 5)]
-    #[EventListener('Order.afterCancel', priority: 20)]
+    #[EventListener(event: 'Order.afterPlace', priority: 5)]
+    #[EventListener(event: 'Order.afterCancel', priority: 20)]
     public function updateMetrics(EventInterface $event): void
     {
         $this->called[] = 'updateMetrics';

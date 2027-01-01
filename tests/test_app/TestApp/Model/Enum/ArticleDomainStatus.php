@@ -21,9 +21,9 @@ enum ArticleDomainStatus
 {
     use EnumLabelTrait;
 
-    #[Label('Article is published in the news domain', domain: 'news', context: 'Article')]
+    #[Label(label: 'Article is published in the news domain', domain: 'news', context: 'Article')]
     case Published;
 
-    #[Label('Article is unpublished in the news domain', domain: 'news')]
+    #[Label(label: 'Article is unpublished in the news domain', domain: 'news')]
     case Unpublished;
 }

@@ -11,7 +11,7 @@ use Cake\Event\EventInterface;
  *
  * Used to verify that class-level listener methods are validated during connection.
  */
-#[EventListener('Order.afterPlace', method: 'handle')]
+#[EventListener(event: 'Order.afterPlace', method: 'handle')]
 class ClassLevelNonPublicMethodListener
 {
     /**

@@ -9,7 +9,7 @@ use Cake\Event\EventInterface;
 /**
  * Fixture: listener declarations targeting the default and a named event manager.
  */
-#[EventListener('Order.afterPlace', method: 'handleOrders', manager: 'orders')]
+#[EventListener(event: 'Order.afterPlace', method: 'handleOrders', manager: 'orders')]
 class MultipleManagerListener
 {
     /**
@@ -25,7 +25,7 @@ class MultipleManagerListener
      * @param \Cake\Event\EventInterface $event Dispatched event.
      */
     #[EventListener('Order.afterPlace')]
-    #[EventListener('Order.afterPlace', manager: 'orders')]
+    #[EventListener(event: 'Order.afterPlace', manager: 'orders')]
     public function handleDefault(EventInterface $event): void
     {
         $this->called[] = 'default';
