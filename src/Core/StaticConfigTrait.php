@@ -185,6 +185,11 @@ trait StaticConfigTrait
     {
         $config = static::$config;
         $dsnClassMap = static::$dsnClassMap;
+        if (method_exists(static::class, 'setRegistry')) {
+            // Create the default registry now, otherwise an injected one could not be told apart from it.
+            /** @phpstan-ignore staticMethod.notFound */
+            static::getRegistry();
+        }
         /** @phpstan-ignore staticProperty.notFound */
         $registry = static::$registry ?? null;
         $loaded = $registry === null ? [] : iterator_to_array($registry);

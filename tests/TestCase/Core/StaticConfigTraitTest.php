@@ -16,10 +16,14 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Core;
 
 use Cake\Core\StaticConfigTrait;
+use Cake\Lock\Lock;
+use Cake\Lock\LockRegistry;
 use Cake\Log\Engine\FileLog;
 use Cake\Mailer\Transport\MailTransport;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+use ReflectionProperty;
 use TestApp\Config\TestEmailStaticConfig;
 use TestApp\Config\TestLogStaticConfig;
 use TypeError;
@@ -270,5 +274,22 @@ class StaticConfigTraitTest extends TestCase
         $reset();
 
         $this->assertSame(['kept', 'dropped'], $this->subject::configured());
+    }
+
+    /**
+     * The registry property cannot be unset, so the first use needs its own process.
+     */
+    #[RunInSeparateProcess]
+    public function testRequestResetterDiscardsFirstInjectedRegistry(): void
+    {
+        $property = new ReflectionProperty(Lock::class, 'registry');
+        $this->assertFalse($property->isInitialized());
+        $reset = Lock::requestResetter();
+
+        $injected = new LockRegistry();
+        Lock::setRegistry($injected);
+        $reset();
+
+        $this->assertNotSame($injected, Lock::getRegistry());
     }
 }
