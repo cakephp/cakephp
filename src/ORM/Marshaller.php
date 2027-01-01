@@ -222,7 +222,7 @@ class Marshaller
             }
         }
 
-        $normalized = $this->normalizeFields($entity, $data, $options['fields'] ?? null);
+        $normalized = $this->normalizeFields($entity, $data, $options);
         $fieldsToValidate = $options['strictFields'] ? (array)$options['fields'] : [];
         $context = [
             'entity' => $entity,
@@ -287,10 +287,10 @@ class Marshaller
      *
      * @param \Cake\Datasource\EntityInterface $entity The destination entity.
      * @param array<string, mixed> $data Input after Model.beforeMarshal.
-     * @param list<string>|null $fields Explicit assignment allowlist, if supplied.
+     * @param array<string, mixed> $options Marshalling options after Model.beforeMarshal.
      * @return array<string, mixed>
      */
-    protected function normalizeFields(EntityInterface $entity, array $data, ?array $fields): array
+    protected function normalizeFields(EntityInterface $entity, array $data, array $options): array
     {
         $class = $entity::class;
         self::$normalizers[$class] ??= self::collectNormalizers($class);
@@ -303,6 +303,9 @@ class Marshaller
         $normalized = $data;
         $newRecord = $entity->isNew();
 
+        $fields = isset($options['fields']) ? (array)$options['fields'] : null;
+        $guardDisabled = ($options['guard'] ?? null) === GuardMode::Disabled;
+
         // Bulk marshalling has already used the primary key to match records.
         $primaryKey = (array)$this->table->getPrimaryKey();
         foreach ($normalizers as $field => $attributes) {
@@ -311,8 +314,11 @@ class Marshaller
                 continue;
             }
 
-            $allowed = $fields === null ? $entity->isPatchable($field) : in_array($field, $fields, true);
-            if (!$allowed) {
+            if ($fields !== null) {
+                if (!in_array($field, $fields, true)) {
+                    continue;
+                }
+            } elseif (!$guardDisabled && !$entity->isPatchable($field)) {
                 continue;
             }
 
@@ -679,7 +685,7 @@ class Marshaller
                 $entity->setPatchable($key, $value);
             }
 
-            $normalized = $this->normalizeFields($entity, $data, $options['fields'] ?? null);
+            $normalized = $this->normalizeFields($entity, $data, $options);
             $fieldsToValidate = $options['strictFields'] ? (array)$options['fields'] : [];
             $context = [
                 'entity' => $entity,

@@ -427,6 +427,45 @@ class MarshallerTest extends TestCase
         $this->assertFalse($selected->has('title'));
     }
 
+    public function testNormalizeWithSingleFieldName(): void
+    {
+        $this->articles->setEntityClass(MarshalledArticle::class);
+        $options = ['fields' => 'title'];
+        $article = $this->articles->newEntity(['title' => '  new  ', 'reference' => 'REF-A'], $options);
+        $this->assertSame(['title' => 'New'], $article->toArray());
+
+        $this->articles->patchEntity($article, ['title' => '  updated  ', 'reference' => 'REF-B'], $options);
+        $this->assertSame(['title' => 'Updated'], $article->toArray());
+    }
+
+    public function testNormalizeWithSingleAssociatedFieldName(): void
+    {
+        $this->articles->setEntityClass(MarshalledArticle::class);
+        $comment = $this->comments->newEntity(['article' => ['title' => ' new ', 'reference' => 'REF-A']], [
+            'associated' => ['Articles' => ['fields' => 'title']],
+        ]);
+
+        $this->assertSame(['title' => 'New'], $comment->article->toArray());
+    }
+
+    public function testNormalizeWithDisabledGuard(): void
+    {
+        $this->articles->setEntityClass(MarshalledArticle::class);
+        $this->articles->getValidator()->equals('body', 'NEW');
+        $options = ['guard' => GuardMode::Disabled];
+        $article = $this->articles->newEntity(['body' => 'new'], $options);
+        $this->assertSame([], $article->getErrors());
+        $this->assertSame('NEW', $article->get('body'));
+
+        $this->articles->patchEntity($article, ['body' => 'edited'], $options + ['validate' => false]);
+        $this->assertSame('EDITED', $article->get('body'));
+        $this->assertFalse($article->isPatchable('body'));
+
+        $this->articles->patchEntity($article, ['title' => '  name  ', 'body' => 'new'], $options + ['fields' => 'title']);
+        $this->assertSame('Name', $article->get('title'));
+        $this->assertSame('EDITED', $article->get('body'));
+    }
+
     /**
      * Direct writes, saves and hydration do not run the marshalling attributes.
      */
