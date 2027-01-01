@@ -608,6 +608,10 @@ class Marshaller
             }
 
             if (isset($propertyMap[$key])) {
+                // Merging an association can modify an existing entity before patch() checks the parent field.
+                if (is_array($value) && !isset($options['fields']) && !$entity->isPatchable((string)$key)) {
+                    continue;
+                }
                 $value = $propertyMap[$key]($value, $entity);
             }
             $properties[$key] = $value;
