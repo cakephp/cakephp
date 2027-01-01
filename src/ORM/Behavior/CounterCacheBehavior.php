@@ -398,8 +398,8 @@ class CounterCacheBehavior extends Behavior
     }
 
     /**
-     * Returns the columns that the entity doesn't have, because they were not selected
-     * or get their value from the database.
+     * Returns the columns that the entity doesn't have, because they were not 
+     * selected from the database.
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to check.
      * @param array<string> $columns The columns to look for.
