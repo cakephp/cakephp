@@ -50,6 +50,7 @@ class TableGetWithCustomFinderTest extends TestCase
     {
         $queryFactory = Mockery::mock(QueryFactory::class);
         $table = new class ([
+            'alias' => 'GetWithCustomFinder',
             'connection' => $this->connection,
             'schema' => [
                 'id' => ['type' => 'integer'],
