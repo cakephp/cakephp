@@ -144,7 +144,7 @@ class Translator
         // Singular message, but plural call
         if (is_string($message) && isset($tokensValues['_singular'])) {
             // A language without plurals always uses the first form, which is the singular here.
-            $usePlural = $tokensValues['_count'] !== 1 && PluralRules::calculate($this->locale, 2) === 0;
+            $usePlural = (int)($tokensValues['_count'] ?? 0) !== 1 && PluralRules::hasSingleForm($this->locale);
             $message = $usePlural ? [$message] : [$tokensValues['_singular'], $message];
         }
 
