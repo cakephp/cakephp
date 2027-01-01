@@ -200,6 +200,7 @@ class Marshaller
     public function one(array $data, array $options = []): EntityInterface
     {
         [$data, $options] = $this->prepareDataAndOptions($data, $options);
+        $guard = GuardMode::fromOptions($options);
 
         $primaryKey = (array)$this->table->getPrimaryKey();
         $entity = $this->table->newEmptyEntity();
@@ -251,7 +252,7 @@ class Marshaller
         } else {
             $entity->patch($properties, [
                 'asOriginal' => true,
-                'guard' => $options['guard'] ?? GuardMode::Silent,
+                'guard' => $guard,
             ]);
         }
 
@@ -580,6 +581,7 @@ class Marshaller
     public function merge(EntityInterface $entity, array $data, array $options = []): EntityInterface
     {
         [$data, $options] = $this->prepareDataAndOptions($data, $options);
+        $guard = GuardMode::fromOptions($options);
 
         $isNew = $entity->isNew();
         $keys = [];
@@ -602,7 +604,6 @@ class Marshaller
         $errors = $this->validate($data + $keys, $options['validate'], $isNew, $context);
 
         // Check the whole parent patch before association mappers can modify loaded entities.
-        $guard = $options['guard'] ?? GuardMode::Silent;
         if (!isset($options['fields']) && $guard === GuardMode::Strict) {
             GuardMode::assertPatchableFields($entity, array_keys(array_diff_key($data, array_filter($errors))));
         }

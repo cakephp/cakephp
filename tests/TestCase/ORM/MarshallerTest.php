@@ -1567,6 +1567,22 @@ class MarshallerTest extends TestCase
         $this->articles->patchEntity($entity, ['title' => 'New'], $options + ['patchableFields' => ['title' => false]]);
     }
 
+    public function testInvalidGuardLeavesLoadedAssociationUntouched(): void
+    {
+        $user = new Entity(['username' => 'original'], ['markClean' => true]);
+        $article = new Entity(['user' => $user], ['markClean' => true]);
+
+        try {
+            $this->articles->patchEntity($article, ['user' => ['username' => 'changed']], ['guard' => true]);
+            $this->fail('Expected the invalid guard option to be rejected.');
+        } catch (InvalidArgumentException $exception) {
+            $this->assertStringContainsString('Invalid `guard` option', $exception->getMessage());
+        }
+
+        $this->assertSame('original', $user->username);
+        $this->assertFalse($user->isDirty());
+    }
+
     public function testStrictGuardRejectsParentFieldsBeforeMergingAssociations(): void
     {
         $user = new Entity(['username' => 'original'], ['markClean' => true]);

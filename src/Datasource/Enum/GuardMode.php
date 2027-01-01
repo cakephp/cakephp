@@ -41,6 +41,29 @@ enum GuardMode
     case Strict;
 
     /**
+     * Resolve the guard before entity or association assignment begins.
+     *
+     * @internal
+     * @param array<string, mixed> $options Assignment options.
+     * @throws \InvalidArgumentException If the guard mode is invalid.
+     */
+    public static function fromOptions(array $options): self
+    {
+        if (!array_key_exists('guard', $options)) {
+            return self::Silent;
+        }
+
+        $guard = $options['guard'];
+        if (!$guard instanceof self) {
+            throw new InvalidArgumentException(
+                'Invalid `guard` option. Use GuardMode::Silent for true or GuardMode::Disabled for false.',
+            );
+        }
+
+        return $guard;
+    }
+
+    /**
      * Check all fields before modifying the entity or its original fields.
      *
      * @internal
