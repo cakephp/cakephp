@@ -282,4 +282,36 @@ INI;
 
         $this->assertSame($data, $result);
     }
+
+    /**
+     * Test that dump() keeps the values that are not in a section.
+     */
+    public function testDumpReadTopLevelValues(): void
+    {
+        $data = [
+            'App' => ['encoding' => 'UTF-8'],
+            'debug' => true,
+            'name' => 'My app',
+            'empty' => [],
+            'cache' => false,
+        ];
+        $engine = new IniConfig(TMP);
+        $engine->dump('test', $data);
+        $contents = file_get_contents(TMP . 'test.ini');
+        $result = $engine->read('test');
+        unlink(TMP . 'test.ini');
+
+        $expected = <<<INI
+debug = true
+name = "My app"
+cache = false
+
+[App]
+encoding = "UTF-8"
+
+[empty]
+INI;
+        $this->assertTextEquals($expected, $contents);
+        $this->assertEquals($data, $result);
+    }
 }
