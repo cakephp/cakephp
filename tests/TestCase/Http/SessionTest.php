@@ -18,6 +18,7 @@ namespace Cake\Test\TestCase\Http;
 
 use Cake\Core\Exception\CakeException;
 use Cake\Http\Session;
+use Cake\Http\Session\AbstractSession;
 use Cake\I18n\DateTime;
 use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
@@ -25,6 +26,7 @@ use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use ReflectionMethod;
 use ReflectionProperty;
+use RuntimeException;
 use TestApp\Http\Session\TestAppLibSession;
 use TestApp\Http\Session\TestWebSession;
 use TestPlugin\Http\Session\TestPluginSession;
@@ -870,41 +872,88 @@ class SessionTest extends TestCase
         $this->assertNull(new Session()->read('user'));
     }
 
-    /**
-     * Native sessions need a process that has not sent any output yet.
-     */
+    protected function memoryHandler(?RuntimeException $failure = null): AbstractSession
+    {
+        return new class ($failure) extends AbstractSession {
+            /**
+             * @var array<string, string>
+             */
+            protected array $sessions = [];
+
+            public function __construct(protected ?RuntimeException $failure)
+            {
+            }
+
+            public function read(string $id): string
+            {
+                return $this->sessions[$id] ?? '';
+            }
+
+            public function write(string $id, string $data): bool
+            {
+                if ($this->failure !== null) {
+                    throw $this->failure;
+                }
+                $this->sessions[$id] = $data;
+
+                return true;
+            }
+
+            public function destroy(string $id): bool
+            {
+                unset($this->sessions[$id]);
+
+                return true;
+            }
+
+            public function gc(int $max_lifetime): int
+            {
+                return 0;
+            }
+        };
+    }
+
+    #[RunInSeparateProcess]
     public function testRequestResetterDetachesNativeSession(): void
     {
-        $script = <<<'PHP'
-            require $argv[1];
-            ini_set('session.save_path', $argv[2]);
-            ini_set('session.use_cookies', '0');
-            ini_set('session.cache_limiter', '');
-            session_start();
-            $first = session_id();
-            $_SESSION['user'] = 'first visitor';
-            Cake\Http\Session::requestResetter()();
-            $status = session_status();
-            session_start();
-            echo json_encode([$status === PHP_SESSION_NONE, session_id() !== $first, $_SESSION]);
-            session_write_close();
-            session_id($first);
-            session_start();
-            echo json_encode($_SESSION);
-            PHP;
-        $path = TMP . uniqid('session_scope_');
-        mkdir($path);
-        try {
-            $command = [PHP_BINARY, '-r', $script, '--', ROOT . '/vendor/autoload.php', $path];
-            $process = proc_open($command, [1 => ['pipe', 'w']], $pipes);
-            $this->assertIsResource($process);
-            $output = stream_get_contents($pipes[1]);
-            proc_close($process);
-        } finally {
-            array_map(unlink(...), glob($path . '/*') ?: []);
-            rmdir($path);
-        }
+        ini_set('session.use_cookies', '0');
+        ini_set('session.cache_limiter', '');
+        session_set_save_handler($this->memoryHandler());
+        session_start();
+        $first = session_id();
+        $_SESSION['user'] = 'first visitor';
+        Session::requestResetter()();
 
-        $this->assertSame('[true,true,[]]{"user":"first visitor"}', $output);
+        $this->assertSame(PHP_SESSION_NONE, session_status());
+        $this->assertSame('', session_id());
+        session_start();
+        $this->assertNotSame($first, session_id());
+        $this->assertSame([], $_SESSION);
+        session_write_close();
+
+        session_id($first);
+        session_start();
+        $this->assertSame(['user' => 'first visitor'], $_SESSION, 'The session was written before detaching.');
+        session_write_close();
+    }
+
+    #[RunInSeparateProcess]
+    public function testRequestResetterDetachesWhenWriteFails(): void
+    {
+        ini_set('session.use_cookies', '0');
+        ini_set('session.cache_limiter', '');
+        session_set_save_handler($this->memoryHandler(new RuntimeException('Cannot write')));
+        session_start();
+        $_SESSION['user'] = 'first visitor';
+
+        try {
+            Session::requestResetter()();
+            $this->fail('Expected the write failure.');
+        } catch (RuntimeException $exception) {
+            $this->assertSame('Cannot write', $exception->getMessage());
+        }
+        $this->assertSame(PHP_SESSION_NONE, session_status());
+        $this->assertSame('', session_id());
+        $this->assertFalse(isset($_SESSION));
     }
 }

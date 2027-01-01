@@ -335,15 +335,19 @@ class Session
     public static function requestResetter(): Closure
     {
         return static function (): void {
-            if (session_status() === PHP_SESSION_ACTIVE) {
-                session_write_close();
-            }
-            unset($_SESSION);
+            try {
+                if (session_status() === PHP_SESSION_ACTIVE) {
+                    session_write_close();
+                }
+            } finally {
+                // Detach even when the save handler throws.
+                unset($_SESSION);
 
-            // PHP rejects a new ID once headers are sent. Runtimes that send native headers reload the
-            // session extension between requests, which clears the ID as well.
-            if (session_id() !== '' && (!ini_get('session.use_cookies') || !headers_sent())) {
-                session_id('');
+                // PHP rejects a new ID once headers are sent. Runtimes that send native headers reload the
+                // session extension between requests, which clears the ID as well.
+                if (session_id() !== '' && (!ini_get('session.use_cookies') || !headers_sent())) {
+                    session_id('');
+                }
             }
         };
     }
