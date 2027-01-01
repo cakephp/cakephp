@@ -871,18 +871,14 @@ class Hash
      */
     public static function dimensions(array $data): int
     {
-        if ($data === []) {
-            return 0;
-        }
-        reset($data);
-        $depth = 1;
-        while ($elem = array_shift($data)) {
-            if (is_array($elem)) {
-                $depth++;
-                $data = $elem;
-            } else {
+        $depth = 0;
+        while ($data !== []) {
+            $depth++;
+            $first = array_first($data);
+            if (!is_array($first)) {
                 break;
             }
+            $data = $first;
         }
 
         return $depth;

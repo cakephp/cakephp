@@ -402,6 +402,8 @@ class HashTest extends TestCase
     {
         $result = Hash::dimensions([]);
         $this->assertSame(0, $result);
+        $this->assertSame(1, Hash::dimensions([[], ['nested']]));
+        $this->assertSame(2, Hash::dimensions(['key' => [0]]));
 
         $data = ['one', '2', 'three'];
         $result = Hash::dimensions($data);

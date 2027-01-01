@@ -22,6 +22,7 @@ use Cake\Database\Exception\QueryException;
 use Cake\Database\Type\ColumnSchemaAwareInterface;
 use Cake\Database\TypeFactory;
 use InvalidArgumentException;
+use PDO;
 use PDOException;
 
 /**
@@ -311,13 +312,9 @@ abstract class SchemaDialect
     public function listTablesWithoutViews(): array
     {
         [$sql, $params] = $this->listTablesWithoutViewsSql($this->driver->config());
-        $result = [];
         $statement = $this->driver->execute($sql, $params);
-        while ($row = $statement->fetch()) {
-            $result[] = $row[0];
-        }
 
-        return $result;
+        return $statement->fetchAll(PDO::FETCH_COLUMN);
     }
 
     /**
@@ -353,13 +350,9 @@ abstract class SchemaDialect
             $config['database'] = $schema;
         }
         [$sql, $params] = $this->listTablesSql($config);
-        $result = [];
         $statement = $this->driver->execute($sql, $params);
-        while ($row = $statement->fetch()) {
-            $result[] = $row[0];
-        }
 
-        return $result;
+        return $statement->fetchAll(PDO::FETCH_COLUMN);
     }
 
     /**

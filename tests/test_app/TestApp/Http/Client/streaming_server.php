@@ -63,8 +63,9 @@ if ($isRedirect) {
         exit(3);
     }
     stream_set_timeout($connection, 5);
-    while (($line = fgets($connection)) !== false && $line !== "\r\n") {
-    }
+    do {
+        $line = fgets($connection);
+    } while ($line !== false && $line !== "\r\n");
     if ($line !== "\r\n") {
         exit(6);
     }
