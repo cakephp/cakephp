@@ -143,6 +143,7 @@ class EntityMetadata
         }
 
         $properties = PropertyMetadataFactory::forClass($class);
+        $hasPatchable = false;
         $allowed = [];
         $guarded = [];
         foreach ($properties as $field => $declarations) {
@@ -155,19 +156,19 @@ class EntityMetadata
                 if ($property->getAttributes(Guarded::class) !== []) {
                     $guarded[$field] = false;
                 }
-                if ($property->isPrivate() && $property->class !== $class) {
-                    continue;
-                }
-
                 if ($property->getAttributes(Patchable::class) !== []) {
-                    $allowed[$field] = true;
+                    // Private parent fields still suppress the wildcard without granting access to a dynamic field.
+                    $hasPatchable = true;
+                    if (!$property->isPrivate() || $property->class === $class) {
+                        $allowed[$field] = true;
+                    }
                 }
             }
         }
 
         return self::$fieldDefaults[$class] = [
             'patchable' => $guarded + $allowed,
-            'suppressDefaultWildcard' => $allowed !== [] && $properties['patchable'][0]->class === $traitClass,
+            'suppressDefaultWildcard' => $hasPatchable && $properties['patchable'][0]->class === $traitClass,
         ];
     }
 
