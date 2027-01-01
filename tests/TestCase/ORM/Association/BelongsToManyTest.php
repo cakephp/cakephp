@@ -21,6 +21,7 @@ use Cake\Database\Driver\Sqlite;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\OrderClauseExpression;
 use Cake\Database\Expression\QueryExpression;
+use Cake\Database\Schema\TableSchema;
 use Cake\Datasource\ConnectionManager;
 use Cake\Datasource\EntityInterface;
 use Cake\Event\EventInterface;
@@ -39,6 +40,7 @@ use Cake\TestSuite\TestCase;
 use InvalidArgumentException;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use TestApp\Model\Entity\ArticlesTag;
 use function Cake\Collection\collection;
 
@@ -63,6 +65,8 @@ class BelongsToManyTest extends TestCase
         'core.BinaryUuidItemsBinaryUuidTags',
         'core.CompositeKeyArticles',
         'core.CompositeKeyArticlesTags',
+        'core.Posts',
+        'core.PolymorphicTagged',
     ];
 
     /**
@@ -905,6 +909,195 @@ class BelongsToManyTest extends TestCase
         $this->assertCount(3, $fresh->tags, 'Records should be in db');
 
         $this->assertNotEmpty($tags->get(2), 'Unlinked tag should still exist');
+    }
+
+    /**
+     * Get a Posts table that shares its junction table with Articles.
+     *
+     * @param array<string, mixed> $options Additional association options.
+     */
+    protected function postsWithPolymorphicTags(array $options = []): Table
+    {
+        $posts = $this->getTableLocator()->get('Posts');
+        $posts->belongsToMany('Tags', $options + [
+            'through' => 'PolymorphicTagged',
+            'foreignKey' => 'foreign_key',
+            'conditions' => ['PolymorphicTagged.foreign_model' => 'Posts'],
+        ]);
+
+        return $posts;
+    }
+
+    /**
+     * Get the links in the polymorphic junction table as `model:source:tag`.
+     *
+     * @return array<string>
+     */
+    protected function polymorphicLinks(): array
+    {
+        return $this->getTableLocator()->get('PolymorphicTagged')->find()
+            ->all()
+            ->map(fn($link) => "{$link->foreign_model}:{$link->foreign_key}:{$link->tag_id}")
+            ->toList();
+    }
+
+    /**
+     * Test that cascading deletes keep the links of other models in a shared junction table.
+     */
+    #[TestWith([false])]
+    #[TestWith([true])]
+    public function testCascadeDeleteWithJunctionConditions(bool $cascadeCallbacks): void
+    {
+        $posts = $this->postsWithPolymorphicTags(['cascadeCallbacks' => $cascadeCallbacks]);
+
+        $this->assertTrue($posts->delete($posts->get(1)));
+        $this->assertSame(['Articles:1:1'], $this->polymorphicLinks());
+    }
+
+    /**
+     * Test that deleting a target record still removes its links to all models.
+     */
+    public function testCascadeDeleteGeneratedAssociationWithJunctionConditions(): void
+    {
+        $association = $this->postsWithPolymorphicTags()->getAssociation('Tags');
+        assert($association instanceof BelongsToMany);
+        $association->junction();
+        $tags = $association->getTarget();
+        $this->assertTrue($tags->hasAssociation('Posts'));
+
+        $this->assertTrue($tags->delete($tags->get(1)));
+        $this->assertSame([], $this->polymorphicLinks());
+    }
+
+    /**
+     * Test that unlink() keeps the links of other models in a shared junction table.
+     */
+    public function testUnlinkWithJunctionConditions(): void
+    {
+        $posts = $this->postsWithPolymorphicTags();
+        $tags = $posts->getAssociation('Tags');
+
+        $this->assertTrue($tags->unlink($posts->get(1), [$tags->get(1)]));
+        $this->assertSame(['Articles:1:1'], $this->polymorphicLinks());
+    }
+
+    /**
+     * Test that a link is saved when another model with the same id already has it.
+     */
+    public function testSaveNewLinkWithJunctionConditions(): void
+    {
+        $posts = $this->postsWithPolymorphicTags();
+        $junction = $this->getTableLocator()->get('PolymorphicTagged');
+        $junction->deleteAll(['foreign_model' => 'Posts']);
+        $junction->getEventManager()->on(
+            'Model.beforeSave',
+            function (EventInterface $event, EntityInterface $link): void {
+                $link->set('foreign_model', 'Posts');
+            },
+        );
+
+        $post = $posts->patchEntity($posts->get(1), ['tags' => ['_ids' => [1]]]);
+        $this->assertNotFalse($posts->save($post));
+        $this->assertEqualsCanonicalizing(['Articles:1:1', 'Posts:1:1'], $this->polymorphicLinks());
+    }
+
+    /**
+     * Test that unlink() looks up the link again when the target was loaded through another association.
+     */
+    public function testUnlinkTargetLoadedThroughOtherAssociation(): void
+    {
+        $posts = $this->postsWithPolymorphicTags();
+        $articles = $this->getTableLocator()->get('Articles');
+        $articles->belongsToMany('Tags', [
+            'through' => 'PolymorphicTagged',
+            'foreignKey' => 'foreign_key',
+            'conditions' => ['PolymorphicTagged.foreign_model' => 'Articles'],
+        ]);
+        $article = $articles->get(1, contain: ['Tags']);
+        $this->assertSame('Articles', $article->tags[0]->_joinData->foreign_model);
+
+        $this->assertTrue($posts->getAssociation('Tags')->unlink($posts->get(1), [$article->tags[0]]));
+        $this->assertSame(['Articles:1:1'], $this->polymorphicLinks());
+    }
+
+    /**
+     * Create a junction table of Posts and Tags where a condition describes the state of a link.
+     *
+     * Post 1 has an active link to tag 1 and an inactive link to tag 2.
+     *
+     * @param string $type Type of the state column.
+     * @param mixed $active State of the active link.
+     * @param mixed $inactive State of the inactive link.
+     */
+    protected function postsWithFilteredTags(string $type, mixed $active, mixed $inactive): Table
+    {
+        $schema = (new TableSchema('filtered_links'))
+            ->addColumn('id', ['type' => 'integer', 'null' => false, 'autoIncrement' => true])
+            ->addColumn('post_id', ['type' => 'integer', 'null' => false])
+            ->addColumn('tag_id', ['type' => 'integer', 'null' => false])
+            ->addColumn('state', ['type' => $type, 'length' => $type === 'string' ? 20 : null])
+            ->addConstraint('filtered_links_primary', ['type' => 'primary', 'columns' => ['id']])
+            ->addConstraint('filtered_links_unique', ['type' => 'unique', 'columns' => ['post_id', 'tag_id']])
+            ->addConstraint('filtered_links_post_fk', [
+                'type' => 'foreign',
+                'columns' => ['post_id'],
+                'references' => ['posts', 'id'],
+                'update' => 'restrict',
+                'delete' => 'restrict',
+            ]);
+        foreach ($schema->createSql(ConnectionManager::get('test')) as $sql) {
+            ConnectionManager::get('test')->execute($sql);
+        }
+
+        $links = $this->getTableLocator()->get('FilteredLinks');
+        $links->saveManyOrFail($links->newEntities([
+            ['post_id' => 1, 'tag_id' => 1, 'state' => $active],
+            ['post_id' => 1, 'tag_id' => 2, 'state' => $inactive],
+        ]));
+
+        $posts = $this->getTableLocator()->get('Posts');
+        $posts->belongsToMany('Tags', [
+            'through' => 'FilteredLinks',
+            'conditions' => ['FilteredLinks.state' => $active],
+        ]);
+
+        return $posts;
+    }
+
+    /**
+     * Test that conditions on the state of a link don't keep links of a deleted record,
+     * as these can block the delete with a foreign key.
+     */
+    #[TestWith(['boolean', true, false])]
+    #[TestWith(['string', 'active', 'inactive'])]
+    public function testCascadeDeleteWithLinkStateConditions(string $type, mixed $active, mixed $inactive): void
+    {
+        try {
+            $posts = $this->postsWithFilteredTags($type, $active, $inactive);
+
+            $this->assertTrue($posts->delete($posts->get(1)));
+            $this->assertSame(0, $this->getTableLocator()->get('FilteredLinks')->find()->count());
+        } finally {
+            ConnectionManager::get('test')->execute('DROP TABLE IF EXISTS filtered_links');
+        }
+    }
+
+    /**
+     * Test that an existing link is found when it doesn't match a condition on its state.
+     */
+    #[TestWith(['boolean', true, false])]
+    #[TestWith(['string', 'active', 'inactive'])]
+    public function testReplaceLinksWithLinkStateConditions(string $type, mixed $active, mixed $inactive): void
+    {
+        try {
+            $posts = $this->postsWithFilteredTags($type, $active, $inactive);
+
+            $post = $posts->patchEntity($posts->get(1), ['tags' => ['_ids' => [1, 2]]]);
+            $this->assertNotFalse($posts->save($post));
+            $this->assertSame(2, $this->getTableLocator()->get('FilteredLinks')->find()->count());
+        } finally {
+            ConnectionManager::get('test')->execute('DROP TABLE IF EXISTS filtered_links');
+        }
     }
 
     /**
