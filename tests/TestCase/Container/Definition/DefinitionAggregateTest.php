@@ -10,9 +10,9 @@ use Cake\Container\Definition\DefinitionInterface;
 use Cake\Container\Exception\NotFoundException;
 use Cake\Test\TestCase\Container\Asset\Bar;
 use Cake\Test\TestCase\Container\Asset\Foo;
+use Cake\TestSuite\TestCase;
 use Generator;
 use Mockery;
-use PHPUnit\Framework\TestCase;
 
 class DefinitionAggregateTest extends TestCase
 {
