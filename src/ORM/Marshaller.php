@@ -27,6 +27,7 @@ use Cake\Datasource\InvalidPropertyInterface;
 use Cake\ORM\Association\BelongsToMany;
 use Cake\Utility\Hash;
 use InvalidArgumentException;
+use Throwable;
 
 use function Cake\Database\Expression\in;
 
@@ -592,70 +593,66 @@ class Marshaller
 
         $strict = !isset($options['fields']) && $guard === GuardMode::Strict;
         $patchableFields = (array)($options['patchableFields'] ?? []);
-        $overrides = [];
-        foreach ($patchableFields as $key => $value) {
-            if (!$strict) {
-                $entity->setPatchable($key, $value);
-                continue;
-            }
+        $restore = $strict && $patchableFields !== [] ? $entity->capturePatchability() : null;
 
-            // Defer changes until the patch is accepted. A wildcard resets all earlier overrides.
-            if ($key === '*') {
-                $overrides = [];
-            }
-            $overrides[$key] = $value;
-        }
-
-        $fieldsToValidate = $options['strictFields'] ? (array)$options['fields'] : [];
-        $context = [
-            'entity' => $entity,
-            'fields' => $fieldsToValidate,
-        ];
-        $errors = $this->validate($data + $keys, $options['validate'], $isNew, $context);
-
-        // Check the whole parent patch before association mappers can modify loaded entities.
-        if ($strict) {
-            $fields = array_keys(array_diff_key($data, array_filter($errors)));
-            GuardMode::assertPatchableFields($entity, $fields, $overrides);
-        }
-
-        $options['isMerge'] = true;
-        $propertyMap = $this->buildPropertyMap($data, $options);
-        $properties = [];
-        /**
-         * @var string $key
-         */
-        foreach ($data as $key => $value) {
-            if (!empty($errors[$key])) {
-                if ($entity instanceof InvalidPropertyInterface) {
-                    $entity->setInvalidField($key, $value);
-                }
-                continue;
-            }
-
-            if (isset($propertyMap[$key])) {
-                if (
-                    is_array($value)
-                    && !isset($options['fields'])
-                    && $guard === GuardMode::Silent
-                    && !$entity->isPatchable((string)$key)
-                ) {
-                    continue;
-                }
-                $value = $propertyMap[$key]($value, $entity);
-            }
-            $properties[$key] = $value;
-        }
-
-        if ($strict) {
+        try {
             foreach ($patchableFields as $key => $value) {
                 $entity->setPatchable($key, $value);
             }
-        }
-        $entity->setErrors($errors);
-        if (!isset($options['fields'])) {
-            $entity->patch($properties, ['guard' => $guard]);
 
+            $fieldsToValidate = $options['strictFields'] ? (array)$options['fields'] : [];
+            $context = [
+                'entity' => $entity,
+                'fields' => $fieldsToValidate,
+            ];
+            $errors = $this->validate($data + $keys, $options['validate'], $isNew, $context);
+
+            // Check the whole parent patch before association mappers can modify loaded entities.
+            if ($strict) {
+                $fields = array_keys(array_diff_key($data, array_filter($errors)));
+                GuardMode::assertPatchableFields($entity, $fields);
+            }
+
+            $options['isMerge'] = true;
+            $propertyMap = $this->buildPropertyMap($data, $options);
+            $properties = [];
+            /**
+             * @var string $key
+             */
+            foreach ($data as $key => $value) {
+                if (!empty($errors[$key])) {
+                    if ($entity instanceof InvalidPropertyInterface) {
+                        $entity->setInvalidField($key, $value);
+                    }
+                    continue;
+                }
+
+                if (isset($propertyMap[$key])) {
+                    if (
+                        is_array($value)
+                        && !isset($options['fields'])
+                        && $guard === GuardMode::Silent
+                        && !$entity->isPatchable((string)$key)
+                    ) {
+                        continue;
+                    }
+                    $value = $propertyMap[$key]($value, $entity);
+                }
+                $properties[$key] = $value;
+            }
+
+            $entity->setErrors($errors);
+            if (!isset($options['fields'])) {
+                $entity->patch($properties, ['guard' => $guard]);
+            }
+        } catch (Throwable $exception) {
+            if ($restore !== null) {
+                $restore();
+            }
+            throw $exception;
+        }
+
+        if (!isset($options['fields'])) {
             foreach ($properties as $field => $value) {
                 if ($value instanceof EntityInterface) {
                     $entity->setDirty($field, $value->isDirty());

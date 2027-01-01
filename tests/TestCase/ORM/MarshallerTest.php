@@ -1604,6 +1604,79 @@ class MarshallerTest extends TestCase
         $this->assertFalse($article->has('body'));
     }
 
+    public function testStrictPatchValidatesNewlyPatchableFields(): void
+    {
+        $article = new Entity(['body' => 'Original'], ['markClean' => true]);
+        $article->setPatchable('body', false);
+        $this->articles->getValidator()->add('body', 'minLength', [
+            'rule' => ['minLength', 5],
+            'on' => fn(array $context): bool => $context['entity']->isPatchable('body'),
+        ]);
+
+        $this->articles->patchEntity($article, ['body' => 'x'], [
+            'guard' => GuardMode::Strict,
+            'patchableFields' => ['body' => true],
+        ]);
+
+        $this->assertNotEmpty($article->getError('body'));
+        $this->assertSame('Original', $article->get('body'));
+        $this->assertSame('x', $article->getInvalidField('body'));
+    }
+
+    public function testStrictPatchChecksCustomPatchabilityBeforeMergingAssociations(): void
+    {
+        $user = new Entity(['username' => 'original'], ['markClean' => true]);
+        $article = new class (['id' => 1, 'user' => $user], ['markNew' => false]) extends OpenArticleEntity {
+            public function isPatchable(string $field): bool
+            {
+                if ($field === 'user' && !$this->isNew()) {
+                    return false;
+                }
+
+                return parent::isPatchable($field);
+            }
+        };
+        $original = $article->getPatchable();
+
+        try {
+            $this->articles->patchEntity($article, ['user' => ['username' => 'changed']], [
+                'guard' => GuardMode::Strict,
+                'patchableFields' => ['user' => true],
+            ]);
+            $this->fail('Expected the guarded association to be rejected.');
+        } catch (GuardedFieldException $exception) {
+            $this->assertStringContainsString('user', $exception->getMessage());
+        }
+
+        $this->assertSame('original', $user->username);
+        $this->assertFalse($user->isDirty());
+        $this->assertSame($original, $article->getPatchable());
+    }
+
+    public function testRejectedAssociationRestoresParentPatchability(): void
+    {
+        $user = new Entity(['username' => 'original']);
+        $article = new Entity(['user' => $user]);
+        $article->setPatchable('user', false);
+
+        try {
+            $this->articles->patchEntity($article, ['user' => ['username' => 'changed']], [
+                'guard' => GuardMode::Strict,
+                'patchableFields' => ['user' => true],
+                'associated' => [
+                    'Users' => ['guard' => GuardMode::Strict, 'patchableFields' => ['username' => false]],
+                ],
+            ]);
+            $this->fail('Expected the guarded username to be rejected.');
+        } catch (GuardedFieldException $exception) {
+            $this->assertStringContainsString('username', $exception->getMessage());
+        }
+
+        $this->assertFalse($article->isPatchable('user'));
+        $this->assertTrue($user->isPatchable('username'));
+        $this->assertSame('original', $user->username);
+    }
+
     public function testStrictPatchAppliesWildcardOverridesInOrder(): void
     {
         $article = new Entity();
