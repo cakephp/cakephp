@@ -2233,7 +2233,7 @@ class MarshallerTest extends TestCase
         $marshall = new Marshaller($articles);
         $marshall->merge($entity, $data, ['associated' => 'Tags._joinData']);
 
-        $articles->save($entity, ['associated' => ['Tags._joinData']]);
+        $articles->save($entity, associated: ['Tags._joinData']);
         $this->assertFalse($entity->tags[0]->isDirty('_joinData'));
         $this->assertEmpty($entity->tags[0]->_joinData);
     }

@@ -1111,7 +1111,7 @@ class BelongsToManyTest extends TestCase
 
         // Create the first link
         $article = $articles->patchEntity($article, ['tags' => ['_ids' => [$tag1->id]]]);
-        $result = $articles->save($article, ['associated' => 'Tags']);
+        $result = $articles->save($article, associated: 'Tags');
         $this->assertNotEmpty($result);
         $this->assertCount(1, $result->tags);
         $this->assertEquals($tag1->id, $result->tags[0]->id);
@@ -1120,7 +1120,7 @@ class BelongsToManyTest extends TestCase
         // instances.
         $article = $findArticle($article);
         $article = $articles->patchEntity($article, ['tags' => ['_ids' => [$tag1->id, $tag2->id]]]);
-        $result = $articles->save($article, ['associated' => 'Tags']);
+        $result = $articles->save($article, associated: 'Tags');
 
         // Check in memory entity.
         $this->assertNotEmpty($result);
@@ -1148,7 +1148,7 @@ class BelongsToManyTest extends TestCase
         $tag1->_joinData = new ArticlesTag(['tag_id' => 99]);
 
         $article->tags = [$tag1];
-        $articles->saveOrFail($article, ['associated' => ['Tags']]);
+        $articles->saveOrFail($article, associated: ['Tags']);
 
         $this->assertCount(1, $article->tags);
     }

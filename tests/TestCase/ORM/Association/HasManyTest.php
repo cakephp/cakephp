@@ -1387,7 +1387,7 @@ class HasManyTest extends TestCase
             ],
         ], ['associated' => ['Comments']]);
         $this->assertFalse($article->hasErrors());
-        $this->assertFalse($articles->save($article, ['associated' => ['Comments']]));
+        $this->assertFalse($articles->save($article, associated: ['Comments']));
         $this->assertTrue($article->hasErrors());
         $this->assertFalse($article->comments[0]->hasErrors());
         $this->assertTrue($article->comments[1]->hasErrors());
@@ -1441,7 +1441,7 @@ class HasManyTest extends TestCase
             ],
         ], ['associated' => ['Articles']]);
 
-        $entity = $authors->save($entity, ['associated' => ['Articles']]);
+        $entity = $authors->save($entity, associated: ['Articles']);
         $sizeArticles = count($entity->articles);
         $this->assertSame($sizeArticles, $authors->Articles->find('all')->where(['author_id' => $entity['id']])->count());
 
@@ -1449,7 +1449,7 @@ class HasManyTest extends TestCase
         unset($entity->articles[0]);
         $entity->setDirty('articles', true);
 
-        $authors->save($entity, ['associated' => ['Articles']]);
+        $authors->save($entity, associated: ['Articles']);
 
         $this->assertSame($sizeArticles - 1, $authors->Articles->find('all')->where(['author_id' => $entity['id']])->count());
         $this->assertTrue($authors->Articles->exists(['id' => $articleId]));
@@ -1476,7 +1476,7 @@ class HasManyTest extends TestCase
             ],
         ], ['associated' => ['Articles']]);
 
-        $entity = $authors->save($entity, ['associated' => ['Articles']]);
+        $entity = $authors->save($entity, associated: ['Articles']);
         $sizeArticles = count($entity->articles);
         // Should be one fewer because of conditions.
         $this->assertSame($sizeArticles - 1, $authors->Articles->find('all')->where(['author_id' => $entity['id']])->count());
@@ -1485,7 +1485,7 @@ class HasManyTest extends TestCase
         unset($entity->articles[0], $entity->articles[1]);
         $entity->setDirty('articles', true);
 
-        $authors->save($entity, ['associated' => ['Articles']]);
+        $authors->save($entity, associated: ['Articles']);
 
         $this->assertSame($sizeArticles - 2, $authors->Articles->find('all')->where(['author_id' => $entity['id']])->count());
 
@@ -1511,13 +1511,13 @@ class HasManyTest extends TestCase
             ],
         ], ['associated' => ['Articles']]);
 
-        $entity = $authors->save($entity, ['associated' => ['Articles']]);
+        $entity = $authors->save($entity, associated: ['Articles']);
         $sizeArticles = count($entity->articles);
         $this->assertCount($sizeArticles, $authors->Articles->find('all')->where(['author_id' => $entity['id']]));
 
         $entity->set('articles', []);
 
-        $entity = $authors->save($entity, ['associated' => ['Articles']]);
+        $entity = $authors->save($entity, associated: ['Articles']);
 
         $this->assertCount(0, $authors->Articles->find('all')->where(['author_id' => $entity['id']]));
     }
@@ -1539,7 +1539,7 @@ class HasManyTest extends TestCase
             ],
         ], ['associated' => ['Articles']]);
 
-        $entity = $authors->save($entity, ['associated' => ['Articles']]);
+        $entity = $authors->save($entity, associated: ['Articles']);
         $sizeArticles = count($entity->articles);
 
         $this->assertSame($sizeArticles, $authors->Articles->find('all')->where(['author_id' => $entity['id']])->count());
@@ -1548,7 +1548,7 @@ class HasManyTest extends TestCase
         unset($entity->articles[0]);
         $entity->setDirty('articles', true);
 
-        $authors->save($entity, ['associated' => ['Articles']]);
+        $authors->save($entity, associated: ['Articles']);
 
         $this->assertSame($sizeArticles, $authors->Articles->find('all')->where(['author_id' => $entity['id']])->count());
         $this->assertTrue($authors->Articles->exists(['id' => $articleId]));
@@ -1582,7 +1582,7 @@ class HasManyTest extends TestCase
             ],
         ], ['associated' => ['Articles']]);
 
-        $entity = $authors->save($entity, ['associated' => ['Articles']]);
+        $entity = $authors->save($entity, associated: ['Articles']);
         $sizeArticles = count($entity->articles);
         $this->assertSame($sizeArticles, $authors->Articles->find('all')->where(['author_id' => $entity['id']])->count());
 
@@ -1590,7 +1590,7 @@ class HasManyTest extends TestCase
         unset($entity->articles[0]);
         $entity->setDirty('articles', true);
 
-        $authors->save($entity, ['associated' => ['Articles']]);
+        $authors->save($entity, associated: ['Articles']);
 
         $this->assertSame($sizeArticles - 1, $authors->Articles->find('all')->where(['author_id' => $entity['id']])->count());
         $this->assertFalse($authors->Articles->exists(['id' => $articleId]));
@@ -1615,7 +1615,7 @@ class HasManyTest extends TestCase
             ],
         ], ['associated' => ['Articles']]);
 
-        $entity = $authors->saveOrFail($entity, ['associated' => ['Articles']]);
+        $entity = $authors->saveOrFail($entity, associated: ['Articles']);
         $sizeArticles = count($entity->articles);
         $this->assertSame($sizeArticles, $authors->Articles->find('all')->where(['author_id' => $entity['id']])->count());
 
@@ -1625,7 +1625,7 @@ class HasManyTest extends TestCase
             'two' => $entity->articles[2],
         ];
 
-        $authors->saveOrFail($entity, ['associated' => ['Articles']]);
+        $authors->saveOrFail($entity, associated: ['Articles']);
 
         $this->assertSame($sizeArticles - 1, $authors->Articles->find('all')->where(['author_id' => $entity['id']])->count());
         $this->assertFalse($authors->Articles->exists(['id' => $articleId]));
@@ -1658,7 +1658,7 @@ class HasManyTest extends TestCase
             ],
         ];
         $entity = $authors->patchEntity($entity, $data, ['associated' => ['Articles']]);
-        $entity = $authors->save($entity, ['associated' => ['Articles']]);
+        $entity = $authors->save($entity, associated: ['Articles']);
 
         // Should only have one article left as we 'replaced' the others.
         $this->assertCount(1, $entity->articles);
@@ -1704,7 +1704,7 @@ class HasManyTest extends TestCase
             ],
         ], ['associated' => ['Comments']]);
 
-        $article = $articles->save($article, ['associated' => ['Comments']]);
+        $article = $articles->save($article, associated: ['Comments']);
         $commentId = $article->comments[0]->id;
         $sizeComments = count($article->comments);
 
@@ -1713,7 +1713,7 @@ class HasManyTest extends TestCase
 
         unset($article->comments[0]);
         $article->setDirty('comments', true);
-        $article = $articles->save($article, ['associated' => ['Comments']]);
+        $article = $articles->save($article, associated: ['Comments']);
 
         $this->assertSame($sizeComments - 1, $articles->Comments->find('all')->where(['article_id' => $article->id])->count());
         $this->assertFalse($articles->Comments->exists(['id' => $commentId]));
@@ -1742,7 +1742,7 @@ class HasManyTest extends TestCase
             ],
         ], ['associated' => ['Comments']]);
 
-        $article = $articles->save($article, ['associated' => ['Comments']]);
+        $article = $articles->save($article, associated: ['Comments']);
         $commentId = $article->comments[0]->id;
         $sizeComments = count($article->comments);
         $articleId = $article->id;
@@ -1757,7 +1757,7 @@ class HasManyTest extends TestCase
         ]);
 
         $article->setDirty('comments', true);
-        $article = $articles->save($article, ['associated' => ['Comments']]);
+        $article = $articles->save($article, associated: ['Comments']);
 
         $this->assertSame($sizeComments, $articles->Comments->find('all')->where(['article_id' => $article->id])->count());
         $this->assertFalse($articles->Comments->exists(['id' => $commentId]));

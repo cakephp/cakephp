@@ -1132,7 +1132,7 @@ class TranslateBehaviorEavTest extends TestCase
         $article = $table->find()->first();
         $this->assertSame(1, $article->get('id'));
         $article->set('title', 'Le titre');
-        $table->save($article, ['associated' => ['Comments']]);
+        $table->save($article, associated: ['Comments']);
         $this->assertNull($article->get('_i18n'));
 
         $article = $table->find()->first();

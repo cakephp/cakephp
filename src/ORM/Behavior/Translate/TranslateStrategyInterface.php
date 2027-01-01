@@ -23,6 +23,7 @@ use Cake\Datasource\ResultSetInterface;
 use Cake\Event\EventInterface;
 use Cake\ORM\PropertyMarshalInterface;
 use Cake\ORM\Query\SelectQuery;
+use Cake\ORM\SaveOptions;
 use Cake\ORM\Table;
 
 /**
@@ -97,9 +98,8 @@ interface TranslateStrategyInterface extends PropertyMarshalInterface
      *
      * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event The beforeSave event that was fired
      * @param \Cake\Datasource\EntityInterface $entity The entity that is going to be saved
-     * @param \ArrayObject<string, mixed> $options the options passed to the save method
      */
-    public function beforeSave(EventInterface $event, EntityInterface $entity, ArrayObject $options): void;
+    public function beforeSave(EventInterface $event, EntityInterface $entity, SaveOptions $options): void;
 
     /**
      * Unsets the temporary `_i18n` property after the entity has been saved

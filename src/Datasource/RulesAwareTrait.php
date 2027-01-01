@@ -42,12 +42,12 @@ trait RulesAwareTrait
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to check for validity.
      * @param string $operation The operation being run. Either 'create', 'update' or 'delete'.
-     * @param \ArrayObject<string, mixed>|array|null $options The options To be passed to the rules.
+     * @param \Cake\Datasource\PersistenceOptions|\ArrayObject<string, mixed>|array|null $options Options for the rules.
      */
     public function checkRules(
         EntityInterface $entity,
         string $operation = RulesChecker::CREATE,
-        ArrayObject|array|null $options = null,
+        PersistenceOptions|ArrayObject|array|null $options = null,
     ): bool {
         $rules = $this->rulesChecker();
         $options = $options ?: new ArrayObject();
@@ -64,7 +64,8 @@ trait RulesAwareTrait
             }
         }
 
-        $result = $rules->check($entity, $operation, $options->getArrayCopy());
+        $ruleOptions = $options instanceof PersistenceOptions ? $options->toArray() : $options->getArrayCopy();
+        $result = $rules->check($entity, $operation, $ruleOptions);
 
         if ($hasEvents) {
             $event = $this->dispatchEvent(

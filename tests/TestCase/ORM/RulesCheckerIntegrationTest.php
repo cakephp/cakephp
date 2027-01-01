@@ -16,7 +16,6 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\ORM;
 
-use ArrayObject;
 use Cake\Database\Driver\Sqlserver;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Datasource\ConnectionManager;
@@ -25,6 +24,7 @@ use Cake\Event\EventInterface;
 use Cake\I18n\I18n;
 use Cake\ORM\Entity;
 use Cake\ORM\RulesChecker;
+use Cake\ORM\SaveOptions;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
 use Closure;
@@ -195,7 +195,7 @@ class RulesCheckerIntegrationTest extends TestCase
                 ['errorField' => 'title', 'message' => 'This is an error'],
             );
 
-        $result = $table->save($entity, ['atomic' => false]);
+        $result = $table->save($entity, atomic: false);
         $this->assertSame($entity, $result);
         $this->assertFalse($entity->isNew());
         $this->assertTrue($entity->articles[0]->isNew());
@@ -264,7 +264,7 @@ class RulesCheckerIntegrationTest extends TestCase
             ->rulesChecker()
             ->add(fn(Entity $entity): bool => $entity->tag_id > 4);
 
-        $this->assertSame($entity, $table->save($entity, ['atomic' => false]));
+        $this->assertSame($entity, $table->save($entity, atomic: false));
         $this->assertFalse($entity->isNew());
         $this->assertFalse($entity->tags[0]->isNew());
         $this->assertFalse($entity->tags[1]->isNew());
@@ -616,7 +616,7 @@ class RulesCheckerIntegrationTest extends TestCase
         $rules = $table->rulesChecker();
         $rules->add($rules->existsIn('author_id', $this->getTableLocator()->get('Authors'), 'Nope'));
 
-        $this->assertSame($entity, $table->save($entity, ['checkRules' => false]));
+        $this->assertSame($entity, $table->save($entity, checkRules: false));
     }
 
     /**
@@ -635,7 +635,7 @@ class RulesCheckerIntegrationTest extends TestCase
 
         $table->getEventManager()->on(
             'Model.beforeRules',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options, $operation): void {
+            function (EventInterface $event, EntityInterface $entity, SaveOptions $options, $operation): void {
                 $this->assertEquals(
                     [
                         'atomic' => true,
@@ -645,7 +645,7 @@ class RulesCheckerIntegrationTest extends TestCase
                         '_primary' => true,
                         '_cleanOnSuccess' => true,
                     ],
-                    $options->getArrayCopy(),
+                    $options->toArray(),
                 );
                 $this->assertSame('create', $operation);
                 $event->stopPropagation();
@@ -673,7 +673,7 @@ class RulesCheckerIntegrationTest extends TestCase
 
         $table->getEventManager()->on(
             'Model.afterRules',
-            function (EventInterface $event, EntityInterface $entity, ArrayObject $options, $result, $operation): void {
+            function (EventInterface $event, EntityInterface $entity, SaveOptions $options, $result, $operation): void {
                 $this->assertEquals(
                     [
                         'atomic' => true,
@@ -683,7 +683,7 @@ class RulesCheckerIntegrationTest extends TestCase
                         '_primary' => true,
                         '_cleanOnSuccess' => true,
                     ],
-                    $options->getArrayCopy(),
+                    $options->toArray(),
                 );
                 $this->assertSame('create', $operation);
                 $this->assertFalse($result);

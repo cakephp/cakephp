@@ -16,7 +16,6 @@ declare(strict_types=1);
  */
 namespace Cake\ORM;
 
-use ArrayObject;
 use BadMethodCallException;
 use Cake\Collection\CollectionInterface;
 use Cake\Core\App;
@@ -57,10 +56,10 @@ use Cake\Validation\RuleProviderResolverInterface;
 use Cake\Validation\ValidatorAwareInterface;
 use Cake\Validation\ValidatorAwareTrait;
 use Closure;
-use Exception;
 use InvalidArgumentException;
 use Psr\SimpleCache\CacheInterface;
 use ReflectionFunction;
+use Throwable;
 
 use function Cake\Core\namespaceSplit;
 
@@ -147,14 +146,14 @@ use function Cake\Core\namespaceSplit;
  * - `beforeMarshal(EventInterface $event, ArrayObject $data, ArrayObject $options)`
  * - `afterMarshal(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
  * - `buildValidator(EventInterface $event, Validator $validator, string $name)`
- * - `beforeRules(EventInterface $event, EntityInterface $entity, ArrayObject $options, string $operation)`
- * - `afterRules(EventInterface $event, EntityInterface $entity, ArrayObject $options, bool $result, string $operation)`
- * - `beforeSave(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
- * - `afterSave(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
- * - `afterSaveCommit(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
- * - `beforeDelete(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
- * - `afterDelete(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
- * - `afterDeleteCommit(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
+ * - `beforeRules(EventInterface $event, EntityInterface $entity, PersistenceOptions|ArrayObject $options, string $operation)`
+ * - `afterRules(EventInterface $event, EntityInterface $entity, PersistenceOptions|ArrayObject $options, bool $result, string $operation)`
+ * - `beforeSave(EventInterface $event, EntityInterface $entity, SaveOptions $options)`
+ * - `afterSave(EventInterface $event, EntityInterface $entity, SaveOptions $options)`
+ * - `afterSaveCommit(EventInterface $event, EntityInterface $entity, SaveOptions $options)`
+ * - `beforeDelete(EventInterface $event, EntityInterface $entity, DeleteOptions $options)`
+ * - `afterDelete(EventInterface $event, EntityInterface $entity, DeleteOptions $options)`
+ * - `afterDeleteCommit(EventInterface $event, EntityInterface $entity, DeleteOptions $options)`
  *
  * @see \Cake\Event\EventManager for reference on the events system.
  * @link https://book.cakephp.org/5/en/orm/table-objects.html#event-list
@@ -1837,7 +1836,7 @@ class Table implements
      *
      * ### Options
      *
-     * The options array is passed to the save method with exception to the following keys:
+     * Save options are forwarded to save(). The following options control findOrCreate():
      *
      * - atomic: Whether to execute the methods for find, save and callbacks inside a database
      *   transaction (default: true)
@@ -1849,7 +1848,13 @@ class Table implements
      * @param callable|array|null $callback An array of data key/value pairs or a callback that will
      *   be invoked for newly created entities. This callback will be called *before* the entity
      *   is persisted.
-     * @param array<string, mixed> $options The options to use when saving.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Non-null named arguments take precedence over matching keys in this array.
+     * @param bool|null $defaults Use the search criteria as defaults for a new entity.
+     * @param bool|null $atomic Wrap the operation in a transaction.
+     * @param array|string|bool|null $associated Associations to save. Defaults to all direct associations.
+     * @param bool|null $checkRules Check application rules.
+     * @param bool|null $checkExisting Check whether a new entity with a primary key already exists.
      * @return TEntity An entity.
      * @throws \Cake\ORM\Exception\PersistenceFailedException When the entity couldn't be saved
      */
@@ -1857,18 +1862,25 @@ class Table implements
         SelectQuery|callable|array $search,
         callable|array|null $callback = null,
         array $options = [],
+        ?bool $defaults = null,
+        ?bool $atomic = null,
+        array|string|bool|null $associated = null,
+        ?bool $checkRules = null,
+        ?bool $checkExisting = null,
     ): EntityInterface {
-        $options = new ArrayObject($options + [
-            'atomic' => true,
-            'defaults' => true,
-        ]);
+        $options += ['defaults' => true];
+        $defaults ??= $options['defaults'];
+        unset($options['defaults']);
+        $options = SaveOptions::resolve($options, $atomic, $associated, $checkRules, $checkExisting);
 
         $entity = $this->executeTransaction(
-            fn(): array|EntityInterface => $this->processFindOrCreate($search, $callback, $options->getArrayCopy()),
-            $options['atomic'],
+            fn(): array|EntityInterface => $this->processFindOrCreate($search, $callback, $options, (bool)$defaults),
+            $options->atomic,
         );
 
-        if ($entity && $this->transactionCommitted($options['atomic'], true)) {
+        if ($entity && $this->transactionCommitted($options->atomic, true)) {
+            // Only the outer findOrCreate() event receives the original defaults option.
+            $options->extra['defaults'] = $defaults;
             $this->dispatchEvent('Model.afterSaveCommit', compact('entity', 'options'));
         }
 
@@ -1883,15 +1895,15 @@ class Table implements
      * @param callable|array|null $callback Data or a callback that will be invoked for newly
      *   created entities. This callback will be called *before* the entity
      *   is persisted.
-     * @param array<string, mixed> $options The options to use when saving.
      * @return TEntity|array An entity.
      * @throws \Cake\ORM\Exception\PersistenceFailedException When the entity couldn't be saved
      * @throws \InvalidArgumentException
      */
     protected function processFindOrCreate(
         SelectQuery|callable|array $search,
-        callable|array|null $callback = null,
-        array $options = [],
+        callable|array|null $callback,
+        SaveOptions $options,
+        bool $defaults,
     ): EntityInterface|array {
         $query = $this->getFindOrCreateQuery($search);
 
@@ -1907,7 +1919,7 @@ class Table implements
         }
 
         $entity = $this->newEmptyEntity();
-        if ($options['defaults'] && is_array($data)) {
+        if ($defaults && is_array($data)) {
             $patchableFields = array_combine(array_keys($data), array_fill(0, count($data), true));
             $entity = $this->patchEntity($entity, $data, ['patchableFields' => $patchableFields]);
         }
@@ -1915,9 +1927,8 @@ class Table implements
             /** @var TEntity $entity */
             $entity = $callback($entity) ?: $entity;
         }
-        unset($options['defaults']);
 
-        $result = $this->save($entity, $options);
+        $result = $this->save($entity, $options->toArray());
 
         if ($result === false) {
             throw new PersistenceFailedException($entity, ['findOrCreate']);
@@ -2102,24 +2113,23 @@ class Table implements
      *
      * - Model.beforeRules: Will be triggered right before any rule checking is done
      *   for the passed entity if the `checkRules` key in $options is not set to false.
-     *   Listeners will receive as arguments the entity, options array and the operation type.
+     *   Listeners will receive as arguments the entity, options object and the operation type.
      *   If the event is stopped the rules check result will be set to the result of the event itself.
      * - Model.afterRules: Will be triggered right after the `checkRules()` method is
      *   called for the entity. Listeners will receive as arguments the entity,
-     *   options array, the result of checking the rules and the operation type.
+     *   options object, the result of checking the rules and the operation type.
      *   If the event is stopped the checking result will be set to the result of
      *   the event itself.
      * - Model.beforeSave: Will be triggered just before the list of fields to be
      *   persisted is calculated. It receives both the entity and the options as
-     *   arguments. The options array is passed as an ArrayObject, so any changes in
-     *   it will be reflected in every listener and remembered at the end of the event
-     *   so it can be used for the rest of the save operation. Returning false in any
+     *   arguments. Listeners share a SaveOptions object. Changes are visible to
+     *   subsequent listeners and the rest of the save operation. Returning false in any
      *   of the listeners will abort the saving process. If the event is stopped
      *   using the event API, the event object's `result` property will be returned.
      *   This can be useful when having your own saving strategy implemented inside a
      *   listener.
      * - Model.afterSave: Will be triggered after a successful insert or save,
-     *   listeners will receive the entity and the options array as arguments. The type
+     *   listeners will receive the entity and the options object as arguments. The type
      *   of operation performed (insert or update) can be determined by checking the
      *   entity's method `isNew`, true meaning an insert and false an update.
      * - Model.afterSaveCommit: Will be triggered after the transaction is committed
@@ -2140,26 +2150,29 @@ class Table implements
      *
      * ```
      * // Only save the comments association
-     * $articles->save($entity, ['associated' => ['Comments']]);
+     * $articles->save($entity, associated: ['Comments']);
      *
      * // Save the company, the employees and related addresses for each of them.
      * // For employees do not check the entity rules
-     * $companies->save($entity, [
-     *   'associated' => [
+     * $companies->save($entity, associated: [
      *     'Employees' => [
-     *       'Addresses',
-     *       'checkRules' => false
-     *     ]
-     *   ]
+     *         'Addresses',
+     *         'checkRules' => false,
+     *     ],
      * ]);
      *
      * // Save no associations
-     * $articles->save($entity, ['associated' => false]);
+     * $articles->save($entity, associated: false);
      * ```
      *
      * @template TSavedEntity of \Cake\Datasource\EntityInterface
      * @param TSavedEntity $entity the entity to be saved
-     * @param array<string, mixed> $options The options to use when saving.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Non-null named arguments take precedence over matching keys in this array.
+     * @param bool|null $atomic Wrap the operation in a transaction.
+     * @param array|string|bool|null $associated Associations to save. Defaults to all direct associations.
+     * @param bool|null $checkRules Check application rules.
+     * @param bool|null $checkExisting Check whether a new entity with a primary key already exists.
      * @return TSavedEntity|false Returns the entity on success. Returns false when the entity has errors,
      *   validation fails, rules checking fails, or the save operation fails. If the entity is not new
      *   and has no dirty fields, the entity is returned without performing any database operation.
@@ -2168,17 +2181,14 @@ class Table implements
     public function save(
         EntityInterface $entity,
         array $options = [],
+        ?bool $atomic = null,
+        array|string|bool|null $associated = null,
+        ?bool $checkRules = null,
+        ?bool $checkExisting = null,
     ): EntityInterface|false {
-        $options = new ArrayObject($options + [
-            'atomic' => true,
-            'associated' => true,
-            'checkRules' => true,
-            'checkExisting' => true,
-            '_primary' => true,
-            '_cleanOnSuccess' => true,
-        ]);
+        $options = SaveOptions::resolve($options, $atomic, $associated, $checkRules, $checkExisting);
 
-        if ($entity->hasErrors((bool)$options['associated'])) {
+        if ($entity->hasErrors((bool)$options->associated)) {
             return false;
         }
 
@@ -2188,15 +2198,15 @@ class Table implements
 
         $success = $this->executeTransaction(
             fn(): EntityInterface|false => $this->processSave($entity, $options),
-            $options['atomic'],
+            $options->atomic,
         );
 
         if ($success) {
-            if ($this->transactionCommitted($options['atomic'], $options['_primary'])) {
+            if ($this->transactionCommitted($options->atomic, $options->primary)) {
                 $this->dispatchEvent('Model.afterSaveCommit', compact('entity', 'options'));
             }
-            if ($options['atomic'] || $options['_primary']) {
-                if ($options['_cleanOnSuccess']) {
+            if ($options->atomic || $options->primary) {
+                if ($options->cleanOnSuccess) {
                     $entity->clean();
                     $entity->setNew(false);
                 }
@@ -2213,14 +2223,25 @@ class Table implements
      *
      * @template TSavedEntity of \Cake\Datasource\EntityInterface
      * @param TSavedEntity $entity the entity to be saved
-     * @param array<string, mixed> $options The options to use when saving.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Non-null named arguments take precedence over matching keys in this array.
+     * @param bool|null $atomic Wrap the operation in a transaction.
+     * @param array|string|bool|null $associated Associations to save. Defaults to all direct associations.
+     * @param bool|null $checkRules Check application rules.
+     * @param bool|null $checkExisting Check whether a new entity with a primary key already exists.
      * @return TSavedEntity
      * @throws \Cake\ORM\Exception\PersistenceFailedException When the entity couldn't be saved
      * @see \Cake\ORM\Table::save()
      */
-    public function saveOrFail(EntityInterface $entity, array $options = []): EntityInterface
-    {
-        $saved = $this->save($entity, $options);
+    public function saveOrFail(
+        EntityInterface $entity,
+        array $options = [],
+        ?bool $atomic = null,
+        array|string|bool|null $associated = null,
+        ?bool $checkRules = null,
+        ?bool $checkExisting = null,
+    ): EntityInterface {
+        $saved = $this->save($entity, $options, $atomic, $associated, $checkRules, $checkExisting);
         if ($saved === false) {
             throw new PersistenceFailedException($entity, ['save']);
         }
@@ -2232,18 +2253,17 @@ class Table implements
      * Performs the actual saving of an entity based on the passed options.
      *
      * @param \Cake\Datasource\EntityInterface $entity the entity to be saved
-     * @param \ArrayObject<string, mixed> $options the options to use for the save operation
      * @throws \Cake\Database\Exception\DatabaseException When an entity is missing some of the primary keys.
      * @throws \Cake\ORM\Exception\RolledbackTransactionException If the transaction
      *   is aborted in the afterSave event.
      */
-    protected function processSave(EntityInterface $entity, ArrayObject $options): EntityInterface|false
+    protected function processSave(EntityInterface $entity, SaveOptions $options): EntityInterface|false
     {
         $this->assertEntityClass($entity);
 
         $primaryColumns = (array)$this->getPrimaryKey();
 
-        if ($options['checkExisting'] && $primaryColumns && $entity->isNew() && $entity->has($primaryColumns)) {
+        if ($options->checkExisting && $primaryColumns && $entity->isNew() && $entity->has($primaryColumns)) {
             $alias = $this->getAlias();
             $conditions = [];
             foreach ($entity->extract($primaryColumns) as $k => $v) {
@@ -2253,11 +2273,11 @@ class Table implements
         }
 
         $mode = $entity->isNew() ? RulesChecker::CREATE : RulesChecker::UPDATE;
-        if ($options['checkRules'] && !$this->checkRules($entity, $mode, $options)) {
+        if ($options->checkRules && !$this->checkRules($entity, $mode, $options)) {
             return false;
         }
 
-        $options['associated'] = $this->associations->normalizeKeys($options['associated']);
+        $options->associated = $this->associations->normalizeKeys($options->associated);
         $event = $this->dispatchEvent('Model.beforeSave', compact('entity', 'options'));
 
         if ($event->isStopped()) {
@@ -2283,11 +2303,11 @@ class Table implements
         $saved = $this->associations->saveParents(
             $this,
             $entity,
-            $options['associated'],
-            ['_primary' => false] + $options->getArrayCopy(),
+            $options->associationsToSave($this->associations),
+            ['_primary' => false] + $options->toArray(),
         );
 
-        if (!$saved && $options['atomic']) {
+        if (!$saved && $options->atomic) {
             return false;
         }
 
@@ -2317,31 +2337,30 @@ class Table implements
      * once the entity for this table has been saved successfully.
      *
      * @param \Cake\Datasource\EntityInterface $entity the entity to be saved
-     * @param \ArrayObject<string, mixed> $options the options to use for the save operation
      * @return bool True on success
      * @throws \Cake\ORM\Exception\RolledbackTransactionException If the transaction
      *   is aborted in the afterSave event.
      */
-    protected function onSaveSuccess(EntityInterface $entity, ArrayObject $options): bool
+    protected function onSaveSuccess(EntityInterface $entity, SaveOptions $options): bool
     {
         $success = $this->associations->saveChildren(
             $this,
             $entity,
-            $options['associated'],
-            ['_primary' => false] + $options->getArrayCopy(),
+            $options->associationsToSave($this->associations),
+            ['_primary' => false] + $options->toArray(),
         );
 
-        if (!$success && $options['atomic']) {
+        if (!$success && $options->atomic) {
             return false;
         }
 
         $this->dispatchEvent('Model.afterSave', compact('entity', 'options'));
 
-        if ($options['atomic'] && !$this->getConnection()->inTransaction()) {
+        if ($options->atomic && !$this->getConnection()->inTransaction()) {
             throw new RolledbackTransactionException(['table' => static::class]);
         }
 
-        if (!$options['atomic'] && !$options['_primary']) {
+        if (!$options->atomic && !$options->primary) {
             $entity->clean();
             $entity->setNew(false);
             $entity->setSource($this->getRegistryAlias());
@@ -2493,14 +2512,24 @@ class Table implements
      *
      * @template TSavedEntity of \Cake\Datasource\EntityInterface
      * @param iterable<TSavedEntity> $entities Entities to save.
-     * @param array<string, mixed> $options Options used when calling Table::save() for each entity.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Non-null named arguments take precedence over matching keys in this array.
+     * @param bool|null $atomic Use a transaction for each save. The batch always runs in a transaction.
+     * @param array|string|bool|null $associated Associations to save. Defaults to all direct associations.
+     * @param bool|null $checkRules Check application rules.
+     * @param bool|null $checkExisting Check whether a new entity with a primary key already exists.
      * @return ($entities is array ? array<TSavedEntity> : iterable<TSavedEntity>)|false False on failure, entities list on success.
-     * @throws \Exception
+     * @throws \Throwable
      */
     public function saveMany(
         iterable $entities,
         array $options = [],
+        ?bool $atomic = null,
+        array|string|bool|null $associated = null,
+        ?bool $checkRules = null,
+        ?bool $checkExisting = null,
     ): iterable|false {
+        $options = SaveOptions::resolve($options, $atomic, $associated, $checkRules, $checkExisting);
         try {
             return $this->doSaveMany($entities, $options);
         } catch (PersistenceFailedException) {
@@ -2517,36 +2546,41 @@ class Table implements
      *
      * @template TSavedEntity of \Cake\Datasource\EntityInterface
      * @param iterable<TSavedEntity> $entities Entities to save.
-     * @param array<string, mixed> $options Options used when calling Table::save() for each entity.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Non-null named arguments take precedence over matching keys in this array.
+     * @param bool|null $atomic Use a transaction for each save. The batch always runs in a transaction.
+     * @param array|string|bool|null $associated Associations to save. Defaults to all direct associations.
+     * @param bool|null $checkRules Check application rules.
+     * @param bool|null $checkExisting Check whether a new entity with a primary key already exists.
      * @return ($entities is array ? array<TSavedEntity> : iterable<TSavedEntity>) Entities list.
-     * @throws \Exception
+     * @throws \Throwable
      * @throws \Cake\ORM\Exception\PersistenceFailedException If an entity couldn't be saved.
      */
-    public function saveManyOrFail(iterable $entities, array $options = []): iterable
-    {
+    public function saveManyOrFail(
+        iterable $entities,
+        array $options = [],
+        ?bool $atomic = null,
+        array|string|bool|null $associated = null,
+        ?bool $checkRules = null,
+        ?bool $checkExisting = null,
+    ): iterable {
+        $options = SaveOptions::resolve($options, $atomic, $associated, $checkRules, $checkExisting);
+
         return $this->doSaveMany($entities, $options);
     }
 
     /**
      * @template TSavedEntity of \Cake\Datasource\EntityInterface
      * @param iterable<TSavedEntity> $entities Entities to save.
-     * @param array<string, mixed> $options Options used when calling Table::save() for each entity.
      * @throws \Cake\ORM\Exception\PersistenceFailedException If an entity couldn't be saved.
-     * @throws \Exception If an entity couldn't be saved.
+     * @throws \Throwable If an entity couldn't be saved.
      * @return ($entities is array ? array<TSavedEntity> : iterable<TSavedEntity>) Entities list.
      */
     protected function doSaveMany(
         iterable $entities,
-        array $options = [],
+        SaveOptions $options,
     ): iterable {
-        $options = new ArrayObject(
-            $options + [
-                'atomic' => true,
-                'checkRules' => true,
-                '_primary' => true,
-            ],
-        );
-        $options['_cleanOnSuccess'] = false;
+        $options->cleanOnSuccess = false;
 
         /** @var array<bool> $isNew */
         $isNew = [];
@@ -2565,18 +2599,17 @@ class Table implements
         try {
             $this->getConnection()
                 ->transactional(function () use ($entities, $options, &$isNew, &$failed) {
-                    // Cache array cast since options are the same for each entity
-                    $options = (array)$options;
+                    $saveOptions = $options->toArray();
                     foreach ($entities as $key => $entity) {
                         $isNew[$key] = $entity->isNew();
-                        if ($this->save($entity, $options) === false) {
+                        if ($this->save($entity, $saveOptions) === false) {
                             $failed = $entity;
 
                             return false;
                         }
                     }
                 });
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $cleanupOnFailure($entities);
 
             throw $e;
@@ -2605,10 +2638,10 @@ class Table implements
             }
         };
 
-        if ($this->transactionCommitted($options['atomic'], $options['_primary'])) {
+        if ($this->transactionCommitted($options->atomic, $options->primary)) {
             foreach ($entities as $entity) {
                 $this->dispatchEvent('Model.afterSaveCommit', compact('entity', 'options'));
-                if ($options['atomic'] || $options['_primary']) {
+                if ($options->atomic || $options->primary) {
                     $cleanupOnSuccess($entity);
                 }
             }
@@ -2639,28 +2672,29 @@ class Table implements
      * - `Model.afterDeleteCommit` Fired after the transaction is committed for
      *   an atomic delete. Receives the event, entity, and options.
      *
-     * The options argument will be converted into an \ArrayObject instance
-     * for the duration of the callbacks, this allows listeners to modify
-     * the options used in the delete operation.
+     * Listeners share a DeleteOptions object and can modify it during the delete operation.
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to remove.
-     * @param array<string, mixed> $options The options for the delete.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Non-null named arguments take precedence over matching keys in this array.
+     * @param bool|null $atomic Wrap the operation in a transaction.
+     * @param bool|null $checkRules Check application rules.
      * @return bool success
      */
-    public function delete(EntityInterface $entity, array $options = []): bool
-    {
-        $options = new ArrayObject($options + [
-            'atomic' => true,
-            'checkRules' => true,
-            '_primary' => true,
-        ]);
+    public function delete(
+        EntityInterface $entity,
+        array $options = [],
+        ?bool $atomic = null,
+        ?bool $checkRules = null,
+    ): bool {
+        $options = DeleteOptions::resolve($options, $atomic, $checkRules);
 
         $success = $this->executeTransaction(
             fn(): bool => $this->processDelete($entity, $options),
-            $options['atomic'],
+            $options->atomic,
         );
 
-        if ($success && $this->transactionCommitted($options['atomic'], $options['_primary'])) {
+        if ($success && $this->transactionCommitted($options->atomic, $options->primary)) {
             $this->dispatchEvent('Model.afterDeleteCommit', [
                 'entity' => $entity,
                 'options' => $options,
@@ -2679,14 +2713,21 @@ class Table implements
      *
      * @template TDeletedEntity of \Cake\Datasource\EntityInterface
      * @param iterable<TDeletedEntity> $entities Entities to delete.
-     * @param array<string, mixed> $options Options used when calling Table::save() for each entity.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Non-null named arguments take precedence over matching keys in this array.
+     * @param bool|null $atomic Wrap the operation in a transaction.
+     * @param bool|null $checkRules Check application rules.
      * @return ($entities is array ? array<TDeletedEntity> : iterable<TDeletedEntity>)|false Entities list
      *   on success, false on failure.
      * @see \Cake\ORM\Table::delete() for options and events related to this method.
      */
-    public function deleteMany(iterable $entities, array $options = []): iterable|false
-    {
-        $failed = $this->doDeleteMany($entities, $options);
+    public function deleteMany(
+        iterable $entities,
+        array $options = [],
+        ?bool $atomic = null,
+        ?bool $checkRules = null,
+    ): iterable|false {
+        $failed = $this->doDeleteMany($entities, DeleteOptions::resolve($options, $atomic, $checkRules));
 
         if ($failed !== null) {
             return false;
@@ -2704,13 +2745,20 @@ class Table implements
      * error.
      *
      * @param iterable<\Cake\Datasource\EntityInterface> $entities Entities to delete.
-     * @param array<string, mixed> $options Options used when calling Table::save() for each entity.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Non-null named arguments take precedence over matching keys in this array.
+     * @param bool|null $atomic Wrap the operation in a transaction.
+     * @param bool|null $checkRules Check application rules.
      * @throws \Cake\ORM\Exception\PersistenceFailedException
      * @see \Cake\ORM\Table::delete() for options and events related to this method.
      */
-    public function deleteManyOrFail(iterable $entities, array $options = []): void
-    {
-        $failed = $this->doDeleteMany($entities, $options);
+    public function deleteManyOrFail(
+        iterable $entities,
+        array $options = [],
+        ?bool $atomic = null,
+        ?bool $checkRules = null,
+    ): void {
+        $failed = $this->doDeleteMany($entities, DeleteOptions::resolve($options, $atomic, $checkRules));
 
         if ($failed !== null) {
             throw new PersistenceFailedException($failed, ['deleteMany']);
@@ -2719,16 +2767,9 @@ class Table implements
 
     /**
      * @param iterable<\Cake\Datasource\EntityInterface> $entities Entities to delete.
-     * @param array<string, mixed> $options Options used.
      */
-    protected function doDeleteMany(iterable $entities, array $options = []): ?EntityInterface
+    protected function doDeleteMany(iterable $entities, DeleteOptions $options): ?EntityInterface
     {
-        $options = new ArrayObject($options + [
-            'atomic' => true,
-            'checkRules' => true,
-            '_primary' => true,
-        ]);
-
         /** @var \Cake\Datasource\EntityInterface|null $failed */
         $failed = null;
         $this->executeTransaction(function () use ($entities, $options, &$failed): bool {
@@ -2741,9 +2782,9 @@ class Table implements
             }
 
             return true;
-        }, $options['atomic']);
+        }, $options->atomic);
 
-        if ($failed === null && $this->transactionCommitted($options['atomic'], $options['_primary'])) {
+        if ($failed === null && $this->transactionCommitted($options->atomic, $options->primary)) {
             foreach ($entities as $entity) {
                 $this->dispatchEvent('Model.afterDeleteCommit', [
                     'entity' => $entity,
@@ -2760,13 +2801,20 @@ class Table implements
      * has no primary key value, application rules checks failed or the delete was aborted by a callback.
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to remove.
-     * @param array<string, mixed> $options The options for the delete.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Non-null named arguments take precedence over matching keys in this array.
+     * @param bool|null $atomic Wrap the operation in a transaction.
+     * @param bool|null $checkRules Check application rules.
      * @throws \Cake\ORM\Exception\PersistenceFailedException
      * @see \Cake\ORM\Table::delete()
      */
-    public function deleteOrFail(EntityInterface $entity, array $options = []): void
-    {
-        $deleted = $this->delete($entity, $options);
+    public function deleteOrFail(
+        EntityInterface $entity,
+        array $options = [],
+        ?bool $atomic = null,
+        ?bool $checkRules = null,
+    ): void {
+        $deleted = $this->delete($entity, $options, $atomic, $checkRules);
         if ($deleted === false) {
             throw new PersistenceFailedException($entity, ['delete']);
         }
@@ -2779,12 +2827,11 @@ class Table implements
      * dependent associations, and clear out join tables for BelongsToMany associations.
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity to delete.
-     * @param \ArrayObject<string, mixed> $options The options for the delete.
      * @throws \InvalidArgumentException if there are no primary key values of the
      * passed entity
      * @return bool success
      */
-    protected function processDelete(EntityInterface $entity, ArrayObject $options): bool
+    protected function processDelete(EntityInterface $entity, DeleteOptions $options): bool
     {
         $this->assertEntityClass($entity);
 
@@ -2798,7 +2845,7 @@ class Table implements
             throw new InvalidArgumentException($msg);
         }
 
-        if ($options['checkRules'] && !$this->checkRules($entity, RulesChecker::DELETE, $options)) {
+        if ($options->checkRules && !$this->checkRules($entity, RulesChecker::DELETE, $options)) {
             return false;
         }
 
@@ -2813,7 +2860,7 @@ class Table implements
 
         $success = $this->associations->cascadeDelete(
             $entity,
-            ['_primary' => false] + $options->getArrayCopy(),
+            ['_primary' => false] + $options->toArray(),
         );
         if (!$success) {
             return $success;
