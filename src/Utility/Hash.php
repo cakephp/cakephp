@@ -70,20 +70,28 @@ class Hash
             $parts = $path;
         }
 
-        // Shortcuts for nested arrays. Objects and strings along the path take the loop below.
-        switch (count($parts)) {
-            case 1:
-                return $data[$parts[0]] ?? $default;
-            case 2:
-                if (is_array($data[$parts[0]] ?? null)) {
-                    return $data[$parts[0]][$parts[1]] ?? $default;
-                }
-                break;
-            case 3:
-                if (is_array($data[$parts[0]] ?? null) && is_array($data[$parts[0]][$parts[1]] ?? null)) {
-                    return $data[$parts[0]][$parts[1]][$parts[2]] ?? $default;
-                }
-                break;
+        // Shortcuts for nested arrays. Each level is read once, and strings or objects
+        // without ArrayAccess along the path give the default.
+        if (is_array($data)) {
+            switch (count($parts)) {
+                case 1:
+                    return $data[$parts[0]] ?? $default;
+                case 2:
+                    $first = $data[$parts[0]] ?? null;
+                    if (is_array($first) || $first instanceof ArrayAccess) {
+                        return $first[$parts[1]] ?? $default;
+                    }
+
+                    return $default;
+                case 3:
+                    $first = $data[$parts[0]] ?? null;
+                    $second = is_array($first) || $first instanceof ArrayAccess ? $first[$parts[1]] ?? null : null;
+                    if (is_array($second) || $second instanceof ArrayAccess) {
+                        return $second[$parts[2]] ?? $default;
+                    }
+
+                    return $default;
+            }
         }
 
         foreach ($parts as $key) {
@@ -94,7 +102,7 @@ class Hash
             }
         }
 
-        return $data;
+        return $data ?? $default;
     }
 
     /**
