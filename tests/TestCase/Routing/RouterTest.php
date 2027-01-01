@@ -3593,4 +3593,21 @@ class RouterTest extends TestCase
 
         $this->assertSame('https://example.com/', Router::url('/', true));
     }
+
+    public function testRequestResetterRemovesInferredFullBaseUrl(): void
+    {
+        $configured = Configure::read('App.fullBaseUrl');
+        Configure::delete('App.fullBaseUrl');
+        try {
+            foreach (['a.example.com', 'b.example.org'] as $host) {
+                $reset = Router::requestResetter();
+                Router::setRequest(new ServerRequest(['environment' => ['HTTP_HOST' => $host], 'url' => '/']));
+                $this->assertSame("http://{$host}", Router::fullBaseUrl());
+                $reset();
+                $this->assertFalse(Configure::check('App.fullBaseUrl'));
+            }
+        } finally {
+            Configure::write('App.fullBaseUrl', $configured);
+        }
+    }
 }

@@ -209,6 +209,7 @@ class Router
         $request = static::$request;
         $requestContext = static::$requestContext;
         $fullBaseUrl = static::$fullBaseUrl;
+        $configuredBaseUrl = Configure::read('App.fullBaseUrl');
         $urlFilters = static::$urlFilters;
         $defaultExtensions = static::$defaultExtensions;
         $defaultRouteClass = static::$defaultRouteClass;
@@ -218,6 +219,7 @@ class Router
             $request,
             $requestContext,
             $fullBaseUrl,
+            $configuredBaseUrl,
             $urlFilters,
             $defaultExtensions,
             $defaultRouteClass,
@@ -226,6 +228,12 @@ class Router
             static::$request = $request;
             static::$requestContext = $requestContext;
             static::$fullBaseUrl = $fullBaseUrl;
+            // fullBaseUrl() also stores the URL in Configure and reads it back from there.
+            if ($configuredBaseUrl === null) {
+                Configure::delete('App.fullBaseUrl');
+            } else {
+                Configure::write('App.fullBaseUrl', $configuredBaseUrl);
+            }
             static::$urlFilters = $urlFilters;
             static::$defaultExtensions = $defaultExtensions;
             static::$defaultRouteClass = $defaultRouteClass;
