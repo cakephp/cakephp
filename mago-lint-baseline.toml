@@ -181,18 +181,6 @@ message = "Avoid assignments in conditions."
 count = 1
 
 [[issues]]
-file = "src/Lock/Engine/DatabaseLockEngine.php"
-code = "no-insecure-comparison"
-message = "Insecure comparison of sensitive data."
-count = 2
-
-[[issues]]
-file = "src/Lock/Engine/DatabaseLockEngine.php"
-code = "sensitive-parameter"
-message = "Parameters that may contain sensitive information should be marked with the `#[SensitiveParameter]` attribute."
-count = 1
-
-[[issues]]
 file = "src/Lock/Engine/FileLockEngine.php"
 code = "no-error-control-operator"
 message = "Unsafe use of error control operator `@`."

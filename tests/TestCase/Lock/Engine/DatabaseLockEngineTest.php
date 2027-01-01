@@ -276,6 +276,8 @@ class DatabaseLockEngineTest extends TestCase
         $this->assertInstanceOf(AcquiredLock::class, $lock);
 
         $this->assertTrue($this->engine->refresh($lock, 120));
+        $fake = new AcquiredLock('test-resource', 'wrong-token', 60, microtime(true));
+        $this->assertFalse($this->engine->refresh($fake));
         $this->assertFalse($this->otherEngine->refresh($lock));
 
         $lock->release();
