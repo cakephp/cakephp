@@ -105,6 +105,15 @@ class PluginUnloadCommandTest extends TestCase
         $this->assertErrorContains('`CONFIG/plugins.php` not found or does not return an array');
     }
 
+    public function testUnloadInvalidConfigFile(): void
+    {
+        $this->writePhpFile($this->configFile, '<?php return false;');
+
+        $this->exec('plugin unload TestPlugin');
+        $this->assertExitCode(CommandInterface::CODE_ERROR);
+        $this->assertErrorContains('`CONFIG/plugins.php` not found or does not return an array');
+    }
+
     public function testUnloadUnknownPlugin(): void
     {
         $this->exec('plugin unload NopeNotThere');

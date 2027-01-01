@@ -607,8 +607,7 @@ class HtmlHelperTest extends TestCase
         ];
         $this->assertHtml($expected, $result);
 
-        // phpcs:ignore
-        @unlink($testfile);
+        unlink($testfile);
     }
 
     public function testThemeAssetsInMainWebrootPath(): void
@@ -1290,8 +1289,7 @@ class HtmlHelperTest extends TestCase
         ];
         $this->assertHtml($expected, $result);
 
-        // phpcs:ignore
-        @unlink($testfile);
+        unlink($testfile);
     }
 
     /**

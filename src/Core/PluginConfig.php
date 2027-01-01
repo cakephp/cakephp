@@ -88,13 +88,12 @@ class PluginConfig
 
         self::loadInstallerConfig();
 
-        // phpcs:ignore
-        $pluginLoadConfig = @include CONFIG . 'plugins.php';
-        if (is_array($pluginLoadConfig)) {
-            $pluginLoadConfig = Hash::normalize($pluginLoadConfig);
-        } else {
-            $pluginLoadConfig = [];
+        $configFile = CONFIG . 'plugins.php';
+        $config = null;
+        if (is_file($configFile) && is_readable($configFile)) {
+            $config = include $configFile;
         }
+        $pluginLoadConfig = is_array($config) ? Hash::normalize($config) : [];
 
         $result = [];
         $availablePlugins = Configure::read('plugins', []);

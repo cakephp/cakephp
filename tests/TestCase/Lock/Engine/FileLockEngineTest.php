@@ -18,6 +18,7 @@ namespace Cake\Test\TestCase\Lock\Engine;
 
 use Cake\Lock\AcquiredLock;
 use Cake\Lock\Engine\FileLockEngine;
+use Cake\TestSuite\FsFixture;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\TestWith;
 
@@ -36,7 +37,7 @@ class FileLockEngineTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->lockPath = TMP . 'lock_test_' . uniqid();
+        $this->lockPath = FsFixture::path('locks');
         $this->engine = new FileLockEngine();
         $this->engine->init(['path' => $this->lockPath]);
     }
@@ -46,19 +47,8 @@ class FileLockEngineTest extends TestCase
      */
     protected function tearDown(): void
     {
+        FsFixture::tearDown();
         parent::tearDown();
-        // Clean up lock files
-        if (is_dir($this->lockPath)) {
-            $files = glob($this->lockPath . '/*');
-            if ($files) {
-                foreach ($files as $file) {
-                    // phpcs:disable Generic.PHP.NoSilencedErrors.Discouraged
-                    @unlink($file);
-                }
-            }
-            // phpcs:disable Generic.PHP.NoSilencedErrors.Discouraged
-            @rmdir($this->lockPath);
-        }
     }
 
     /**

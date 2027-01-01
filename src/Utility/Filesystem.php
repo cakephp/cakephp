@@ -123,13 +123,9 @@ class Filesystem
 
         $exists = file_exists($filename);
 
-        if ($this->isStream($filename)) {
-            // phpcs:ignore
-            $success = @file_put_contents($filename, $content);
-        } else {
-            // phpcs:ignore
-            $success = @file_put_contents($filename, $content, LOCK_EX);
-        }
+        $flags = $this->isStream($filename) ? 0 : LOCK_EX;
+        // phpcs:ignore
+        $success = @file_put_contents($filename, $content, $flags);
 
         if ($success === false) {
             throw new CakeException(sprintf('Failed dumping content to file `%s`', $dir));

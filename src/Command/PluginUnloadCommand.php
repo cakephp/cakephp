@@ -71,8 +71,10 @@ class PluginUnloadCommand extends Command
      */
     protected function modifyConfigFile(string $plugin): ?string
     {
-        // phpcs:ignore
-        $config = @include $this->configFile;
+        $config = null;
+        if (is_file($this->configFile) && is_readable($this->configFile)) {
+            $config = include $this->configFile;
+        }
         if (!is_array($config)) {
             return '`CONFIG/plugins.php` not found or does not return an array';
         }
