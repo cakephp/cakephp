@@ -135,7 +135,7 @@ abstract class BaseLog extends AbstractLogger
 
         $placeholders = array_intersect($matches[1], array_keys($context));
         $replacements = [];
-        $jsonFlags = JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE;
+        $jsonFlags = JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE | JSON_UNESCAPED_UNICODE;
 
         foreach ($placeholders as $key) {
             $value = $context[$key];
