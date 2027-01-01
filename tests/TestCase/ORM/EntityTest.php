@@ -2037,6 +2037,22 @@ class EntityTest extends TestCase
         $this->assertFalse($entity->isDirty());
     }
 
+    public function testStrictGuardRespectsPermissionsChangedBySetter(): void
+    {
+        $entity = new class extends Entity {
+            protected function _setName(string $name): string
+            {
+                $this->setPatchable('role', false);
+
+                return $name;
+            }
+        };
+        $entity->patch(['name' => 'Sam', 'role' => 'admin'], ['guard' => GuardMode::Strict]);
+
+        $this->assertSame('Sam', $entity->get('name'));
+        $this->assertFalse($entity->has('role'));
+    }
+
     public function testStrictGuardWithConcreteProperty(): void
     {
         $entity = new UserWithProps();
@@ -2081,6 +2097,12 @@ class EntityTest extends TestCase
             'markClean' => true,
             'useSetters' => false,
         ]);
+    }
+
+    public function testHydrationRejectsNullGuard(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        new ProtectedArticle(['id' => 1], ['markClean' => true, 'useSetters' => false, 'guard' => null]);
     }
 
     public function testBooleanGuardIsRejected(): void
