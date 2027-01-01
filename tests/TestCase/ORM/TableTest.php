@@ -42,11 +42,13 @@ use Cake\ORM\Association\BelongsToMany;
 use Cake\ORM\Association\HasMany;
 use Cake\ORM\Association\HasOne;
 use Cake\ORM\AssociationCollection;
+use Cake\ORM\AssociationOptions;
 use Cake\ORM\BehaviorRegistry;
 use Cake\ORM\Entity;
 use Cake\ORM\Exception\MissingBehaviorException;
 use Cake\ORM\Exception\MissingEntityException;
 use Cake\ORM\Exception\PersistenceFailedException;
+use Cake\ORM\Locator\TableLocator;
 use Cake\ORM\Marshaller;
 use Cake\ORM\Query\DeleteQuery;
 use Cake\ORM\Query\InsertQuery;
@@ -75,6 +77,7 @@ use TestApp\Model\Entity\VirtualUser;
 use TestApp\Model\Table\ArticlesTable;
 use TestApp\Model\Table\UsersTable;
 use TestPlugin\Model\Table\CommentsTable;
+use TypeError;
 
 use function Cake\Database\Expression\{expr, func, greaterThan, greaterThanOrEquals, identifier, in, lessThan};
 
@@ -820,10 +823,7 @@ class TableTest extends TestCase
         $this->getTableLocator()->get('Sections')->getAssociation('FooBar');
     }
 
-    /**
-     * Tests that belongsTo() creates and configures correctly the association
-     */
-    public function testBelongsTo(): void
+    public function testBelongsToWithOptionsArray(): void
     {
         $options = ['foreignKey' => 'fake_id', 'conditions' => ['a' => 'b']];
         $table = new Table(['table' => 'dates']);
@@ -836,10 +836,7 @@ class TableTest extends TestCase
         $this->assertSame($table, $belongsTo->getSource());
     }
 
-    /**
-     * Tests that hasOne() creates and configures correctly the association
-     */
-    public function testHasOne(): void
+    public function testHasOneWithOptionsArray(): void
     {
         $table = new Table(['table' => 'users']);
         $hasOne = $table->hasOne('profile', ['conditions' => ['b' => 'c']]);
@@ -858,7 +855,7 @@ class TableTest extends TestCase
     {
         $table = new Table(['table' => 'users']);
 
-        $hasOne = $table->hasOne('Comments', ['className' => 'TestPlugin.Comments']);
+        $hasOne = $table->hasOne('Comments', className: 'TestPlugin.Comments');
         $this->assertInstanceOf(HasOne::class, $hasOne);
         $this->assertSame('Comments', $hasOne->getName());
 
@@ -867,7 +864,7 @@ class TableTest extends TestCase
 
         $table = new Table(['table' => 'users']);
 
-        $hasOne = $table->hasOne('TestPlugin.Comments', ['className' => 'TestPlugin.Comments']);
+        $hasOne = $table->hasOne('TestPlugin.Comments', className: 'TestPlugin.Comments');
         $this->assertInstanceOf(HasOne::class, $hasOne);
         $this->assertSame('Comments', $hasOne->getName());
 
@@ -884,8 +881,7 @@ class TableTest extends TestCase
         $Articles->hasMany('Comments');
 
         $Categories = new Table(['table' => 'categories']);
-        $options = ['className' => 'TestPlugin.Comments'];
-        $Categories->hasMany('Comments', $options);
+        $Categories->hasMany('Comments', className: 'TestPlugin.Comments');
 
         $this->assertInstanceOf(Table::class, $Users->Comments->getTarget());
         $this->assertInstanceOf(Table::class, $Articles->Comments->getTarget());
@@ -898,9 +894,8 @@ class TableTest extends TestCase
     public function testSelfJoinAssociations(): void
     {
         $Categories = $this->getTableLocator()->get('Categories');
-        $options = ['className' => 'Categories'];
-        $Categories->hasMany('Children', ['foreignKey' => 'parent_id'] + $options);
-        $Categories->belongsTo('Parent', $options);
+        $Categories->hasMany('Children', className: 'Categories', foreignKey: 'parent_id');
+        $Categories->belongsTo('Parent', className: 'Categories');
 
         $this->assertSame('categories', $Categories->Children->getTarget()->getTable());
         $this->assertSame('categories', $Categories->Parent->getTarget()->getTable());
@@ -945,10 +940,7 @@ class TableTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * Tests that hasMany() creates and configures correctly the association
-     */
-    public function testHasMany(): void
+    public function testHasManyWithOptionsArray(): void
     {
         $options = [
             'conditions' => ['b' => 'c'],
@@ -968,15 +960,14 @@ class TableTest extends TestCase
     public function testHasManyWithClassName(): void
     {
         $table = $this->getTableLocator()->get('Articles');
-        $table->hasMany('Comments', [
-            'conditions' => ['published' => 'Y'],
-        ]);
+        $table->hasMany('Comments', conditions: ['published' => 'Y']);
 
-        $table->hasMany('UnapprovedComments', [
-            'className' => 'Comments',
-            'conditions' => ['published' => 'N'],
-            'propertyName' => 'unaproved_comments',
-        ]);
+        $table->hasMany(
+            'UnapprovedComments',
+            className: 'Comments',
+            conditions: ['published' => 'N'],
+            propertyName: 'unaproved_comments',
+        );
 
         $expected = [
             'id' => 1,
@@ -1044,15 +1035,12 @@ class TableTest extends TestCase
 
         $table = new Table(['table' => 'authors']);
 
-        $table->hasMany('Comments', ['className' => 'TestPlugin.Comments']);
+        $table->hasMany('Comments', className: 'TestPlugin.Comments');
         $comments = $table->Comments->getTarget();
         $this->assertInstanceOf(CommentsTable::class, $comments);
     }
 
-    /**
-     * Tests that BelongsToMany() creates and configures correctly the association
-     */
-    public function testBelongsToMany(): void
+    public function testBelongsToManyWithOptionsArray(): void
     {
         $options = [
             'foreignKey' => 'thing_id',
@@ -1070,6 +1058,141 @@ class TableTest extends TestCase
         $this->assertEquals(['foo' => 'asc'], $belongsToMany->getSort());
         $this->assertSame($table, $belongsToMany->getSource());
         $this->assertSame('things_tags', $belongsToMany->junction()->getTable());
+    }
+
+    public function testBelongsToNamedArguments(): void
+    {
+        $articles = new Table(['table' => 'articles', 'connection' => $this->connection]);
+        $authors = $this->getTableLocator()->get('Authors');
+        $locator = new TableLocator();
+        $association = $articles->belongsTo(
+            'Editor',
+            className: 'Authors',
+            foreignKey: ['editor_id', 'site_id'],
+            bindingKey: ['id', 'site_id'],
+            propertyName: 'editor',
+            finder: ['published' => ['active' => true]],
+            joinType: 'INNER',
+            targetTable: $authors,
+            tableLocator: $locator,
+        );
+
+        $this->assertSame($association, $articles->getAssociation('Editor'));
+        $this->assertSame('Authors', $association->getClassName());
+        $this->assertSame(['editor_id', 'site_id'], $association->getForeignKey());
+        $this->assertSame(['id', 'site_id'], $association->getBindingKey());
+        $this->assertSame('editor', $association->getProperty());
+        $this->assertSame(['published' => ['active' => true]], $association->getFinder());
+        $this->assertSame('INNER', $association->getJoinType());
+        $this->assertSame($authors, $association->getTarget());
+        $this->assertSame($locator, $association->getTableLocator());
+    }
+
+    public function testHasOneNamedArgumentsOverrideOptions(): void
+    {
+        $table = new Table();
+        $conditions = static fn(): array => ['active' => true];
+        $association = $table->hasOne(
+            'Profiles',
+            options: ['foreignKey' => 'user_id', 'dependent' => true, 'joinType' => 'INNER'],
+            foreignKey: false,
+            conditions: $conditions,
+            joinType: null,
+            dependent: false,
+            cascadeCallbacks: true,
+        );
+
+        $this->assertFalse($association->getForeignKey());
+        $this->assertSame($conditions, $association->getConditions());
+        $this->assertSame('INNER', $association->getJoinType());
+        $this->assertFalse($association->getDependent());
+        $this->assertTrue($association->getCascadeCallbacks());
+    }
+
+    public function testHasManyNamedArguments(): void
+    {
+        $table = new Table();
+        $sort = identifier('created');
+        $association = $table->hasMany(
+            'Comments',
+            ['conditions' => ['published' => true], 'sort' => ['id' => 'DESC']],
+            conditions: [],
+            strategy: 'select',
+            dependent: true,
+            cascadeCallbacks: true,
+            sort: $sort,
+            saveStrategy: 'replace',
+        );
+
+        $this->assertSame([], $association->getConditions());
+        $this->assertSame('select', $association->getStrategy());
+        $this->assertTrue($association->getDependent());
+        $this->assertTrue($association->getCascadeCallbacks());
+        $this->assertSame($sort, $association->getSort());
+        $this->assertSame('replace', $association->getSaveStrategy());
+    }
+
+    public function testBelongsToManyNamedArguments(): void
+    {
+        $table = new Table(['table' => 'articles']);
+        $association = $table->belongsToMany(
+            'Tags',
+            foreignKey: 'article_id',
+            sort: ['name' => 'ASC'],
+            targetForeignKey: 'tag_id',
+            through: 'ArticlesTags',
+            junctionProperty: 'link',
+        );
+
+        $this->assertSame('article_id', $association->getForeignKey());
+        $this->assertSame('tag_id', $association->getTargetForeignKey());
+        $this->assertSame('ArticlesTags', $association->getThrough());
+        $this->assertSame('link', $association->getJunctionProperty());
+        $this->assertSame(['name' => 'ASC'], $association->getSort());
+        $this->assertTrue($association->getDependent());
+    }
+
+    public function testAssociationOptionsReachCollectionWithCustomKeys(): void
+    {
+        $collection = Mockery::mock(AssociationCollection::class);
+        $table = new Table(['associations' => $collection]);
+        $expected = new AssociationOptions(
+            className: 'Tags',
+            dependent: false,
+            joinTable: 'custom_links',
+            extra: ['custom' => true, 'extra' => 'legacy'],
+        );
+        $collection->shouldReceive('load')->once()
+            ->with(BelongsToMany::class, 'Labels', $table, Mockery::isEqual($expected))
+            ->andReturn(new BelongsToMany('Labels', $table, $expected));
+
+        $table->belongsToMany(
+            'Labels',
+            ['className' => 'Tags', 'custom' => true, 'extra' => 'legacy', 'dependent' => true],
+            dependent: false,
+            joinTable: 'custom_links',
+        );
+    }
+
+    public function testHasManyRejectsFalseNamedForeignKey(): void
+    {
+        $table = new Table();
+        $this->expectException(TypeError::class);
+        $table->hasMany('Comments', foreignKey: false);
+    }
+
+    public function testBelongsToManyRejectsFalseNamedForeignKey(): void
+    {
+        $table = new Table();
+        $this->expectException(TypeError::class);
+        $table->belongsToMany('Tags', foreignKey: false);
+    }
+
+    public function testInvalidNamedStrategy(): void
+    {
+        $table = new Table();
+        $this->expectException(InvalidArgumentException::class);
+        $table->hasMany('Comments', strategy: 'join');
     }
 
     /**
@@ -3339,10 +3462,7 @@ class TableTest extends TestCase
     public function testDeleteBelongsToMany(): void
     {
         $table = $this->getTableLocator()->get('articles');
-        $table->belongsToMany('tag', [
-            'foreignKey' => 'article_id',
-            'joinTable' => 'articles_tags',
-        ]);
+        $table->belongsToMany('tag', foreignKey: 'article_id', joinTable: 'articles_tags');
         $query = $table->find('all')->where(['id' => 1]);
         $entity = $query->first();
         $table->delete($entity);
@@ -3363,11 +3483,7 @@ class TableTest extends TestCase
         $Articles = $this->getTableLocator()->get('articles');
         $Articles->associations()->removeAll();
 
-        $Authors->hasMany('AliasedArticles', [
-            'className' => 'Articles',
-            'dependent' => true,
-            'cascadeCallbacks' => true,
-        ]);
+        $Authors->hasMany('AliasedArticles', className: 'Articles', dependent: true, cascadeCallbacks: true);
         $Articles->belongsToMany('Tags');
 
         $author = $Authors->get(1);
@@ -3385,13 +3501,8 @@ class TableTest extends TestCase
         $members = $this->getTableLocator()->get('Members');
         $sectionsMembers = $this->getTableLocator()->get('SectionsMembers');
 
-        $sections->belongsToMany('Members', [
-            'joinTable' => 'sections_members',
-        ]);
-        $sections->hasMany('SectionsMembers', [
-            'dependent' => true,
-            'cascadeCallbacks' => true,
-        ]);
+        $sections->belongsToMany('Members', joinTable: 'sections_members');
+        $sections->hasMany('SectionsMembers', dependent: true, cascadeCallbacks: true);
         $sectionsMembers->belongsTo('Members');
         $sectionsMembers->addBehavior('CounterCache', [
             'Members' => ['section_count'],
@@ -3419,11 +3530,7 @@ class TableTest extends TestCase
             $rules->addDelete(fn(): bool => false);
         });
 
-        $sections->belongsToMany('Members', [
-            'joinTable' => 'sections_members',
-            'dependent' => true,
-            'cascadeCallbacks' => true,
-        ]);
+        $sections->belongsToMany('Members', dependent: true, cascadeCallbacks: true, joinTable: 'sections_members');
 
         $section = $sections->get(1, contain: 'Members');
         $this->assertCount(1, $section->members);
@@ -4439,9 +4546,9 @@ class TableTest extends TestCase
             ->setConstructorArgs([['table' => 'tags', 'connection' => $this->connection]])
             ->getMock();
 
-        $articles->belongsTo('authors', ['targetTable' => $authors]);
-        $authors->hasOne('supervisors', ['targetTable' => $supervisors]);
-        $supervisors->belongsToMany('tags', ['targetTable' => $tags]);
+        $articles->belongsTo('authors', targetTable: $authors);
+        $authors->hasOne('supervisors', targetTable: $supervisors);
+        $supervisors->belongsToMany('tags', targetTable: $tags);
 
         $entity = new Entity([
             'title' => 'bar',
@@ -4508,8 +4615,8 @@ class TableTest extends TestCase
             ]])
             ->getMock();
 
-        $articles->belongsTo('authors', ['targetTable' => $authors]);
-        $authors->hasOne('supervisors', ['targetTable' => $supervisors]);
+        $articles->belongsTo('authors', targetTable: $authors);
+        $authors->hasOne('supervisors', targetTable: $supervisors);
 
         $entity = new Entity([
             'title' => 'bar',

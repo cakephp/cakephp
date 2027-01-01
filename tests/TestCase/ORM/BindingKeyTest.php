@@ -60,11 +60,7 @@ class BindingKeyTest extends TestCase
     public function testBelongsto(string $strategy): void
     {
         $users = $this->getTableLocator()->get('Users');
-        $users->belongsTo('AuthUsers', [
-            'bindingKey' => 'username',
-            'foreignKey' => 'username',
-            'strategy' => $strategy,
-        ]);
+        $users->belongsTo('AuthUsers', foreignKey: 'username', bindingKey: 'username', strategy: $strategy);
 
         $result = $users->find()
             ->contain(['AuthUsers']);
@@ -90,11 +86,12 @@ class BindingKeyTest extends TestCase
     public function testHasOne(string $strategy): void
     {
         $users = $this->getTableLocator()->get('Users');
-        $users->hasOne('SiteAuthors', [
-            'bindingKey' => 'username',
-            'foreignKey' => 'name',
-            'strategy' => $strategy,
-        ]);
+        $users->hasOne(
+            'SiteAuthors',
+            foreignKey: 'name',
+            bindingKey: 'username',
+            strategy: $strategy,
+        );
 
         $users->updateAll(['username' => 'jose'], ['username' => 'garrett']);
         $result = $users->find()
@@ -112,11 +109,7 @@ class BindingKeyTest extends TestCase
     public function testHasMany(string $strategy): void
     {
         $users = $this->getTableLocator()->get('Users');
-        $authors = $users->hasMany('SiteAuthors', [
-            'bindingKey' => 'username',
-            'foreignKey' => 'name',
-            'strategy' => $strategy,
-        ]);
+        $authors = $users->hasMany('SiteAuthors', foreignKey: 'name', bindingKey: 'username', strategy: $strategy);
 
         $authors->updateAll(['name' => 'garrett'], ['id' => greaterThan(2)]);
         $result = $users->find()

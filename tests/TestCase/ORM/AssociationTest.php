@@ -19,6 +19,7 @@ namespace Cake\Test\TestCase\ORM;
 use Cake\Core\Configure;
 use Cake\Database\Exception\DatabaseException;
 use Cake\ORM\Association;
+use Cake\ORM\AssociationOptions;
 use Cake\ORM\Locator\LocatorInterface;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
@@ -47,14 +48,14 @@ class AssociationTest extends TestCase
     {
         parent::setUp();
         $this->source = new TestTable();
-        $config = [
-            'className' => TestTable::class,
-            'foreignKey' => 'a_key',
-            'conditions' => ['field' => 'value'],
-            'dependent' => true,
-            'joinType' => 'INNER',
-            'propertyName' => 'associated',
-        ];
+        $config = new AssociationOptions(
+            className: TestTable::class,
+            foreignKey: 'a_key',
+            conditions: ['field' => 'value'],
+            propertyName: 'associated',
+            joinType: 'INNER',
+            dependent: true,
+        );
         $this->association = Mockery::mock(
             Association::class . '[options,attachTo,joinCondition,cascadeDelete,isOwningSide,saveAssociated,eagerLoader,type]',
             ['Foo', $this->source, $config],
@@ -64,15 +65,22 @@ class AssociationTest extends TestCase
             ->shouldIgnoreMissing();
     }
 
-    /**
-     * Tests that options acts as a callback where subclasses can add their own
-     * initialization code based on the passed configuration array
-     */
-    public function testOptionsIsCalled(): void
+    public function testOptionsReceivesTypedSettingsAndCustomKeys(): void
     {
-        $options = ['foo' => 'bar'];
-        $this->association->shouldReceive('options')->once()->with($options);
+        $extra = ['custom' => true, 'extra' => 'legacy'];
+        $expected = new AssociationOptions(foreignKey: false, extra: $extra);
+        $this->association->shouldReceive('options')->once()->with(Mockery::isEqual($expected));
+        $this->association->__construct('Name', $this->source, ['foreignKey' => false] + $extra);
+    }
+
+    public function testTypedOptionsArePassedThroughToHook(): void
+    {
+        $options = new AssociationOptions(className: 'Users', conditions: ['active' => true]);
+        $this->association->shouldReceive('options')->once()->with(Mockery::isSame($options));
         $this->association->__construct('Name', $this->source, $options);
+
+        $this->assertSame('Users', $this->association->getClassName());
+        $this->assertSame(['active' => true], $this->association->getConditions());
     }
 
     /**
@@ -156,9 +164,7 @@ class AssociationTest extends TestCase
      */
     public function testClassNameUnnormalized(): void
     {
-        $config = [
-            'className' => 'Test',
-        ];
+        $config = new AssociationOptions(className: 'Test');
         $this->association = Mockery::mock(
             Association::class . '[options,attachTo,joinCondition,cascadeDelete,isOwningSide,saveAssociated,eagerLoader,type]',
             ['Foo', $this->source, $config],
@@ -181,9 +187,7 @@ class AssociationTest extends TestCase
     {
         $this->expectException(DatabaseException::class);
 
-        $config = [
-            'className' => TestTable::class,
-        ];
+        $config = new AssociationOptions(className: TestTable::class);
         $this->association = Mockery::mock(
             Association::class . '[options,attachTo,joinCondition,cascadeDelete,isOwningSide,saveAssociated,eagerLoader,type]',
             ['Test', $this->source, $config],
@@ -209,9 +213,7 @@ class AssociationTest extends TestCase
         ]);
         $className = Table::class;
 
-        $config = [
-            'className' => $className,
-        ];
+        $config = new AssociationOptions(className: $className);
         $this->association = Mockery::mock(
             Association::class . '[options,attachTo,joinCondition,cascadeDelete,isOwningSide,saveAssociated,eagerLoader,type]',
             ['Test', $this->source, $config],
@@ -326,13 +328,13 @@ class AssociationTest extends TestCase
     public function testTargetPlugin(): void
     {
         $this->loadPlugins(['TestPlugin']);
-        $config = [
-            'className' => 'TestPlugin.Comments',
-            'foreignKey' => 'a_key',
-            'conditions' => ['field' => 'value'],
-            'dependent' => true,
-            'joinType' => 'INNER',
-        ];
+        $config = new AssociationOptions(
+            className: 'TestPlugin.Comments',
+            foreignKey: 'a_key',
+            conditions: ['field' => 'value'],
+            joinType: 'INNER',
+            dependent: true,
+        );
 
         $this->association = Mockery::mock(
             Association::class . '[type,eagerLoader,cascadeDelete,isOwningSide,saveAssociated]',
@@ -446,14 +448,14 @@ class AssociationTest extends TestCase
      */
     public function testFinderInConstructor(): void
     {
-        $config = [
-            'className' => TestTable::class,
-            'foreignKey' => 'a_key',
-            'conditions' => ['field' => 'value'],
-            'dependent' => true,
-            'joinType' => 'INNER',
-            'finder' => 'published',
-        ];
+        $config = new AssociationOptions(
+            className: TestTable::class,
+            foreignKey: 'a_key',
+            conditions: ['field' => 'value'],
+            finder: 'published',
+            joinType: 'INNER',
+            dependent: true,
+        );
         $assoc = Mockery::mock(
             Association::class . '[type,eagerLoader,cascadeDelete,isOwningSide,saveAssociated]',
             ['Foo', $this->source, $config],
@@ -489,10 +491,10 @@ class AssociationTest extends TestCase
     public function testLocatorInConstructor(): void
     {
         $locator = Mockery::mock(LocatorInterface::class);
-        $config = [
-            'className' => TestTable::class,
-            'tableLocator' => $locator,
-        ];
+        $config = new AssociationOptions(
+            className: TestTable::class,
+            tableLocator: $locator,
+        );
         $assoc = Mockery::mock(
             Association::class . '[type,eagerLoader,cascadeDelete,isOwningSide,saveAssociated]',
             ['Foo', $this->source, $config],

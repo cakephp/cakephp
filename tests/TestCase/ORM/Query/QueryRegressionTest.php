@@ -115,10 +115,7 @@ class QueryRegressionTest extends TestCase
     {
         $table = $this->getTableLocator()->get('Articles');
         $users = $this->getTableLocator()->get('Users');
-        $table->belongsTo('Authors', [
-            'targetTable' => $users,
-            'foreignKey' => 'author_id',
-        ]);
+        $table->belongsTo('Authors', foreignKey: 'author_id', targetTable: $users);
         $result = $table->find()->where(['Articles.id' => 1])->contain('Authors')->first();
         $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertInstanceOf(EntityInterface::class, $result->author);
@@ -133,10 +130,7 @@ class QueryRegressionTest extends TestCase
     {
         $articles = $this->getTableLocator()->get('Articles');
         $users = $this->getTableLocator()->get('Users');
-        $users->hasOne('Posts', [
-            'targetTable' => $articles,
-            'foreignKey' => 'author_id',
-        ]);
+        $users->hasOne('Posts', foreignKey: 'author_id', targetTable: $articles);
         $result = $users->find()->where(['Users.id' => 1])->contain('Posts')->first();
         $this->assertInstanceOf(EntityInterface::class, $result);
         $this->assertInstanceOf(EntityInterface::class, $result->post);
@@ -149,9 +143,7 @@ class QueryRegressionTest extends TestCase
     public function testEagerLoadingBelongsToManyList(): void
     {
         $table = $this->getTableLocator()->get('Articles');
-        $table->belongsToMany('Tags', [
-            'finder' => 'list',
-        ]);
+        $table->belongsToMany('Tags', finder: 'list');
 
         $this->expectException(DatabaseException::class);
         $this->expectExceptionMessage('`_joinData` is missing from the belongsToMany results.');
@@ -194,15 +186,9 @@ class QueryRegressionTest extends TestCase
 
         $table = $this->getTableLocator()->get('Articles');
         $table->belongsTo('Authors');
-        $table->hasOne('Things', ['propertyName' => 'articles_tag']);
-        $table->Authors->getTarget()->hasOne('Stuff', [
-            'foreignKey' => 'id',
-            'propertyName' => 'favorite_tag',
-        ]);
-        $table->Things->getTarget()->belongsTo('Stuff', [
-            'foreignKey' => 'tag_id',
-            'propertyName' => 'associated',
-        ]);
+        $table->hasOne('Things', propertyName: 'articles_tag');
+        $table->Authors->getTarget()->hasOne('Stuff', foreignKey: 'id', propertyName: 'favorite_tag');
+        $table->Things->getTarget()->belongsTo('Stuff', foreignKey: 'tag_id', propertyName: 'associated');
 
         $results = $table->find()
             ->contain(['Authors.Stuff', 'Things.Stuff'])
@@ -238,11 +224,12 @@ class QueryRegressionTest extends TestCase
     public function testCreateJointData(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $articles->belongsToMany('Highlights', [
-            'className' => TagsTable::class,
-            'targetForeignKey' => 'tag_id',
-            'through' => 'SpecialTags',
-        ]);
+        $articles->belongsToMany(
+            'Highlights',
+            className: TagsTable::class,
+            targetForeignKey: 'tag_id',
+            through: 'SpecialTags',
+        );
         $entity = $articles->get(2);
         $data = [
             'id' => 2,
@@ -323,17 +310,16 @@ class QueryRegressionTest extends TestCase
     public function testBelongsToManyDeepSave(string $strategy): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $articles->belongsToMany('Highlights', [
-            'className' => TagsTable::class,
-            'targetForeignKey' => 'tag_id',
-            'through' => 'SpecialTags',
-            'saveStrategy' => $strategy,
-        ]);
+        $articles->belongsToMany(
+            'Highlights',
+            className: TagsTable::class,
+            saveStrategy: $strategy,
+            targetForeignKey: 'tag_id',
+            through: 'SpecialTags',
+        );
         $articles->Highlights->junction()->belongsTo('Authors');
         $articles->Highlights->associations()->remove('Authors');
-        $articles->Highlights->hasOne('Authors', [
-            'foreignKey' => 'id',
-        ]);
+        $articles->Highlights->hasOne('Authors', foreignKey: 'id');
         $entity = $articles->get(2, ...['contain' => ['Highlights']]);
 
         $data = [
@@ -416,15 +402,13 @@ class QueryRegressionTest extends TestCase
     public function testBelongsToManyDeepSave2(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $articles->belongsToMany('Highlights', [
-            'className' => TagsTable::class,
-            'targetForeignKey' => 'tag_id',
-            'through' => 'SpecialTags',
-        ]);
-        $articles->Highlights->hasMany('TopArticles', [
-            'className' => ArticlesTable::class,
-            'foreignKey' => 'author_id',
-        ]);
+        $articles->belongsToMany(
+            'Highlights',
+            className: TagsTable::class,
+            targetForeignKey: 'tag_id',
+            through: 'SpecialTags',
+        );
+        $articles->Highlights->hasMany('TopArticles', className: ArticlesTable::class, foreignKey: 'author_id');
         $entity = $articles->get(2, ...['contain' => ['Highlights']]);
 
         $data = [
@@ -504,9 +488,7 @@ class QueryRegressionTest extends TestCase
         $articles->hasOne('ArticlesTags');
 
         $articlesTags = $this->getTableLocator()->get('ArticlesTags');
-        $articlesTags->belongsTo('Authors', [
-            'foreignKey' => 'tag_id',
-        ]);
+        $articlesTags->belongsTo('Authors', foreignKey: 'tag_id');
 
         $resultA = $articles->find()
             ->contain(['ArticlesTags.Authors', 'Authors'])
@@ -547,9 +529,7 @@ class QueryRegressionTest extends TestCase
     {
         $table = $this->getTableLocator()->get('Authors');
         $table->hasMany('Articles');
-        $table->Articles->belongsToMany('Tags', [
-            'strategy' => 'subquery',
-        ]);
+        $table->Articles->belongsToMany('Tags', strategy: 'subquery');
 
         $result = $table->find()->contain(['Articles.Tags'])->toArray();
 
@@ -568,12 +548,8 @@ class QueryRegressionTest extends TestCase
     {
         $table = $this->getTableLocator()->get('Authors');
         $table->hasMany('Articles');
-        $table->Articles->belongsToMany('Tags', [
-            'strategy' => 'subquery',
-        ]);
-        $table->belongsToMany('Tags', [
-            'strategy' => 'subquery',
-        ]);
+        $table->Articles->belongsToMany('Tags', strategy: 'subquery');
+        $table->belongsToMany('Tags', strategy: 'subquery');
         $table->Articles->belongsTo('Authors');
 
         $result = $table->Articles->find()
@@ -605,10 +581,7 @@ class QueryRegressionTest extends TestCase
         $featuredTags = $this->getTableLocator()->get('FeaturedTags');
         $featuredTags->belongsTo('Tags');
 
-        $tags->hasMany('TagsTranslations', [
-            'foreignKey' => 'id',
-            'strategy' => 'select',
-        ]);
+        $tags->hasMany('TagsTranslations', foreignKey: 'id', strategy: 'select');
         $findViaSelect = $featuredTags
             ->find()
             ->where(['FeaturedTags.tag_id' => 2])
@@ -637,7 +610,7 @@ class QueryRegressionTest extends TestCase
     public function testCountWithContain(): void
     {
         $table = $this->getTableLocator()->get('Articles');
-        $table->belongsTo('Authors', ['joinType' => 'inner']);
+        $table->belongsTo('Authors', joinType: 'inner');
         $count = $table
             ->find()
             ->contain(['Authors' => fn($q) => $q->where(['Authors.id' => 1])])
@@ -718,9 +691,7 @@ class QueryRegressionTest extends TestCase
         $comments = $this->getTableLocator()->get('Comments');
         $comments->belongsTo('Users');
         $users = $this->getTableLocator()->get('Users');
-        $users->hasMany('Articles', [
-            'foreignKey' => 'author_id',
-        ]);
+        $users->hasMany('Articles', foreignKey: 'author_id');
 
         $comments->updateAll(['user_id' => 99], ['id' => 1]);
 
@@ -845,7 +816,7 @@ class QueryRegressionTest extends TestCase
     public function testFindMatchingAndContainWithSubquery(): void
     {
         $table = $this->getTableLocator()->get('authors');
-        $table->hasMany('articles', ['strategy' => 'subquery']);
+        $table->hasMany('articles', strategy: 'subquery');
         $table->articles->belongsToMany('tags');
 
         $result = $table->find()
@@ -945,9 +916,7 @@ class QueryRegressionTest extends TestCase
     public function testHasManyEagerLoadingUniqueKey(): void
     {
         $table = $this->getTableLocator()->get('ArticlesTags');
-        $table->belongsTo('Articles', [
-            'strategy' => 'select',
-        ]);
+        $table->belongsTo('Articles', strategy: 'select');
 
         $result = $table->find()
             ->contain(['Articles' => function ($q) {
@@ -1145,9 +1114,7 @@ class QueryRegressionTest extends TestCase
     public function testBooleanConditionsInContain(): void
     {
         $table = $this->getTableLocator()->get('Articles');
-        $table->belongsToMany('Tags', [
-            'through' => 'SpecialTags',
-        ]);
+        $table->belongsToMany('Tags', through: 'SpecialTags');
         $query = $table->find()
             ->contain([
                 'Tags' => fn($q) => $q->where([
@@ -1188,9 +1155,7 @@ class QueryRegressionTest extends TestCase
         $table = $this->getTableLocator()->get('Users');
         $table->hasOne('Comments');
         $table->Comments->belongsTo('Articles');
-        $table->Comments->Articles->belongsTo('Authors', [
-            'className' => 'Users',
-        ]);
+        $table->Comments->Articles->belongsTo('Authors', className: 'Users');
 
         $query = $table->find()
             ->contain('Comments.Articles.Authors')
@@ -1211,9 +1176,7 @@ class QueryRegressionTest extends TestCase
         $table = $this->getTableLocator()->get('Users');
         $table->hasOne('Comments');
         $table->Comments->belongsTo('Articles');
-        $table->Comments->Articles->belongsTo('Authors', [
-            'className' => 'Users',
-        ]);
+        $table->Comments->Articles->belongsTo('Authors', className: 'Users');
 
         $query = $table->find()
             ->matching('Comments')
@@ -1264,9 +1227,7 @@ class QueryRegressionTest extends TestCase
         $table = $this->getTableLocator()->get('Users');
         $table->hasOne('Comments');
         $table->Comments->belongsTo('Articles');
-        $table->Comments->Articles->belongsTo('Authors', [
-            'className' => 'Users',
-        ]);
+        $table->Comments->Articles->belongsTo('Authors', className: 'Users');
 
         $query = $table->find()
             ->innerJoinWith('Comments')
@@ -1297,9 +1258,7 @@ class QueryRegressionTest extends TestCase
         $table = $this->getTableLocator()->get('Users');
         $table->hasOne('Comments');
         $table->Comments->belongsTo('Articles');
-        $table->Comments->Articles->belongsTo('Authors', [
-            'className' => 'Users',
-        ]);
+        $table->Comments->Articles->belongsTo('Authors', className: 'Users');
 
         $query = $table->find()
             ->leftJoinWith('Comments')
@@ -1338,9 +1297,7 @@ class QueryRegressionTest extends TestCase
         $specialTags->belongsTo('Articles');
         $specialTags->belongsTo('Tags');
 
-        $articles->belongsToMany('Tags', [
-            'through' => $specialTags,
-        ]);
+        $articles->belongsToMany('Tags', through: $specialTags);
         $query = $articles->find()
             ->contain(['Tags', 'Tags.SpecialTags.Authors'])
             ->where(['Articles.id' => 1]);
@@ -1407,9 +1364,7 @@ class QueryRegressionTest extends TestCase
     public function testEagerLoadOrderAndSubquery(): void
     {
         $table = $this->getTableLocator()->get('Articles');
-        $table->hasMany('Comments', [
-            'strategy' => 'subquery',
-        ]);
+        $table->hasMany('Comments', strategy: 'subquery');
         $query = $table->find()
             ->select(['score' => 100])
             ->enableAutoFields()
@@ -1667,10 +1622,7 @@ class QueryRegressionTest extends TestCase
         // Set up Authors table with Articles association
         $authors = $this->getTableLocator()->get('Authors');
         $articles = $this->getTableLocator()->get('Articles');
-        $authors->hasMany('Articles', [
-            'foreignKey' => 'author_id',
-            'strategy' => 'subquery',
-        ]);
+        $authors->hasMany('Articles', foreignKey: 'author_id', strategy: 'subquery');
 
         // First, ensure we have an author with more than 2 articles to properly test the limit
         // Create additional test articles for author_id 1 (mariano)
@@ -1754,9 +1706,7 @@ class QueryRegressionTest extends TestCase
     {
         $articles = $this->getTableLocator()->get('Articles');
         $users = $this->getTableLocator()->get('Users');
-        $articles->belongsTo('Users', [
-            'foreignKey' => 'author_id',
-        ]);
+        $articles->belongsTo('Users', foreignKey: 'author_id');
 
         $subquery1 = $articles->find()
             ->select(['id'])
@@ -1793,7 +1743,7 @@ class QueryRegressionTest extends TestCase
     public function testSubqueryStrategyDoesNotMutateOrder(): void
     {
         $authors = $this->getTableLocator()->get('Authors');
-        $authors->hasMany('Articles', ['strategy' => Association::STRATEGY_SUBQUERY]);
+        $authors->hasMany('Articles', strategy: Association::STRATEGY_SUBQUERY);
 
         $query = $authors->find()
             ->contain(['Articles'])
@@ -1814,11 +1764,8 @@ class QueryRegressionTest extends TestCase
     public function testSubqueryStrategyWithMultipleHasMany(): void
     {
         $authors = $this->getTableLocator()->get('Authors');
-        $authors->hasMany('Articles', ['strategy' => Association::STRATEGY_SUBQUERY]);
-        $authors->hasMany('Comments', [
-            'foreignKey' => 'user_id',
-            'strategy' => Association::STRATEGY_SUBQUERY,
-        ]);
+        $authors->hasMany('Articles', strategy: Association::STRATEGY_SUBQUERY);
+        $authors->hasMany('Comments', foreignKey: 'user_id', strategy: Association::STRATEGY_SUBQUERY);
 
         $results = $this->getTableLocator()->get('Authors')->find()
             ->contain(['Articles', 'Comments'])
@@ -1852,7 +1799,7 @@ class QueryRegressionTest extends TestCase
     {
         $articles = $this->getTableLocator()->get('Articles');
         $articles->belongsTo('Authors');
-        $articles->hasMany('Comments', ['strategy' => Association::STRATEGY_SUBQUERY]);
+        $articles->hasMany('Comments', strategy: Association::STRATEGY_SUBQUERY);
 
         $results = $articles->find()
             ->contain(['Comments'])
@@ -1877,7 +1824,7 @@ class QueryRegressionTest extends TestCase
     {
         $articles = $this->getTableLocator()->get('Articles');
         $articles->belongsTo('Authors');
-        $articles->hasMany('Comments', ['strategy' => Association::STRATEGY_SUBQUERY]);
+        $articles->hasMany('Comments', strategy: Association::STRATEGY_SUBQUERY);
 
         $results = $articles->find()
             ->contain(['Comments'])
@@ -1910,7 +1857,7 @@ class QueryRegressionTest extends TestCase
 
         try {
             $articles->belongsTo('Authors');
-            $articles->hasMany('Comments', ['strategy' => Association::STRATEGY_SUBQUERY]);
+            $articles->hasMany('Comments', strategy: Association::STRATEGY_SUBQUERY);
 
             $results = $articles->find()
                 ->contain(['Comments'])
@@ -1962,8 +1909,8 @@ class QueryRegressionTest extends TestCase
     {
         $articles = $this->getTableLocator()->get('Articles');
         $articles->hasMany('Comments');
-        $articles->Comments->getTarget()->belongsTo('Profiles', ['foreignKey' => 'user_id']);
-        $articles->belongsToMany('Tags', ['strategy' => Association::STRATEGY_SUBQUERY]);
+        $articles->Comments->getTarget()->belongsTo('Profiles', foreignKey: 'user_id');
+        $articles->belongsToMany('Tags', strategy: Association::STRATEGY_SUBQUERY);
 
         $driver = $articles->getConnection()->getDriver();
         $previousLogger = $driver->getLogger();
@@ -2024,7 +1971,7 @@ class QueryRegressionTest extends TestCase
         $comments = $this->getTableLocator()->get('Comments');
         $comments->belongsTo('Articles');
         $comments->Articles->getTarget()
-            ->belongsToMany('Tags', ['strategy' => Association::STRATEGY_SUBQUERY]);
+            ->belongsToMany('Tags', strategy: Association::STRATEGY_SUBQUERY);
 
         $comment = $comments->find()
             ->contain(['Articles' => ['Tags']])

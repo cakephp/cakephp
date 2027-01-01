@@ -801,9 +801,7 @@ class TranslateBehaviorEavTest extends TestCase
         $specialTags = $this->getTableLocator()->get('SpecialTags');
         $specialTags->addBehavior('Translate', ['fields' => ['extra_info']]);
 
-        $table->belongsToMany('Tags', [
-            'through' => $specialTags,
-        ]);
+        $table->belongsToMany('Tags', through: $specialTags);
         $specialTags->getBehavior('Translate')->setLocale('eng');
 
         $result = $table->get(2, ...['contain' => 'Tags']);
@@ -1312,7 +1310,7 @@ class TranslateBehaviorEavTest extends TestCase
     {
         $table = $this->getTableLocator()->get('Articles');
 
-        $table->hasMany('OtherComments', ['className' => 'Comments']);
+        $table->hasMany('OtherComments', className: 'Comments');
         $table->OtherComments->addBehavior(
             'Translate',
             ['fields' => ['comment']],

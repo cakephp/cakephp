@@ -27,7 +27,7 @@ class TagsTable extends Table
     {
         $this->belongsTo('Authors');
         $this->belongsToMany('Articles');
-        $this->hasMany('ArticlesTags', ['propertyName' => 'extraInfo']);
+        $this->hasMany('ArticlesTags', propertyName: 'extraInfo');
     }
 
     public function findSlugged(SelectQuery $query): SelectQuery

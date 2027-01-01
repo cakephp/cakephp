@@ -22,6 +22,7 @@ use Cake\ORM\Association\BelongsToMany;
 use Cake\ORM\Association\HasMany;
 use Cake\ORM\Association\HasOne;
 use Cake\ORM\AssociationCollection;
+use Cake\ORM\AssociationOptions;
 use Cake\ORM\Entity;
 use Cake\ORM\Locator\LocatorInterface;
 use Cake\ORM\Table;
@@ -103,6 +104,25 @@ class AssociationCollectionTest extends TestCase
         $this->assertTrue($this->associations->has('Users'));
         $this->assertInstanceOf(BelongsTo::class, $this->associations->get('Users'));
         $this->assertSame($locator, $this->associations->get('Users')->getTableLocator());
+    }
+
+    public function testReusingOptionsPreservesDefaultsAndIsolatesSetters(): void
+    {
+        $table = new Table();
+        $options = new AssociationOptions(foreignKey: 'article_id');
+        $comments = $this->associations->load(HasMany::class, 'Comments', $table, $options);
+        $tags = $this->associations->load(BelongsToMany::class, 'Tags', $table, $options);
+
+        $this->assertFalse($comments->getDependent());
+        $this->assertTrue($tags->getDependent());
+        $this->assertSame('append', $comments->getSaveStrategy());
+        $this->assertSame('replace', $tags->getSaveStrategy());
+
+        $comments->setForeignKey('parent_id')->setDependent(true);
+        $this->assertSame('parent_id', $comments->getForeignKey());
+        $this->assertSame('article_id', $tags->getForeignKey());
+        $this->assertSame('article_id', $options->foreignKey);
+        $this->assertNull($options->dependent);
     }
 
     /**

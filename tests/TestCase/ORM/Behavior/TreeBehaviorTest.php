@@ -1618,9 +1618,7 @@ class TreeBehaviorTest extends TestCase
         $this->getTableLocator()->get('FriendlyTrees', [
             'table' => $table->getTable(),
         ]);
-        $table->hasOne('FriendlyTrees', [
-            'foreignKey' => 'id',
-        ]);
+        $table->hasOne('FriendlyTrees', foreignKey: 'id');
         $result = $table
             ->find('children', for: 1)
             ->contain('FriendlyTrees')

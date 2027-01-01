@@ -91,12 +91,20 @@ class AssociationCollection implements IteratorAggregate
      * @param class-string<T> $className The name of association class.
      * @param string $associated The alias for the target table.
      * @param \Cake\ORM\Table $sourceTable The table instance for the source side of the association.
-     * @param array<string, mixed> $options List of options to configure the association definition.
+     * @param \Cake\ORM\AssociationOptions|array<string, mixed> $options Association configuration.
      * @return T
      * @throws \InvalidArgumentException
      */
-    public function load(string $className, string $associated, Table $sourceTable, array $options = []): Association
-    {
+    public function load(
+        string $className,
+        string $associated,
+        Table $sourceTable,
+        AssociationOptions|array $options = [],
+    ): Association {
+        if (is_array($options)) {
+            $options = AssociationOptions::resolve($options);
+        }
+
         $association = new $className($associated, $sourceTable, $options);
 
         return $this->add($association->getName(), $association);

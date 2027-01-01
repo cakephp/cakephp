@@ -167,43 +167,46 @@ abstract class Association
     private bool $checkPropertyName = true;
 
     /**
-     * Constructor. Subclasses can override _options function to get the original
-     * list of passed options if expecting any other special key
-     *
-     * @param string $alias The name given to the association
-     * @param \Cake\ORM\Table $sourceTable The table instance for the source side of the association.
-     * @param array<string, mixed> $options A list of properties to be set on this object
+     * @param string $alias The name given to the association.
+     * @param \Cake\ORM\Table $sourceTable The table on the source side of the association.
+     * @param \Cake\ORM\AssociationOptions|array<string, mixed> $options Association configuration.
      */
-    public function __construct(string $alias, protected Table $sourceTable, array $options = [])
-    {
-        $defaults = [
-            'cascadeCallbacks',
-            'className',
-            'conditions',
-            'dependent',
-            'finder',
-            'bindingKey',
-            'foreignKey',
-            'joinType',
-            'tableLocator',
-            'propertyName',
-            'targetTable',
-        ];
-        foreach ($defaults as $property) {
-            if (isset($options[$property])) {
-                $this->{$property} = $options[$property];
-            }
+    public function __construct(
+        string $alias,
+        protected Table $sourceTable,
+        AssociationOptions|array $options = [],
+    ) {
+        if (is_array($options)) {
+            $options = AssociationOptions::resolve($options);
         }
 
-        $this->className ??= $alias;
+        $this->className = $options->className ?? $this->className ?? $alias;
+        $this->cascadeCallbacks = $options->cascadeCallbacks ?? $this->cascadeCallbacks;
+        $this->conditions = $options->conditions ?? $this->conditions;
+        $this->dependent = $options->dependent ?? $this->dependent;
+        $this->finder = $options->finder ?? $this->finder;
+        $this->joinType = $options->joinType ?? $this->joinType;
+        $this->tableLocator = $options->tableLocator ?? $this->tableLocator;
 
-        [, $name] = pluginSplit($alias);
-        $this->name = $name;
+        // Leave inferred keys and the target table unset until they are needed.
+        if ($options->bindingKey !== null) {
+            $this->bindingKey = $options->bindingKey;
+        }
+        if ($options->foreignKey !== null) {
+            $this->foreignKey = $options->foreignKey;
+        }
+        if ($options->propertyName !== null) {
+            $this->propertyName = $options->propertyName;
+        }
+        if ($options->targetTable !== null) {
+            $this->targetTable = $options->targetTable;
+        }
 
+        [, $this->name] = pluginSplit($alias);
         $this->options($options);
 
-        if (!empty($options['strategy'])) {
-            $this->setStrategy($options['strategy']);
+        if (!empty($options->strategy)) {
+            $this->setStrategy($options->strategy);
         }
     }
 
@@ -600,12 +603,9 @@ abstract class Association
     }
 
     /**
-     * Override this function to initialize any concrete association class, it will
-     * get passed the original list of options used in the constructor
-     *
-     * @param array<string, mixed> $options List of options used for initialization
+     * Apply association-specific settings, including custom keys in `$options->extra`.
      */
-    protected function options(array $options): void
+    protected function options(AssociationOptions $options): void
     {
     }
 
