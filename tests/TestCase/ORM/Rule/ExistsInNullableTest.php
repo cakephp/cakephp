@@ -70,9 +70,7 @@ class ExistsInNullableTest extends TestCase
         $table->belongsTo('SiteAuthors');
         $rules = $table->rulesChecker();
 
-        $rules->add(new ExistsInNullable(['author_id', 'site_id'], 'SiteAuthors', [
-            'allowNullableNulls' => false,
-        ]));
+        $rules->add(new ExistsInNullable(['author_id', 'site_id'], 'SiteAuthors', allowNullableNulls: false));
         $this->assertFalse($table->save($entity));
     }
 
@@ -113,7 +111,8 @@ class ExistsInNullableTest extends TestCase
         $rules->add(
             new ExistsInNullable(['author_id', 'site_id'], 'SiteAuthors'),
             '_existsIn',
-            ['errorField' => 'author_id', 'message' => 'will error'],
+            errorField: 'author_id',
+            message: 'will error',
         );
         $this->assertFalse($table->save($entity));
         $this->assertEquals(['author_id' => ['_existsIn' => 'will error']], $entity->getErrors());
@@ -137,7 +136,8 @@ class ExistsInNullableTest extends TestCase
         $rules->add(
             new ExistsInNullable(['author_id', 'site_id'], 'SiteAuthors'),
             '_existsIn',
-            ['errorField' => 'author_id', 'message' => 'will error'],
+            errorField: 'author_id',
+            message: 'will error',
         );
         $this->assertFalse($table->save($entity));
         $this->assertEquals(['author_id' => ['_existsIn' => 'will error']], $entity->getErrors());
@@ -163,9 +163,10 @@ class ExistsInNullableTest extends TestCase
         $table->belongsTo('SiteAuthors');
         $rules = $table->rulesChecker();
 
-        $rules->add(new ExistsInNullable(['author_id', 'site_id'], 'SiteAuthors', [
-            'message' => 'will error with array_combine warning',
-        ]));
+        $rules->add(
+            new ExistsInNullable(['author_id', 'site_id'], 'SiteAuthors'),
+            message: 'will error with array_combine warning',
+        );
         /** @var iterable<\Cake\ORM\Entity> $result */
         $result = $table->saveMany($entities);
         $this->assertCount(2, $result);
@@ -213,7 +214,8 @@ class ExistsInNullableTest extends TestCase
         $rules->add(
             new ExistsInNullable(['author_id', 'site_id'], 'SiteAuthors'),
             '_existsIn',
-            ['errorField' => 'author_id', 'message' => 'Custom error message'],
+            errorField: 'author_id',
+            message: 'Custom error message',
         );
         $this->assertFalse($table->save($entity));
         $this->assertEquals(['author_id' => ['_existsIn' => 'Custom error message']], $entity->getErrors());

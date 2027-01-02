@@ -238,9 +238,7 @@ class LinkConstraintTest extends TestCase
         $rulesChecker->addUpdate(
             new LinkConstraint('Articles', LinkConstraint::STATUS_LINKED),
             'isLinkedTo',
-            [
-                'errorField' => 'article',
-            ],
+            errorField: 'article',
         );
 
         $comment = $Comments->get(7);
@@ -288,9 +286,7 @@ class LinkConstraintTest extends TestCase
         $rulesChecker->addUpdate(
             new LinkConstraint('Articles', LinkConstraint::STATUS_LINKED),
             'isLinkedTo',
-            [
-                'errorField' => 'articles',
-            ],
+            errorField: 'articles',
         );
 
         $tag = $Tags->get(4);
@@ -336,9 +332,7 @@ class LinkConstraintTest extends TestCase
         $rulesChecker->addUpdate(
             new LinkConstraint('Comments', LinkConstraint::STATUS_LINKED),
             'isLinkedTo',
-            [
-                'errorField' => 'comments',
-            ],
+            errorField: 'comments',
         );
 
         $article = $Articles->get(3);
@@ -384,9 +378,7 @@ class LinkConstraintTest extends TestCase
         $rulesChecker->addUpdate(
             new LinkConstraint('Comments', LinkConstraint::STATUS_LINKED),
             'isLinkedTo',
-            [
-                'errorField' => 'comment',
-            ],
+            errorField: 'comment',
         );
 
         $article = $Articles->get(3);
@@ -437,9 +429,7 @@ class LinkConstraintTest extends TestCase
         $rulesChecker->addDelete(
             new LinkConstraint('Articles', LinkConstraint::STATUS_NOT_LINKED),
             'isNotLinkedTo',
-            [
-                'errorField' => 'article',
-            ],
+            errorField: 'article',
         );
 
         $comment = $Comments->get(1);
@@ -485,9 +475,7 @@ class LinkConstraintTest extends TestCase
         $rulesChecker->addDelete(
             new LinkConstraint('Articles', LinkConstraint::STATUS_NOT_LINKED),
             'isNotLinkedTo',
-            [
-                'errorField' => 'articles',
-            ],
+            errorField: 'articles',
         );
 
         $tag = $Tags->get(1);
@@ -531,9 +519,7 @@ class LinkConstraintTest extends TestCase
         $rulesChecker->addDelete(
             new LinkConstraint('Comments', LinkConstraint::STATUS_NOT_LINKED),
             'isNotLinkedTo',
-            [
-                'errorField' => 'comments',
-            ],
+            errorField: 'comments',
         );
 
         $article = $Articles->get(1);
@@ -577,9 +563,7 @@ class LinkConstraintTest extends TestCase
         $rulesChecker->addDelete(
             new LinkConstraint('Comments', LinkConstraint::STATUS_NOT_LINKED),
             'isNotLinkedTo',
-            [
-                'errorField' => 'comment',
-            ],
+            errorField: 'comment',
         );
 
         $article = $Articles->get(1);
@@ -649,9 +633,7 @@ class LinkConstraintTest extends TestCase
         $rulesChecker->addDelete(
             new LinkConstraint('Comments', LinkConstraint::STATUS_NOT_LINKED),
             'isNotLinkedTo',
-            [
-                'errorField' => 'comment',
-            ],
+            errorField: 'comment',
         );
 
         $article = $Articles->get(1);
@@ -703,9 +685,7 @@ class LinkConstraintTest extends TestCase
         $rulesChecker->addDelete(
             new LinkConstraint('Comments', LinkConstraint::STATUS_NOT_LINKED),
             'isNotLinkedTo',
-            [
-                'errorField' => 'comments',
-            ],
+            errorField: 'comments',
         );
 
         $article = $Articles->get(2);
@@ -764,9 +744,7 @@ class LinkConstraintTest extends TestCase
         $rulesChecker->addDelete(
             new LinkConstraint('Comments', LinkConstraint::STATUS_NOT_LINKED),
             'isNotLinkedTo',
-            [
-                'errorField' => 'comment',
-            ],
+            errorField: 'comment',
         );
 
         $article = $Articles->get(1);
@@ -825,9 +803,7 @@ class LinkConstraintTest extends TestCase
         $rulesChecker->addDelete(
             new LinkConstraint('Articles', LinkConstraint::STATUS_NOT_LINKED),
             'isLinkedTo',
-            [
-                'errorField' => 'article',
-            ],
+            errorField: 'article',
         );
 
         $comment = $Comments->get(1);
@@ -878,9 +854,7 @@ class LinkConstraintTest extends TestCase
         $rulesChecker->addUpdate(
             new LinkConstraint($Comments->getAssociation('Articles'), LinkConstraint::STATUS_LINKED),
             'isLinkedTo',
-            [
-                'errorField' => 'article',
-            ],
+            errorField: 'article',
         );
 
         $comment = $Comments->get(7);
@@ -914,9 +888,7 @@ class LinkConstraintTest extends TestCase
         $rulesChecker->addDelete(
             new LinkConstraint('Attachments', LinkConstraint::STATUS_NOT_LINKED),
             'isNotLinkedTo',
-            [
-                'errorField' => 'attachments',
-            ],
+            errorField: 'attachments',
         );
 
         $article = $Articles->get(2);
@@ -947,9 +919,7 @@ class LinkConstraintTest extends TestCase
         $rulesChecker->addDelete(
             new LinkConstraint('Articles', LinkConstraint::STATUS_NOT_LINKED),
             'isNotLinkedTo',
-            [
-                'errorField' => 'articles',
-            ],
+            errorField: 'articles',
         );
 
         $article = $Articles->get(1);

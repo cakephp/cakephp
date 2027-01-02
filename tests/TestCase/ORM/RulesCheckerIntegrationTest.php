@@ -72,7 +72,8 @@ class RulesCheckerIntegrationTest extends TestCase
 
                     return false;
                 },
-                ['errorField' => 'name', 'message' => 'This is an error'],
+                errorField: 'name',
+                message: 'This is an error',
             );
 
         $this->assertFalse($table->save($entity));
@@ -104,7 +105,8 @@ class RulesCheckerIntegrationTest extends TestCase
             ->rulesChecker()
             ->add(
                 fn(EntityInterface $entity): bool => false,
-                ['errorField' => 'title', 'message' => 'This is an error'],
+                errorField: 'title',
+                message: 'This is an error',
             );
 
         $this->assertFalse($table->save($entity));
@@ -149,7 +151,8 @@ class RulesCheckerIntegrationTest extends TestCase
 
                     return $entity->title === '1';
                 },
-                ['errorField' => 'title', 'message' => 'This is an error'],
+                errorField: 'title',
+                message: 'This is an error',
             );
 
         $this->assertFalse($table->save($entity));
@@ -192,7 +195,8 @@ class RulesCheckerIntegrationTest extends TestCase
             ->rulesChecker()
             ->add(
                 fn(Entity $article): bool => is_numeric($article->title),
-                ['errorField' => 'title', 'message' => 'This is an error'],
+                errorField: 'title',
+                message: 'This is an error',
             );
 
         $result = $table->save($entity, ['atomic' => false]);
@@ -286,7 +290,7 @@ class RulesCheckerIntegrationTest extends TestCase
         $rules->add(
             fn(): bool => false,
             'ruleName',
-            ['errorField' => 'name'],
+            errorField: 'name',
         );
 
         $this->assertFalse($table->save($entity));
@@ -304,7 +308,7 @@ class RulesCheckerIntegrationTest extends TestCase
 
         $table = $this->getTableLocator()->get('Authors');
         $rules = $table->rulesChecker();
-        $rules->add($rules->isUnique(['name']), 'isUnique', ['errorField' => 'title']);
+        $rules->add($rules->isUnique(['name']), 'isUnique', errorField: 'title');
         $this->assertFalse($table->save($entity));
 
         $this->assertEquals(
@@ -355,6 +359,20 @@ class RulesCheckerIntegrationTest extends TestCase
         $this->assertSame($entity, $table->save($entity));
     }
 
+    public function testIsUniqueArrayOptions(): void
+    {
+        $table = $this->getTableLocator()->get('UniqueAuthors');
+        $rules = $table->rulesChecker();
+        $entity = new Entity(['first_author_id' => null, 'second_author_id' => 1]);
+        $fields = ['first_author_id', 'second_author_id'];
+        $options = ['allowMultipleNulls' => false, 'message' => 'Already taken'];
+        $rules->add($rules->isUnique($fields, $options));
+        $rules->add($rules->isUnique($fields, $options, allowMultipleNulls: true), 'allowNulls');
+
+        $this->assertFalse($rules->checkCreate($entity));
+        $this->assertSame(['isUnique' => 'Already taken'], $entity->getError('first_author_id'));
+    }
+
     /**
      * Tests isUnique with non-unique null values
      */
@@ -364,7 +382,7 @@ class RulesCheckerIntegrationTest extends TestCase
         $rules = $table->rulesChecker();
         $rules->add($rules->isUnique(
             ['first_author_id', 'second_author_id'],
-            ['allowMultipleNulls' => false],
+            allowMultipleNulls: false,
         ));
 
         $entity = new Entity([
@@ -431,7 +449,7 @@ class RulesCheckerIntegrationTest extends TestCase
         $table = $this->getTableLocator()->get('Articles');
         $table->belongsTo('Authors');
         $rules = $table->rulesChecker();
-        $rules->add($rules->existsIn('author_id', 'Authors'), 'existsIn', ['errorField' => 'other']);
+        $rules->add($rules->existsIn('author_id', 'Authors'), 'existsIn', errorField: 'other');
         $this->assertFalse($table->save($entity));
 
         $this->assertEquals(
@@ -813,6 +831,25 @@ class RulesCheckerIntegrationTest extends TestCase
         $this->assertEquals(['existsIn' => 'This value does not exist'], $entity->getError('author_id'));
     }
 
+    public function testExistsInArrayOptions(): void
+    {
+        $table = $this->getTableLocator()->get('SiteArticles');
+        $table->belongsTo('SiteAuthors');
+        $rules = $table->rulesChecker();
+        $entity = new Entity(['author_id' => null, 'site_id' => 1]);
+        $fields = ['author_id', 'site_id'];
+        $options = ['allowNullableNulls' => true, 'message' => 'Missing author'];
+        $rules->add($rules->existsIn($fields, 'SiteAuthors', $options));
+        $rules->add($rules->existsIn($fields, 'SiteAuthors', $options, allowNullableNulls: false), 'required');
+        $rules->add($rules->existsInNullable($fields, 'SiteAuthors', $options, allowNullableNulls: false));
+
+        $this->assertFalse($rules->checkCreate($entity));
+        $this->assertSame([
+            'required' => 'Missing author',
+            '_existsIn' => 'Missing author',
+        ], $entity->getError('author_id'));
+    }
+
     /**
      * Tests new allowNullableNulls flag with author id set to null
      */
@@ -828,9 +865,7 @@ class RulesCheckerIntegrationTest extends TestCase
         $table->belongsTo('SiteAuthors');
         $rules = $table->rulesChecker();
 
-        $rules->add($rules->existsIn(['author_id', 'site_id'], 'SiteAuthors', [
-            'allowNullableNulls' => true,
-        ]));
+        $rules->add($rules->existsIn(['author_id', 'site_id'], 'SiteAuthors', allowNullableNulls: true));
         $this->assertInstanceOf(Entity::class, $table->save($entity));
     }
 
@@ -849,9 +884,7 @@ class RulesCheckerIntegrationTest extends TestCase
         $table->belongsTo('SiteAuthors');
         $rules = $table->rulesChecker();
 
-        $rules->add($rules->existsIn(['author_id', 'site_id'], 'SiteAuthors', [
-            'allowNullableNulls' => false,
-        ]));
+        $rules->add($rules->existsIn(['author_id', 'site_id'], 'SiteAuthors', allowNullableNulls: false));
         $this->assertFalse($table->save($entity));
     }
 
@@ -889,10 +922,12 @@ class RulesCheckerIntegrationTest extends TestCase
         $table->belongsTo('SiteAuthors');
         $rules = $table->rulesChecker();
 
-        $rules->add($rules->existsIn(['author_id', 'site_id'], 'SiteAuthors', [
-            'allowNullableNulls' => false,
-            'message' => 'Niente',
-        ]));
+        $rules->add($rules->existsIn(
+            ['author_id', 'site_id'],
+            'SiteAuthors',
+            message: 'Niente',
+            allowNullableNulls: false,
+        ));
         $this->assertFalse($table->save($entity));
         $this->assertEquals(['author_id' => ['existsIn' => 'Niente']], $entity->getErrors());
     }
@@ -912,7 +947,7 @@ class RulesCheckerIntegrationTest extends TestCase
         $table->belongsTo('SiteAuthors');
         $rules = $table->rulesChecker();
 
-        $rules->add($rules->existsIn(['author_id', 'site_id'], 'SiteAuthors', ['allowNullableNulls' => true]));
+        $rules->add($rules->existsIn(['author_id', 'site_id'], 'SiteAuthors', allowNullableNulls: true));
         $this->assertInstanceOf(Entity::class, $table->save($entity));
     }
 
@@ -931,7 +966,7 @@ class RulesCheckerIntegrationTest extends TestCase
         $table->belongsTo('SiteAuthors');
         $rules = $table->rulesChecker();
 
-        $rules->add($rules->existsIn(['author_id', 'site_id'], 'SiteAuthors', ['allowNullableNulls' => false]));
+        $rules->add($rules->existsIn(['author_id', 'site_id'], 'SiteAuthors', allowNullableNulls: false));
         $this->assertInstanceOf(Entity::class, $table->save($entity));
     }
 
@@ -950,9 +985,12 @@ class RulesCheckerIntegrationTest extends TestCase
         $table->belongsTo('SiteAuthors');
         $rules = $table->rulesChecker();
 
-        $rules->add($rules->existsIn(['author_id', 'site_id'], 'SiteAuthors', [
-            'allowNullableNulls' => true,
-            'message' => 'will not error']));
+        $rules->add($rules->existsIn(
+            ['author_id', 'site_id'],
+            'SiteAuthors',
+            message: 'will not error',
+            allowNullableNulls: true,
+        ));
         $this->assertInstanceOf(Entity::class, $table->save($entity));
     }
 
@@ -971,9 +1009,12 @@ class RulesCheckerIntegrationTest extends TestCase
         $table->belongsTo('SiteAuthors');
         $rules = $table->rulesChecker();
 
-        $rules->add($rules->existsIn(['author_id', 'site_id'], 'SiteAuthors', [
-            'allowNullableNulls' => true,
-            'message' => 'will error']));
+        $rules->add($rules->existsIn(
+            ['author_id', 'site_id'],
+            'SiteAuthors',
+            message: 'will error',
+            allowNullableNulls: true,
+        ));
         $this->assertFalse($table->save($entity));
         $this->assertEquals(['author_id' => ['existsIn' => 'will error']], $entity->getErrors());
     }
@@ -994,9 +1035,12 @@ class RulesCheckerIntegrationTest extends TestCase
         $table->belongsTo('SiteAuthors');
         $rules = $table->rulesChecker();
 
-        $rules->add($rules->existsIn(['author_id', 'site_id'], 'SiteAuthors', [
-            'allowNullableNulls' => true,
-            'message' => 'will error']));
+        $rules->add($rules->existsIn(
+            ['author_id', 'site_id'],
+            'SiteAuthors',
+            message: 'will error',
+            allowNullableNulls: true,
+        ));
         $this->assertFalse($table->save($entity));
         $this->assertEquals(['author_id' => ['existsIn' => 'will error']], $entity->getErrors());
     }
@@ -1017,9 +1061,12 @@ class RulesCheckerIntegrationTest extends TestCase
         $table->belongsTo('SiteAuthors');
         $rules = $table->rulesChecker();
 
-        $rules->add($rules->existsIn(['author_id', 'site_id'], 'SiteAuthors', [
-            'allowNullableNulls' => true,
-            'message' => 'will error']));
+        $rules->add($rules->existsIn(
+            ['author_id', 'site_id'],
+            'SiteAuthors',
+            message: 'will error',
+            allowNullableNulls: true,
+        ));
         $this->assertFalse($table->save($entity));
         $this->assertEquals(['author_id' => ['existsIn' => 'will error']], $entity->getErrors());
     }
@@ -1047,9 +1094,12 @@ class RulesCheckerIntegrationTest extends TestCase
         $table->belongsTo('SiteAuthors');
         $rules = $table->rulesChecker();
 
-        $rules->add($rules->existsIn(['author_id', 'site_id'], 'SiteAuthors', [
-            'allowNullableNulls' => true,
-            'message' => 'will error with array_combine warning']));
+        $rules->add($rules->existsIn(
+            ['author_id', 'site_id'],
+            'SiteAuthors',
+            message: 'will error with array_combine warning',
+            allowNullableNulls: true,
+        ));
         $result = $table->saveMany($entities);
         $this->assertCount(2, $result);
 
@@ -1201,7 +1251,7 @@ class RulesCheckerIntegrationTest extends TestCase
 
         $table = $this->getTableLocator()->get('Authors');
         $rules = $table->rulesChecker();
-        $rules->add(fn(): string => 'So much nope', ['errorField' => 'name']);
+        $rules->add(fn(): string => 'So much nope', errorField: 'name');
 
         $this->assertFalse($table->save($entity));
         $this->assertEquals(['So much nope'], $entity->getError('name'));

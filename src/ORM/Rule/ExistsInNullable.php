@@ -32,9 +32,13 @@ class ExistsInNullable extends ExistsIn
      * field will be looked for, or the association name for the repository.
      * @param array<string, mixed> $options The options that modify the rule's behavior.
      */
-    public function __construct(array|string $fields, Table|Association|string $repository, array $options = [])
-    {
+    public function __construct(
+        array|string $fields,
+        Table|Association|string $repository,
+        array $options = [],
+        ?bool $allowNullableNulls = null,
+    ) {
         $options += ['allowNullableNulls' => true];
-        parent::__construct($fields, $repository, $options);
+        parent::__construct($fields, $repository, $options, $allowNullableNulls);
     }
 }

@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Datasource;
 
 use Cake\Core\Exception\CakeException;
+use Cake\Datasource\RuleInvoker;
 use Cake\Datasource\RulesChecker;
 use Cake\ORM\Entity;
 use Cake\TestSuite\TestCase;
@@ -39,7 +40,7 @@ class RulesCheckerTest extends TestCase
         $rules->add(
             fn(): bool => false,
             'ruleName',
-            ['errorField' => 'name'],
+            errorField: 'name',
         );
 
         // Rules added with `add()` do not apply to delete operations
@@ -67,7 +68,7 @@ class RulesCheckerTest extends TestCase
         $rules->addDelete(
             fn(): bool => false,
             'ruleName',
-            ['errorField' => 'name'],
+            errorField: 'name',
         );
 
         $this->assertTrue($rules->check($entity, RulesChecker::CREATE));
@@ -89,7 +90,7 @@ class RulesCheckerTest extends TestCase
         $rules->addUpdate(
             fn(): bool => false,
             'ruleName',
-            ['errorField' => 'name'],
+            errorField: 'name',
         );
 
         $this->assertTrue($rules->check($entity, RulesChecker::CREATE));
@@ -111,7 +112,7 @@ class RulesCheckerTest extends TestCase
         $rules->addCreate(
             fn(): bool => false,
             'ruleName',
-            ['errorField' => 'name'],
+            errorField: 'name',
         );
 
         $this->assertTrue($rules->check($entity, RulesChecker::UPDATE));
@@ -133,7 +134,7 @@ class RulesCheckerTest extends TestCase
         $rules->add(
             fn(): bool => false,
             'ruleName',
-            ['errorField' => 'name'],
+            errorField: 'name',
         );
 
         $this->assertFalse($rules->check($entity, RulesChecker::CREATE));
@@ -152,17 +153,78 @@ class RulesCheckerTest extends TestCase
         $rules = new RulesChecker();
         $rules->add(
             fn(): string => 'worst thing ever',
-            ['errorField' => 'name'],
+            errorField: 'name',
+            message: 'Fallback',
         );
 
         $this->assertFalse($rules->check($entity, RulesChecker::CREATE));
         $this->assertEquals(['worst thing ever'], $entity->getError('name'));
     }
 
-    /**
-     * Test that returned error messages work.
-     */
-    public function testAddWithMessageOption(): void
+    public function testNamedArgumentsOverrideOptionsInRuleAndMessage(): void
+    {
+        $entity = new Entity(['name' => 'larry']);
+        $rules = new RulesChecker();
+        $rules->addCreate(
+            function (Entity $entity, array $scope): bool {
+                $this->assertSame('name', $scope['errorField']);
+                $this->assertSame('custom', $scope['extra']);
+
+                return false;
+            },
+            'blocked',
+            ['errorField' => 'other', 'message' => 'Original', 'extra' => 'custom'],
+            errorField: 'name',
+            message: fn(Entity $entity, array $scope): string => $entity->name . ' ' . $scope['reason'],
+        );
+
+        $this->assertFalse($rules->checkCreate($entity, ['reason' => 'is blocked']));
+        $this->assertSame(['blocked' => 'larry is blocked'], $entity->getError('name'));
+    }
+
+    public function testNamedArgumentWithShorthandOptions(): void
+    {
+        $rules = new RulesChecker();
+        $rules->addDelete(
+            fn(): bool => false,
+            ['errorField' => 'name', 'message' => 'Original'],
+            ['errorField' => 'ignored'],
+            message: 'Cannot delete',
+        );
+        $entity = new Entity();
+
+        $this->assertFalse($rules->checkDelete($entity));
+        $this->assertSame(['Cannot delete'], $entity->getError('name'));
+    }
+
+    public function testShorthandOptionsReachAddErrorOverride(): void
+    {
+        $rules = new class extends RulesChecker {
+            protected function addError(callable $rule, array|string|null $name = null, array $options = []): RuleInvoker
+            {
+                if (is_array($name)) {
+                    $name['errorField'] = 'custom';
+                }
+
+                return parent::addError($rule, $name, $options);
+            }
+        };
+        $rules->add(fn(): bool => false, ['message' => 'Original'], message: 'Override');
+        $entity = new Entity();
+
+        $this->assertFalse($rules->checkCreate($entity));
+        $this->assertSame(['Override'], $entity->getError('custom'));
+    }
+
+    public function testLegacyMessageIsPassedToRuleBeforeResolvingErrors(): void
+    {
+        $rules = new RulesChecker();
+        $rules->add(fn(Entity $entity, array $scope): bool => $scope['message'] === false, ['message' => false]);
+
+        $this->assertTrue($rules->checkCreate(new Entity()));
+    }
+
+    public function testAddWithArrayOptions(): void
     {
         $entity = new Entity([
             'name' => 'larry',
