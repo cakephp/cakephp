@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace TestApp\Model\Entity;
 
+use Cake\Datasource\Attribute\Guarded;
 use Cake\ORM\Entity;
 
 /**
@@ -11,4 +12,7 @@ use Cake\ORM\Entity;
 class ProtectedUser extends Entity
 {
     protected array $hidden = ['password'];
+
+    #[Guarded]
+    private string $internalCode;
 }

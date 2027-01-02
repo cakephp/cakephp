@@ -27,6 +27,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use TestApp\Model\Entity\OpenArticleEntity;
 use TestApp\Model\Entity\OpenTag;
+use TestApp\Model\Entity\PatchableArticle;
 use TestApp\Model\Entity\ProtectedArticle;
 use TestApp\Model\Table\GreedyCommentsTable;
 
@@ -282,6 +283,28 @@ class MarshallerTest extends TestCase
         $this->assertInstanceOf(ProtectedArticle::class, $result);
         $this->assertNull($result->author_id);
         $this->assertNull($result->not_in_schema);
+    }
+
+    /**
+     * Entity creation and merging use attributes and honor explicit patching options.
+     */
+    public function testMarshallingWithPatchableAttributes(): void
+    {
+        $this->articles->setEntityClass(PatchableArticle::class);
+
+        $article = $this->articles->newEntity(['title' => 'New article', 'body' => 'Guarded']);
+        $this->assertSame('New article', $article->get('title'));
+        $this->assertFalse($article->has('body'));
+
+        $this->articles->patchEntity($article, ['title' => 'Updated', 'body' => 'Allowed'], [
+            'patchableFields' => ['body' => true],
+        ]);
+        $this->assertSame('Updated', $article->get('title'));
+        $this->assertSame('Allowed', $article->get('body'));
+
+        $persistedArticle = $this->articles->get(1);
+        $this->assertSame(1, $persistedArticle->get('id'));
+        $this->assertFalse($persistedArticle->isPatchable('id'));
     }
 
     /**
@@ -1441,6 +1464,24 @@ class MarshallerTest extends TestCase
         $this->assertSame($entity, $result);
         $this->assertEquals(['title' => 'Foo', 'body' => 'New content'], $result->toArray());
         $this->assertTrue($entity->isPatchable('body'));
+    }
+
+    public function testMergeSkipsGuardedLoadedAssociation(): void
+    {
+        $this->articles->setEntityClass(PatchableArticle::class);
+        $user = new Entity(['username' => 'original'], ['markClean' => true]);
+        $article = new PatchableArticle(['user' => $user], ['markClean' => true]);
+        $data = ['title' => 'Updated', 'user' => ['username' => 'changed']];
+
+        $this->articles->patchEntity($article, $data);
+
+        $this->assertSame('Updated', $article->title);
+        $this->assertSame('original', $user->username);
+        $this->assertFalse($user->isDirty());
+        $this->assertFalse($article->isDirty('user'));
+
+        $this->articles->patchEntity($article, $data, ['patchableFields' => ['user' => true]]);
+        $this->assertSame('changed', $user->username);
     }
 
     /**
