@@ -63,10 +63,10 @@ class Scanner
      * @param string|null $basePath Base directory path (defaults to ROOT + all plugins)
      */
     public function __construct(
-        private Parser $parser,
-        private array $paths = [],
-        private array $excludePaths = [],
-        private ?string $basePath = null,
+        private readonly Parser $parser,
+        private readonly array $paths = [],
+        private readonly array $excludePaths = [],
+        private readonly ?string $basePath = null,
     ) {
     }
 

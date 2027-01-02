@@ -28,8 +28,11 @@ class ExitCode extends Constraint
      * @param array $out stdout stream
      * @param array $err stderr stream
      */
-    public function __construct(private ?int $exitCode, private array $out, private array $err)
-    {
+    public function __construct(
+        private readonly ?int $exitCode,
+        private readonly array $out,
+        private readonly array $err,
+    ) {
     }
 
     /**

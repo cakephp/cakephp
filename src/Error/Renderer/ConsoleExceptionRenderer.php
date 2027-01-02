@@ -32,16 +32,16 @@ use Throwable;
  */
 class ConsoleExceptionRenderer implements ExceptionRendererInterface
 {
-    private ConsoleOutput $output;
+    private readonly ConsoleOutput $output;
 
-    private bool $trace;
+    private readonly bool $trace;
 
     /**
      * @param \Throwable $error The error to render.
      * @param \Psr\Http\Message\ServerRequestInterface|null $request Not used.
      * @param array $config Error handling configuration.
      */
-    public function __construct(private Throwable $error, ?ServerRequestInterface $request, array $config)
+    public function __construct(private readonly Throwable $error, ?ServerRequestInterface $request, array $config)
     {
         $this->output = $config['stderr'] ?? new ConsoleOutput('php://stderr');
         $this->trace = $config['trace'] ?? true;

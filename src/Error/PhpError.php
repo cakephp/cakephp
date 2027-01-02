@@ -58,11 +58,11 @@ class PhpError
      * @param array $trace Stack trace data. Each item should have a `reference`, `file` and `line` keys.
      */
     public function __construct(
-        private int $code,
-        private string $message,
-        private ?string $file = null,
-        private ?int $line = null,
-        private array $trace = [],
+        private readonly int $code,
+        private readonly string $message,
+        private readonly ?string $file = null,
+        private readonly ?int $line = null,
+        private readonly array $trace = [],
     ) {
     }
 
