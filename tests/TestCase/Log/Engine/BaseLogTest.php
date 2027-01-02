@@ -27,6 +27,9 @@ use TestApp\Log\Formatter\ValidFormatter;
 
 class BaseLogTest extends TestCase
 {
+    /**
+     * @var array<string>
+     */
     private array $testData = ['ä', 'ö', 'ü'];
 
     private TestBaseLog $logger;
@@ -42,6 +45,9 @@ class BaseLogTest extends TestCase
         $this->logger = new TestBaseLog();
     }
 
+    /**
+     * @param array<string> $needles
+     */
     private function assertUnescapedUnicode(array $needles, string $haystack): void
     {
         foreach ($needles as $needle) {

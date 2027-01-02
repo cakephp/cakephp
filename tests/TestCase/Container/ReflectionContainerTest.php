@@ -17,6 +17,9 @@ use stdClass;
 
 class ReflectionContainerTest extends TestCase
 {
+    /**
+     * @param array<string, object> $items
+     */
     private function getContainer(array $items = []): Container
     {
         $container = new Container();

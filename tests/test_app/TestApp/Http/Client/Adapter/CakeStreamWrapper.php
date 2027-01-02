@@ -13,6 +13,9 @@ class CakeStreamWrapper implements ArrayAccess
 
     private array $query = [];
 
+    /**
+     * @var array<string, array<string>>
+     */
     private array $data = [
         'headers' => [
             'HTTP/1.1 200 OK',

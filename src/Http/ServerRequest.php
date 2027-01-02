@@ -171,6 +171,8 @@ class ServerRequest implements ServerRequestInterface
 
     /**
      * Array of Psr\Http\Message\UploadedFileInterface objects.
+     *
+     * @var array<array-key, \Psr\Http\Message\UploadedFileInterface|array<array-key, mixed>>
      */
     protected array $uploadedFiles = [];
 

@@ -29,6 +29,7 @@ return RectorConfig::configure()
         codeQuality: true,
         codingStyle: true,
         typeDeclarations: true,
+        typeDeclarationDocblocks: true,
     )
 
     ->withRules([
@@ -75,6 +76,19 @@ return RectorConfig::configure()
         \Rector\Php56\Rector\FuncCall\PowToExpRector::class,
         \Rector\Php81\Rector\Property\ReadOnlyPropertyRector::class,
         \Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector::class,
+        // guesses string keys for arrays that can have integer keys too, e.g. URL arrays
+        \Rector\TypeDeclarationDocblocks\Rector\ClassMethod\AddParamArrayDocblockFromDimFetchAccessRector::class,
+        // mostly data providers
+        \Rector\TypeDeclarationDocblocks\Rector\ClassMethod\DocblockReturnArrayFromDirectArrayInstanceRector::class,
+        // keep the plain @return next to the conditional @phpstan-return
+        \Rector\TypeDeclarationDocblocks\Rector\Property\MergePhpstanDocTagIntoNativeRector::class,
+        // add @return next to @inheritDoc, that must be the only doc comment
+        \Rector\TypeDeclarationDocblocks\Rector\ClassMethod\AddReturnDocblockForCommonObjectDenominatorRector::class,
+        \Rector\TypeDeclaration\Rector\ClassMethod\AddReturnDocblockForScalarArrayFromAssignsRector::class,
+        \Rector\TypeDeclarationDocblocks\Rector\ClassMethod\DocblockGetterReturnArrayFromPropertyDocblockVarRector::class => [
+            __DIR__ . '/src/Database/Schema/TableSchema.php',
+            __DIR__ . '/src/Http/Link/Link.php',
+        ],
         \Rector\Php85\Rector\Property\AddOverrideAttributeToOverriddenPropertiesRector::class,
         \Rector\Php74\Rector\Property\RestoreDefaultNullToNullableTypePropertyRector::class,
 

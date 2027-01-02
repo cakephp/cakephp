@@ -96,6 +96,8 @@ class StringTemplate
 
     /**
      * A stack of template sets that have been stashed temporarily.
+     *
+     * @var array<array{array<string, mixed>, array<string, array>}>
      */
     protected array $configStack = [];
 
