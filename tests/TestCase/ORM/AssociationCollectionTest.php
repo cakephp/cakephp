@@ -19,9 +19,14 @@ namespace Cake\Test\TestCase\ORM;
 use Cake\Core\Exception\CakeException;
 use Cake\ORM\Association\BelongsTo;
 use Cake\ORM\Association\BelongsToMany;
+use Cake\ORM\Association\BelongsToManyOptions;
+use Cake\ORM\Association\BelongsToOptions;
 use Cake\ORM\Association\HasMany;
+use Cake\ORM\Association\HasManyOptions;
 use Cake\ORM\Association\HasOne;
+use Cake\ORM\Association\HasOneOptions;
 use Cake\ORM\AssociationCollection;
+use Cake\ORM\AssociationOptions;
 use Cake\ORM\Entity;
 use Cake\ORM\Locator\LocatorInterface;
 use Cake\ORM\Table;
@@ -103,6 +108,102 @@ class AssociationCollectionTest extends TestCase
         $this->assertTrue($this->associations->has('Users'));
         $this->assertInstanceOf(BelongsTo::class, $this->associations->get('Users'));
         $this->assertSame($locator, $this->associations->get('Users')->getTableLocator());
+    }
+
+    public function testDirectConstructionResolvesSpecificOptions(): void
+    {
+        $table = new Table();
+        $classes = [
+            BelongsTo::class => BelongsToOptions::class,
+            HasOne::class => HasOneOptions::class,
+            HasMany::class => HasManyOptions::class,
+            BelongsToMany::class => BelongsToManyOptions::class,
+        ];
+        foreach ($classes as $class => $optionsClass) {
+            $config = ['className' => 'Users', 'custom' => true, 'extra' => 'legacy'];
+            $expected = new $optionsClass(className: 'Users', extra: ['custom' => true, 'extra' => 'legacy']);
+            $association = Mockery::mock($class . '[options]', ['Users', $table])
+                ->shouldAllowMockingProtectedMethods();
+            $association->shouldReceive('options')->once()->with(Mockery::isEqual($expected));
+
+            $association->__construct('Users', $table, $config);
+        }
+    }
+
+    public function testExtraKeysDoNotOverrideCascadeDefaults(): void
+    {
+        $options = new HasManyOptions(extra: ['dependent' => true, 'cascadeCallbacks' => true]);
+        $comments = new HasMany('Comments', new Table(), $options);
+
+        $this->assertFalse($comments->getDependent());
+        $this->assertFalse($comments->getCascadeCallbacks());
+    }
+
+    public function testCustomKeysMatchingPrivatePropertiesRemainInExtra(): void
+    {
+        $options = new class extends HasManyOptions {
+            private string $custom = 'private';
+
+            public function getCustom(): string
+            {
+                return $this->custom;
+            }
+        };
+        $resolved = $options->resolve(['custom' => 'public']);
+
+        $this->assertSame('private', $resolved->getCustom());
+        $this->assertSame(['custom' => 'public'], $resolved->extra);
+        $this->assertSame([], $options->extra);
+    }
+
+    public function testRejectsMismatchedOptions(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        new HasMany('Comments', new Table(), new BelongsToManyOptions(through: 'CommentsTags'));
+    }
+
+    public function testUnrelatedOptionsRemainAvailableToCustomAssociations(): void
+    {
+        $association = new class ('Users', new Table(), ['through' => 'custom', 'dependent' => true]) extends BelongsTo {
+            public AssociationOptions $received;
+
+            protected function options(AssociationOptions $options): void
+            {
+                $this->received = $options;
+            }
+        };
+
+        $this->assertInstanceOf(BelongsToOptions::class, $association->received);
+        $this->assertSame('custom', $association->received->extra['through']);
+        $this->assertTrue($association->getDependent());
+
+        $loaded = $this->associations->load($association::class, 'Authors', new Table(), ['through' => 'other']);
+        $this->assertInstanceOf(BelongsToOptions::class, $loaded->received);
+        $this->assertSame('other', $loaded->received->extra['through']);
+    }
+
+    public function testReusingOptionsPreservesDefaultsAndIsolatesSetters(): void
+    {
+        $table = new Table();
+        $options = new HasManyOptions(foreignKey: 'article_id');
+        $comments = $this->associations->load(HasMany::class, 'Comments', $table, $options);
+        $replies = $this->associations->load(HasMany::class, 'Replies', $table, $options);
+        $tags = $this->associations->load(BelongsToMany::class, 'Tags', $table, new BelongsToManyOptions(
+            foreignKey: 'article_id',
+        ));
+
+        $this->assertFalse($comments->getDependent());
+        $this->assertTrue($tags->getDependent());
+        $this->assertSame('append', $comments->getSaveStrategy());
+        $this->assertSame('replace', $tags->getSaveStrategy());
+
+        $comments->setForeignKey('parent_id')->setDependent(true);
+        $this->assertSame('parent_id', $comments->getForeignKey());
+        $this->assertFalse($replies->getDependent());
+        $this->assertSame('article_id', $replies->getForeignKey());
+        $this->assertSame('article_id', $tags->getForeignKey());
+        $this->assertSame('article_id', $options->foreignKey);
+        $this->assertNull($options->dependent);
     }
 
     /**

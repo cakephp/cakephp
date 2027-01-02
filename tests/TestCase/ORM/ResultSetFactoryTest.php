@@ -212,7 +212,7 @@ class ResultSetFactoryTest extends TestCase
     public function testMatchingWithNestedContain(): void
     {
         $comments = $this->getTableLocator()->get('Comments');
-        $comments->belongsTo('Commenters', ['className' => 'Authors', 'foreignKey' => 'user_id']);
+        $comments->belongsTo('Commenters', className: 'Authors', foreignKey: 'user_id');
         $comments->belongsTo('Articles')->getTarget()->belongsTo('Authors');
 
         $result = $comments->find()
@@ -232,10 +232,7 @@ class ResultSetFactoryTest extends TestCase
     {
         $this->loadPlugins(['TestPlugin']);
         $comments = $this->getTableLocator()->get('TestPlugin.Comments');
-        $comments->belongsTo('Authors', [
-            'className' => 'TestPlugin.Authors',
-            'foreignKey' => 'user_id',
-        ]);
+        $comments->belongsTo('Authors', className: 'TestPlugin.Authors', foreignKey: 'user_id');
         $result = $comments->find()->contain(['Authors'])->first();
         $this->assertSame('TestPlugin.Comments', $result->getSource());
         $this->assertSame('TestPlugin.Authors', $result->author->getSource());

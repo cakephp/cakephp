@@ -393,7 +393,7 @@ class TranslateBehaviorShadowTableTest extends TranslateBehaviorEavTest
         $table->addBehavior('Translate');
         $table->getBehavior('Translate')->setLocale('eng');
 
-        $table->belongsTo('Copy', ['className' => 'Articles', 'foreignKey' => 'author_id']);
+        $table->belongsTo('Copy', className: 'Articles', foreignKey: 'author_id');
         $table->Copy->addBehavior('Translate');
         $table->Copy->getBehavior('Translate')->setLocale('deu');
 

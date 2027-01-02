@@ -40,11 +40,16 @@ use Cake\Event\EventListenerInterface;
 use Cake\Event\EventManager;
 use Cake\ORM\Association\BelongsTo;
 use Cake\ORM\Association\BelongsToMany;
+use Cake\ORM\Association\BelongsToManyOptions;
+use Cake\ORM\Association\BelongsToOptions;
 use Cake\ORM\Association\HasMany;
+use Cake\ORM\Association\HasManyOptions;
 use Cake\ORM\Association\HasOne;
+use Cake\ORM\Association\HasOneOptions;
 use Cake\ORM\Exception\MissingEntityException;
 use Cake\ORM\Exception\PersistenceFailedException;
 use Cake\ORM\Exception\RolledbackTransactionException;
+use Cake\ORM\Locator\LocatorInterface;
 use Cake\ORM\Query\DeleteQuery;
 use Cake\ORM\Query\InsertQuery;
 use Cake\ORM\Query\QueryFactory;
@@ -1049,177 +1054,247 @@ class Table implements
     }
 
     /**
-     * Creates a new BelongsTo association between this table and a target
-     * table. A "belongs to" association is a N-1 relationship where this table
-     * is the N side, and where there is a single associated record in the target
-     * table for each one in this table.
+     * Defines a many-to-one association with a target table.
      *
-     * Target table can be inferred by its name, which is provided in the
-     * first argument, or you can either pass the to be instantiated or
-     * an instance of it directly.
+     * Non-null named arguments override the corresponding entries in `$options`.
      *
-     * The options array accept the following keys:
-     *
-     * - className: The class name of the target table object
-     * - targetTable: An instance of a table object to be used as the target table
-     * - foreignKey: The name of the field to use as foreign key, if false none
-     *   will be used
-     * - conditions: array with a list of conditions to filter the join with
-     * - joinType: The type of join to be used (e.g. INNER)
-     * - strategy: The loading strategy to use. 'join' and 'select' are supported.
-     * - finder: The finder method to use when loading records from this association.
-     *   Defaults to 'all'. When the strategy is 'join', only the fields, containments,
-     *   and where conditions will be used from the finder.
-     *
-     * This method will return the association object that was built.
-     *
-     * @param string $associated the alias for the target table. This is used to
-     * uniquely identify the association
-     * @param array<string, mixed> $options list of options to configure the association definition
+     * @param string $associated Target table alias.
+     * @param array<string, mixed> $options Association options, including custom settings.
+     * @param string|null $className Target table class or alias.
+     * @param array<string>|string|false|null $foreignKey Foreign key columns, or false to disable automatic join conditions.
+     * @param array<string>|string|null $bindingKey Columns matched against the foreign key.
+     * @param \Closure|array|null $conditions Additional conditions for fetching associated records.
+     * @param string|null $propertyName Entity property for the associated records.
+     * @param string|null $strategy Loading strategy, either join or select.
+     * @param array|string|null $finder Finder name or finder with arguments.
+     * @param string|null $joinType SQL join type.
+     * @param \Cake\ORM\Table|null $targetTable Existing target table instance.
+     * @param \Cake\ORM\Locator\LocatorInterface|null $tableLocator Locator for resolving tables.
      * @return \Cake\ORM\Association\BelongsTo<\Cake\ORM\Table>
      */
-    public function belongsTo(string $associated, array $options = []): BelongsTo
-    {
+    public function belongsTo(
+        string $associated,
+        array $options = [],
+        ?string $className = null,
+        array|string|false|null $foreignKey = null,
+        array|string|null $bindingKey = null,
+        Closure|array|null $conditions = null,
+        ?string $propertyName = null,
+        ?string $strategy = null,
+        array|string|null $finder = null,
+        ?string $joinType = null,
+        ?self $targetTable = null,
+        ?LocatorInterface $tableLocator = null,
+    ): BelongsTo {
+        $named = new BelongsToOptions(
+            className: $className,
+            foreignKey: $foreignKey,
+            bindingKey: $bindingKey,
+            conditions: $conditions,
+            propertyName: $propertyName,
+            strategy: $strategy,
+            finder: $finder,
+            joinType: $joinType,
+            targetTable: $targetTable,
+            tableLocator: $tableLocator,
+        );
+        $options = $named->resolve($options);
+
         /** @var \Cake\ORM\Association\BelongsTo<\Cake\ORM\Table> */
         return $this->associations->load(BelongsTo::class, $associated, $this, $options);
     }
 
     /**
-     * Creates a new HasOne association between this table and a target
-     * table. A "has one" association is a 1-1 relationship.
+     * Defines a one-to-one association with a target table.
      *
-     * Target table can be inferred by its name, which is provided in the
-     * first argument, or you can either pass the class name to be instantiated or
-     * an instance of it directly.
+     * Non-null named arguments override the corresponding entries in `$options`.
      *
-     * The options array accept the following keys:
-     *
-     * - className: The class name of the target table object
-     * - targetTable: An instance of a table object to be used as the target table
-     * - foreignKey: The name of the field to use as foreign key, if false none
-     *   will be used
-     * - dependent: Set to true if you want CakePHP to cascade deletes to the
-     *   associated table when an entity is removed on this table. The delete operation
-     *   on the associated table will not cascade further. To get recursive cascades enable
-     *   `cascadeCallbacks` as well. Set to false if you don't want CakePHP to remove
-     *   associated data, or when you are using database constraints.
-     * - cascadeCallbacks: Set to true if you want CakePHP to fire callbacks on
-     *   cascaded deletes. If false the ORM will use deleteAll() to remove data.
-     *   When true records will be loaded and then deleted.
-     * - conditions: array with a list of conditions to filter the join with
-     * - joinType: The type of join to be used (e.g. LEFT)
-     * - strategy: The loading strategy to use. 'join' and 'select' are supported.
-     * - finder: The finder method to use when loading records from this association.
-     *   Defaults to 'all'. When the strategy is 'join', only the fields, containments,
-     *   and where conditions will be used from the finder.
-     *
-     * This method will return the association object that was built.
-     *
-     * @param string $associated the alias for the target table. This is used to
-     * uniquely identify the association
-     * @param array<string, mixed> $options list of options to configure the association definition
+     * @param string $associated Target table alias.
+     * @param array<string, mixed> $options Association options, including custom settings.
+     * @param string|null $className Target table class or alias.
+     * @param array<string>|string|false|null $foreignKey Foreign key columns, or false to disable automatic join conditions.
+     * @param array<string>|string|null $bindingKey Columns matched against the foreign key.
+     * @param \Closure|array|null $conditions Additional conditions for fetching associated records.
+     * @param string|null $propertyName Entity property for the associated records.
+     * @param string|null $strategy Loading strategy, either join or select.
+     * @param array|string|null $finder Finder name or finder with arguments.
+     * @param string|null $joinType SQL join type.
+     * @param \Cake\ORM\Table|null $targetTable Existing target table instance.
+     * @param \Cake\ORM\Locator\LocatorInterface|null $tableLocator Locator for resolving tables.
+     * @param bool|null $dependent Whether to delete dependent records.
+     * @param bool|null $cascadeCallbacks Whether to trigger callbacks on cascaded deletes.
      * @return \Cake\ORM\Association\HasOne<\Cake\ORM\Table>
      */
-    public function hasOne(string $associated, array $options = []): HasOne
-    {
+    public function hasOne(
+        string $associated,
+        array $options = [],
+        ?string $className = null,
+        array|string|false|null $foreignKey = null,
+        array|string|null $bindingKey = null,
+        Closure|array|null $conditions = null,
+        ?string $propertyName = null,
+        ?string $strategy = null,
+        array|string|null $finder = null,
+        ?string $joinType = null,
+        ?self $targetTable = null,
+        ?LocatorInterface $tableLocator = null,
+        ?bool $dependent = null,
+        ?bool $cascadeCallbacks = null,
+    ): HasOne {
+        $named = new HasOneOptions(
+            className: $className,
+            foreignKey: $foreignKey,
+            bindingKey: $bindingKey,
+            conditions: $conditions,
+            propertyName: $propertyName,
+            strategy: $strategy,
+            finder: $finder,
+            joinType: $joinType,
+            targetTable: $targetTable,
+            tableLocator: $tableLocator,
+            dependent: $dependent,
+            cascadeCallbacks: $cascadeCallbacks,
+        );
+        $options = $named->resolve($options);
+
         /** @var \Cake\ORM\Association\HasOne<\Cake\ORM\Table> */
         return $this->associations->load(HasOne::class, $associated, $this, $options);
     }
 
     /**
-     * Creates a new HasMany association between this table and a target
-     * table. A "has many" association is a 1-N relationship.
+     * Defines a one-to-many association with a target table.
      *
-     * Target table can be inferred by its name, which is provided in the
-     * first argument, or you can either pass the class name to be instantiated or
-     * an instance of it directly.
+     * Non-null named arguments override the corresponding entries in `$options`.
      *
-     * The options array accept the following keys:
-     *
-     * - className: The class name of the target table object
-     * - targetTable: An instance of a table object to be used as the target table
-     * - foreignKey: The name of the field to use as foreign key, if false none
-     *   will be used
-     * - dependent: Set to true if you want CakePHP to cascade deletes to the
-     *   associated table when an entity is removed on this table. The delete operation
-     *   on the associated table will not cascade further. To get recursive cascades enable
-     *   `cascadeCallbacks` as well. Set to false if you don't want CakePHP to remove
-     *   associated data, or when you are using database constraints.
-     * - cascadeCallbacks: Set to true if you want CakePHP to fire callbacks on
-     *   cascaded deletes. If false the ORM will use deleteAll() to remove data.
-     *   When true records will be loaded and then deleted.
-     * - conditions: array with a list of conditions to filter the join with
-     * - sort: The order in which results for this association should be returned
-     * - saveStrategy: Either 'append' or 'replace'. When 'append' the current records
-     *   are appended to any records in the database. When 'replace' associated records
-     *   not in the current set will be removed. If the foreign key is a null able column
-     *   or if `dependent` is true records will be orphaned.
-     * - strategy: The strategy to be used for selecting results Either 'select'
-     *   or 'subquery'. If subquery is selected the query used to return results
-     *   in the source table will be used as conditions for getting rows in the
-     *   target table.
-     * - finder: The finder method to use when loading records from this association.
-     *   Defaults to 'all'.
-     *
-     * This method will return the association object that was built.
-     *
-     * @param string $associated the alias for the target table. This is used to
-     * uniquely identify the association
-     * @param array<string, mixed> $options list of options to configure the association definition
+     * @param string $associated Target table alias.
+     * @param array<string, mixed> $options Association options, including custom settings.
+     * @param string|null $className Target table class or alias.
+     * @param array<string>|string|null $foreignKey Foreign key columns.
+     * @param array<string>|string|null $bindingKey Columns matched against the foreign key.
+     * @param \Closure|array|null $conditions Additional conditions for fetching associated records.
+     * @param string|null $propertyName Entity property for the associated records.
+     * @param string|null $strategy Loading strategy, either subquery or select.
+     * @param array|string|null $finder Finder name or finder with arguments.
+     * @param string|null $joinType SQL join type.
+     * @param \Cake\ORM\Table|null $targetTable Existing target table instance.
+     * @param \Cake\ORM\Locator\LocatorInterface|null $tableLocator Locator for resolving tables.
+     * @param bool|null $dependent Whether to delete dependent records.
+     * @param bool|null $cascadeCallbacks Whether to trigger callbacks on cascaded deletes.
+     * @param \Cake\Database\ExpressionInterface|\Closure|array<\Cake\Database\ExpressionInterface|string>|string|null $sort Order for associated records.
+     * @param string|null $saveStrategy Whether to append or replace associated records.
      * @return \Cake\ORM\Association\HasMany<\Cake\ORM\Table>
      */
-    public function hasMany(string $associated, array $options = []): HasMany
-    {
+    public function hasMany(
+        string $associated,
+        array $options = [],
+        ?string $className = null,
+        array|string|null $foreignKey = null,
+        array|string|null $bindingKey = null,
+        Closure|array|null $conditions = null,
+        ?string $propertyName = null,
+        ?string $strategy = null,
+        array|string|null $finder = null,
+        ?string $joinType = null,
+        ?self $targetTable = null,
+        ?LocatorInterface $tableLocator = null,
+        ?bool $dependent = null,
+        ?bool $cascadeCallbacks = null,
+        ExpressionInterface|Closure|array|string|null $sort = null,
+        ?string $saveStrategy = null,
+    ): HasMany {
+        $named = new HasManyOptions(
+            className: $className,
+            foreignKey: $foreignKey,
+            bindingKey: $bindingKey,
+            conditions: $conditions,
+            propertyName: $propertyName,
+            strategy: $strategy,
+            finder: $finder,
+            joinType: $joinType,
+            targetTable: $targetTable,
+            tableLocator: $tableLocator,
+            dependent: $dependent,
+            cascadeCallbacks: $cascadeCallbacks,
+            sort: $sort,
+            saveStrategy: $saveStrategy,
+        );
+        $options = $named->resolve($options);
+
         /** @var \Cake\ORM\Association\HasMany<\Cake\ORM\Table> */
         return $this->associations->load(HasMany::class, $associated, $this, $options);
     }
 
     /**
-     * Creates a new BelongsToMany association between this table and a target
-     * table. A "belongs to many" association is a M-N relationship.
+     * Defines a many-to-many association with a target table.
      *
-     * Target table can be inferred by its name, which is provided in the
-     * first argument, or you can either pass the class name to be instantiated or
-     * an instance of it directly.
+     * Non-null named arguments override the corresponding entries in `$options`.
      *
-     * The options array accept the following keys:
-     *
-     * - className: The class name of the target table object.
-     * - targetTable: An instance of a table object to be used as the target table.
-     * - foreignKey: The name of the field to use as foreign key.
-     * - targetForeignKey: The name of the field to use as the target foreign key.
-     * - joinTable: The name of the table representing the link between the two
-     * - through: If you choose to use an already instantiated link table, set this
-     *   key to a configured Table instance containing associations to both the source
-     *   and target tables in this association.
-     * - dependent: Set to false, if you do not want junction table records removed
-     *   when an owning record is removed.
-     * - cascadeCallbacks: Set to true if you want CakePHP to fire callbacks on
-     *   cascaded deletes. If false the ORM will use deleteAll() to remove data.
-     *   When true join/junction table records will be loaded and then deleted.
-     * - conditions: array with a list of conditions to filter the join with.
-     * - sort: The order in which results for this association should be returned.
-     * - strategy: The strategy to be used for selecting results Either 'select'
-     *   or 'subquery'. If subquery is selected the query used to return results
-     *   in the source table will be used as conditions for getting rows in the
-     *   target table.
-     * - saveStrategy: Either 'append' or 'replace'. Indicates the mode to be used
-     *   for saving associated entities. The former will only create new links
-     *   between both side of the relation and the latter will do a wipe and
-     *   replace to create the links between the passed entities when saving.
-     * - strategy: The loading strategy to use. 'select' and 'subquery' are supported.
-     * - finder: The finder method to use when loading records from this association.
-     *   Defaults to 'all'.
-     *
-     * This method will return the association object that was built.
-     *
-     * @param string $associated the alias for the target table. This is used to
-     * uniquely identify the association
-     * @param array<string, mixed> $options list of options to configure the association definition
+     * @param string $associated Target table alias.
+     * @param array<string, mixed> $options Association options, including custom settings.
+     * @param string|null $className Target table class or alias.
+     * @param array<string>|string|null $foreignKey Foreign key columns.
+     * @param array<string>|string|null $bindingKey Columns matched against the foreign key.
+     * @param \Closure|array|null $conditions Additional conditions for fetching associated records.
+     * @param string|null $propertyName Entity property for the associated records.
+     * @param string|null $strategy Loading strategy, either subquery or select.
+     * @param array|string|null $finder Finder name or finder with arguments.
+     * @param string|null $joinType SQL join type.
+     * @param \Cake\ORM\Table|null $targetTable Existing target table instance.
+     * @param \Cake\ORM\Locator\LocatorInterface|null $tableLocator Locator for resolving tables.
+     * @param bool|null $dependent Whether to delete junction records when the owning record is deleted.
+     * @param bool|null $cascadeCallbacks Whether to trigger callbacks on cascaded deletes.
+     * @param \Cake\Database\ExpressionInterface|\Closure|array<\Cake\Database\ExpressionInterface|string>|string|null $sort Order for associated records.
+     * @param string|null $saveStrategy Whether to append or replace associated records.
+     * @param array<string>|string|null $targetForeignKey Foreign key columns referencing the target table.
+     * @param string|null $joinTable Name of the junction table.
+     * @param \Cake\ORM\Table|string|null $through Alias or instance of the junction table.
+     * @param string|null $junctionProperty Entity property for junction data.
      * @return \Cake\ORM\Association\BelongsToMany<\Cake\ORM\Table>
      */
-    public function belongsToMany(string $associated, array $options = []): BelongsToMany
-    {
+    public function belongsToMany(
+        string $associated,
+        array $options = [],
+        ?string $className = null,
+        array|string|null $foreignKey = null,
+        array|string|null $bindingKey = null,
+        Closure|array|null $conditions = null,
+        ?string $propertyName = null,
+        ?string $strategy = null,
+        array|string|null $finder = null,
+        ?string $joinType = null,
+        ?self $targetTable = null,
+        ?LocatorInterface $tableLocator = null,
+        ?bool $dependent = null,
+        ?bool $cascadeCallbacks = null,
+        ExpressionInterface|Closure|array|string|null $sort = null,
+        ?string $saveStrategy = null,
+        array|string|null $targetForeignKey = null,
+        ?string $joinTable = null,
+        self|string|null $through = null,
+        ?string $junctionProperty = null,
+    ): BelongsToMany {
+        $named = new BelongsToManyOptions(
+            className: $className,
+            foreignKey: $foreignKey,
+            bindingKey: $bindingKey,
+            conditions: $conditions,
+            propertyName: $propertyName,
+            strategy: $strategy,
+            finder: $finder,
+            joinType: $joinType,
+            targetTable: $targetTable,
+            tableLocator: $tableLocator,
+            dependent: $dependent,
+            cascadeCallbacks: $cascadeCallbacks,
+            sort: $sort,
+            saveStrategy: $saveStrategy,
+            targetForeignKey: $targetForeignKey,
+            joinTable: $joinTable,
+            through: $through,
+            junctionProperty: $junctionProperty,
+        );
+        $options = $named->resolve($options);
+
         /** @var \Cake\ORM\Association\BelongsToMany<\Cake\ORM\Table> */
         return $this->associations->load(BelongsToMany::class, $associated, $this, $options);
     }

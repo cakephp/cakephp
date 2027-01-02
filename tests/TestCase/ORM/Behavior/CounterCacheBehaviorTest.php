@@ -512,10 +512,11 @@ class CounterCacheBehaviorTest extends TestCase
      */
     public function testBindingKey(): void
     {
-        $this->post->hasMany('UserCategoryPosts', [
-            'bindingKey' => ['category_id', 'user_id'],
-            'foreignKey' => ['category_id', 'user_id'],
-        ]);
+        $this->post->hasMany(
+            'UserCategoryPosts',
+            foreignKey: ['category_id', 'user_id'],
+            bindingKey: ['category_id', 'user_id'],
+        );
         $this->post->getAssociation('UserCategoryPosts')->setTarget($this->userCategoryPosts);
         $this->post->addBehavior('CounterCache', [
             'UserCategoryPosts' => ['post_count'],

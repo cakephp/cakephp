@@ -488,7 +488,8 @@ class Marshaller
     /**
      * Loads a list of belongs to many from ids.
      *
-     * @param \Cake\ORM\Association $assoc The association class for the belongsToMany association.
+     * @template TOptions of \Cake\ORM\AssociationOptions
+     * @param \Cake\ORM\Association<TOptions> $assoc The association class for the belongsToMany association.
      * @param array $ids The list of ids to load.
      * @return array<\Cake\Datasource\EntityInterface> An array of entities.
      */

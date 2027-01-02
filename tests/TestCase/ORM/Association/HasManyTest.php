@@ -31,6 +31,7 @@ use Cake\Datasource\ResultSetInterface;
 use Cake\Log\Log;
 use Cake\ORM\Association;
 use Cake\ORM\Association\HasMany;
+use Cake\ORM\Association\HasManyOptions;
 use Cake\ORM\Entity;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\ResultSet;
@@ -251,10 +252,7 @@ class HasManyTest extends TestCase
      */
     public function testEagerLoader(): void
     {
-        $config = [
-            'targetTable' => $this->article,
-            'strategy' => 'select',
-        ];
+        $config = new HasManyOptions(strategy: 'select', targetTable: $this->article);
         $association = new HasMany('Articles', $this->author, $config);
         $query = $this->article->selectQuery();
         $this->article->shouldReceive('find')
@@ -288,12 +286,12 @@ class HasManyTest extends TestCase
      */
     public function testEagerLoaderWithDefaults(): void
     {
-        $config = [
-            'targetTable' => $this->article,
-            'conditions' => ['Articles.published' => 'Y'],
-            'sort' => ['id' => 'ASC'],
-            'strategy' => 'select',
-        ];
+        $config = new HasManyOptions(
+            conditions: ['Articles.published' => 'Y'],
+            strategy: 'select',
+            targetTable: $this->article,
+            sort: ['id' => 'ASC'],
+        );
         $association = new HasMany('Articles', $this->author, $config);
         $keys = [1, 2, 3, 4];
 
@@ -328,10 +326,7 @@ class HasManyTest extends TestCase
         $this->author->setConnection($connection);
         $this->article->shouldReceive('getConnection')->andReturn($connection);
 
-        $config = [
-            'targetTable' => $this->article,
-            'strategy' => Association::STRATEGY_SUBQUERY,
-        ];
+        $config = new HasManyOptions(strategy: Association::STRATEGY_SUBQUERY, targetTable: $this->article);
         $association = new HasMany('Articles', $this->author, $config);
 
         $query = $this->author->selectQuery();
@@ -358,13 +353,13 @@ class HasManyTest extends TestCase
      */
     public function testEagerLoaderWithOverrides(): void
     {
-        $config = [
-            'targetTable' => $this->article,
-            'conditions' => ['Articles.published' => 'Y'],
-            'sort' => ['id' => 'ASC'],
-            'strategy' => 'select',
-        ];
-        $this->article->hasMany('Comments', ['strategy' => 'select']);
+        $config = new HasManyOptions(
+            conditions: ['Articles.published' => 'Y'],
+            strategy: 'select',
+            targetTable: $this->article,
+            sort: ['id' => 'ASC'],
+        );
+        $this->article->hasMany('Comments', strategy: 'select');
 
         $association = new HasMany('Articles', $this->author, $config);
         $keys = [1, 2, 3, 4];
@@ -414,10 +409,7 @@ class HasManyTest extends TestCase
     {
         // This test now verifies that missing foreign keys are automatically added
         // instead of throwing an exception
-        $config = [
-            'targetTable' => $this->article,
-            'strategy' => 'select',
-        ];
+        $config = new HasManyOptions(strategy: 'select', targetTable: $this->article);
         $association = new HasMany('Articles', $this->author, $config);
         $keys = [1, 2, 3, 4];
 
@@ -479,10 +471,7 @@ class HasManyTest extends TestCase
      */
     public function testEagerLoaderWithQueryBuilder(): void
     {
-        $config = [
-            'targetTable' => $this->article,
-            'strategy' => 'select',
-        ];
+        $config = new HasManyOptions(strategy: 'select', targetTable: $this->article);
         $association = new HasMany('Articles', $this->author, $config);
         $keys = [1, 2, 3, 4];
 
@@ -527,11 +516,11 @@ class HasManyTest extends TestCase
      */
     public function testEagerLoaderMultipleKeys(): void
     {
-        $config = [
-            'targetTable' => $this->article,
-            'strategy' => 'select',
-            'foreignKey' => ['author_id', 'site_id'],
-        ];
+        $config = new HasManyOptions(
+            foreignKey: ['author_id', 'site_id'],
+            strategy: 'select',
+            targetTable: $this->article,
+        );
 
         $this->author->setPrimaryKey(['id', 'site_id']);
         $association = new HasMany('Articles', $this->author, $config);
@@ -618,11 +607,11 @@ class HasManyTest extends TestCase
     public function testCascadeDelete(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $config = [
-            'dependent' => true,
-            'targetTable' => $articles,
-            'conditions' => ['Articles.published' => 'Y'],
-        ];
+        $config = new HasManyOptions(
+            conditions: ['Articles.published' => 'Y'],
+            targetTable: $articles,
+            dependent: true,
+        );
         $association = new HasMany('Articles', $this->author, $config);
 
         $entity = new Entity(['id' => 1, 'name' => 'PHP']);
@@ -643,11 +632,7 @@ class HasManyTest extends TestCase
     public function testCascadeDeleteFinder(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $config = [
-            'dependent' => true,
-            'targetTable' => $articles,
-            'finder' => 'published',
-        ];
+        $config = new HasManyOptions(finder: 'published', targetTable: $articles, dependent: true);
         // Exclude one record from the association finder
         $articles->updateAll(
             ['published' => 'N'],
@@ -671,12 +656,12 @@ class HasManyTest extends TestCase
     public function testCascadeDeleteCallbacks(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $config = [
-            'dependent' => true,
-            'targetTable' => $articles,
-            'conditions' => ['Articles.published' => 'Y'],
-            'cascadeCallbacks' => true,
-        ];
+        $config = new HasManyOptions(
+            conditions: ['Articles.published' => 'Y'],
+            targetTable: $articles,
+            dependent: true,
+            cascadeCallbacks: true,
+        );
         $association = new HasMany('Articles', $this->author, $config);
 
         $author = new Entity(['id' => 1, 'name' => 'mark']);
@@ -695,11 +680,7 @@ class HasManyTest extends TestCase
     public function testCascadeDeleteCallbacksRuleFailure(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $config = [
-            'dependent' => true,
-            'targetTable' => $articles,
-            'cascadeCallbacks' => true,
-        ];
+        $config = new HasManyOptions(targetTable: $articles, dependent: true, cascadeCallbacks: true);
         $association = new HasMany('Articles', $this->author, $config);
         $articles = $association->getTarget();
         $articles->getEventManager()->on('Model.buildRules', function ($event, $rules): void {
@@ -720,9 +701,7 @@ class HasManyTest extends TestCase
     public function testSaveAssociatedOnlyEntities(): void
     {
         $spy = Mockery::spy(Table::class);
-        $config = [
-            'targetTable' => $spy,
-        ];
+        $config = new HasManyOptions(targetTable: $spy);
 
         $entity = new Entity([
             'username' => 'Mark',
@@ -745,7 +724,7 @@ class HasManyTest extends TestCase
      */
     public function testPropertyOption(): void
     {
-        $config = ['propertyName' => 'thing_placeholder'];
+        $config = new HasManyOptions(propertyName: 'thing_placeholder');
         $association = new HasMany('Authors', $this->getTableLocator()->get('Authors'), $config);
         $this->assertSame('thing_placeholder', $association->getProperty());
     }
@@ -774,9 +753,7 @@ class HasManyTest extends TestCase
      */
     public function testPropertyNoPlugin(): void
     {
-        $config = [
-            'targetTable' => $this->article,
-        ];
+        $config = new HasManyOptions(targetTable: $this->article);
         $association = new HasMany('Contacts.Addresses', $this->author, $config);
         $this->assertSame('addresses', $association->getProperty());
     }
@@ -1007,17 +984,19 @@ class HasManyTest extends TestCase
     public function testSubqueryWithSelfReferentialAssociation(): void
     {
         $Categories = $this->getTableLocator()->get('Categories');
-        $Categories->hasMany('ChildCategories', [
-            'className' => 'Categories',
-            'foreignKey' => 'parent_id',
-            'strategy' => Association::STRATEGY_SUBQUERY,
-        ]);
+        $Categories->hasMany(
+            'ChildCategories',
+            className: 'Categories',
+            foreignKey: 'parent_id',
+            strategy: Association::STRATEGY_SUBQUERY,
+        );
 
-        $Categories->ChildCategories->hasMany('ChildCategories', [
-            'className' => 'Categories',
-            'foreignKey' => 'parent_id',
-            'strategy' => Association::STRATEGY_SUBQUERY,
-        ]);
+        $Categories->ChildCategories->hasMany(
+            'ChildCategories',
+            className: 'Categories',
+            foreignKey: 'parent_id',
+            strategy: Association::STRATEGY_SUBQUERY,
+        );
 
         $result = $Categories->find()
             ->where(['Categories.parent_id' => 0])
@@ -1055,17 +1034,19 @@ class HasManyTest extends TestCase
     public function testSubqueryWithSelfReferentialAssociationAliasAlreadyUsingSubquerySuffix(): void
     {
         $Categories = $this->getTableLocator()->get('Categories');
-        $Categories->hasMany('Categories_subquery', [
-            'className' => 'Categories',
-            'foreignKey' => 'parent_id',
-            'strategy' => Association::STRATEGY_SUBQUERY,
-        ]);
+        $Categories->hasMany(
+            'Categories_subquery',
+            className: 'Categories',
+            foreignKey: 'parent_id',
+            strategy: Association::STRATEGY_SUBQUERY,
+        );
 
-        $Categories->Categories_subquery->hasMany('Categories_subquery', [
-            'className' => 'Categories',
-            'foreignKey' => 'parent_id',
-            'strategy' => Association::STRATEGY_SUBQUERY,
-        ]);
+        $Categories->Categories_subquery->hasMany(
+            'Categories_subquery',
+            className: 'Categories',
+            foreignKey: 'parent_id',
+            strategy: Association::STRATEGY_SUBQUERY,
+        );
 
         $result = $Categories->find()
             ->where(['Categories.parent_id' => 0])
@@ -1227,9 +1208,7 @@ class HasManyTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Could not save comments, it cannot be traversed');
         $articles = $this->getTableLocator()->get('Articles');
-        $association = $articles->hasMany('Comments', [
-            'saveStrategy' => HasMany::SAVE_APPEND,
-        ]);
+        $association = $articles->hasMany('Comments', saveStrategy: HasMany::SAVE_APPEND);
 
         $entity = $articles->newEmptyEntity();
         $entity->set('comments', 'oh noes');
@@ -1260,9 +1239,7 @@ class HasManyTest extends TestCase
     public function testSaveAssociatedEmptySetWithAppendStrategyDoesNotAffectAssociatedRecordsOnCreate(mixed $value): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $association = $articles->hasMany('Comments', [
-            'saveStrategy' => HasMany::SAVE_APPEND,
-        ]);
+        $association = $articles->hasMany('Comments', saveStrategy: HasMany::SAVE_APPEND);
 
         $comments = $association->find();
         $this->assertNotEmpty($comments);
@@ -1285,9 +1262,7 @@ class HasManyTest extends TestCase
     public function testSaveAssociatedEmptySetWithAppendStrategyDoesNotAffectAssociatedRecordsOnUpdate(mixed $value): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $association = $articles->hasMany('Comments', [
-            'saveStrategy' => HasMany::SAVE_APPEND,
-        ]);
+        $association = $articles->hasMany('Comments', saveStrategy: HasMany::SAVE_APPEND);
 
         $entity = $articles->get(1, ...[
             'contain' => ['Comments'],
@@ -1315,9 +1290,7 @@ class HasManyTest extends TestCase
     public function testSaveAssociatedEmptySetWithReplaceStrategyDoesNotAffectAssociatedRecordsOnCreate(mixed $value): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $association = $articles->hasMany('Comments', [
-            'saveStrategy' => HasMany::SAVE_REPLACE,
-        ]);
+        $association = $articles->hasMany('Comments', saveStrategy: HasMany::SAVE_REPLACE);
 
         $comments = $association->find();
         $this->assertNotEmpty($comments);
@@ -1340,9 +1313,7 @@ class HasManyTest extends TestCase
     public function testSaveAssociatedEmptySetWithReplaceStrategyRemovesAssociatedRecordsOnUpdate(mixed $value): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $association = $articles->hasMany('Comments', [
-            'saveStrategy' => HasMany::SAVE_REPLACE,
-        ]);
+        $association = $articles->hasMany('Comments', saveStrategy: HasMany::SAVE_REPLACE);
 
         $entity = $articles->get(1, ...[
             'contain' => ['Comments'],
@@ -1687,7 +1658,7 @@ class HasManyTest extends TestCase
     public function testSaveReplaceSaveStrategyNotNullable(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $articles->hasMany('Comments', ['saveStrategy' => HasMany::SAVE_REPLACE]);
+        $articles->hasMany('Comments', saveStrategy: HasMany::SAVE_REPLACE);
 
         $article = $articles->newEntity([
             'title' => 'Bakeries are sky rocketing',
@@ -1725,7 +1696,7 @@ class HasManyTest extends TestCase
     public function testSaveReplaceSaveStrategyAdding(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $articles->hasMany('Comments', ['saveStrategy' => HasMany::SAVE_REPLACE]);
+        $articles->hasMany('Comments', saveStrategy: HasMany::SAVE_REPLACE);
 
         $article = $articles->newEntity([
             'title' => 'Bakeries are sky rocketing',
@@ -1771,14 +1742,15 @@ class HasManyTest extends TestCase
     public function testHasManyNonCascadingUnlinkDeleteUsesAssociationConditions(): void
     {
         $Articles = $this->getTableLocator()->get('Articles');
-        $Comments = $Articles->hasMany('Comments', [
-            'dependent' => true,
-            'cascadeCallbacks' => false,
-            'saveStrategy' => HasMany::SAVE_REPLACE,
-            'conditions' => [
+        $Comments = $Articles->hasMany(
+            'Comments',
+            conditions: [
                 'Comments.published' => 'Y',
             ],
-        ]);
+            dependent: true,
+            cascadeCallbacks: false,
+            saveStrategy: HasMany::SAVE_REPLACE,
+        );
 
         $article = $Articles->newEntity([
             'title' => 'Title',
@@ -1831,14 +1803,15 @@ class HasManyTest extends TestCase
     {
         $Authors = $this->getTableLocator()->get('Authors');
         $Authors->associations()->removeAll();
-        $Articles = $Authors->hasMany('Articles', [
-            'dependent' => false,
-            'cascadeCallbacks' => false,
-            'saveStrategy' => HasMany::SAVE_REPLACE,
-            'conditions' => [
+        $Articles = $Authors->hasMany(
+            'Articles',
+            conditions: [
                 'Articles.published' => 'Y',
             ],
-        ]);
+            dependent: false,
+            cascadeCallbacks: false,
+            saveStrategy: HasMany::SAVE_REPLACE,
+        );
 
         $author = $Authors->newEntity([
             'name' => 'Name',

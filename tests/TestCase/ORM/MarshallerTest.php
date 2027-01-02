@@ -75,9 +75,7 @@ class MarshallerTest extends TestCase
     {
         parent::setUp();
         $this->articles = $this->getTableLocator()->get('Articles');
-        $this->articles->belongsTo('Users', [
-            'foreignKey' => 'author_id',
-        ]);
+        $this->articles->belongsTo('Users', foreignKey: 'author_id');
         $this->articles->hasMany('Comments');
         $this->articles->belongsToMany('Tags');
 
@@ -341,9 +339,7 @@ class MarshallerTest extends TestCase
         $users = $this->getTableLocator()->get('Users');
         $articles = $this->getTableLocator()->get('Articles');
 
-        $users->hasOne('Articles', [
-            'foreignKey' => 'author_id',
-        ]);
+        $users->hasOne('Articles', foreignKey: 'author_id');
         $articles->getEventManager()->on('Model.beforeMarshal', function ($event, $data, $options): void {
             // Blank the association, so it doesn't become dirty.
             unset($data['not_a_real_field']);
@@ -501,7 +497,7 @@ class MarshallerTest extends TestCase
 
     public function testOneBelongsToManyLoadsOnlyMatchingCompositeKeys(): void
     {
-        $this->users->belongsToMany('ArticlesTags', ['targetForeignKey' => ['article_id', 'tag_id']]);
+        $this->users->belongsToMany('ArticlesTags', targetForeignKey: ['article_id', 'tag_id']);
         $this->articleTags->getEventManager()->on('Model.beforeFind', function (EventInterface $event, $query): void {
             $query->formatResults(function ($results) {
                 // Check the rows before the marshaller discards unrelated records.
@@ -2219,9 +2215,7 @@ class MarshallerTest extends TestCase
     {
         $this->getTableLocator()->clear();
         $articles = $this->getTableLocator()->get('Articles');
-        $articles->belongsToMany('Tags', [
-            'through' => 'SpecialTags',
-        ]);
+        $articles->belongsToMany('Tags', through: 'SpecialTags');
 
         $entity = $articles->get(1, ...['contain' => 'Tags']);
         $data = [
@@ -2246,9 +2240,7 @@ class MarshallerTest extends TestCase
     {
         $this->getTableLocator()->clear();
         $articles = $this->getTableLocator()->get('Articles');
-        $articles->belongsToMany('Tags', [
-            'through' => 'SpecialTags',
-        ]);
+        $articles->belongsToMany('Tags', through: 'SpecialTags');
 
         $entity = $articles->get(1, ...['contain' => 'Tags']);
         // Make only specific fields patchable, but not _joinData.
@@ -2280,9 +2272,7 @@ class MarshallerTest extends TestCase
     {
         $this->getTableLocator()->clear();
         $articles = $this->getTableLocator()->get('Articles');
-        $articles->belongsToMany('Tags', [
-            'through' => 'SpecialTags',
-        ]);
+        $articles->belongsToMany('Tags', through: 'SpecialTags');
 
         $entity = $articles->get(1);
         $data = [

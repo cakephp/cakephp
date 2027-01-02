@@ -22,6 +22,7 @@ use Cake\Database\ExpressionInterface;
 use Cake\Datasource\EntityInterface;
 use Cake\ORM\Association;
 use Cake\ORM\Association\Loader\SelectWithPivotLoader;
+use Cake\ORM\AssociationOptions;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
 use Cake\Utility\Hash;
@@ -40,11 +41,14 @@ use function Cake\Database\Expression\{equals, expr, identifier};
  * In this example 'Article' is the source table and 'Tags' is the target table.
  *
  * @template T of \Cake\ORM\Table
+ * @extends \Cake\ORM\Association<\Cake\ORM\Association\BelongsToManyOptions>
  * @mixin T
  * @method T getTarget() Gets the table instance for the target side of the association.
  */
 class BelongsToMany extends Association
 {
+    public const string OPTIONS_CLASS = BelongsToManyOptions::class;
+
     /**
      * Saving strategy that will only append to the links set
      */
@@ -1453,31 +1457,27 @@ class BelongsToMany extends Association
     }
 
     /**
-     * Parse extra options passed in the constructor.
-     *
-     * @param array<string, mixed> $options original list of options passed in constructor
+     * @inheritDoc
      */
-    protected function options(array $options): void
+    protected function options(AssociationOptions $options): void
     {
-        if (!empty($options['targetForeignKey'])) {
-            $this->setTargetForeignKey($options['targetForeignKey']);
+        if (!empty($options->targetForeignKey)) {
+            $this->setTargetForeignKey($options->targetForeignKey);
         }
-        if (!empty($options['joinTable'])) {
-            $this->junctionTableName($options['joinTable']);
+        if (!empty($options->joinTable)) {
+            $this->junctionTableName($options->joinTable);
         }
-        if (!empty($options['through'])) {
-            $this->setThrough($options['through']);
+        if (!empty($options->through)) {
+            $this->setThrough($options->through);
         }
-        if (!empty($options['saveStrategy'])) {
-            $this->setSaveStrategy($options['saveStrategy']);
+        if (!empty($options->saveStrategy)) {
+            $this->setSaveStrategy($options->saveStrategy);
         }
-        if (isset($options['sort'])) {
-            $this->setSort($options['sort']);
+        if ($options->sort !== null) {
+            $this->setSort($options->sort);
         }
-        if (isset($options['junctionProperty'])) {
-            assert(is_string($options['junctionProperty']), '`junctionProperty` must be a string');
-
-            $this->junctionProperty = $options['junctionProperty'];
+        if ($options->junctionProperty !== null) {
+            $this->junctionProperty = $options->junctionProperty;
         }
     }
 }

@@ -599,9 +599,10 @@ class LinkConstraintTest extends TestCase
     public function testDisabledForeignKeyAndSubQueryConditionsWithMustNotBeLinkedIsNotLinked(): void
     {
         $Articles = $this->getTableLocator()->get('Articles');
-        $Articles->hasOne('Comments', [
-            'foreignKey' => false,
-            'conditions' => function (QueryExpression $exp, SelectQuery $query): QueryExpression {
+        $Articles->hasOne(
+            'Comments',
+            foreignKey: false,
+            conditions: function (QueryExpression $exp, SelectQuery $query): QueryExpression {
                 $connection = $query->getConnection();
                 $subQuery = $connection
                     ->selectQuery(['RecentComments.id'])
@@ -612,7 +613,7 @@ class LinkConstraintTest extends TestCase
 
                 return $exp->add(['Comments.id' => $subQuery]);
             },
-        ]);
+        );
 
         $rulesChecker = $Articles->rulesChecker();
         $rulesChecker->addDelete(
@@ -630,9 +631,10 @@ class LinkConstraintTest extends TestCase
     public function testDisabledForeignKeyAndSubQueryConditionsWithMustNotBeLinkedIsLinked(): void
     {
         $Articles = $this->getTableLocator()->get('Articles');
-        $Articles->hasOne('Comments', [
-            'foreignKey' => false,
-            'conditions' => function (QueryExpression $exp, SelectQuery $query): QueryExpression {
+        $Articles->hasOne(
+            'Comments',
+            foreignKey: false,
+            conditions: function (QueryExpression $exp, SelectQuery $query): QueryExpression {
                 $connection = $query->getConnection();
                 $subQuery = $connection
                     ->selectQuery(['RecentComments.id'])
@@ -643,7 +645,7 @@ class LinkConstraintTest extends TestCase
 
                 return $exp->add(['Comments.id' => $subQuery]);
             },
-        ]);
+        );
 
         $rulesChecker = $Articles->rulesChecker();
         $rulesChecker->addDelete(
@@ -671,11 +673,12 @@ class LinkConstraintTest extends TestCase
     public function testConditionsWithMustNotBeLinkedIsNotLinked(): void
     {
         $Articles = $this->getTableLocator()->get('Articles');
-        $Articles->hasMany('Comments', [
-            'conditions' => [
+        $Articles->hasMany(
+            'Comments',
+            conditions: [
                 'Comments.published' => 'N',
             ],
-        ]);
+        );
 
         $rulesChecker = $Articles->rulesChecker();
         $rulesChecker->addDelete(
@@ -693,11 +696,12 @@ class LinkConstraintTest extends TestCase
     public function testConditionsWithMustNotBeLinkedIsLinked(): void
     {
         $Articles = $this->getTableLocator()->get('Articles');
-        $Articles->hasMany('Comments', [
-            'conditions' => [
+        $Articles->hasMany(
+            'Comments',
+            conditions: [
                 'Comments.published' => 'Y',
             ],
-        ]);
+        );
 
         $rulesChecker = $Articles->rulesChecker();
         $rulesChecker->addDelete(
@@ -725,9 +729,10 @@ class LinkConstraintTest extends TestCase
     public function testConditionsReferencingParentColumnWithMustNotBeLinkedIsNotLinked(): void
     {
         $Articles = $this->getTableLocator()->get('Articles');
-        $Articles->hasOne('Comments', [
-            'conditions' => ['Comments.published' => notEquals(identifier('Articles.published'))],
-        ]);
+        $Articles->hasOne(
+            'Comments',
+            conditions: ['Comments.published' => notEquals(identifier('Articles.published'))],
+        );
 
         $article = $Articles->save($Articles->newEntity([
             'user_id' => 1,
@@ -756,9 +761,7 @@ class LinkConstraintTest extends TestCase
     public function testConditionsReferencingParentColumnWithMustNotBeLinkedIsLinked(): void
     {
         $Articles = $this->getTableLocator()->get('Articles');
-        $Articles->hasOne('Comments', [
-            'conditions' => ['Comments.published' => identifier('Articles.published')],
-        ]);
+        $Articles->hasOne('Comments', conditions: ['Comments.published' => identifier('Articles.published')]);
 
         $rulesChecker = $Articles->rulesChecker();
         $rulesChecker->addDelete(
@@ -786,9 +789,7 @@ class LinkConstraintTest extends TestCase
     public function testFinderWithMustNotBeLinkedIsNotLinked(): void
     {
         $Comments = $this->getTableLocator()->get('Comments');
-        $Comments->belongsTo('Articles', [
-            'finder' => 'published',
-        ]);
+        $Comments->belongsTo('Articles', finder: 'published');
 
         $comment = $Comments->save($Comments->newEntity([
             'user_id' => 1,
@@ -817,9 +818,7 @@ class LinkConstraintTest extends TestCase
     public function testFinderWithMustNotBeLinkedIsLinked(): void
     {
         $Comments = $this->getTableLocator()->get('Comments');
-        $Comments->belongsTo('Articles', [
-            'finder' => 'published',
-        ]);
+        $Comments->belongsTo('Articles', finder: 'published');
 
         $rulesChecker = $Comments->rulesChecker();
         $rulesChecker->addDelete(

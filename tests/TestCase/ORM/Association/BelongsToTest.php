@@ -21,6 +21,7 @@ use Cake\Database\Exception\DatabaseException;
 use Cake\Database\TypeMap;
 use Cake\Event\Event;
 use Cake\ORM\Association\BelongsTo;
+use Cake\ORM\Association\BelongsToOptions;
 use Cake\ORM\Entity;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
@@ -94,9 +95,7 @@ class BelongsToTest extends TestCase
      */
     public function testSetForeignKey(): void
     {
-        $assoc = new BelongsTo('Companies', $this->client, [
-            'targetTable' => $this->company,
-        ]);
+        $assoc = new BelongsTo('Companies', $this->client, new BelongsToOptions(targetTable: $this->company));
         $this->assertSame('company_id', $assoc->getForeignKey());
         $this->assertSame($assoc, $assoc->setForeignKey('another_key'));
         $this->assertSame('another_key', $assoc->getForeignKey());
@@ -132,9 +131,7 @@ class BelongsToTest extends TestCase
     {
         $this->company->setTable('schema.companies');
         $this->client->setTable('schema.clients');
-        $assoc = new BelongsTo('Companies', $this->client, [
-            'targetTable' => $this->company,
-        ]);
+        $assoc = new BelongsTo('Companies', $this->client, new BelongsToOptions(targetTable: $this->company));
         $this->assertSame('company_id', $assoc->getForeignKey());
     }
 
@@ -173,11 +170,11 @@ class BelongsToTest extends TestCase
      */
     public function testAttachTo(): void
     {
-        $config = [
-            'foreignKey' => 'company_id',
-            'targetTable' => $this->company,
-            'conditions' => ['Companies.is_active' => true],
-        ];
+        $config = new BelongsToOptions(
+            foreignKey: 'company_id',
+            conditions: ['Companies.is_active' => true],
+            targetTable: $this->company,
+        );
         $association = new BelongsTo('Companies', $this->client, $config);
         $query = $this->client->selectQuery();
         $association->attachTo($query);
@@ -212,10 +209,7 @@ class BelongsToTest extends TestCase
      */
     public function testAttachToNoFields(): void
     {
-        $config = [
-            'targetTable' => $this->company,
-            'conditions' => ['Companies.is_active' => true],
-        ];
+        $config = new BelongsToOptions(conditions: ['Companies.is_active' => true], targetTable: $this->company);
         $query = $this->client->selectQuery();
         $association = new BelongsTo('Companies', $this->client, $config);
 
@@ -230,11 +224,11 @@ class BelongsToTest extends TestCase
     public function testAttachToMultiPrimaryKey(): void
     {
         $this->company->setPrimaryKey(['id', 'tenant_id']);
-        $config = [
-            'foreignKey' => ['company_id', 'company_tenant_id'],
-            'targetTable' => $this->company,
-            'conditions' => ['Companies.is_active' => true],
-        ];
+        $config = new BelongsToOptions(
+            foreignKey: ['company_id', 'company_tenant_id'],
+            conditions: ['Companies.is_active' => true],
+            targetTable: $this->company,
+        );
         $association = new BelongsTo('Companies', $this->client, $config);
         $query = $this->client->selectQuery();
         $association->attachTo($query);
@@ -271,11 +265,11 @@ class BelongsToTest extends TestCase
         $this->expectExceptionMessage('Cannot match provided foreignKey for `Companies`, got `(company_id)` but expected foreign key for `(id, tenant_id)`');
         $this->company->setPrimaryKey(['id', 'tenant_id']);
         $query = $this->client->selectQuery();
-        $config = [
-            'foreignKey' => 'company_id',
-            'targetTable' => $this->company,
-            'conditions' => ['Companies.is_active' => true],
-        ];
+        $config = new BelongsToOptions(
+            foreignKey: 'company_id',
+            conditions: ['Companies.is_active' => true],
+            targetTable: $this->company,
+        );
         $association = new BelongsTo('Companies', $this->client, $config);
         $association->attachTo($query);
     }
@@ -287,9 +281,7 @@ class BelongsToTest extends TestCase
     {
         /** @var \Cake\ORM\Table&\Mockery\MockInterface $mock */
         $mock = Mockery::mock(Table::class);
-        $config = [
-            'targetTable' => $mock,
-        ];
+        $config = new BelongsToOptions(targetTable: $mock);
         $mock->shouldReceive('find')->never();
         $mock->shouldReceive('delete')->never();
 
@@ -304,9 +296,7 @@ class BelongsToTest extends TestCase
     public function testSaveAssociatedOnlyEntities(): void
     {
         $spy = Mockery::spy(Table::class);
-        $config = [
-            'targetTable' => $spy,
-        ];
+        $config = new BelongsToOptions(targetTable: $spy);
 
         $entity = new Entity([
             'title' => 'A Title',
@@ -327,7 +317,7 @@ class BelongsToTest extends TestCase
      */
     public function testPropertyOption(): void
     {
-        $config = ['propertyName' => 'thing_placeholder'];
+        $config = new BelongsToOptions(propertyName: 'thing_placeholder');
         $association = new BelongsTo('Thing', $this->client, $config);
         $this->assertSame('thing_placeholder', $association->getProperty());
     }
@@ -337,9 +327,7 @@ class BelongsToTest extends TestCase
      */
     public function testPropertyNoPlugin(): void
     {
-        $config = [
-            'targetTable' => $this->company,
-        ];
+        $config = new BelongsToOptions(targetTable: $this->company);
         $association = new BelongsTo('Contacts.Companies', $this->client, $config);
         $this->assertSame('company', $association->getProperty());
     }
@@ -350,9 +338,7 @@ class BelongsToTest extends TestCase
      */
     public function testAttachToBeforeFind(): void
     {
-        $config = [
-            'targetTable' => $this->company,
-        ];
+        $config = new BelongsToOptions(targetTable: $this->company);
         $called = false;
         $this->company->getEventManager()->on('Model.beforeFind', function ($event, $query, $options) use (&$called): void {
             $this->assertInstanceOf(Event::class, $event);
@@ -371,9 +357,7 @@ class BelongsToTest extends TestCase
      */
     public function testAttachToBeforeFindExtraOptions(): void
     {
-        $config = [
-            'targetTable' => $this->company,
-        ];
+        $config = new BelongsToOptions(targetTable: $this->company);
         $called = false;
         $this->company->getEventManager()->on('Model.beforeFind', function ($event, $query, $options) use (&$called): void {
             $this->assertSame('more', $options['something']);

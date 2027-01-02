@@ -68,10 +68,7 @@ class AssociationProxyTest extends TestCase
     public function testFindEmptyConditions(): void
     {
         $table = $this->getTableLocator()->get('Users');
-        $table->hasMany('Articles', [
-            'foreignKey' => 'author_id',
-            'conditions' => [],
-        ]);
+        $table->hasMany('Articles', foreignKey: 'author_id', conditions: []);
         $query = $table->Articles->find('list', limit: 2);
         $this->assertCount(2, $query->all());
     }
@@ -83,7 +80,7 @@ class AssociationProxyTest extends TestCase
     {
         $articles = $this->getTableLocator()->get('articles');
         $comments = $this->getTableLocator()->get('comments');
-        $articles->hasMany('comments', ['conditions' => ['published' => 'Y']]);
+        $articles->hasMany('comments', conditions: ['published' => 'Y']);
         $articles->comments->updateAll(['comment' => 'changed'], ['article_id' => 1]);
         $changed = $comments->find()->where(['comment' => 'changed'])->count();
         $this->assertSame(3, $changed);
@@ -117,7 +114,7 @@ class AssociationProxyTest extends TestCase
     {
         $articles = $this->getTableLocator()->get('articles');
         $comments = $this->getTableLocator()->get('comments');
-        $articles->hasMany('comments', ['conditions' => ['published' => 'Y']]);
+        $articles->hasMany('comments', conditions: ['published' => 'Y']);
         $articles->comments->deleteAll(['article_id' => 1]);
         $remaining = $comments->find()->where(['article_id' => 1])->count();
         $this->assertSame(1, $remaining);
@@ -183,9 +180,7 @@ class AssociationProxyTest extends TestCase
     {
         $articles = $this->getTableLocator()->get('articles');
         $spy = Mockery::spy(Table::class);
-        $articles->belongsTo('authors', [
-            'targetTable' => $spy,
-        ]);
+        $articles->belongsTo('authors', targetTable: $spy);
 
         $articles->authors->crazy('a', 'b');
 

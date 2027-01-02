@@ -54,9 +54,7 @@ class CounterCacheCommandTest extends TestCase
             'connection' => $connection,
         ]);
 
-        $comments->belongsTo('Users', [
-            'foreignKey' => 'user_id',
-        ]);
+        $comments->belongsTo('Users', foreignKey: 'user_id');
 
         $comments->addBehavior('CounterCache', [
             'Users' => ['comment_count'],

@@ -23,6 +23,7 @@ use Cake\Datasource\EntityInterface;
 use Cake\Datasource\InvalidPropertyInterface;
 use Cake\ORM\Association;
 use Cake\ORM\Association\Loader\SelectLoader;
+use Cake\ORM\AssociationOptions;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
 use Closure;
@@ -37,11 +38,14 @@ use function Cake\Database\Expression\expr;
  * An example of a HasMany association would be Author has many Articles.
  *
  * @template T of \Cake\ORM\Table
+ * @extends \Cake\ORM\Association<\Cake\ORM\Association\HasManyOptions>
  * @mixin T
  * @method T getTarget() Gets the table instance for the target side of the association.
  */
 class HasMany extends Association
 {
+    public const string OPTIONS_CLASS = HasManyOptions::class;
+
     /**
      * Order in which target records should be returned
      *
@@ -639,17 +643,15 @@ class HasMany extends Association
     }
 
     /**
-     * Parse extra options passed in the constructor.
-     *
-     * @param array<string, mixed> $options original list of options passed in constructor
+     * @inheritDoc
      */
-    protected function options(array $options): void
+    protected function options(AssociationOptions $options): void
     {
-        if (!empty($options['saveStrategy'])) {
-            $this->setSaveStrategy($options['saveStrategy']);
+        if (!empty($options->saveStrategy)) {
+            $this->setSaveStrategy($options->saveStrategy);
         }
-        if (isset($options['sort'])) {
-            $this->setSort($options['sort']);
+        if ($options->sort !== null) {
+            $this->setSort($options->sort);
         }
     }
 

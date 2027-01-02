@@ -491,10 +491,7 @@ class RulesCheckerIntegrationTest extends TestCase
             'name' => 'A Category',
         ]);
         $table = $this->getTableLocator()->get('Categories');
-        $table->belongsTo('Categories', [
-            'foreignKey' => 'parent_id',
-            'bindingKey' => 'id',
-        ]);
+        $table->belongsTo('Categories', foreignKey: 'parent_id', bindingKey: 'id');
         $rules = $table->rulesChecker();
         $rules->add($rules->existsIn('parent_id', 'Categories'));
         $this->assertTrue($table->checkRules($entity, RulesChecker::CREATE));
@@ -511,10 +508,7 @@ class RulesCheckerIntegrationTest extends TestCase
         ]);
 
         $table = $this->getTableLocator()->get('Articles');
-        $table->belongsTo('Authors', [
-            'bindingKey' => 'name',
-            'foreignKey' => 'title',
-        ]);
+        $table->belongsTo('Authors', foreignKey: 'title', bindingKey: 'name');
         $rules = $table->rulesChecker();
         $rules->add($rules->existsIn('title', 'Authors'));
 
@@ -1274,9 +1268,7 @@ class RulesCheckerIntegrationTest extends TestCase
         ]);
 
         $table = $this->getTableLocator()->get('Articles');
-        $table->belongsTo('Authors', [
-            'conditions' => ['Authors.name' => notEquals('mariano')],
-        ]);
+        $table->belongsTo('Authors', conditions: ['Authors.name' => notEquals('mariano')]);
         $rules = $table->rulesChecker();
         $rules->add($rules->existsIn('author_id', 'Authors'));
 

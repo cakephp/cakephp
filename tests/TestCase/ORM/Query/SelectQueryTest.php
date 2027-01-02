@@ -216,7 +216,7 @@ class SelectQueryTest extends TestCase
     public function testContainResultFetchingOneLevel(string $strategy): void
     {
         $table = $this->getTableLocator()->get('articles', ['table' => 'articles']);
-        $table->belongsTo('authors', ['strategy' => $strategy]);
+        $table->belongsTo('authors', strategy: $strategy);
 
         $query = new SelectQuery($table);
         $results = $query->select()
@@ -273,11 +273,7 @@ class SelectQueryTest extends TestCase
     {
         $table = $this->getTableLocator()->get('authors');
         $this->getTableLocator()->get('articles');
-        $table->hasMany('articles', [
-            'propertyName' => 'articles',
-            'strategy' => $strategy,
-            'sort' => ['articles.id' => 'asc'],
-        ]);
+        $table->hasMany('articles', propertyName: 'articles', strategy: $strategy, sort: ['articles.id' => 'asc']);
         $query = new SelectQuery($table);
 
         $results = $query->select()
@@ -350,11 +346,7 @@ class SelectQueryTest extends TestCase
     {
         $table = $this->getTableLocator()->get('authors');
         $this->getTableLocator()->get('articles');
-        $table->hasMany('articles', [
-            'property' => 'articles',
-            'strategy' => $strategy,
-            'sort' => ['articles.id' => 'asc'],
-        ]);
+        $table->hasMany('articles', propertyName: 'articles', strategy: $strategy, sort: ['articles.id' => 'asc']);
         $query = new SelectQuery($table);
 
         $query = $query->select()
@@ -379,7 +371,7 @@ class SelectQueryTest extends TestCase
     {
         $table = $this->getTableLocator()->get('authors');
         $this->getTableLocator()->get('articles');
-        $table->hasMany('articles', ['propertyName' => 'articles'] + compact('strategy'));
+        $table->hasMany('articles', propertyName: 'articles', strategy: $strategy);
 
         $query = new SelectQuery($table);
         $results = $query->select()
@@ -429,11 +421,7 @@ class SelectQueryTest extends TestCase
     {
         $table = $this->getTableLocator()->get('authors');
         $article = $this->getTableLocator()->get('articles');
-        $table->hasMany('articles', [
-            'propertyName' => 'articles',
-            'strategy' => $strategy,
-            'sort' => ['articles.id' => 'asc'],
-        ]);
+        $table->hasMany('articles', propertyName: 'articles', strategy: $strategy, sort: ['articles.id' => 'asc']);
         $article->belongsTo('authors');
         $query = new SelectQuery($table);
 
@@ -503,10 +491,7 @@ class SelectQueryTest extends TestCase
         $article = $this->getTableLocator()->get('articles');
         $this->getTableLocator()->get('posts');
 
-        $author->hasMany('posts', [
-            'sort' => ['posts.id' => 'ASC'],
-            'strategy' => $strategy,
-        ]);
+        $author->hasMany('posts', strategy: $strategy, sort: ['posts.id' => 'ASC']);
         $article->belongsTo('authors');
 
         $query = new SelectQuery($article);
@@ -608,10 +593,7 @@ class SelectQueryTest extends TestCase
         $this->getTableLocator()->get('ArticlesTags', [
             'table' => 'articles_tags',
         ]);
-        $table->belongsToMany('Tags', [
-            'strategy' => $strategy,
-            'sort' => 'tag_id',
-        ]);
+        $table->belongsToMany('Tags', strategy: $strategy, sort: 'tag_id');
         $query = new UnhydratedSelectQuery($table);
 
         $results = $query->select()->contain('Tags')->toArray();
@@ -1273,9 +1255,7 @@ class SelectQueryTest extends TestCase
     {
         $table = $this->getTableLocator()->get('authors');
         $this->getTableLocator()->get('articles');
-        $table->hasMany('articles', [
-            'sort' => ['articles.id' => 'asc'],
-        ]);
+        $table->hasMany('articles', sort: ['articles.id' => 'asc']);
         $query = new SelectQuery($table);
         $results = $query->select()
             ->contain('articles')
@@ -1436,7 +1416,7 @@ class SelectQueryTest extends TestCase
     {
         $table = $this->getTableLocator()->get('articles');
         $this->getTableLocator()->get('authors');
-        $table->belongsTo('authors', ['strategy' => $strategy]);
+        $table->belongsTo('authors', strategy: $strategy);
 
         $query = new SelectQuery($table);
         $results = $query->select()
@@ -1459,10 +1439,8 @@ class SelectQueryTest extends TestCase
     {
         $table = $this->getTableLocator()->get('authors');
         $article = $this->getTableLocator()->get('articles');
-        $table->hasMany('articles', [
-            'sort' => ['articles.id' => 'asc'],
-        ]);
-        $article->belongsTo('authors', ['strategy' => $strategy]);
+        $table->hasMany('articles', sort: ['articles.id' => 'asc']);
+        $article->belongsTo('authors', strategy: $strategy);
         $query = new SelectQuery($table);
 
         $results = $query->select()
@@ -1518,9 +1496,7 @@ class SelectQueryTest extends TestCase
         $this->getTableLocator()->get('articles', [
             'entityClass' => '\\' . $articleEntity,
         ]);
-        $table->hasMany('articles', [
-            'sort' => ['articles.id' => 'asc'],
-        ]);
+        $table->hasMany('articles', sort: ['articles.id' => 'asc']);
         $query = new SelectQuery($table);
         $results = $query->select()
             ->contain('articles')
@@ -2091,10 +2067,7 @@ class SelectQueryTest extends TestCase
     public function testContainBelongsToWithDifferentTargetAliasCastsFields(): void
     {
         $comments = $this->getTableLocator()->get('Comments');
-        $comments->belongsTo('Commenters', [
-            'targetTable' => $this->getTableLocator()->get('Users'),
-            'foreignKey' => 'user_id',
-        ]);
+        $comments->belongsTo('Commenters', foreignKey: 'user_id', targetTable: $this->getTableLocator()->get('Users'));
 
         $query = $comments->find()
             ->contain('Commenters')
@@ -2223,9 +2196,7 @@ class SelectQueryTest extends TestCase
     public function testContainAssociationWithEmptyConditions(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $articles->belongsTo('Authors', [
-            'conditions' => fn($exp, $query) => $exp,
-        ]);
+        $articles->belongsTo('Authors', conditions: fn($exp, $query) => $exp);
         $query = $articles->find('all')->contain(['Authors']);
         $result = $query->toArray();
         $this->assertCount(3, $result);
@@ -2654,10 +2625,7 @@ class SelectQueryTest extends TestCase
     public function testCustomFinderInBelongsTo(): void
     {
         $table = $this->getTableLocator()->get('ArticlesTags');
-        $table->belongsTo('Articles', [
-            'className' => ArticlesTable::class,
-            'finder' => 'published',
-        ]);
+        $table->belongsTo('Articles', className: ArticlesTable::class, finder: 'published');
         $result = $table->find()->contain('Articles');
         $this->assertCount(4, $result->all()->extract('article')->filter()->toArray());
         $table->Articles->updateAll(['published' => 'N'], ['1 = 1']);
@@ -3070,8 +3038,8 @@ class SelectQueryTest extends TestCase
     public function testRepeatedAssociationAliases(string $strategy): void
     {
         $table = $this->getTableLocator()->get('ArticlesTags');
-        $table->belongsTo('Articles', ['strategy' => $strategy]);
-        $table->belongsTo('Tags', ['strategy' => $strategy]);
+        $table->belongsTo('Articles', strategy: $strategy);
+        $table->belongsTo('Tags', strategy: $strategy);
         $this->getTableLocator()->get('Tags')->belongsToMany('Articles');
         $results = $table
             ->find()
@@ -3093,7 +3061,7 @@ class SelectQueryTest extends TestCase
     public function testAssociationKeyPresent(): void
     {
         $table = $this->getTableLocator()->get('Articles');
-        $table->hasOne('ArticlesTags', ['strategy' => 'select']);
+        $table->hasOne('ArticlesTags', strategy: 'select');
         $article = $table->find()->where(['id' => 3])
             ->enableHydration(false)
             ->contain('ArticlesTags')
@@ -3280,10 +3248,7 @@ class SelectQueryTest extends TestCase
     public function testContainFinderBelongsTo(): void
     {
         $table = $this->getTableLocator()->get('Articles');
-        $table->belongsTo(
-            'Authors',
-            ['className' => AuthorsTable::class],
-        );
+        $table->belongsTo('Authors', className: AuthorsTable::class);
         $authorId = 1;
 
         $resultWithoutAuthor = $table->find('all')
@@ -3312,10 +3277,7 @@ class SelectQueryTest extends TestCase
     public function testContainFinderHasMany(): void
     {
         $table = $this->getTableLocator()->get('Authors');
-        $table->hasMany(
-            'Articles',
-            ['className' => ArticlesTable::class],
-        );
+        $table->hasMany('Articles', className: ArticlesTable::class);
 
         $newArticle = $table->newEntity([
             'author_id' => 1,
@@ -3397,10 +3359,7 @@ class SelectQueryTest extends TestCase
     public function testContainFinderHasManyClosure(): void
     {
         $table = $this->getTableLocator()->get('Authors');
-        $table->hasMany(
-            'Articles',
-            ['className' => ArticlesTable::class],
-        );
+        $table->hasMany('Articles', className: ArticlesTable::class);
 
         $newArticle = $table->newEntity([
             'author_id' => 1,
@@ -3463,9 +3422,7 @@ class SelectQueryTest extends TestCase
     public function testContainWithStrategyOverride(): void
     {
         $table = $this->getTableLocator()->get('Articles');
-        $table->belongsTo('Authors', [
-            'joinType' => 'INNER',
-        ]);
+        $table->belongsTo('Authors', joinType: 'INNER');
         $articles = $table->find()
             ->contain([
                 'Authors' => [
@@ -4269,21 +4226,12 @@ class SelectQueryTest extends TestCase
     {
         $comments = $this->getTableLocator()->get('Comments');
 
-        $comments->belongsTo('Authors', [
-            'className' => 'Authors',
-            'foreignKey' => 'user_id',
-        ]);
+        $comments->belongsTo('Authors', className: 'Authors', foreignKey: 'user_id');
 
         $comments
-            ->belongsTo('Articles', [
-                'className' => 'Articles',
-                'foreignKey' => 'article_id',
-            ])
+            ->belongsTo('Articles', className: 'Articles', foreignKey: 'article_id')
             ->getTarget()
-            ->belongsTo('Authors', [
-                'className' => 'Authors',
-                'foreignKey' => 'author_id',
-            ]);
+            ->belongsTo('Authors', className: 'Authors', foreignKey: 'author_id');
 
         $result = $comments->unhydratedFind()
             ->contain('Authors')
@@ -4299,21 +4247,12 @@ class SelectQueryTest extends TestCase
     {
         $comments = $this->getTableLocator()->get('Comments');
 
-        $comments->belongsTo('Authors', [
-            'className' => 'Authors',
-            'foreignKey' => 'user_id',
-        ]);
+        $comments->belongsTo('Authors', className: 'Authors', foreignKey: 'user_id');
 
         $comments
-            ->belongsTo('Articles', [
-                'className' => 'Articles',
-                'foreignKey' => 'article_id',
-            ])
+            ->belongsTo('Articles', className: 'Articles', foreignKey: 'article_id')
             ->getTarget()
-            ->belongsTo('Authors', [
-                'className' => 'Authors',
-                'foreignKey' => 'author_id',
-            ]);
+            ->belongsTo('Authors', className: 'Authors', foreignKey: 'author_id');
 
         $this->expectException(AssertionError::class);
         $this->expectExceptionMessage('You cannot join with `Articles.Authors` because it conflicts with the existing `Authors` join.');
@@ -4328,21 +4267,12 @@ class SelectQueryTest extends TestCase
     {
         $comments = $this->getTableLocator()->get('Comments');
 
-        $comments->belongsTo('Authors', [
-            'className' => 'Authors',
-            'foreignKey' => 'user_id',
-        ]);
+        $comments->belongsTo('Authors', className: 'Authors', foreignKey: 'user_id');
 
         $comments
-            ->belongsTo('Articles', [
-                'className' => 'Articles',
-                'foreignKey' => 'article_id',
-            ])
+            ->belongsTo('Articles', className: 'Articles', foreignKey: 'article_id')
             ->getTarget()
-            ->belongsTo('Authors', [
-                'className' => 'Authors',
-                'foreignKey' => 'author_id',
-            ]);
+            ->belongsTo('Authors', className: 'Authors', foreignKey: 'author_id');
 
         $this->expectException(AssertionError::class);
         $this->expectExceptionMessage('You cannot join with `Articles.Authors` because it conflicts with the existing `Authors` join.');

@@ -130,12 +130,13 @@ class CompositeKeysTest extends TestCase
     public function testHasManyEager(string $strategy): void
     {
         $table = $this->getTableLocator()->get('SiteAuthors');
-        $table->hasMany('SiteArticles', [
-            'propertyName' => 'articles',
-            'strategy' => $strategy,
-            'sort' => ['SiteArticles.id' => 'asc'],
-            'foreignKey' => ['author_id', 'site_id'],
-        ]);
+        $table->hasMany(
+            'SiteArticles',
+            foreignKey: ['author_id', 'site_id'],
+            propertyName: 'articles',
+            strategy: $strategy,
+            sort: ['SiteArticles.id' => 'asc'],
+        );
         $query = new SelectQuery($table);
 
         $results = $query->select()
@@ -205,15 +206,16 @@ class CompositeKeysTest extends TestCase
     {
         $articles = $this->getTableLocator()->get('SiteArticles');
         $tags = $this->getTableLocator()->get('SiteTags');
-        $articles->belongsToMany('SiteTags', [
-            'strategy' => $strategy,
-            'targetTable' => $tags,
-            'propertyName' => 'tags',
-            'through' => 'SiteArticlesTags',
-            'sort' => ['SiteTags.id' => 'asc'],
-            'foreignKey' => ['article_id', 'site_id'],
-            'targetForeignKey' => ['tag_id', 'site_id'],
-        ]);
+        $articles->belongsToMany(
+            'SiteTags',
+            foreignKey: ['article_id', 'site_id'],
+            propertyName: 'tags',
+            strategy: $strategy,
+            targetTable: $tags,
+            sort: ['SiteTags.id' => 'asc'],
+            targetForeignKey: ['tag_id', 'site_id'],
+            through: 'SiteArticlesTags',
+        );
         $query = new SelectQuery($articles);
 
         $results = $query->select()->contain('SiteTags')->enableHydration(false)->toArray();
@@ -289,11 +291,12 @@ class CompositeKeysTest extends TestCase
     public function testBelongsToEager(string $strategy): void
     {
         $table = $this->getTableLocator()->get('SiteArticles');
-        $table->belongsTo('SiteAuthors', [
-            'propertyName' => 'author',
-            'strategy' => $strategy,
-            'foreignKey' => ['author_id', 'site_id'],
-        ]);
+        $table->belongsTo(
+            'SiteAuthors',
+            foreignKey: ['author_id', 'site_id'],
+            propertyName: 'author',
+            strategy: $strategy,
+        );
         $query = new SelectQuery($table);
         $results = $query->select()
             ->where(['SiteArticles.id' => in([1, 2])])
@@ -336,11 +339,12 @@ class CompositeKeysTest extends TestCase
     public function testBelongsToEagerWithNullForeignKeyPart(string $strategy): void
     {
         $table = $this->getTableLocator()->get('SiteArticles');
-        $table->belongsTo('SiteAuthors', [
-            'propertyName' => 'author',
-            'strategy' => $strategy,
-            'foreignKey' => ['author_id', 'site_id'],
-        ]);
+        $table->belongsTo(
+            'SiteAuthors',
+            foreignKey: ['author_id', 'site_id'],
+            propertyName: 'author',
+            strategy: $strategy,
+        );
         $table->updateAll(['author_id' => null], ['id' => 2]);
 
         $results = $table->find()
@@ -368,12 +372,13 @@ class CompositeKeysTest extends TestCase
     public function testBelongsToEagerWithNullAndEmptyForeignKeyPart(string $strategy): void
     {
         $table = $this->getTableLocator()->get('SiteArticles');
-        $table->belongsTo('SiteAuthors', [
-            'propertyName' => 'author',
-            'strategy' => $strategy,
-            'foreignKey' => ['title', 'site_id'],
-            'bindingKey' => ['name', 'site_id'],
-        ]);
+        $table->belongsTo(
+            'SiteAuthors',
+            foreignKey: ['title', 'site_id'],
+            bindingKey: ['name', 'site_id'],
+            propertyName: 'author',
+            strategy: $strategy,
+        );
         $table->SiteAuthors->updateAll(['name' => ''], ['id' => 1]);
         $table->updateAll(['title' => ''], ['id' => 1]);
         $table->updateAll(['title' => null], ['id' => 4]);
@@ -403,12 +408,13 @@ class CompositeKeysTest extends TestCase
         );
 
         $table = $this->getTableLocator()->get('SiteAuthors');
-        $table->hasMany('SiteArticles', [
-            'propertyName' => 'articles',
-            'strategy' => 'subquery',
-            'sort' => ['SiteArticles.id' => 'asc'],
-            'foreignKey' => ['author_id', 'site_id'],
-        ]);
+        $table->hasMany(
+            'SiteArticles',
+            foreignKey: ['author_id', 'site_id'],
+            propertyName: 'articles',
+            strategy: 'subquery',
+            sort: ['SiteArticles.id' => 'asc'],
+        );
 
         $query = $table->find();
         $results = $query
@@ -443,15 +449,16 @@ class CompositeKeysTest extends TestCase
 
         $articles = $this->getTableLocator()->get('SiteArticles');
         $tags = $this->getTableLocator()->get('SiteTags');
-        $articles->belongsToMany('SiteTags', [
-            'strategy' => 'subquery',
-            'targetTable' => $tags,
-            'propertyName' => 'tags',
-            'through' => 'SiteArticlesTags',
-            'sort' => ['SiteTags.id' => 'asc'],
-            'foreignKey' => ['article_id', 'site_id'],
-            'targetForeignKey' => ['tag_id', 'site_id'],
-        ]);
+        $articles->belongsToMany(
+            'SiteTags',
+            foreignKey: ['article_id', 'site_id'],
+            propertyName: 'tags',
+            strategy: 'subquery',
+            targetTable: $tags,
+            sort: ['SiteTags.id' => 'asc'],
+            targetForeignKey: ['tag_id', 'site_id'],
+            through: 'SiteArticlesTags',
+        );
 
         $query = $articles->find();
         $results = $query
@@ -485,12 +492,13 @@ class CompositeKeysTest extends TestCase
         );
 
         $table = $this->getTableLocator()->get('SiteAuthors');
-        $table->hasMany('SiteArticles', [
-            'propertyName' => 'articles',
-            'strategy' => 'subquery',
-            'sort' => ['SiteArticles.id' => 'asc'],
-            'foreignKey' => ['author_id', 'site_id'],
-        ]);
+        $table->hasMany(
+            'SiteArticles',
+            foreignKey: ['author_id', 'site_id'],
+            propertyName: 'articles',
+            strategy: 'subquery',
+            sort: ['SiteArticles.id' => 'asc'],
+        );
 
         $query = $table->find();
         $results = $query
@@ -528,15 +536,16 @@ class CompositeKeysTest extends TestCase
 
         $articles = $this->getTableLocator()->get('SiteArticles');
         $tags = $this->getTableLocator()->get('SiteTags');
-        $articles->belongsToMany('SiteTags', [
-            'strategy' => 'subquery',
-            'targetTable' => $tags,
-            'propertyName' => 'tags',
-            'through' => 'SiteArticlesTags',
-            'sort' => ['SiteTags.id' => 'asc'],
-            'foreignKey' => ['article_id', 'site_id'],
-            'targetForeignKey' => ['tag_id', 'site_id'],
-        ]);
+        $articles->belongsToMany(
+            'SiteTags',
+            foreignKey: ['article_id', 'site_id'],
+            propertyName: 'tags',
+            strategy: 'subquery',
+            targetTable: $tags,
+            sort: ['SiteTags.id' => 'asc'],
+            targetForeignKey: ['tag_id', 'site_id'],
+            through: 'SiteArticlesTags',
+        );
 
         $query = $articles->find();
         $results = $query
@@ -566,11 +575,12 @@ class CompositeKeysTest extends TestCase
     public function testHasOneEager(string $strategy): void
     {
         $table = $this->getTableLocator()->get('SiteAuthors');
-        $table->hasOne('SiteArticles', [
-            'propertyName' => 'first_article',
-            'strategy' => $strategy,
-            'foreignKey' => ['author_id', 'site_id'],
-        ]);
+        $table->hasOne(
+            'SiteArticles',
+            foreignKey: ['author_id', 'site_id'],
+            propertyName: 'first_article',
+            strategy: $strategy,
+        );
         $query = new SelectQuery($table);
         $results = $query->select()
             ->where(['SiteAuthors.id' => in([1, 3])])
@@ -667,10 +677,7 @@ class CompositeKeysTest extends TestCase
     public function testDeleteDependent(): void
     {
         $table = $this->getTableLocator()->get('SiteAuthors');
-        $table->hasMany('SiteArticles', [
-            'foreignKey' => ['author_id', 'site_id'],
-            'dependent' => true,
-        ]);
+        $table->hasMany('SiteArticles', foreignKey: ['author_id', 'site_id'], dependent: true);
 
         $entity = $table->get([3, 2]);
         $table->delete($entity);
@@ -692,13 +699,14 @@ class CompositeKeysTest extends TestCase
         $articles = $this->getTableLocator()->get('SiteArticles');
         $articles->setEntityClass(OpenArticleEntity::class);
         $tags = $this->getTableLocator()->get('SiteTags');
-        $articles->belongsToMany('SiteTags', [
-            'targetTable' => $tags,
-            'propertyName' => 'tags',
-            'through' => 'SiteArticlesTags',
-            'foreignKey' => ['article_id', 'site_id'],
-            'targetForeignKey' => ['tag_id', 'site_id'],
-        ]);
+        $articles->belongsToMany(
+            'SiteTags',
+            foreignKey: ['article_id', 'site_id'],
+            propertyName: 'tags',
+            targetTable: $tags,
+            targetForeignKey: ['tag_id', 'site_id'],
+            through: 'SiteArticlesTags',
+        );
 
         $data = [
             'title' => 'Haz tags',
@@ -864,9 +872,7 @@ class CompositeKeysTest extends TestCase
     public function testLoadInto(): void
     {
         $table = $this->getTableLocator()->get('SiteAuthors');
-        $table->hasMany('SiteArticles', [
-            'foreignKey' => ['author_id', 'site_id'],
-        ]);
+        $table->hasMany('SiteArticles', foreignKey: ['author_id', 'site_id']);
 
         $author = $table->get([1, 1]);
         $result = $table->loadInto($author, ['SiteArticles']);
@@ -884,9 +890,7 @@ class CompositeKeysTest extends TestCase
     public function testLoadIntoWithBelongsTo(): void
     {
         $table = $this->getTableLocator()->get('SiteArticles');
-        $table->belongsTo('SiteAuthors', [
-            'foreignKey' => ['author_id', 'site_id'],
-        ]);
+        $table->belongsTo('SiteAuthors', foreignKey: ['author_id', 'site_id']);
 
         $author = $table->get([2, 2]);
         $result = $table->loadInto($author, ['SiteAuthors']);
@@ -904,9 +908,7 @@ class CompositeKeysTest extends TestCase
     public function testLoadIntoMany(): void
     {
         $table = $this->getTableLocator()->get('SiteAuthors');
-        $table->hasMany('SiteArticles', [
-            'foreignKey' => ['author_id', 'site_id'],
-        ]);
+        $table->hasMany('SiteArticles', foreignKey: ['author_id', 'site_id']);
 
         /** @var \Cake\Datasource\EntityInterface[] $authors */
         $authors = $table->find()->toArray();
@@ -938,11 +940,12 @@ class CompositeKeysTest extends TestCase
         }
 
         $articles = $this->getTableLocator()->get('SiteArticles');
-        $articles->belongsToMany('SiteTags', [
-            'through' => 'SiteArticlesTags',
-            'foreignKey' => ['article_id', 'site_id'],
-            'targetForeignKey' => ['tag_id', 'site_id'],
-        ]);
+        $articles->belongsToMany(
+            'SiteTags',
+            foreignKey: ['article_id', 'site_id'],
+            targetForeignKey: ['tag_id', 'site_id'],
+            through: 'SiteArticlesTags',
+        );
 
         $query = $articles->find()
             ->enableHydration(false)
