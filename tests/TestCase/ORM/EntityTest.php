@@ -17,7 +17,9 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\ORM;
 
 use Cake\Datasource\Attribute\Guarded;
+use Cake\Datasource\Attribute\Hidden;
 use Cake\Datasource\Attribute\Patchable;
+use Cake\Datasource\Attribute\Virtual;
 use Cake\Datasource\Exception\MissingPropertyException;
 use Cake\ORM\Entity;
 use Cake\TestSuite\TestCase;
@@ -1149,6 +1151,96 @@ class EntityTest extends TestCase
     }
 
     /**
+     * Hidden attributes and configured fields are excluded from array and JSON exports.
+     */
+    public function testHiddenAttributeIsExcludedFromExports(): void
+    {
+        $entity = new class (['title' => 'Article', 'secret' => 'example', 'internal_note' => 'Internal']) extends Entity {
+            protected array $hidden = ['internal_note'];
+
+            #[Hidden]
+            public protected(set) string $secret;
+        };
+
+        $this->assertSame(['internal_note', 'secret'], $entity->getHidden());
+        $this->assertSame(['title'], $entity->getVisible());
+        $this->assertSame(['title' => 'Article'], $entity->toArray());
+        $this->assertSame('{"title":"Article"}', json_encode($entity, JSON_THROW_ON_ERROR));
+        $this->assertSame('example', $entity->get('secret'));
+    }
+
+    public function testHiddenPrivateParentFieldStaysHiddenAfterHydration(): void
+    {
+        $user = new class (
+            ['username' => 'Ada', 'internalCode' => 'Internal'],
+            ['markClean' => true, 'useSetters' => false],
+        ) extends ProtectedUser {
+        };
+
+        $this->assertSame('Internal', $user->get('internalCode'));
+        $this->assertSame(['username' => 'Ada'], $user->toArray());
+        $this->assertSame('{"username":"Ada"}', json_encode($user, JSON_THROW_ON_ERROR));
+    }
+
+    /**
+     * A redeclared property keeps the parent's Hidden attribute.
+     */
+    public function testHiddenAttributeAppliesToARedeclaredProperty(): void
+    {
+        $article = new class (['title' => 'Article', 'internalNote' => 'Internal']) extends PatchableArticle {
+            public protected(set) string $internalNote;
+        };
+
+        $this->assertSame(['internalNote'], $article->getHidden());
+        $this->assertSame(['title' => 'Article'], $article->toArray());
+        $this->assertSame('{"title":"Article"}', json_encode($article, JSON_THROW_ON_ERROR));
+        $this->assertSame('Internal', $article->get('internalNote'));
+    }
+
+    /**
+     * Runtime hidden lists can merge with or replace attribute defaults per instance.
+     */
+    public function testHiddenAttributeSupportsRuntimeOverrides(): void
+    {
+        $entity = new class (['secret' => 'example', 'note' => 'Internal']) extends Entity {
+            #[Hidden]
+            public protected(set) string $secret;
+        };
+        $untouched = clone $entity;
+
+        $entity->setHidden(['note'], true);
+        $this->assertSame(['secret', 'note'], $entity->getHidden());
+
+        $entity->setHidden([]);
+        $this->assertSame([], $entity->getHidden());
+
+        $entity->setHidden(['note'], true);
+        $this->assertSame(['secret' => 'example'], $entity->toArray());
+        $this->assertSame(['note' => 'Internal'], $untouched->toArray());
+    }
+
+    /**
+     * Overriding one attribute default preserves the other on each instance.
+     */
+    public function testHiddenAndPatchableOverridesAreIndependent(): void
+    {
+        $article = new PatchableArticle(['internalNote' => 'Internal']);
+        $article->setPatchable(['*'], true);
+        $copy = clone $article;
+        $copy->setHidden([])->clean();
+
+        $this->assertTrue($copy->isPatchable('body'));
+        $this->assertFalse($copy->isPatchable('id'));
+        $this->assertSame(['internalNote' => 'Internal'], $copy->toArray());
+        $this->assertSame([], $article->toArray());
+
+        $copy->setPatchable('*', false);
+        $this->assertSame([], $copy->getHidden());
+        $this->assertFalse($copy->isPatchable('body'));
+        $this->assertTrue($article->isPatchable('body'));
+    }
+
+    /**
      * Tests setting hidden properties.
      */
     public function testSetHidden(): void
@@ -1212,6 +1304,97 @@ class EntityTest extends TestCase
         $expected = ['email' => 'mark@example.com'];
         $this->assertEquals($expected, $entity->toArray());
         $this->assertEquals(['name'], $entity->getHidden());
+    }
+
+    /**
+     * Virtual properties are exported alongside configured accessors, unless hidden.
+     */
+    public function testVirtualAttributeIncludesComputedPropertiesInExports(): void
+    {
+        $user = new VirtualUser(['name' => 'Ada']);
+
+        $expected = ['name' => 'Ada', 'bonus' => 'bonus', 'greeting' => 'Hello'];
+        $this->assertSame(['bonus', 'greeting'], $user->getVirtual());
+        $this->assertSame(array_keys($expected), $user->getVisible());
+        $this->assertSame($expected, $user->toArray());
+        $this->assertSame(json_encode($expected, JSON_THROW_ON_ERROR), json_encode($user, JSON_THROW_ON_ERROR));
+        $this->assertSame('Hello', $user->__debugInfo()['greeting']);
+        $this->assertSame(['bonus', 'greeting'], $user->__debugInfo()['[virtual]']);
+
+        $user->setHidden(['greeting']);
+        $this->assertSame(['name' => 'Ada', 'bonus' => 'bonus'], $user->toArray());
+        $this->assertSame('Hello', $user->get('greeting'));
+    }
+
+    /**
+     * Runtime virtual lists can merge with or replace attribute defaults per instance.
+     */
+    public function testVirtualAttributeSupportsRuntimeOverrides(): void
+    {
+        $user = new class extends Entity {
+            #[Virtual]
+            public string $greeting {
+                get => 'Hello';
+            }
+
+            public string $farewell {
+                get => 'Goodbye';
+            }
+        };
+        $copy = clone $user;
+        $copy->setVirtual(['farewell', 'greeting'], merge: true);
+        $this->assertSame(['greeting', 'farewell'], $copy->getVirtual());
+
+        $copy->setVirtual([])->clean();
+        $this->assertSame([], $copy->toArray());
+        $this->assertSame([], $copy->__debugInfo()['[virtual]']);
+
+        $copy->setVirtual(['farewell'], merge: true);
+        $this->assertSame(['farewell' => 'Goodbye'], $copy->toArray());
+        $this->assertSame(['greeting' => 'Hello'], $user->toArray());
+    }
+
+    /**
+     * A hidden virtual property is exported only when both lists allow it.
+     */
+    public function testHiddenAndVirtualOverridesAreIndependent(): void
+    {
+        $user = new class extends Entity {
+            #[Hidden]
+            #[Virtual]
+            public string $greeting {
+                get => 'Hello';
+            }
+        };
+
+        $this->assertSame(['greeting'], $user->getVirtual());
+        $this->assertSame([], $user->toArray());
+
+        $copy = clone $user;
+        $copy->setHidden([]);
+        $this->assertSame(['greeting' => 'Hello'], $copy->toArray());
+        $this->assertSame([], $user->toArray());
+
+        $user->setVirtual([]);
+        $this->assertSame(['greeting'], $user->getHidden());
+        $user->setHidden([]);
+        $this->assertSame([], $user->toArray());
+        $this->assertSame(['greeting' => 'Hello'], $copy->toArray());
+    }
+
+    /**
+     * A redeclared property retains its inherited Virtual attribute without duplicate exports.
+     */
+    public function testVirtualAttributeAppliesToARedeclaredProperty(): void
+    {
+        $user = new class extends VirtualUser {
+            public string $greeting {
+                get => 'Welcome';
+            }
+        };
+
+        $this->assertSame(['bonus', 'greeting'], $user->getVirtual());
+        $this->assertSame(['bonus' => 'bonus', 'greeting' => 'Welcome'], $user->toArray());
     }
 
     /**
