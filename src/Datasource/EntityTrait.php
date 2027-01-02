@@ -21,7 +21,6 @@ use Cake\Datasource\Exception\MissingPropertyException;
 use Cake\Utility\Hash;
 use Error;
 use InvalidArgumentException;
-use ReflectionProperty;
 
 /**
  * An entity represents a single result row from a repository. It exposes the
@@ -265,7 +264,7 @@ trait EntityTrait
             }
 
             $isDynamic = array_key_exists($name, $this->dynamicFields);
-            $ref = $isDynamic ? null : static::getReflectionProperty($name);
+            $ref = $isDynamic ? null : EntityMetadata::getProperty(static::class, $name);
 
             if ($asOriginal || $this->isModified($name, $value)) {
                 $this->setDirty($name, true);
@@ -329,7 +328,7 @@ trait EntityTrait
         if (array_key_exists($field, $this->dynamicFields)) {
             $existing = $this->dynamicFields[$field];
         } else {
-            $ref = static::getReflectionProperty($field);
+            $ref = EntityMetadata::getProperty(static::class, $field);
             if (!$ref || !$ref->isInitialized($this)) {
                 return true;
             }
@@ -504,7 +503,7 @@ trait EntityTrait
                 return true;
             }
 
-            $rp = static::getReflectionProperty($prop);
+            $rp = EntityMetadata::getProperty(static::class, $prop);
             if ($rp && $rp->isInitialized($this)) {
                 return true;
             }
@@ -1375,22 +1374,7 @@ trait EntityTrait
      */
     protected function propertyExists(string $field): bool
     {
-        return (bool)static::getReflectionProperty($field);
-    }
-
-    /**
-     * Get cached ReflectionProperty for a concrete field property.
-     *
-     * Returns false if the property doesn't exist, is a restricted
-     * (infrastructure) property, or is static.
-     *
-     * @param string $field The field name.
-     */
-    protected static function getReflectionProperty(string $field): ReflectionProperty|false
-    {
-        $class = static::class;
-
-        return EntityMetadata::$properties[$class][$field] ?? EntityMetadata::resolveProperty($class, $field);
+        return (bool)EntityMetadata::getProperty(static::class, $field);
     }
 
     /**
@@ -1410,7 +1394,7 @@ trait EntityTrait
             return;
         }
 
-        $ref = static::getReflectionProperty($field);
+        $ref = EntityMetadata::getProperty(static::class, $field);
 
         if (!$ref) {
             $this->dynamicFields[$field] = $value;
@@ -1434,7 +1418,7 @@ trait EntityTrait
             return $this->dynamicFields[$field];
         }
 
-        $ref = static::getReflectionProperty($field);
+        $ref = EntityMetadata::getProperty(static::class, $field);
 
         if (!$ref) {
             return null;

@@ -52,7 +52,7 @@ class EntityMetadata
      *
      * @var array<class-string, array<string, \ReflectionProperty|false>>
      */
-    public private(set) static array $properties = [];
+    private static array $properties = [];
 
     /**
      * Index getters and setters under each supported field spelling.
@@ -81,12 +81,23 @@ class EntityMetadata
     }
 
     /**
+     * Get the concrete property for a field, or false for a dynamic field.
+     *
+     * @param class-string $class The entity class.
+     * @param string $field The field name.
+     */
+    public static function getProperty(string $class, string $field): ReflectionProperty|false
+    {
+        return self::$properties[$class][$field] ?? self::resolveProperty($class, $field);
+    }
+
+    /**
      * Reuse indexed declarations without scanning a class for a single field.
      *
      * @param class-string $class The entity class.
      * @param string $field The field name.
      */
-    public static function resolveProperty(string $class, string $field): ReflectionProperty|false
+    private static function resolveProperty(string $class, string $field): ReflectionProperty|false
     {
         if (isset(self::RESTRICTED_PROPERTIES[$field]) || !property_exists($class, $field)) {
             return self::$properties[$class][$field] = false;

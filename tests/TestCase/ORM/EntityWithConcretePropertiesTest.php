@@ -1691,24 +1691,21 @@ class EntityWithConcretePropertiesTest extends TestCase
     }
 
     /**
-     * Tests getReflectionProperty returns a ReflectionProperty for concrete fields
+     * Only concrete fields resolve to reflection properties.
      */
-    public function testGetReflectionProperty(): void
+    public function testGetConcreteProperty(): void
     {
         $entity = new class extends Entity {
             protected int $id;
             protected string $title;
         };
 
-        $ref = new ReflectionClass($entity);
-        $method = $ref->getMethod('getReflectionProperty');
-
-        $this->assertInstanceOf(ReflectionProperty::class, $method->invoke(null, 'id'));
-        $this->assertInstanceOf(ReflectionProperty::class, $method->invoke(null, 'title'));
-        $this->assertFalse($method->invoke(null, 'nonexistent'));
+        $this->assertInstanceOf(ReflectionProperty::class, EntityMetadata::getProperty($entity::class, 'id'));
+        $this->assertInstanceOf(ReflectionProperty::class, EntityMetadata::getProperty($entity::class, 'title'));
+        $this->assertFalse(EntityMetadata::getProperty($entity::class, 'nonexistent'));
         // Restricted properties should return false
-        $this->assertFalse($method->invoke(null, 'dirty'));
-        $this->assertFalse($method->invoke(null, 'reflectionCache'));
+        $this->assertFalse(EntityMetadata::getProperty($entity::class, 'entityState'));
+        $this->assertFalse(EntityMetadata::getProperty($entity::class, 'dynamicFields'));
     }
 
     /**
@@ -2004,27 +2001,25 @@ class EntityWithConcretePropertiesTest extends TestCase
     public function testSharedDeclarationsAndTraitState(): void
     {
         $entity = new class extends PropertyMetadataParent implements EntityInterface {
-            use EntityTrait {
-                getReflectionProperty as public lookup;
-            }
+            use EntityTrait;
 
             protected int $id;
         };
         $entity->set('id', 1);
-        $id = $entity::lookup('id');
+        $id = EntityMetadata::getProperty($entity::class, 'id');
         $this->assertNotFalse($id);
         $this->assertSame('id', $id->getName());
         $this->assertNull(PropertyMetadataFactory::cachedForClass($entity::class));
         $properties = PropertyMetadataFactory::forClass($entity::class);
-        $this->assertSame($id, $entity::lookup('id'));
-        $this->assertSame($properties['title'][0], $entity::lookup('title'));
-        $this->assertFalse($entity::lookup('reference'));
-        $this->assertFalse($entity::lookup('shared'));
-        $this->assertFalse($entity::lookup('entityState'));
-        $this->assertFalse($entity::lookup('missing'));
+        $this->assertSame($id, EntityMetadata::getProperty($entity::class, 'id'));
+        $this->assertSame($properties['title'][0], EntityMetadata::getProperty($entity::class, 'title'));
+        $this->assertFalse(EntityMetadata::getProperty($entity::class, 'reference'));
+        $this->assertFalse(EntityMetadata::getProperty($entity::class, 'shared'));
+        $this->assertFalse(EntityMetadata::getProperty($entity::class, 'entityState'));
+        $this->assertFalse(EntityMetadata::getProperty($entity::class, 'missing'));
 
         $entity::clearReflectionCache();
-        $this->assertSame($properties['id'][0], $entity::lookup('id'));
+        $this->assertSame($properties['id'][0], EntityMetadata::getProperty($entity::class, 'id'));
 
         $copy = clone $entity;
         $copy->clean();
