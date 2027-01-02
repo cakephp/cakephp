@@ -1257,7 +1257,7 @@ class Hash
      * - `root` The id of the desired top-most result.
      *
      * @param array $data The data to nest.
-     * @param array{idPath?: string, parentPath?: string, children?: string, root?: string|null} $options Options.
+     * @param array{idPath?: string, parentPath?: string, children?: string, root?: int|string|null} $options Options.
      * @return array<array> of results, nested
      * @see \Cake\Utility\Hash::extract()
      * @throws \InvalidArgumentException When providing invalid data.
@@ -1298,7 +1298,7 @@ class Hash
             } else {
                 $idMap[$id] = array_merge($result, [$options['children'] => []]);
             }
-            if (!$parentId || !in_array($parentId, $ids)) {
+            if ($parentId === null || !in_array($parentId, $ids)) {
                 $return[] = &$idMap[$id];
             } else {
                 $idMap[$parentId][$options['children']][] = &$idMap[$id];
@@ -1309,7 +1309,7 @@ class Hash
             throw new InvalidArgumentException('Invalid data array to nest.');
         }
 
-        if ($options['root']) {
+        if ($options['root'] !== null) {
             $root = $options['root'];
         } else {
             $root = static::get($return[0], $parentKeys);
