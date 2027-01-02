@@ -105,6 +105,7 @@ class TranslateBehaviorEavTest extends TestCase
 
         $items = $table->associations();
         $i18n = $items->getByProperty('_i18n');
+        $this->assertInstanceOf(Association::class, $i18n);
 
         $this->assertSame('CustomI18n', $i18n->getName());
         $this->assertInstanceOf(CustomI18nTable::class, $i18n->getTarget());
@@ -128,6 +129,7 @@ class TranslateBehaviorEavTest extends TestCase
 
         $items = $table->associations();
         $i18n = $items->getByProperty('_i18n');
+        $this->assertInstanceOf(Association::class, $i18n);
 
         $this->assertSame('select', $i18n->getStrategy());
     }
