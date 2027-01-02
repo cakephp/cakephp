@@ -54,4 +54,20 @@ interface ConnectionInterface
      * @return array<string, mixed>
      */
     public function config(): array;
+
+    /**
+     * Checks if a transaction is running.
+     *
+     * Datasources without transaction support return false.
+     */
+    public function inTransaction(): bool;
+
+    /**
+     * Rollback current transaction.
+     *
+     * @param bool|null $toBeginning Whether to roll back the outermost transaction instead of only the
+     *   innermost nested one. The connection chooses when null.
+     * @return bool False when no transaction is running.
+     */
+    public function rollback(?bool $toBeginning = null): bool;
 }
