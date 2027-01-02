@@ -471,11 +471,13 @@ class ControllerTest extends TestCase
         $Controller = new Controller(new ServerRequest());
         $uri = new Uri('/foo/bar');
         $response = $Controller->redirect($uri);
+        $this->assertInstanceOf(Response::class, $response);
         $this->assertSame('http://localhost/foo/bar', $response->getHeaderLine('Location'));
 
         $Controller = new Controller(new ServerRequest());
         $uri = new Uri('http://cakephp.org/foo/bar');
         $response = $Controller->redirect($uri);
+        $this->assertInstanceOf(Response::class, $response);
         $this->assertSame('http://cakephp.org/foo/bar', $response->getHeaderLine('Location'));
     }
 
@@ -505,6 +507,7 @@ class ControllerTest extends TestCase
 
         $response = $Controller->redirect('http://cakephp.org', $code);
         $this->assertSame($response, $Controller->getResponse());
+        $this->assertInstanceOf(Response::class, $response);
         $this->assertSame($code, $response->getStatusCode());
         $this->assertSame('http://cakephp.org', $response->getHeaderLine('Location'));
         $this->assertFalse($Controller->isAutoRenderEnabled());
@@ -523,6 +526,7 @@ class ControllerTest extends TestCase
         });
 
         $response = $Controller->redirect('http://cakephp.org', 301);
+        $this->assertInstanceOf(Response::class, $response);
         $this->assertSame('https://book.cakephp.org', $response->getHeaderLine('Location'));
         $this->assertSame(301, $response->getStatusCode());
     }
@@ -540,6 +544,7 @@ class ControllerTest extends TestCase
         });
 
         $response = $Controller->redirect('http://cakephp.org', 301);
+        $this->assertInstanceOf(Response::class, $response);
 
         $this->assertSame('http://cakephp.org', $response->getHeaderLine('Location'));
         $this->assertSame(302, $response->getStatusCode());

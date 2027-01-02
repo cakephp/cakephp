@@ -71,8 +71,8 @@ class DefinitionTest extends TestCase
         $container = $this->createMock(Container::class);
         $bar = new Bar();
 
-        $container->expects(self::once())->method('has')->with(Bar::class)->willReturn(true);
-        $container->expects(self::once())->method('get')->with(Bar::class)->willReturn($bar);
+        $container->expects($this->once())->method('has')->with(Bar::class)->willReturn(true);
+        $container->expects($this->once())->method('get')->with(Bar::class)->willReturn($bar);
 
         $definition = new Definition('callable', Foo::class);
 
@@ -89,8 +89,8 @@ class DefinitionTest extends TestCase
         $container = $this->createMock(Container::class);
         $bar = new Bar();
 
-        $container->expects(self::once())->method('has')->with(Bar::class)->willReturn(true);
-        $container->expects(self::once())->method('get')->with(Bar::class)->willReturn($bar);
+        $container->expects($this->once())->method('has')->with(Bar::class)->willReturn(true);
+        $container->expects($this->once())->method('get')->with(Bar::class)->willReturn($bar);
 
         $definition = new Definition('callable', Foo::class);
 
@@ -121,8 +121,8 @@ class DefinitionTest extends TestCase
 
         $expected = $definition->resolve();
 
-        $container->expects(self::once())->method('has')->with('class')->willReturn(true);
-        $container->expects(self::once())->method('get')->with('class')->willReturn($expected);
+        $container->expects($this->once())->method('has')->with('class')->willReturn(true);
+        $container->expects($this->once())->method('get')->with('class')->willReturn($expected);
 
         $aliasDefinition->setContainer($container);
         $actual = $aliasDefinition->resolve();
