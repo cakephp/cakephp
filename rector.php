@@ -113,7 +113,6 @@ return RectorConfig::configure()
         \Rector\DeadCode\Rector\ClassMethod\RemoveReturnTagIncompatibleWithNativeTypeRector::class => [
             __DIR__ . '/src/Collection/CollectionInterface.php',
         ],
-        \Rector\Php80\Rector\NotIdentical\MbStrContainsRector::class,
         // New in rector 2.7 - skipped to keep the version bump behavior-neutral.
         \Rector\CodeQuality\Rector\Concat\DirnameDirConcatStringToDirectStringPathRector::class,
         // New in rector 2.8

@@ -27,7 +27,7 @@ class HeaderContains extends HeaderEquals
      */
     protected function matches(mixed $other): bool
     {
-        return mb_strpos($this->response->getHeaderLine($this->headerName), $other) !== false;
+        return str_contains($this->response->getHeaderLine($this->headerName), $other);
     }
 
     /**
