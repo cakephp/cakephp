@@ -20,6 +20,7 @@ use Cake\Core\App;
 use Cake\Core\Exception\CakeException;
 use Cake\Error\Debugger;
 use Cake\Utility\Hash;
+use Closure;
 use InvalidArgumentException;
 use SessionHandlerInterface;
 
@@ -321,6 +322,34 @@ class Session
                 );
             }
         }
+    }
+
+    /**
+     * Return a callback that detaches this process from the current session.
+     *
+     * PHP keeps the session ID after a session is closed. Without this cleanup, the next request handled
+     * by the same process could continue the previous visitor's session.
+     *
+     * @return \Closure(): void
+     */
+    public static function requestResetter(): Closure
+    {
+        return static function (): void {
+            try {
+                if (session_status() === PHP_SESSION_ACTIVE) {
+                    session_write_close();
+                }
+            } finally {
+                // Detach even when the save handler throws.
+                unset($_SESSION);
+
+                // PHP rejects a new ID once headers are sent. Runtimes that send native headers reload the
+                // session extension between requests, which clears the ID as well.
+                if (session_id() !== '' && (!ini_get('session.use_cookies') || !headers_sent())) {
+                    session_id('');
+                }
+            }
+        };
     }
 
     /**
