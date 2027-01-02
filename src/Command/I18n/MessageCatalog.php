@@ -181,7 +181,7 @@ class MessageCatalog
      */
     public function getDomains(): array
     {
-        return array_map('strval', array_keys($this->messages));
+        return array_map(strval(...), array_keys($this->messages));
     }
 
     /**

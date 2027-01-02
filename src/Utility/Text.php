@@ -185,7 +185,7 @@ class Text
         }
 
         if ($results !== []) {
-            return array_map('trim', $results);
+            return array_map(trim(...), $results);
         }
 
         return [];

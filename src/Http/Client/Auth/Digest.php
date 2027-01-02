@@ -201,7 +201,7 @@ class Digest implements AuthenticationInterface
             $response = hash($this->hashType, $ha1 . ':' . $credentials['nonce'] . ':' . $ha2);
         } else {
             // The server can offer several values, such as "auth,auth-int".
-            $offered = array_map('trim', explode(',', $credentials['qop']));
+            $offered = array_map(trim(...), explode(',', $credentials['qop']));
             $supported = array_intersect([self::QOP_AUTH, self::QOP_AUTH_INT], $offered);
             if ($supported === []) {
                 throw new InvalidArgumentException('Invalid QOP parameter. Valid types are: ' .

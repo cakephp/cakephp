@@ -439,8 +439,8 @@ class ConsoleIo implements ConsoleIoInterface
 
         $printOptions = '(' . implode('/', $options) . ')';
         $options = array_merge(
-            array_map('strtolower', $options),
-            array_map('strtoupper', $options),
+            array_map(strtolower(...), $options),
+            array_map(strtoupper(...), $options),
             $options,
         );
         $in = $this->getInput($prompt, $printOptions, $default);

@@ -342,7 +342,7 @@ class Stream implements AdapterInterface
     {
         $response = new Response($headers, $body);
         // The HTTP wrapper removes chunk framing, but leaves other transfer codings applied.
-        $codings = array_map('trim', explode(',', $response->getHeaderLine('Transfer-Encoding')));
+        $codings = array_map(trim(...), explode(',', $response->getHeaderLine('Transfer-Encoding')));
         if (strtolower(end($codings)) === 'chunked') {
             array_pop($codings);
             $response = $response->withoutHeader('Transfer-Encoding')->withoutHeader('Content-Length');

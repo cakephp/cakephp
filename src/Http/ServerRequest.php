@@ -345,7 +345,7 @@ class ServerRequest implements ServerRequestInterface
     public function clientIp(): string
     {
         if ($this->trustProxy && $this->getEnv('HTTP_X_FORWARDED_FOR')) {
-            $addresses = array_map('trim', explode(',', $this->getEnv('HTTP_X_FORWARDED_FOR')));
+            $addresses = array_map(trim(...), explode(',', $this->getEnv('HTTP_X_FORWARDED_FOR')));
             $n = count($addresses);
             if (count($this->trustedProxies) > 0) {
                 // Skip trusted proxies and use the right-most IP that isn't

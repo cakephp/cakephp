@@ -855,7 +855,7 @@ class Hash
             return false;
         }
 
-        return $data === array_filter($data, 'is_numeric');
+        return $data === array_filter($data, is_numeric(...));
     }
 
     /**
@@ -1056,7 +1056,7 @@ class Hash
         $type = strtolower($type);
 
         if ($ignoreCase) {
-            $values = array_map('mb_strtolower', $values);
+            $values = array_map(mb_strtolower(...), $values);
         }
 
         if ($type === 'locale') {

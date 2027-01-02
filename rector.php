@@ -60,7 +60,6 @@ return RectorConfig::configure()
         \Rector\CodeQuality\Rector\If_\SimplifyIfReturnBoolRector::class,
         \Rector\CodeQuality\Rector\Include_\AbsolutizeRequireAndIncludePathRector::class,
         \Rector\CodeQuality\Rector\Isset_\IssetOnPropertyObjectToPropertyExistsRector::class,
-        \Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector::class,
         \Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector::class => [
             __DIR__ . '/tests/test_app/TestApp/Controller/TestController.php',
             __DIR__ . '/tests/test_app/TestApp/Attribute/Resolver/Fixture/TestController.php',

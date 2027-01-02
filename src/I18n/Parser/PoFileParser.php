@@ -191,7 +191,7 @@ class PoFileParser
             $plurals += $empties;
             ksort($plurals);
 
-            $plurals = array_map('stripcslashes', $plurals);
+            $plurals = array_map(stripcslashes(...), $plurals);
             $key = stripcslashes($item['ids']['plural']);
 
             if ($context !== null) {

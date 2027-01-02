@@ -51,7 +51,7 @@ class PhpTranslationFunctionExtractor implements ExtractorInterface
      */
     public function extract(string $file, string $code, MessageCatalog $catalog): void
     {
-        $pattern = '/(' . implode('|', array_map('preg_quote', array_keys($this->functions))) . ')\s*\(/';
+        $pattern = '/(' . implode('|', array_map(preg_quote(...), array_keys($this->functions))) . ')\s*\(/';
         if (preg_match($pattern, $code) !== 1) {
             return;
         }

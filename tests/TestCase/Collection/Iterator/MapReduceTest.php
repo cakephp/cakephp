@@ -37,7 +37,7 @@ class MapReduceTest extends TestCase
             'document_3' => 'One thing that is not boring is dogs',
         ];
         $mapper = function ($row, $document, $mr): void {
-            $words = array_map('strtolower', explode(' ', $row));
+            $words = array_map(strtolower(...), explode(' ', $row));
             foreach ($words as $word) {
                 $mr->emitIntermediate($document, $word);
             }
@@ -75,7 +75,7 @@ class MapReduceTest extends TestCase
             'document_3' => 'two four',
         ];
         $mapper = function ($row, $document, $mr): void {
-            $words = array_map('strtolower', explode(' ', $row));
+            $words = array_map(strtolower(...), explode(' ', $row));
             foreach ($words as $word) {
                 $mr->emitIntermediate($document, $word, $document);
             }
