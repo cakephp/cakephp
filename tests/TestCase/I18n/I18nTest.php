@@ -17,12 +17,18 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\I18n;
 
 use Cake\Cache\Cache;
+use Cake\I18n\Date;
+use Cake\I18n\DateTime;
 use Cake\I18n\I18n;
 use Cake\I18n\MessagesFileLoader;
+use Cake\I18n\Number;
 use Cake\I18n\Package;
+use Cake\I18n\PluralRules;
+use Cake\I18n\Time;
 use Cake\I18n\Translator;
 use Cake\I18n\TranslatorRegistry;
 use Cake\TestSuite\TestCase;
+use NumberFormatter;
 use RuntimeException;
 
 use function Cake\I18n\__;
@@ -958,5 +964,77 @@ class I18nTest extends TestCase
         I18n::getTranslator();
 
         $this->assertInstanceOf(Translator::class, Cache::read('translations.default.en_US', '_i18n_alt_'));
+    }
+
+    public function testRequestResetterRestoresLocaleAndTranslators(): void
+    {
+        I18n::setLocale('en_US');
+        I18n::setTranslator('scoped', fn(): Package => new Package('default', null, ['hello' => 'Hello']), 'en_US');
+        $this->assertSame('Hello', __d('scoped', 'hello'));
+        $reset = I18n::requestResetter();
+
+        I18n::setLocale('de_DE');
+        I18n::setTranslator('scoped', fn(): Package => new Package('default', null, ['hello' => 'Hallo']), 'de_DE');
+        I18n::setTranslator('tenant', fn(): Package => new Package('default', null, ['name' => 'Tenant']), 'en_US');
+        I18n::setDefaultFormatter('sprintf');
+        $this->assertSame('Hallo', __d('scoped', 'hello'));
+        $reset();
+
+        $this->assertSame('en_US', I18n::getLocale());
+        $this->assertSame('en_US', I18n::translators()->getLocale());
+        $this->assertSame('default', I18n::getDefaultFormatter());
+        $this->assertSame('Hello', __d('scoped', 'hello'));
+        $this->assertFalse(I18n::translators()->getPackages()->has('tenant', 'en_US'));
+    }
+
+    public function testRequestResetterReleasesLazyCollection(): void
+    {
+        $reset = I18n::requestResetter();
+        $collection = I18n::translators();
+        $reset();
+
+        $this->assertNotSame($collection, I18n::translators());
+    }
+
+    public function testRequestResetterRestoresFormats(): void
+    {
+        $date = new Date('2026-12-31');
+        $dateTime = new DateTime('2026-12-31 10:20:30');
+        $time = new Time('10:20:30');
+        $expected = [(string)$date, (string)$dateTime, (string)$time, Number::currency(1.5), $dateTime->nice()];
+        $reset = I18n::requestResetter();
+
+        Date::setToStringFormat('yyyy');
+        DateTime::setToStringFormat('yyyy');
+        DateTime::setDefaultLocale('de_DE');
+        DateTime::$niceFormat = 'yyyy';
+        DateTime::disableLenientParsing();
+        Time::setToStringFormat('HH');
+        Number::setDefaultCurrency('EUR');
+        Number::config('en_US', NumberFormatter::CURRENCY, ['pattern' => '0.000']);
+        $reset();
+
+        $this->assertSame(
+            $expected,
+            [(string)$date, (string)$dateTime, (string)$time, Number::currency(1.5), $dateTime->nice()],
+        );
+        $this->assertNull(DateTime::getDefaultLocale());
+        $this->assertTrue(DateTime::lenientParsingEnabled());
+    }
+
+    public function testRequestResetterRestoresPluralRules(): void
+    {
+        PluralRules::setRule('fr', fn(int $n): int => 7);
+        try {
+            $reset = I18n::requestResetter();
+            PluralRules::setRule('fr', fn(int $n): int => 8);
+            PluralRules::setRule('en', fn(int $n): int => 9);
+            $reset();
+
+            $this->assertSame(7, PluralRules::calculate('fr', 1));
+            $this->assertSame(0, PluralRules::calculate('en', 1));
+        } finally {
+            PluralRules::resetRules();
+        }
     }
 }

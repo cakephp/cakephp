@@ -20,6 +20,7 @@ use Cake\Cache\Cache;
 use Cake\I18n\Exception\I18nException;
 use Cake\I18n\Formatter\IcuFormatter;
 use Cake\I18n\Formatter\SprintfFormatter;
+use Closure;
 use Locale;
 use RuntimeException;
 
@@ -309,6 +310,40 @@ class I18n
     public static function useFallback(bool $enable = true): void
     {
         static::translators()->useFallback($enable);
+    }
+
+    /**
+     * Capture the locale, translators and formatting defaults and return a callback that restores them.
+     *
+     * This covers `DateTime`, `Date`, `Time`, `Number` and custom plural rules as well. Translators loaded in
+     * the meantime are released, so load the common ones before calling this method to keep them in memory.
+     *
+     * @return \Closure(): void
+     */
+    public static function requestResetter(): Closure
+    {
+        $locale = static::getLocale();
+        $cacheConfig = static::$cacheConfig;
+        $collection = static::$collection;
+        $resetters = [
+            DateTime::requestResetter(),
+            Date::requestResetter(),
+            Time::requestResetter(),
+            Number::requestResetter(),
+            PluralRules::requestResetter(),
+        ];
+        if ($collection !== null) {
+            $resetters[] = $collection->requestResetter();
+        }
+
+        return static function () use ($locale, $cacheConfig, $collection, $resetters): void {
+            Locale::setDefault($locale);
+            static::$cacheConfig = $cacheConfig;
+            static::$collection = $collection;
+            foreach ($resetters as $reset) {
+                $reset();
+            }
+        };
     }
 
     /**

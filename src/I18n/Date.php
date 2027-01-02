@@ -102,6 +102,40 @@ class Date extends ChronosDate implements JsonSerializable, Stringable
     public static string $wordEnd = '+1 month';
 
     /**
+     * Capture the formatting defaults and return a callback that restores them.
+     *
+     * @return \Closure(): void
+     */
+    public static function requestResetter(): Closure
+    {
+        $toStringFormat = static::$toStringFormat;
+        $jsonEncodeFormat = static::$jsonEncodeFormat;
+        $niceFormat = static::$niceFormat;
+        $wordFormat = static::$wordFormat;
+        $wordAccuracy = static::$wordAccuracy;
+        $wordEnd = static::$wordEnd;
+        $diffFormatter = static::$diffFormatter;
+
+        return static function () use (
+            $toStringFormat,
+            $jsonEncodeFormat,
+            $niceFormat,
+            $wordFormat,
+            $wordAccuracy,
+            $wordEnd,
+            $diffFormatter,
+        ): void {
+            static::$toStringFormat = $toStringFormat;
+            static::$jsonEncodeFormat = $jsonEncodeFormat;
+            static::$niceFormat = $niceFormat;
+            static::$wordFormat = $wordFormat;
+            static::$wordAccuracy = $wordAccuracy;
+            static::$wordEnd = $wordEnd;
+            static::$diffFormatter = $diffFormatter;
+        };
+    }
+
+    /**
      * Sets the default format used when type converting instances of this type to string
      *
      * The format should be either the formatting constants from IntlDateFormatter as
