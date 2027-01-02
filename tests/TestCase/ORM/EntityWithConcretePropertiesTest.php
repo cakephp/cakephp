@@ -30,6 +30,7 @@ use ReflectionClass;
 use ReflectionProperty;
 use stdClass;
 use TestApp\Core\PropertyMetadataParent;
+use TestApp\Model\Entity\ProtectedUser;
 use TestApp\Model\Entity\UserWithProps;
 
 /**
@@ -1755,6 +1756,79 @@ class EntityWithConcretePropertiesTest extends TestCase
         // getRawValue() bypasses hooks
         $getMethod = $ref->getMethod('getRawValue');
         $this->assertSame('hello', $getMethod->invoke($entity, 'title'));
+    }
+
+    public function testDynamicHydrationPreservesDefaultsAndCopiesValues(): void
+    {
+        $title = 'First';
+        $entity = new class (
+            ['title' => &$title, 'entityState' => 'column'],
+            ['markClean' => true, 'markNew' => false, 'useSetters' => false],
+        ) extends Entity {
+            protected array $dynamicFields = ['status' => 'draft'];
+        };
+
+        $this->assertSame('First', $entity->get('title'));
+        $this->assertSame('draft', $entity->get('status'));
+        $this->assertSame('column', $entity->get('entityState'));
+        $this->assertSame(['title', 'entityState'], $entity->getOriginalFields());
+        $this->assertFalse($entity->isNew());
+        $this->assertFalse($entity->isDirty());
+
+        $entity->set('title', 'Changed');
+        $this->assertSame('First', $title);
+    }
+
+    public function testHydrationWithDifferentFieldsOnSuccessiveRows(): void
+    {
+        $options = ['markClean' => true, 'useSetters' => false];
+        $first = new class (['count' => 1], $options) extends Entity {
+            public protected(set) string $title;
+        };
+        $class = $first::class;
+        $second = new $class(['title' => 'Article', 'count' => 2], $options);
+
+        $this->assertSame('Article', $second->title);
+        $this->assertSame(2, $second->get('count'));
+        $second->set('title', 'Updated');
+        $this->assertSame('Article', $second->getOriginal('title'));
+    }
+
+    public function testHydrationAndSingleFieldLookupsAgree(): void
+    {
+        $class = UserWithProps::class;
+        Entity::clearReflectionCache();
+        $this->assertNotFalse(EntityMetadata::getProperty($class, 'name'));
+        $this->assertFalse(EntityMetadata::getProperty($class, 'missing'));
+
+        $entity = new UserWithProps(['id' => 42, 'name' => 'Ada'], ['markClean' => true, 'useSetters' => false]);
+        $this->assertSame(42, $entity->get('id'));
+        $this->assertSame('Ada', $entity->get('name'));
+        $fields = EntityMetadata::$hydrationProperties[$class];
+        $this->assertSame($fields['id'], EntityMetadata::getProperty($class, 'id'));
+        $this->assertFalse(EntityMetadata::getProperty($class, 'dynamicFields'));
+        $this->assertFalse(EntityMetadata::getProperty($class, 'missing'));
+
+        Entity::clearReflectionCache();
+        $this->assertArrayNotHasKey($class, EntityMetadata::$hydrationProperties);
+        $this->assertNotFalse(EntityMetadata::getProperty($class, 'id'));
+    }
+
+    public function testHydrationWithPreviouslyIndexedAttributes(): void
+    {
+        $entity = new class extends ProtectedUser {
+            protected string $name;
+        };
+        $class = $entity::class;
+        $properties = PropertyMetadataFactory::forClass($class);
+        $user = new $class(
+            ['name' => 'Ada', 'internalCode' => 'secret'],
+            ['markClean' => true, 'useSetters' => false],
+        );
+        $this->assertSame($properties['name'][0], EntityMetadata::getProperty($class, 'name'));
+        $this->assertFalse(EntityMetadata::getProperty($class, 'internalCode'));
+        $this->assertSame('secret', $user->get('internalCode'));
+        $this->assertSame(['name' => 'Ada'], $user->toArray());
     }
 
     /**
