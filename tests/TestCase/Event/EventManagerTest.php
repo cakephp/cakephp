@@ -243,6 +243,9 @@ class EventManagerTest extends TestCase
     {
         $manager = Mockery::mock(EventManager::class)->makePartial();
         $listener = new class implements EventListenerInterface {
+            /**
+             * @var array<string>
+             */
             public array $callList = [];
 
             public function listenerFunction(EventInterface $event): void
@@ -256,6 +259,9 @@ class EventManagerTest extends TestCase
             }
         };
         $anotherListener = new class implements EventListenerInterface {
+            /**
+             * @var array<string>
+             */
             public array $callList = [];
 
             public function listenerFunction(EventInterface $event): void
@@ -301,6 +307,9 @@ class EventManagerTest extends TestCase
     {
         $manager = new EventManager();
         $listener = new class implements EventListenerInterface {
+            /**
+             * @var array<string>
+             */
             public array $callList = [];
 
             public function listenerFunction(EventInterface $event): void
@@ -316,6 +325,9 @@ class EventManagerTest extends TestCase
             }
         };
         $anotherListener = new class implements EventListenerInterface {
+            /**
+             * @var array<string>
+             */
             public array $callList = [];
 
             public function listenerFunction(EventInterface $event): void
@@ -347,6 +359,9 @@ class EventManagerTest extends TestCase
     {
         $manager = new EventManager();
         $listener = new class implements EventListenerInterface {
+            /**
+             * @var array<string>
+             */
             public array $callList = [];
 
             public function listenerFunction(EventInterface $event): void
@@ -362,6 +377,9 @@ class EventManagerTest extends TestCase
             }
         };
         $anotherListener = new class implements EventListenerInterface {
+            /**
+             * @var array<string>
+             */
             public array $callList = [];
 
             public function listenerFunction(EventInterface $event): void
@@ -457,6 +475,9 @@ class EventManagerTest extends TestCase
     {
         $manager = new EventManager();
         $listener = new class implements EventListenerInterface {
+            /**
+             * @var array<string>
+             */
             public array $callList = [];
 
             final public function __invoke(EventInterface $event): void
@@ -521,6 +542,9 @@ class EventManagerTest extends TestCase
     public function testDispatchWithGlobal(): void
     {
         $eventListener = new class implements EventListenerInterface {
+            /**
+             * @var array<string>
+             */
             public array $callList = [];
 
             public function listenerFunction(EventInterface $event): void

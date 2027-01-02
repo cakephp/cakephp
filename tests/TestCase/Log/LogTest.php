@@ -695,6 +695,9 @@ class LogTest extends TestCase
         $this->captureErrorLog();
         $reentrant = new ReentrantLog();
         $bystander = new class extends BaseLog {
+            /**
+             * @var array<string>
+             */
             public array $messages = [];
 
             public function log($level, Stringable|string $message, array $context = []): void
@@ -740,6 +743,9 @@ class LogTest extends TestCase
         $logger = new class extends BaseLog {
             public bool $explode = true;
 
+            /**
+             * @var array<string>
+             */
             public array $messages = [];
 
             public function log($level, Stringable|string $message, array $context = []): void

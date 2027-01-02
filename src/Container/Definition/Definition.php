@@ -26,10 +26,16 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
 
     protected array $arguments = [];
 
+    /**
+     * @var array<array<string, mixed>>
+     */
     protected array $methods = [];
 
     protected mixed $resolved = null;
 
+    /**
+     * @var array<string>
+     */
     protected array $recursiveCheck = [];
 
     public function __construct(string $id, mixed $concrete = null)
