@@ -522,7 +522,7 @@ class ConsoleIoTest extends TestCase
         $this->io->setLoggers(false);
         $this->assertNull(Log::engine('stdout'));
         $this->assertNull(Log::engine('stderr'));
-        $this->assertNotEmpty(Log::engine('console-logger'));
+        $this->assertInstanceOf(LoggerInterface::class, Log::engine('console-logger'));
     }
 
     /**
