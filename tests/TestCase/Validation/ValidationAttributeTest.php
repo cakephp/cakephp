@@ -22,6 +22,7 @@ use Cake\Database\Schema\TableSchema;
 use Cake\Form\Form;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
+use Cake\Validation\Attribute\AllowEmptyArray;
 use Cake\Validation\Attribute\Email;
 use Cake\Validation\Attribute\Inherit;
 use Cake\Validation\Attribute\Integer;
@@ -30,6 +31,7 @@ use Cake\Validation\Attribute\Nested;
 use Cake\Validation\Attribute\NestedMany;
 use Cake\Validation\Attribute\RequirePresence;
 use Cake\Validation\Attribute\Rule;
+use Cake\Validation\Enum\When;
 use Cake\Validation\Validation;
 use Cake\Validation\ValidationRule;
 use Cake\Validation\Validator;
@@ -47,6 +49,7 @@ use RuntimeException;
 use TestApp\Model\Entity\ValidationAttributeChild;
 use TestApp\Model\Entity\ValidationAttributeEntity;
 use TestApp\Validation\ReferenceRule;
+use TypeError;
 
 /**
  * Verifies the attribute catalog and its integration with form and ORM validation.
@@ -102,6 +105,10 @@ class ValidationAttributeTest extends TestCase
         $this->assertSame(Attribute::TARGET_PROPERTY, $target->flags);
 
         $parameters = array_slice($method->getParameters(), 1);
+        $isPresence = $method->name === 'requirePresence';
+        if ($isPresence) {
+            array_pop($parameters);
+        }
         $isProvider = $method->isStatic();
         if ($isProvider) {
             $parameters = array_values(array_filter(
@@ -114,16 +121,23 @@ class ValidationAttributeTest extends TestCase
         foreach ($parameters as $index => $parameter) {
             $attributeParameter = $constructorParameters[$index];
             $this->assertSame($parameter->name, $attributeParameter->name);
-            $this->assertSame((string)$parameter->getType(), (string)$attributeParameter->getType());
+            $type = (string)$parameter->getType();
+            if ($isPresence && $parameter->name === 'when') {
+                $type = str_replace('|null', '', $type);
+            }
+            $this->assertSame($type, (string)$attributeParameter->getType());
             $this->assertSame($parameter->isDefaultValueAvailable(), $attributeParameter->isDefaultValueAvailable());
             if ($parameter->isDefaultValueAvailable()) {
-                $this->assertSame($parameter->getDefaultValue(), $attributeParameter->getDefaultValue());
+                $default = $isPresence && $parameter->name === 'when' ? true : $parameter->getDefaultValue();
+                $this->assertSame($default, $attributeParameter->getDefaultValue());
             }
         }
 
         $arguments = array_map(
             static fn(ReflectionParameter $parameter): mixed => match ((string)$parameter->getType()) {
-                'Closure|string|bool', 'Closure|string|null' => static fn(): bool => true,
+                When::class . '|Closure|bool',
+                When::class . '|Closure|bool|null',
+                When::class . '|Closure|null' => When::Update,
                 'bool' => !$parameter->getDefaultValue(),
                 'int', '?int', 'int|float', 'string|int' => 17,
                 'array', 'array|string' => ['example'],
@@ -139,8 +153,7 @@ class ValidationAttributeTest extends TestCase
             return;
         }
 
-        $when = static fn(): bool => true;
-        $attribute = $reflection->newInstance(...[...$arguments, 'Provider error', $when]);
+        $attribute = $reflection->newInstance(...[...$arguments, 'Provider error', When::Update]);
         $validator = new Validator();
         $attribute->apply($validator, 'value');
         $rule = $validator->field('value')->rule($method->name);
@@ -148,7 +161,7 @@ class ValidationAttributeTest extends TestCase
         $this->assertSame($method->name, new ReflectionFunction($rule->callable)->getName());
         $this->assertSame($arguments, $rule->pass);
         $this->assertSame('Provider error', $rule->message);
-        $this->assertSame($when, $rule->on);
+        $this->assertSame(When::Update, $rule->on);
     }
 
     /**
@@ -300,7 +313,7 @@ class ValidationAttributeTest extends TestCase
             #[Rule(
                 'prefix',
                 rule: 'hasPrefix',
-                when: Validator::WHEN_UPDATE,
+                when: When::Update,
                 message: 'Enter an ID',
                 provider: 'references',
                 pass: ['id-'],
@@ -368,6 +381,38 @@ class ValidationAttributeTest extends TestCase
     }
 
     /**
+     * Timing enums control required fields and empty values independently.
+     */
+    public function testPresenceAndEmptyAttributesUseLifecycleConditions(): void
+    {
+        $source = new class {
+            #[RequirePresence(when: When::Create, message: 'Enter tags')]
+            #[AllowEmptyArray(message: 'Enter at least one tag', when: When::Update)]
+            public array $tags;
+        };
+        $validator = new Validator()->addFrom($source::class);
+
+        $this->assertSame(['tags' => ['_required' => 'Enter tags']], $validator->validate([]));
+        $this->assertSame(['tags' => ['_empty' => 'Enter at least one tag']], $validator->validate(['tags' => []]));
+        $this->assertSame([], $validator->validate([], false));
+        $this->assertSame([], $validator->validate(['tags' => []], false));
+    }
+
+    /**
+     * Reject a string timing value declared in a strict file.
+     */
+    public function testTimingAttributesRejectStrings(): void
+    {
+        $source = new class {
+            #[AllowEmptyArray(when: 'udpate')]
+            public array $tags;
+        };
+
+        $this->expectException(TypeError::class);
+        new Validator()->addFrom($source::class);
+    }
+
+    /**
      * Lazy child validators support recursive arrays and use their parent's providers.
      */
     public function testNestedAttributesValidateClassAndValidatorSources(): void
@@ -379,7 +424,7 @@ class ValidationAttributeTest extends TestCase
             #[Nested(self::class)]
             public array $child;
 
-            #[NestedMany(self::class, message: 'Invalid children', when: Validator::WHEN_CREATE)]
+            #[NestedMany(self::class, message: 'Invalid children', when: When::Create)]
             public array $children;
         };
         $provider = new class {
@@ -461,7 +506,7 @@ class ValidationAttributeTest extends TestCase
                 string $field,
                 bool $checkMX = false,
                 ?string $message = null,
-                Closure|string|null $when = null,
+                When|Closure|null $when = null,
             ): static {
                 return parent::email($field, $checkMX, $message ?? $this->emailMessage, $when);
             }
