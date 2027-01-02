@@ -196,6 +196,51 @@ class Router
     }
 
     /**
+     * Capture the routing state and return a callback that restores it.
+     *
+     * Routes connected before this call are kept. Routes, URL filters and the request added in the
+     * meantime are discarded.
+     *
+     * @return \Closure(): void
+     */
+    public static function requestResetter(): Closure
+    {
+        $collection = clone static::$collection;
+        $request = static::$request;
+        $requestContext = static::$requestContext;
+        $fullBaseUrl = static::$fullBaseUrl;
+        $configuredBaseUrl = Configure::read('App.fullBaseUrl');
+        $urlFilters = static::$urlFilters;
+        $defaultExtensions = static::$defaultExtensions;
+        $defaultRouteClass = static::$defaultRouteClass;
+
+        return static function () use (
+            $collection,
+            $request,
+            $requestContext,
+            $fullBaseUrl,
+            $configuredBaseUrl,
+            $urlFilters,
+            $defaultExtensions,
+            $defaultRouteClass,
+        ): void {
+            static::$collection = $collection;
+            static::$request = $request;
+            static::$requestContext = $requestContext;
+            static::$fullBaseUrl = $fullBaseUrl;
+            // fullBaseUrl() also stores the URL in Configure and reads it back from there.
+            if ($configuredBaseUrl === null) {
+                Configure::delete('App.fullBaseUrl');
+            } else {
+                Configure::write('App.fullBaseUrl', $configuredBaseUrl);
+            }
+            static::$urlFilters = $urlFilters;
+            static::$defaultExtensions = $defaultExtensions;
+            static::$defaultRouteClass = $defaultRouteClass;
+        };
+    }
+
+    /**
      * Reloads default Router settings. Resets all class variables and
      * removes all connected routes.
      */
