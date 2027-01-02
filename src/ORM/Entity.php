@@ -66,8 +66,19 @@ class Entity implements EntityInterface, InvalidPropertyInterface
             if ($markClean && !$useSetters && $guard === GuardMode::Disabled) {
                 $this->setOriginalField(array_keys($properties));
 
+                $fields = EntityMetadata::$hydrationProperties[static::class]
+                    ?? EntityMetadata::indexHydrationProperties(static::class);
+                if ($fields === []) {
+                    // Copy by value to preserve existing fields and detach references in the input row.
+                    foreach ($properties as $field => $value) {
+                        $this->dynamicFields[$field] = $value;
+                    }
+
+                    return;
+                }
+
                 foreach ($properties as $field => $value) {
-                    $rp = EntityMetadata::getProperty(static::class, $field);
+                    $rp = $fields[$field] ?? null;
                     if ($rp) {
                         $rp->setRawValue($this, $value);
                         $this->assignedProps[$field] = true;

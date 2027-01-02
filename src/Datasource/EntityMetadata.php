@@ -22,6 +22,7 @@ use Cake\Datasource\Attribute\Hidden;
 use Cake\Datasource\Attribute\Patchable;
 use Cake\Datasource\Attribute\Virtual;
 use Cake\Utility\Inflector;
+use ReflectionClass;
 use ReflectionProperty;
 
 /**
@@ -63,6 +64,13 @@ class EntityMetadata
      * @var array<class-string, array<string, \ReflectionProperty|false>>
      */
     private static array $properties = [];
+
+    /**
+     * Complete field maps for classes used in hydration.
+     *
+     * @var array<class-string, array<string, \ReflectionProperty>>
+     */
+    public private(set) static array $hydrationProperties = [];
 
     /**
      * Field defaults derived from attributes, indexed by concrete entity class.
@@ -137,6 +145,36 @@ class EntityMetadata
     }
 
     /**
+     * Index effective fields without collecting the ancestor declarations needed for attributes.
+     *
+     * @param class-string $class The entity class.
+     * @return array<string, \ReflectionProperty>
+     */
+    public static function indexHydrationProperties(string $class): array
+    {
+        $fields = [];
+        $properties = PropertyMetadataFactory::cachedForClass($class)
+            ?? (new ReflectionClass($class))->getProperties();
+        foreach ($properties as $entry) {
+            // The attribute index also retains private and redeclared ancestor properties, child first.
+            $property = is_array($entry) ? $entry[0] : $entry;
+            if (isset(self::RESTRICTED_PROPERTIES[$property->name]) || $property->isStatic()) {
+                continue;
+            }
+            if ($property->isPrivate() && $property->class !== $class) {
+                continue;
+            }
+
+            $fields[$property->name] = $property;
+        }
+
+        // The complete map replaces any earlier lookups for individual fields.
+        self::$properties[$class] = $fields;
+
+        return self::$hydrationProperties[$class] = $fields;
+    }
+
+    /**
      * Resolve attribute defaults for the fields of the concrete entity class.
      *
      * @param class-string $class The concrete entity class.
@@ -199,6 +237,7 @@ class EntityMetadata
     public static function clearReflectionCache(): void
     {
         self::$properties = [];
+        self::$hydrationProperties = [];
         self::$fieldDefaults = [];
     }
 }
