@@ -38,7 +38,7 @@ class DebugContext
     /**
      * @param int $maxDepth The desired depth of dump output.
      */
-    public function __construct(private int $maxDepth)
+    public function __construct(private readonly int $maxDepth)
     {
         /** @var \SplObjectStorage<object, int> $refs */
         $refs = new SplObjectStorage();
