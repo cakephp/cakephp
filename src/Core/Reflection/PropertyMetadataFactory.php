@@ -49,7 +49,7 @@ class PropertyMetadataFactory
         $properties = [];
         for ($class = new ReflectionClass($className); $class !== false; $class = $class->getParentClass()) {
             foreach ($class->getProperties() as $property) {
-                if (!$property->isStatic() && $property->getDeclaringClass()->name === $class->name) {
+                if (!$property->isStatic() && $property->class === $class->name) {
                     $properties[$property->name][] = $property;
                 }
             }
