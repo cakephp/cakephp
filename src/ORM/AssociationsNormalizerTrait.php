@@ -38,6 +38,7 @@ trait AssociationsNormalizerTrait
         'checkRules' => 1,
         'fields' => 1,
         'forceNew' => 1,
+        'guard' => 1,
         'ids' => 1,
         'isMerge' => 1,
         'junctionProperty' => 1,

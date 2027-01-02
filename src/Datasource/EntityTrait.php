@@ -17,8 +17,10 @@ declare(strict_types=1);
 namespace Cake\Datasource;
 
 use Cake\Collection\Collection;
+use Cake\Datasource\Enum\GuardMode;
 use Cake\Datasource\Exception\MissingPropertyException;
 use Cake\Utility\Hash;
+use Closure;
 use Error;
 use InvalidArgumentException;
 
@@ -30,6 +32,8 @@ use InvalidArgumentException;
  */
 trait EntityTrait
 {
+    private const array DEFAULT_SET_OPTIONS = ['guard' => GuardMode::Disabled];
+
     /**
      * Allocated on the first write, including for classes that use this trait directly.
      */
@@ -185,14 +189,14 @@ trait EntityTrait
      *
      * @param string $field The name of field to set.
      * @param mixed $value The value to set to the field.
-     * @param array<string, mixed> $options Options to be used for setting the field. Allowed option
-     * keys are `setter`, `guard` and `asOriginal`
+     * @param array{setter?: bool, guard?: \Cake\Datasource\Enum\GuardMode, asOriginal?: bool} $options Set options.
      * @return $this
-     * @throws \InvalidArgumentException when an empty field name is provided
+     * @throws \InvalidArgumentException If the field name is empty or the guard mode is invalid.
+     * @throws \Cake\Datasource\Exception\GuardedFieldException If strict mode rejects a field.
      */
     public function set(string $field, mixed $value, array $options = []): static
     {
-        $options += ['guard' => false];
+        $options = $options === [] ? self::DEFAULT_SET_OPTIONS : $options + self::DEFAULT_SET_OPTIONS;
 
         return $this->patch([$field => $value], $options);
     }
@@ -216,12 +220,12 @@ trait EntityTrait
      * $entity->patch(['name' => 'Andrew', 'id' => 1], ['setter' => false]);
      * ```
      *
-     * Mass assignment should be treated carefully when accepting user input, by default
-     * entities will guard all fields when fields are assigned in bulk. You can disable
-     * the guarding for a single set call with the `guard` option:
+     * By default, `GuardMode::Silent` skips fields that are not patchable. Use `GuardMode::Strict`
+     * to reject the entire patch before assigning any fields, or `GuardMode::Disabled` to bypass
+     * patchability checks for trusted data.
      *
      * ```
-     * $entity->patch(['name' => 'Andrew', 'id' => 1], ['guard' => false]);
+     * $entity->patch(['name' => 'Andrew', 'id' => 1], ['guard' => GuardMode::Strict]);
      * ```
      *
      * You can use the `asOriginal` option to set the given field as original, if it wasn't
@@ -238,20 +242,29 @@ trait EntityTrait
      * ```
      *
      * @param array<string, mixed> $values Map of fields with their respective values.
-     * @param array{setter?: bool, guard?: bool, asOriginal?: bool} $options Options to be used for setting the field.
+     * @param array{setter?: bool, guard?: \Cake\Datasource\Enum\GuardMode, asOriginal?: bool} $options Patch options.
      * @return $this
      * @throws \InvalidArgumentException
+     * @throws \Cake\Datasource\Exception\GuardedFieldException If strict mode rejects a field.
      */
     public function patch(array $values, array $options = []): static
     {
-        $options += ['setter' => true, 'guard' => true, 'asOriginal' => false];
-        $asOriginal = $options['asOriginal'];
+        $guard = $options['guard'] ?? null;
+        if (!$guard instanceof GuardMode) {
+            $guard = GuardMode::fromOptions($options);
+        }
+        if ($guard === GuardMode::Strict) {
+            GuardMode::assertPatchableFields($this, $values);
+        }
 
+        $asOriginal = $options['asOriginal'] ?? false;
         if ($asOriginal) {
             $this->setOriginalField(array_keys($values));
         }
 
-        $useSetter = $options['setter'];
+        $useSetter = array_key_exists('setter', $options) ? $options['setter'] : true;
+        // A setter can change the permissions for later fields, even after a strict check.
+        $checkPatchable = $guard !== GuardMode::Disabled;
 
         foreach ($values as $name => $value) {
             $name = (string)$name;
@@ -259,7 +272,7 @@ trait EntityTrait
                 throw new InvalidArgumentException('Cannot set an empty field');
             }
 
-            if ($options['guard'] && !$this->isPatchable($name)) {
+            if ($checkPatchable && !$this->isPatchable($name)) {
                 continue;
             }
 
@@ -1378,6 +1391,23 @@ trait EntityTrait
     public function getPatchable(): array
     {
         return $this->resolvePatchableMap();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function capturePatchability(): Closure
+    {
+        // The resolved map includes attribute defaults and cannot distinguish an inherited wildcard.
+        $patchable = $this->patchable;
+        $wildcardOverridden = isset($this->entityState->overriddenDefaults['patchableWildcard']);
+
+        return function () use ($patchable, $wildcardOverridden): void {
+            $this->patchable = $patchable;
+            if (!$wildcardOverridden && $this->entityState !== null) {
+                unset($this->entityState->overriddenDefaults['patchableWildcard']);
+            }
+        };
     }
 
     /**

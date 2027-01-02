@@ -22,10 +22,12 @@ use Cake\Database\Expression\QueryExpression;
 use Cake\Database\Expression\TupleComparison;
 use Cake\Database\TypeFactory;
 use Cake\Datasource\EntityInterface;
+use Cake\Datasource\Enum\GuardMode;
 use Cake\Datasource\InvalidPropertyInterface;
 use Cake\ORM\Association\BelongsToMany;
 use Cake\Utility\Hash;
 use InvalidArgumentException;
+use Throwable;
 
 use function Cake\Database\Expression\in;
 
@@ -153,6 +155,7 @@ class Marshaller
      * - fields: An allowed list of fields to be assigned to the entity. If not present,
      *   the patchable fields list in the entity will be used. Defaults to null.
      * - patchableFields: A list of fields to allow or deny in entity patchable fields. Defaults to null
+     * - guard: The `\Cake\Datasource\Enum\GuardMode` for mass assignment. Defaults to `GuardMode::Silent`.
      * - forceNew: When enabled, belongsToMany associations will have 'new' entities created
      *   when primary key values are set, and a record does not already exist. Normally primary key
      *   on missing entities would be ignored. Defaults to false.
@@ -198,6 +201,7 @@ class Marshaller
     public function one(array $data, array $options = []): EntityInterface
     {
         [$data, $options] = $this->prepareDataAndOptions($data, $options);
+        $guard = GuardMode::fromOptions($options);
 
         $primaryKey = (array)$this->table->getPrimaryKey();
         $entity = $this->table->newEmptyEntity();
@@ -247,7 +251,10 @@ class Marshaller
                 }
             }
         } else {
-            $entity->patch($properties, ['asOriginal' => true]);
+            $entity->patch($properties, [
+                'asOriginal' => true,
+                'guard' => $guard,
+            ]);
         }
 
         // Don't flag clean association entities as
@@ -362,6 +369,7 @@ class Marshaller
      * - fields: An allowed list of fields to be assigned to the entity. If not present,
      *   the patchable fields list in the entity will be used. Defaults to null.
      * - patchableFields: A list of fields to allow or deny in entity patchable fields. Defaults to null
+     * - guard: The `\Cake\Datasource\Enum\GuardMode` for mass assignment. Defaults to `GuardMode::Silent`.
      * - forceNew: When enabled, belongsToMany associations will have 'new' entities created
      *   when primary key values are set, and a record does not already exist. Normally primary key
      *   on missing entities would be ignored. Defaults to false.
@@ -543,6 +551,7 @@ class Marshaller
      * - fields: An allowed list of fields to be assigned to the entity. If not present
      *   the patchable fields list in the entity will be used.
      * - patchableFields: A list of fields to allow or deny in entity patchable fields.
+     * - guard: The `\Cake\Datasource\Enum\GuardMode` for mass assignment. Defaults to `GuardMode::Silent`.
      *
      * The above options can be used in each nested `associated` array. In addition to the above
      * options you can also use the `onlyIds` option for HasMany and BelongsToMany associations.
@@ -573,6 +582,7 @@ class Marshaller
     public function merge(EntityInterface $entity, array $data, array $options = []): EntityInterface
     {
         [$data, $options] = $this->prepareDataAndOptions($data, $options);
+        $guard = GuardMode::fromOptions($options);
 
         $isNew = $entity->isNew();
         $keys = [];
@@ -581,46 +591,76 @@ class Marshaller
             $keys = $entity->extract((array)$this->table->getPrimaryKey());
         }
 
-        if (isset($options['patchableFields'])) {
-            foreach ((array)$options['patchableFields'] as $key => $value) {
+        $strict = !isset($options['fields']) && $guard === GuardMode::Strict;
+        $patchableFields = (array)($options['patchableFields'] ?? []);
+        $restore = $strict && $patchableFields !== [] ? $entity->capturePatchability() : null;
+
+        try {
+            foreach ($patchableFields as $key => $value) {
                 $entity->setPatchable($key, $value);
             }
-        }
 
-        $fieldsToValidate = $options['strictFields'] ? (array)$options['fields'] : [];
-        $context = [
-            'entity' => $entity,
-            'fields' => $fieldsToValidate,
-        ];
-        $errors = $this->validate($data + $keys, $options['validate'], $isNew, $context);
-        $options['isMerge'] = true;
-        $propertyMap = $this->buildPropertyMap($data, $options);
-        $properties = [];
-        /**
-         * @var string $key
-         */
-        foreach ($data as $key => $value) {
-            if (!empty($errors[$key])) {
-                if ($entity instanceof InvalidPropertyInterface) {
-                    $entity->setInvalidField($key, $value);
-                }
-                continue;
+            $fieldsToValidate = $options['strictFields'] ? (array)$options['fields'] : [];
+            $context = [
+                'entity' => $entity,
+                'fields' => $fieldsToValidate,
+            ];
+            $errors = $this->validate($data + $keys, $options['validate'], $isNew, $context);
+
+            // Plain column conversions leave the entity untouched until patch() checks the fields.
+            // Check earlier when recording invalid values or running association or custom mappers.
+            if (
+                $strict && (
+                    $errors !== []
+                    || ($options['associated'] ?? []) !== []
+                    || count($this->table->behaviors()) > 0
+                    || static::class !== self::class
+                )
+            ) {
+                $values = $errors === [] ? $data : array_diff_key($data, array_filter($errors));
+                GuardMode::assertPatchableFields($entity, $values);
             }
 
-            if (isset($propertyMap[$key])) {
-                // Merging an association can modify an existing entity before patch() checks the parent field.
-                if (is_array($value) && !isset($options['fields']) && !$entity->isPatchable((string)$key)) {
+            $options['isMerge'] = true;
+            $propertyMap = $this->buildPropertyMap($data, $options);
+            $properties = [];
+            /**
+             * @var string $key
+             */
+            foreach ($data as $key => $value) {
+                if (!empty($errors[$key])) {
+                    if ($entity instanceof InvalidPropertyInterface) {
+                        $entity->setInvalidField($key, $value);
+                    }
                     continue;
                 }
-                $value = $propertyMap[$key]($value, $entity);
+
+                if (isset($propertyMap[$key])) {
+                    if (
+                        is_array($value)
+                        && !isset($options['fields'])
+                        && $guard === GuardMode::Silent
+                        && !$entity->isPatchable((string)$key)
+                    ) {
+                        continue;
+                    }
+                    $value = $propertyMap[$key]($value, $entity);
+                }
+                $properties[$key] = $value;
             }
-            $properties[$key] = $value;
+
+            $entity->setErrors($errors);
+            if (!isset($options['fields'])) {
+                $entity->patch($properties, ['guard' => $guard]);
+            }
+        } catch (Throwable $exception) {
+            if ($restore !== null) {
+                $restore();
+            }
+            throw $exception;
         }
 
-        $entity->setErrors($errors);
         if (!isset($options['fields'])) {
-            $entity->patch($properties);
-
             foreach ($properties as $field => $value) {
                 if ($value instanceof EntityInterface) {
                     $entity->setDirty($field, $value->isDirty());
@@ -669,6 +709,7 @@ class Marshaller
      * - fields: An allowed list of fields to be assigned to the entity. If not present,
      *   the patchable fields list in the entity will be used.
      * - patchableFields: A list of fields to allow or deny in entity patchable fields.
+     * - guard: The `\Cake\Datasource\Enum\GuardMode` for mass assignment. Defaults to `GuardMode::Silent`.
      *
      * @template TMergedEntity of \Cake\Datasource\EntityInterface
      * @param iterable<TMergedEntity> $entities the entities that will get the

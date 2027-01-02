@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Datasource;
 
 use ArrayAccess;
+use Closure;
 use JsonSerializable;
 
 /**
@@ -155,6 +156,14 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
     public function getPatchable(): array;
 
     /**
+     * Capture the current patchability settings for rollback after a rejected patch.
+     *
+     * @internal
+     * @return \Closure(): void Restores the settings on this entity.
+     */
+    public function capturePatchability(): Closure;
+
+    /**
      * Checks if a field can be patched
      *
      * @param string $field Field name to check
@@ -215,8 +224,9 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
      * @param string $field The name of field to set.
      * @param mixed $value The value to set to the field.
      * @param array<string, mixed> $options Options to be used for setting the field. Allowed option
-     * keys are `setter` and `guard`
+     * keys are `setter`, `guard` (`\Cake\Datasource\Enum\GuardMode`) and `asOriginal`.
      * @return $this
+     * @throws \Cake\Datasource\Exception\GuardedFieldException If strict mode rejects a field.
      */
     public function set(string $field, mixed $value, array $options = []): static;
 
@@ -225,8 +235,9 @@ interface EntityInterface extends ArrayAccess, JsonSerializable
      *
      * @param array<string, mixed> $values Map of fields with their respective values.
      * @param array<string, mixed> $options Options to be used for setting the field. Allowed option
-     * keys are `setter` and `guard`
+     * keys are `setter`, `guard` (`\Cake\Datasource\Enum\GuardMode`) and `asOriginal`.
      * @return $this
+     * @throws \Cake\Datasource\Exception\GuardedFieldException If strict mode rejects a field.
      */
     public function patch(array $values, array $options = []): static;
 

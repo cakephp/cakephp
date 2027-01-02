@@ -30,6 +30,7 @@ use Cake\Database\Schema\TableSchemaInterface;
 use Cake\Database\TypeFactory;
 use Cake\Datasource\ConnectionManager;
 use Cake\Datasource\EntityInterface;
+use Cake\Datasource\Enum\GuardMode;
 use Cake\Datasource\Exception\InvalidPrimaryKeyException;
 use Cake\Datasource\RepositoryInterface;
 use Cake\Datasource\ResultSetInterface;
@@ -2404,7 +2405,7 @@ class Table implements
         $success = false;
         if ($statement->rowCount() !== 0) {
             $success = $entity;
-            $entity->patch($filteredKeys, ['guard' => false]);
+            $entity->patch($filteredKeys, ['guard' => GuardMode::Disabled]);
             $schema = $this->getSchema();
             $driver = $this->getConnection()->getWriteDriver();
             foreach ($primary as $key => $v) {
@@ -3123,6 +3124,10 @@ class Table implements
      * If `null` is passed to the first param of this function, no validation will
      * be performed.
      *
+     * Set `guard` to `GuardMode::Strict` to throw a `GuardedFieldException` when mass assignment
+     * would skip a guarded field. The default is `GuardMode::Silent`.
+     * An explicit `fields` list bypasses the entity's guards.
+     *
      * You can use the `Model.beforeMarshal` event to modify request data
      * before it is converted into entities.
      *
@@ -3218,6 +3223,10 @@ class Table implements
      *  'validate' => false
      * ]);
      * ```
+     *
+     * Set `guard` to `GuardMode::Strict` to throw a `GuardedFieldException` when mass assignment
+     * would skip a guarded field. The default is `GuardMode::Silent`.
+     * An explicit `fields` list bypasses the entity's guards.
      *
      * You can use the `Model.beforeMarshal` event to modify request data
      * before it is converted into entities.

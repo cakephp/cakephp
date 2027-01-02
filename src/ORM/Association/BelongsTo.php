@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\ORM\Association;
 
 use Cake\Datasource\EntityInterface;
+use Cake\Datasource\Enum\GuardMode;
 use Cake\ORM\Association;
 use Cake\ORM\Association\Loader\SelectLoader;
 use Cake\ORM\Table;
@@ -144,7 +145,7 @@ class BelongsTo extends Association
             $foreignKeys,
             $targetEntity->extract((array)$this->getBindingKey()),
         );
-        $entity->patch($properties, ['guard' => false]);
+        $entity->patch($properties, ['guard' => GuardMode::Disabled]);
 
         return $entity;
     }

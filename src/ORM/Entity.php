@@ -19,6 +19,7 @@ namespace Cake\ORM;
 use Cake\Datasource\EntityInterface;
 use Cake\Datasource\EntityMetadata;
 use Cake\Datasource\EntityTrait;
+use Cake\Datasource\Enum\GuardMode;
 use Cake\Datasource\InvalidPropertyInterface;
 
 /**
@@ -36,7 +37,7 @@ class Entity implements EntityInterface, InvalidPropertyInterface
      * - useSetters: whether to use internal setters for properties or not
      * - markClean: whether to mark all properties as clean after setting them
      * - markNew: whether this instance has not yet been persisted
-     * - guard: whether to prevent unpatchable properties from being set (default: false)
+     * - guard: the `\Cake\Datasource\Enum\GuardMode` for assignment. Defaults to `GuardMode::Disabled`.
      * - source: A string representing the alias of the repository this entity came from
      *
      * ### Example:
@@ -50,24 +51,19 @@ class Entity implements EntityInterface, InvalidPropertyInterface
      */
     public function __construct(array $properties = [], array $options = [])
     {
-        $options += [
-            'useSetters' => true,
-            'markClean' => false,
-            'markNew' => null,
-            'guard' => false,
-            'source' => null,
-        ];
-
-        if ($options['source'] !== null) {
+        if (isset($options['source'])) {
             $this->setSource($options['source']);
         }
 
-        if ($options['markNew'] !== null) {
+        if (isset($options['markNew'])) {
             $this->setNew($options['markNew']);
         }
 
+        $markClean = $options['markClean'] ?? false;
         if ($properties !== []) {
-            if ($options['markClean'] && !$options['useSetters'] && !$options['guard']) {
+            $useSetters = array_key_exists('useSetters', $options) ? $options['useSetters'] : true;
+            $guard = array_key_exists('guard', $options) ? $options['guard'] : GuardMode::Disabled;
+            if ($markClean && !$useSetters && $guard === GuardMode::Disabled) {
                 $this->setOriginalField(array_keys($properties));
 
                 foreach ($properties as $field => $value) {
@@ -85,12 +81,12 @@ class Entity implements EntityInterface, InvalidPropertyInterface
 
             $this->patch($properties, [
                 'asOriginal' => true,
-                'setter' => $options['useSetters'],
-                'guard' => $options['guard'],
+                'setter' => $useSetters,
+                'guard' => $guard,
             ]);
         }
 
-        if ($options['markClean']) {
+        if ($markClean) {
             $this->clean();
         }
     }

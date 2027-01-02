@@ -23,6 +23,7 @@ use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\Predicate;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Datasource\EntityInterface;
+use Cake\Datasource\Enum\GuardMode;
 use Cake\Datasource\Exception\RecordNotFoundException;
 use Cake\Event\EventInterface;
 use Cake\ORM\Behavior;
@@ -929,7 +930,7 @@ class TreeBehavior extends Behavior
         }
 
         $fresh = $this->table->get($entity->get($this->getPrimaryKey()));
-        $entity->patch($fresh->extract($fields), ['guard' => false]);
+        $entity->patch($fresh->extract($fields), ['guard' => GuardMode::Disabled]);
 
         foreach ($fields as $field) {
             $entity->setDirty($field, false);
@@ -964,7 +965,7 @@ class TreeBehavior extends Behavior
             ->firstOrFail();
 
         foreach ($fields as $field) {
-            $entity->set($field, $fresh->get($field), ['guard' => false]);
+            $entity->set($field, $fresh->get($field), ['guard' => GuardMode::Disabled]);
             $entity->setDirty($field, false);
         }
     }
