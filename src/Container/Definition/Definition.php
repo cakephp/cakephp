@@ -9,6 +9,7 @@ use Cake\Container\Argument\ArgumentResolverTrait;
 use Cake\Container\Argument\LiteralArgumentInterface;
 use Cake\Container\ContainerAwareTrait;
 use Cake\Container\Exception\ContainerException;
+use Closure;
 use ReflectionClass;
 
 class Definition implements ArgumentResolverInterface, DefinitionInterface
@@ -21,6 +22,8 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     protected mixed $concrete;
 
     protected bool $shared = false;
+
+    protected bool $scoped = false;
 
     protected array $tags = [];
 
@@ -98,6 +101,79 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
     }
 
     /**
+     * Release the instance at the end of each request or job.
+     *
+     * @internal
+     * @throws \Cake\Container\Exception\ContainerException When the definition holds an existing instance.
+     */
+    public function setScoped(): void
+    {
+        $this->assertRecreatable($this->concrete);
+        $this->scoped = true;
+        $this->resolved = null;
+    }
+
+    /**
+     * @internal
+     */
+    public function releaseScoped(): void
+    {
+        if ($this->scoped) {
+            $this->resolved = null;
+        }
+    }
+
+    /**
+     * Capture the definition and return a callback that restores it.
+     *
+     * A shared instance created in the meantime is kept unless the definition was changed.
+     *
+     * @internal
+     * @return \Closure(): void
+     */
+    public function requestResetter(): Closure
+    {
+        $original = clone $this;
+
+        return function () use ($original): void {
+            if (
+                $this->concrete !== $original->concrete
+                || $this->shared !== $original->shared
+                || $this->arguments !== $original->arguments
+                || $this->methods !== $original->methods
+            ) {
+                $this->resolved = $original->resolved;
+            }
+            $this->alias = $original->alias;
+            $this->concrete = $original->concrete;
+            $this->shared = $original->shared;
+            $this->scoped = $original->scoped;
+            $this->tags = $original->tags;
+            $this->arguments = $original->arguments;
+            $this->methods = $original->methods;
+            $this->recursiveCheck = $original->recursiveCheck;
+        };
+    }
+
+    /**
+     * Reject instances because ending the scope could not replace them.
+     */
+    protected function assertRecreatable(mixed $concrete): void
+    {
+        $isFactory = !$concrete instanceof LiteralArgumentInterface && is_callable($concrete);
+        if ($concrete instanceof ArgumentInterface) {
+            $concrete = $concrete->getValue();
+        }
+        if (is_object($concrete) && !$isFactory) {
+            throw new ContainerException(sprintf(
+                'Scoped service `%s` cannot use an existing `%s` instance. Use a class name or factory instead.',
+                $this->alias,
+                get_debug_type($concrete),
+            ));
+        }
+    }
+
+    /**
      * @inheritDoc
      */
     public function isShared(): bool
@@ -118,6 +194,9 @@ class Definition implements ArgumentResolverInterface, DefinitionInterface
      */
     public function setConcrete(mixed $concrete): DefinitionInterface
     {
+        if ($this->scoped) {
+            $this->assertRecreatable($concrete);
+        }
         $this->concrete = $concrete;
         $this->resolved = null;
 

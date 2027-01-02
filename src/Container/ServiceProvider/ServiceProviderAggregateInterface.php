@@ -19,4 +19,9 @@ interface ServiceProviderAggregateInterface extends ContainerAwareInterface, Ite
     public function provides(string $id): bool;
 
     public function register(string $service): void;
+
+    /**
+     * Register the services of every provider that has not been used yet.
+     */
+    public function registerAll(): void;
 }

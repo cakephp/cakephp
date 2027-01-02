@@ -82,4 +82,17 @@ class ServiceProviderAggregate implements ServiceProviderAggregateInterface
             }
         }
     }
+
+    /**
+     * @inheritDoc
+     */
+    public function registerAll(): void
+    {
+        foreach ($this->getIterator() as $provider) {
+            if (!in_array($provider->getIdentifier(), $this->registered, true)) {
+                $provider->register();
+                $this->registered[] = $provider->getIdentifier();
+            }
+        }
+    }
 }

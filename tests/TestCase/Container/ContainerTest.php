@@ -4,8 +4,12 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Container;
 
 use BadMethodCallException;
+use Cake\Container\Argument\Literal\CallableArgument;
+use Cake\Container\Argument\Literal\ObjectArgument;
+use Cake\Container\Argument\LiteralArgument;
 use Cake\Container\Container;
 use Cake\Container\ContainerAwareTrait;
+use Cake\Container\Definition\Definition;
 use Cake\Container\Exception\ContainerException;
 use Cake\Container\Exception\NotFoundException;
 use Cake\Container\ReflectionContainer;
@@ -13,7 +17,9 @@ use Cake\Container\ServiceProvider\AbstractServiceProvider;
 use Cake\Test\TestCase\Container\Asset\Bar;
 use Cake\Test\TestCase\Container\Asset\BarInterface;
 use Cake\Test\TestCase\Container\Asset\Foo;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
 class ContainerTest extends TestCase
 {
@@ -379,5 +385,151 @@ class ContainerTest extends TestCase
 
         // but has() should return true because autowiring can resolve it
         $this->assertTrue($container->has(Bar::class));
+    }
+
+    /**
+     * @return array<string, array{mixed}>
+     */
+    public static function scopedInstanceProvider(): array
+    {
+        return [
+            'instance' => [new stdClass()],
+            'definition' => [new Definition('context', new stdClass())],
+            'argument' => [new ObjectArgument(new stdClass())],
+            'literal callable' => [new CallableArgument(static fn(): stdClass => new stdClass())],
+        ];
+    }
+
+    #[DataProvider('scopedInstanceProvider')]
+    public function testAddScopedRejectsInstances(mixed $concrete): void
+    {
+        $container = new Container();
+        try {
+            $container->addScoped('context', $concrete);
+            $this->fail('Expected scoped instance to be rejected');
+        } catch (ContainerException $exception) {
+            $this->assertStringContainsString('class name or factory', $exception->getMessage());
+        }
+        $this->assertFalse($container->hasDefinition('context'));
+    }
+
+    public function testScopedDefinitionRejectsReplacementInstance(): void
+    {
+        $container = new Container();
+        $definition = $container->addScoped('context', stdClass::class);
+        try {
+            $definition->setConcrete(new stdClass());
+            $this->fail('Expected scoped instance to be rejected');
+        } catch (ContainerException) {
+            $this->assertSame(stdClass::class, $definition->getConcrete());
+        }
+    }
+
+    public function testRequestResetterReleasesScopedInstances(): void
+    {
+        $container = new Container();
+        $container->addScoped('scoped', stdClass::class)->addTag('group');
+        $container->addScoped('factory', static fn(): stdClass => new stdClass());
+        $container->addShared('shared', stdClass::class);
+        $resolve = fn(): array => [$container->get('scoped'), $container->get('factory'), $container->get(Bar::class)];
+
+        $bootstrap = $resolve();
+        $this->assertSame($bootstrap, $resolve());
+
+        $reset = $container->requestResetter();
+        $first = $resolve();
+        $shared = $container->get('shared');
+        $this->assertSame([$first[0]], $container->get('group'));
+        $reset();
+
+        $second = $resolve();
+        foreach ($first as $i => $instance) {
+            $this->assertNotSame($bootstrap[$i], $instance, 'The scope starts with fresh instances.');
+            $this->assertNotSame($instance, $second[$i]);
+        }
+        $this->assertSame($shared, $container->get('shared'), 'Shared instances are kept.');
+    }
+
+    public function testRequestResetterRemovesRegistrations(): void
+    {
+        $container = new Container();
+        $container->add('replaced', Foo::class);
+        $reset = $container->requestResetter();
+
+        $container->add('replaced', Bar::class);
+        $container->addShared('added', Bar::class);
+        $container->inflector(Foo::class, fn(): never => $this->fail('The inflector should be removed.'));
+        $delegate = new Container();
+        $delegate->add('delegated', Bar::class);
+        $container->delegate($delegate);
+        $this->assertTrue($container->has('delegated'));
+        $reset();
+
+        $this->assertInstanceOf(Foo::class, $container->get('replaced'));
+        $this->assertFalse($container->has('added'));
+        $this->assertFalse($container->has('delegated'));
+    }
+
+    public function testRequestResetterIncludesDelegates(): void
+    {
+        $container = new Container();
+        $delegate = new Container();
+        $delegate->addScoped('scoped', stdClass::class);
+        $container->delegate($delegate);
+        $reset = $container->requestResetter();
+
+        $instance = $container->get('scoped');
+        $this->assertSame($instance, $container->get('scoped'));
+        $reset();
+
+        $this->assertNotSame($instance, $container->get('scoped'));
+    }
+
+    public function testRequestResetterRestoresExtendedDefinitions(): void
+    {
+        $container = new Container();
+        $container->addScoped('context', Foo::class);
+        $container->addShared('shared', stdClass::class);
+        $container->addShared('lazy', stdClass::class);
+        $shared = $container->get('shared');
+        $reset = $container->requestResetter();
+
+        $container->extend('context')->setConcrete(Bar::class)->addTag('tenant')->setShared(false);
+        $container->extend('shared')->setConcrete(Bar::class);
+        $this->assertInstanceOf(Bar::class, $container->get('context'));
+        $this->assertInstanceOf(Bar::class, $container->get('shared'));
+        $lazy = $container->get('lazy');
+        $reset();
+
+        $context = $container->get('context');
+        $this->assertInstanceOf(Foo::class, $context);
+        $this->assertSame($context, $container->get('context'));
+        $this->assertFalse($container->has('tenant'));
+        $this->assertSame($shared, $container->get('shared'));
+        $this->assertSame($lazy, $container->get('lazy'), 'Shared instances created by the request are kept.');
+    }
+
+    public function testRequestResetterReleasesInstancesOfChangedDefinitions(): void
+    {
+        $container = new Container();
+        $container->addShared('service', fn(string $name = 'default'): stdClass => (object)['name' => $name]);
+        $reset = $container->requestResetter();
+
+        $container->extend('service')->addArgument(new LiteralArgument('tenant'));
+        $this->assertSame('tenant', $container->get('service')->name);
+        $reset();
+
+        $this->assertSame('default', $container->get('service')->name);
+    }
+
+    public function testRequestResetterRestoresDefaultToShared(): void
+    {
+        $container = new Container();
+        $reset = $container->requestResetter();
+        $container->defaultToShared();
+        $reset();
+
+        $container->add('service', stdClass::class);
+        $this->assertNotSame($container->get('service'), $container->get('service'));
     }
 }

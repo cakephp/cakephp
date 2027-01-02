@@ -16,9 +16,12 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\Container;
 
+use ArrayObject;
 use Cake\Container\Container;
+use Cake\Container\ServiceProvider\AbstractServiceProvider;
 use Cake\TestSuite\TestCase;
 use LogicException;
+use stdClass;
 use TestApp\ServiceProvider\EmptyServiceProvider;
 use TestApp\ServiceProvider\PersonServiceProvider;
 
@@ -51,5 +54,29 @@ class ServiceProviderTest extends TestCase
 
         $provider = new EmptyServiceProvider();
         $provider->provides('sally');
+    }
+
+    public function testRequestResetterKeepsLazyProviderServices(): void
+    {
+        $container = new Container();
+        $container->addServiceProvider(new class extends AbstractServiceProvider {
+            public function provides(string $id): bool
+            {
+                return in_array($id, ['client', 'override'], true);
+            }
+
+            public function register(): void
+            {
+                $this->getContainer()->addShared('client', stdClass::class);
+                $this->getContainer()->add('override', stdClass::class);
+            }
+        });
+        $container->add('override', ArrayObject::class);
+        $reset = $container->requestResetter();
+        $client = $container->get('client');
+        $reset();
+
+        $this->assertSame($client, $container->get('client'));
+        $this->assertInstanceOf(ArrayObject::class, $container->get('override'), 'Explicit registrations win.');
     }
 }

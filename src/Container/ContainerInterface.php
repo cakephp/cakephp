@@ -6,6 +6,7 @@ namespace Cake\Container;
 use Cake\Container\Definition\DefinitionInterface;
 use Cake\Container\Inflector\InflectorInterface;
 use Cake\Container\ServiceProvider\ServiceProviderInterface;
+use Closure;
 use Psr\Container\ContainerInterface as PsrContainerInterface;
 
 interface ContainerInterface extends PsrContainerInterface
@@ -37,6 +38,13 @@ interface ContainerInterface extends PsrContainerInterface
 
     public function addServiceProvider(ServiceProviderInterface $provider): self;
 
+    /**
+     * Share one instance for the duration of a request or job. Use a class name or factory.
+     *
+     * @throws \Cake\Container\Exception\ContainerException When given an existing instance.
+     */
+    public function addScoped(string $id, mixed $concrete = null): DefinitionInterface;
+
     public function addShared(string $id, mixed $concrete = null): DefinitionInterface;
 
     /**
@@ -57,4 +65,14 @@ interface ContainerInterface extends PsrContainerInterface
     public function hasDefinition(string $id): bool;
 
     public function inflector(string $type, ?callable $callback = null): InflectorInterface;
+
+    /**
+     * Start with fresh scoped instances and return a callback that ends the scope.
+     *
+     * The callback releases scoped and autowired instances and removes registrations made in the
+     * meantime. Shared instances are kept.
+     *
+     * @return \Closure(): void
+     */
+    public function requestResetter(): Closure;
 }
