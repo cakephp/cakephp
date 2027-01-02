@@ -385,7 +385,7 @@ trait EntityTrait
         if (array_key_exists($field, $this->dynamicFields)) {
             $fieldIsPresent = true;
             $value = &$this->dynamicFields[$field];
-        } elseif ($this->propertyExists($field)) {
+        } elseif (EntityMetadata::getProperty(static::class, $field) !== false) {
             $fieldIsPresent = true;
             $value = $this->{$field} ?? null;
         }
@@ -555,7 +555,7 @@ trait EntityTrait
             if ($this->entityState !== null) {
                 unset($this->entityState->dirty[$p]);
             }
-            if ($this->propertyExists($p)) {
+            if (EntityMetadata::getProperty(static::class, $p) !== false) {
                 unset($this->{$p});
             }
         }
@@ -1365,16 +1365,6 @@ trait EntityTrait
         $this->getEntityState()->registryAlias = $alias;
 
         return $this;
-    }
-
-    /**
-     * Checks if a property exists and is not restricted.
-     *
-     * @param string $field The field name to check.
-     */
-    protected function propertyExists(string $field): bool
-    {
-        return (bool)EntityMetadata::getProperty(static::class, $field);
     }
 
     /**
