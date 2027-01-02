@@ -640,7 +640,8 @@ trait EntityTrait
             return $configured;
         }
 
-        $fields = EntityMetadata::getFieldDefaults(static::class, self::class)[$key];
+        $fields = EntityMetadata::$fieldDefaults[static::class][$key]
+            ?? EntityMetadata::getFieldDefaults(static::class, self::class)[$key];
         if ($configured === []) {
             return $fields;
         }
@@ -659,9 +660,29 @@ trait EntityTrait
      */
     public function getVisible(): array
     {
-        $fields = array_merge($this->initializedFieldNames(), $this->resolveFieldList('virtual', $this->virtual));
+        $virtual = $this->virtual;
+        $hidden = $this->hidden;
 
-        return array_values(array_diff($fields, $this->resolveFieldList('hidden', $this->hidden)));
+        $overrides = $this->entityState->overriddenDefaults ?? [];
+        if (!isset($overrides['virtual'], $overrides['hidden'])) {
+            $defaults = EntityMetadata::$fieldDefaults[static::class]
+                ?? EntityMetadata::getFieldDefaults(static::class, self::class);
+            if ($defaults['virtual'] !== []) {
+                $virtual = $this->resolveFieldList('virtual', $virtual);
+            }
+            if ($defaults['hidden'] !== []) {
+                $hidden = $this->resolveFieldList('hidden', $hidden);
+            }
+        }
+
+        if ($virtual === [] && $hidden === []) {
+            return $this->initializedFieldNames();
+        }
+
+        $fields = array_merge($this->initializedFieldNames(), $virtual);
+        unset($virtual);
+
+        return array_values(array_diff($fields, $hidden));
     }
 
     /**
