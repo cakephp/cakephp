@@ -19,10 +19,8 @@ namespace Cake\Datasource;
 use Cake\Collection\Collection;
 use Cake\Datasource\Exception\MissingPropertyException;
 use Cake\Utility\Hash;
-use Cake\Utility\Inflector;
 use Error;
 use InvalidArgumentException;
-use ReflectionProperty;
 
 /**
  * An entity represents a single result row from a repository. It exposes the
@@ -32,6 +30,11 @@ use ReflectionProperty;
  */
 trait EntityTrait
 {
+    /**
+     * Allocated on the first write, including for classes that use this trait directly.
+     */
+    protected ?EntityState $entityState = null;
+
     /**
      * Hold values fields which do not have corresponding class properties.
      *
@@ -51,20 +54,6 @@ trait EntityTrait
     protected array $assignedProps = [];
 
     /**
-     * Holds all fields that have been changed and their original values for this entity.
-     *
-     * @var array<string, mixed>
-     */
-    protected array $original = [];
-
-    /**
-     * Holds all fields that have been initially set on instantiation, or after marking as clean
-     *
-     * @var array<string, string>
-     */
-    protected array $originalFields = [];
-
-    /**
      * List of field names that should **not** be included in JSON or Array
      * representations of this Entity.
      *
@@ -82,49 +71,6 @@ trait EntityTrait
     protected array $virtual = [];
 
     /**
-     * Holds a list of the fields that were modified or added after this object
-     * was originally created.
-     *
-     * @var array<string, bool>
-     */
-    protected array $dirty = [];
-
-    /**
-     * Holds a cached list of getters/setters per class
-     *
-     * @var array<string, array<string, array<string, string>>>
-     */
-    protected static array $accessors = [];
-
-    /**
-     * Per-class cache of ReflectionProperty instances for concrete field properties.
-     *
-     * @var array<class-string, array<string, \ReflectionProperty|false>>
-     */
-    protected static array $reflectionCache = [];
-
-    /**
-     * Indicates whether this entity is yet to be persisted.
-     * Entities default to assuming they are new. You can use Table::persisted()
-     * to set the new flag on an entity based on records in the database.
-     */
-    protected bool $new = true;
-
-    /**
-     * List of errors per field as stored in this object.
-     *
-     * @var array<string, mixed>
-     */
-    protected array $errors = [];
-
-    /**
-     * List of invalid fields and their data for errors upon validation/patching.
-     *
-     * @var array<string, mixed>
-     */
-    protected array $invalid = [];
-
-    /**
      * Map of fields in this entity that can be safely mass assigned.
      * Each field name points to a boolean indicating its status.
      * An empty array means no fields can be patched into the entity.
@@ -139,16 +85,6 @@ trait EntityTrait
     protected array $patchable = ['*' => true];
 
     /**
-     * The alias of the repository this entity came from
-     */
-    protected string $registryAlias = '';
-
-    /**
-     * Storing the current visitation status while recursing through entities getting errors.
-     */
-    protected bool $hasBeenVisited = false;
-
-    /**
      * Whether the presence of a field is checked when accessing a property.
      *
      * If enabled an exception will be thrown when trying to access a non-existent property.
@@ -156,29 +92,24 @@ trait EntityTrait
     protected bool $requireFieldPresence = false;
 
     /**
-     * Map of properties that are not treated as fields.
+     * Keep changes to a clone independent of the original entity.
      *
-     * @var array<string, true>
+     * Subclasses overriding this method should call parent::__clone() before modifying fields.
      */
-    protected static array $restrictedProperties = [
-        'dynamicFields' => true,
-        'reflectionCache' => true,
-        'assignedProps' => true,
-        'original' => true,
-        'originalFields' => true,
-        'hidden' => true,
-        'virtual' => true,
-        'dirty' => true,
-        'accessors' => true,
-        'new' => true,
-        'errors' => true,
-        'invalid' => true,
-        'patchable' => true,
-        'registryAlias' => true,
-        'hasBeenVisited' => true,
-        'requireFieldPresence' => true,
-        'restrictedProperties' => true,
-    ];
+    public function __clone(): void
+    {
+        if ($this->entityState !== null) {
+            $this->entityState = clone $this->entityState;
+        }
+    }
+
+    /**
+     * Create state only on demand so empty entities and reads need no allocation.
+     */
+    protected function getEntityState(): EntityState
+    {
+        return $this->entityState ??= new EntityState();
+    }
 
     /**
      * Magic getter to access fields that have been set in this entity
@@ -333,7 +264,7 @@ trait EntityTrait
             }
 
             $isDynamic = array_key_exists($name, $this->dynamicFields);
-            $ref = $isDynamic ? null : static::getReflectionProperty($name);
+            $ref = $isDynamic ? null : EntityMetadata::getProperty(static::class, $name);
 
             if ($asOriginal || $this->isModified($name, $value)) {
                 $this->setDirty($name, true);
@@ -350,14 +281,14 @@ trait EntityTrait
 
             if (
                 $this->isOriginalField($name)
-                && !array_key_exists($name, $this->original)
+                && !array_key_exists($name, $this->entityState->original ?? [])
                 && ($isDynamic
                 || isset($this->assignedProps[$name]))
             ) {
                 /** @phpstan-ignore-next-line method.nonObject */
                 $existing = $isDynamic ? $this->dynamicFields[$name] : $ref->getRawValue($this);
                 if ($value !== $existing) {
-                    $this->original[$name] = $existing;
+                    $this->getEntityState()->original[$name] = $existing;
                 }
             }
 
@@ -397,7 +328,7 @@ trait EntityTrait
         if (array_key_exists($field, $this->dynamicFields)) {
             $existing = $this->dynamicFields[$field];
         } else {
-            $ref = static::getReflectionProperty($field);
+            $ref = EntityMetadata::getProperty(static::class, $field);
             if (!$ref || !$ref->isInitialized($this)) {
                 return true;
             }
@@ -454,7 +385,7 @@ trait EntityTrait
         if (array_key_exists($field, $this->dynamicFields)) {
             $fieldIsPresent = true;
             $value = &$this->dynamicFields[$field];
-        } elseif ($this->propertyExists($field)) {
+        } elseif (EntityMetadata::getProperty(static::class, $field) !== false) {
             $fieldIsPresent = true;
             $value = $this->{$field} ?? null;
         }
@@ -494,7 +425,7 @@ trait EntityTrait
      */
     public function hasOriginal(string $field): bool
     {
-        return array_key_exists($field, $this->original);
+        return array_key_exists($field, $this->entityState->original ?? []);
     }
 
     /**
@@ -509,8 +440,8 @@ trait EntityTrait
         if ($field === '') {
             throw new InvalidArgumentException('Cannot get an empty field');
         }
-        if (array_key_exists($field, $this->original)) {
-            return $this->original[$field];
+        if ($this->entityState !== null && array_key_exists($field, $this->entityState->original)) {
+            return $this->entityState->original[$field];
         }
 
         if (!$allowFallback) {
@@ -527,7 +458,7 @@ trait EntityTrait
      */
     public function getOriginalValues(): array
     {
-        $originals = $this->original;
+        $originals = $this->entityState->original ?? [];
         foreach ($this->initializedFieldNames() as $key) {
             if (
                 !array_key_exists((string)$key, $originals)
@@ -572,7 +503,7 @@ trait EntityTrait
                 return true;
             }
 
-            $rp = static::getReflectionProperty($prop);
+            $rp = EntityMetadata::getProperty(static::class, $prop);
             if ($rp && $rp->isInitialized($this)) {
                 return true;
             }
@@ -620,8 +551,11 @@ trait EntityTrait
     public function unset(array|string $field): static
     {
         foreach ((array)$field as $p) {
-            unset($this->dynamicFields[$p], $this->dirty[$p], $this->assignedProps[$p]);
-            if ($this->propertyExists($p)) {
+            unset($this->dynamicFields[$p], $this->assignedProps[$p]);
+            if ($this->entityState !== null) {
+                unset($this->entityState->dirty[$p]);
+            }
+            if (EntityMetadata::getProperty(static::class, $p) !== false) {
                 unset($this->{$p});
             }
         }
@@ -794,7 +728,6 @@ trait EntityTrait
 
     /**
      * Fetch accessor method name
-     * Accessor methods (available or not) are cached in $accessors
      *
      * @param string $property the field name to derive getter name from
      * @param string $type the accessor type ('get' or 'set')
@@ -802,36 +735,16 @@ trait EntityTrait
      */
     protected static function accessor(string $property, string $type): string
     {
-        $class = static::class;
-
-        if (isset(static::$accessors[$class][$type][$property])) {
-            return static::$accessors[$class][$type][$property];
-        }
-
-        if (isset(static::$accessors[$class])) {
-            return static::$accessors[$class][$type][$property] = '';
-        }
-
         if (static::class === self::class) {
             return '';
         }
 
-        foreach (get_class_methods($class) as $method) {
-            $prefix = substr($method, 1, 3);
-            if (!str_starts_with($method, '_') || ($prefix !== 'get' && $prefix !== 'set')) {
-                continue;
-            }
-            $field = lcfirst(substr($method, 4));
-            $snakeField = Inflector::underscore($field);
-            $titleField = ucfirst($field);
-            static::$accessors[$class][$prefix][$snakeField] = $method;
-            static::$accessors[$class][$prefix][$field] = $method;
-            static::$accessors[$class][$prefix][$titleField] = $method;
-        }
+        // Discover protected accessors from the scope of the entity.
+        $class = static::class;
+        $accessors = EntityMetadata::$accessors[$class]
+            ?? EntityMetadata::indexAccessors($class, get_class_methods($class));
 
-        static::$accessors[$class][$type][$property] ??= '';
-
-        return static::$accessors[$class][$type][$property];
+        return $accessors[$type][$property] ?? '';
     }
 
     /**
@@ -910,7 +823,7 @@ trait EntityTrait
      */
     public function isOriginalField(string $name): bool
     {
-        return isset($this->originalFields[$name]);
+        return isset($this->entityState->originalFields[$name]);
     }
 
     /**
@@ -921,7 +834,7 @@ trait EntityTrait
      */
     public function getOriginalFields(): array
     {
-        return array_values($this->originalFields);
+        return array_values($this->entityState->originalFields ?? []);
     }
 
     /**
@@ -933,16 +846,20 @@ trait EntityTrait
      */
     protected function setOriginalField(string|array $field, bool $merge = true): static
     {
-        $field = (array)$field;
-        $field = array_combine($field, $field);
-
-        if ($merge) {
-            $this->originalFields += $field;
+        $state = $this->getEntityState();
+        if (is_string($field) && $merge) {
+            $state->originalFields[$field] ??= $field;
 
             return $this;
         }
 
-        $this->originalFields = $field;
+        $field = (array)$field;
+        $fields = array_combine($field, $field);
+        if ($merge && $state->originalFields !== []) {
+            $state->originalFields += $fields;
+        } else {
+            $state->originalFields = $fields;
+        }
 
         return $this;
     }
@@ -957,15 +874,16 @@ trait EntityTrait
      */
     public function setDirty(string $field, bool $isDirty = true): static
     {
+        $state = $this->getEntityState();
         if ($isDirty) {
-            $this->dirty[$field] = true;
-            unset($this->errors[$field], $this->invalid[$field]);
+            $state->dirty[$field] = true;
+            unset($state->errors[$field], $state->invalid[$field]);
 
             return $this;
         }
 
         $this->setOriginalField($field);
-        unset($this->dirty[$field], $this->original[$field]);
+        unset($state->dirty[$field], $state->original[$field]);
 
         return $this;
     }
@@ -979,8 +897,8 @@ trait EntityTrait
     public function isDirty(?string $field = null): bool
     {
         return $field === null
-            ? $this->dirty !== []
-            : isset($this->dirty[$field]);
+            ? ($this->entityState->dirty ?? []) !== []
+            : isset($this->entityState->dirty[$field]);
     }
 
     /**
@@ -990,7 +908,7 @@ trait EntityTrait
      */
     public function getDirty(): array
     {
-        return array_keys($this->dirty);
+        return array_keys($this->entityState->dirty ?? []);
     }
 
     /**
@@ -1000,10 +918,7 @@ trait EntityTrait
      */
     public function clean(): void
     {
-        $this->dirty = [];
-        $this->errors = [];
-        $this->invalid = [];
-        $this->original = [];
+        $this->entityState?->clean();
         $this->setOriginalField($this->initializedFieldNames(), false);
     }
 
@@ -1018,13 +933,14 @@ trait EntityTrait
      */
     public function setNew(bool $new): static
     {
+        $state = $this->getEntityState();
         if ($new) {
             foreach ($this->initializedFieldNames() as $k) {
-                $this->dirty[$k] = true;
+                $state->dirty[$k] = true;
             }
         }
 
-        $this->new = $new;
+        $state->new = $new;
 
         return $this;
     }
@@ -1036,7 +952,7 @@ trait EntityTrait
      */
     public function isNew(): bool
     {
-        return $this->new;
+        return $this->entityState->new ?? true;
     }
 
     /**
@@ -1046,12 +962,12 @@ trait EntityTrait
      */
     public function hasErrors(bool $includeNested = true): bool
     {
-        if ($this->hasBeenVisited) {
+        if ($this->entityState?->hasBeenVisited) {
             // While recursing through entities, each entity should only be visited once. See https://github.com/cakephp/cakephp/issues/17318
             return false;
         }
 
-        if (Hash::filter($this->errors)) {
+        if (Hash::filter($this->entityState->errors ?? [])) {
             return true;
         }
 
@@ -1059,9 +975,15 @@ trait EntityTrait
             return false;
         }
 
-        $this->hasBeenVisited = true;
+        $fields = $this->initializedFieldNames();
+        if ($fields === []) {
+            return false;
+        }
+
+        $state = $this->getEntityState();
+        $state->hasBeenVisited = true;
         try {
-            foreach ($this->initializedFieldNames() as $field) {
+            foreach ($fields as $field) {
                 $value = $this->getRawValue($field);
 
                 if ($this->readHasErrors($value)) {
@@ -1069,7 +991,7 @@ trait EntityTrait
                 }
             }
         } finally {
-            $this->hasBeenVisited = false;
+            $state->hasBeenVisited = false;
         }
 
         return false;
@@ -1080,20 +1002,25 @@ trait EntityTrait
      */
     public function getErrors(): array
     {
-        if ($this->hasBeenVisited) {
+        if ($this->entityState?->hasBeenVisited) {
             // While recursing through entities, each entity should only be visited once. See https://github.com/cakephp/cakephp/issues/17318
             return [];
         }
 
-        $diff = array_diff($this->initializedFieldNames(), array_keys($this->errors));
+        $diff = array_diff($this->initializedFieldNames(), array_keys($this->entityState->errors ?? []));
+        if ($diff === []) {
+            return $this->entityState->errors ?? [];
+        }
+
         $values = [];
         foreach ($diff as $field) {
             $values[$field] = $this->getRawValue($field);
         }
 
-        $this->hasBeenVisited = true;
+        $state = $this->getEntityState();
+        $state->hasBeenVisited = true;
         try {
-            $errors = $this->errors + new Collection($values)
+            $errors = $state->errors + new Collection($values)
                 ->filter(fn($value): bool => is_array($value) || $value instanceof EntityInterface)
                 ->map(function ($value) {
                     // @mago-expect lint:prefer-first-class-callable
@@ -1102,7 +1029,7 @@ trait EntityTrait
                 ->filter()
                 ->toArray();
         } finally {
-            $this->hasBeenVisited = false;
+            $state->hasBeenVisited = false;
         }
 
         return $errors;
@@ -1115,7 +1042,7 @@ trait EntityTrait
      */
     public function getError(string $field): array
     {
-        return $this->errors[$field] ?? $this->nestedErrors($field);
+        return $this->entityState->errors[$field] ?? $this->nestedErrors($field);
     }
 
     /**
@@ -1134,27 +1061,17 @@ trait EntityTrait
      */
     public function setErrors(array $errors, bool $overwrite = false): static
     {
-        if ($overwrite) {
-            foreach ($errors as $f => $error) {
-                $this->errors[$f] = (array)$error;
-            }
-
+        if ($errors === []) {
             return $this;
         }
 
-        foreach ($errors as $f => $error) {
-            $this->errors += [$f => []];
-
-            // String messages are appended to the list,
-            // while more complex error structures need their
-            // keys preserved for nested validator.
-            if (is_string($error)) {
-                $this->errors[$f][] = $error;
-            } else {
-                foreach ($error as $k => $v) {
-                    $this->errors[$f][$k] = $v;
-                }
+        $state = $this->getEntityState();
+        if ($overwrite) {
+            foreach ($errors as $field => $error) {
+                $state->errors[$field] = (array)$error;
             }
+        } else {
+            $state->mergeErrors($errors);
         }
 
         return $this;
@@ -1213,7 +1130,7 @@ trait EntityTrait
             return [];
         }
         // Try reading the errors data with field as a simple path
-        $error = Hash::get($this->errors, $field);
+        $error = Hash::get($this->entityState->errors ?? [], $field);
         if ($error !== null) {
             return $error;
         }
@@ -1306,7 +1223,7 @@ trait EntityTrait
      */
     public function getInvalid(): array
     {
-        return $this->invalid;
+        return $this->entityState->invalid ?? [];
     }
 
     /**
@@ -1316,7 +1233,7 @@ trait EntityTrait
      */
     public function getInvalidField(string $field): mixed
     {
-        return $this->invalid[$field] ?? null;
+        return $this->entityState->invalid[$field] ?? null;
     }
 
     /**
@@ -1332,12 +1249,15 @@ trait EntityTrait
      */
     public function setInvalid(array $fields, bool $overwrite = false): static
     {
-        foreach ($fields as $field => $value) {
-            if ($overwrite) {
-                $this->invalid[$field] = $value;
-                continue;
-            }
-            $this->invalid += [$field => $value];
+        if ($fields === []) {
+            return $this;
+        }
+
+        $state = $this->getEntityState();
+        if ($overwrite) {
+            $state->invalid = array_replace($state->invalid, $fields);
+        } else {
+            $state->invalid += $fields;
         }
 
         return $this;
@@ -1352,7 +1272,7 @@ trait EntityTrait
      */
     public function setInvalidField(string $field, mixed $value): static
     {
-        $this->invalid[$field] = $value;
+        $this->getEntityState()->invalid[$field] = $value;
 
         return $this;
     }
@@ -1431,7 +1351,7 @@ trait EntityTrait
      */
     public function getSource(): string
     {
-        return $this->registryAlias;
+        return $this->entityState->registryAlias ?? '';
     }
 
     /**
@@ -1442,46 +1362,9 @@ trait EntityTrait
      */
     public function setSource(string $alias): static
     {
-        $this->registryAlias = $alias;
+        $this->getEntityState()->registryAlias = $alias;
 
         return $this;
-    }
-
-    /**
-     * Checks if a property exists and is not restricted.
-     *
-     * @param string $field The field name to check.
-     */
-    protected function propertyExists(string $field): bool
-    {
-        return (bool)static::getReflectionProperty($field);
-    }
-
-    /**
-     * Get cached ReflectionProperty for a concrete field property.
-     *
-     * Returns false if the property doesn't exist, is a restricted
-     * (infrastructure) property, or is static. Using false as the
-     * negative-cache sentinel allows isset() to serve both cache hit
-     * types with a single lookup.
-     *
-     * @param string $field The field name.
-     */
-    protected static function getReflectionProperty(string $field): ReflectionProperty|false
-    {
-        $class = static::class;
-
-        if (isset(static::$reflectionCache[$class][$field])) {
-            return static::$reflectionCache[$class][$field];
-        }
-
-        if (isset(static::$restrictedProperties[$field]) || !property_exists(static::class, $field)) {
-            return static::$reflectionCache[$class][$field] = false;
-        }
-
-        $ref = new ReflectionProperty(static::class, $field);
-
-        return static::$reflectionCache[$class][$field] = $ref->isStatic() ? false : $ref;
     }
 
     /**
@@ -1501,7 +1384,7 @@ trait EntityTrait
             return;
         }
 
-        $ref = static::getReflectionProperty($field);
+        $ref = EntityMetadata::getProperty(static::class, $field);
 
         if (!$ref) {
             $this->dynamicFields[$field] = $value;
@@ -1525,7 +1408,7 @@ trait EntityTrait
             return $this->dynamicFields[$field];
         }
 
-        $ref = static::getReflectionProperty($field);
+        $ref = EntityMetadata::getProperty(static::class, $field);
 
         if (!$ref) {
             return null;
@@ -1567,7 +1450,7 @@ trait EntityTrait
      */
     public static function clearReflectionCache(): void
     {
-        static::$reflectionCache = [];
+        EntityMetadata::clearReflectionCache();
     }
 
     /**
@@ -1591,14 +1474,14 @@ trait EntityTrait
         return $fields + [
             '[new]' => $this->isNew(),
             '[patchable]' => $this->patchable,
-            '[dirty]' => $this->dirty,
-            '[original]' => $this->original,
-            '[originalFields]' => array_values($this->originalFields),
+            '[dirty]' => $this->entityState->dirty ?? [],
+            '[original]' => $this->entityState->original ?? [],
+            '[originalFields]' => array_values($this->entityState->originalFields ?? []),
             '[virtual]' => $this->virtual,
             '[hasErrors]' => $this->hasErrors(),
-            '[errors]' => $this->errors,
-            '[invalid]' => $this->invalid,
-            '[repository]' => $this->registryAlias,
+            '[errors]' => $this->entityState->errors ?? [],
+            '[invalid]' => $this->entityState->invalid ?? [],
+            '[repository]' => $this->entityState->registryAlias ?? '',
         ];
     }
 }

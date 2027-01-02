@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\ORM;
 
 use Cake\Datasource\EntityInterface;
+use Cake\Datasource\EntityMetadata;
 use Cake\Datasource\EntityTrait;
 use Cake\Datasource\InvalidPropertyInterface;
 
@@ -70,7 +71,7 @@ class Entity implements EntityInterface, InvalidPropertyInterface
                 $this->setOriginalField(array_keys($properties));
 
                 foreach ($properties as $field => $value) {
-                    $rp = static::getReflectionProperty($field);
+                    $rp = EntityMetadata::getProperty(static::class, $field);
                     if ($rp) {
                         $rp->setRawValue($this, $value);
                         $this->assignedProps[$field] = true;
