@@ -17,6 +17,9 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\Database;
 
 use Cake\Database\Driver;
+use Cake\Database\Type\DateTimeType;
+use Cake\Database\Type\EnumType;
+use Cake\Database\Type\JsonType;
 use Cake\Database\Type\StringType;
 use Cake\Database\TypeFactory;
 use Cake\Database\TypeInterface;
@@ -26,6 +29,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
 use TestApp\Database\Type\BarType;
 use TestApp\Database\Type\FooType;
+use TestApp\Model\Enum\ArticleStatus;
 
 /**
  * Tests TypeFactory class
@@ -273,5 +277,37 @@ class TypeFactoryTest extends TestCase
         $instance = $this->createStub(TypeInterface::class);
         TypeFactory::set('random', $instance);
         $this->assertSame($instance, TypeFactory::build('random'));
+    }
+
+    public function testRequestResetterRestoresTypeSettings(): void
+    {
+        TypeFactory::setMap($this->originalMap);
+        $datetime = TypeFactory::build('datetime');
+        $this->assertInstanceOf(DateTimeType::class, $datetime);
+        $reset = TypeFactory::requestResetter();
+
+        $scoped = TypeFactory::build('datetime');
+        $this->assertInstanceOf(DateTimeType::class, $scoped);
+        $scoped->setUserTimezone('America/New_York');
+        $timestamp = TypeFactory::build('timestamp');
+        TypeFactory::set('json', new StringType('json'));
+        TypeFactory::map('scoped', StringType::class);
+        $reset();
+
+        $this->assertSame($datetime, TypeFactory::build('datetime'));
+        $this->assertEquals(new DateTimeType('datetime'), $datetime);
+        $this->assertNotSame($timestamp, TypeFactory::build('timestamp'));
+        $this->assertInstanceOf(JsonType::class, TypeFactory::build('json'));
+        $this->assertNull(TypeFactory::getMapped('scoped'));
+    }
+
+    public function testRequestResetterKeepsTypesWithoutMapping(): void
+    {
+        $reset = TypeFactory::requestResetter();
+        $name = EnumType::from(ArticleStatus::class);
+        $type = TypeFactory::build($name);
+        $reset();
+
+        $this->assertSame($type, TypeFactory::build($name));
     }
 }

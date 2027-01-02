@@ -30,6 +30,7 @@ use Cake\Database\Type\JsonType;
 use Cake\Database\Type\StringType;
 use Cake\Database\Type\TimeType;
 use Cake\Database\Type\UuidType;
+use Closure;
 
 /**
  * Factory for building database type classes.
@@ -169,6 +170,27 @@ class TypeFactory
     public static function getMapped(string $type): ?string
     {
         return static::$types[$type] ?? null;
+    }
+
+    /**
+     * Give the current request its own type instances and return a callback that restores the originals.
+     *
+     * Settings such as `DateTimeType::setUserTimezone()` then only apply until the callback runs.
+     *
+     * @return \Closure(): void
+     */
+    public static function requestResetter(): Closure
+    {
+        $types = static::$types;
+        $builtTypes = static::$builtTypes;
+        static::$builtTypes = array_map(static fn(TypeInterface $type): TypeInterface => clone $type, $builtTypes);
+
+        return static function () use ($types, $builtTypes): void {
+            // Types such as enums are registered as instances by table classes. There is no class map
+            // to rebuild them from, and schemas can still refer to them by name.
+            static::$builtTypes = $builtTypes + array_diff_key(static::$builtTypes, static::$types, $types);
+            static::$types = $types;
+        };
     }
 
     /**
