@@ -21,6 +21,7 @@ use Cake\Http\Cookie\CookieCollection;
 use Cake\Http\Middleware\EncryptedCookieMiddleware;
 use Cake\Http\Response;
 use Cake\Http\ServerRequest;
+use Cake\TestSuite\LogTestTrait;
 use Cake\TestSuite\TestCase;
 use Cake\Utility\CookieCryptTrait;
 use InvalidArgumentException;
@@ -34,6 +35,7 @@ use TestApp\Http\TestRequestHandler;
 class EncryptedCookieMiddlewareTest extends TestCase
 {
     use CookieCryptTrait;
+    use LogTestTrait;
 
     protected EncryptedCookieMiddleware $middleware;
 
@@ -105,7 +107,7 @@ class EncryptedCookieMiddlewareTest extends TestCase
      * Test decoding malformed cookies
      */
     #[DataProvider('malformedCookies')]
-    public function testDecodeMalformedCookies(string $cookie): void
+    public function testDecodeMalformedCookies(array|string $cookie): void
     {
         $request = new ServerRequest(['url' => '/cookies/nom']);
         $request = $request->withCookieParams(['secret' => $cookie]);
@@ -130,10 +132,112 @@ class EncryptedCookieMiddlewareTest extends TestCase
     {
         return [
             'empty' => [''],
+            'array' => [['not', 'a string']],
             'wrong prefix' => [substr_replace(static::$encryptedString, 'foo', 0, 3)],
             'altered' => [str_replace('M', 'A', static::$encryptedString)],
             'invalid chars' => [str_replace('M', 'M#', static::$encryptedString)],
         ];
+    }
+
+    /**
+     * Test decoding malformed cookies does not log by default.
+     */
+    public function testDecodeMalformedCookiesDoesNotLogByDefault(): void
+    {
+        $this->setupLog('warning');
+        $request = new ServerRequest(['url' => '/cookies/nom']);
+        $request = $request->withCookieParams(['secret' => 'malformed']);
+
+        $handler = new TestRequestHandler(function ($req): Response {
+            $this->assertSame('', $req->getCookie('secret'));
+
+            return new Response();
+        });
+        $this->middleware->process($request, $handler);
+
+        $this->assertLogAbsent('warning');
+    }
+
+    /**
+     * Test decoding malformed cookies logs failures when enabled.
+     */
+    #[DataProvider('malformedCookies')]
+    public function testDecodeMalformedCookiesLogsFailuresWhenEnabled(array|string $cookie): void
+    {
+        $this->setupLog('warning');
+        $request = new ServerRequest(['url' => '/cookies/nom']);
+        $request = $request->withCookieParams(['secret' => $cookie]);
+
+        $handler = new TestRequestHandler(function ($req): Response {
+            $this->assertSame('', $req->getCookie('secret'));
+
+            return new Response();
+        });
+        $middleware = new EncryptedCookieMiddleware(
+            ['secret'],
+            $this->getCookieEncryptionKey(),
+            'aes',
+            logDecryptionFailures: true,
+        );
+        $middleware->process($request, $handler);
+
+        $this->assertLogMessage('warning', 'Failed to decrypt cookie `secret`.');
+    }
+
+    /**
+     * Test cookie name mismatches log failures when enabled.
+     */
+    public function testDecodeRejectedCookieNameLogsFailureWhenEnabled(): void
+    {
+        $this->setupLog('warning');
+        $request = new ServerRequest(['url' => '/cookies/nom']);
+        $request = $request->withCookieParams([
+            'secret' => $this->encrypt('decoded', 'aes', name: 'ninja'),
+        ]);
+
+        $handler = new TestRequestHandler(function ($req): Response {
+            $this->assertSame('', $req->getCookie('secret'));
+
+            return new Response();
+        });
+        $middleware = new EncryptedCookieMiddleware(
+            ['secret'],
+            $this->getCookieEncryptionKey(),
+            'aes',
+            logDecryptionFailures: true,
+        );
+        $middleware->process($request, $handler);
+
+        $this->assertLogMessage('warning', 'Failed to decrypt cookie `secret`.');
+    }
+
+    /**
+     * Test valid cookies, including encrypted empty values, do not log when enabled.
+     */
+    public function testDecodeValidCookiesDoesNotLogWhenEnabled(): void
+    {
+        $this->setupLog('warning');
+        $request = new ServerRequest(['url' => '/cookies/nom']);
+        $request = $request->withCookieParams([
+            'secret' => $this->encrypt('decoded', 'aes'),
+            'empty' => $this->encrypt('', 'aes'),
+        ]);
+
+        $handler = new TestRequestHandler(function ($req): Response {
+            $this->assertSame('decoded', $req->getCookie('secret'));
+            $this->assertSame('', $req->getCookie('empty'));
+
+            return new Response();
+        });
+        $middleware = new EncryptedCookieMiddleware(
+            ['secret', 'empty'],
+            $this->getCookieEncryptionKey(),
+            'aes',
+            logDecryptionFailures: true,
+        );
+        $middleware->process($request, $handler);
+
+        $this->assertLogAbsent('warning');
     }
 
     /**

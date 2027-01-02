@@ -16,8 +16,10 @@ declare(strict_types=1);
  */
 namespace Cake\Http\Middleware;
 
+use Cake\Core\Exception\CakeException;
 use Cake\Http\Cookie\CookieCollection;
 use Cake\Http\Response;
+use Cake\Log\Log;
 use Cake\Utility\CookieCryptTrait;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -46,12 +48,20 @@ class EncryptedCookieMiddleware implements MiddlewareInterface
      * @param array<string> $cookieNames The list of cookie names that should have their values encrypted.
      * @param string $key The encryption key to use.
      * @param string $cipherType The cipher type to use. Defaults to 'aes'.
+     * @param bool $logDecryptionFailures Whether to log cookie decryption failures. Defaults to false.
      */
     public function __construct(
         protected array $cookieNames,
         protected string $key,
         protected string $cipherType = 'aes',
+        protected bool $logDecryptionFailures = false,
     ) {
+        if ($this->logDecryptionFailures && !class_exists(Log::class)) {
+            throw new CakeException(
+                'The `cakephp/log` package is required to log cookie decryption failures. '
+                . 'Install it with `composer require cakephp/log`.',
+            );
+        }
     }
 
     /**
@@ -99,11 +109,35 @@ class EncryptedCookieMiddleware implements MiddlewareInterface
         $cookies = $request->getCookieParams();
         foreach ($this->cookieNames as $name) {
             if (isset($cookies[$name])) {
-                $cookies[$name] = $this->decrypt($cookies[$name], $this->cipherType, $this->key, name: $name);
+                if (!is_string($cookies[$name])) {
+                    $cookies[$name] = '';
+                    $this->logDecryptionFailure($name);
+                    continue;
+                }
+                $value = $this->decryptWithStatus($cookies[$name], $this->cipherType, $this->key, name: $name);
+                if ($value === false) {
+                    $cookies[$name] = '';
+                    $this->logDecryptionFailure($name);
+                    continue;
+                }
+                $cookies[$name] = $value;
             }
         }
 
         return $request->withCookieParams($cookies);
+    }
+
+    /**
+     * Log a cookie decryption failure when logging is enabled.
+     *
+     * @param string $name The name of the cookie that could not be decrypted.
+     */
+    protected function logDecryptionFailure(string $name): void
+    {
+        if (!$this->logDecryptionFailures) {
+            return;
+        }
+        Log::warning(sprintf('Failed to decrypt cookie `%s`.', $name));
     }
 
     /**
