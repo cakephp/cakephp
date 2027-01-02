@@ -1353,7 +1353,8 @@ trait EntityTrait
             return $this->patchable[$field];
         }
 
-        $metadata = EntityMetadata::getFieldDefaults(static::class, self::class);
+        $metadata = EntityMetadata::$fieldDefaults[static::class]
+            ?? EntityMetadata::getFieldDefaults(static::class, self::class);
 
         return $metadata['patchable'][$field]
             ?? $this->getPatchableWildcard($metadata['suppressDefaultWildcard'])

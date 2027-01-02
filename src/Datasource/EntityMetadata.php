@@ -62,7 +62,7 @@ class EntityMetadata
      *
      * @var array<class-string, FieldDefaults>
      */
-    private static array $fieldDefaults = [];
+    public private(set) static array $fieldDefaults = [];
 
     /**
      * Index getters and setters under each supported field spelling.
