@@ -177,7 +177,7 @@ class EncryptedCookieMiddlewareTest extends TestCase
             ['secret'],
             $this->getCookieEncryptionKey(),
             'aes',
-            logDecryptionFailures: true,
+            logFailures: true,
         );
         $middleware->process($request, $handler);
 
@@ -204,7 +204,7 @@ class EncryptedCookieMiddlewareTest extends TestCase
             ['secret'],
             $this->getCookieEncryptionKey(),
             'aes',
-            logDecryptionFailures: true,
+            logFailures: true,
         );
         $middleware->process($request, $handler);
 
@@ -233,7 +233,7 @@ class EncryptedCookieMiddlewareTest extends TestCase
             ['secret', 'empty'],
             $this->getCookieEncryptionKey(),
             'aes',
-            logDecryptionFailures: true,
+            logFailures: true,
         );
         $middleware->process($request, $handler);
 

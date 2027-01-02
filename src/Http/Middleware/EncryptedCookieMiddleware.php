@@ -48,15 +48,15 @@ class EncryptedCookieMiddleware implements MiddlewareInterface
      * @param array<string> $cookieNames The list of cookie names that should have their values encrypted.
      * @param string $key The encryption key to use.
      * @param string $cipherType The cipher type to use. Defaults to 'aes'.
-     * @param bool $logDecryptionFailures Whether to log cookie decryption failures. Defaults to false.
+     * @param bool $logFailures Whether to log cookie decryption failures. Defaults to false.
      */
     public function __construct(
         protected array $cookieNames,
         protected string $key,
         protected string $cipherType = 'aes',
-        protected bool $logDecryptionFailures = false,
+        protected bool $logFailures = false,
     ) {
-        if ($this->logDecryptionFailures && !class_exists(Log::class)) {
+        if ($this->logFailures && !class_exists(Log::class)) {
             throw new CakeException(
                 'The `cakephp/log` package is required to log cookie decryption failures. '
                 . 'Install it with `composer require cakephp/log`.',
@@ -134,7 +134,7 @@ class EncryptedCookieMiddleware implements MiddlewareInterface
      */
     protected function logDecryptionFailure(string $name): void
     {
-        if (!$this->logDecryptionFailures) {
+        if (!$this->logFailures) {
             return;
         }
         Log::warning(sprintf('Failed to decrypt cookie `%s`.', $name));
