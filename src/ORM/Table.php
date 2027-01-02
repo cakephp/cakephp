@@ -144,8 +144,8 @@ use function Cake\Core\namespaceSplit;
  * lifecycle methods below:
  *
  * - `beforeFind(EventInterface $event, SelectQuery $query, ArrayObject $options, boolean $primary)`
- * - `beforeMarshal(EventInterface $event, ArrayObject $data, ArrayObject $options)`
- * - `afterMarshal(EventInterface $event, EntityInterface $entity, ArrayObject $options)`
+ * - `beforeMarshal(EventInterface $event, ArrayObject $data, MarshalOptions $options)`
+ * - `afterMarshal(EventInterface $event, EntityInterface $entity, ArrayObject $data, MarshalOptions $options)`
  * - `buildValidator(EventInterface $event, Validator $validator, string $name)`
  * - `beforeRules(EventInterface $event, EntityInterface $entity, ArrayObject $options, string $operation)`
  * - `afterRules(EventInterface $event, EntityInterface $entity, ArrayObject $options, bool $result, string $operation)`
@@ -3077,12 +3077,12 @@ class Table implements
      *
      * By default all the associations on this table will be hydrated. You can
      * limit which associations are built, or include deeper associations
-     * using the options parameter:
+     * with the `associated` argument:
      *
      * ```
      * $article = $this->Articles->newEntity(
      *   $this->request->getData(),
-     *   ['associated' => ['Tags', 'Comments' => ['Users']]]
+     *   associated: ['Tags', 'Comments' => ['Users']],
      * );
      * ```
      *
@@ -3104,7 +3104,7 @@ class Table implements
      * ```
      * $article = $this->Articles->newEntity(
      *   $this->request->getData(),
-     *   ['patchableFields' => ['protected_field' => true]]
+     *   patchableFields: ['protected_field' => true],
      * );
      * ```
      *
@@ -3115,25 +3115,47 @@ class Table implements
      * ```
      * $article = $this->Articles->newEntity(
      *   $this->request->getData(),
-     *   ['validate' => false]
+     *   validate: false,
      * );
      * ```
      *
      * You can also pass the name of the validator to use in the `validate` option.
-     * If `null` is passed to the first param of this function, no validation will
-     * be performed.
      *
      * You can use the `Model.beforeMarshal` event to modify request data
      * before it is converted into entities.
      *
      * @param array $data The data to build an entity with.
-     * @param array<string, mixed> $options A list of options for the object hydration.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Named arguments take precedence over matching keys in this array.
+     * @param string|bool|null $validate Validator name, true for the default validator or false to skip validation.
+     * @param array|null $associated Associations to marshal. Defaults to all direct associations.
+     * @param list<string>|null $fields Limit assignment to these fields.
+     * @param array<string, bool>|null $patchableFields Override field patchability.
+     * @param bool|null $strictFields Limit validation to the specified fields.
+     * @param bool|null $forceNew Create missing belongsToMany records with supplied primary keys.
      * @return TEntity
      * @see \Cake\ORM\Marshaller::one()
      */
-    public function newEntity(array $data, array $options = []): EntityInterface
-    {
-        $options['associated'] ??= $this->associations->keys();
+    public function newEntity(
+        array $data,
+        array $options = [],
+        string|bool|null $validate = null,
+        ?array $associated = null,
+        ?array $fields = null,
+        ?array $patchableFields = null,
+        ?bool $strictFields = null,
+        ?bool $forceNew = null,
+    ): EntityInterface {
+        $options = MarshalOptions::resolve(
+            $options,
+            $validate,
+            $associated,
+            $fields,
+            $patchableFields,
+            $strictFields,
+            $forceNew,
+            $this->associations,
+        );
 
         return $this->marshaller()->one($data, $options);
     }
@@ -3143,12 +3165,12 @@ class Table implements
      *
      * By default all the associations on this table will be hydrated. You can
      * limit which associations are built, or include deeper associations
-     * using the options parameter:
+     * with the `associated` argument:
      *
      * ```
      * $articles = $this->Articles->newEntities(
      *   $this->request->getData(),
-     *   ['associated' => ['Tags', 'Comments.Users']]
+     *   associated: ['Tags', 'Comments.Users'],
      * );
      * ```
      *
@@ -3167,12 +3189,36 @@ class Table implements
      * before it is converted into entities.
      *
      * @param array $data The data to build an entity with.
-     * @param array<string, mixed> $options A list of options for the objects hydration.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Named arguments take precedence over matching keys in this array.
+     * @param string|bool|null $validate Validator name, true for the default validator or false to skip validation.
+     * @param array|null $associated Associations to marshal. Defaults to all direct associations.
+     * @param list<string>|null $fields Limit assignment to these fields.
+     * @param array<string, bool>|null $patchableFields Override field patchability.
+     * @param bool|null $strictFields Limit validation to the specified fields.
+     * @param bool|null $forceNew Create missing belongsToMany records with supplied primary keys.
      * @return array<TEntity> An array of hydrated records.
      */
-    public function newEntities(array $data, array $options = []): array
-    {
-        $options['associated'] ??= $this->associations->keys();
+    public function newEntities(
+        array $data,
+        array $options = [],
+        string|bool|null $validate = null,
+        ?array $associated = null,
+        ?array $fields = null,
+        ?array $patchableFields = null,
+        ?bool $strictFields = null,
+        ?bool $forceNew = null,
+    ): array {
+        $options = MarshalOptions::resolve(
+            $options,
+            $validate,
+            $associated,
+            $fields,
+            $patchableFields,
+            $strictFields,
+            $forceNew,
+            $this->associations,
+        );
 
         return $this->marshaller()->many($data, $options);
     }
@@ -3214,9 +3260,7 @@ class Table implements
      * The `validate` option can be used to disable validation on the passed data:
      *
      * ```
-     * $article = $this->patchEntity($article, $this->request->getData(),[
-     *  'validate' => false
-     * ]);
+     * $article = $this->patchEntity($article, $this->request->getData(), validate: false);
      * ```
      *
      * You can use the `Model.beforeMarshal` event to modify request data
@@ -3231,15 +3275,40 @@ class Table implements
      * @param TPatchedEntity $entity the entity that will get the
      * data merged in
      * @param array $data key value list of fields to be merged into the entity
-     * @param array<string, mixed> $options A list of options for the object hydration.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Named arguments take precedence over matching keys in this array.
+     * @param string|bool|null $validate Validator name, true for the default validator or false to skip validation.
+     * @param array|null $associated Associations to marshal. Defaults to all direct associations.
+     * @param list<string>|null $fields Limit assignment to these fields.
+     * @param array<string, bool>|null $patchableFields Override field patchability.
+     * @param bool|null $strictFields Limit validation to the specified fields.
+     * @param bool|null $forceNew Create missing belongsToMany records with supplied primary keys.
      * @return TPatchedEntity
      * @see \Cake\ORM\Marshaller::merge()
      */
-    public function patchEntity(EntityInterface $entity, array $data, array $options = []): EntityInterface
-    {
+    public function patchEntity(
+        EntityInterface $entity,
+        array $data,
+        array $options = [],
+        string|bool|null $validate = null,
+        ?array $associated = null,
+        ?array $fields = null,
+        ?array $patchableFields = null,
+        ?bool $strictFields = null,
+        ?bool $forceNew = null,
+    ): EntityInterface {
         $this->assertEntityClass($entity);
 
-        $options['associated'] ??= $this->associations->keys();
+        $options = MarshalOptions::resolve(
+            $options,
+            $validate,
+            $associated,
+            $fields,
+            $patchableFields,
+            $strictFields,
+            $forceNew,
+            $this->associations,
+        );
 
         return $this->marshaller()->merge($entity, $data, $options);
     }
@@ -3259,10 +3328,11 @@ class Table implements
      * passing the `fields` option, which is also accepted for associations:
      *
      * ```
-     * $articles = $this->Articles->patchEntities($articles, $this->request->getData(), [
-     *  'fields' => ['title', 'body', 'tags', 'comments'],
-     *  'associated' => ['Tags', 'Comments.Users' => ['fields' => 'username']]
-     *  ]
+     * $articles = $this->Articles->patchEntities(
+     *   $articles,
+     *   $this->request->getData(),
+     *   fields: ['title', 'body', 'tags', 'comments'],
+     *   associated: ['Tags', 'Comments.Users' => ['fields' => ['username']]],
      * );
      * ```
      *
@@ -3273,16 +3343,41 @@ class Table implements
      * @param iterable<TPatchedEntity> $entities the entities that will get the
      * data merged in
      * @param array $data list of arrays to be merged into the entities
-     * @param array<string, mixed> $options A list of options for the objects hydration.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Named arguments take precedence over matching keys in this array.
+     * @param string|bool|null $validate Validator name, true for the default validator or false to skip validation.
+     * @param array|null $associated Associations to marshal. Defaults to all direct associations.
+     * @param list<string>|null $fields Limit assignment to these fields.
+     * @param array<string, bool>|null $patchableFields Override field patchability.
+     * @param bool|null $strictFields Limit validation to the specified fields.
+     * @param bool|null $forceNew Create missing belongsToMany records with supplied primary keys.
      * @return array<TEntity|TPatchedEntity>
      */
-    public function patchEntities(iterable $entities, array $data, array $options = []): array
-    {
+    public function patchEntities(
+        iterable $entities,
+        array $data,
+        array $options = [],
+        string|bool|null $validate = null,
+        ?array $associated = null,
+        ?array $fields = null,
+        ?array $patchableFields = null,
+        ?bool $strictFields = null,
+        ?bool $forceNew = null,
+    ): array {
         foreach ($entities as $entity) {
             $this->assertEntityClass($entity);
         }
 
-        $options['associated'] ??= $this->associations->keys();
+        $options = MarshalOptions::resolve(
+            $options,
+            $validate,
+            $associated,
+            $fields,
+            $patchableFields,
+            $strictFields,
+            $forceNew,
+            $this->associations,
+        );
 
         return $this->marshaller()->mergeMany($entities, $data, $options);
     }

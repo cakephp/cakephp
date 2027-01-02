@@ -21,6 +21,7 @@ use Cake\I18n\DateTime;
 use Cake\ORM\Association;
 use Cake\ORM\Entity;
 use Cake\ORM\Marshaller;
+use Cake\ORM\MarshalOptions;
 use Cake\TestSuite\TestCase;
 use Cake\Validation\Validator;
 use InvalidArgumentException;
@@ -102,6 +103,157 @@ class MarshallerTest extends TestCase
         unset($this->articles, $this->comments, $this->users, $this->tags);
     }
 
+    public function testNewEntityNamedArgumentsOverrideOptions(): void
+    {
+        $this->articles->setEntityClass(ProtectedArticle::class);
+        $this->articles->getValidator()->requirePresence('title');
+        $article = $this->articles->newEntity(
+            ['author_id' => '2', 'body' => 'Ignored'],
+            options: ['validate' => true, 'patchableFields' => ['body' => true]],
+            validate: false,
+            patchableFields: ['author_id' => true, 'body' => false],
+        );
+
+        $this->assertSame(['author_id' => 2], $article->toArray());
+        $this->assertFalse($article->hasErrors());
+    }
+
+    public function testPatchEntityNamedArgumentsLimitValidation(): void
+    {
+        $this->articles->setValidator('publish', new Validator()->requirePresence('title')->notEmptyString('body'));
+        $article = $this->articles->newEmptyEntity();
+        $this->articles->patchEntity($article, ['body' => ''], validate: 'publish', fields: ['body'], strictFields: true);
+
+        $this->assertNotEmpty($article->getError('body'));
+        $this->assertSame([], $article->getError('title'));
+    }
+
+    public function testNewEntitiesNamedArgumentsRespectBeforeMarshalPerRecord(): void
+    {
+        $this->articles->getEventManager()->on('Model.beforeMarshal', function ($event, $data, MarshalOptions $options): void {
+            $this->assertSame(['title'], $options->fields);
+            $this->assertSame(['source' => 'import'], $options->extra);
+            if ($data['title'] === 'First') {
+                $options->fields = ['body'];
+                $options->extra['source'] = 'edited';
+            }
+        });
+        $sources = [];
+        $this->articles->getEventManager()->on(
+            'Model.afterMarshal',
+            function ($event, $entity, $data, MarshalOptions $options) use (&$sources): void {
+                $sources[] = $options->extra['source'];
+            },
+        );
+        $articles = $this->articles->newEntities(
+            [['title' => 'First', 'body' => 'One'], ['title' => 'Second', 'body' => 'Two']],
+            ['fields' => ['body'], 'source' => 'import'],
+            fields: ['title'],
+        );
+
+        $this->assertSame(['body' => 'One'], $articles[0]->toArray());
+        $this->assertSame(['title' => 'Second'], $articles[1]->toArray());
+        $this->assertSame(['edited', 'import'], $sources);
+    }
+
+    public function testTypedOptionsAreSharedWithinEachRecordOnly(): void
+    {
+        $options = new MarshalOptions(validate: false, extra: ['source' => 'import']);
+        $seen = [];
+        $this->articles->getEventManager()->on(
+            'Model.beforeMarshal',
+            function ($event, $data, MarshalOptions $options) use (&$seen): void {
+                $this->assertFalse($options->validate);
+                $this->assertSame('import', $options->extra['source']);
+                $options->validate = true;
+                $seen[] = $options;
+            },
+        );
+        $this->articles->getEventManager()->on(
+            'Model.afterMarshal',
+            function ($event, $entity, $data, MarshalOptions $options) use (&$seen): void {
+                $this->assertSame(end($seen), $options);
+                $this->assertTrue($options->validate);
+                $options->extra['source'] = 'processed';
+            },
+        );
+
+        $article = new OpenArticleEntity(['id' => 1]);
+        $this->articles->marshaller()->mergeMany([$article], [['id' => 1], ['title' => 'New']], $options);
+
+        $this->assertCount(2, $seen);
+        $this->assertNotSame($seen[0], $seen[1]);
+        $this->assertTrue($seen[0]->isMerge);
+        $this->assertFalse($seen[1]->isMerge);
+        $this->assertFalse($options->validate);
+        $this->assertSame(['source' => 'import'], $options->extra);
+    }
+
+    public function testLegacyOptionsSeparateCustomKeysFromTypedFields(): void
+    {
+        $this->articles->getEventManager()->on(
+            'Model.beforeMarshal',
+            function ($event, $data, MarshalOptions $options): void {
+                $this->assertSame(['title'], $options->fields);
+                $this->assertSame(['Users'], $options->associated);
+                $this->assertSame(['extra' => 'custom', 'translations' => false], $options->extra);
+            },
+        );
+
+        $this->articles->newEntity(['title' => 'Article'], [
+            'fields' => 'title',
+            'associated' => 'Users',
+            'extra' => 'custom',
+            'translations' => false,
+        ]);
+    }
+
+    public function testMarshallerAcceptsOptionsArray(): void
+    {
+        $marshaller = $this->articles->marshaller();
+        $article = $marshaller->one(['title' => 'Original', 'body' => 'Ignored'], ['fields' => ['title']]);
+        $this->assertSame(['title' => 'Original'], $article->toArray());
+
+        $marshaller->merge($article, ['title' => 'Ignored', 'body' => 'Updated'], ['fields' => ['body']]);
+        $this->assertSame(['title' => 'Original', 'body' => 'Updated'], $article->toArray());
+    }
+
+    public function testPatchEntitiesNamedArgumentsApplyToExistingAndNewRecords(): void
+    {
+        $article = new OpenArticleEntity(['id' => 1, 'title' => 'Original']);
+        $articles = $this->articles->patchEntities(
+            [$article],
+            [['id' => 1, 'title' => 'Updated', 'body' => 'Ignored'], ['title' => 'New', 'body' => 'Ignored']],
+            options: ['fields' => ['body']],
+            fields: ['title'],
+        );
+
+        $this->assertSame($article, $articles[0]);
+        $this->assertSame(['id' => 1, 'title' => 'Updated'], $article->toArray());
+        $this->assertSame(['title' => 'New'], $articles[1]->toArray());
+    }
+
+    public function testNamedArgumentsPreserveNestedForceNewUnlessOverridden(): void
+    {
+        $data = ['tags' => [['id' => 99, 'name' => 'New']]];
+        $associated = ['Tags' => ['forceNew' => true]];
+        $article = $this->articles->newEntity($data, associated: $associated);
+        $this->assertTrue($article->tags[0]->isNew());
+
+        $article = $this->articles->newEntity($data, associated: $associated, forceNew: false);
+        $this->assertSame([], $article->tags);
+    }
+
+    public function testEmptyNamedArgumentsOverrideLegacyLists(): void
+    {
+        $data = ['user' => ['username' => 'alice']];
+        $article = $this->articles->newEntity($data, ['associated' => ['Users']], associated: []);
+        $this->assertSame($data['user'], $article->user);
+
+        $article = $this->articles->newEntity($data, ['fields' => ['user']], fields: []);
+        $this->assertSame([], $article->toArray());
+    }
+
     /**
      * Test one() in a simple use.
      */
@@ -114,7 +266,7 @@ class MarshallerTest extends TestCase
             'not_in_schema' => true,
         ];
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, []);
+        $result = $marshall->one($data);
 
         $this->assertInstanceOf(Entity::class, $result);
         $this->assertEquals($data, $result->toArray());
@@ -135,7 +287,7 @@ class MarshallerTest extends TestCase
             1,
         ];
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, []);
+        $result = $marshall->one($data);
         $this->assertSame($data[0], $result->get('0'));
         $this->assertSame($data[1], $result->get('1'));
     }
@@ -154,7 +306,7 @@ class MarshallerTest extends TestCase
             'updated' => new DateTime('2013-10-10 00:00'),
         ];
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, []);
+        $result = $marshall->one($data);
 
         $this->assertFalse($result->isDirty('id'));
         $this->assertNull($result->id);
@@ -174,7 +326,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->comments);
-        $result = $marshall->one($data, []);
+        $result = $marshall->one($data);
 
         $this->assertEquals(new DateTime('2014-02-14 00:00:00'), $result->created);
 
@@ -186,7 +338,7 @@ class MarshallerTest extends TestCase
             'minute' => 25,
             'meridian' => 'pm',
         ];
-        $result = $marshall->one($data, []);
+        $result = $marshall->one($data);
         $this->assertEquals(new DateTime('2014-02-14 21:25:00'), $result->created);
 
         $data['created'] = [
@@ -196,15 +348,15 @@ class MarshallerTest extends TestCase
             'hour' => 9,
             'minute' => 25,
         ];
-        $result = $marshall->one($data, []);
+        $result = $marshall->one($data);
         $this->assertEquals(new DateTime('2014-02-14 09:25:00'), $result->created);
 
         $data['created'] = '2014-02-14 09:25:00';
-        $result = $marshall->one($data, []);
+        $result = $marshall->one($data);
         $this->assertEquals(new DateTime('2014-02-14 09:25:00'), $result->created);
 
         $data['created'] = 1_392_387_900;
-        $result = $marshall->one($data, []);
+        $result = $marshall->one($data);
         $this->assertSame($data['created'], $result->created->getTimestamp());
     }
 
@@ -257,7 +409,7 @@ class MarshallerTest extends TestCase
         ];
         $this->articles->setEntityClass(OpenArticleEntity::class);
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, []);
+        $result = $marshall->one($data);
 
         $this->assertSame($data['title'], $result->title);
         $this->assertNull($result->author_id, 'No cast on bad data.');
@@ -277,7 +429,7 @@ class MarshallerTest extends TestCase
         ];
         $this->articles->setEntityClass(ProtectedArticle::class);
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, []);
+        $result = $marshall->one($data);
 
         $this->assertInstanceOf(ProtectedArticle::class, $result);
         $this->assertNull($result->author_id);
@@ -299,14 +451,14 @@ class MarshallerTest extends TestCase
 
         $marshall = new Marshaller($this->articles);
 
-        $result = $marshall->one($data, ['patchableFields' => ['body' => false]]);
+        $result = $marshall->one($data, new MarshalOptions(patchableFields: ['body' => false]));
         $this->assertNull($result->body);
 
-        $result = $marshall->one($data, ['patchableFields' => ['author_id' => true]]);
+        $result = $marshall->one($data, new MarshalOptions(patchableFields: ['author_id' => true]));
         $this->assertSame($data['author_id'], $result->author_id);
         $this->assertNull($result->not_in_schema);
 
-        $result = $marshall->one($data, ['patchableFields' => ['*' => true]]);
+        $result = $marshall->one($data, new MarshalOptions(patchableFields: ['*' => true]));
         $this->assertSame($data['author_id'], $result->author_id);
         $this->assertTrue($result->not_in_schema);
     }
@@ -327,9 +479,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->articles);
-        $marshall->one($data, [
-            'associated' => ['Derp'],
-        ]);
+        $marshall->one($data, new MarshalOptions(associated: ['Derp']));
     }
 
     /**
@@ -344,7 +494,7 @@ class MarshallerTest extends TestCase
         $users->hasOne('Articles', [
             'foreignKey' => 'author_id',
         ]);
-        $articles->getEventManager()->on('Model.beforeMarshal', function ($event, $data, $options): void {
+        $articles->getEventManager()->on('Model.beforeMarshal', function ($event, $data, MarshalOptions $options): void {
             // Blank the association, so it doesn't become dirty.
             unset($data['not_a_real_field']);
         });
@@ -356,7 +506,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($users);
-        $entity = $marshall->one($data, ['associated' => ['Articles']]);
+        $entity = $marshall->one($data, new MarshalOptions(associated: ['Articles']));
         $this->assertTrue($entity->isDirty('username'));
         $this->assertFalse($entity->isDirty('article'));
 
@@ -367,7 +517,7 @@ class MarshallerTest extends TestCase
         // Make the entity think it is new.
         $entity->setPatchable('*', true);
         $entity->clean();
-        $entity = $marshall->merge($entity, $data, ['associated' => ['Articles']]);
+        $entity = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Articles']));
         $this->assertTrue($entity->isDirty('username'));
         $this->assertFalse($entity->isDirty('article'));
     }
@@ -390,12 +540,12 @@ class MarshallerTest extends TestCase
 
         $marshall = new Marshaller($this->articles);
 
-        $result = $marshall->one($data, [
-            'associated' => [
+        $result = $marshall->one($data, new MarshalOptions(
+            associated: [
                 'Users' => ['patchableFields' => ['id' => true]],
             ],
-            'patchableFields' => ['body' => false, 'user' => true],
-        ]);
+            patchableFields: ['body' => false, 'user' => true],
+        ));
         $this->assertNull($result->body);
         $this->assertNull($result->user->username);
         $this->assertSame(1, $result->user->id);
@@ -419,7 +569,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, ['associated' => ['Users']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Users']));
 
         $this->assertInstanceOf(Entity::class, $result);
         $this->assertTrue($result->isDirty(), 'Should be a dirty entity.');
@@ -448,7 +598,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, ['associated' => ['Users']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Users']));
 
         $this->assertSame($data['title'], $result->title);
         $this->assertSame($data['body'], $result->body);
@@ -483,7 +633,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, ['associated' => ['Comments']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Comments']));
 
         $this->assertSame($data['title'], $result->title);
         $this->assertSame($data['body'], $result->body);
@@ -538,9 +688,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, [
-            'associated' => ['Tags'],
-        ]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Tags']));
 
         $this->assertSame($data['title'], $result->title);
         $this->assertSame($data['body'], $result->body);
@@ -576,9 +724,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, [
-            'associated' => ['Tags' => ['onlyIds' => true]],
-        ]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Tags' => ['onlyIds' => true]]));
         $this->assertEmpty($result->tags, 'Only ids should be marshalled.');
     }
 
@@ -597,9 +743,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, [
-            'associated' => ['Tags' => ['onlyIds' => true]],
-        ]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Tags' => ['onlyIds' => true]]));
         $this->assertCount(2, $result->tags, 'Ids should be marshalled.');
     }
 
@@ -634,7 +778,7 @@ class MarshallerTest extends TestCase
         $articlesTags->belongsTo('Users');
 
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, ['associated' => ['Tags._joinData.Users']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Tags._joinData.Users']));
         $this->assertInstanceOf(
             Entity::class,
             $result->tags[0]->_joinData->user,
@@ -673,7 +817,7 @@ class MarshallerTest extends TestCase
         $this->articles->Tags->setJunctionProperty('junction');
 
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, ['associated' => ['Tags.junction.Users']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Tags.junction.Users']));
         $this->assertInstanceOf(
             Entity::class,
             $result->tags[0]->junction->user,
@@ -715,7 +859,7 @@ class MarshallerTest extends TestCase
         $articlesTags->belongsTo('Users');
 
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, ['associated' => ['Tags._joinData.Users']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Tags._joinData.Users']));
         $this->assertInstanceOf(
             Entity::class,
             $result->tags[0],
@@ -768,7 +912,7 @@ class MarshallerTest extends TestCase
         ];
         $marshall = new Marshaller($this->articles);
 
-        $result = $marshall->one($data, ['associated' => ['Tags._joinData']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Tags._joinData']));
 
         $this->assertSame($data['tags'][0]['id'], $result->tags[0]->id);
         $this->assertSame($data['tags'][1]['name'], $result->tags[1]->name);
@@ -799,7 +943,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshaller = new Marshaller($this->tags);
-        $tag = $marshaller->one($data, ['associated' => ['Articles.Users', 'Articles.Comments']]);
+        $tag = $marshaller->one($data, new MarshalOptions(associated: ['Articles.Users', 'Articles.Comments']));
 
         $this->assertNotEmpty($tag->articles);
         $this->assertCount(1, $tag->articles);
@@ -849,7 +993,9 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshaller = new Marshaller($this->tags);
-        $tag = $marshaller->one($data, ['associated' => ['Articles' => ['associated' => ['Users', 'Comments']]]]);
+        $tag = $marshaller->one($data, new MarshalOptions(
+            associated: ['Articles' => ['associated' => ['Users', 'Comments']]],
+        ));
 
         $this->assertNotEmpty($tag->articles);
         $this->assertCount(1, $tag->articles);
@@ -871,7 +1017,7 @@ class MarshallerTest extends TestCase
         $this->assertTrue($tag->articles[0]->comments[0]->isNew());
         $this->assertTrue($tag->articles[0]->comments[1]->isNew());
 
-        $tag = $marshaller->one($data, ['associated' => ['Articles' => ['Users', 'Comments']]]);
+        $tag = $marshaller->one($data, new MarshalOptions(associated: ['Articles' => ['Users', 'Comments']]));
 
         $this->assertInstanceOf(Entity::class, $tag->articles[0]->user);
         $this->assertSame('newuser', $tag->articles[0]->user->username);
@@ -897,14 +1043,14 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshaller = new Marshaller($this->articles);
-        $article = $marshaller->one($data, [
-            'associated' => [
+        $article = $marshaller->one($data, new MarshalOptions(
+            associated: [
                 'Comments' => [
                     'fields' => ['comment', 'user'],
                     'Users',
                 ],
             ],
-        ]);
+        ));
 
         $this->assertCount(1, $article->comments);
         $this->assertSame('First comment', $article->comments[0]->comment);
@@ -933,7 +1079,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, ['associated' => ['Tags._joinData']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Tags._joinData']));
         $data = [
             'title' => 'New Title',
             'tags' => [
@@ -951,7 +1097,7 @@ class MarshallerTest extends TestCase
                 ],
             ],
         ];
-        $result = $marshall->merge($result, $data, ['associated' => ['Tags._joinData']]);
+        $result = $marshall->merge($result, $data, new MarshalOptions(associated: ['Tags._joinData']));
 
         $this->assertSame($data['title'], $result->title);
         $this->assertSame($data['tags'][0]['id'], $result->tags[0]->id);
@@ -965,7 +1111,7 @@ class MarshallerTest extends TestCase
         $entity = new Entity();
         $entity->requireFieldPresence(true);
         // MissingPropertyException should not be thrown for `tags` field
-        $marshall->merge($entity, $data, ['associated' => ['Tags._joinData']]);
+        $marshall->merge($entity, $data, new MarshalOptions(associated: ['Tags._joinData']));
 
         $inner = new Entity(['id' => 1]);
         $inner->requireFieldPresence(true);
@@ -976,7 +1122,7 @@ class MarshallerTest extends TestCase
         ]);
         $entity->requireFieldPresence(true);
         // MissingPropertyException should not be thrown for `_joinData` field
-        $marshall->merge($entity, $data, ['associated' => ['Tags._joinData']]);
+        $marshall->merge($entity, $data, new MarshalOptions(associated: ['Tags._joinData']));
     }
 
     /**
@@ -1010,7 +1156,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, ['associated' => ['Tags._joinData']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Tags._joinData']));
 
         $this->assertSame($data['tags'][0]['name'], $result->tags[0]->name);
         $this->assertSame($data['tags'][1]['id'], $result->tags[1]->id);
@@ -1035,15 +1181,11 @@ class MarshallerTest extends TestCase
             ],
         ];
 
-        $article = $this->articles->newEntity($data, [
-            'associated' => ['Tags'],
-        ]);
+        $article = $this->articles->newEntity($data, associated: ['Tags']);
         $this->assertEmpty($article->tags, 'No entity should be created');
 
         $data['tags'] = 1;
-        $article = $this->articles->newEntity($data, [
-            'associated' => ['Tags'],
-        ]);
+        $article = $this->articles->newEntity($data, associated: ['Tags']);
         $this->assertEmpty($article->tags, 'No entity should be created');
     }
 
@@ -1072,7 +1214,7 @@ class MarshallerTest extends TestCase
         $tags = $this->getTableLocator()->get('Tags');
 
         $marshaller = new Marshaller($this->articles);
-        $article = $marshaller->one($data, ['associated' => ['Tags']]);
+        $article = $marshaller->one($data, new MarshalOptions(associated: ['Tags']));
 
         $this->assertSame($data['tags'][0]['name'], $article->tags[0]->name);
         $this->assertSame($data['tags'][1]['name'], $article->tags[1]->name);
@@ -1111,10 +1253,7 @@ class MarshallerTest extends TestCase
         ];
 
         $marshaller = new Marshaller($this->articles);
-        $article = $marshaller->one($data, [
-            'associated' => ['Tags'],
-            'forceNew' => true,
-        ]);
+        $article = $marshaller->one($data, new MarshalOptions(associated: ['Tags'], forceNew: true));
 
         $this->assertFalse($article->tags[0]->isNew(), 'The tag should not be new');
         $this->assertTrue($article->tags[1]->isNew(), 'The tag should be new');
@@ -1135,7 +1274,7 @@ class MarshallerTest extends TestCase
         ];
 
         $marshaller = new Marshaller($this->articles);
-        $article = $marshaller->one($data, ['associated' => ['Comments']]);
+        $article = $marshaller->one($data, new MarshalOptions(associated: ['Comments']));
 
         $this->assertEquals($article->comments[0], $this->comments->get(1));
         $this->assertEquals($article->comments[1], $this->comments->get(2));
@@ -1156,9 +1295,7 @@ class MarshallerTest extends TestCase
         ];
 
         $marshaller = new Marshaller($this->articles);
-        $article = $marshaller->one($data, [
-            'associated' => ['Comments' => ['onlyIds' => true]],
-        ]);
+        $article = $marshaller->one($data, new MarshalOptions(associated: ['Comments' => ['onlyIds' => true]]));
         $this->assertEmpty($article->comments);
     }
 
@@ -1177,9 +1314,7 @@ class MarshallerTest extends TestCase
         ];
 
         $marshaller = new Marshaller($this->articles);
-        $article = $marshaller->one($data, [
-            'associated' => ['Comments' => ['onlyIds' => true]],
-        ]);
+        $article = $marshaller->one($data, new MarshalOptions(associated: ['Comments' => ['onlyIds' => true]]));
         $this->assertCount(2, $article->comments);
     }
 
@@ -1197,11 +1332,11 @@ class MarshallerTest extends TestCase
         ];
 
         $marshaller = new Marshaller($this->articles);
-        $article = $marshaller->one($data, ['associated' => ['Comments']]);
+        $article = $marshaller->one($data, new MarshalOptions(associated: ['Comments']));
         $this->assertEmpty($article->comments);
 
         $data['comments'] = 1;
-        $article = $marshaller->one($data, ['associated' => ['Comments']]);
+        $article = $marshaller->one($data, new MarshalOptions(associated: ['Comments']));
         $this->assertEmpty($article->comments);
     }
 
@@ -1223,7 +1358,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->comments);
-        $result = $marshall->one($data, ['associated' => ['Articles.Users']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Articles.Users']));
 
         $this->assertSame(
             $data['article']['title'],
@@ -1292,7 +1427,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->comments);
-        $result = $marshall->many($data, ['associated' => ['Users']]);
+        $result = $marshall->many($data, new MarshalOptions(associated: ['Users']));
 
         $this->assertCount(2, $result);
         $this->assertInstanceOf(Entity::class, $result[0]);
@@ -1331,7 +1466,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->comments);
-        $marshall->many($data, ['associated' => ['Users', 'People']]);
+        $marshall->many($data, new MarshalOptions(associated: ['Users', 'People']));
     }
 
     /**
@@ -1345,7 +1480,7 @@ class MarshallerTest extends TestCase
             'tags' => ['_ids' => ''],
         ];
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, ['associated' => ['Tags']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Tags']));
         $this->assertCount(0, $result->tags);
 
         $data = [
@@ -1353,7 +1488,7 @@ class MarshallerTest extends TestCase
             'body' => 'Some content here',
             'tags' => ['_ids' => false],
         ];
-        $result = $marshall->one($data, ['associated' => ['Tags']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Tags']));
         $this->assertCount(0, $result->tags);
 
         $data = [
@@ -1361,7 +1496,7 @@ class MarshallerTest extends TestCase
             'body' => 'Some content here',
             'tags' => ['_ids' => null],
         ];
-        $result = $marshall->one($data, ['associated' => ['Tags']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Tags']));
         $this->assertCount(0, $result->tags);
 
         $data = [
@@ -1369,7 +1504,7 @@ class MarshallerTest extends TestCase
             'body' => 'Some content here',
             'tags' => ['_ids' => []],
         ];
-        $result = $marshall->one($data, ['associated' => ['Tags']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Tags']));
         $this->assertCount(0, $result->tags);
 
         $data = [
@@ -1378,7 +1513,7 @@ class MarshallerTest extends TestCase
             'tags' => ['_ids' => [1, 2, 3]],
         ];
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, ['associated' => ['Tags']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Tags']));
 
         $this->assertCount(3, $result->tags);
         $this->assertInstanceOf(Entity::class, $result->tags[0]);
@@ -1404,7 +1539,7 @@ class MarshallerTest extends TestCase
         $entity->setPatchable('*', true);
         $entity->setNew(false);
         $entity->clean();
-        $result = $marshall->merge($entity, $data, []);
+        $result = $marshall->merge($entity, $data);
 
         $this->assertSame($entity, $result);
         $this->assertEquals($data + ['body' => 'My Content'], $result->toArray());
@@ -1414,7 +1549,7 @@ class MarshallerTest extends TestCase
         $entity = new Entity();
         $entity->requireFieldPresence(true);
         // MissingPropertyException should not be thrown
-        $marshall->merge($entity, $data, []);
+        $marshall->merge($entity, $data);
     }
 
     /**
@@ -1436,7 +1571,7 @@ class MarshallerTest extends TestCase
         $entity->setPatchable('*', false);
         $entity->setNew(false);
         $entity->clean();
-        $result = $marshall->merge($entity, $data, ['patchableFields' => ['body' => true]]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(patchableFields: ['body' => true]));
 
         $this->assertSame($entity, $result);
         $this->assertEquals(['title' => 'Foo', 'body' => 'New content'], $result->toArray());
@@ -1462,7 +1597,9 @@ class MarshallerTest extends TestCase
         $result = $marshall->merge(
             $entity,
             $data,
-            ['associated' => ['Users' => ['patchableFields' => ['username' => true, 'password' => false]]]],
+            new MarshalOptions(
+                associated: ['Users' => ['patchableFields' => ['username' => true, 'password' => false]]],
+            ),
         );
 
         $this->assertSame($entity, $result);
@@ -1495,7 +1632,9 @@ class MarshallerTest extends TestCase
         $result = $marshall->merge(
             $entity,
             $data,
-            ['associated' => ['Comments' => ['patchableFields' => ['comment' => true, 'published' => false]]]],
+            new MarshalOptions(
+                associated: ['Comments' => ['patchableFields' => ['comment' => true, 'published' => false]]],
+            ),
         );
 
         $this->assertSame($entity, $result);
@@ -1529,7 +1668,9 @@ class MarshallerTest extends TestCase
         $result = $marshall->merge(
             $entity,
             $data,
-            ['associated' => ['Tags' => ['patchableFields' => ['name' => true, 'description' => false]]]],
+            new MarshalOptions(
+                associated: ['Tags' => ['patchableFields' => ['name' => true, 'description' => false]]],
+            ),
         );
 
         $this->assertSame($entity, $result);
@@ -1584,7 +1725,7 @@ class MarshallerTest extends TestCase
         $entity->setPatchable('*', true);
         $entity->setNew(false);
         $entity->clean();
-        $marshall->merge($entity, $data, []);
+        $marshall->merge($entity, $data);
 
         $this->assertFalse($entity->isDirty('body'), 'unchanged null should not be dirty');
     }
@@ -1633,7 +1774,7 @@ class MarshallerTest extends TestCase
         $entity->setNew(false);
         $entity->clean();
 
-        $result = $marshall->merge($entity, $data, []);
+        $result = $marshall->merge($entity, $data);
 
         $expected = [
             'title' => 'Foo',
@@ -1663,9 +1804,7 @@ class MarshallerTest extends TestCase
             'body' => 'body',
         ]);
         $marshall = new Marshaller($this->articles);
-        $marshall->merge($article, $data, [
-            'associated' => ['Derp'],
-        ]);
+        $marshall->merge($article, $data, new MarshalOptions(associated: ['Derp']));
     }
 
     /**
@@ -1693,10 +1832,7 @@ class MarshallerTest extends TestCase
         ];
 
         $marshall = new Marshaller($this->articles);
-        $marshall->merge($article, $data, [
-            'fields' => ['title', 'user'],
-            'associated' => ['Users' => []],
-        ]);
+        $marshall->merge($article, $data, new MarshalOptions(associated: ['Users' => []], fields: ['title', 'user']));
         $this->assertSame($user, $article->user);
         $this->assertTrue($article->isDirty('user'));
     }
@@ -1718,7 +1854,7 @@ class MarshallerTest extends TestCase
         ];
         $entity->setPatchable('*', true);
         $entity->clean();
-        $result = $marshall->merge($entity, $data, []);
+        $result = $marshall->merge($entity, $data);
 
         $expected = [
             'title' => 'Foo',
@@ -1774,7 +1910,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->articles);
-        $marshall->merge($entity, $data, ['associated' => ['Users']]);
+        $marshall->merge($entity, $data, new MarshalOptions(associated: ['Users']));
 
         $this->assertTrue($entity->isDirty('user'), 'association should be dirty');
         $this->assertTrue($entity->isDirty('body'), 'body should be dirty');
@@ -1804,7 +1940,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->articles);
-        $marshall->merge($entity, $data, ['associated' => ['Users']]);
+        $marshall->merge($entity, $data, new MarshalOptions(associated: ['Users']));
 
         $this->assertSame('My Content', $entity->body);
         $this->assertInstanceOf(Entity::class, $entity->user);
@@ -1840,9 +1976,7 @@ class MarshallerTest extends TestCase
         ];
 
         $marshall = new Marshaller($this->articles);
-        $marshall->merge($article, $data, [
-            'associated' => ['Users'],
-        ]);
+        $marshall->merge($article, $data, new MarshalOptions(associated: ['Users']));
         $this->assertNull($article->user);
         $this->assertSame('', $article->user_id);
         $this->assertTrue($article->isDirty('user'));
@@ -1882,7 +2016,7 @@ class MarshallerTest extends TestCase
         ];
         $marshall = new Marshaller($this->articles);
 
-        $result = $marshall->merge($entity, $data, ['associated' => ['Users', 'Comments']]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Users', 'Comments']));
         $this->assertSame($entity, $result);
         $this->assertSame($user, $result->user);
         $this->assertTrue($result->isDirty('user'), 'association should be dirty');
@@ -1936,7 +2070,7 @@ class MarshallerTest extends TestCase
 
         $marshall = new Marshaller($this->articles);
         $data = ['comments' => ['_ids' => [1, 2, 3]]];
-        $result = $marshall->merge($entity, $data, ['associated' => ['Comments']]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Comments']));
 
         $this->assertCount(3, $result->comments);
         $this->assertTrue($result->isDirty('comments'), 'Updated prop should be dirty');
@@ -1965,7 +2099,7 @@ class MarshallerTest extends TestCase
                 ],
             ],
         ];
-        $result = $marshall->merge($entity, $data, ['associated' => ['Comments' => ['onlyIds' => true]]]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Comments' => ['onlyIds' => true]]));
 
         $this->assertCount(1, $result->comments);
         $this->assertTrue($result->isDirty('comments'), 'Updated prop should be dirty');
@@ -1996,7 +2130,7 @@ class MarshallerTest extends TestCase
         $entity->clean();
 
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->merge($entity, $data, ['associated' => ['Tags']]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Tags']));
 
         $this->assertCount(3, $result->tags);
         $this->assertTrue($result->isDirty('tags'), 'Updated prop should be dirty');
@@ -2033,7 +2167,7 @@ class MarshallerTest extends TestCase
         });
 
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->merge($entity, $data, ['associated' => ['Tags']]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Tags']));
 
         $this->assertCount(3, $result->tags);
         $this->assertTrue($result->isDirty('tags'));
@@ -2063,7 +2197,7 @@ class MarshallerTest extends TestCase
         $entity->clean();
 
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->merge($entity, $data, ['associated' => ['Tags']]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Tags']));
 
         $this->assertCount(3, $result->tags);
         $this->assertTrue($result->isDirty('tags'));
@@ -2104,7 +2238,7 @@ class MarshallerTest extends TestCase
         ];
         $entity->setPatchable('*', true);
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->merge($entity, $data, ['associated' => ['Tags']]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Tags']));
 
         $this->assertCount(2, $result->tags);
         $this->assertInstanceOf(Entity::class, $result->tags[0]);
@@ -2133,21 +2267,21 @@ class MarshallerTest extends TestCase
         ];
         $entity->setPatchable('*', true);
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->merge($entity, $data, ['associated' => ['Tags']]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Tags']));
         $this->assertCount(0, $result->tags);
 
         $data = [
             'title' => 'Haz moar tags',
             'tags' => ['_ids' => false],
         ];
-        $result = $marshall->merge($entity, $data, ['associated' => ['Tags']]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Tags']));
         $this->assertCount(0, $result->tags);
 
         $data = [
             'title' => 'Haz moar tags',
             'tags' => ['_ids' => null],
         ];
-        $result = $marshall->merge($entity, $data, ['associated' => ['Tags']]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Tags']));
         $this->assertCount(0, $result->tags);
         $this->assertTrue($result->isDirty('tags'));
     }
@@ -2175,9 +2309,7 @@ class MarshallerTest extends TestCase
         ];
         $entity->setPatchable('*', true);
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->merge($entity, $data, [
-            'associated' => ['Tags' => ['onlyIds' => true]],
-        ]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Tags' => ['onlyIds' => true]]));
         $this->assertCount(0, $result->tags);
         $this->assertTrue($result->isDirty('tags'));
     }
@@ -2204,9 +2336,7 @@ class MarshallerTest extends TestCase
         ];
         $entity->setPatchable('*', true);
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->merge($entity, $data, [
-            'associated' => ['Tags' => ['ids' => true]],
-        ]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Tags' => ['ids' => true]]));
         $this->assertCount(1, $result->tags);
         $this->assertSame('tag3', $result->tags[0]->name);
         $this->assertTrue($result->isDirty('tags'));
@@ -2231,7 +2361,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($articles);
-        $marshall->merge($entity, $data, ['associated' => 'Tags._joinData']);
+        $marshall->merge($entity, $data, new MarshalOptions(associated: ['Tags._joinData']));
 
         $articles->save($entity, ['associated' => ['Tags._joinData']]);
         $this->assertFalse($entity->tags[0]->isDirty('_joinData'));
@@ -2262,7 +2392,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($articles);
-        $result = $marshall->merge($entity, $data, ['associated' => 'Tags._joinData']);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Tags._joinData']));
 
         $this->assertTrue($entity->isDirty('tags'), 'Association data changed');
         $this->assertTrue($entity->tags[0]->isDirty('_joinData'));
@@ -2292,7 +2422,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($articles);
-        $result = $marshall->merge($entity, $data, ['associated' => 'Tags']);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Tags']));
 
         $this->assertTrue($entity->isDirty('tags'));
         $this->assertInstanceOf(Entity::class, $result->tags[0]->_joinData);
@@ -2307,7 +2437,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($articles);
-        $result = $marshall->merge($entity, $data, ['associated' => 'Tags']);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Tags']));
 
         $this->assertTrue($entity->isDirty('tags'), 'association data changed');
         $this->assertInstanceOf(Entity::class, $result->tags[0]->_joinData);
@@ -2343,7 +2473,7 @@ class MarshallerTest extends TestCase
 
         $marshall = new Marshaller($this->articles);
         $article = $this->articles->get(1, ...['associated' => 'Tags']);
-        $result = $marshall->merge($article, $data, ['associated' => ['Tags._joinData.Users']]);
+        $result = $marshall->merge($article, $data, new MarshalOptions(associated: ['Tags._joinData.Users']));
 
         $this->assertTrue($result->isDirty('tags'));
         $this->assertInstanceOf(Entity::class, $result->tags[0]);
@@ -2399,7 +2529,7 @@ class MarshallerTest extends TestCase
 
         $marshall = new Marshaller($this->articles);
         $article = $this->articles->get(1, ...['associated' => 'Tags']);
-        $result = $marshall->merge($article, $data, ['associated' => [
+        $result = $marshall->merge($article, $data, new MarshalOptions(associated: [
             'Tags' => [
                 'associated' => [
                     '_joinData' => [
@@ -2407,7 +2537,7 @@ class MarshallerTest extends TestCase
                     ],
                 ],
             ],
-        ]]);
+        ]));
 
         $this->assertTrue($result->isDirty('tags'));
         $this->assertInstanceOf(Entity::class, $result->tags[0]);
@@ -2433,11 +2563,11 @@ class MarshallerTest extends TestCase
         );
 
         $article = $this->articles->get(1, ...['associated' => 'Tags']);
-        $result = $marshall->merge($article, $data, ['associated' => [
+        $result = $marshall->merge($article, $data, new MarshalOptions(associated: [
             'Tags' => [
                 '_joinData' => ['Users'],
             ],
-        ]]);
+        ]));
 
         $this->assertInstanceOf(Entity::class, $result->tags[0]->_joinData->user);
         $this->assertSame(
@@ -2473,7 +2603,7 @@ class MarshallerTest extends TestCase
             ],
         ];
 
-        $options = ['associated' => ['Tags._joinData']];
+        $options = new MarshalOptions(associated: ['Tags._joinData']);
         $marshall = new Marshaller($this->articles);
         $entity = $marshall->one($initData, $options);
         $entity->setPatchable('*', true);
@@ -2512,7 +2642,7 @@ class MarshallerTest extends TestCase
         $initData['tags'][1]['_junction'] = $initData['tags'][1]['_joinData'];
         unset($initData['tags'][0]['_joinData'], $initData['tags'][1]['_joinData']);
 
-        $options = ['associated' => ['Tags._junction']];
+        $options = new MarshalOptions(associated: ['Tags._junction']);
         $marshall = new Marshaller($this->articles);
         $entity = $marshall->one($initData, $options);
         $entity->setPatchable('*', true);
@@ -2577,7 +2707,7 @@ class MarshallerTest extends TestCase
         $articlesTags = $this->getTableLocator()->get('ArticlesTags');
         $articlesTags->belongsTo('Users');
 
-        $options = ['associated' => ['Tags._joinData.Users']];
+        $options = new MarshalOptions(associated: ['Tags._joinData.Users']);
         $marshall = new Marshaller($this->articles);
         $entity = $marshall->one($data, $options);
         $entity->setPatchable('*', true);
@@ -2637,7 +2767,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->merge($entity, $data, ['associated' => ['Tags']]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(associated: ['Tags']));
 
         $this->assertCount(1, $result->tags);
         $this->assertTrue($result->isDirty('tags'));
@@ -2909,7 +3039,7 @@ class MarshallerTest extends TestCase
             'author_id' => null,
         ];
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, ['fields' => ['title', 'author_id']]);
+        $result = $marshall->one($data, new MarshalOptions(fields: ['title', 'author_id']));
 
         $this->assertInstanceOf(Entity::class, $result);
         unset($data['body']);
@@ -2934,14 +3064,14 @@ class MarshallerTest extends TestCase
         $marshall = new Marshaller($this->articles);
 
         // Without strictFields, all fields are validated
-        $result = $marshall->one($data, ['fields' => ['body']]);
+        $result = $marshall->one($data, new MarshalOptions(fields: ['body']));
         $this->assertInstanceOf(Entity::class, $result);
         $this->assertEquals(['body' => 'My content'], $result->toArray());
         // We have validation errors for title even though it wasn't in fields
         $this->assertNotEmpty($result->getErrors());
 
         // With strictFields, only the specified fields are validated
-        $result = $marshall->one($data, ['fields' => ['body'], 'strictFields' => true]);
+        $result = $marshall->one($data, new MarshalOptions(fields: ['body'], strictFields: true));
         $this->assertInstanceOf(Entity::class, $result);
         $this->assertEquals(['body' => 'My content'], $result->toArray());
         // No validation errors as we only validate the fields list
@@ -2976,7 +3106,7 @@ class MarshallerTest extends TestCase
         ];
 
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, ['associated' => ['Users']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Users']));
         $this->assertEmpty($result->getErrors());
         $this->assertSame(1, $result->author_id);
         $this->assertInstanceOf(OpenArticleEntity::class, $result->user);
@@ -3008,7 +3138,7 @@ class MarshallerTest extends TestCase
         $entity->setPatchable('*', false);
         $entity->setNew(false);
         $entity->clean();
-        $result = $marshall->merge($entity, $data, ['fields' => ['title', 'body']]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(fields: ['title', 'body']));
 
         $expected = [
             'title' => 'My title',
@@ -3046,7 +3176,7 @@ class MarshallerTest extends TestCase
         $entity->setPatchable('*', false);
         $entity->setNew(false);
         $entity->clean();
-        $result = $marshall->merge($entity, $data, ['fields' => ['body']]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(fields: ['body']));
 
         $expected = [
             'title' => 'Foo',
@@ -3069,7 +3199,7 @@ class MarshallerTest extends TestCase
         $entity->setPatchable('*', false);
         $entity->setNew(false);
         $entity->clean();
-        $result = $marshall->merge($entity, $data, ['fields' => ['body'], 'strictFields' => true]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(fields: ['body'], strictFields: true));
 
         $this->assertSame($entity, $result);
         $this->assertEquals($expected, $result->toArray());
@@ -3088,7 +3218,7 @@ class MarshallerTest extends TestCase
             ['comment' => 'Second post', 'user_id' => 2, 'foo' => 'bar'],
         ];
         $marshall = new Marshaller($this->comments);
-        $result = $marshall->many($data, ['fields' => ['comment', 'user_id']]);
+        $result = $marshall->many($data, new MarshalOptions(fields: ['comment', 'user_id']));
 
         $this->assertCount(2, $result);
         unset($data[0]['foo'], $data[1]['foo']);
@@ -3113,7 +3243,7 @@ class MarshallerTest extends TestCase
             ['id' => 1, 'comment' => 'Changed 1', 'user_id' => 20],
         ];
         $marshall = new Marshaller($this->comments);
-        $result = $marshall->mergeMany($entities, $data, ['fields' => ['id', 'comment']]);
+        $result = $marshall->mergeMany($entities, $data, new MarshalOptions(fields: ['id', 'comment']));
 
         $this->assertSame($entities[0], $result[0]);
         $this->assertSame($entities[1], $result[1]);
@@ -3141,12 +3271,12 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, [
-            'fields' => ['title', 'body', 'user'],
-            'associated' => [
+        $result = $marshall->one($data, new MarshalOptions(
+            associated: [
                 'Users' => ['fields' => ['username', 'foo']],
             ],
-        ]);
+            fields: ['title', 'body', 'user'],
+        ));
 
         $this->assertSame($data['title'], $result->title);
         $this->assertSame($data['body'], $result->body);
@@ -3182,10 +3312,10 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->articles);
-        $marshall->merge($entity, $data, [
-            'fields' => ['something'],
-            'associated' => ['Users' => ['fields' => ['extra']]],
-        ]);
+        $marshall->merge($entity, $data, new MarshalOptions(
+            associated: ['Users' => ['fields' => ['extra']]],
+            fields: ['something'],
+        ));
         $this->assertNull($entity->body);
         $this->assertSame('else', $entity->something);
         $this->assertSame($user, $entity->user);
@@ -3229,12 +3359,12 @@ class MarshallerTest extends TestCase
         $articlesTags->belongsTo('Users');
 
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, [
-            'associated' => [
+        $result = $marshall->one($data, new MarshalOptions(
+            associated: [
                 'Tags._joinData' => ['fields' => ['active', 'user']],
                 'Tags._joinData.Users',
             ],
-        ]);
+        ));
         $this->assertInstanceOf(
             Entity::class,
             $result->tags[0]->_joinData->user,
@@ -3280,7 +3410,7 @@ class MarshallerTest extends TestCase
             ],
         ];
 
-        $options = ['associated' => ['Tags' => ['associated' => ['_joinData']]]];
+        $options = new MarshalOptions(associated: ['Tags' => ['associated' => ['_joinData']]]);
         $marshall = new Marshaller($this->articles);
         $entity = $marshall->one($data, $options);
         $entity->setPatchable('*', true);
@@ -3294,9 +3424,9 @@ class MarshallerTest extends TestCase
         ];
 
         $tag1 = $entity->tags[0];
-        $result = $marshall->merge($entity, $data, [
-            'associated' => ['Tags._joinData' => ['fields' => ['foo']]],
-        ]);
+        $result = $marshall->merge($entity, $data, new MarshalOptions(
+            associated: ['Tags._joinData' => ['fields' => ['foo']]],
+        ));
         $this->assertSame($data['title'], $result->title);
         $this->assertSame('My content', $result->body);
         $this->assertSame($tag1, $entity->tags[0]);
@@ -3355,19 +3485,19 @@ class MarshallerTest extends TestCase
 
         $this->articles->Comments->setValidator('default', $validator2);
 
-        $entity = new Marshaller($this->articles)->one($data, [
-            'validate' => 'custom',
-            'associated' => ['Users', 'Comments'],
-        ]);
+        $entity = new Marshaller($this->articles)->one($data, new MarshalOptions(
+            validate: 'custom',
+            associated: ['Users', 'Comments'],
+        ));
         $this->assertNotEmpty($entity->getError('body'), 'custom was not used');
         $this->assertNull($entity->body);
         $this->assertEmpty($entity->user->getError('thing'));
         $this->assertNotEmpty($entity->comments[0]->getError('thing'));
 
-        $entity = new Marshaller($this->articles)->one($data, [
-            'validate' => 'custom',
-            'associated' => ['Users' => ['validate' => 'customThing'], 'Comments'],
-        ]);
+        $entity = new Marshaller($this->articles)->one($data, new MarshalOptions(
+            validate: 'custom',
+            associated: ['Users' => ['validate' => 'customThing'], 'Comments'],
+        ));
         $this->assertNotEmpty($entity->getError('body'));
         $this->assertNull($entity->body);
         $this->assertNotEmpty($entity->user->getError('thing'), 'customThing was not used');
@@ -3390,16 +3520,16 @@ class MarshallerTest extends TestCase
         $this->articles->setValidator('default', $validator);
         $this->articles->Users->setValidator('default', $validator);
 
-        $entity = new Marshaller($this->articles)->one($data, [
-            'validate' => false,
-            'associated' => ['Users'],
-        ]);
+        $entity = new Marshaller($this->articles)->one($data, new MarshalOptions(
+            validate: false,
+            associated: ['Users'],
+        ));
         $this->assertEmpty($entity->getError('thing'));
         $this->assertNotEmpty($entity->user->getError('thing'));
 
-        $entity = new Marshaller($this->articles)->one($data, [
-            'associated' => ['Users' => ['validate' => false]],
-        ]);
+        $entity = new Marshaller($this->articles)->one($data, new MarshalOptions(
+            associated: ['Users' => ['validate' => false]],
+        ));
         $this->assertNotEmpty($entity->getError('thing'));
         $this->assertEmpty($entity->user->getError('thing'));
     }
@@ -3418,7 +3548,7 @@ class MarshallerTest extends TestCase
             new Validator()->add('number', 'numeric', ['rule' => 'numeric']),
         );
         $marshall = new Marshaller($this->articles);
-        $entity = $marshall->one($data, ['validate' => 'custom']);
+        $entity = $marshall->one($data, new MarshalOptions(validate: 'custom'));
         $this->assertNotEmpty($entity->getError('number'));
         $this->assertNull($entity->number);
         $this->assertSame(['number' => 'bar'], $entity->getInvalid());
@@ -3453,7 +3583,7 @@ class MarshallerTest extends TestCase
             ->add('id', 'numeric', ['rule' => 'numeric', 'on' => 'update']);
 
         $expected = clone $entity;
-        $result = $marshall->merge($expected, $data, []);
+        $result = $marshall->merge($expected, $data);
 
         $this->assertSame($expected, $result);
         $this->assertSame(1, $result->author_id);
@@ -3461,7 +3591,7 @@ class MarshallerTest extends TestCase
         $this->assertEmpty($result->getError('id'));
 
         $this->articles->getValidator()->requirePresence('thing', 'create');
-        $result = $marshall->merge($entity, $data, []);
+        $result = $marshall->merge($entity, $data);
 
         $this->assertEmpty($result->getError('thing'));
         $this->assertSame(['author_id' => 'foo'], $result->getInvalid());
@@ -3491,14 +3621,14 @@ class MarshallerTest extends TestCase
             ->add('author_id', 'numeric', ['rule' => 'numeric', 'on' => 'update']);
 
         $expected = clone $entity;
-        $result = $marshall->merge($expected, $data, []);
+        $result = $marshall->merge($expected, $data);
 
         $this->assertEmpty($result->getError('author_id'));
         $this->assertEmpty($result->getError('thing'));
 
         $entity->clean();
         $entity->setNew(false);
-        $result = $marshall->merge($entity, $data, []);
+        $result = $marshall->merge($entity, $data);
         $this->assertNotEmpty($result->getError('author_id'));
         $this->assertNotEmpty($result->getError('thing'));
     }
@@ -3528,7 +3658,7 @@ class MarshallerTest extends TestCase
 
         $marshall = new Marshaller($this->articles);
         $entity = $this->articles->newEmptyEntity();
-        $result = $marshall->merge($entity, $data, []);
+        $result = $marshall->merge($entity, $data);
 
         $this->assertSame($entity, $result);
         $this->assertEmpty($result->getErrors());
@@ -3562,12 +3692,12 @@ class MarshallerTest extends TestCase
 
         $this->articles->getEventManager()->on(
             'Model.beforeMarshal',
-            function ($e, $data, $options): void {
-                $this->assertArrayHasKey('validate', $options);
+            function ($e, $data, MarshalOptions $options): void {
+                $this->assertTrue($options->validate);
                 $data['title'] = 'Modified title';
                 $data['user']['username'] = 'robert';
 
-                $options['associated'] = ['Users'];
+                $options->associated = ['Users'];
             },
         );
 
@@ -3607,21 +3737,18 @@ class MarshallerTest extends TestCase
         // Assert event options are correct
         $this->articles->Users->getEventManager()->on(
             'Model.beforeMarshal',
-            function ($e, $data, $options): void {
-                $this->assertArrayHasKey('validate', $options);
-                $this->assertTrue($options['validate']);
+            function ($e, $data, MarshalOptions $options): void {
+                $this->assertTrue($options->validate);
 
-                $this->assertArrayHasKey('associated', $options);
-                $this->assertSame([], $options['associated']);
+                $this->assertSame([], $options->associated);
 
-                $this->assertArrayHasKey('association', $options);
-                $this->assertInstanceOf(Association::class, $options['association']);
+                $this->assertInstanceOf(Association::class, $options->association);
             },
         );
 
         $this->articles->Users->getEventManager()->on(
             'Model.beforeMarshal',
-            function ($e, $data, $options): void {
+            function ($e, $data, MarshalOptions $options): void {
                 $data['secret'] = 'h45h3d';
             },
         );
@@ -3647,9 +3774,7 @@ class MarshallerTest extends TestCase
             },
         );
 
-        $entity = $marshall->one($data, [
-            'associated' => ['Users', 'Comments', 'Tags'],
-        ]);
+        $entity = $marshall->one($data, new MarshalOptions(associated: ['Users', 'Comments', 'Tags']));
 
         $this->assertSame('h45h3d', $entity->user->secret);
         $this->assertSame('First post (modified)', $entity->comments[0]->comment);
@@ -3678,14 +3803,14 @@ class MarshallerTest extends TestCase
 
         $this->articles->getEventManager()->on(
             'Model.afterMarshal',
-            function ($e, $entity, $data, $options): void {
+            function ($e, $entity, $data, MarshalOptions $options): void {
                 $this->assertInstanceOf(Entity::class, $entity);
-                $this->assertArrayHasKey('validate', $options);
-                $this->assertFalse($options['isMerge']);
+                $this->assertTrue($options->validate);
+                $this->assertFalse($options->isMerge);
 
                 $data['title'] = 'Modified title';
                 $data['user']['username'] = 'robert';
-                $options['associated'] = ['Users'];
+                $options->associated = ['Users'];
 
                 $entity->body = 'Modified body';
             },
@@ -3695,15 +3820,15 @@ class MarshallerTest extends TestCase
 
         $this->assertSame('original title', $entity->title, '$data is immutable');
         $this->assertSame('Modified body', $entity->body);
-        // both $options and $data are unchangeable
-        $this->assertIsArray($entity->user, '$options[\'associated\'] is ignored');
+        // Changes to the event arguments do not re-marshal the entity.
+        $this->assertIsArray($entity->user, '$options->associated is ignored');
         $this->assertSame('Robert', $entity->user['name']);
         $this->assertSame('rob', $entity->user['username']);
     }
 
     /**
      * Test Model.afterMarshal event on patchEntity.
-     * when $options['fields'] is set and is empty
+     * when $options->fields is set and is empty
      */
     public function testAfterMarshalEventOnPatchEntity(): void
     {
@@ -3720,36 +3845,36 @@ class MarshallerTest extends TestCase
 
         $this->articles->getEventManager()->on(
             'Model.afterMarshal',
-            function ($e, $entity, $data, $options): void {
+            function ($e, $entity, $data, MarshalOptions $options): void {
                 $this->assertInstanceOf(Entity::class, $entity);
-                $this->assertArrayHasKey('validate', $options);
-                $this->assertTrue($options['isMerge']);
+                $this->assertTrue($options->validate);
+                $this->assertTrue($options->isMerge);
 
                 $data['title'] = 'Modified title';
                 $data['user']['username'] = 'robert';
-                $options['associated'] = ['Users'];
+                $options->associated = ['Users'];
 
                 $entity->body = 'options[fields] is empty';
-                if (isset($options['fields'])) {
+                if ($options->fields !== null) {
                     $entity->body = 'options[fields] is set';
                 }
             },
         );
 
-        // test when $options['fields'] is empty
+        // test when $options->fields is empty
         $entity = $this->articles->newEmptyEntity();
-        $marshall->merge($entity, $data, []);
+        $marshall->merge($entity, $data);
 
         $this->assertSame('original title', $entity->title, '$data is immutable');
         $this->assertSame('options[fields] is empty', $entity->body);
-        // both $options and $data are unchangeable
-        $this->assertIsArray($entity->user, '$options[\'associated\'] is ignored');
+        // Changes to the event arguments do not re-marshal the entity.
+        $this->assertIsArray($entity->user, '$options->associated is ignored');
         $this->assertSame('Robert', $entity->user['name']);
         $this->assertSame('rob', $entity->user['username']);
 
-        // test when $options['fields'] is set
+        // test when $options->fields is set
         $entity = $this->articles->newEmptyEntity();
-        $marshall->merge($entity, $data, ['fields' => ['title', 'body']]);
+        $marshall->merge($entity, $data, new MarshalOptions(fields: ['title', 'body']));
 
         $this->assertSame('original title', $entity->title, '$data is immutable');
         $this->assertSame('options[fields] is set', $entity->body);
@@ -3778,7 +3903,7 @@ class MarshallerTest extends TestCase
             ],
         ];
         $marshall = new Marshaller($this->articles);
-        $marshall->merge($entity, $data, ['associated' => ['Users']]);
+        $marshall->merge($entity, $data, new MarshalOptions(associated: ['Users']));
         $this->assertSame('My Content', $entity->body);
         $this->assertInstanceOf(Entity::class, $entity->user);
         $this->assertSame('mark', $entity->user->username);
@@ -3830,7 +3955,7 @@ class MarshallerTest extends TestCase
         $tags->setPrimaryKey('id');
 
         $marshall = new Marshaller($this->articles);
-        $result = $marshall->one($data, ['associated' => ['Tags']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['Tags']));
 
         $expected = [
             'tags' => [
@@ -3868,7 +3993,7 @@ class MarshallerTest extends TestCase
         ];
 
         $marshaller = new Marshaller($this->articles);
-        $marshaller->one($data, ['associated' => ['Comments']]);
+        $marshaller->one($data, new MarshalOptions(associated: ['Comments']));
     }
 
     /**
@@ -3890,6 +4015,6 @@ class MarshallerTest extends TestCase
         $this->articles->Comments->setPrimaryKey(['id', 'article_id']);
 
         $marshaller = new Marshaller($this->articles);
-        $marshaller->one($data, ['associated' => ['Comments']]);
+        $marshaller->one($data, new MarshalOptions(associated: ['Comments']));
     }
 }

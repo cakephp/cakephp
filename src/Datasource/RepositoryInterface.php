@@ -199,9 +199,25 @@ interface RepositoryInterface
      * is saved. Until the entity is saved, it will be a detached record.
      *
      * @param array $data The data to build an entity with.
-     * @param array<string, mixed> $options A list of options for the object hydration.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Named arguments take precedence over matching keys in this array.
+     * @param string|bool|null $validate Validator name, true for the default validator or false to skip validation.
+     * @param array|null $associated Associations to marshal. Defaults to all direct associations.
+     * @param list<string>|null $fields Limit assignment to these fields.
+     * @param array<string, bool>|null $patchableFields Override field patchability.
+     * @param bool|null $strictFields Limit validation to the specified fields.
+     * @param bool|null $forceNew Create missing belongsToMany records with supplied primary keys.
      */
-    public function newEntity(array $data, array $options = []): EntityInterface;
+    public function newEntity(
+        array $data,
+        array $options = [],
+        string|bool|null $validate = null,
+        ?array $associated = null,
+        ?array $fields = null,
+        ?array $patchableFields = null,
+        ?bool $strictFields = null,
+        ?bool $forceNew = null,
+    ): EntityInterface;
 
     /**
      * Create a list of entities + associated entities from an array.
@@ -216,10 +232,26 @@ interface RepositoryInterface
      * The hydrated entities can then be iterated and saved.
      *
      * @param array $data The data to build an entity with.
-     * @param array<string, mixed> $options A list of options for the objects hydration.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Named arguments take precedence over matching keys in this array.
+     * @param string|bool|null $validate Validator name, true for the default validator or false to skip validation.
+     * @param array|null $associated Associations to marshal. Defaults to all direct associations.
+     * @param list<string>|null $fields Limit assignment to these fields.
+     * @param array<string, bool>|null $patchableFields Override field patchability.
+     * @param bool|null $strictFields Limit validation to the specified fields.
+     * @param bool|null $forceNew Create missing belongsToMany records with supplied primary keys.
      * @return array<\Cake\Datasource\EntityInterface> An array of hydrated records.
      */
-    public function newEntities(array $data, array $options = []): array;
+    public function newEntities(
+        array $data,
+        array $options = [],
+        string|bool|null $validate = null,
+        ?array $associated = null,
+        ?array $fields = null,
+        ?array $patchableFields = null,
+        ?bool $strictFields = null,
+        ?bool $forceNew = null,
+    ): array;
 
     /**
      * Merges the passed `$data` into `$entity` respecting the patchable
@@ -235,9 +267,26 @@ interface RepositoryInterface
      * @param \Cake\Datasource\EntityInterface $entity the entity that will get the
      * data merged in
      * @param array $data key value list of fields to be merged into the entity
-     * @param array<string, mixed> $options A list of options for the object hydration.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Named arguments take precedence over matching keys in this array.
+     * @param string|bool|null $validate Validator name, true for the default validator or false to skip validation.
+     * @param array|null $associated Associations to marshal. Defaults to all direct associations.
+     * @param list<string>|null $fields Limit assignment to these fields.
+     * @param array<string, bool>|null $patchableFields Override field patchability.
+     * @param bool|null $strictFields Limit validation to the specified fields.
+     * @param bool|null $forceNew Create missing belongsToMany records with supplied primary keys.
      */
-    public function patchEntity(EntityInterface $entity, array $data, array $options = []): EntityInterface;
+    public function patchEntity(
+        EntityInterface $entity,
+        array $data,
+        array $options = [],
+        string|bool|null $validate = null,
+        ?array $associated = null,
+        ?array $fields = null,
+        ?array $patchableFields = null,
+        ?bool $strictFields = null,
+        ?bool $forceNew = null,
+    ): EntityInterface;
 
     /**
      * Merges each of the elements passed in `$data` into the entities
@@ -254,8 +303,25 @@ interface RepositoryInterface
      * @param iterable<\Cake\Datasource\EntityInterface> $entities the entities that will get the
      * data merged in
      * @param array $data list of arrays to be merged into the entities
-     * @param array<string, mixed> $options A list of options for the objects hydration.
+     * @param array<string, mixed> $options Additional options for behaviors and listeners.
+     *   Named arguments take precedence over matching keys in this array.
+     * @param string|bool|null $validate Validator name, true for the default validator or false to skip validation.
+     * @param array|null $associated Associations to marshal. Defaults to all direct associations.
+     * @param list<string>|null $fields Limit assignment to these fields.
+     * @param array<string, bool>|null $patchableFields Override field patchability.
+     * @param bool|null $strictFields Limit validation to the specified fields.
+     * @param bool|null $forceNew Create missing belongsToMany records with supplied primary keys.
      * @return array<\Cake\Datasource\EntityInterface>
      */
-    public function patchEntities(iterable $entities, array $data, array $options = []): array;
+    public function patchEntities(
+        iterable $entities,
+        array $data,
+        array $options = [],
+        string|bool|null $validate = null,
+        ?array $associated = null,
+        ?array $fields = null,
+        ?array $patchableFields = null,
+        ?bool $strictFields = null,
+        ?bool $forceNew = null,
+    ): array;
 }

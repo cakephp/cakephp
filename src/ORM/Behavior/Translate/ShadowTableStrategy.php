@@ -24,6 +24,7 @@ use Cake\Datasource\EntityInterface;
 use Cake\Event\EventInterface;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Marshaller;
+use Cake\ORM\MarshalOptions;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
 
@@ -431,7 +432,7 @@ class ShadowTableStrategy implements TranslateStrategyInterface
     /**
      * @inheritDoc
      */
-    public function buildMarshalMap(Marshaller $marshaller, array $map, array $options): array
+    public function buildMarshalMap(Marshaller $marshaller, array $map, MarshalOptions $options): array
     {
         $this->translatedFields();
 

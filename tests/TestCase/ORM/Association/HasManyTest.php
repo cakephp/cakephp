@@ -1385,7 +1385,7 @@ class HasManyTest extends TestCase
                     'comment' => 'Of course',
                 ],
             ],
-        ], ['associated' => ['Comments']]);
+        ], associated: ['Comments']);
         $this->assertFalse($article->hasErrors());
         $this->assertFalse($articles->save($article, ['associated' => ['Comments']]));
         $this->assertTrue($article->hasErrors());
@@ -1439,7 +1439,7 @@ class HasManyTest extends TestCase
                 ['title' => 'Another Random Post', 'body' => 'The cake is nice'],
                 ['title' => 'One more random post', 'body' => 'The cake is forever'],
             ],
-        ], ['associated' => ['Articles']]);
+        ], associated: ['Articles']);
 
         $entity = $authors->save($entity, ['associated' => ['Articles']]);
         $sizeArticles = count($entity->articles);
@@ -1474,7 +1474,7 @@ class HasManyTest extends TestCase
                 ['title' => 'Another Random Post', 'body' => 'The cake is yummy', 'published' => 'Y'],
                 ['title' => 'One more random post', 'body' => 'The cake is forever', 'published' => 'Y'],
             ],
-        ], ['associated' => ['Articles']]);
+        ], associated: ['Articles']);
 
         $entity = $authors->save($entity, ['associated' => ['Articles']]);
         $sizeArticles = count($entity->articles);
@@ -1509,7 +1509,7 @@ class HasManyTest extends TestCase
                 ['title' => 'Another Random Post', 'body' => 'The cake is nice'],
                 ['title' => 'One more random post', 'body' => 'The cake is forever'],
             ],
-        ], ['associated' => ['Articles']]);
+        ], associated: ['Articles']);
 
         $entity = $authors->save($entity, ['associated' => ['Articles']]);
         $sizeArticles = count($entity->articles);
@@ -1537,7 +1537,7 @@ class HasManyTest extends TestCase
                 ['title' => 'Another Random Post', 'body' => 'The cake is nice'],
                 ['title' => 'One more random post', 'body' => 'The cake is forever'],
             ],
-        ], ['associated' => ['Articles']]);
+        ], associated: ['Articles']);
 
         $entity = $authors->save($entity, ['associated' => ['Articles']]);
         $sizeArticles = count($entity->articles);
@@ -1580,7 +1580,7 @@ class HasManyTest extends TestCase
                 ['title' => 'Another Random Post', 'body' => 'The cake is nice'],
                 ['title' => 'One more random post', 'body' => 'The cake is forever'],
             ],
-        ], ['associated' => ['Articles']]);
+        ], associated: ['Articles']);
 
         $entity = $authors->save($entity, ['associated' => ['Articles']]);
         $sizeArticles = count($entity->articles);
@@ -1613,7 +1613,7 @@ class HasManyTest extends TestCase
                 ['title' => 'Another Random Post', 'body' => 'The cake is nice'],
                 ['title' => 'One more random post', 'body' => 'The cake is forever'],
             ],
-        ], ['associated' => ['Articles']]);
+        ], associated: ['Articles']);
 
         $entity = $authors->saveOrFail($entity, ['associated' => ['Articles']]);
         $sizeArticles = count($entity->articles);
@@ -1657,7 +1657,7 @@ class HasManyTest extends TestCase
                 ['title' => 'New First', 'body' => 'New First', 'published' => 'Y'],
             ],
         ];
-        $entity = $authors->patchEntity($entity, $data, ['associated' => ['Articles']]);
+        $entity = $authors->patchEntity($entity, $data, associated: ['Articles']);
         $entity = $authors->save($entity, ['associated' => ['Articles']]);
 
         // Should only have one article left as we 'replaced' the others.
@@ -1702,7 +1702,7 @@ class HasManyTest extends TestCase
                     'comment' => 'Of course',
                 ],
             ],
-        ], ['associated' => ['Comments']]);
+        ], associated: ['Comments']);
 
         $article = $articles->save($article, ['associated' => ['Comments']]);
         $commentId = $article->comments[0]->id;
@@ -1740,7 +1740,7 @@ class HasManyTest extends TestCase
                     'comment' => 'Of course',
                 ],
             ],
-        ], ['associated' => ['Comments']]);
+        ], associated: ['Comments']);
 
         $article = $articles->save($article, ['associated' => ['Comments']]);
         $commentId = $article->comments[0]->id;

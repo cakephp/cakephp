@@ -23,6 +23,7 @@ use Cake\Datasource\ConnectionManager;
 use Cake\Datasource\ResultSetDecorator;
 use Cake\ORM\Entity;
 use Cake\ORM\Marshaller;
+use Cake\ORM\MarshalOptions;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
@@ -706,7 +707,7 @@ class CompositeKeysTest extends TestCase
             'tags' => ['_ids' => [[1, 1], [2, 2], [3, 1]]],
         ];
         $marshall = new Marshaller($articles);
-        $result = $marshall->one($data, ['associated' => ['SiteTags']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['SiteTags']));
 
         $this->assertCount(3, $result->tags);
         $this->assertInstanceOf(Entity::class, $result->tags[0]);
@@ -719,7 +720,7 @@ class CompositeKeysTest extends TestCase
             'tags' => ['_ids' => [1, 2, 3]],
         ];
         $marshall = new Marshaller($articles);
-        $result = $marshall->one($data, ['associated' => ['SiteTags']]);
+        $result = $marshall->one($data, new MarshalOptions(associated: ['SiteTags']));
         $this->assertEmpty($result->tags);
     }
 

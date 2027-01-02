@@ -55,12 +55,12 @@ class Marshaller
      * Build the map of property => marshaling callable.
      *
      * @param array $data The data being marshaled.
-     * @param array<string, mixed> $options List of options containing the 'associated' key.
+     * @param \Cake\ORM\MarshalOptions $options Marshalling options.
      * @throws \InvalidArgumentException When associations do not exist.
      * @return array<string, callable> Map of property names to marshaling callables.
      *   Each callable accepts the value and entity, and returns the marshaled result.
      */
-    protected function buildPropertyMap(array $data, array $options): array
+    protected function buildPropertyMap(array $data, MarshalOptions $options): array
     {
         $map = [];
         $schema = $this->table->getSchema();
@@ -75,8 +75,7 @@ class Marshaller
         }
 
         // Map associations
-        $options['associated'] ??= [];
-        $include = $this->normalizeAssociations($options['associated']);
+        $include = $this->normalizeAssociations($options->associated);
         foreach ($include as $key => $nested) {
             if (is_int($key) && is_scalar($nested)) {
                 $key = $nested;
@@ -87,10 +86,7 @@ class Marshaller
             // If the key is not a special field like _ids or _joinData
             // it is a missing association that we should error on.
             if (!$this->table->hasAssociation($stringifiedKey)) {
-                if (
-                    !str_starts_with($stringifiedKey, '_')
-                    && (!isset($options['junctionProperty']) || $options['junctionProperty'] !== $stringifiedKey)
-                ) {
+                if (!str_starts_with($stringifiedKey, '_') && $options->junctionProperty !== $stringifiedKey) {
                     throw new InvalidArgumentException(sprintf(
                         'Cannot marshal data for `%s` association. It is not associated with `%s`.',
                         $stringifiedKey,
@@ -101,34 +97,24 @@ class Marshaller
             }
             $assoc = $this->table->getAssociation($stringifiedKey);
 
-            if (isset($options['forceNew'])) {
-                $nested['forceNew'] = $options['forceNew'];
-            }
-            if (isset($options['isMerge'])) {
-                $callback = function (
-                    $value,
-                    EntityInterface $entity,
-                ) use (
+            $map[$assoc->getProperty()] = function (
+                $value,
+                EntityInterface $entity,
+            ) use (
+                $assoc,
+                $nested,
+                $options,
+            ): array|EntityInterface|null {
+                $child = MarshalOptions::resolve($nested, forceNew: $options->forceNew);
+                $child->association = $assoc;
+
+                return $this->mergeAssociation(
+                    $this->fieldValue($entity, $assoc->getProperty()),
                     $assoc,
-                    $nested,
-                ): array|EntityInterface|null {
-                    $options = $nested + ['associated' => [], 'association' => $assoc];
-
-                    return $this->mergeAssociation(
-                        $this->fieldValue($entity, $assoc->getProperty()),
-                        $assoc,
-                        $value,
-                        $options,
-                    );
-                };
-            } else {
-                $callback = function ($value) use ($assoc, $nested): array|EntityInterface|null {
-                    $options = $nested + ['associated' => []];
-
-                    return $this->marshalAssociation($assoc, $value, $options);
-                };
-            }
-            $map[$assoc->getProperty()] = $callback;
+                    $value,
+                    $child,
+                );
+            };
         }
 
         $behaviors = $this->table->behaviors();
@@ -190,32 +176,29 @@ class Marshaller
      * ```
      *
      * @param array<string, mixed> $data The data to hydrate.
-     * @param array<string, mixed> $options List of options
+     * @param \Cake\ORM\MarshalOptions|array<string, mixed> $options List of options
      * @return TEntity
      * @see \Cake\ORM\Table::newEntity()
      * @see \Cake\ORM\Entity::$patchable
      */
-    public function one(array $data, array $options = []): EntityInterface
+    public function one(array $data, MarshalOptions|array $options = []): EntityInterface
     {
         [$data, $options] = $this->prepareDataAndOptions($data, $options);
 
         $primaryKey = (array)$this->table->getPrimaryKey();
         $entity = $this->table->newEmptyEntity();
 
-        if (isset($options['patchableFields'])) {
-            foreach ((array)$options['patchableFields'] as $key => $value) {
-                $entity->setPatchable($key, $value);
-            }
+        foreach ($options->patchableFields ?? [] as $key => $value) {
+            $entity->setPatchable($key, $value);
         }
 
-        $fieldsToValidate = $options['strictFields'] ? (array)$options['fields'] : [];
+        $fieldsToValidate = $options->strictFields ? ($options->fields ?? []) : [];
         $context = [
             'entity' => $entity,
             'fields' => $fieldsToValidate,
         ];
-        $errors = $this->validate($data, $options['validate'], true, $context);
+        $errors = $this->validate($data, $options->validate, true, $context);
 
-        $options['isMerge'] = false;
         $propertyMap = $this->buildPropertyMap($data, $options);
         $properties = [];
         /**
@@ -240,8 +223,8 @@ class Marshaller
             }
         }
 
-        if (isset($options['fields'])) {
-            foreach ((array)$options['fields'] as $field) {
+        if ($options->fields !== null) {
+            foreach ($options->fields as $field) {
                 if (array_key_exists((string)$field, $properties)) {
                     $entity->set($field, $properties[$field], ['asOriginal' => true]);
                 }
@@ -288,15 +271,21 @@ class Marshaller
     }
 
     /**
-     * Returns data and options prepared to validate and marshall.
+     * Prepare data and let beforeMarshal listeners override the resolved options for this record.
      *
      * @param array<string, mixed> $data The data to prepare.
-     * @param array<string, mixed> $options The options passed to this marshaller.
-     * @return array An array containing prepared data and options.
+     * @param \Cake\ORM\MarshalOptions|array<string, mixed> $options The options passed to this marshaller.
+     * @param bool $isMerge Whether the target is an existing entity instance.
+     * @return array{array, \Cake\ORM\MarshalOptions}
      */
-    protected function prepareDataAndOptions(array $data, array $options): array
-    {
-        $options += ['validate' => true, 'fields' => null, 'strictFields' => false];
+    protected function prepareDataAndOptions(
+        array $data,
+        MarshalOptions|array $options,
+        bool $isMerge = false,
+    ): array {
+        // Listeners can change the options without affecting the caller or another record.
+        $options = is_array($options) ? MarshalOptions::resolve($options) : clone $options;
+        $options->isMerge = $isMerge;
 
         $tableName = $this->table->getAlias();
         if (isset($data[$tableName]) && is_array($data[$tableName])) {
@@ -305,10 +294,9 @@ class Marshaller
         }
 
         $data = new ArrayObject($data);
-        $options = new ArrayObject($options);
         $this->table->dispatchEvent('Model.beforeMarshal', compact('data', 'options'));
 
-        return [(array)$data, (array)$options];
+        return [(array)$data, $options];
     }
 
     /**
@@ -316,11 +304,14 @@ class Marshaller
      *
      * @param \Cake\ORM\Association $assoc The association to marshall
      * @param mixed $value The data to hydrate. If not an array, this method will return null.
-     * @param array<string, mixed> $options List of options.
+     * @param \Cake\ORM\MarshalOptions $options Marshalling options.
      * @return \Cake\Datasource\EntityInterface|array<\Cake\Datasource\EntityInterface>|null
      */
-    protected function marshalAssociation(Association $assoc, mixed $value, array $options): EntityInterface|array|null
-    {
+    protected function marshalAssociation(
+        Association $assoc,
+        mixed $value,
+        MarshalOptions $options,
+    ): EntityInterface|array|null {
         if (!is_array($value)) {
             return null;
         }
@@ -333,12 +324,11 @@ class Marshaller
         }
         if ($type === Association::ONE_TO_MANY || $type === Association::MANY_TO_MANY) {
             $hasIds = array_key_exists('_ids', $value);
-            $onlyIds = array_key_exists('onlyIds', $options) && $options['onlyIds'];
 
             if ($hasIds && is_array($value['_ids'])) {
                 return $this->loadAssociatedByIds($assoc, $value['_ids']);
             }
-            if ($hasIds || $onlyIds) {
+            if ($hasIds || $options->onlyIds) {
                 return [];
             }
         }
@@ -367,12 +357,12 @@ class Marshaller
      *   on missing entities would be ignored. Defaults to false.
      *
      * @param array $data The data to hydrate.
-     * @param array<string, mixed> $options List of options
+     * @param \Cake\ORM\MarshalOptions|array<string, mixed> $options List of options
      * @return array<TEntity> An array of hydrated records.
      * @see \Cake\ORM\Table::newEntities()
      * @see \Cake\ORM\Entity::$patchable
      */
-    public function many(array $data, array $options = []): array
+    public function many(array $data, MarshalOptions|array $options = []): array
     {
         $output = [];
         foreach ($data as $record) {
@@ -393,16 +383,15 @@ class Marshaller
      *
      * @param \Cake\ORM\Association\BelongsToMany<\Cake\ORM\Table> $assoc The association to marshal.
      * @param array $data The data to convert into entities.
-     * @param array<string, mixed> $options List of options.
+     * @param \Cake\ORM\MarshalOptions $options Marshalling options.
      * @return array<\Cake\Datasource\EntityInterface> An array of built entities.
      * @throws \BadMethodCallException
      * @throws \InvalidArgumentException
      * @throws \RuntimeException
      */
-    protected function belongsToMany(BelongsToMany $assoc, array $data, array $options = []): array
+    protected function belongsToMany(BelongsToMany $assoc, array $data, MarshalOptions $options): array
     {
-        $associated = $options['associated'] ?? [];
-        $forceNew = $options['forceNew'] ?? false;
+        $associated = $options->associated;
 
         $data = array_values($data);
 
@@ -412,7 +401,7 @@ class Marshaller
         $conditions = [];
         $primaryCount = count($primaryKey);
         $junctionProperty = $assoc->getJunctionProperty();
-        $options += ['junctionProperty' => $junctionProperty];
+        $options->junctionProperty ??= $junctionProperty;
 
         foreach ($data as $i => $row) {
             if (!is_array($row)) {
@@ -426,7 +415,7 @@ class Marshaller
                         $rowConditions[$target->aliasField($key)] = $value;
                     }
 
-                    if ($forceNew && !$target->exists($rowConditions)) {
+                    if ($options->forceNew && !$target->exists($rowConditions)) {
                         $records[$i] = $this->one($row, $options);
                     }
 
@@ -566,13 +555,13 @@ class Marshaller
      * @param TMergedEntity $entity the entity that will get the
      * data merged in
      * @param array $data key value list of fields to be merged into the entity
-     * @param array<string, mixed> $options List of options.
+     * @param \Cake\ORM\MarshalOptions|array<string, mixed> $options List of options.
      * @return TMergedEntity
      * @see \Cake\ORM\Entity::$patchable
      */
-    public function merge(EntityInterface $entity, array $data, array $options = []): EntityInterface
+    public function merge(EntityInterface $entity, array $data, MarshalOptions|array $options = []): EntityInterface
     {
-        [$data, $options] = $this->prepareDataAndOptions($data, $options);
+        [$data, $options] = $this->prepareDataAndOptions($data, $options, isMerge: true);
 
         $isNew = $entity->isNew();
         $keys = [];
@@ -581,19 +570,16 @@ class Marshaller
             $keys = $entity->extract((array)$this->table->getPrimaryKey());
         }
 
-        if (isset($options['patchableFields'])) {
-            foreach ((array)$options['patchableFields'] as $key => $value) {
-                $entity->setPatchable($key, $value);
-            }
+        foreach ($options->patchableFields ?? [] as $key => $value) {
+            $entity->setPatchable($key, $value);
         }
 
-        $fieldsToValidate = $options['strictFields'] ? (array)$options['fields'] : [];
+        $fieldsToValidate = $options->strictFields ? ($options->fields ?? []) : [];
         $context = [
             'entity' => $entity,
             'fields' => $fieldsToValidate,
         ];
-        $errors = $this->validate($data + $keys, $options['validate'], $isNew, $context);
-        $options['isMerge'] = true;
+        $errors = $this->validate($data + $keys, $options->validate, $isNew, $context);
         $propertyMap = $this->buildPropertyMap($data, $options);
         $properties = [];
         /**
@@ -614,7 +600,7 @@ class Marshaller
         }
 
         $entity->setErrors($errors);
-        if (!isset($options['fields'])) {
+        if ($options->fields === null) {
             $entity->patch($properties);
 
             foreach ($properties as $field => $value) {
@@ -627,7 +613,7 @@ class Marshaller
             return $entity;
         }
 
-        foreach ((array)$options['fields'] as $field) {
+        foreach ($options->fields as $field) {
             assert(is_string($field));
             if (!array_key_exists($field, $properties)) {
                 continue;
@@ -670,11 +656,11 @@ class Marshaller
      * @param iterable<TMergedEntity> $entities the entities that will get the
      *   data merged in
      * @param array $data list of arrays to be merged into the entities
-     * @param array<string, mixed> $options List of options.
+     * @param \Cake\ORM\MarshalOptions|array<string, mixed> $options List of options.
      * @return array<TEntity|TMergedEntity>
      * @see \Cake\ORM\Entity::$patchable
      */
-    public function mergeMany(iterable $entities, array $data, array $options = []): array
+    public function mergeMany(iterable $entities, array $data, MarshalOptions|array $options = []): array
     {
         $primary = (array)$this->table->getPrimaryKey();
 
@@ -777,14 +763,14 @@ class Marshaller
      * @param \Cake\Datasource\EntityInterface|non-empty-array<\Cake\Datasource\EntityInterface>|null $original The original entity
      * @param \Cake\ORM\Association $assoc The association to merge
      * @param mixed $value The array of data to hydrate. If not an array, this method will return null.
-     * @param array<string, mixed> $options List of options.
+     * @param \Cake\ORM\MarshalOptions $options Marshalling options.
      * @return \Cake\Datasource\EntityInterface|array<\Cake\Datasource\EntityInterface>|null
      */
     protected function mergeAssociation(
         EntityInterface|array|null $original,
         Association $assoc,
         mixed $value,
-        array $options,
+        MarshalOptions $options,
     ): EntityInterface|array|null {
         if (!$original) {
             return $this->marshalAssociation($assoc, $value, $options);
@@ -809,11 +795,10 @@ class Marshaller
 
         if ($type === Association::ONE_TO_MANY) {
             $hasIds = array_key_exists('_ids', $value);
-            $onlyIds = array_key_exists('onlyIds', $options) && $options['onlyIds'];
             if ($hasIds && is_array($value['_ids'])) {
                 return $this->loadAssociatedByIds($assoc, $value['_ids']);
             }
-            if ($hasIds || $onlyIds) {
+            if ($hasIds || $options->onlyIds) {
                 return [];
             }
         }
@@ -831,20 +816,23 @@ class Marshaller
      * @param array<\Cake\Datasource\EntityInterface> $original The original entities list.
      * @param \Cake\ORM\Association\BelongsToMany<\Cake\ORM\Table> $assoc The association to marshall
      * @param array $value The data to hydrate
-     * @param array<string, mixed> $options List of options.
+     * @param \Cake\ORM\MarshalOptions $options Marshalling options.
      * @return array<\Cake\Datasource\EntityInterface>
      */
-    protected function mergeBelongsToMany(array $original, BelongsToMany $assoc, array $value, array $options): array
-    {
-        $associated = $options['associated'] ?? [];
+    protected function mergeBelongsToMany(
+        array $original,
+        BelongsToMany $assoc,
+        array $value,
+        MarshalOptions $options,
+    ): array {
+        $associated = $options->associated;
 
         $hasIds = array_key_exists('_ids', $value);
-        $onlyIds = array_key_exists('onlyIds', $options) && $options['onlyIds'];
 
         if ($hasIds && is_array($value['_ids'])) {
             return $this->loadAssociatedByIds($assoc, $value['_ids']);
         }
-        if ($hasIds || $onlyIds) {
+        if ($hasIds || $options->onlyIds) {
             return [];
         }
 
@@ -862,12 +850,16 @@ class Marshaller
      * @param array<\Cake\Datasource\EntityInterface> $original The original entities list.
      * @param \Cake\ORM\Association\BelongsToMany<\Cake\ORM\Table> $assoc The association to marshall
      * @param array $value The data to hydrate
-     * @param array<string, mixed> $options List of options.
+     * @param \Cake\ORM\MarshalOptions $options Marshalling options.
      * @return array<\Cake\Datasource\EntityInterface> An array of entities
      */
-    protected function mergeJoinData(array $original, BelongsToMany $assoc, array $value, array $options): array
-    {
-        $associated = $options['associated'] ?? [];
+    protected function mergeJoinData(
+        array $original,
+        BelongsToMany $assoc,
+        array $value,
+        MarshalOptions $options,
+    ): array {
+        $associated = $options->associated;
         $extra = [];
         $junctionProperty = $assoc->getJunctionProperty();
         foreach ($original as $entity) {
@@ -888,7 +880,7 @@ class Marshaller
             $nested = (array)$associated[$junctionProperty];
         }
 
-        $options['patchableFields'] ??= [$junctionProperty => true];
+        $options->patchableFields ??= [$junctionProperty => true];
 
         $records = $this->mergeMany($original, $value, $options);
         foreach ($records as $record) {
@@ -919,16 +911,15 @@ class Marshaller
     }
 
     /**
-     * dispatch Model.afterMarshal event.
+     * Dispatch the Model.afterMarshal event.
      *
      * @param \Cake\Datasource\EntityInterface $entity The entity that was marshaled.
      * @param array $data readOnly $data to use.
-     * @param array<string, mixed> $options List of options that are readOnly.
+     * @param \Cake\ORM\MarshalOptions $options Marshalling options.
      */
-    protected function dispatchAfterMarshal(EntityInterface $entity, array $data, array $options = []): void
+    protected function dispatchAfterMarshal(EntityInterface $entity, array $data, MarshalOptions $options): void
     {
         $data = new ArrayObject($data);
-        $options = new ArrayObject($options);
         $this->table->dispatchEvent('Model.afterMarshal', compact('entity', 'data', 'options'));
     }
 

@@ -27,6 +27,7 @@ use Cake\ORM\Behavior\Translate\ShadowTableStrategy;
 use Cake\ORM\Behavior\TranslateBehavior;
 use Cake\ORM\Entity;
 use Cake\ORM\Locator\TableLocator;
+use Cake\ORM\MarshalOptions;
 use Cake\ORM\Query\SelectQuery;
 use Cake\TestSuite\TestCase;
 use Cake\Validation\Validator;
@@ -1744,7 +1745,7 @@ class TranslateBehaviorEavTest extends TestCase
 
         $marshaller = $table->marshaller();
         $translate = $table->behaviors()->get('Translate');
-        $result = $translate->buildMarshalMap($marshaller, [], ['translations' => false]);
+        $result = $translate->buildMarshalMap($marshaller, [], new MarshalOptions(extra: ['translations' => false]));
         $this->assertSame([], $result);
     }
 
@@ -1758,11 +1759,11 @@ class TranslateBehaviorEavTest extends TestCase
         $marshaller = $table->marshaller();
         $translate = $table->behaviors()->get('Translate');
 
-        $result = $translate->buildMarshalMap($marshaller, [], ['translations' => true]);
+        $result = $translate->buildMarshalMap($marshaller, [], new MarshalOptions(extra: ['translations' => true]));
         $this->assertArrayHasKey('_translations', $result);
         $this->assertInstanceOf('Closure', $result['_translations']);
 
-        $result = $translate->buildMarshalMap($marshaller, [], []);
+        $result = $translate->buildMarshalMap($marshaller, [], new MarshalOptions());
         $this->assertArrayHasKey('_translations', $result);
         $this->assertInstanceOf('Closure', $result['_translations']);
     }
@@ -1776,7 +1777,7 @@ class TranslateBehaviorEavTest extends TestCase
         $table->addBehavior('Translate', ['fields' => ['title', 'body']]);
         $translate = $table->behaviors()->get('Translate');
 
-        $map = $translate->buildMarshalMap($table->marshaller(), [], []);
+        $map = $translate->buildMarshalMap($table->marshaller(), [], new MarshalOptions());
         $entity = $table->newEmptyEntity();
         $result = $map['_translations']('garbage', $entity);
         $this->assertNull($result, 'Non-array should not error out.');
@@ -1793,7 +1794,8 @@ class TranslateBehaviorEavTest extends TestCase
         $table->addBehavior('Translate', ['fields' => ['title', 'body']]);
         $translate = $table->behaviors()->get('Translate');
 
-        $map = $translate->buildMarshalMap($table->marshaller(), [], []);
+        $options = new MarshalOptions(validate: 'publish');
+        $map = $translate->buildMarshalMap($table->marshaller(), [], $options);
         $entity = $table->newEmptyEntity();
         $data = [
             'en' => [
@@ -1806,6 +1808,7 @@ class TranslateBehaviorEavTest extends TestCase
             ],
         ];
         $result = $map['_translations']($data, $entity);
+        $this->assertSame('publish', $options->validate);
         $this->assertEmpty($entity->getErrors(), 'No validation errors.');
         $this->assertCount(2, $result);
         $this->assertArrayHasKey('en', $result);
@@ -1829,7 +1832,7 @@ class TranslateBehaviorEavTest extends TestCase
         $translate = $table->behaviors()->get('Translate');
 
         $entity = $table->newEmptyEntity();
-        $map = $translate->buildMarshalMap($table->marshaller(), [], []);
+        $map = $translate->buildMarshalMap($table->marshaller(), [], new MarshalOptions());
         $data = [
             'en' => [
                 'title' => 'English Title',
@@ -1871,7 +1874,7 @@ class TranslateBehaviorEavTest extends TestCase
             'es' => $es,
             'en' => $en,
         ]);
-        $map = $translate->buildMarshalMap($table->marshaller(), [], []);
+        $map = $translate->buildMarshalMap($table->marshaller(), [], new MarshalOptions());
         $data = [
             'en' => [
                 'title' => 'English Title',
@@ -1914,7 +1917,7 @@ class TranslateBehaviorEavTest extends TestCase
             'es' => $es,
             'en' => $en,
         ]);
-        $map = $translate->buildMarshalMap($table->marshaller(), [], []);
+        $map = $translate->buildMarshalMap($table->marshaller(), [], new MarshalOptions());
         $data = [
             'en' => [
                 'title' => 'English Title',

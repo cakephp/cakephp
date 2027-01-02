@@ -48,6 +48,7 @@ use Cake\ORM\Exception\MissingBehaviorException;
 use Cake\ORM\Exception\MissingEntityException;
 use Cake\ORM\Exception\PersistenceFailedException;
 use Cake\ORM\Marshaller;
+use Cake\ORM\MarshalOptions;
 use Cake\ORM\Query\DeleteQuery;
 use Cake\ORM\Query\InsertQuery;
 use Cake\ORM\Query\SelectQuery;
@@ -4170,7 +4171,7 @@ class TableTest extends TestCase
                 ],
             ],
         ];
-        $entity = $table->patchEntity($entity, $data, ['associated' => 'Articles']);
+        $entity = $table->patchEntity($entity, $data, associated: ['Articles']);
         $this->assertSame($entity, $table->save($entity));
 
         $entity = $table->get(3, contain: ['Articles']);
@@ -4284,7 +4285,7 @@ class TableTest extends TestCase
                 ],
             ],
         ];
-        $entity = $articles->patchEntity($entity, $data, ['associated' => ['Tags._joinData']]);
+        $entity = $articles->patchEntity($entity, $data, associated: ['Tags._joinData']);
         $articles->save($entity);
 
         $expected = [
@@ -5926,7 +5927,7 @@ class TableTest extends TestCase
         $data = ['foo' => 'bar'];
         $marshaller->expects($this->once())
             ->method('merge')
-            ->with($entity, $data, ['associated' => ['users', 'articles']])
+            ->with($entity, $data, new MarshalOptions(associated: ['users', 'articles']))
             ->willReturn($entity);
         $table->patchEntity($entity, $data);
     }
@@ -5967,7 +5968,7 @@ class TableTest extends TestCase
         $data = [['foo' => 'bar']];
         $marshaller->expects($this->once())
             ->method('mergeMany')
-            ->with($entities, $data, ['associated' => ['users', 'articles']])
+            ->with($entities, $data, new MarshalOptions(associated: ['users', 'articles']))
             ->willReturn($entities);
         $table->patchEntities($entities, $data);
     }
@@ -6626,7 +6627,7 @@ class TableTest extends TestCase
 
         $userTable = $this->getTableLocator()->get('Users');
         $userTable->hasMany('Comments');
-        $savedUser = $userTable->save($userTable->newEntity($data, ['associated' => ['Comments']]));
+        $savedUser = $userTable->save($userTable->newEntity($data, associated: ['Comments']));
         $retrievedUser = $userTable->find('all')->where(['id' => $savedUser->id])->contain(['Comments'])->first();
         $this->assertEquals($savedUser->comments[0]->user_id, $retrievedUser->comments[0]->user_id);
         $this->assertEquals($savedUser->comments[1]->user_id, $retrievedUser->comments[1]->user_id);
@@ -6649,7 +6650,7 @@ class TableTest extends TestCase
 
         $userTable = $this->getTableLocator()->get('Users');
         $userTable->hasMany('Comments');
-        $savedUser = $userTable->save($userTable->newEntity($data, ['associated' => ['Comments']]));
+        $savedUser = $userTable->save($userTable->newEntity($data, associated: ['Comments']));
 
         $counter = 0;
         $userTable->Comments
@@ -6683,7 +6684,7 @@ class TableTest extends TestCase
         ];
 
         $table = $this->getTableLocator()->get('Articles');
-        $article = $table->save($table->newEntity($data, ['associated' => ['Tags']]));
+        $article = $table->save($table->newEntity($data, associated: ['Tags']));
 
         $counter = 0;
         $table->Tags->junction()
