@@ -45,6 +45,9 @@ class BaseLogTest extends TestCase
         $this->logger = new TestBaseLog();
     }
 
+    /**
+     * @param array<string> $needles
+     */
     private function assertUnescapedUnicode(array $needles, string $haystack): void
     {
         foreach ($needles as $needle) {
