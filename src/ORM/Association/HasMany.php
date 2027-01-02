@@ -538,11 +538,8 @@ class HasMany extends Association
                 $query = $this->find()->where($conditions);
 
                 $return = $target->deleteMany($query->all(), $options);
-                if ($return === false) {
-                    return false;
-                }
 
-                return true;
+                return $return !== false;
             }
 
             $this->deleteAll($conditions);

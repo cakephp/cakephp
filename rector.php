@@ -57,7 +57,6 @@ return RectorConfig::configure()
         \Rector\CodeQuality\Rector\ClassMethod\ExplicitReturnNullRector::class,
         \Rector\CodeQuality\Rector\FuncCall\CompactToVariablesRector::class,
         \Rector\CodeQuality\Rector\If_\ConsecutiveNullCompareReturnsToNullCoalesceQueueRector::class,
-        \Rector\CodeQuality\Rector\If_\SimplifyIfReturnBoolRector::class,
         \Rector\CodeQuality\Rector\Include_\AbsolutizeRequireAndIncludePathRector::class,
         \Rector\CodeQuality\Rector\Isset_\IssetOnPropertyObjectToPropertyExistsRector::class,
         \Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector::class,
