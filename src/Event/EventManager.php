@@ -88,6 +88,37 @@ class EventManager implements EventManagerInterface
     }
 
     /**
+     * Capture the attached listeners and tracked events and return a callback that restores them.
+     *
+     * Listener objects are shared, so state stored in a listener remains.
+     *
+     * @return \Closure(): void
+     */
+    public function requestResetter(): Closure
+    {
+        $isGeneralManager = static::$generalManager === $this;
+        $listeners = $this->listeners;
+        $trackEvents = $this->trackEvents;
+        $eventList = $this->eventList;
+        $events = $eventList === null ? [] : iterator_to_array($eventList);
+
+        return function () use ($isGeneralManager, $listeners, $trackEvents, $eventList, $events): void {
+            if ($isGeneralManager) {
+                static::$generalManager = $this;
+            }
+            $this->listeners = $listeners;
+            $this->trackEvents = $trackEvents;
+            $this->eventList = $eventList;
+            if ($eventList !== null) {
+                $eventList->flush();
+                foreach ($events as $event) {
+                    $eventList->add($event);
+                }
+            }
+        };
+    }
+
+    /**
      * @inheritDoc
      */
     public function on(
