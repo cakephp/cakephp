@@ -337,6 +337,11 @@ class QueryCompiler
      * Builds the SQL string for all the `operation` clauses in this query, when dealing
      * with query objects it will also transform them using their configured SQL
      * dialect.
+     *
+     * @param string $operation The set operation, e.g. UNION
+     * @param array<array<string, mixed>> $parts list of queries to be operated with
+     * @param \Cake\Database\Query $query The query that is being compiled
+     * @param \Cake\Database\ValueBinder $binder Value binder used to generate parameter placeholder
      */
     protected function buildSetOperationPart(
         string $operation,
