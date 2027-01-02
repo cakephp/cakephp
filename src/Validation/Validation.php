@@ -1013,11 +1013,7 @@ class Validation
                 $options['only'] = [$options['only']];
             }
 
-            if (in_array($enum, $options['only'], true)) {
-                return true;
-            }
-
-            return false;
+            return in_array($enum, $options['only'], true);
         }
 
         if ($options['except']) {

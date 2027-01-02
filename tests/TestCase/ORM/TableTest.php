@@ -3291,11 +3291,7 @@ class TableTest extends TestCase
         $articles = $table->getAssociation('Articles')->getTarget();
         $articles->getEventManager()->on('Model.buildRules', function ($event, $rules): void {
             $rules->addDelete(function ($entity): bool {
-                if ($entity->author_id === 3) {
-                    return false;
-                }
-
-                return true;
+                return $entity->author_id !== 3;
             });
         });
 

@@ -515,11 +515,8 @@ class ServerRequest implements ServerRequestInterface
         if (isset($detect['accept']) && $this->acceptHeaderDetector($detect)) {
             return true;
         }
-        if (isset($detect['param']) && $this->paramDetector($detect)) {
-            return true;
-        }
 
-        return false;
+        return isset($detect['param']) && $this->paramDetector($detect);
     }
 
     /**

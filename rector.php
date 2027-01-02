@@ -57,7 +57,6 @@ return RectorConfig::configure()
         \Rector\CodeQuality\Rector\ClassMethod\ExplicitReturnNullRector::class,
         \Rector\CodeQuality\Rector\FuncCall\CompactToVariablesRector::class,
         \Rector\CodeQuality\Rector\If_\ConsecutiveNullCompareReturnsToNullCoalesceQueueRector::class,
-        \Rector\CodeQuality\Rector\If_\SimplifyIfReturnBoolRector::class,
         \Rector\CodeQuality\Rector\Include_\AbsolutizeRequireAndIncludePathRector::class,
         \Rector\CodeQuality\Rector\Isset_\IssetOnPropertyObjectToPropertyExistsRector::class,
         \Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector::class,
@@ -113,7 +112,6 @@ return RectorConfig::configure()
         \Rector\DeadCode\Rector\ClassMethod\RemoveReturnTagIncompatibleWithNativeTypeRector::class => [
             __DIR__ . '/src/Collection/CollectionInterface.php',
         ],
-        \Rector\Php80\Rector\NotIdentical\MbStrContainsRector::class,
         // New in rector 2.7 - skipped to keep the version bump behavior-neutral.
         \Rector\CodeQuality\Rector\Concat\DirnameDirConcatStringToDirectStringPathRector::class,
         // New in rector 2.8
