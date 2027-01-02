@@ -163,7 +163,7 @@ class Route
      */
     public function setExtensions(array|string $extensions): static
     {
-        $this->extensions = array_map('strtolower', (array)$extensions);
+        $this->extensions = array_map(strtolower(...), (array)$extensions);
 
         return $this;
     }
@@ -202,7 +202,7 @@ class Route
     protected function normalizeAndValidateMethods(array|string $methods): array|string
     {
         $methods = is_array($methods)
-            ? array_map('strtoupper', $methods)
+            ? array_map(strtoupper(...), $methods)
             : strtoupper($methods);
 
         $diff = array_diff((array)$methods, static::VALID_METHODS);

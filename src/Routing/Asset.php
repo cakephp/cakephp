@@ -215,8 +215,8 @@ class Asset
             $path = $url;
         }
 
-        $parts = array_map('rawurldecode', explode('/', $path));
-        $parts = array_map('rawurlencode', $parts);
+        $parts = array_map(rawurldecode(...), explode('/', $path));
+        $parts = array_map(rawurlencode(...), $parts);
         $encoded = implode('/', $parts);
 
         return str_replace($path, $encoded, $url);

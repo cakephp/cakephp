@@ -62,7 +62,7 @@ class IsUnique
         }
 
         $fields = $entity->extract($this->fields);
-        if ($this->options['allowMultipleNulls'] && array_filter($fields, 'is_null')) {
+        if ($this->options['allowMultipleNulls'] && array_filter($fields, is_null(...))) {
             return true;
         }
 

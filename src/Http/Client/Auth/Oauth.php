@@ -326,7 +326,7 @@ class Oauth implements AuthenticationInterface
                 }
             }
             if (is_array($value)) {
-                uksort($value, 'strcmp');
+                uksort($value, strcmp(...));
                 $data = array_merge($data, $this->normalizeData($value, $key));
             } else {
                 $data[] = [$key, $value];

@@ -66,7 +66,7 @@ class PredicateQueryTest extends TestCase
 
             $query = $connection->selectQuery()->select('id')->from('articles')
                 ->where(['id' => between(1, 2, 'integer')])->orderByAsc('id');
-            $this->assertSame([1, 2], array_map('intval', array_column($query->execute()->fetchAll('assoc'), 'id')));
+            $this->assertSame([1, 2], array_map(intval(...), array_column($query->execute()->fetchAll('assoc'), 'id')));
 
             $query = $this->getTableLocator()->get('Articles')->find()->select(['id'])
                 ->where(['Articles.id' => equals(identifier('Articles.author_id'))]);
@@ -86,7 +86,7 @@ class PredicateQueryTest extends TestCase
         $subquery = $connection->selectQuery()->select('id')->from('articles')->where(['id' => greaterThan(1)]);
         $predicate = in($subquery);
         $query = $connection->selectQuery()->select('id')->from('articles')->where(['id' => $predicate])->orderByAsc('id');
-        $this->assertSame([2, 3], array_map('intval', array_column($query->execute()->fetchAll('assoc'), 'id')));
+        $this->assertSame([2, 3], array_map(intval(...), array_column($query->execute()->fetchAll('assoc'), 'id')));
         $this->assertSame($query->sql(), (clone $query)->sql());
     }
 

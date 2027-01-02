@@ -211,7 +211,7 @@ class ConsoleInputOption
             $values = [$value];
         }
         if ($this->boolean) {
-            $values = array_map('boolval', $values);
+            $values = array_map(boolval(...), $values);
         }
 
         $unwanted = array_filter($values, fn(bool|string $value): bool => !in_array($value, $this->choices, true));

@@ -273,7 +273,7 @@ class UriFactory implements UriFactoryInterface
             if ($base === DIRECTORY_SEPARATOR || $base === '.') {
                 $base = '';
             }
-            $base = implode('/', array_map('rawurlencode', explode('/', $base)));
+            $base = implode('/', array_map(rawurlencode(...), explode('/', $base)));
 
             return ['base' => $base, 'webroot' => $base . '/'];
         }

@@ -234,7 +234,7 @@ class BehaviorRegistry extends ObjectRegistry implements EventDispatcherInterfac
         foreach (array_keys($instance->implementedMethods()) as $method) {
             unset($this->methodMap[$method]);
         }
-        $finders = array_map('strtolower', array_keys($instance->implementedFinders()));
+        $finders = array_map(strtolower(...), array_keys($instance->implementedFinders()));
         foreach ($finders as $finder) {
             unset($this->finderMap[$finder]);
         }

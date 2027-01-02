@@ -161,7 +161,7 @@ class AssociationCollection implements IteratorAggregate
      */
     public function getByType(array|string $class): array
     {
-        $class = array_map('strtolower', (array)$class);
+        $class = array_map(strtolower(...), (array)$class);
 
         $out = array_filter($this->items, function (Association $assoc) use ($class): bool {
             [, $name] = namespaceSplit($assoc::class);

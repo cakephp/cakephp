@@ -1248,7 +1248,7 @@ class Validation
         }
         if ($options['in'] && is_array($options['in'])) {
             if ($caseInsensitive) {
-                $options['in'] = array_map('mb_strtolower', $options['in']);
+                $options['in'] = array_map(mb_strtolower(...), $options['in']);
             }
             foreach ($check as $val) {
                 $strict = !is_numeric($val);
@@ -1378,10 +1378,10 @@ class Validation
             return false;
         }
         if ($caseInsensitive) {
-            $list = array_map('mb_strtolower', $list);
+            $list = array_map(mb_strtolower(...), $list);
             $check = mb_strtolower((string)$check);
         } else {
-            $list = array_map('strval', $list);
+            $list = array_map(strval(...), $list);
         }
 
         return in_array((string)$check, $list, true);

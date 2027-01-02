@@ -317,11 +317,7 @@ class RouteCollection
     {
         krsort($this->paths);
 
-        return array_reduce(
-            $this->paths,
-            'array_merge',
-            [],
-        );
+        return array_merge(...array_values($this->paths));
     }
 
     /**
