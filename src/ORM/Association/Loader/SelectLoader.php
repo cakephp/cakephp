@@ -25,6 +25,7 @@ use Cake\Database\Expression\TupleComparison;
 use Cake\Database\ExpressionInterface;
 use Cake\Database\ValueBinder;
 use Cake\ORM\Association;
+use Cake\ORM\Enum\LoadStrategy;
 use Cake\ORM\Query\SelectQuery;
 use Closure;
 
@@ -60,7 +61,7 @@ class SelectLoader
     /**
      * The strategy to use for loading, either select or subquery
      */
-    protected string $strategy;
+    protected LoadStrategy $strategy;
 
     /**
      * The binding key for the source association.
@@ -96,7 +97,7 @@ class SelectLoader
         $this->sourceAlias = $options['sourceAlias'];
         $this->targetAlias = $options['targetAlias'];
         $this->foreignKey = $options['foreignKey'];
-        $this->strategy = $options['strategy'];
+        $this->strategy = LoadStrategy::resolve($options['strategy']);
         $this->bindingKey = $options['bindingKey'];
         $this->finder = $options['finder'];
         $this->associationType = $options['associationType'];
@@ -111,6 +112,7 @@ class SelectLoader
      */
     public function buildEagerLoader(array $options): Closure
     {
+        $options['strategy'] = LoadStrategy::resolve($options['strategy'] ?? $this->strategy);
         $options += $this->defaultOptions();
         $fetchQuery = $this->buildQuery($options);
         $resultMap = $this->buildResultMap($fetchQuery, $options);
@@ -128,7 +130,6 @@ class SelectLoader
         return [
             'foreignKey' => $this->foreignKey,
             'conditions' => [],
-            'strategy' => $this->strategy,
             'nestKey' => $this->alias,
             'sort' => $this->sort,
         ];
@@ -147,7 +148,7 @@ class SelectLoader
     {
         $key = $this->linkField($options);
         $filter = $options['keys'];
-        $useSubquery = $options['strategy'] === Association::STRATEGY_SUBQUERY;
+        $useSubquery = $options['strategy'] === LoadStrategy::SUBQUERY;
         $finder = $this->finder;
         $options['fields'] ??= [];
 

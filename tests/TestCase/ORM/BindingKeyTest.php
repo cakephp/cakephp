@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 namespace Cake\Test\TestCase\ORM;
 
+use Cake\ORM\Enum\LoadStrategy;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -42,7 +43,7 @@ class BindingKeyTest extends TestCase
      */
     public static function strategiesProviderJoinable(): array
     {
-        return [['join'], ['select']];
+        return [[LoadStrategy::JOIN], [LoadStrategy::SELECT]];
     }
 
     /**
@@ -50,14 +51,14 @@ class BindingKeyTest extends TestCase
      */
     public static function strategiesProviderExternal(): array
     {
-        return [['subquery'], ['select']];
+        return [[LoadStrategy::SUBQUERY], [LoadStrategy::SELECT]];
     }
 
     /**
      * Tests that bindingKey can be used in belongsTo associations
      */
     #[DataProvider('strategiesProviderJoinable')]
-    public function testBelongsto(string $strategy): void
+    public function testBelongsto(LoadStrategy $strategy): void
     {
         $users = $this->getTableLocator()->get('Users');
         $users->belongsTo('AuthUsers', foreignKey: 'username', bindingKey: 'username', strategy: $strategy);
@@ -83,7 +84,7 @@ class BindingKeyTest extends TestCase
      * Tests that bindingKey can be used in hasOne associations
      */
     #[DataProvider('strategiesProviderJoinable')]
-    public function testHasOne(string $strategy): void
+    public function testHasOne(LoadStrategy $strategy): void
     {
         $users = $this->getTableLocator()->get('Users');
         $users->hasOne(
@@ -106,7 +107,7 @@ class BindingKeyTest extends TestCase
      * Tests that bindingKey can be used in hasOne associations
      */
     #[DataProvider('strategiesProviderExternal')]
-    public function testHasMany(string $strategy): void
+    public function testHasMany(LoadStrategy $strategy): void
     {
         $users = $this->getTableLocator()->get('Users');
         $authors = $users->hasMany('SiteAuthors', foreignKey: 'name', bindingKey: 'username', strategy: $strategy);

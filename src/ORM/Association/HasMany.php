@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\ORM\Association;
 
 use Cake\Collection\Collection;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Expression\FieldInterface;
 use Cake\Database\ExpressionInterface;
 use Cake\Datasource\EntityInterface;
@@ -24,7 +25,8 @@ use Cake\Datasource\InvalidPropertyInterface;
 use Cake\ORM\Association;
 use Cake\ORM\Association\Loader\SelectLoader;
 use Cake\ORM\AssociationOptions;
-use Cake\ORM\Query\SelectQuery;
+use Cake\ORM\Enum\LoadStrategy;
+use Cake\ORM\Enum\SaveStrategy;
 use Cake\ORM\Table;
 use Closure;
 use InvalidArgumentException;
@@ -44,6 +46,8 @@ use function Cake\Database\Expression\expr;
  */
 class HasMany extends Association
 {
+    use SaveStrategyTrait;
+
     public const string OPTIONS_CLASS = HasManyOptions::class;
 
     /**
@@ -56,37 +60,27 @@ class HasMany extends Association
     /**
      * The type of join to be used when adding the association to a query
      */
-    protected string $joinType = SelectQuery::JOIN_TYPE_INNER;
+    protected JoinType $joinType = JoinType::INNER;
 
     /**
-     * The strategy name to be used to fetch associated records.
+     * The strategy used to fetch associated records.
      */
-    protected string $strategy = self::STRATEGY_SUBQUERY;
+    protected LoadStrategy $strategy = LoadStrategy::SUBQUERY;
 
     /**
      * Valid strategies for this type of association
      *
-     * @var array<string>
+     * @var list<\Cake\ORM\Enum\LoadStrategy>
      */
     protected array $validStrategies = [
-        self::STRATEGY_SELECT,
-        self::STRATEGY_SUBQUERY,
+        LoadStrategy::SELECT,
+        LoadStrategy::SUBQUERY,
     ];
-
-    /**
-     * Saving strategy that will only append to the links set
-     */
-    public const string SAVE_APPEND = 'append';
-
-    /**
-     * Saving strategy that will replace the links with the provided set
-     */
-    public const string SAVE_REPLACE = 'replace';
 
     /**
      * Saving strategy to be used by this association
      */
-    protected string $saveStrategy = self::SAVE_APPEND;
+    protected SaveStrategy $saveStrategy = SaveStrategy::APPEND;
 
     /**
      * Returns whether the passed table is the owning side for this
@@ -98,35 +92,6 @@ class HasMany extends Association
     public function isOwningSide(Table $side): bool
     {
         return $side === $this->getSource();
-    }
-
-    /**
-     * Sets the strategy that should be used for saving.
-     *
-     * @param string $strategy the strategy name to be used
-     * @throws \InvalidArgumentException if an invalid strategy name is passed
-     * @return $this
-     */
-    public function setSaveStrategy(string $strategy): static
-    {
-        if (!in_array($strategy, [self::SAVE_APPEND, self::SAVE_REPLACE], true)) {
-            $msg = sprintf('Invalid save strategy `%s`', $strategy);
-            throw new InvalidArgumentException($msg);
-        }
-
-        $this->saveStrategy = $strategy;
-
-        return $this;
-    }
-
-    /**
-     * Gets the strategy that should be used for saving.
-     *
-     * @return string the strategy to be used for saving
-     */
-    public function getSaveStrategy(): string
-    {
-        return $this->saveStrategy;
     }
 
     /**
@@ -150,7 +115,7 @@ class HasMany extends Association
         if ($isEmpty) {
             if (
                 $entity->isNew()
-                || $this->getSaveStrategy() !== self::SAVE_REPLACE
+                || $this->getSaveStrategy() !== SaveStrategy::REPLACE
             ) {
                 return $entity;
             }
@@ -174,7 +139,7 @@ class HasMany extends Association
         $options['sourceTable'] = $this->getSource();
 
         if (
-            $this->saveStrategy === self::SAVE_REPLACE
+            $this->saveStrategy === SaveStrategy::REPLACE
             && !$this->unlinkAssociated($foreignKeyReference, $entity, $this->getTarget(), $targetEntities, $options)
         ) {
             return false;
@@ -276,7 +241,7 @@ class HasMany extends Association
     public function link(EntityInterface $sourceEntity, array $targetEntities, array $options = []): bool
     {
         $saveStrategy = $this->getSaveStrategy();
-        $this->setSaveStrategy(self::SAVE_APPEND);
+        $this->setSaveStrategy(SaveStrategy::APPEND);
         $property = $this->getProperty();
 
         /** @var array<\Cake\Datasource\EntityInterface> $currentEntities */
@@ -455,7 +420,7 @@ class HasMany extends Association
         $property = $this->getProperty();
         $sourceEntity->set($property, $targetEntities);
         $saveStrategy = $this->getSaveStrategy();
-        $this->setSaveStrategy(self::SAVE_REPLACE);
+        $this->setSaveStrategy(SaveStrategy::REPLACE);
         $result = $this->saveAssociated($sourceEntity, $options);
         $ok = ($result instanceof EntityInterface);
 
@@ -647,7 +612,7 @@ class HasMany extends Association
      */
     protected function options(AssociationOptions $options): void
     {
-        if (!empty($options->saveStrategy)) {
+        if ($options->saveStrategy !== null) {
             $this->setSaveStrategy($options->saveStrategy);
         }
         if ($options->sort !== null) {

@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\ORM\Association;
 
 use ArrayObject;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\TypeMap;
 use Cake\Event\Event;
@@ -117,7 +118,7 @@ class HasOneTest extends TestCase
         $config = new HasOneOptions(
             conditions: ['Profiles.is_active' => true],
             propertyName: 'profile',
-            joinType: 'INNER',
+            joinType: JoinType::INNER,
             targetTable: $this->profile,
         );
         $association = new HasOne('Profiles', $this->user, $config);
@@ -182,7 +183,7 @@ class HasOneTest extends TestCase
                     'Profiles.is_active' => true,
                     ['Users.id' => $field1, 'Users.site_id' => $field2],
                 ], $selectTypeMap),
-                'type' => 'LEFT',
+                'type' => JoinType::LEFT,
                 'table' => 'profiles',
                 'alias' => 'Profiles',
             ],

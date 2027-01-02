@@ -26,6 +26,7 @@ use Cake\ORM\Behavior\Translate\EavStrategy;
 use Cake\ORM\Behavior\Translate\ShadowTableStrategy;
 use Cake\ORM\Behavior\TranslateBehavior;
 use Cake\ORM\Entity;
+use Cake\ORM\Enum\LoadStrategy;
 use Cake\ORM\Locator\TableLocator;
 use Cake\ORM\Query\SelectQuery;
 use Cake\TestSuite\TestCase;
@@ -129,7 +130,7 @@ class TranslateBehaviorEavTest extends TestCase
         $items = $table->associations();
         $i18n = $items->getByProperty('_i18n');
 
-        $this->assertSame('select', $i18n->getStrategy());
+        $this->assertSame(LoadStrategy::SELECT, $i18n->getStrategy());
     }
 
     public function testComplexLocales(): void

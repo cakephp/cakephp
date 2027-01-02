@@ -18,6 +18,7 @@ namespace Cake\ORM\Query;
 
 use ArrayObject;
 use Cake\Collection\Iterator\MapReduce;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ExpressionInterface;
 use Cake\Database\Query\SelectQuery as DbSelectQuery;
@@ -1177,7 +1178,7 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
     {
         $result = $this->getEagerLoader()
             ->setMatching($assoc, $builder, [
-                'joinType' => static::JOIN_TYPE_LEFT,
+                'joinType' => JoinType::LEFT,
                 'fields' => false,
             ])
             ->getMatching();
@@ -1226,7 +1227,7 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
     {
         $result = $this->getEagerLoader()
             ->setMatching($assoc, $builder, [
-                'joinType' => static::JOIN_TYPE_INNER,
+                'joinType' => JoinType::INNER,
                 'fields' => false,
             ])
             ->getMatching();
@@ -1290,7 +1291,7 @@ class SelectQuery extends DbSelectQuery implements JsonSerializable, QueryInterf
     {
         $result = $this->getEagerLoader()
             ->setMatching($assoc, $builder, [
-                'joinType' => static::JOIN_TYPE_LEFT,
+                'joinType' => JoinType::LEFT,
                 'fields' => false,
                 'negateMatch' => true,
             ])

@@ -17,12 +17,14 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\ORM\Association;
 
 use ArrayObject;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\TypeMap;
 use Cake\Event\Event;
 use Cake\ORM\Association\BelongsTo;
 use Cake\ORM\Association\BelongsToOptions;
 use Cake\ORM\Entity;
+use Cake\ORM\Enum\LoadStrategy;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
@@ -188,7 +190,7 @@ class BelongsToTest extends TestCase
             'Companies' => [
                 'alias' => 'Companies',
                 'table' => 'companies',
-                'type' => 'LEFT',
+                'type' => JoinType::LEFT,
                 'conditions' => expr([
                     'Companies.is_active' => true,
                     ['Companies.id' => identifier('Clients.company_id')],
@@ -248,7 +250,7 @@ class BelongsToTest extends TestCase
                     ['Companies.id' => $field1, 'Companies.tenant_id' => $field2],
                 ], $this->companiesTypeMap),
                 'table' => 'companies',
-                'type' => 'LEFT',
+                'type' => JoinType::LEFT,
                 'alias' => 'Companies',
             ],
         ];
@@ -395,7 +397,7 @@ class BelongsToTest extends TestCase
     public function testAttachToNoForeignKeySelect(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $articles->belongsTo('Authors')->setStrategy('select');
+        $articles->belongsTo('Authors')->setStrategy(LoadStrategy::SELECT);
 
         $query = $articles->find()
             ->select(['Articles.title', 'Articles.author_id'])

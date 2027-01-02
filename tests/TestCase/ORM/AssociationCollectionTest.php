@@ -28,6 +28,7 @@ use Cake\ORM\Association\HasOneOptions;
 use Cake\ORM\AssociationCollection;
 use Cake\ORM\AssociationOptions;
 use Cake\ORM\Entity;
+use Cake\ORM\Enum\SaveStrategy;
 use Cake\ORM\Locator\LocatorInterface;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
@@ -194,8 +195,8 @@ class AssociationCollectionTest extends TestCase
 
         $this->assertFalse($comments->getDependent());
         $this->assertTrue($tags->getDependent());
-        $this->assertSame('append', $comments->getSaveStrategy());
-        $this->assertSame('replace', $tags->getSaveStrategy());
+        $this->assertSame(SaveStrategy::APPEND, $comments->getSaveStrategy());
+        $this->assertSame(SaveStrategy::REPLACE, $tags->getSaveStrategy());
 
         $comments->setForeignKey('parent_id')->setDependent(true);
         $this->assertSame('parent_id', $comments->getForeignKey());

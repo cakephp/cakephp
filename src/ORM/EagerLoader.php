@@ -16,6 +16,8 @@ declare(strict_types=1);
  */
 namespace Cake\ORM;
 
+use Cake\Database\Enum\JoinType;
+use Cake\ORM\Enum\LoadStrategy;
 use Cake\ORM\Query\SelectQuery;
 use Closure;
 use InvalidArgumentException;
@@ -222,7 +224,7 @@ class EagerLoader
      *
      *  ### Options
      *
-     *  - `joinType`: INNER, OUTER, ...
+     *  - `joinType`: JoinType or its string value.
      *  - `fields`: Fields to contain
      *  - `negateMatch`: Whether to add conditions negate match on target association
      *
@@ -236,7 +238,7 @@ class EagerLoader
     {
         $this->matching ??= new self();
 
-        $options += ['joinType' => SelectQuery::JOIN_TYPE_INNER];
+        $options += ['joinType' => JoinType::INNER];
         $sharedOptions = ['negateMatch' => false, 'matching' => true] + $options;
         // The builder belongs to the last association in the path. Inheriting it would
         // apply the target's conditions to every association leading up to it as well.
@@ -497,6 +499,13 @@ class EagerLoader
 
         $table = $instance->getTarget();
 
+        if (isset($options['strategy'])) {
+            $options['strategy'] = LoadStrategy::resolve($options['strategy']);
+        }
+        if (isset($options['joinType'])) {
+            $options['joinType'] = JoinType::resolve($options['joinType']);
+        }
+
         $extra = array_diff_key($options, $defaults);
         $config = [
             'associations' => [],
@@ -557,13 +566,13 @@ class EagerLoader
     protected function correctStrategy(EagerLoadable $loadable): void
     {
         $config = $loadable->getConfig();
-        $currentStrategy = $config['strategy'] ?? Association::STRATEGY_JOIN;
+        $currentStrategy = $config['strategy'] ?? LoadStrategy::JOIN;
 
-        if (!$loadable->canBeJoined() || $currentStrategy !== Association::STRATEGY_JOIN) {
+        if (!$loadable->canBeJoined() || $currentStrategy !== LoadStrategy::JOIN) {
             return;
         }
 
-        $config['strategy'] = Association::STRATEGY_SELECT;
+        $config['strategy'] = LoadStrategy::SELECT;
         $loadable->setConfig($config);
         $loadable->setCanBeJoined(false);
     }
@@ -813,13 +822,13 @@ class EagerLoader
             $instance = $meta->instance();
             $strategy = $config['strategy'] ?? $instance->getStrategy();
             if (
-                $strategy !== Association::STRATEGY_SUBQUERY
+                $strategy !== LoadStrategy::SUBQUERY
                 || $instance->getSource()->getAlias() === $primaryAlias
             ) {
                 continue;
             }
 
-            $config['strategy'] = Association::STRATEGY_SELECT;
+            $config['strategy'] = LoadStrategy::SELECT;
             $meta->setConfig($config);
         }
     }

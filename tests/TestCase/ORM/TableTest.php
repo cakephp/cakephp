@@ -24,6 +24,7 @@ use Cake\Collection\Collection;
 use Cake\Core\Exception\CakeException;
 use Cake\Database\Connection;
 use Cake\Database\Driver\Sqlserver;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Exception\DatabaseException;
 use Cake\Database\Expression\ComparisonExpression;
 use Cake\Database\Schema\TableSchema;
@@ -45,6 +46,8 @@ use Cake\ORM\Association\HasOne;
 use Cake\ORM\AssociationCollection;
 use Cake\ORM\BehaviorRegistry;
 use Cake\ORM\Entity;
+use Cake\ORM\Enum\LoadStrategy;
+use Cake\ORM\Enum\SaveStrategy;
 use Cake\ORM\Exception\MissingBehaviorException;
 use Cake\ORM\Exception\MissingEntityException;
 use Cake\ORM\Exception\PersistenceFailedException;
@@ -1072,7 +1075,7 @@ class TableTest extends TestCase
             bindingKey: ['id', 'site_id'],
             propertyName: 'editor',
             finder: ['published' => ['active' => true]],
-            joinType: 'INNER',
+            joinType: JoinType::INNER,
             targetTable: $authors,
             tableLocator: $locator,
         );
@@ -1083,7 +1086,7 @@ class TableTest extends TestCase
         $this->assertSame(['id', 'site_id'], $association->getBindingKey());
         $this->assertSame('editor', $association->getProperty());
         $this->assertSame(['published' => ['active' => true]], $association->getFinder());
-        $this->assertSame('INNER', $association->getJoinType());
+        $this->assertSame(JoinType::INNER, $association->getJoinType());
         $this->assertSame($authors, $association->getTarget());
         $this->assertSame($locator, $association->getTableLocator());
     }
@@ -1104,7 +1107,7 @@ class TableTest extends TestCase
 
         $this->assertFalse($association->getForeignKey());
         $this->assertSame($conditions, $association->getConditions());
-        $this->assertSame('INNER', $association->getJoinType());
+        $this->assertSame(JoinType::INNER, $association->getJoinType());
         $this->assertFalse($association->getDependent());
         $this->assertTrue($association->getCascadeCallbacks());
     }
@@ -1117,19 +1120,19 @@ class TableTest extends TestCase
             'Comments',
             ['conditions' => ['published' => true], 'sort' => ['id' => 'DESC']],
             conditions: [],
-            strategy: 'select',
+            strategy: LoadStrategy::SELECT,
             dependent: true,
             cascadeCallbacks: true,
             sort: $sort,
-            saveStrategy: 'replace',
+            saveStrategy: SaveStrategy::REPLACE,
         );
 
         $this->assertSame([], $association->getConditions());
-        $this->assertSame('select', $association->getStrategy());
+        $this->assertSame(LoadStrategy::SELECT, $association->getStrategy());
         $this->assertTrue($association->getDependent());
         $this->assertTrue($association->getCascadeCallbacks());
         $this->assertSame($sort, $association->getSort());
-        $this->assertSame('replace', $association->getSaveStrategy());
+        $this->assertSame(SaveStrategy::REPLACE, $association->getSaveStrategy());
     }
 
     public function testBelongsToManyNamedArguments(): void
@@ -1188,11 +1191,84 @@ class TableTest extends TestCase
         $table->belongsToMany('Tags', foreignKey: false);
     }
 
+    public function testAssociationOptionsArrayAcceptsEnums(): void
+    {
+        $table = new Table();
+        $comments = $table->hasMany('Comments', [
+            'strategy' => LoadStrategy::SELECT,
+            'joinType' => JoinType::LEFT,
+            'saveStrategy' => SaveStrategy::REPLACE,
+        ]);
+
+        $this->assertSame(LoadStrategy::SELECT, $comments->getStrategy());
+        $this->assertSame(JoinType::LEFT, $comments->getJoinType());
+        $this->assertSame(SaveStrategy::REPLACE, $comments->getSaveStrategy());
+    }
+
+    public function testAssociationOptionsArrayPreservesDefaultsForNull(): void
+    {
+        $table = new Table();
+        $tags = $table->belongsToMany('Tags', [
+            'strategy' => null,
+            'joinType' => null,
+            'saveStrategy' => null,
+        ]);
+
+        $this->assertSame(LoadStrategy::SUBQUERY, $tags->getStrategy());
+        $this->assertSame(JoinType::INNER, $tags->getJoinType());
+        $this->assertSame(SaveStrategy::REPLACE, $tags->getSaveStrategy());
+    }
+
+    public function testNamedEnumsOverrideInvalidArrayOptions(): void
+    {
+        $table = new Table();
+        $comments = $table->hasMany(
+            'Comments',
+            ['strategy' => 'unknown', 'joinType' => 'unknown', 'saveStrategy' => 'unknown'],
+            strategy: LoadStrategy::SELECT,
+            joinType: JoinType::RIGHT,
+            saveStrategy: SaveStrategy::REPLACE,
+        );
+
+        $this->assertSame(LoadStrategy::SELECT, $comments->getStrategy());
+        $this->assertSame(JoinType::RIGHT, $comments->getJoinType());
+        $this->assertSame(SaveStrategy::REPLACE, $comments->getSaveStrategy());
+    }
+
+    public function testInvalidJoinTypeInOptionsArray(): void
+    {
+        $table = new Table();
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessageMatches('/^Invalid join type `innner`/');
+        $table->belongsTo('Authors', ['joinType' => 'innner']);
+    }
+
+    public function testNamedJoinTypeRejectsStrings(): void
+    {
+        $table = new Table();
+        $this->expectException(TypeError::class);
+        $table->belongsTo('Authors', joinType: 'INNER');
+    }
+
+    public function testNamedLoadStrategyRejectsStrings(): void
+    {
+        $table = new Table();
+        $this->expectException(TypeError::class);
+        $table->hasOne('Profile', strategy: 'select');
+    }
+
+    public function testNamedSaveStrategyRejectsStrings(): void
+    {
+        $table = new Table();
+        $this->expectException(TypeError::class);
+        $table->belongsToMany('Tags', saveStrategy: 'replace');
+    }
+
     public function testInvalidNamedStrategy(): void
     {
         $table = new Table();
         $this->expectException(InvalidArgumentException::class);
-        $table->hasMany('Comments', strategy: 'join');
+        $table->hasMany('Comments', strategy: LoadStrategy::JOIN);
     }
 
     /**
@@ -4430,7 +4506,7 @@ class TableTest extends TestCase
     public function testSaveBelongsToManyDeleteAllLinks(): void
     {
         $table = $this->getTableLocator()->get('Articles');
-        $table->Tags->setSaveStrategy('replace');
+        $table->Tags->setSaveStrategy(SaveStrategy::REPLACE);
 
         $entity = $table->get(1, contain: 'Tags');
         $this->assertCount(2, $entity->tags, 'Fixture data did not change.');
@@ -4450,7 +4526,7 @@ class TableTest extends TestCase
     public function testSaveBelongsToManyDeleteSomeLinks(): void
     {
         $table = $this->getTableLocator()->get('Articles');
-        $table->Tags->setSaveStrategy('replace');
+        $table->Tags->setSaveStrategy(SaveStrategy::REPLACE);
 
         $entity = $table->get(1, contain: 'Tags');
         $this->assertCount(2, $entity->tags, 'Fixture data did not change.');
@@ -4676,7 +4752,7 @@ class TableTest extends TestCase
                 ->setConditions([])
                 ->setFinder('list')
                 ->setProperty('authors')
-                ->setJoinType('inner');
+                ->setJoinType(JoinType::INNER);
         } catch (BadMethodCallException) {
             $this->fail('Method chaining should be ok');
         }
@@ -4699,9 +4775,9 @@ class TableTest extends TestCase
                 ->setConditions([])
                 ->setCascadeCallbacks(true)
                 ->setFinder('list')
-                ->setStrategy('select')
+                ->setStrategy(LoadStrategy::SELECT)
                 ->setProperty('authors')
-                ->setJoinType('inner');
+                ->setJoinType(JoinType::INNER);
         } catch (BadMethodCallException) {
             $this->fail('Method chaining should be ok');
         }
@@ -4725,10 +4801,10 @@ class TableTest extends TestCase
                 ->setConditions([])
                 ->setCascadeCallbacks(true)
                 ->setFinder('list')
-                ->setStrategy('select')
-                ->setSaveStrategy('replace')
+                ->setStrategy(LoadStrategy::SELECT)
+                ->setSaveStrategy(SaveStrategy::REPLACE)
                 ->setProperty('authors')
-                ->setJoinType('inner');
+                ->setJoinType(JoinType::INNER);
         } catch (BadMethodCallException) {
             $this->fail('Method chaining should be ok');
         }
@@ -4752,10 +4828,10 @@ class TableTest extends TestCase
                 ->setFinder('list')
                 ->setProperty('authors')
                 ->setSource($authors)
-                ->setStrategy('select')
-                ->setSaveStrategy('append')
+                ->setStrategy(LoadStrategy::SELECT)
+                ->setSaveStrategy(SaveStrategy::APPEND)
                 ->setThrough('author_articles')
-                ->setJoinType('inner');
+                ->setJoinType(JoinType::INNER);
         } catch (BadMethodCallException) {
             $this->fail('Method chaining should be ok');
         }
@@ -4840,7 +4916,7 @@ class TableTest extends TestCase
         $authors = $this->getTableLocator()->get('Authors');
         $articles = $this->getTableLocator()->get('Articles');
 
-        $authors->Articles->setSaveStrategy('replace');
+        $authors->Articles->setSaveStrategy(SaveStrategy::REPLACE);
 
         $author = $authors->newEntity(['name' => 'mylux']);
         $author = $authors->save($author);
@@ -4887,7 +4963,7 @@ class TableTest extends TestCase
         $authors = $this->getTableLocator()->get('Authors');
         $articles = $this->getTableLocator()->get('Articles');
 
-        $authors->Articles->setSaveStrategy('replace');
+        $authors->Articles->setSaveStrategy(SaveStrategy::REPLACE);
 
         $author = $authors->newEntity(['name' => 'mylux']);
         $author = $authors->save($author);
@@ -4937,7 +5013,7 @@ class TableTest extends TestCase
         $authors = $this->getTableLocator()->get('Authors');
         $articles = $this->getTableLocator()->get('Articles');
 
-        $authors->Articles->setSaveStrategy('replace');
+        $authors->Articles->setSaveStrategy(SaveStrategy::REPLACE);
 
         $author = $authors->newEntity(['name' => 'mylux']);
         $author = $authors->save($author);
@@ -4980,7 +5056,7 @@ class TableTest extends TestCase
         $authors = $this->getTableLocator()->get('Authors');
         $articles = $this->getTableLocator()->get('Articles');
 
-        $authors->Articles->setSaveStrategy('replace');
+        $authors->Articles->setSaveStrategy(SaveStrategy::REPLACE);
 
         $author = $authors->newEntity(['name' => 'mylux']);
         $author = $authors->save($author);
@@ -5388,7 +5464,7 @@ class TableTest extends TestCase
         $articles = $this->getTableLocator()->get('Articles');
 
         $tags = $articles->Tags;
-        $tags->setSaveStrategy(BelongsToMany::SAVE_REPLACE)
+        $tags->setSaveStrategy(SaveStrategy::REPLACE)
             ->setDependent(true)
             ->setCascadeCallbacks(true);
 
@@ -5547,7 +5623,7 @@ class TableTest extends TestCase
         $authors = $this->getTableLocator()->get('Authors');
 
         $articles = $authors->Articles;
-        $articles->setSaveStrategy(HasMany::SAVE_REPLACE)
+        $articles->setSaveStrategy(SaveStrategy::REPLACE)
             ->setDependent(true)
             ->setCascadeCallbacks(true);
 

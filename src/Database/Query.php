@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Database;
 
 use Cake\Core\Exception\CakeException;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Expression\CommonTableExpression;
 use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Expression\OrderByExpression;
@@ -39,12 +40,6 @@ use function Cake\Database\Expression\{in, isNotNull, notIn, notInOrNull};
 abstract class Query implements ExpressionInterface, Stringable
 {
     use TypeMapTrait;
-
-    public const string JOIN_TYPE_INNER = 'INNER';
-
-    public const string JOIN_TYPE_LEFT = 'LEFT';
-
-    public const string JOIN_TYPE_RIGHT = 'RIGHT';
 
     public const string TYPE_SELECT = 'select';
 
@@ -500,6 +495,9 @@ abstract class Query implements ExpressionInterface, Stringable
      * By default this function will append any passed argument to the list of tables
      * to be joined, unless the third argument is set to true.
      *
+     * The type accepts a JoinType case or a string. Standard names are normalized
+     * to enum cases. Custom SQL join types are passed through unchanged.
+     *
      * When no join type is specified an `INNER JOIN` is used by default:
      * `$query->join(['authors'])` will produce `INNER JOIN authors ON 1 = 1`
      *
@@ -512,7 +510,7 @@ abstract class Query implements ExpressionInterface, Stringable
      * $query->join([
      *     'a' => [
      *         'table' => 'authors',
-     *         'type' => 'LEFT',
+     *         'type' => JoinType::LEFT,
      *         'conditions' => 'a.id = b.author_id'
      *     ]
      * ]);
@@ -525,12 +523,12 @@ abstract class Query implements ExpressionInterface, Stringable
      * $query->join([
      *     'a' => [
      *         'table' => 'authors',
-     *         'type' => 'LEFT',
+     *         'type' => JoinType::LEFT,
      *         'conditions' => 'a.id = b.author_id'
      *     ],
      *     'p' => [
      *         'table' => 'publishers',
-     *         'type' => 'INNER',
+     *         'type' => JoinType::INNER,
      *         'conditions' => 'p.id = b.publisher_id AND p.name = "Cake Software Foundation"'
      *     ]
      * ]);
@@ -601,8 +599,11 @@ abstract class Query implements ExpressionInterface, Stringable
             if (!($t['conditions'] instanceof ExpressionInterface)) {
                 $t['conditions'] = $this->expr()->add($t['conditions'], $types);
             }
+            if (is_string($t['type'] ?? null)) {
+                $t['type'] = JoinType::tryResolve($t['type']) ?? $t['type'];
+            }
             $alias = is_string($alias) ? $alias : null;
-            $joins[$alias ?: $i++] = $t + ['type' => static::JOIN_TYPE_INNER, 'alias' => $alias];
+            $joins[$alias ?: $i++] = $t + ['type' => JoinType::INNER, 'alias' => $alias];
         }
 
         if ($overwrite) {
@@ -677,7 +678,7 @@ abstract class Query implements ExpressionInterface, Stringable
         ExpressionInterface|Closure|array|string $conditions = [],
         array $types = [],
     ): static {
-        $this->join($this->makeJoin($table, $conditions, static::JOIN_TYPE_LEFT), $types);
+        $this->join($this->makeJoin($table, $conditions, JoinType::LEFT), $types);
 
         return $this;
     }
@@ -704,7 +705,7 @@ abstract class Query implements ExpressionInterface, Stringable
         ExpressionInterface|Closure|array|string $conditions = [],
         array $types = [],
     ): static {
-        $this->join($this->makeJoin($table, $conditions, static::JOIN_TYPE_RIGHT), $types);
+        $this->join($this->makeJoin($table, $conditions, JoinType::RIGHT), $types);
 
         return $this;
     }
@@ -731,7 +732,7 @@ abstract class Query implements ExpressionInterface, Stringable
         ExpressionInterface|Closure|array|string $conditions = [],
         array $types = [],
     ): static {
-        $this->join($this->makeJoin($table, $conditions, static::JOIN_TYPE_INNER), $types);
+        $this->join($this->makeJoin($table, $conditions, JoinType::INNER), $types);
 
         return $this;
     }
@@ -742,13 +743,13 @@ abstract class Query implements ExpressionInterface, Stringable
      * @param array<string, string|\Cake\Database\Query\SelectQuery<mixed>>|string $table The table to join with
      * @param \Cake\Database\ExpressionInterface|\Closure|array|string $conditions The conditions
      * to use for joining.
-     * @param string $type the join type to use
-     * @return array<string, array{table: string|\Cake\Database\Query\SelectQuery<mixed>, conditions: \Cake\Database\ExpressionInterface|\Closure|array|string, type: string}>
+     * @param \Cake\Database\Enum\JoinType $type The join type to use.
+     * @return array<string, array{table: string|\Cake\Database\Query\SelectQuery<mixed>, conditions: \Cake\Database\ExpressionInterface|\Closure|array|string, type: \Cake\Database\Enum\JoinType}>
      */
     protected function makeJoin(
         array|string $table,
         ExpressionInterface|Closure|array|string $conditions,
-        string $type,
+        JoinType $type,
     ): array {
         if (is_string($table)) {
             $alias = $table;

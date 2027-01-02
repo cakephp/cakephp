@@ -16,8 +16,11 @@ declare(strict_types=1);
  */
 namespace Cake\ORM\Association;
 
+use Cake\Database\Enum\JoinType;
 use Cake\Database\ExpressionInterface;
 use Cake\ORM\AssociationOptions;
+use Cake\ORM\Enum\LoadStrategy;
+use Cake\ORM\Enum\SaveStrategy;
 use Cake\ORM\Locator\LocatorInterface;
 use Cake\ORM\Table;
 use Closure;
@@ -40,15 +43,15 @@ class BelongsToManyOptions extends AssociationOptions
         array|string|null $bindingKey = null,
         Closure|array|null $conditions = null,
         ?string $propertyName = null,
-        ?string $strategy = null,
+        ?LoadStrategy $strategy = null,
         array|string|null $finder = null,
-        ?string $joinType = null,
+        ?JoinType $joinType = null,
         ?Table $targetTable = null,
         ?LocatorInterface $tableLocator = null,
         public ?bool $dependent = null,
         public ?bool $cascadeCallbacks = null,
         public ExpressionInterface|Closure|array|string|null $sort = null,
-        public ?string $saveStrategy = null,
+        public ?SaveStrategy $saveStrategy = null,
         public array|string|null $targetForeignKey = null,
         public ?string $joinTable = null,
         public Table|string|null $through = null,

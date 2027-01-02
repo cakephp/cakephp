@@ -16,6 +16,9 @@ declare(strict_types=1);
  */
 namespace Cake\ORM;
 
+use Cake\Database\Enum\JoinType;
+use Cake\ORM\Enum\LoadStrategy;
+use Cake\ORM\Enum\SaveStrategy;
 use Cake\ORM\Locator\LocatorInterface;
 use Closure;
 
@@ -41,9 +44,9 @@ class AssociationOptions
         public array|string|null $bindingKey = null,
         public Closure|array|null $conditions = null,
         public ?string $propertyName = null,
-        public ?string $strategy = null,
+        public ?LoadStrategy $strategy = null,
         public array|string|null $finder = null,
-        public ?string $joinType = null,
+        public ?JoinType $joinType = null,
         public ?Table $targetTable = null,
         public ?LocatorInterface $tableLocator = null,
         public array $extra = [],
@@ -76,7 +79,16 @@ class AssociationOptions
                 continue;
             }
 
-            $resolved->{$key} ??= $value;
+            if ($value === null) {
+                continue;
+            }
+
+            $resolved->{$key} ??= match ($key) {
+                'joinType' => JoinType::resolve($value),
+                'strategy' => LoadStrategy::resolve($value),
+                'saveStrategy' => SaveStrategy::resolve($value),
+                default => $value,
+            };
         }
 
         return $resolved;

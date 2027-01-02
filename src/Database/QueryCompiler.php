@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace Cake\Database;
 
 use Cake\Database\Enum\DriverFeature;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Exception\DatabaseException;
 use Closure;
 use Countable;
@@ -273,7 +274,8 @@ class QueryCompiler
                 $join['table'] = '(' . $join['table']->sql($binder) . ')';
             }
 
-            $joins .= sprintf(' %s JOIN %s %s', $join['type'], $join['table'], $join['alias']);
+            $type = $join['type'] instanceof JoinType ? $join['type']->value : $join['type'];
+            $joins .= sprintf(' %s JOIN %s %s', $type, $join['table'], $join['alias']);
 
             $condition = '';
             if (isset($join['conditions']) && $join['conditions'] instanceof ExpressionInterface) {

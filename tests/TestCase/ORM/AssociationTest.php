@@ -17,9 +17,11 @@ declare(strict_types=1);
 namespace Cake\Test\TestCase\ORM;
 
 use Cake\Core\Configure;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Exception\DatabaseException;
 use Cake\ORM\Association;
 use Cake\ORM\AssociationOptions;
+use Cake\ORM\Enum\LoadStrategy;
 use Cake\ORM\Locator\LocatorInterface;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
@@ -53,7 +55,7 @@ class AssociationTest extends TestCase
             foreignKey: 'a_key',
             conditions: ['field' => 'value'],
             propertyName: 'associated',
-            joinType: 'INNER',
+            joinType: JoinType::INNER,
         );
         $this->association = Mockery::mock(
             Association::class . '[options,attachTo,joinCondition,cascadeDelete,isOwningSide,saveAssociated,eagerLoader,type]',
@@ -67,9 +69,19 @@ class AssociationTest extends TestCase
     public function testOptionsReceivesTypedSettingsAndCustomKeys(): void
     {
         $extra = ['custom' => true, 'extra' => 'legacy'];
-        $expected = new AssociationOptions(foreignKey: false, extra: $extra);
+        $expected = new AssociationOptions(
+            foreignKey: false,
+            strategy: LoadStrategy::SELECT,
+            joinType: JoinType::INNER,
+            extra: ['saveStrategy' => 'append'] + $extra,
+        );
         $this->association->shouldReceive('options')->once()->with(Mockery::isEqual($expected));
-        $this->association->__construct('Name', $this->source, ['foreignKey' => false] + $extra);
+        $this->association->__construct('Name', $this->source, [
+            'foreignKey' => false,
+            'strategy' => 'select',
+            'joinType' => 'inner',
+            'saveStrategy' => 'append',
+        ] + $extra);
     }
 
     public function testTypedOptionsArePassedThroughToHook(): void
@@ -331,7 +343,7 @@ class AssociationTest extends TestCase
             className: 'TestPlugin.Comments',
             foreignKey: 'a_key',
             conditions: ['field' => 'value'],
-            joinType: 'INNER',
+            joinType: JoinType::INNER,
         );
 
         $this->association = Mockery::mock(
@@ -381,9 +393,9 @@ class AssociationTest extends TestCase
      */
     public function testSetJoinType(): void
     {
-        $this->assertSame('INNER', $this->association->getJoinType());
-        $this->assertSame($this->association, $this->association->setJoinType('LEFT'));
-        $this->assertSame('LEFT', $this->association->getJoinType());
+        $this->assertSame(JoinType::INNER, $this->association->getJoinType());
+        $this->assertSame($this->association, $this->association->setJoinType(JoinType::LEFT));
+        $this->assertSame(JoinType::LEFT, $this->association->getJoinType());
     }
 
     /**
@@ -413,13 +425,13 @@ class AssociationTest extends TestCase
      */
     public function testSetStrategy(): void
     {
-        $this->assertSame('join', $this->association->getStrategy());
+        $this->assertSame(LoadStrategy::JOIN, $this->association->getStrategy());
 
-        $this->association->setStrategy('select');
-        $this->assertSame('select', $this->association->getStrategy());
+        $this->association->setStrategy(LoadStrategy::SELECT);
+        $this->assertSame(LoadStrategy::SELECT, $this->association->getStrategy());
 
-        $this->association->setStrategy('subquery');
-        $this->assertSame('subquery', $this->association->getStrategy());
+        $this->association->setStrategy(LoadStrategy::SUBQUERY);
+        $this->assertSame(LoadStrategy::SUBQUERY, $this->association->getStrategy());
     }
 
     /**
@@ -428,7 +440,8 @@ class AssociationTest extends TestCase
     public function testInvalidStrategy(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->association->setStrategy('anotherThing');
+        $this->expectExceptionMessageMatches('/^Invalid strategy `anotherThing`/');
+        $this->association->__construct('Name', $this->source, ['strategy' => 'anotherThing']);
     }
 
     /**
@@ -451,7 +464,7 @@ class AssociationTest extends TestCase
             foreignKey: 'a_key',
             conditions: ['field' => 'value'],
             finder: 'published',
-            joinType: 'INNER',
+            joinType: JoinType::INNER,
         );
         $assoc = Mockery::mock(
             Association::class . '[type,eagerLoader,cascadeDelete,isOwningSide,saveAssociated]',

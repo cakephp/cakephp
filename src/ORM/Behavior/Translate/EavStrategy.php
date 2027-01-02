@@ -19,6 +19,7 @@ namespace Cake\ORM\Behavior\Translate;
 use ArrayObject;
 use Cake\Collection\Collection;
 use Cake\Collection\CollectionInterface;
+use Cake\Database\Enum\JoinType;
 use Cake\Datasource\EntityInterface;
 use Cake\Event\EventInterface;
 use Cake\ORM\Locator\LocatorAwareTrait;
@@ -133,7 +134,7 @@ class EavStrategy implements TranslateStrategyInterface
             $this->table->hasOne($name, [
                 'targetTable' => $fieldTable,
                 'foreignKey' => 'foreign_key',
-                'joinType' => $filter ? SelectQuery::JOIN_TYPE_INNER : SelectQuery::JOIN_TYPE_LEFT,
+                'joinType' => $filter ? JoinType::INNER : JoinType::LEFT,
                 'conditions' => $conditions,
                 'propertyName' => $field . '_translation',
             ]);
@@ -214,8 +215,8 @@ class EavStrategy implements TranslateStrategyInterface
 
             if ($changeFilter) {
                 $filter = $options['filterByCurrentLocale']
-                    ? SelectQuery::JOIN_TYPE_INNER
-                    : SelectQuery::JOIN_TYPE_LEFT;
+                    ? JoinType::INNER
+                    : JoinType::LEFT;
                 $contain[$name]['joinType'] = $filter;
             }
         }

@@ -20,6 +20,7 @@ use Cake\Database\Connection;
 use Cake\Database\Driver\Postgres;
 use Cake\Database\Driver\Sqlite;
 use Cake\Database\Driver\Sqlserver;
+use Cake\Database\Enum\JoinType;
 use Cake\Database\Expression\OrderByExpression;
 use Cake\Database\Expression\OrderClauseExpression;
 use Cake\Database\Expression\TupleComparison;
@@ -29,16 +30,18 @@ use Cake\Datasource\ConnectionManager;
 use Cake\Datasource\EntityInterface;
 use Cake\Datasource\ResultSetInterface;
 use Cake\Log\Log;
-use Cake\ORM\Association;
 use Cake\ORM\Association\HasMany;
 use Cake\ORM\Association\HasManyOptions;
 use Cake\ORM\Entity;
+use Cake\ORM\Enum\LoadStrategy;
+use Cake\ORM\Enum\SaveStrategy;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\ResultSet;
 use Cake\ORM\Table;
 use Cake\TestSuite\TestCase;
 use Closure;
 use InvalidArgumentException;
+use TypeError;
 use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -229,10 +232,10 @@ class HasManyTest extends TestCase
         // Default strategy is now subquery, which doesn't require keys
         $this->assertFalse($assoc->requiresKeys());
 
-        $assoc->setStrategy(HasMany::STRATEGY_SELECT);
+        $assoc->setStrategy(LoadStrategy::SELECT);
         $this->assertTrue($assoc->requiresKeys());
 
-        $assoc->setStrategy(HasMany::STRATEGY_SUBQUERY);
+        $assoc->setStrategy(LoadStrategy::SUBQUERY);
         $this->assertFalse($assoc->requiresKeys());
     }
 
@@ -242,9 +245,9 @@ class HasManyTest extends TestCase
     public function testStrategyFailure(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Invalid strategy `join` was provided');
+        $this->expectExceptionMessageMatches('/^Invalid strategy `join` was provided/');
         $assoc = new HasMany('Test', $this->author);
-        $assoc->setStrategy(HasMany::STRATEGY_JOIN);
+        $assoc->setStrategy(LoadStrategy::JOIN);
     }
 
     /**
@@ -252,7 +255,7 @@ class HasManyTest extends TestCase
      */
     public function testEagerLoader(): void
     {
-        $config = new HasManyOptions(strategy: 'select', targetTable: $this->article);
+        $config = new HasManyOptions(strategy: LoadStrategy::SELECT, targetTable: $this->article);
         $association = new HasMany('Articles', $this->author, $config);
         $query = $this->article->selectQuery();
         $this->article->shouldReceive('find')
@@ -288,7 +291,7 @@ class HasManyTest extends TestCase
     {
         $config = new HasManyOptions(
             conditions: ['Articles.published' => 'Y'],
-            strategy: 'select',
+            strategy: LoadStrategy::SELECT,
             targetTable: $this->article,
             sort: ['id' => 'ASC'],
         );
@@ -326,7 +329,7 @@ class HasManyTest extends TestCase
         $this->author->setConnection($connection);
         $this->article->shouldReceive('getConnection')->andReturn($connection);
 
-        $config = new HasManyOptions(strategy: Association::STRATEGY_SUBQUERY, targetTable: $this->article);
+        $config = new HasManyOptions(strategy: LoadStrategy::SUBQUERY, targetTable: $this->article);
         $association = new HasMany('Articles', $this->author, $config);
 
         $query = $this->author->selectQuery();
@@ -355,11 +358,11 @@ class HasManyTest extends TestCase
     {
         $config = new HasManyOptions(
             conditions: ['Articles.published' => 'Y'],
-            strategy: 'select',
+            strategy: LoadStrategy::SELECT,
             targetTable: $this->article,
             sort: ['id' => 'ASC'],
         );
-        $this->article->hasMany('Comments', strategy: 'select');
+        $this->article->hasMany('Comments', strategy: LoadStrategy::SELECT);
 
         $association = new HasMany('Articles', $this->author, $config);
         $keys = [1, 2, 3, 4];
@@ -409,7 +412,7 @@ class HasManyTest extends TestCase
     {
         // This test now verifies that missing foreign keys are automatically added
         // instead of throwing an exception
-        $config = new HasManyOptions(strategy: 'select', targetTable: $this->article);
+        $config = new HasManyOptions(strategy: LoadStrategy::SELECT, targetTable: $this->article);
         $association = new HasMany('Articles', $this->author, $config);
         $keys = [1, 2, 3, 4];
 
@@ -471,7 +474,7 @@ class HasManyTest extends TestCase
      */
     public function testEagerLoaderWithQueryBuilder(): void
     {
-        $config = new HasManyOptions(strategy: 'select', targetTable: $this->article);
+        $config = new HasManyOptions(strategy: LoadStrategy::SELECT, targetTable: $this->article);
         $association = new HasMany('Articles', $this->author, $config);
         $keys = [1, 2, 3, 4];
 
@@ -493,7 +496,7 @@ class HasManyTest extends TestCase
 
         $expected = [
             [
-                'type' => 'INNER',
+                'type' => JoinType::INNER,
                 'alias' => null,
                 'table' => 'comments',
                 'conditions' => expr(types: $query->getTypeMap()),
@@ -518,7 +521,7 @@ class HasManyTest extends TestCase
     {
         $config = new HasManyOptions(
             foreignKey: ['author_id', 'site_id'],
-            strategy: 'select',
+            strategy: LoadStrategy::SELECT,
             targetTable: $this->article,
         );
 
@@ -590,7 +593,7 @@ class HasManyTest extends TestCase
     {
         $authors = $this->getTableLocator()->get('Authors');
         // Use select strategy explicitly to test that it throws when foreign key is missing
-        $authors->Articles->setStrategy(Association::STRATEGY_SELECT);
+        $authors->Articles->setStrategy(LoadStrategy::SELECT);
 
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Unable to load `Articles` association. Ensure foreign key in `Authors`');
@@ -759,12 +762,12 @@ class HasManyTest extends TestCase
     }
 
     /**
-     * Test that the ValueBinder is reset when using strategy = Association::STRATEGY_SUBQUERY
+     * Test that the ValueBinder is reset when using strategy = LoadStrategy::SUBQUERY
      */
     public function testValueBinderUpdateOnSubQueryStrategy(): void
     {
         $Authors = $this->getTableLocator()->get('Authors');
-        $Authors->Articles->setStrategy(Association::STRATEGY_SUBQUERY);
+        $Authors->Articles->setStrategy(LoadStrategy::SUBQUERY);
 
         $query = $Authors->find();
         $authorsAndArticles = $query
@@ -789,7 +792,7 @@ class HasManyTest extends TestCase
     public function testSubqueryWithLimit(): void
     {
         $Authors = $this->getTableLocator()->get('Authors');
-        $Authors->Articles->setStrategy(Association::STRATEGY_SUBQUERY);
+        $Authors->Articles->setStrategy(LoadStrategy::SUBQUERY);
 
         $query = $Authors->find();
         $result = $query
@@ -812,7 +815,7 @@ class HasManyTest extends TestCase
         $this->skipIf(ConnectionManager::get('test')->getDriver() instanceof Sqlserver, 'Sql Server does not support ORDER BY on field not in GROUP BY');
 
         $Authors = $this->getTableLocator()->get('Authors');
-        $Authors->Articles->setStrategy(Association::STRATEGY_SUBQUERY);
+        $Authors->Articles->setStrategy(LoadStrategy::SUBQUERY);
 
         $query = $Authors->find();
         $result = $query
@@ -833,7 +836,7 @@ class HasManyTest extends TestCase
     public function testSubqueryWithHavingAliasCollidingWithBindingKey(): void
     {
         $Authors = $this->getTableLocator()->get('Authors');
-        $Authors->Articles->setStrategy(Association::STRATEGY_SUBQUERY);
+        $Authors->Articles->setStrategy(LoadStrategy::SUBQUERY);
 
         // Alias 'id' collides with the binding key column name. The collision
         // guard must skip preserving the alias in the generated subquery to
@@ -866,7 +869,7 @@ class HasManyTest extends TestCase
         );
 
         $Authors = $this->getTableLocator()->get('Authors');
-        $Authors->Articles->setStrategy(Association::STRATEGY_SUBQUERY);
+        $Authors->Articles->setStrategy(LoadStrategy::SUBQUERY);
 
         $query = $Authors->find();
         $result = $query
@@ -890,7 +893,7 @@ class HasManyTest extends TestCase
     public function testSubqueryWithHavingOnAggregateAlias(): void
     {
         $Authors = $this->getTableLocator()->get('Authors');
-        $Authors->Articles->setStrategy(Association::STRATEGY_SUBQUERY);
+        $Authors->Articles->setStrategy(LoadStrategy::SUBQUERY);
 
         $query = $Authors->find();
         $result = $query
@@ -920,7 +923,7 @@ class HasManyTest extends TestCase
         );
 
         $Authors = $this->getTableLocator()->get('Authors');
-        $Authors->Articles->setStrategy(Association::STRATEGY_SUBQUERY);
+        $Authors->Articles->setStrategy(LoadStrategy::SUBQUERY);
 
         $query = $Authors->find();
         $result = $query
@@ -955,7 +958,7 @@ class HasManyTest extends TestCase
         );
 
         $Authors = $this->getTableLocator()->get('Authors');
-        $Authors->Articles->setStrategy(Association::STRATEGY_SUBQUERY);
+        $Authors->Articles->setStrategy(LoadStrategy::SUBQUERY);
 
         $query = $Authors->find();
         $result = $query
@@ -988,14 +991,14 @@ class HasManyTest extends TestCase
             'ChildCategories',
             className: 'Categories',
             foreignKey: 'parent_id',
-            strategy: Association::STRATEGY_SUBQUERY,
+            strategy: LoadStrategy::SUBQUERY,
         );
 
         $Categories->ChildCategories->hasMany(
             'ChildCategories',
             className: 'Categories',
             foreignKey: 'parent_id',
-            strategy: Association::STRATEGY_SUBQUERY,
+            strategy: LoadStrategy::SUBQUERY,
         );
 
         $result = $Categories->find()
@@ -1038,14 +1041,14 @@ class HasManyTest extends TestCase
             'Categories_subquery',
             className: 'Categories',
             foreignKey: 'parent_id',
-            strategy: Association::STRATEGY_SUBQUERY,
+            strategy: LoadStrategy::SUBQUERY,
         );
 
         $Categories->Categories_subquery->hasMany(
             'Categories_subquery',
             className: 'Categories',
             foreignKey: 'parent_id',
-            strategy: Association::STRATEGY_SUBQUERY,
+            strategy: LoadStrategy::SUBQUERY,
         );
 
         $result = $Categories->find()
@@ -1208,7 +1211,7 @@ class HasManyTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Could not save comments, it cannot be traversed');
         $articles = $this->getTableLocator()->get('Articles');
-        $association = $articles->hasMany('Comments', saveStrategy: HasMany::SAVE_APPEND);
+        $association = $articles->hasMany('Comments', saveStrategy: SaveStrategy::APPEND);
 
         $entity = $articles->newEmptyEntity();
         $entity->set('comments', 'oh noes');
@@ -1239,7 +1242,7 @@ class HasManyTest extends TestCase
     public function testSaveAssociatedEmptySetWithAppendStrategyDoesNotAffectAssociatedRecordsOnCreate(mixed $value): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $association = $articles->hasMany('Comments', saveStrategy: HasMany::SAVE_APPEND);
+        $association = $articles->hasMany('Comments', saveStrategy: SaveStrategy::APPEND);
 
         $comments = $association->find();
         $this->assertNotEmpty($comments);
@@ -1262,7 +1265,7 @@ class HasManyTest extends TestCase
     public function testSaveAssociatedEmptySetWithAppendStrategyDoesNotAffectAssociatedRecordsOnUpdate(mixed $value): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $association = $articles->hasMany('Comments', saveStrategy: HasMany::SAVE_APPEND);
+        $association = $articles->hasMany('Comments', saveStrategy: SaveStrategy::APPEND);
 
         $entity = $articles->get(1, ...[
             'contain' => ['Comments'],
@@ -1290,7 +1293,7 @@ class HasManyTest extends TestCase
     public function testSaveAssociatedEmptySetWithReplaceStrategyDoesNotAffectAssociatedRecordsOnCreate(mixed $value): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $association = $articles->hasMany('Comments', saveStrategy: HasMany::SAVE_REPLACE);
+        $association = $articles->hasMany('Comments', saveStrategy: SaveStrategy::REPLACE);
 
         $comments = $association->find();
         $this->assertNotEmpty($comments);
@@ -1313,7 +1316,7 @@ class HasManyTest extends TestCase
     public function testSaveAssociatedEmptySetWithReplaceStrategyRemovesAssociatedRecordsOnUpdate(mixed $value): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $association = $articles->hasMany('Comments', saveStrategy: HasMany::SAVE_REPLACE);
+        $association = $articles->hasMany('Comments', saveStrategy: SaveStrategy::REPLACE);
 
         $entity = $articles->get(1, ...[
             'contain' => ['Comments'],
@@ -1374,13 +1377,12 @@ class HasManyTest extends TestCase
     /**
      * Tests that providing an invalid strategy throws an exception
      */
-    public function testInvalidSaveStrategy(): void
+    public function testSetSaveStrategyRejectsStrings(): void
     {
-        $this->expectException(InvalidArgumentException::class);
         $articles = $this->getTableLocator()->get('Articles');
-
         $association = $articles->hasMany('Comments');
-        $association->setSaveStrategy('anotherThing');
+        $this->expectException(TypeError::class);
+        $association->setSaveStrategy('replace');
     }
 
     /**
@@ -1391,8 +1393,8 @@ class HasManyTest extends TestCase
         $articles = $this->getTableLocator()->get('Articles');
 
         $association = $articles->hasMany('Comments');
-        $this->assertSame($association, $association->setSaveStrategy(HasMany::SAVE_REPLACE));
-        $this->assertSame(HasMany::SAVE_REPLACE, $association->getSaveStrategy());
+        $this->assertSame($association, $association->setSaveStrategy(SaveStrategy::REPLACE));
+        $this->assertSame(SaveStrategy::REPLACE, $association->getSaveStrategy());
     }
 
     /**
@@ -1401,7 +1403,7 @@ class HasManyTest extends TestCase
     public function testSaveReplaceSaveStrategy(): void
     {
         $authors = $this->getTableLocator()->get('Authors');
-        $authors->Articles->setSaveStrategy(HasMany::SAVE_REPLACE);
+        $authors->Articles->setSaveStrategy(SaveStrategy::REPLACE);
 
         $entity = $authors->newEntity([
             'name' => 'mylux',
@@ -1434,7 +1436,7 @@ class HasManyTest extends TestCase
         $authors = $this->getTableLocator()->get('Authors');
         $authors->Articles
             ->setDependent(true)
-            ->setSaveStrategy('replace')
+            ->setSaveStrategy(SaveStrategy::REPLACE)
             ->setConditions(fn(): array => ['published' => 'Y']);
 
         $entity = $authors->newEntity([
@@ -1471,7 +1473,7 @@ class HasManyTest extends TestCase
     public function testSaveReplaceSaveStrategyNotAdding(): void
     {
         $authors = $this->getTableLocator()->get('Authors');
-        $authors->Articles->setSaveStrategy('replace');
+        $authors->Articles->setSaveStrategy(SaveStrategy::REPLACE);
 
         $entity = $authors->newEntity([
             'name' => 'mylux',
@@ -1499,7 +1501,7 @@ class HasManyTest extends TestCase
     public function testSaveAppendSaveStrategy(): void
     {
         $authors = $this->getTableLocator()->get('Authors');
-        $authors->Articles->setSaveStrategy('append');
+        $authors->Articles->setSaveStrategy(SaveStrategy::APPEND);
 
         $entity = $authors->newEntity([
             'name' => 'mylux',
@@ -1531,8 +1533,8 @@ class HasManyTest extends TestCase
     public function testSaveDefaultSaveStrategy(): void
     {
         $authors = $this->getTableLocator()->get('Authors');
-        $authors->Articles->setSaveStrategy(HasMany::SAVE_APPEND);
-        $this->assertSame(HasMany::SAVE_APPEND, $authors->getAssociation('Articles')->getSaveStrategy());
+        $authors->Articles->setSaveStrategy(SaveStrategy::APPEND);
+        $this->assertSame(SaveStrategy::APPEND, $authors->getAssociation('Articles')->getSaveStrategy());
     }
 
     /**
@@ -1541,7 +1543,7 @@ class HasManyTest extends TestCase
     public function testSaveReplaceSaveStrategyDependent(): void
     {
         $authors = $this->getTableLocator()->get('Authors');
-        $authors->Articles->setSaveStrategy(HasMany::SAVE_REPLACE)
+        $authors->Articles->setSaveStrategy(SaveStrategy::REPLACE)
             ->setDependent(true);
 
         $entity = $authors->newEntity([
@@ -1574,7 +1576,7 @@ class HasManyTest extends TestCase
     public function testSaveReplaceSaveStrategyDependentWithStringKeys(): void
     {
         $authors = $this->getTableLocator()->get('Authors');
-        $authors->Articles->setSaveStrategy(HasMany::SAVE_REPLACE)
+        $authors->Articles->setSaveStrategy(SaveStrategy::REPLACE)
             ->setDependent(true);
 
         $entity = $authors->newEntity([
@@ -1613,7 +1615,7 @@ class HasManyTest extends TestCase
         $this->setAppNamespace('TestApp');
 
         $authors = $this->getTableLocator()->get('Authors');
-        $authors->Articles->setSaveStrategy(HasMany::SAVE_REPLACE)
+        $authors->Articles->setSaveStrategy(SaveStrategy::REPLACE)
             ->setDependent(true)
             ->setFinder('published');
         $articles = $authors->Articles->getTarget();
@@ -1658,7 +1660,7 @@ class HasManyTest extends TestCase
     public function testSaveReplaceSaveStrategyNotNullable(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $articles->hasMany('Comments', saveStrategy: HasMany::SAVE_REPLACE);
+        $articles->hasMany('Comments', saveStrategy: SaveStrategy::REPLACE);
 
         $article = $articles->newEntity([
             'title' => 'Bakeries are sky rocketing',
@@ -1696,7 +1698,7 @@ class HasManyTest extends TestCase
     public function testSaveReplaceSaveStrategyAdding(): void
     {
         $articles = $this->getTableLocator()->get('Articles');
-        $articles->hasMany('Comments', saveStrategy: HasMany::SAVE_REPLACE);
+        $articles->hasMany('Comments', saveStrategy: SaveStrategy::REPLACE);
 
         $article = $articles->newEntity([
             'title' => 'Bakeries are sky rocketing',
@@ -1749,7 +1751,7 @@ class HasManyTest extends TestCase
             ],
             dependent: true,
             cascadeCallbacks: false,
-            saveStrategy: HasMany::SAVE_REPLACE,
+            saveStrategy: SaveStrategy::REPLACE,
         );
 
         $article = $Articles->newEntity([
@@ -1810,7 +1812,7 @@ class HasManyTest extends TestCase
             ],
             dependent: false,
             cascadeCallbacks: false,
-            saveStrategy: HasMany::SAVE_REPLACE,
+            saveStrategy: SaveStrategy::REPLACE,
         );
 
         $author = $Authors->newEntity([
@@ -1896,7 +1898,7 @@ class HasManyTest extends TestCase
         $driver->execute('INSERT INTO articles (id) VALUES (1)');
 
         $articles = $this->getTableLocator()->get('Articles')->setConnection($connection);
-        $articles->hasMany('UniqueItems')->setStrategy('select')->getTarget()->setConnection($connection);
+        $articles->hasMany('UniqueItems')->setStrategy(LoadStrategy::SELECT)->getTarget()->setConnection($connection);
 
         $query = $articles->find();
         $this->assertSame(Connection::ROLE_WRITE, $query->getConnectionRole(), 'This test assumes select queries still default to write role');
