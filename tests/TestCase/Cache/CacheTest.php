@@ -979,4 +979,35 @@ class CacheTest extends TestCase
         ReentrantCacheEngine::reset();
         Cache::drop('reentrant');
     }
+
+    public function testRequestResetter(): void
+    {
+        Cache::setConfig('scope_loaded', ['className' => 'Array', 'groups' => ['posts']]);
+        Cache::setConfig('scope_lazy', ['className' => 'Array', 'groups' => ['posts']]);
+        Cache::setConfig('scope_changed', ['className' => 'Array', 'prefix' => 'original_']);
+        $loaded = Cache::pool('scope_loaded');
+        $reset = Cache::requestResetter();
+
+        $lazy = Cache::pool('scope_lazy');
+        Cache::drop('scope_loaded');
+        Cache::setConfig('scope_loaded', ['className' => 'Array', 'groups' => ['tenant']]);
+        Cache::pool('scope_loaded');
+        Cache::drop('scope_changed');
+        Cache::setConfig('scope_changed', ['className' => 'Array', 'prefix' => 'tenant_']);
+        Cache::pool('scope_changed');
+        Cache::setConfig('scope_added', ['className' => 'Array']);
+        Cache::pool('scope_added');
+        Cache::disable();
+        $reset();
+
+        $this->assertTrue(Cache::enabled());
+        $this->assertSame($loaded, Cache::pool('scope_loaded'));
+        $this->assertSame($lazy, Cache::pool('scope_lazy'), 'Engines with unchanged configuration are reused.');
+        $this->assertSame('original_', Cache::pool('scope_changed')->getConfig('prefix'));
+        $this->assertNull(Cache::getConfig('scope_added'));
+        $this->assertFalse(Cache::getRegistry()->has('scope_added'));
+        $groups = Cache::groupConfigs();
+        $this->assertSame(['scope_lazy', 'scope_loaded'], $groups['posts']);
+        $this->assertArrayNotHasKey('tenant', $groups);
+    }
 }

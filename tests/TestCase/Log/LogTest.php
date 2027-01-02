@@ -765,4 +765,23 @@ class LogTest extends TestCase
 
         $this->assertSame(['second'], $logger->messages);
     }
+
+    public function testRequestResetter(): void
+    {
+        Log::setConfig('kept', ['className' => 'Array']);
+        Log::setConfig('dropped', ['className' => 'Array']);
+        $reset = Log::requestResetter();
+
+        $kept = Log::engine('kept');
+        Log::drop('dropped');
+        Log::setConfig('tenant', ['className' => 'Array']);
+        Log::info('message');
+        $reset();
+
+        $this->assertSame(['kept', 'dropped'], Log::configured());
+        $this->assertSame($kept, Log::engine('kept'));
+        $this->assertNull(Log::engine('tenant'));
+        Log::info('next request');
+        $this->assertCount(1, Log::engine('dropped')->read(), 'Dropped engines are built again.');
+    }
 }
