@@ -3089,6 +3089,50 @@ class HashTest extends TestCase
     }
 
     /**
+     * test Hash nest with a root id of 0.
+     */
+    public function testNestZeroId(): void
+    {
+        $input = [
+            [
+                'id' => 0,
+                'parent_id' => null,
+            ],
+            [
+                'id' => 1,
+                'parent_id' => 0,
+            ],
+            [
+                'id' => 2,
+                'parent_id' => 0,
+            ],
+        ];
+        $expected = [
+            [
+                'id' => 0,
+                'parent_id' => null,
+                'children' => [
+                    [
+                        'id' => 1,
+                        'parent_id' => 0,
+                        'children' => [],
+                    ],
+                    [
+                        'id' => 2,
+                        'parent_id' => 0,
+                        'children' => [],
+                    ],
+                ],
+            ],
+        ];
+        $result = Hash::nest($input, ['idPath' => '{n}.id', 'parentPath' => '{n}.parent_id']);
+        $this->assertSame($expected, $result);
+
+        $result = Hash::nest($input, ['idPath' => '{n}.id', 'parentPath' => '{n}.parent_id', 'root' => 0]);
+        $this->assertSame($expected, $result);
+    }
+
+    /**
      * test Hash nest with no specified parent data.
      *
      * The result should be the same as the input.
