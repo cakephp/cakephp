@@ -186,6 +186,7 @@ class FileLockEngineTest extends TestCase
 
         $lock = $this->engine->acquire('test-resource', 60);
         $this->assertTrue($this->engine->isLocked('test-resource'));
+        $this->assertInstanceOf(AcquiredLock::class, $lock);
 
         $this->engine->release($lock);
         $this->assertFalse($this->engine->isLocked('test-resource'));
@@ -197,6 +198,7 @@ class FileLockEngineTest extends TestCase
     public function testRefresh(): void
     {
         $lock = $this->engine->acquire('test-resource', 60);
+        $this->assertInstanceOf(AcquiredLock::class, $lock);
 
         $result = $this->engine->refresh($lock, 120);
         $this->assertTrue($result);

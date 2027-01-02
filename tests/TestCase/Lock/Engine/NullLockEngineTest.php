@@ -69,6 +69,7 @@ class NullLockEngineTest extends TestCase
     public function testReleaseAlwaysSucceeds(): void
     {
         $lock = $this->engine->acquire('test-resource', 60);
+        $this->assertInstanceOf(AcquiredLock::class, $lock);
 
         $this->assertTrue($this->engine->release($lock));
     }
@@ -90,6 +91,7 @@ class NullLockEngineTest extends TestCase
     public function testRefreshAlwaysSucceeds(): void
     {
         $lock = $this->engine->acquire('test-resource', 60);
+        $this->assertInstanceOf(AcquiredLock::class, $lock);
 
         $this->assertTrue($this->engine->refresh($lock, 120));
         $this->assertTrue($this->engine->refresh($lock));
